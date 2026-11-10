@@ -1,0 +1,1448 @@
+PLOS COMPUTATIONAL BIOLOGY
+RESEARCHARTICLE
+Profile-Wise Analysis: A profile likelihood-
+based workflow for identifiability analysis,
+estimation, and prediction with mechanistic
+mathematical models
+MatthewJ.SimpsonID 1*,OliverJ.Maclaren2
+1SchoolofMathematicalSciences,QueenslandUniversityofTechnology,Brisbane,Australia,2Department
+a1111111111 ofEngineeringScience,UniversityofAuckland,Auckland,NewZealand
+a1111111111
+a1111111111 *matthew.simpson@qut.edu.au
+a1111111111
+a1111111111
+Abstract
+Interpretingdatausingmechanisticmathematicalmodelsprovidesafoundationfordiscov-
+eryanddecision-makinginallareasofscienceandengineering.Developingmechanistic
+OPENACCESS
+insightbycombiningmathematicalmodelsandexperimentaldataisespeciallycriticalin
+Citation:SimpsonMJ,MaclarenOJ(2023)Profile-
+mathematicalbiologyasnewdataandnewtypesofdataarecollectedandreported.Key
+WiseAnalysis:Aprofilelikelihood-basedworkflow
+stepsinusingmechanisticmathematicalmodelstointerpretdatainclude:(i)identifiability
+foridentifiabilityanalysis,estimation,and
+predictionwithmechanisticmathematicalmodels. analysis;(ii)parameterestimation;and(iii)modelprediction.Herewepresentasystematic,
+PLoSComputBiol19(9):e1011515.https://doi. computationally-efficientworkflowwecallProfile-WiseAnalysis(PWA)thataddressesall
+org/10.1371/journal.pcbi.1011515
+threestepsinaunifiedway.Recently-developedmethodsforconstructing‘profile-wise’pre-
+Editor:PhilipKMaini,Oxford,UNITEDKINGDOM dictionintervalsenablethisworkflowandprovidethecentrallinkagebetweendifferentwork-
+Received:January27,2023 flowcomponents.Thesemethodspropagateprofile-likelihood-basedconfidencesetsfor
+modelparameterstopredictionsinawaythatisolateshowdifferentparametercombina-
+Accepted:September14,2023
+tionsaffectmodelpredictions.Weshowhowtoextendtheseprofile-wisepredictionintervals
+Published:September29,2023
+totwo-dimensionalinterestparameters.Wethendemonstratehowtocombineprofile-wise
+Copyright:©2023Simpson,Maclaren.Thisisan
+predictionconfidencesetstogiveanoverallpredictionconfidencesetthatapproximatesthe
+openaccessarticledistributedunderthetermsof
+fulllikelihood-basedpredictionconfidencesetwell.Ourthreecasestudiesillustratepractical
+theCreativeCommonsAttributionLicense,which
+permitsunrestricteduse,distribution,and aspectsoftheworkflow,focusingonordinarydifferentialequation(ODE)mechanisticmod-
+reproductioninanymedium,providedtheoriginal elswithbothGaussianandnon-Gaussiannoisemodels.Whilethecasestudiesfocuson
+authorandsourcearecredited.
+ODE-basedmodels,theworkflowappliestootherclassesofmathematicalmodels,includ-
+DataAvailabilityStatement:Julia ingpartialdifferentialequationsandsimulation-basedstochasticmodels.Open-sourcesoft-
+implementationsofallalgorithmsusedinthiswork
+wareonGitHubcanbeusedtoreplicatethecasestudies.
+areavailableonGitHubathttps://github.com/
+ProfMJSimpson/Workflow.
+Funding:ThisworkissupportedbytheAustralian
+ResearchCouncil(ARC)https://www.arc.gov.au/
+throughaDiscoveryGranttoMJS(Grantnumber Authorsummary
+DP200100177).Thefundershadnoroleinstudy
+Parameterestimationandmodelpredictionareessentialstepswhenmathematicalmodels
+design,datacollectionandanalysis,decisionto
+publish,orpreparationofthemanuscript. areusedtoprovidebiologicalinsightortomakepracticalpredictionsaboutfuturescenar-
+ios.Wepresentanefficient,unifiedworkflowthataddressesparameteridentifiability,
+Competinginterests:Theauthorshavedeclared
+parameterestimationandmodelpredictionfromalikelihood-basedfrequentist
+thatnocompetinginterestsexist.
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 1/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+perspective.Ourworkflow,calledProfile-WiseAnalysis(PWA),involvesconstructing
+‘profile-wise’predictionsthatpropagateprofile-likelihood-basedconfidencesetsfor
+modelparameterstopredictions,explicitlyisolatinghowdifferentparametercombina-
+tionsaffectmodelpredictions.Combiningprofile-wisepredictionconfidencesetsgives
+anoverallpredictionconfidencesetthatefficientlyapproximatesthefulllikelihood-based
+predictionconfidenceset.Threecasestudies,focusingoncanonicalmathematicalmodels
+usedinbiologyandecology,illustratevariousaspectsoftheworkflowforcommonly-
+encounteredODE-basedmechanisticmodelswithbothGaussianandnon-Gaussianmea-
+surementerror.
+Introduction
+Mechanisticmathematicalmodels,typicallyrepresentedusingdifferentialequationsorother
+evolutionequations,underpinscientificunderstandingandthusplayanessentialroleinsci-
+enceandengineering.However,developingandsolvingamathematicalorcomputational
+modelisonlythefirststepinrealizingitspotentialvalue:wemustreliablyconnectmathemati-
+calmodelstoempiricaldatatoensuretheirrelevance.Therehavebeensignificantrecent
+effortstodevelop‘Bayesianworkflows’[1–7]forsystematizingthesetasksinaBayesianset-
+ting,butmuchlessattentiononcorrespondingfrequentistworkflows,andparticularlysofor
+frequentistapproachesincorporatingprediction.AlthoughbothBayesianandfrequentist
+approachesareconcernedwithuncertaintyquantificationinthegeneralsense,thegoals,inter-
+pretationandcomputationalrequirementsoffrequentistandBayesianapproachestothistask
+aredifferent[8,9].Intermsofgoalsandinterpretation,frequentistmethodsaregenerallycon-
+cernedwithconstructingestimationprocedureswithreliabilityguarantees(suchas‘coverage’
+ofaconfidenceinterval)underrepeatedusein‘naturallyrandom’environmentsmodelledby
+probabilitydistributions[8–10].Incontrast,Bayesianmethodsgenerallyaimtoensurethe
+‘coherence’ofananalyst’spersonalbeliefsor‘stateofinformation’whenupdatingthemgiven
+newdata,representingtheanalyst’sbeliefs(ratherthantheexternalenvironment)byaproba-
+bilitydistribution[8,9,11,12].Computationally,Bayesianmethodsaretypicallymoreexpen-
+sive;asoneexample,see,e.g.[13].However,thisassessmentdependsonthecomputational
+techniquesused(e.g.samplingoroptimization-based)andendtargetsoftheanalysis(e.g.
+pointestimates,set-valuedestimates,ordistribution-valuedestimates).
+Hereweaimtoprovideanefficient,likelihood-basedfrequentistworkflowforsystematic
+andefficientuseofdatatounderstandandpredictwithmechanisticmathematicalmodels.
+Thenewworkflow,calledProfile-WiseAnalysis(PWA),enablesparameteridentifiabilityanal-
+ysis,mechanistic-model-basedparameterestimation,analysisofthesensitivityofpredictions
+withrespecttodifferentparametersanddifferentparametercombinations,aswellasthecon-
+structionofconfidenceintervalsforpredictivequantities.Ourcurrentapproachisexplicitly
+frequentistinmotivation;however,wetakenopositiononwhetherfrequentistorBayesian
+inferenceisinherentlymoredesirablethantheother,onlythattheyhavedifferentgoalsand
+interpretations,areappropriatefortheirrespectivegoals,andcanthusprovidecomplemen-
+taryratherthandirectlycompetinganalyses[8].
+Existingapproachesforuncertaintypropagationandprediction
+Asdiscussedinthenextsection,‘Newapproach:Profile-WiseAnalysis’,frequentisttoolsfor
+identifiabilityanalysisandparameterestimationarewell-establishedinsystemsbiologyand
+relatedfields.Incontrast,toolsforfrequentistpredictionuncertaintyformechanisticmodels
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 2/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+arelesswell-developed;hence,wefocusonthisliteratureinthepresentsection.Aswith
+parameterestimation[8],thelogicofpropagationofuncertaintyfromparameterstopredic-
+tionsisdifferentinfrequentistinferenceandBayesianinference(seee.g.[14]).HenceBayesian
+uncertaintypropagationmethodsarenotdirectlyapplicabletofrequentistinference,andwe
+requireapproachestailoredtofrequentistgoals.Wedescribethelogicofuncertaintypropaga-
+tioninafrequentistsettingmoreexplicitlywhendescribingourmethodologylater;fornow,
+wereviewexistingmethods.
+Thecurrentstateoffrequentistpredictionformechanisticmodelsiswell-summarisedby
+Villaverdeetal.[15]whowrite,inarecentreviewinthecontextofsystemsbiologymodels:
+Unfortunately,estimatingpredictionuncertaintiesaccuratelyisnontrivial,duetothenon-
+lineardependenceofmodelcharacteristicsonparameters.Whileanumberofnumerical
+approacheshavebeenproposedforthistask,theirstrengthsandweaknesseshavenotbeen
+systematicallyassessedyet.
+Villaverdeetal.thencomparedifferentpredictiveuncertaintyquantificationmethodsin
+systemsbiology.Theseincludethefrequentistmethodsoflocallinearizationandcovariance
+(i.e.Fisherinformation-based)propagation[16],predictionprofilelikelihood[17–19],and
+ensemblemethods[20].Weconsiderthislattersetofmethodstoincludebootstrap-style
+methodssuchasthebootstrapversionofrandomizedmaximumlikelihood(RML)[21]we
+presentedrecentlyalongsideprofile-basedmethodsin[22].
+Villaverdeetal.[15]concludethatexistingmethodsinvolvetrade-offsbetweencomputa-
+tionaltractabilityandstatisticalrigor.Whiletheso-calledprofilepredictionlikelihood[19]is,
+inprinciple,justifiedrigorouslyanddirectlybystandardprofilelikelihoodtheory[18,19,22–
+24],thisapproachischallengingtoimplementandcomputationallyexpensive.Linearization
+issimpleandefficientbutpotentiallyimpreciseforhighly-nonlinearmodels.Ensemblemeth-
+odsaresimpletoimplementbutalsotypicallyexpensiveand,dependingonthespecificform,
+canbeadhocandchallengingtoanalyzeintermsofaccuracy[15].
+Asintheprofilepredictionlikelihoodapproach[17–19],ourworkflow,includingthepre-
+dictioncomponent,isbasedonprofilelikelihoodtheory.However,ourapproachismuchsim-
+plertoimplementandinterpretas,incontrasttoexistingmethods[17–19],weuseprofile-
+likelihoodforpredictioninanewwaythatavoidsspecifyingadditionaloptimalcontrolorinte-
+gration-basedsteps.Weintentionallycompareourmethodtoarigorouslyjustifiablebutineffi-
+cientmethod:directMonteCarloevaluationandpropagation(post-thresholding)ofthefull
+likelihood.Ourworkflowthusprovidesanewfrequentistmethodologyforpredictionusing
+mechanisticmodels,alongsideidentifiabilityanalysisandestimation.Weevaluatethenew
+workflowagainsta‘gold-standard’likelihood-basedapproach,whichisrigorousbutinefficient
+(weexplicitlyjustifytheclassificationofthisapproachasgold-standardintheResultssection).
+Intheinterestsoffaircomparisonandexposition,wefocusoncanonicalmechanisticmodels
+here.However,inadditiontoprovidingamodularcomponentofasystematicworkflowfor
+understandingtheinfluenceofvariousparametersandparametercombinations,ourprediction
+methodisconceptuallyandcomputationallymorestraightforwardandlessexpensivethan
+existingprofile-likelihood-basedpredictionmethodsandisdesignedwithfuturescalabilityin
+mind.Furthermore,asourapproachretainsthelinkbetweenfinite-dimensionalmodelparam-
+etervectorsand‘infinite-dimensional’modeltrajectories,itnaturallyprovidesfully‘curvewise’
+(simultaneous)predictiveconfidencesetsformodeltrajectories,incontrasttothetypical
+‘pointwise’intervalsofothermethods[17–19].Thismeansweexpectour95%confidencesets
+forthetrajectorytotrapthefulltrajectory95%ofthetime,whichisastrongerandoftenmore
+relevantguaranteethanmerelytrappingthetrajectoryatparticulartimepointsseparately[25].
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 3/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+Newapproach:Profile-WiseAnalysis
+Hereweprovideabriefoverviewofourprofilelikelihood-basedworkflow,Profile-WiseAnaly-
+sis(PWA),itskeycomponents,andrelationtotheliterature.Fig1summarisesthisworkflow.
+TheResultssectioncontainsthefulldetailsanddefinitionswhereashereweoutlinesome
+backgroundinformation.
+Likelihoodfunctionsandauxiliarymappings. Asourworkflowusesanexplicitlylikeli-
+hood-basedapproachtostatisticalinference,weneedtohavealikelihoodfunctionavailable.
+AsdetailedintheResultssection,agenericlikelihoodfunctionisbasedonaprobabilitymodel
+ofthedatagiventheparametersoftheform
+pðy;yÞ; ð1Þ
+formechanisticmodelparametersθanddatay.Thisprobabilitymodelcanbeviewedasa
+mapping,θ7!p(y;θ),correspondingtotheso-called‘forwardmapping’inthefieldofinverse
+problems[26,27].Thelikelihoodfunctionisthenobtainedfromthismodelbytreatingthisas
+afunctionoftheparameterforfixeddata[9,28,29](seeResults).
+Havinganexplicitformfortheforwardmapping,andhenceforthelikelihood,istypical
+forstatisticalmodelswiththeform‘ODE+noise’,whichisourmainfocushere.However,an
+explicitlikelihoodisnotavailableformanystochasticprocessmodels.Suchmodelsaresome-
+timesreferredtoas‘simulation-based’,‘implicit’,or‘likelihood-free’(seee.g.[30,31]).Insuch
+cases,weassumeanapproximateorauxiliarylikelihoodfunction[32],alsocalledasynthetic
+[33,34]orsurrogate[35]likelihoodfunction,isavailable,whichplacesthesesimulation-based
+problemswithintheproposedframework.Inparticular,asdescribedby,e.g.,[32,36],also
+buildingonthepriorworkinindirectinference[37,38],thecriticalcomponentofapproxi-
+matelikelihoodapproachesisafunctionthatlinkstheparametersofthemodelofinterest,θ,
+totheparametersϕthatdefineatractableprobabilitydistributionp(y;ϕ)fortheobservable
+datay:
+auxiliary mapping: y7!�ðyÞ$pðy;�ðyÞÞ: ð2Þ
+Notethatthe$notationindicatesthatthisisabijectivemapping,i.e.thedatadistribution
+parametersuniquelyandminimallydefinethedatadistribution.Throughoutthemanuscript,
+weuseastandardabuseofnotationbyusingthesamesymbolforboththeauxiliarymapping,
+ϕ,anditsvalues,ϕ(θ),thedatadistributionparameters.Furthermore,throughoutthisdocu-
+mentallquantitiesmaygenerallybevector-valued,andwedonotuseboldforvectorstobe
+consistentwiththestatisticsliterature.Thedataymayalsorepresentsummarystatisticsof
+finer-scaledata.
+Inourframework,theauxiliaryfunctionlinkingmechanisticmodelparameterstodatadis-
+tributionparametersisconceptuallyimportanteveninthe‘exact’casesasitprovidesamore
+structuredlinkbetweenthemechanisticmodelparametersanddatadistributionparameters
+thantheforwardmappingorlikelihoodalone.TheupperleftofFig1depictsthisroleofthe
+auxiliarymappingindeterminingrelationshipbetweenthemechanisticmodelandtheauxil-
+iarydatadistributionmodel.Hence,althoughforsimplicitywefocusonelementaryODE-
+basedmodelsinthepresentwork,inwhichcasetheauxiliarymappingleadstoan‘exact’likeli-
+hood,westillmakeuseofanexplicitauxiliarymappingforcompleteness.Averycommon
+andfamiliarexampleofanauxiliarymappingisafunctionmappingtheparametersofan
+ODEtotheassociatedtrajectory,measuredatadiscretesetofpoints,thenidentifiedwiththe
+meanofa(multivariate)normaldistributionforobservations.Allofourexamplesinthepres-
+entmanuscriptuseanauxiliarymappingofthisform(e.g.mappingthemodelparametersto
+themeanofanormalorPoissonobservationdistribution),thoughthisisnotrequiredin
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 4/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+Fig1. Profile-WiseAnalysis:Aprofilelikelihood-basedworkflowillustrating:(A)statisticalframework;(B)estimationandpredictionusingthefulllikelihoodfunction;
+and,(C)estimationandpredictionusingprofile-wise,profilelikelihoodapproximations.
+https://doi.org/10.1371/journal.pcbi.1011515.g001
+general.Incontrasttomuchoftheindirectinferenceliterature[37,38],herewedonotassume
+theauxiliarymappingisone-to-one,whichwouldcorrespondtotheassumptionofaniden-
+tifiabilitycondition[26].Instead,weassessthisbycarryingoutanidentifiabilityanalysisusing
+theprofilelikelihood.Inthecasewhereauxiliaryparameterssuchasthevarianceofthenoise
+areunknown,wecanincludethe‘observational’modelparametersinθ,representingthe
+‘observationmechanism’[39].
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 5/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+Theassumptionofrequiringanauxiliarylikelihoodisnoreallimitationinpracticeassuch
+synthetic/auxiliarymethodstypicallyperformatleastaswellasalternativeswithimplicitor
+nonparametriclikelihoodfunctionssuchasapproximateBayesiancomputation[32,33,35,36,
+40,41].Still,werecommendcheckingapproximate-likelihood-basedinferenceswithsynthetic
+datatoensuretheapproximationspreservetherelevantinferentialproperties,asthesearenot
+alwaysguaranteed[42].Withtheabovediscussioninmind,wewillgenerallyrefertolikeli-
+hoodfunctions(specifiedindetailinResults),simplyas‘likelihoodfunctions’,whether‘exact’
+orapproximate,andwillnotdistinguishthesefurtherinthepresentworkbecauseweexplicitly
+focusonthe‘exact’casefromthispointon.
+Profilelikelihood. TheessentialtoolofourPWAframeworkisprofilelikelihood,whichis
+obtainedfromafulllikelihoodbyoptimizingout(oreliminating)so-callednuisanceparame-
+ters.Weusethistoolinourworkflowinbothtraditionalandnewlydevelopedways.Initially
+establishedintheconventionalstatisticalliteratureasatoolforeliminatingnuisanceparame-
+tersandconstructingapproximateconfidencesetswithasymptoticguaranteesandgoodper-
+formanceinsmallsamples[9,28,29,43],profilelikelihoodisalsoareliableandefficienttool
+forpracticalidentifiabilityanalysisofmechanisticmodels[13,44–52].Forexample,wehave
+shownthatprofilelikelihoodanalysisprovidesequivalentverdictsconcerningidentifiability
+ordersofmagnitudesfasterthanotherapproaches,suchasMarkovchainMonteCarlo
+(MCMC)[13,53–55].Othershaveshownthattheprofilelikelihoodcanprovidereliable
+insightswhenothermethods,includingMCMCandFisherinformation-basedmethods,may
+fail[49,56].Thusweuseprofilelikelihoodasatoolforaninitialidentifiabilityanalysisin
+mechanisticmodels,asproposedbyRaueetal.(2013)[49]andourpreviouswork[13].After
+thisinitialidentifiabilityanalysis,wealsouseprofilelikelihoodasanestimationanduncer-
+taintyanalysistool,usingitsgoodfrequentistcalibrationproperties[9,28].Inadditiontoeffi-
+cientlyconstructingconfidencesetsrepresentingoveralluncertainties,ourapproachallowsus
+totargetourinferencestowardsspecificquestionsandattributetheinfluenceofspecific
+parametersorcombinationsofparametersonpredictions.Wedothisbytakingadvantageof
+theconventionaltargetingpropertyofprofilelikelihood[9],allowingustoformapproximate
+likelihoodfunctionsandcorrespondingconfidencesetsforso-calledinterestparameters.We
+thenuseourrecentlydevelopedmethod[22–24]forpropagatingindividualprofile-likelihood-
+basedparameteruncertaintiesthroughtopredictionsandassociated‘profile-wise’confidence
+setsbeforerecombiningtheseintoanoverallconfidencesetaccountingfortheuncertainties
+inallparameters.Thisapproachisconceptuallysimpleandcomputationallystraightforward
+comparedtoexistingapproachesasweusecombinationsoflower-dimensionalapproxima-
+tionstothefulllikelihoodfunctionanddirectlypropagateparameterconfidencesetsforward
+insteadofrequiringadditionalconstrainedoptimizationasintheoptimalcontrolformulation
+ofpredictionprofilelikelihood[18,19].Weextendourapproachtopropagatebivariatepro-
+files[57]forhigheraccuracyandassessthisagainsttheresultsfromthefulllikelihood.Aswe
+show,PWAisusefulfortargetingspecificparametersorcombinationsofparametersto
+explorehowtheyimpactapredictivequantityofinterest.Thesetoolstogetherformasystem-
+aticworkflowincorporatingidentifiabilityanalysis,parameterestimation,andprediction,
+eachcomponentcapableoftargetingparticularinterestparametersorcombinationsofparam-
+eters,aswellasrecombinedtounderstandoveralluncertainties.
+Priorinformation. Likeotherfrequentistandlikelihood-basedmethods,ourapproach
+can,inprinciple,incorporatepriorinformationintheformofpriorlikelihoodsbasedonpast
+observations[28,58,59]andconstraintsintheformofsetconstraints[60]withouttheneed
+forpriorprobabilitydistributionsoverparameters[22].Inthepresentwork,weonlyusebasic
+priorinformationintheformofsetconstraints,providinglowerandupperboundsonparam-
+eters.AsdiscussedbyStark[60],thisisdistinctfrom(andmakesfewerassumptionsthan)
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 6/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+assumingauniformpriorprobabilityoverparameterspaceasmightbedoneinaBayesian
+analysis.Wementionthistoemphasizethatinourview,theabilitytoincorporatepastinfor-
+mationisnotacoredistinguishingfeatureofBayesianandfrequentistanalyses(seealso[58]
+and[60]),asopposedtotheirdistinctgoalsandinterpretations[8,9].
+Identifiabilityanalysisanduncertaintyanalysis:Fulllikelihoodmethods. Givenalike-
+lihoodfunctionlinkingourmechanisticmodelparameterstodataviatheauxiliarymapping,
+wecancarryoutpracticalidentifiability(orestimability[26])analysisandstatisticalinference.
+Asindicatedabove,wetakealikelihood-basedfrequentistapproachtostatisticalinference[9,
+28,29,43].Weconsiderthelikelihoodfunctionasanintuitivemeasureoftheinformationin
+thedataabouttheparametersandconstructapproximatelycalibratedconfidencesetsfor
+parameters,C ,bythresholdingthelikelihoodfunctionaccordingtostandardsamplingtheory
+y
+[28].Inadditiontoprovidingconfidencesetsforthewholeparametervectorwithgoodfre-
+quentist(i.e.,repeatedsampling)propertiesforsufficientlyregularproblems,wecanalsouse
+thelikelihoodtodiagnoseandanalysestructurallyorpracticallynon-identifiablemodelsusing
+profilelikelihood[13,18,19,48],aswellastoconstructapproximate,targetedconfidence
+intervalsforinterestparameters[9,28,43].
+Whilelikelihoodandprofilelikelihoodarecommonlyusedtoestimateandanalyseinfor-
+mationinthedataaboutmechanisticmodelparameters[13,48],theyhavebeenlesswidely
+usedinthiscontextforpredictions(thoughsee[18,19,22–24]).However,likelihood-based
+confidencesettoolsarewell-suitedforthispurpose.Firstly,onecan,inprinciple,directly
+propagatealikelihood-basedconfidencesetforparameters,C ,forwardundertheauxiliary
+y
+mappingϕfrommechanisticmodelparameterstodatadistributionparameters,toconstructa
+confidenceset,C ,forthedatadistributionparameters.Forexample,aconfidencesetforthe
+�
+parametersθofanODE,dz/dt=f(z;θ),canbepropagatedunderthemodeltoitssolution
+z(θ).WemightthendefinetheauxiliarymappingsuchthattheODEsolutionrepresentsthe
+meanofthedatadistribution,p(y;ϕ(θ))=p(y;z(θ))fordensityp(y;ϕ)withmeanparameterϕ.
+Thisprocess,illustratedinthecentrepanelinFig1,allowsustoformaconfidencesetforϕ
+andisdescribedindetailintheResultssection.Asalsoshowninthefigure,wecanfurther
+constructconfidencesetsC for(noisy)datarealisations,whichleadstoadditionaluncertainty.
+y
+Thetermpredictionintervalisoftenreservedforsuchpredictionsofrealisationsinstatistical
+applications[9,61,62]whilehere,becauseofthemechanisticinterpretationofthedatadistri-
+butionparameters(includingtheabilitytoprojectoutofsample),werefertoboththedatadis-
+tributionparametersϕ(θ)andrealisationsy,drawnfromtheassociateddistributionp(y;ϕ(θ)),
+as‘predictive’quantities.
+Identifiabilityanalysisanduncertaintyanalysis:Profile-wiseprofilelikelihoodmeth-
+ods. Theabovefulllikelihoodapproachisconceptuallysimple,butcanbecomputationally
+expensiveorinfeasiblewhentheparameterdimensionislarge.Furthermore,whilethis
+approachsimultaneouslyaccountsforuncertaintiesinallparameters,itmakesitdifficultto
+determinehowuncertainourestimatesofparticularparameters,orcombinationsofparame-
+ters,areandtoattributedifferentcontributionstothetotaluncertaintyinpredictionsfrom
+specificparametersorcombinationsofparameters.Thesefactorsmakeprofilelikelihoodan
+attractiveapproachtoapproximatelytargetparametersandinvestigatetheirinfluenceonpre-
+dictivequantities.Thelatterusage—aformofapproximatestatisticalsensitivitystudylinking
+mechanisticanddatadistributionparametersandprovidingassociatedconfidencesets—is
+somethingwedevelopedrecently[22–24].Asimilarideawasindependentlyintroducedinthe
+contextoflocalderivative-basedsensitivityanalysis[63,64],wheretheauthorsconsiderthe
+totalderivativeofoutputswithrespecttoaninterestparameteralongtheassociatedprofile
+curve.Whilesimilarinspirit,ourapproachisfullynonlinear,globalovertheprofilingrange,
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 7/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+cangeneralisetovectorinterestparameters,andprovidesapproximateconfidencesetsforout-
+putsratherthansensitivitiesexpressedasderivatives.
+TheleftofthebottomrowofFig1showshowwecanapproximatelydecomposetheoverall
+parameteruncertaintyintocomponentsbasedonprofilelikelihoods.Importantly,thesecom-
+ponentsareefficientlycomputableseparatelyandcanbepropagatedseparatelybeforebeing
+re-combinedtoapproximatethetotaluncertaintyinpredictivequantities.Thisdecomposed
+approachformsthebasisofthePWAworkflowforestimationandpredictionwithmechanis-
+ticmathematicalmodelspresentedinthiswork.Inadditiontoapproximatingthemorecom-
+putationally-expensive,completelikelihoodmethods,ourapproachallowsforadditional
+insightintotheattributionofuncertaintybytargetingourinferencesandpropagationof
+predictions.
+Manuscriptstructure
+Thismanuscriptisstructuredasfollows.Asourmaincontributionisanewmethodology,we
+presentthedetailsofourapproachintheResultssection.InResults,wefirstprovidethedetails
+ofworkflow,methodologyandnotationalongsideagold-standardfulllikelihoodapproach.
+WethenpresentthreecasestudiesfocusingoncanonicalODE-basedmodelsusedinpopula-
+tionbiologyandecologyapplications,togetherwithGaussianandnon-Gaussianerrormodels.
+Ourcasestudiesemphasisehowtouseparameterconfidencesetstoconstructapproximate
+profile-wiseandcombinedconfidencesetsforpredictivequantities,asthispredictivecompo-
+nentoflikelihood-basedmethodologiesistheleastexploredintheliterature.Thiscomponent
+alsocompletesanaturalanalysiscycle,fromdatatomodelparametersandbacktopredictions,
+enablinganiterativeapproachtomodelbuilding,inference,andchecking.Finally,inthe‘Con-
+clusionsandfuturedirections’section,wesummariseourcontributionandmentionareasfor
+futureconsideration.Wenotethatallcomputationalexamplescanbereplicatedusingsoft-
+warewrittenintheopen-sourceJulialanguagemadeavailableonGitHub.
+Materialsandmethods
+Sincethisstudydescribesanewcomputationalmethodology,wepresentthemathematical
+detailsforthecomponentsofthemethodsintheResultssection.
+Results
+HereweprovidefulldetailsofthecorecomponentsoftheworkflowillustratedinFig1,before
+consideringaseriesofcasestudies.Wedescribeourworkflowfordynamic,differentialequa-
+tion-basedmodelsforsimplicity.However,thesameideascarryovertoothermodels,e.g.,sto-
+chasticdifferentialequations[65],spatiotemporalmodelssuchaspartialdifferentialequations
+(PDEs)[13]orsimulation-basedstochasticmodels[36].
+Fulllikelihoodmethods
+Wefirstdefinetheprobabilitymodel,data,andfulllikelihoodfunction.Asmentioned,our
+focushereisondynamicmechanisticmodels—ODEmodelsinparticular—sowespecifyour
+workflowcomponentsintheseterms.Againasmentioned,thegeneralisationtoothercasesis
+straightforwardconceptually.Wealsoexplicitlylayoutthelogicoffrequentistuncertainty
+propagationinthesubsection‘Likelihood-basedconfidencesetsfordatadistributionparame-
+ters’,andhencejustifytheclassificationofthis‘fulllikelihood’approachtopredictionasagold
+standardmethod.
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 8/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+Observeddata. WeassumethatobserveddatayoaremeasuredatIdiscretetimes,t,for
+i i
+i=1,2,3,...,I.Whencollectedintoavector,wedenotethenoisydatabyyo ,wherethesub-
+1:I
+scriptmakesitclearthatthedataconsistsofatimeseriesofIobservations.Multiplemeasure-
+mentsatasingletimecanberepresentedbyrepeatedt valuesfordistinctiindices.
+i
+Mechanisticmodel. Themechanisticmodelsofinteresthereareassumedtosatisfydiffer-
+entialequations,i.e.,ofthegeneralform
+dz
+¼fðz;yÞ; ð3Þ
+dt
+whereθisthevectorofmechanisticmodelparametersandzisalsovector-valuedingeneral.
+Wedenotenoise-freemodelsolutionsevaluatedatobservationlocationst byz(θ)=z(t;θ).
+i i i
+Aswiththenoisyobservations,wedenotetheprocessmodelsolutionbyz (θ)forthemodel
+1:I
+solutionvectoratthediscretetimepointsandbyz(θ)forthefull(continuous)modeltrajectory
+overthetimeintervalofinterest.
+Auxiliarymapping. Themappingfrommodelparameterstodatadistributionparameters
+takesthegeneralform:
+�:y7!�ðyÞ: ð4Þ
+Herewewillassumethemodelsolution(trajectory)isthekeydatadistributionparameter.
+Inparticular,wetakethemodelsolutiontocorrespondtothemeanofthedatadistribution.
+Hencewehave
+pðy;�Þ ð5Þ
+fordensitypwithmeanparameterϕandthemapping
+�ðyÞ¼zðyÞ ð6Þ
+definingthedatameanasequaltothemodelsolution.Atobservationlocationst wewill
+i
+define
+�ðyÞ¼zðyÞ ð7Þ
+i i
+wherez(θ)isdefinedabove.
+i
+Asdiscussedbelow,wewillassumethevarianceinnormaldistributiondatamodelsis
+knownforsimplicity,thoughwecanestimatethissimultaneously[39].Wealsoconsiderthe
+caseofPoissonnoise,forwhichthemeandefinesthevariance.
+Likelihoodfunction. Giventheaboveelements,wehaveadensityfunctionforthe
+observablerandomvariableydependingonthemodelparameterθoftheform
+y�pðy;yÞ¼pðy;�ðyÞÞ¼pðy;zðyÞÞ: ð8Þ
+Atanygivenobservationtime,t,wehave
+i
+y �pðy;yÞ¼pðy;�ðyÞÞ¼pðy;zðyÞÞ: ð9Þ
+i i i i i i
+Foracollectionofobservationsyo ,treatingthedistributionoftheobservationsasafunc-
+1:I
+tionoftheparameterθwithobservationsfixed,wecandefinethenormalisedlikelihoodfunc-
+tionas[29]
+pðyo ;�ðyÞÞ
+L^ðy;yo Þ¼ 1:I : ð10Þ
+1:I sup pðyo ;�ðyÞÞ
+y 1:I
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 9/31
+
+PLOS COMPUTATIONAL BIOLOGY
+Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+Oftenthelikelihoodisonlydefineduptoaconstant,butherewefixtheproportionality
+constantbyworkingwiththenormalisedlikelihoodfunction.Thenormalisedlikelihoodfunc-
+tionisalsoappropriateforformingasymptoticconfidenceintervals[28].Thehatnotation
+indicatesthenormalisation—whenrequired,theunnormalisedlikelihoodfunction(and
+unnormalisedlog-likelihood)willbedenotedwithoutthehat.Wewilloccasionallyrefertothe
+likelihoodfunctionasthe‘full’likelihoodfunctiontodistinguishitfromtheprofilelikelihood
+functionsconsideredbelow.
+Wewillassumethattheobservationsateachtimeareindependentoftheothersgiventhe
+modeltrajectoryatthattime,i.e.
+YI
+|     | pðyo | ;zðyÞÞ¼ | pðyo;zðyÞÞ: |     | ð11Þ |
+| --- | ---- | ------- | ----------- | --- | ---- |
+|     | 1:I  |         | i i         |     |      |
+i¼1
+Inpractice,weworkwiththelog-likelihoodfunction,which,givenasetofIindependent
+(giventhemodeltrajectory)observations,takestheform
+| ^‘ðy; |              |               | suplogpðyo |        |      |
+| ----- | ------------ | ------------- | ---------- | ------ | ---- |
+|       | yo Þ¼logpðyo | ;zðyÞÞ(cid:0) |            | ;zðyÞÞ | ð12Þ |
+|       | 1:I          | 1:I           |            | 1:I    |      |
+y
+|     | XI                   |     | XI                 |     |      |
+| --- | -------------------- | --- | ------------------ | --- | ---- |
+| ¼   | logpðyo;zðyÞÞ(cid:0) |     | sup logpðyo;zðyÞÞ: |     | ð13Þ |
+|     |                      | i i |                    | i i |      |
+|     | i¼1                  |     | y i¼1              |     |      |
+Thenormalisingfactor,i.e.thevalueassociatedwiththemaximumlikelihoodestimate
+(MLE)sup logðpðyo ;zðyÞÞ,canbecomputedbynumericaloptimizationoftheunnormalised
+y 1:I
+log-likelihoodfunctionlogðpðyo ;zðyÞÞ.Inthecaseofnormally-distributednoiseaboutthe
+1:I
+modeltrajectoryz(θ),withknownvarianceσ2,wehavetheunnormalisedlog-likelihoodfunc-
+tion
+XI
+log½φðyo;zðyÞ;s2Þ�;
+|     | ‘ðy; yo | Þ¼  |     |     | ð14Þ |
+| --- | ------- | --- | --- | --- | ---- |
+|     | 1:I     |     | i i |     |      |
+i¼1
+whereφ(x;μ,σ2)denotesaGaussianprobabilitydensityfunctionwithmeanμandvarianceσ2,
+andϕ(θ)=z(θ)definestheauxiliarymappingfrommodelparameterstothemeanofthenor-
+maldistribution.Similarexpressionsholdfornon-normalmodels;wediscussthecaseofa
+Poissonnoisemodelinoneofourcasestudiesbelow.
+Likelihood-basedconfidencesetsforparameters. Giventhelog-likelihoodfunction,we
+canformapproximatelikelihood-basedconfidencesetsforθusing[28,29]
+|     | ðyo          | Þ¼fy | j ^‘ðy; Þ�cg |     | ð15Þ |
+| --- | ------------ | ---- | ------------ | --- | ---- |
+|     | C            |      | yo           |     |      |
+|     | y;1(cid:0) a | 1:I  | 1:I          |     |      |
+foracutoffparameter,c,chosensuchthattheconfidenceintervalhasapproximatecoverageof
+1−α(theusualchoicebeing95%i.e.α=0.05).Thisthresholdis,conceptually,basedoninvert-
+ingalikelihoodratiotestforeachcandidateparametervalueandcanbecalibratedforsuffi-
+cientlyregularproblemsusingthechi-squaredistribution,ℓ*=−Δ /2,whereΔ referstothe
+ν,q ν,q
+qthquantileofaχ2distributionwithνdegreesoffreedom(takentobeequaltothedimension
+oftheparameter)[28].Thiscalibrationiswithrespecttothe(hypothetical)‘repeatedsampling’
+ofy underthefixed,true,butunknowndistribution[9].Above,C ðyo Þistherealisedcon-
+1:I y;1(cid:0) a 1:I
+fidencesetfromtherandomvariableC ðy Þwherey *p(y ;θ).Wewilldroptheexplicit
+|     |     | y;1(cid:0) a | 1:I 1:I | 1:I |     |
+| --- | --- | ------------ | ------- | --- | --- |
+dependenceontherandomvariabley 1:I ingeneral,butweemphasisethatallprobabilitystate-
+mentsinthefrequentistapproacharemadeunderthedistributionofy .
+1:I
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 10/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+Likelihood-basedconfidencesetsfordatadistributionparameters. Givenaconfidence
+setforthemodelparametersandtheauxiliarymappingϕ(θ),wecandefineacorresponding
+confidencesetC forthedatadistributionparametersϕ.Inparticular,wedefinethisconfi-
+�
+dencesetastheimageoftheparameterconfidencesetundertheauxiliarymappingϕ:
+C ¼�½C �¼f�ðyÞ j y2C g; ð16Þ
+�;1(cid:0) a y;1(cid:0) a y;1(cid:0) a
+wherethesquarebracketsindicatethatwearetakingthesetimageunderthemapping.Since
+thedefinitionaboveimpliesthatwehavethefollowingrelationshipbetweenstatements:
+y2C )�ðyÞ2C ; ð17Þ
+y;1(cid:0) a �;1(cid:0) a
+itfollowsthattheconfidencesetC hasatleast95%coverage(i.e.isconservative).The
+�;1(cid:0) a
+intuitivereasonforthisisthatwhentheaboveimplicationstatementholds,andunder
+repeatedsampling,thestatementsoftheform�ðyÞ2C aretrueinallcasesthatthestate-
+�;1(cid:0) a
+mentsy2C aretrue.Sotheproportionofcorrectstatementsaboutϕunderrepeated
+y;1(cid:0) a
+samplingmustbeatleastashighasthosemadeforθ.Theremay,however,becasesinwhich
+y2=C yet�ðyÞ2C ,andhencethecoverageforourdatadistributionparametersisat
+y;1(cid:0) a �;1(cid:0) a
+leastasgoodasforourparameters—wemayoccasionallycorrectlypredictϕusingthe
+wrongmodelparameter.Ifthemappingϕis1-1,thestatementsareequivalent,andthetwo
+confidencesetswillhaveidenticalcoverage.
+Weclassifythisfulllikelihoodapproachasgold-standardforlikelihood-basedmethodsas,
+fromtheabovearguments,theusualguaranteesforlikelihood-basedmodelparameterconfi-
+dencesetsdirectlytranslatetoguaranteesfordata-distribution(predictive)parameters.We
+alsonotethat,inprinciple,thisapproachprovidesanalternativewaytocomputetheusualpre-
+dictionprofilelikelihood,asgivenin[19],sinceacompletegridevaluationofthelikelihood
+will,bydefinition,determinethehighestlikelihoodvalueassociatedwiththepredictionof
+interest.Inpractice,whendealingwiththefulllikelihood,wemustresorttoMonteCarloor
+otherrelatedapproximate/ensemblemethods[20],e.g.evaluatingandpropagatingafiniteset
+ofparametervectorsmeetingthefulllikelihoodcutoff.Nevertheless,evenwithcomputational
+approximations,weviewthisapproachasthenaturalstandardtoassessourprofile-wise
+approximationagainst.
+Inourapproachwegenerateconfidencesetsforthepredictivequantityϕ(θ)byfirstform-
+ingconfidencesetsfortheparameterθ.Here,themechanisticmodelprovidesanaturalcon-
+straintindexedbyafinite-dimensionalparameter.Usefully,thismeanswecanform
+confidencesetsfor‘infinite-dimensional’quantities,suchasfullmodeltrajectories,basedon
+finite-dimensionalconfidencesetsfortheparameters.Thisabilityisanotheradvantageof
+mechanistic-model-basedinference—formingconfidencesetsforfunctions/curvesisadiffi-
+cultproblemwithoutadditionalconstraints,andfixed-time(i.e.,pointwise)intervalstendto
+underestimateextremesindynamicmodels[25].Furthermore,our(fulllikelihood)confi-
+dencesetshavecoverageguaranteesfordatadistributionparametersthatareatleastasgood
+asthosefortheparameters,incontrasttoconfidencesetsbasedonlinearisations,andhave
+non-constantwidthsingeneral.
+Likelihood-basedconfidencesetsfordatarealisations. Ourprimaryfocusinthepresent
+workisonaworkflowinvolvingconfidencesetsformechanisticmodelparametersanddata
+distributionparameters.Under‘datadistributionparameters’,weincludequantitiessuchas
+themodeltrajectoryconsideredasthedatamean.Wecallthelattera‘predictive’quantityin
+thecontextofmechanisticmodelsasitisthenaturaloutputofsimulatingorsolvingthe
+model,anditcanbeprojectedforwardbeyondthedata,providingapredictionofafuture
+dataaverage.However,theterm‘prediction’isoftenusedwhendiscussingpredictionsofdata
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 11/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+realisations(includinge.g.measurementnoise),i.e.,fory*p(y;ϕ)ratherthanfordistribution
+parametersϕ[9,61,62].Thesenoisyrealisationsareanothertypeof‘predictive’quantityof
+interestforwhichwecanformconfidencesets,thoughtheprocessis,ingeneral,morecompli-
+cated.Thisisbecausetheerrorratewhenpredictinganoisyrealisationfromadatadistribu-
+tionwithestimatedparameterdependsonboththeerrorrateinestimatingtheparameterand
+theinherenterrorinvolvedinpredictingastochasticquantity.Forcompleteness,wesketch
+theprocessofformingsuchsets,andhowtoobtainboundsontheassociatedcombinederror
+rates,butdonotgointodetail.Fig1alsoillustratesthis.Readerswhoareinterestedinestimat-
+ingthemodelmeantrajectoryonlycanskipthissection.
+Toseehowtoformapredictionsetfornoisyrealisations,first,considerpredictingasingle
+unseeny givenfullknowledgeofp(y;ϕ)andassumingy *p(y;ϕ).Givenexactknowledgeof
+j j
+ϕthistaskissimple.Bydefinition,weneedtoidentify,forthegivenϕ,asubsetofthesample
+spaceA ð�Þhavingprobability1−α.Thisistrivialforsimpleparametricmodelssuchasthe
+1(cid:0) a
+normaldistributionwhereonecantakearegionofplusorminusapproximatelytwostandard
+deviations.Themaindifficultyisthat,forourapplicationofinterest,weonlyhaveanuncer-
+tainestimateof(i.e.,confidencesetfor)ϕ.Inaddition,thissetisnotofaknownformingen-
+eral,aswedonotuselinearisationtopropagateourparameterconfidencesets.Under
+complexconditionssuchasthese,asimple,general,conservativeapproachistouseaBonfer-
+ronicorrectionmethod(suchmethodsarecommoninthesimultaneousinferenceliterature
+[66]):weformaconfidencesetC forϕatthelevel1−α/2,and,foreachϕ,constructan
+�;1(cid:0) a=2
+appropriatesubsetA ð�Þsuchthatithasprobability1−α/2ofcorrectpredictionforthe
+1(cid:0) a=2
+distributionindexedbythatϕ,where‘correctprediction’meansy 2A ð�Þ.Takingthe
+j 1(cid:0) a=2
+unionoftheresultingsets,i.e.
+C ¼[ A ð�Þ; ð18Þ
+yj;1(cid:0) a �2C�;1(cid:0)a=2 1(cid:0) a=2
+givesaconservativeconfidencesetfory atthelevel1−αforrealisationsy.Intuitively,the
+j j
+errorrateαis(boundedby)thesumofthetwosourcesoferror:thedatadistributionparame-
+terandthedatarealisationfromtheassociateddistribution.Thusweneedtoformconfidence
+setsatahigherconfidencelevel(e.g.,97.5%)foreachcomponentquantitytoensuretheresult-
+ingcoverageforourgoal(e.g.,95%).
+Thoughtheproofthatthisisavalid(thoughconservative)predictionintervalistrivial,and
+thesamebasicideaappearsintheliteratureonconstructing‘toleranceintervals’[66,67],we
+areunawareofastandardreferenceintheliteratureforthistypeofusage.Whileother
+approachestendtotargetthepredictionsdirectly[61,62],ourapproachutilisestheavailability
+ofconfidencesetsforparametersofdatadistributions.Thesameprocedurecanalsobe
+extendedtothesimultaneouspredictionofmultiplefutureobservations,though,aswithother
+applicationsofBonferronicorrections[66],thesemaybecomeevenmoreconservative.
+Profile-wisemethods
+Thesection‘Fulllikelihoodmethods’(above)outlinesthebasicapproachtoformingandprop-
+agatingconfidencesetsbasedonthefulllikelihoodfunctionassociatedwithamechanistic
+modelandanauxiliarymappingconnectingthemodelparameterstotheparametersofadata
+distribution.Wenowconsiderusingprofilelikelihoodmethodsforbothtargetingand
+improvingthecomputationalefficiencyofourinferences.Inthissection,weworkwithlog-
+likelihoodfunctionsexclusively,asthesearehowweimplementourmethodsinpractice.
+Profilelikelihoodfunction. Toassessthepracticalidentifiabilityofourproblemandto
+targetourinferences,wetakeaprofilelikelihood-basedapproachtoinspect^‘ðy; yo Þin
+1:I
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 12/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+termsofaseriesofsimplerfunctionsoflowerdimensionalinterestparameters.Forsimplic-
+ity,weassumethefullparameterθispartitionedintoaninterestparameterψandanuisance
+parameterω,suchthatθ=(ψ,ω).Ingeneral,aninterestparametercanbedefinedasany
+functionofthefullparametervectorψ=ψ(θ),andthenuisanceparameteristhecomplement,
+allowingthefullparametervectortobereconstructed[43,68].Forasetofdatayo theprofile
+1:I
+log-likelihoodfortheinterestparameterψgiventhepartition(ψ,ω)isdefinedas[9,28]
+^‘
+p
+ðc; yo
+1:I
+Þ¼sup ^‘ðc;o; yo
+1:I
+Þ;
+ð19Þ
+ojc
+whichimplicitlydefinesafunctionω*(ψ)ofoptimalvaluesofωforeachvalueofψ,and
+definesasurfacewithpoints(ψ,ω*(ψ))inparameterspace.ThebottomleftofFig1shows
+profilelikelihoodfunctionsforparameters.Forconvenience,Fig1showsprofilesforboth
+interestandnuisanceparameters,ψandω,respectively,butmoreprecisely,wetakeeach
+parameterastheinterestparameterinturn.Thisseriesofoptimisationproblemscanbe
+solvedusingthesamealgorithmasusedforcomputingtheMLE(thoughtypicallywithabet-
+terstartingguess,e.g.theMLEorpreviouspointontheprofilecurve).
+Profilelikelihood-basedconfidencesetsforparameters. Approximateprofilelikeli-
+hood-basedconfidencesetsareformedbyapplyingthesamedimension-dependentchi-square
+calibration,takingthedimensionastheinterestparameter’sdimension[28].Asforthefull
+likelihood,thisagainleadstoapproximateconfidencesets,butnowforinterestparameters,
+i.e.,ourinferencesaretargeted.
+Profilelikelihood-basedconfidencesetsfordatadistributionparameters. Thereareat
+leasttwoobviouswaystoconstructconfidencesetsforpredictivequantities,suchasthemodel
+(mean)trajectory.Firstly,wecanfollowtheapproachoutlinedinthesectiononfulllikelihood
+methodsabove,propagatingparameterconfidencesetsforward.Secondly,wecandirectly
+considerprofilelikelihoodforpredictivequantitiesdefinedasaparameterfunction.However,
+bothoftheseapproachespresentcomputationaldifficultiesandinterpretationallimitations.
+Thefirstrequiresdeterminingapotentiallyhigh-dimensionalconfidencesetfromthefulllike-
+lihoodfunction;thesecondrequiressolvingoptimisationproblemssubjecttoconstraintson
+predictions;forexample,theprofilelikelihoodforthemodeltrajectoryz(θ)requiressolving
+anoptimisationproblemsubjecttoaseriesoftrajectoryconstraints.Inthelattercase,theliter-
+aturetypicallyfocusesonpredictionsatasmallnumberoftimepoints[18,19,22],whichis
+easiertoimplementcomputationally.
+Werecentlyintroducedanalternativeapproachtoproducingapproximateprofilepredic-
+tions[22,23,39].Wecalledtheseparameter-wiseprofilepredictionspreviously;toemphasise
+thatthesecanalsobebasedonbivariateorhigher-orderprofiles,herewecalltheseparameter-
+based,profile-wisepredictionsorprofile-wisepredictionsforshort.Thisapproachiseasierto
+computewithbutalsoprovidesawayofapproximatelyattributingtheuncertaintyinpredic-
+tionstoparticularparametersorcombinationsofparameters.
+Ourapproachworksbyusingaseriesofprofilelikelihoodsandassociatedconfidencesets
+forparameters,thenpropagatingtheseforwardtopredictions.Theseindividualconfidence
+setsforpredictionsprovideanindicationoftheinfluenceofparticularparametersorcombi-
+nationsofparameters.Theseindividualconfidencesetscanthenbecombinedtoforman
+approximateconfidencesetrepresentingthecombinedcontributionstotheuncertaintyinthe
+predictivequantityofinterest.Ourapproachtoconfidencesetsforpredictivequantitiesis
+showninthebottomrowofFig1,thesecondtwocolumns.
+Wecancomputethisprofilelikelihoodforϕasfollows.Weassumeapartitionofthefull
+parameterintoaninterestparameterψandnuisanceparameterω(bothofwhichmaybevec-
+tor-valued)forsimplicity.Thiscomputationproducesacurveorhyper-surfaceofvalues
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 13/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+(ψ,ω*(ψ)).Theideaofourapproachisthenstraightforward:wesubstitutethissetofparame-
+ters(ψ,ω*(ψ))intoourpredictivequantityofinterest,heredatadistributionparametersϕ,i.e.,
+wecomputeϕ(ψ,ω*(ψ)).Theapproximate‘profile-wiselikelihood’foranygivenϕ,onthe
+basisofϕ(ψ,ω*(ψ)),isdefinedbytakingthemaximum(sup)profilelikelihoodoverallψval-
+uesconsistentwithϕ,i.e.
+^‘ p ð�ðc;o∗ðcÞÞ¼�;y 1 o :I Þ¼ sup ^‘ p ðc; y 1 o :I Þ: ð20Þ
+cj�ðc;o∗ðcÞÞ¼�
+Thisdefinitionfollowstheprocessofconstructingaprofileforanywell-definedfunctionϕ
+ofθusingastandardlikelihoodinθ,butnowstartingfromaprofilelikelihoodbasedonψ.Ifϕ
+(ψ,ω*(ψ))is1-1inψthenthisissimplytheprofilelikelihoodvalueofψ,butthisisnotaneces-
+sarycondition.Computationiscarriedoutbyfirstevaluatingϕalongtheprofileparameter
+curve/set(ψ,ω*(ψ))andassigningittentativeprofilelikelihoodvaluesequaltothelikelihood
+valueof(ψ,ω*(ψ)).Thefinalprofilelikelihoodvalueisthentakenasthemaximumvalueover
+compatibleψvalues.Theapproachissimpleandcomputationallycheap—foraone-dimen-
+sionalinterestparameterweonlyneedtoevaluatethepredictivequantityalongaone-dimen-
+sionalcurveembeddedinparameterspace.Herewealsoconsidertwo-dimensionalprofile-
+wisepredictions.
+Ourprofile-wisepredictiontoolenablestheconstructionofapproximateintervalsforpre-
+dictivequantitieswhentheparameterofinterest(scalarorvector-valued)isconsideredthe
+primaryinfluence.Consequently,thiscanillustratewhichaspectsofapredictiondependmost
+stronglyontheinterestparameter(e.g.,theearlyorlaterpartsofthemeantrajectory).While
+desirableforunderstandingtheimpactsofindividualparametersonpredictions,thisfeature
+meanstheparticularintervalswilltypicallyhavelowercoverageforthepredictionthanother
+approachestakingintoaccountalluncertaintiessimultaneously(duetoneglecteddependen-
+ciesonthenuisanceparameters).However,wecanreconstructanapproximateoverallpredic-
+tiveconfidencesetaccounting(tosomeextent)forallparametersbycombiningtheindividual
+profile-wisepredictionsetstogiveacombinedconfidenceset.Ourapproachaimstoapproxi-
+matewhatwouldbeobtainedbypropagatingtheparameterconfidencesetsformedfromthe
+fulllikelihoodfunction.Inparticular,thedefinitionofcoverageforaconfidencesetmeans
+that,givenanycollectionofconfidencesetsforthesamequantity,moreconservativeconfi-
+dencesetsforthatquantitycanalwaysbeconstructedbytakingtheunionoverallsets.Thus
+wetakethesetunionofourindividualpredictionsets:
+C �[ Cc; ð21Þ
+� c �
+foraseriesofinterestparametersψ(typicallychosentobeeachparametercomponent,orall
+pairsofparametercomponents,ofthefullparameterinturn).Furthermore,byincreasingthe
+dimensionoftheinterestparameter,weobtainabetterapproximationtothepredictionset
+basedonthefulllikelihood.Anopenquestionistowhatextentlower-dimensionalapproxima-
+tionscanbetrusted,andwecontinueourinvestigationsofthishere.Wehavepreviously
+appliedunionsofone-dimensionalprofiles[23,24];here,weextendthistounionsoftwo-
+dimensionalprofilesinadditiontounionsofone-dimensionalprofiles.
+Profilelikelihood-basedconfidencesetsforrealisations. Givenanapproximateconfi-
+dencesetforϕ,formedaccordingtoourapproximateprofilelikelihoodapproach,andthe
+goalofproducingaconfidencesetforanunseeny,wecanproceedexactlyasinthefulllikeli-
+j
+hoodcase(seeFig1farrightofbottomrow).
+Wenowconsiderthreecasestudiestoshowcasetheworkflow.Inallcases,weworkwith
+ODE-basedmechanisticmodelssincethesetypesofmodelsexemplifythekindsofcommonly
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 14/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+deployedmodelsforarangeofimportantapplications,forexample,biologicalpopulation
+dynamics[69],diseasetransmission[70]andsystemsbiology[71],amongmanyothers.The
+firstcasestudyisasimplesinglenonlinearODEmodelwithGaussiannoise,andthetwo
+remainingcasestudiesseektointroduceimportantcomplexities.Thesecondcasestudyworks
+withasystemofcouplednonlinearODEswithGaussiannoise,whilethethirdandfinalcase
+studyfocusesonasinglenonlinearODEmodelwithanon-Gaussiannoisemodel.Weprovide
+software,writteninJulia,onGitHubtoreplicatetheseresultsandtofacilitateapplyingthese
+ideastoothermathematicalandnoisemodels.Notethatwedeliberatelyfocusthepresentation
+oftheworkflowonidentifiableandreasonablywell-behavedproblemswhichmeansthatwe
+areabletousestandard,localsearch-basednumericaloptimizationtoolswithdefaultstopping
+criteria.Inmorecomplexproblems,moresophisticatedoptimizationtoolsmayberequiredto
+avoidlocaloptima.
+Casestudy1:LogisticgrowthwithGaussiannoise
+Wenowdemonstrateourworkflowstartingwiththecanonicallogisticgrowthmodelthatis
+usedthroughoutbiologyandecologytodescribesigmoidgrowthofapopulationwithnear
+exponentialgrowthatsmallpopulationdensitiesandzeronetgrowthasthepopulationdensity
+approachesacarryingcapacitydensity[72].Thelogisticgrowthmodelhasapplicationscover-
+ingaphenomenalrangeoflengthandtimescalesrangingfrommicroscopicgrowthofcancer
+cellpopulations[23]toreef-scalegrowthofcoralsoncoralreefs[39]tocontinental-scale
+growthofhumanpopulations[73].Thedimensionallogisticmodelassumesthatthepopula-
+tiondensityC(t)�0evolvesaccordingto
+� �
+dCðtÞ CðtÞ
+¼lCðtÞ 1(cid:0) ; ð22Þ
+dt K
+whereλ>0istheintrinsicgrowthrateandKisthecarryingcapacitydensity.TosolveEq(22)
+weneedtospecifytheinitialdensity,C(0).Therefore,theparametervectorforthismodelis
+θ=(λ,K,C(0)).Whilethelogisticmodelhasanexactsolution,weaimtokeepourworkflow
+asgeneralaspossiblesowesolveallmodelsinthisworknumerically[74].ForaGaussian
+noisemodelwehave
+yo; y�NðCðyÞ;s2Þ: ð23Þ
+i i
+Herewetakeσasapre-specifiedconstant,whichisoftenusedinpractice[13,71],butσcan
+alsobeestimatedwiththeotherparameters,ifrequired[39].DatainFig2Ashows11equally-
+spacednoisyobservationsontheinterval0�t�1000superimposedwiththeMLEsolution
+ofEq(22).Allcalculationsinthisworkthatinvolvenumericaloptimisationareobtainedusing
+theNelder-Meadalgorithmwithsimpleboundconstraints[75].
+Toassessthepracticalidentifiabilityofthisproblemwecalculateunivariateprofilelikeli-
+hoodfunctionsshowninFig2B.AsforcalculatingtheMLE,univariateprofilelikelihoodsare
+obtainedusingtheNelder-Meadalgorithm[75].Forthismodelwehavethreeunivariateprofile
+likelihoodsobtainedbyconsidering:(i)ψ=λandω=(K,C(0));(ii)ψ=Kandω=(λ,C(0));
+and,(iii)ψ=C(0)andω=(λ,K),respectively.Ineachcasetheunivariateprofilesarewell
+formedaboutasingledistinctpeak,andweformaconfidenceintervalbyestimatingtheinter-
+valwhere^‘ ¼‘∗.Weusethebisectionalgorithmtodeterminethepoint(s)ofintersection.In
+p
+thecaseofψ=λwedeterminethetwopointsofintersection,λ andλ .
+min max
+Beforeconsideringpredictionwefirstexploretheempirical,finitesamplecoverageproper-
+tiesforourparameterconfidenceintervalsastheyareonlyexpectedtoholdasymptotically
+[28].Wegenerate5000datarealisationsinthesamewaythatwegeneratedthesingledata
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 15/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+Fig2. (A)DataobtainedbysolvingEq(22),withθ=(λ,K,C(0))=(0.01,100,10),att=0,100,200,...,1000is
+corruptedwithGaussiannoisewithσ=10.TheMLE(cyan)solutionissuperimposed,y^¼ð0:0106;101:35;12:35Þ.
+(B)Univariateprofilesforλ,KandC(0),respectively.EachprofileissuperimposedwiththeMLE(verticalgreen)and
+the95%threshold^‘ ¼‘∗¼(cid:0) D =2isshown(horizontalorange).Pointsofintersectionofeachprofileandthe
+p 0:95;1
+thresholddefineasymptoticconfidenceintervals:l^¼0:0106½0:00656;0:0179�;K^ ¼101:35½93:13;110:41�;and,
+Cð^0Þ¼12:35½2:95;25:33�.(C)-(E)C(t)trajectoriesassociatedwiththeλ,KandC(0)univariateprofilesin(b),
+respectively.IneachcaseweuniformlydiscretisetheinterestparameterusingN=100pointsalongthe95%
+confidenceintervalidentifiedin(B),andsolvethemodelforwardwithθ=(ψ,ω)andplotthefamilyofsolutions
+(grey),superimposingtheMLE(cyan),andweidentifythepredictionintervaldefinedbythesesolutions(solidred).
+(F)Comparesapproximatepredictionintervalsobtainedbycomputingtheunionoftheunivariateprofileswiththe
+‘exact’predictionintervalscomputedfromthefulllikelihood.Trajectories(grey)areconstructedbyconsidering
+N=104choicesofθandweplotsolutionswith^‘�‘∗¼(cid:0) D =2only.Thesesolutionsdefinean‘exact’(orgold-
+0:95;3
+standard)predictioninterval(dashedgold)thatwecomparewiththeMLEsolution(cyan)andwiththeapproximate
+predictionintervalformedbytakingtheunionofthethreeunivariateintervals(red).
+https://doi.org/10.1371/journal.pcbi.1011515.g002
+realisationinFig2A,forthesamefixedtrueparameters.Foreachrealisationwecomputethe
+MLEandcounttheproportionofrealisationswith^‘ �‘∗ ¼(cid:0) D =2,where^‘isevaluatedat
+0:95;3
+thetrueparametervalues(thisconditionmeansthetrueparametervectoriswithinthesam-
+ple-dependent,likelihood-basedconfidenceset).Thisgives4753/5000=95.06%,whichisvery
+closetotheexpectedasymptoticresult.Inadditiontocheckingcoverageoftheconfidencesets
+basedonthefulllikelihoodfunction,foreachofthe5000datarealisationsweseparatelycom-
+putetheunivariateprofilesforλ,KandC(0).Foreachunivariateprofilewecheckwhetherthe
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 16/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+95%confidenceintervalofthatprofilecontainsthetruevalue,whichwefindholdsfor94.74%,
+94.95%and94.70%ofrealisationsforλ,KandC(0),respectively[76].
+ForeachunivariateprofileinFig2Bweconstructaprofile-wisepredictionintervalforthe
+density,C(t)[24].Forexample,tointerprethowuncertaintyinλtranslatesintouncertaintyin
+C(t)weuniformlydiscretisetheinterval(λ ,λ )intoNpointsandusenumericaloptimi-
+min max
+sationtocomputethenuisanceparametersateachpoint.ForeachoftheNparametercombi-
+nations,wesolveEq(22)andplotthefamilyofsolutionsinFig2C(greysolidcurves).This
+familyofsolutionsallowsustoconstructapredictionintervalforthemodeltrajectory(red
+solidcurves).Theprofile-wisepredictionintervalforλleadstoarelativelywideprediction
+intervalduringearlytimeasC(t)increases,whereasthepredictionintervalnarrowsatlater
+time.ThisisintuitivelyreasonablesinceλdoesnotimpactthelatetimesolutionofEq(22).
+Profile-wisepredictionintervalsforKandC(0)arealsoconstructed,asshowninFig2Dand
+2E,respectively.Again,thesepredictionintervalsprovideclearandintuitiveinsightintohow
+uncertaintyineachparameteraffectsthepredictionsindifferentways.Forexample,Fig2D
+showsarelativelywidepredictionintervalatlatetime,whichisagainintuitivelyobvioussince
+thelatetimesolutionofEq(22)dependssolelyonthevalueofK.Similarly,Fig2Eshowsarel-
+ativelywidepredictionintervalatearlytime,whichalsointuitivelyreasonablesincetheearly
+timesolutiondependsontheestimateofC(0).Basedonthesethreeprofile-wiseprediction
+intervalswethencomputetheunionoftheintervals,showninFig2F,whereitisclearthatthe
+unionenclosestheMLEsolution.
+Toexploretheaccuracyoftheunionofprofile-wisepredictionintervalswecomparethese
+resultswithpredictionintervalsobtainedbyworkingwiththefulllikelihoodfunction.We
+workwiththefulllikelihoodfunctionbyrandomlysamplingN=105locationsinthe(λ,K,C
+(0))parameterspaceandcomputing^‘foreachchoice.Forlocationswhere^‘ �‘∗wesolveEq
+(22)andplotthesesolutionsinFig2F(greysolidcurves).Usingthesesolutionswedefineapre-
+dictioninterval(yellowsolidcurves),andnumericalexperimentationshowsthatwhenNissuf-
+ficientlylargethispredictionintervalisrelativelyinsensitivetoN.Comparingthetwosetsof
+predictionintervalsinFig2FindicatesthatbothareapproximatelysymmetricabouttheMLE,
+howeverthepredictionintervalbasedonthefulllikelihood(yellowsolidcurves)isnoticeably
+widerthantheapproximatepredictionintervalobtainedbytakingtheunionofunivariatepro-
+files(reddashedcurves)[24].Despitethedifferenceinpredictionintervalsitisrelevanttonote
+thedifferenceincomputationaleffortrequiredtocomputethepredictionintervals.Predictions
+fromeachunivariateprofileinvolvessolvingthemathematicalmodelforward102times,which
+meansthattheunionofthreeunivariateprofilesinvolvessolvingthemathematicalmodelfor-
+ward3×102timessincewehavethreeparameters.Incontrast,workingwiththefulllikelihood
+modelinvolvessolvingthemathematicalmodelforward105times,whichtranslatesintoan
+orderofmagnitudedifferenceinthecomputationaltimetoformthesetwopredictionintervals.
+Thedifferenceinpredictionintervalsbetweentheunionofunivariatepredictionintervalsand
+thepredictionintervalsobtainedwiththefulllikelihoodmotivatesustoconsideranimproved
+approximationbasedonconstrictingpairwiseparameterpredictions.
+ResultsinFig3AshowthesamedatasuperimposedonthesameMLEsolutionofEq(22)as
+reportedpreviouslyinFig2A.Weproceedbycomputingthethreebivariateprofilesbysetting:
+(i)ψ=(λ,K)andω=C(0);(ii)ψ=(λ,C(0))andω=K;and,(iii)ψ=(K,C(0))andω=λ,
+respectively.Asaconcreteexample,considerthebivariateprofilelikelihoodfor(λ,K),givenby
+^‘ p ðl;K; yo 1:I Þ¼ sup ^‘ðl;K;Cð0Þ; yo 1:I Þ: ð24Þ
+Cð0Þjl;K
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 17/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+Fig3. (A)DataobtainedbysolvingEq(22),withθ=(λ,K,C(0))=(0.01,100,10),att=0,100,200,...,1000is
+corruptedwithGaussiannoisewithσ=10.TheMLEsolution(cyan)issuperimposed,y^¼ð0:0106;101:35;12:35Þ.
+(B)-(D)Bivariateprofilesfor(λ,K),(λ,C(0))and(C(0),K),respectively.In(B)-(D)theleft-mostpanelshowsthe
+bivariateprofileuniformlydiscretisedona20×20gridwiththe^‘ ¼‘∗¼(cid:0) D =2contourandtheMLE(pinkdisc)
+p 0:95;2
+superimposed.Theright-mostpanelsin(B)-(D)showC(t)predictions(grey)foreachgridpointcontainedwithinthe
+^‘ ¼‘∗contour,togetherwiththeprofile-wisepredictioninterval(solidred).(E)Comparesapproximateprediction
+p
+intervalsobtainedbycomputingtheunionoftheprofile-wisepredictionintervalswiththe‘exact’(moreprecisely,
+conservative,assumingtheparameterconfidencesethaspropercoverage)predictionintervalsfromthefulllikelihood
+function.Predictions(grey)areconstructedbyconsideringN=104choicesofθandweplotsolutionswith^‘�
+‘∗(cid:0) D =2only.Thesesolutionsdefineagold-standardpredictioninterval(dashedgold)thatwecomparewiththe
+0:95;3
+MLEsolution(cyan)andwiththeapproximatepredictionintervalformedbytheunionofthethreebivariate
+trajectories(red).
+https://doi.org/10.1371/journal.pcbi.1011515.g003
+Again,asforcalculatingtheMLEandtheunivariateprofilelikelihoods,wecalculateall
+bivariateprofilelikelihoodfunctionsusingtheNelder-Meadalgorithm[75].Therearemany
+optionsforhowwecalculatethebivariateprofileandherewesimplyestimateeachbivariate
+profileonauniform20×20meshandsuperimposethe^‘ ¼‘∗ ¼(cid:0) D =2contour(solid
+0:95;2
+redcurve).Ourinitialestimatefortheiterativesolverateachmeshpointistakentobethe
+MLEforsimplicity.Theleft-mostpanelsinFig3B–3Dshowstheuniformmeshesonwhich
+wecomputethe(λ,K),(λ,C(0))and(K,C(0))bivariateprofiles,theassociated^‘ ¼‘∗contour,
+p
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 18/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+andtheMLE(pinkdisc).ForeachmeshpointwithinthecontourwesolveEq(22)andplot
+theresultingfamilyofsolutionsintheright-mostpanelsofFig3B–3Dtoformapairwisefam-
+ilyofpredictionintervals(solidgreycurves).Theshapeofthe^‘ ¼‘∗contoursprovides
+p
+insightintothepairwiserolesoftheparameters.Thebanana-shapedcontourinFig3Csug-
+geststhatλandC(0)arerelatedintermsoftheireffectonthemodelsolution,whichisintui-
+tivelyreasonablesincesmallervaluesofC(0)requirelargervaluesofλforthesolutionofEq
+(22)tomatchthedata.Similarly,therelativelyellipticalshapeofthecontourinFig3Dindi-
+cateslittlerelationbetweenC(0)andKintermsoftheireffectonthemodelsolution,whichis
+alsoreasonablesincethesequantitiesarenotmechanisticallylinkedinthesamewayasC(0)
+andλare.TakingtheunionofthepairwisepredictionintervalsinFig3Eleadstoaprediction
+interval(dashedredcurves)thatprovidesaclosermatchtothepredictionintervalformedby
+workingwiththefulllikelihoodfunction(yellowsolidcurves).Despitethisimprovementover
+theunionofunivariateprofiles,thebananashapedcontourinFig3Cclearlyrequiresafine
+discretisationofthebivariateprofiletoaccuratelyresolvetheshapeoftheboundarywhich
+motivatesasecondmethodofdealingwithpredictionsfrombivariateprofiles.
+Wenowintroduceamoretargetedmeansofusingthebivariateprofilestoconstruct
+approximatepredictionintervalsusingdatainFig4A,whicharethesameobservationsand
+MLEsolutionofEq(22)asinFigs2–3.WeconsiderthesamethreebivariateprofilesasinFig
+3exceptthatforeachbivariateprofilewetargetpointsonthe^‘ ¼‘∗boundaryratherthan
+p
+naivelymeshingthebivariateparameterspace.Considerthe(λ,K)bivariateprofileinFig4B,
+weidentifypointsontheboundaryusingthefollowingsimplealgorithm:
+1. Randomlychooseavalueoftheabscissabysamplingλ*U(λ ,λ ),whereλ and
+min max min
+λ aresuitablelowerandupperbounds(e.g.theseboundscouldbethesamebounds
+max
+usedtocomputetheMLE).
+2. Sampleapairofordinates,K *U(K ,K )andK *U(K ,K ).
+1 min max 2 min max
+3. Repeatsamplingpairsofordinatesuntilapairofpointsondifferentsidesofthethreshold
+h i h i
+isidentified, ^‘ ðl;K jyo Þ(cid:0) ‘∗ � ^‘ ðl;K jyo Þ(cid:0) ‘∗ <0.
+p 1 1:I p 2 1:I
+4. Giventhesetwopoints,usethebisectionalgorithmtoestimateKsuchthat
+^‘ ðl;Kjyo Þ¼‘∗.
+p 1:I
+5. RepeattheprocedureoffixingλandusingthebisectionalgorithmtoestimateKNtimes.
+6. Toobtainareasonablespreadofpointsaroundthecontourwerepeatthisprocedureby
+firstfixingKconstant,andthenusingthebisectionalgorithmtoestimateλafurtherN
+times.Thisprocedureidentifies2Ndiscretepointsonthe^‘ ¼‘∗contour.
+p
+Thisprocedureidentifies2Ndiscretepointsonthe^‘ ¼‘∗contour.Whiletherearemany
+p
+otherapproachestoestimateandvisualisethebivariateprofilelikelihood,wefindthis
+approachisbothstraightforwardtoimplementandcomputationallyrobust.
+ResultsinFig4B–4Dshowshowourmethodidentifiespointsalongtheboundaryofthe
+bivariateprofile(bluediscs),andforeachboundarypointidentifiedwesolveEq(22)togivea
+familyofpairwisepredictions,asshown(greysolidcurves).Takingtheunionofthesepairwise
+profilesgivesapredictionintervalinFig4E(dashedredcurves)thatcomparesextremelywell
+withthepredictionintervalestimatedfromthefulllikelihoodfunction(yellowsolidcurves).
+Therefore,thisboundarytracingmethodoutperformstheresultsinFigs2and3andsowe
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 19/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+Fig4. (A)DataobtainedbysolvingEq(22),withθ=(λ,K,C(0))=(0.01,100,10),att=0,100,200,...,1000is
+corruptedwithGaussiannoisewithσ=10.TheMLEsolution(cyan)issuperimposed,y^¼ð0:0106;101:35;12:35Þ.
+(b)-(d)Bivariateprofilesfor(λ,K),(λ,C(0))and(C(0),K),respectively.In(B)-(D)theleft-mostpanelshows200
+pointsalongthe^‘ ¼‘∗¼(cid:0) D =2contours(bluediscs)superimposedwiththeMLE(pinkdisc).Theright-most
+p 0:95;2
+panelsshows200C(t)predictions(grey)thatareassociatedwiththe200pointsalongthe^‘ ¼‘∗boundary,together
+p
+withtheprofile-wisepredictioninterval(solidred).(E)Comparesapproximatepredictionintervalsobtainedby
+computingtheunionoftheprofile-wisepredictionintervalswiththepredictionintervalsfromthefulllikelihood
+function.Predictions(grey)areconstructedbyconsideringN=104choicesofθandweplotsolutionswith
+^‘�‘∗(cid:0) D =2only.Thesesolutionsdefineagold-standardpredictioninterval(dashedgold)thatwecomparewith
+0:95;3
+theMLEsolution(cyan)andwiththeapproximatepredictionintervalformedbytheunionofthethreebivariate
+trajectories(red).
+https://doi.org/10.1371/journal.pcbi.1011515.g004
+nowfocusonthisapproachfortheremainderofthiswork.Wecaution,however,thatthis
+methodassumesthattheextremepointsoftheparameterconfidencesetdeterminethe
+extremepointsoftheprediction(trajectory)confidenceset.
+Casestudy2:Lotka-Volterramodelofecologicalcompetitionwith
+Gaussiannoise
+WenowapplythesametechniquestotheubiquitousLotka-Volterramodelofecologicalcom-
+petition[69],whichdescribestheinteractionsbetweenpreyspeciesa(t)withpredatorspecies
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 20/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+b(t).Thismodelcanbewritteninnon-dimensionalformas
+daðtÞ
+¼aaðtÞ(cid:0) aðtÞbðtÞ; ð25Þ
+dt
+dbðtÞ
+¼baðtÞbðtÞ(cid:0) bðtÞ; ð26Þ
+dt
+sothatwehaveθ=(α,β,a(0),b(0)).Inthisexampleweassumethatourobservationsconsist
+ofatimeseriesofbothspecies,i.e.yo ¼ðao;boÞ,meaningthatateachdiscretetimepointwe
+i i i
+haveanobservationofboththepreyandpredatorspecies.Further,weassumethat,forall
+parametersets,theobservationsofboththepredatorandpreyarenormallydistributedabout
+thesolutionz(t;θ)=(a(t;θ),b(t;θ))ofEqs(25)and(26)withacommonpre-specifiedcon-
+stantvariance,yo; y�NðzðyÞ;s2IÞ.HereIisa2×2identitymatrixandz(θ)=z(t;θ)=
+i i i i
+(a(t ;θ),b(t;θ)).Forthiscasestudy,weconsiderthesolutionofEqs(25)and(26)ontheinter-
+i i
+val0�t�10,with21equally-spacedobservationsatt =(i−1)/2fori=1,2,3,...21.To
+i
+makeadistinctionbetweenestimationandpredictionweusethefirst15timepoints(i.e.
+t�7)forparameterestimation,whereaswemakepredictionsovertimewholetimeinterval
+(i.e.t�10).
+ResultsinFig5Ashowyo ¼ðao;boÞandtheassociatedMLEsolution,againnotingthatthe
+i i i
+totaltimeseriesconsistsof21observationsofeachspecies,buthereweonlyusethefirst15
+pointsinthetimeseriesforparameterestimation.InbothFig5Aand5Bweshowavertical
+dashedlineatt=7tomakeitclearthatdatafort�7areusedformodelinference,whereas
+predictionsaremadeoverthewholetimeinterval,t�10.
+ResultsinFig5B–5Gshowasequenceofbivariateprofilesandtheassociatedprofile-wise
+predictionintervals.Theleft-mostpanelineachoftheseplotsshowtheMLE(pinkdiscs)and
+100pointsalongthe^‘ ¼‘∗boundaryidentifiedusingthemethodoutlinedfortheresultsin
+p
+Fig4(bluediscs).Themiddle-andright-mostpanelsinFig5B–5GshowsolutionsofEqs(25)
+and(26)associatedwiththe100pointsidentifiedinthebivariateprofilesalongwiththepair-
+wisepredictioninterval(greysolidcurves).Asforthepreviouscasestudy,theshapeofthe
+^‘ ¼‘∗boundaryidentifiespotentialrelationshipsbetweenthepairsofparametersintermsof
+p
+theireffectsonmodeltrajectories,andtheprofile-wisepredictionintervalsforeachparameter
+pairprovideinsightinthehowuncertaintyintheseparameterestimatestranslatesintouncer-
+taintyinthesolutionofthemathematicalmodels(redsolidcurves).ResultsinFig5Hcom-
+paresthepredictionintervalformedbytakingtheunionoftheprofile-wisepredictionsets
+(dashedredcurves)withthepredictionintervaltakenfromworkingwiththefulllikelihood
+function(solidyellowcurves).Aswiththesimplerlogisticmodel,weseethattheunionof
+pairwiseprofilesprovidesarelativelyaccuratealternativetoworkingwiththefulllikelihood
+function.
+Casestudy3:LogisticgrowthwithPoissonnoise
+Herewereturntothedimensionallogisticgrowthmodel,Eq(22)withθ=(λ,K,C(0)),except
+thatweworkwithanon-normalPoissonnoisemodelbyassumingthat
+yo; y�PoisðCðyÞÞ; ð27Þ
+i i
+whichisoftenusedtomodelnon-negativequantities,suchaspopulationdensitiesinecologi-
+calmodelling[77–80].Despitethedifferenceintheobservationmodel,theapproximatecali-
+brationcriterionforthelikelihoodfunctionforthePoissonnoisemodelisthesameasbefore
+[28].TheresultsinFig6AshowdataandtheMLEsolutionofEq(22).Comparingthedatain
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 21/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+Fig5. (A)DataobtainedbysolvingEqs(25)and(26),withθ=(α,β,x(0),y(0))=(0.9,1.1,0.8,0.3),att=0,0.5,1.0,...,10
+iscorruptedwithGaussiannoisewithσ=0.2.TheMLEsolution(solidcurves)issuperimposed,
+y^¼ð0:983;1:131;0:816;0:335Þ.(B)-(G)Bivariateprofilesfor(α,β),(α,x(0)),(α,y(0)),(β,x(0)),(β,y(0))and(x(0),y(0)),
+respectively.In(B)-(G)theleft-mostpanelshows100pointsalongthe^‘ ¼‘∗¼(cid:0) D =2contour(bluediscs)andthe
+p 0:95;2
+MLE(pinkdisc).Themiddle-andright-mostpanelsshow100predictionsofa(t)andb(t),respectively,associatedwiththe
+100pointsalongthe^‘ ¼‘∗contour,togetherwiththeprofile-wisepredictioninterval(solidred).(H)Compares
+p
+approximatepredictionintervalsobtainedbycomputingtheunionoftheprofile-wisepredictionintervalswiththe
+predictionintervalsfromthefulllikelihoodfunction.Predictions(grey)areconstructedbyconsideringN=104choicesof
+θandweplotsolutionswith^‘�‘∗(cid:0) D =2only.Thesesolutionsdefineagold-standardpredictioninterval(dashed
+0:95;4
+gold)thatwecomparewiththeMLEsolution(cyan)andwiththeapproximatepredictionintervalformedbytheunionof
+thethreebivariatetrajectories(red).
+https://doi.org/10.1371/journal.pcbi.1011515.g005
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 22/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+Fig6. (A)DataobtainedbysolvingEq(22),withθ=(λ,K,C(0))=(0.01,100,10),att=0,100,200,...,1000is
+corruptedwithPoissonnoise.TheMLEsolution(cyan)issuperimposed,y^¼ð0:00854;101:85;12:313Þ.(B)
+Univariateprofilesforλ,KandC(0),respectively.EachprofileissuperimposedwiththeMLE(verticalgreen)andthe
+95%threshold^‘ ¼‘∗¼(cid:0) D =2isshown(horizontalorange).Pointsofintersectionofeachprofileandthe
+p 0:95;1
+thresholddefineasymptoticconfidenceintervals:l^¼0:00854½0:00651;0:0110�;K^ ¼101:85½93:29;111:62�;and,
+Cð^0Þ¼12:313½8:024;18:01�.(C)-(E)C(t)predictionsassociatedwiththeλ,KandC(0)univariateprofilesin(B),
+respectively.IneachcaseweuniformlydiscretisetheinterestparameterusingN=100pointsalongthe95%
+confidenceintervalidentifiedin(B),andsolvethemodelforwardwithθ=(ψ,ω)andplotthefamilyofsolutions
+(grey),superimposingtheMLE(cyan),andweidentifythepredictionintervaldefinedbythesesolutions(solidred).
+(F)Comparesapproximatepredictionintervalsobtainedbycomputingtheunionofthethreeunivariateprofileswith
+thepredictionintervalscomputedfromthefulllikelihood.Trajectories(grey)areconstructedbyconsideringN=104
+choicesofθandweplotsolutionswithℓ�ℓ*=−Δ
+0.95,3
+/2only.Thesesolutionsdefineapredictioninterval(dashed
+gold)thatwecomparewiththeMLEsolution(cyan)andwiththeapproximatepredictionintervalformedbytaking
+theunionofthethreeunivariateintervals(red).
+https://doi.org/10.1371/journal.pcbi.1011515.g006
+Figs2Aand6AweseethatwiththePoissonnoisemodelwehavelargervariabilityasC(t)
+increases,whereaswiththeGaussiannoisemodelwehaveapproximatelyconstantvariability
+overtime.Workingwiththenon-Gaussiannoisemodelmeansthatthevariabilityvanishesas
+C(t)!0+whichavoidsthepossibilityofnegativepopulationdensities.ResultsinFig6Bshow
+theassociatedunivariateprofiles(solidbluecurves)whereweseethateachprofileiswell-
+formedaboutasinglepeak.UsingthesameprocedureasinFig2,wegeneratetheprofile-wise
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 23/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+predictionsetsshowninFig6C–6E,whereweseethatwehavethesamequalitativetrendsin
+termsofhowvariabilityineachparameterimpactsthepredictionintervalforC(t).Takingthe
+unionoftheprofile-wisepredictionsetsleadstothepredictionsetinFig6F(dashedred
+curves),which,whencomparedtothepredictionintervalobtainedusingthefulllikelihood
+(solidyellowcurves),leadstoanapproximationofagold-standardpredictionintervalthat
+underestimatestheuncertaintyandmotivatesusagaintoconsiderworkingwiththepairwise
+bivariateprofiles.
+ResultsinFig7aredirectlyanalogoustothoseinFig3exceptthathereweworkwiththe
+Poissonnoisemodel.Resultsintheleft-mostpanelsinFig7B–7Dshow200pointsonthe
+Fig7. (A)DataobtainedbysolvingEq(22),withθ=(λ,K,C(0))=(0.01,100,10),att=0,100,200,...,1000is
+corruptedwithPoissonnoise.TheMLEsolution(cyan)issuperimposed,y^¼ð0:00854;101:85;12:313Þ.(B)-(D)
+Bivariateprofilesfor(λ,K),(λ,C(0))and(C(0),K),respectively.Theleft-mostpanelin(B)-(D)shows200pointsalong
+the^‘ ¼‘∗¼(cid:0) D =2contour(bluediscs)andtheMLE(pinkdisc).Theright-mostpanelin(B)-(D)shows200C(t)
+p 0:95;2
+predictionsassociatedwiththepointsalongthe^‘ ¼‘∗¼(cid:0) D =2contourthatdefineapredictioninterval(solid
+p 0:95;2
+red).(E)Comparesapproximatepredictionintervalsobtainedbycomputingtheunionofthethreebivariateprofiles
+withtheexactpredictionintervalcomputedfromthefulllikelihood.Trajectories(grey)areconstructedbyconsidering
+N=104choicesofθandweplotsolutionswith^‘�‘∗¼(cid:0) D =2only.Thesesolutionsdefineanexactprediction
+0:95;3
+interval(dashedgold)thatwecomparewiththeMLEsolution(cyan)andwiththeapproximatepredictioninterval
+formedbytakingtheunionofthethreeunivariateintervals(red).
+https://doi.org/10.1371/journal.pcbi.1011515.g007
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 24/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+^‘ ¼‘∗boundariesidentifiedasinthepreviouscasestudies(bluediscs).Aswesawwiththe
+p
+Gaussiannoisemodelpreviously,theshapeoftheidentifiedboundariesidentifiesrelation-
+shipsbetweenpairsofparametersintermsoftheireffectsonthemodelsolution.Theright-
+mostpanelsinFig7B–7DshowsthesolutionofEq(22)correspondingtothepointsalongthe
+ℓ=ℓ*boundaries(greysolidcurves).AsfortheresultswiththeGaussiannoisemodelinFig3,
+theunionoftheprofile-wisepredictionsinFig7E(dashedredcurves)comparesverywell
+withthepredictionintervalobtainedusingthefulllikelihoodfunction(yellowsolidcurves).
+WhilethiscasestudyfocusesonaPoissonnoisemodelinthecontextofecologicalpopula-
+tiondynamics[77–80],otherkindsofnon-Gaussiannoisemodelscanalsobeaccommodated
+withintheworkflow[70,81]
+Discussion
+Thisworkoutlinesalikelihood-basedworkflow,calledProfile-WiseAnalysis,foridentifiabil-
+ityanalysis,estimation,andpredictionformechanisticmathematicalmodels.Threecasestud-
+iesarepresentedtomakeourtheoreticaldevelopmentsaspracticalaspossible:(i)asingle
+nonlinearODEmechanisticmodelwithaGaussiannoisemodel;(ii)asystemofcouplednon-
+linearODEswithaGaussiannoisemodel;and(iii)asinglenonlinearODEmechanisticmodel
+withnon-Gaussiannoise.
+Whileourworkflowcombinesparameteridentifiability,parameterestimation,andmodel
+prediction,weintentionallyfocusmuchofthetheoreticaldevelopmentandourcasestudies
+onlinkingparameterestimatestodatadistributionparametersrepresentingmodelpredic-
+tions.Wechoosethisemphasisaspredictionquestionsoftenreceivelessattentioninthelikeli-
+hood-basedsettingthanquestionsaboutparameterestimationandidentifiability.
+Furthermore,linkingparameterestimationbacktopredictionnaturallycompletestheanalysis
+cycleandprovidestheopportunityforiterativemodelbuilding,testingandrefining.Ourpri-
+marypredictivequantityofinteresthereisthemodeltrajectory,intendedtorepresentthedata
+mean.Forcompleteness,wealsosketchamethodforpredictingdatarealisationsthatleverages
+ourabilitytoformandpropagateconfidencesetsforbothmechanisticmodelanddatadistri-
+butionparameters.However,theproperevaluationandcomparisonofsuchmethodsforpre-
+dictingrealisationsratherthanmodeltrajectoriesremainforfuturework.
+Acentralcomponentofourworkflowistheuseofprofilelikelihoodtoconstructprofile-
+wisepredictionintervalsthatpropagateconfidencesetsformodelparametersforwardtodata
+distributionparametersinawaythatexplicitlyisolateshowdifferentparametercombinations
+affectpredictions[23,24].Wedemonstratethisimportantstepusingvarioustypesofapproxi-
+mation.First,weconsiderunivariateprofilelikelihoodfunctionsandexplicitlypropagate
+parametersetsforwardtoshowhowindividualparametersaffectmodeltrajectories[23,24].
+Usingindividualprofilesisinsightfulbecauseitallowsustoexplorehowparticularparame-
+ters,describingdifferentmechanismsinherentinthemathematicalmodels,affectsvarious
+aspectsofthemodelpredictions.Takingtheunionofthesingle-parameterprofile-wisepredic-
+tionintervalsalsoallowsustoconstructanapproximateoverallpredictionintervalforthe
+modeltrajectorythatincorporatestheeffectsofeachparameter.However,wefindthatsuch
+intervalsaretypicallynarrowerthanthepredictionintervalsobtainedbyworkingwiththefull
+likelihood,leadingtopotentialunder-coverageandunderestimationofuncertainties.This
+leadsustoconsiderworkingwithbivariateprofilesratherthanunivariateprofiles,bothfor
+estimationandfortakingtheunionofbivariateprofile-wisepredictionintervals.Byworking
+withbivariateprofilelikelihoodfunctions,weexplicitlyseehowpairsofparametersjointly
+affectpredictions,offeringinsightintosynergisticeffects.Furthermore,takingtheunionof
+thesetwo-dimensionalprofile-wisepredictionintervalsleadstocombinedpredictionintervals
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 25/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+thatcompareverywellwithresultsobtainedbyworkingwiththefulllikelihoodfunction.We
+considerbothgrid-basedandboundary-basedmethodsofcomputation,findingthatthelatter
+doesabetterjobofcapturingnon-ellipticalprofilelikelihoodfunctions.
+Workingwithinan‘ODE+noise’frameworkhereisnaturalforthepurposesofpresenting
+anddemonstratingtheworkflowsincethisisaverycommonsituationinpractice.However,
+ourframeworkcanbeappliedtoothersituations.Morebroadly,theworkflowcanalsoapply
+tootherdifferentialequation-basedmechanisticmodels,suchaspartialdifferentialequation-
+basedmodels[13],stochasticdifferentialequation-basedmodels[65],aswellassimulation-
+basedmodels[35,36,42,82,83].Regardlessoftheformofthemechanisticmodel,thecritical
+requirementofourframeworkisthatwehaveaccesstoalikelihoodfunction.Inthecaseofa
+simulation-basedstochasticmodel,weassumeanauxiliarylikelihoodfunction[32],also
+knownasasyntheticorsurrogatelikelihood[33,34],isavailable.Forexample,ourrecent
+work[36]consideredarandomwalksimulation-basedmodelofdiffusiveheattransferacross
+layeredheterogeneousmaterials,andwegenerateddataintermsofbreakthrough-typetime
+seriestomimicexperimentsinvolvingheattransferacrosslayeredskin.Foridentifiability
+analysisandinference,wemadeuseofanapproximatelikelihoodfunctionbasedonmoment
+matching,writtenintermsofaGammadistribution,andshowedthatthisledtoaccurate
+inferenceatafractionofthecomputationalcostofworkingdirectlywiththestochasticran-
+domwalksimulations.Similarly,werecentlydemonstratedhowtoapproximatestochastic
+individual-basedmodelsusingmodelsoftheform‘ODE+noise’byappropriatelycorrecting
+thenoisemodelusingsurrogatemodellingthroughcoarsegraining[35].Therefore,simula-
+tion-basedmechanisticmodelapproachesfallnaturallywithinourworkflowwhenasynthetic
+orsurrogatelikelihoodfunctioncanbeconstructed.However,additionalinvestigationinto
+theaccuracyofsuchapproximationsisneeded,e.g.,asinotherworkonMonteCarloprofile
+likelihoodmethods[42].Inthisworkwedeliberatelyfocusedthefirsttwocasestudiesonsitu-
+ationsinvolvingpre-specifiedGaussiannoisewithconstantvariancesincethisisverycom-
+moninpractice[13,71].Othernoisemodelscanbeaccommodatedwithintheworkflowsuch
+asworkingwithaGaussiannoisemodelwithunknownconstantvariance[24],apre-specified
+Gaussiannoisemodelwithvariablevariance[84],ornon-Gaussiannoisemodelsasweillus-
+tratewiththethirdcasestudy.
+Conclusionsandfuturedirections
+Animportantfeatureofourworkhereisthatallthreecasestudiesinvolvepracticallyidentifi-
+ablemodels,andwehaveyettodirectlyaddressthequestionofapplyingourcompletework-
+flowtoproblemsthatarestructurallyunidentifiable[45,85,86].Commonmotivationsfor
+assessingstructuralidentifiabilityofmechanisticmodelsare:tousethisasascreeningtool
+beforemoreexpensiveestimationisattempted[13,49],andtosimplifystructurallyunidentifi-
+ablemodelstostructurallyidentifiablemodelstoobtainmoremechanisticinsight[87,88].
+Whileprofilelikelihood,asusedinourpresentworkflow,isestablishedasavaluabletoolfor
+initialparameteridentifiabilityanalysiscapableofdetectingnon-identifiablemodels[45,49,
+56],wehavenotexplicitlyconsideredtheconsequencesofstructuralnon-identifiabilityfor
+predictionsandmodelsimplification.However,wearealsointerestedinsuchscenarios,and
+weleavetheseforfutureconsiderationwhereitislikelythatwewouldneedtouseadifferent
+numericaloptimizationapproach,suchasusingglobalsearchalgorithmsinsteadoflocalstrat-
+egies.Anotherpointofinterestforfutureexplorationistoexaminedifferentoptionsforcon-
+structingtheprofile-wisepredictions.Inthisworkwetakeaverystraightforwardapproachof
+usingauniformmeshandidentifyingtheboundaryusingasimplebisectionalgorithm.Other
+optionsforsamplingtheparameterspace(e.g.randomsamplesorLatinHypercube-based
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 26/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+samples)ortracingtheboundary(e.g.gradient-basedmethodsusingautomaticdifferentiation
+andcontinuationmethods)areavailable,andadetailedcomparisonofdifferentmethodolo-
+gieswouldbeinsightful.Inthisworkwehavebeencarefultocomparepredictionintervalsfor
+ourapproximatemethodwithpredictionintervalsobtainedbyworkingwiththefull-likeli-
+hood,asthefulllikelihoodisagoldstandardlikelihood-basedapproach.Itwouldalsobeuse-
+fultodirectlycomparethenewapproximatemethodwithotherestablishedapproximate
+frequentistmethods,e.g.asreviewedin[15],aswellasworkingwithestablished,morecompli-
+catedbenchmarkproblemsfromthesystemsbiologyliterature,e.g.asreviewedin[89].How-
+ever,inthisfirstpresentationofourPWAapproachwehaverestrictedourattentionto
+relativelysimple,yetwidelyunderstoodCasestudyproblemsofbroadinterestacrossthe
+mathematicalbiologyandmathematicalecologyliteraturetoemphasisethegeneralnatureof
+ourapproach.
+Acknowledgments
+WethankCoreyYanofsky,DominicEdelmann,andThomasLumleyforusefulconversations
+aboutconfidenceintervalsandsimultaneousinference.
+AuthorContributions
+Conceptualization:MatthewJ.Simpson,OliverJ.Maclaren.
+Formalanalysis:MatthewJ.Simpson,OliverJ.Maclaren.
+Fundingacquisition:MatthewJ.Simpson.
+Investigation:MatthewJ.Simpson,OliverJ.Maclaren.
+Methodology:MatthewJ.Simpson,OliverJ.Maclaren.
+Software:MatthewJ.Simpson.
+Writing–originaldraft:MatthewJ.Simpson,OliverJ.Maclaren.
+Writing–review&editing:MatthewJ.Simpson,OliverJ.Maclaren.
+References
+1. ChatzilenaA,vanLeeuwenE,RatmannO,BaguelinM,DemirisN.(2019).Contemporarystatistical
+inferenceforinfectiousdiseasemodelsusingStan.Epidemics, 29,100367.https://doi.org/10.1016/j.
+epidem.2019.100367PMID:31591003
+2. GabryJ,SimpsonD,VehtariA,BetancourtM,GelmanA.2019.VisualizationinBayesianworkflow.
+JournaloftheRoyalStatisticalSociety:SeriesA(StatisticsinSociety), 182(2).
+3. GelmanA.2004.Exploratorydataanalysisforcomplexmodels.JournalofComputationalandGraphi-
+calStatistics. 13,755–779.https://doi.org/10.1198/106186004X11435
+4. GelmanA,CarlinJB,SternHS,DunsonDB,VehtariA,RubinDB.2013.Bayesiandataanalysis, third
+edition. Taylor&Francis.
+5. GelmanA,VehtariA,SimpsonD,MargossianCC,CarpenterB,YaoY,KennedyL,GabryJ,Bu¨rkner
+PC,Modra´kM.2020.Bayesianworkflow.arXivpreprint.(arxiv.org/abs/2011.01808).
+6. GrinsztajnL,SemenovaE,MargossianCC,RiouJ.2021.Bayesianworkflowfordiseasetransmission
+modelinginStan.Statisticsinmedicine, 40(27),6209–6234.https://doi.org/10.1002/sim.9164PMID:
+34494686
+7. SunnåkerM,BusettoAG,NumminenE,CoranderJ,FollM,DessimozC.2013.ApproximateBayesian
+Computation.PLOSComputationalBiology. 9:e1002803.https://doi.org/10.1371/journal.pcbi.
+1002803PMID:23341757
+8. WassermanL.2004.Allofstatistics:aconcisecourseinstatisticalinference. Springer.
+9. CoxDR.2006.Principlesofstatisticalinference. CambridgeUniversityPress.
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 27/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+10. NeymanJ1977.Frequentistprobabilityandfrequentiststatistics.Synthese,97–131.
+11. BernardoJM,SmithAF.2009.Bayesiantheory(Vol.405). JohnWiley&Sons.
+12. MacKayDJ2003.Informationtheory,inferenceandlearningalgorithms. Cambridgeuniversitypress.
+13. SimpsonMJ,BakerRE,VittadelloST,MaclarenOJ.2020.Parameteridentifiabilityanalysisforspatio-
+temporalmodelsofcellinvasion.JournaloftheRoyalSocietyInterface. 17,20200055.https://doi.org/
+10.1098/rsif.2020.0055PMID:32126193
+14. HinkleyD.1979.Predictivelikelihood.TheAnnalsofStatistics, 7(4),718–728.https://doi.org/10.1214/
+aos/1176344723
+15. VillaverdeAF,Raimu´ndezE,HasenauerJ,BangaJR.2022.Assessmentofpredictionuncertainty
+quantificationmethodsinsystemsbiology.IEEE/ACMTransactionsonComputationalBiologyandBio-
+informatics.Earlyview.
+16. GutenkunstRN,CaseyFP,WaterfallJJ,MyersCR,SethnaJP.(2007).Extractingfalsifiablepredictions
+fromsloppymodels.AnnalsoftheNewYorkAcademyofSciences, 1115(1),203–211.https://doi.org/
+10.1196/annals.1407.003PMID:17925353
+17. HassH,KreutzC,TimmerJ,KaschekD.2016.Fastintegration-basedpredictionbandsforordinarydif-
+ferentialequationmodels.Bioinformatics. 32,1204–1210.https://doi.org/10.1093/bioinformatics/
+btv743PMID:26685309
+18. KreutzC,RaueA,KaschekD,TimmerJ.2013.Profilelikelihoodinsystemsbiology.TheFEBSJournal.
+280,2564–2571.https://doi.org/10.1111/febs.12276PMID:23581573
+19. KreutzC,RaueA,TimmerJ.2013.Likelihoodbasedobservabilityanalysisandconfidenceintervalsfor
+predictionsofdynamicsmodels.BMCSystemsBiology. 6,120.https://doi.org/10.1186/1752-0509-6-
+120
+20. VillaverdeAF,BongardS,MauchK,Mu¨llerD,Balsa-CantoE,chmidJ,BangaJR.2015.Aconsensus
+approachforestimatingthepredictiveaccuracyofdynamicmodelsinbiology.ComputerMethods
+andProgramsinBiomedicine. 119,17–28.https://doi.org/10.1016/j.cmpb.2015.02.001PMID:
+25716416
+21. OliverD,HeN,ReynoldsAC(1996)Conditioningpermeabilityfieldstopressuredata.InProc.5thEur.
+Conf.MathematicsofOilRecovery,Sept.
+22. WuD,Petousis-HarrisH,PaynterJ,SureshV,MaclarenOJ.2023.Likelihood-basedestimationand
+predictionforameaslesoutbreakinSamoa.InfectiousDiseaseModelling. 8,212–227.https://doi.org/
+10.1016/j.idm.2023.01.007PMID:36824221
+23. MurphyRJ,MaclarenOJ,CalabreseAR,ThomasPB,WarneDJ,WilliamsED,SimpsonMJ.2022.
+Computationallyefficientframeworkfordiagnosing,understanding,andpredictingbiphasicpopulation
+growth.JournaloftheRoyalSocietyInterface. 19,20220560.https://doi.org/10.1098/rsif.2022.0560
+PMID:36475389
+24. SimpsonMJ,WalkerSA,StuderusEN,McCueSW,MurphyRJ,MaclarenOJ.2023.Profilelikelihood-
+basedparameterandpredictiveintervalanalysisguidesmodelchoiceforecologicalpopulationdynam-
+ics.MathematicalBiosciences. 355,108950.https://doi.org/10.1016/j.mbs.2022.108950PMID:
+36463960
+25. JuulJL,GræsbøllK,ChristiansenLE,LehmannS.2021.Fixed-timedescriptivestatisticsunderesti-
+mateextremesofepidemiccurveensembles.NaturePhysics. 17,5–8.https://doi.org/10.1038/
+s41567-020-01121-y
+26. MaclarenOJ,NicholsonR.2019.Whatcanbeestimated?Identifiability,estimability,causalinference
+andill-posedinverseproblems.arXiv.https://arxiv.org/abs/1904.02826.
+27. Maclaren,OJ,Nicholson,R.2021.Models,identifiability,andestimabilityincausalinference.In38th
+InternationalConferenceonMachineLearning.WorkshopontheNeglectedAssumptionsinCausal
+Inference.ICML.
+28. PawitanY.2001.Inalllikelihood:statisticalmodellingandinferenceusinglikelihood. OxfordUniversity
+Press.
+29. SprottDA.2008.Statisticalinferenceinscience. SpringerScience&BusinessMedia.
+30. CranmerK,BrehmerJ,LouppeG.2020.Thefrontierofsimulation-basedinference.Proceedingsofthe
+NationalAcademyofSciences, 117(48),30055–30062.https://doi.org/10.1073/pnas.1912789117
+PMID:32471948
+31. DigglePJ.,GrattonR.J.1984.MonteCarlomethodsofinferenceforimplicitstatisticalmodels.Journal
+oftheRoyalStatisticalSociety:SeriesB(Methodological), 46(2),193–212.
+32. DrovandiCC,PettittAN,LeeA.2015.Bayesianindirectinferenceusingaparametricauxiliarymodel.
+StatisticalScience, 30(1),72–95.https://doi.org/10.1214/14-STS498
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 28/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+33. FasioloM,PyaN,WoodSN.2016.Acomparisonofinferentialmethodsforhighlynonlinearstatespace
+modelsinecologyandepidemiology.StatisticalScience,96–118.(www.jstor.org/stable/24780835).
+34. WoodSN.2010.Statisticalinferencefornoisynonlinearecologicaldynamicsystems.Nature. 466,
+1102–1104.https://doi.org/10.1038/nature09319PMID:20703226
+35. SimpsonMJ,BakerRE,BuenzliPR,NicholsonR,MaclarenOJ.2022.Reliableandefficientparameter
+estimationusingapproximatecontinuumlimitdescriptionsofstochasticmodels.JournalofTheoretical
+Biology. 549,111201.https://doi.org/10.1016/j.jtbi.2022.111201PMID:35752285
+36. SimpsonMJ,BrowningAP,DrovandiC,CarrEJ,MaclarenOJ,BakerRE.2021.Profilelikelihoodanaly-
+sisforastochasticmodelofdiffusioninheterogeneousmedia.ProceedingsoftheRoyalSocietyA:
+Mathematical,PhysicalandEngineeringSciences. 477,20210214.https://doi.org/10.1098/rspa.2021.
+0214PMID:34248392
+37. HegglandK,FrigessiA.2004.Estimatingfunctionsinindirectinference.JournaloftheRoyalStatistical
+Society:SeriesB(StatisticalMethodology), 66(2),447–462.(www.jstor.org/stable/3647536).https://
+doi.org/10.1111/j.1369-7412.2003.05341.x
+38. GourierouxC,MonfortA,RenaultE.1993.Indirectinference.JournalofAppliedEconometrics. 8,
+S85–S118.(www.jstor.org/stable/2285076).https://doi.org/10.1002/jae.3950080507
+39. SimpsonMJ,BrowningAP,WarneDJ,MaclarenOJ,BakerRE.2022.Parameteridentifiabilityand
+modelselectionforsigmoidpopulationgrowthmodels.JournalofTheoreticalBiology. 535,110998.
+https://doi.org/10.1016/j.jtbi.2021.110998PMID:34973274
+40. OngVMH,NottDJ,TranMN,SissonSA,DrovandiCC.2018.Likelihood-freeinferenceinhighdimen-
+sionswithsyntheticlikelihood.ComputationalStatistics&DataAnalysis, 128.271–291.https://doi.org/
+10.1016/j.csda.2018.07.008
+41. PriceLF,DrovandiCC,LeeA,NottDJ(2018).Bayesiansyntheticlikelihood.JournalofComputational
+andGraphicalStatistics. 27,1–11.https://doi.org/10.1080/10618600.2017.1302882
+42. IonidesEL,BretoC,ParkJ,SmithRA,KingAA.2017.MonteCarloprofileconfidenceintervalsfor
+dynamicsystems.JournalofTheRoyalSocietyInterface, 14(132),20170126.https://doi.org/10.1098/
+rsif.2017.0126PMID:28679663
+43. PaceL,SalvanA.1997.PrinciplesofStatisticalInferencefromaNeo-FisherianPerspective.In:
+AdvancedSeriesonStatisticalScienceandAppliedProbability,vol. 4. WorldScientific, Singapore.
+44. CampbellDA,ChkrebtiiO.2013.Maximumprofilelikelihoodestimationofdifferentialequationparame-
+tersthroughmodel-basedsmoothingstateestimate.MathematicalBiosciences. 246,283–292.https://
+doi.org/10.1016/j.mbs.2013.03.011PMID:23579098
+45. ChişO,VillaverdeAF,BangaJR,Balsa-CantoE.2016.Ontherelationshipbetweensloppinessand
+identifiability.MathematicalBiosciences. 282,147–161.https://doi.org/10.1016/j.mbs.2016.10.009
+PMID:27789352
+46. EisenbergMC,HayashiMAL.2014.Determiningidentifiableparametercombinationsusingsubsetpro-
+filing.MathematicalBiosciences. 256,115–126.https://doi.org/10.1016/j.mbs.2014.08.008PMID:
+25173434
+47. ColeD.2020.Parameterredundancyandidentifiability. CRCPress.
+48. RaueA,KreutzC,MaiwaldT,BachmannJ,SchillingM,Klingmu¨llerU,TimmerJ.2009.Structural
+andpracticalidentifiabilityanalysisofpartiallyobserveddynamicalmodelsbyexploitingtheprofile
+likelihood.Bioinformatics. 25,1923–1929.https://doi.org/10.1093/bioinformatics/btp358PMID:
+19505944
+49. RaueA,KreutzC,TheisFJ,TimmerJ.2013.JoiningforcesofBayesianandfrequentistmethodology:a
+studyforinferenceinthepresenceofnon-identifiability.PhilosophicalTransactionsoftheRoyalSociety
+A:Mathematical,PhysicalandEngineeringSciences. 371,20110544.https://doi.org/10.1098/rsta.
+2011.0544PMID:23277602
+50. RaueA,KarlssonJ,SaccomaniMP,JirstrandM,TimmerJ.2014.Comparisonofapproachesfor
+parameteridentifiabilityanalysisofbiologicalsystems.Bioinformatics. 30,1440–1448.https://doi.org/
+10.1093/bioinformatics/btu006PMID:24463185
+51. WielandF-G,HauberAL,RosenblattM,To¨nsingC,TimmerJ.2021.Onstructuralandpracticaliden-
+tifiability.CurrentOpinioninSystemsBiology. 25,60–69.https://doi.org/10.1016/j.coisb.2021.03.
+005
+52. MurphyRJ,GunasinghG,HaassNK,SimpsonMJ.2023.Growthandadaptationmechanismsof
+tumourspheroidswithtime-dependentoxygenavailability.PLOSComputationalBiology. 19,
+e1010833.https://doi.org/10.1371/journal.pcbi.1010833PMID:36634128
+53. BrowningAP,DrovandiC,TurnerIW,JennerAL,SimpsonMJ(2022)Efficientinferenceandidentifiabil-
+ityanalysisfordifferentialequationmodelswithrandomparameters.PLOSComputationalBiology. 18:
+e1010734.https://doi.org/10.1371/journal.pcbi.1010734PMID:36441811
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 29/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+54. SiekmannI,SneydJ,CrampinEJ.2012.MCMCcandetectnonidentifiablemodels.BiophysicalJour-
+nal. 103,2275–2286.https://doi.org/10.1016/j.bpj.2012.10.024PMID:23283226
+55. SiekmannI,FackrellM,CrampinEJ,TaylorP.2016.Modellingmodalgatingofionchannelswithhierar-
+chicalMarkovmodels.ProceedingsoftheRoyalSocietyA:Mathematical,PhysicalandEngineering
+Sciences. 472,20160122.https://doi.org/10.1098/rspa.2016.0122PMID:27616917
+56. Fro¨hlichF,TheisFJ,HasenauerJ.2014.Uncertaintyanalysisfornon-identifiabledynamicalsystems:
+Profilelikelihoods,bootstrappingandmore.InternationalConferenceonComputationalMethodsin
+SystemsBiology.61–72.Springer.
+57. LitwinT,TimmerJ,KClemens.2022.Optimalexperimentaldesignbasedontwo–dimensionallikeli-
+hoodprofiles.FrontiersinMolecularBiosciences. 9,800856.https://doi.org/10.3389/fmolb.2022.
+800856PMID:35281278
+58. EdwardsAWF.1969.Statisticalmethodsinscientificinference,Nature 222,1233–1237.https://doi.
+org/10.1038/2221233a0PMID:5789656
+59. TheilH,GoldbergerAS.1961.Onpureandmixedstatisticalestimationineconomics.InternationalEco-
+nomicReview. 2,65–78.https://doi.org/10.2307/2525589
+60. StarkPB.2015.Constraintsversuspriors.SIAM/ASAJournalonUncertaintyQuantification. 3,586–
+598.https://doi.org/10.1137/130920721
+61. PatelJK.1989.Predictionintervals-areview.CommunicationsinStatistics-TheoryandMethods. 18,
+2393–2465.https://doi.org/10.1080/03610928908830043
+62. TianQ,NordmanDJ,MeekerWQ.2022.Methodstocomputepredictionintervals:Areviewandnew
+results.StatisticalScience. 37,580–597.https://doi.org/10.1214/21-STS842
+63. SuliemanH,McLellanPJ,BaconDW.2001.Aprofile-basedapproachtoparametricsensitivityanalysis
+ofnonlinearregressionmodels.Technometrics. 43,425–433.www.jstor.org/stable/1270813.https://
+doi.org/10.1198/00401700152672519
+64. SuliemanH,McLellanPJ,BaconDW.2004.Aprofile-basedapproachtoparametricsensitivityinmulti-
+responseregressionmodels.ComputationalStatistics&DataAnalysis, 45(4),721–740.https://doi.
+org/10.1016/S0167-9473(03)00086-0
+65. BrowningAP,WarneDJ,BurrageK,BakerRE,SimpsonMJ(2020).Identifiabilityanalysisforstochas-
+ticdifferentialequationsmodelsinsystemsbiology.JournaloftheRoyalSocietyInterface. 17,
+20200652.https://doi.org/10.1098/rsif.2020.0652PMID:33323054
+66. MillerRGJ.1981.SimultaneousStatisticalInference. 2ndedn, Springer.
+67. LiebermanGJ,MillerRG.1963.Simultaneoustoleranceintervalsinregression.Biometrika. 50,155–
+168.https://doi.org/10.2307/2333756
+68. CasellaG,BergerR.2001.StatisticalInference. Belmont,CA: Duxbury.
+69. ToniT,WelchD,StrelkowaN,IpsenA,StumpfMPH.2009.ApproximateBayesiancomputation
+schemeforparameterinferenceandmodelselectionindynamicalsystems.JournaloftheRoyalSoci-
+etyInterface. 6,187–202.https://doi.org/10.1098/rsif.2008.0172PMID:19205079
+70. HeD,IonidesEL,KingAA.2010.Plug-and-playinferencefordiseasedynamics:measlesinlargeand
+smallpopulationsasacasestudy.JournaloftheRoyalSocietyInterface. 7,271–283.https://doi.org/
+10.1098/rsif.2009.0151PMID:19535416
+71. HinesKE,MiddendorfTR,AldrichRW.2014.Determinationofparameteridentifiabilityinnonlinearbio-
+physicalmodels:ABayesianapproach.JournalofGeneralPhysiology. 143,401.https://doi.org/10.
+1085/jgp.201311116PMID:24516188
+72. TsoularisA,WallaceJ.2002.Analysisoflogisticgrowthmodels.MathematicalBiosciences. 179,21–
+55.https://doi.org/10.1016/S0025-5564(02)00096-2PMID:12047920
+73. SteeleJ,AdamsJ,SlukinT.1998Modellingpaleoindiandispersals.WorldArchaeology. 30,286–305.
+https://doi.org/10.1080/00438243.1998.9980411
+74. RackauckasC,NieQ.2017.DifferentialEquations.jl—aperformantandfeature-richecosystemforsolv-
+ingdifferentialequationsinJulia.JournalofOpenResearchSoftware. 5,15.https://doi.org/10.5334/
+jors.151
+75. JohnsonSG.2022.TheNLoptmoduleforJulia.RetrievedMay2023NLopt.
+76. MurphyRJ,MaclarenOJ,SimpsonMJ.2023.Implementingmeasurementerrormodelsforestimation
+andpredictioninthelifesciences.arXivpreprint.
+77. Auger-Me´the´M,NewmanK,ColeD,EmpacherF,GrybaR,KingAA,Leos-BarajasV,FlemmingJM,
+NielsenA,PetrisG,ThomasL.2021.Aguidetostate–spacemodelingofecologicaltimeseries.Eco-
+logicalMonographs. 91,e01470.https://doi.org/10.1002/ecm.1470
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 30/31
+
+PLOS COMPUTATIONAL BIOLOGY Profile-WiseAnalysis:Workflowforidentifiabilityanalysis,estimation,andprediction
+78. HefleyTJ,TyreAJ,BlankenshipEE.2013.Statisticalindicatorsandstate–spacepopulationmodels
+predictextinctioninapopulationofbobwhitequail.TheoreticalEcology. 6,319.https://doi.org/10.1007/
+s12080-013-0195-3
+79. HefleyTJ,TyreAJ,BlankenshipEE.2013.Fittingpopulationgrowthmodelsinthepresenceofmea-
+surementanddetectionerror.EcologicalModelling. 263,244–250.https://doi.org/10.1016/j.ecolmodel.
+2013.05.003
+80. KnapeJ,JonzenN,SkoldM.2011.Onobservationdistributionsforstatespacemodelsofpopulation
+surveydata.JournalofAnimalEcology2011. 80,1269–1277.https://doi.org/10.1111/j.1365-2656.
+2011.01868.xPMID:21635251
+81. SimpsonMJ,MurphyRJ,MaclarenOJ.2023.Modellingcountdatawithpartialdifferentialequation
+modelsinbiology.bioRxivpreprint.
+82. BretoC.2018.Modelingandinferenceforinfectiousdiseasedynamics:alikelihood-basedapproach.
+StatisticalScience. 33,57–69.https://doi.org/10.1214/17-STS636PMID:29755198
+83. BretoC,IonidesEI,KingAA.2019.Paneldataanalysisviamechanisticmodels.JournaloftheAmeri-
+canStatisticalAssociation. 115,1178–1188.https://doi.org/10.1080/01621459.2019.1604367PMID:
+32905476
+84. BrowningAP,MaclarenOJ,LanaroM,AllenbyMC,WoodruffMA,SimpsonMJ(2021).Model-based
+dataanalysisoftissuegrowthinthin3Dprintedscaffolds.JournalofTheoreticalBiology. 528:110852.
+https://doi.org/10.1016/j.jtbi.2021.110852PMID:34358535
+85. ChişO,BangaJR,Balsa-CantoE.2011.Structuralidentifiabilityofsystemsbiologymodels:acritical
+comparisonofmethods.PLoSOne. 6,e27755.https://doi.org/10.1371/journal.pone.0027755PMID:
+22132135
+86. ChişO,BangaJR,Balsa-CantoE.2011.GenSSI:asoftwaretoolboxforstructuralidentifiabiltyanalysis
+ofbiologicalmodels.Bioinformatics. 18,2610–2611.https://doi.org/10.1093/bioinformatics/btr431
+PMID:21784792
+87. MeshkatN,EisenbergM,DiStefanoJJIII.2009.Analgorithmforfindinggloballyidentifiableparameter
+combinationsofnonlinearODEmodelsusingGro¨bnerBases.MathematicalBiosciences. 222,61–72.
+https://doi.org/10.1016/j.mbs.2009.08.010PMID:19735669
+88. MeshkatN,SullivanS,EisenbergM.2018.Identifiabilityresultsforseveralclassesoflinearcompart-
+mentmodels.BulletinofMathematicalBiology. 8,1620–1651.
+89. HassH,LoosC,Raimu´ndez-A´lvarezE,TimmerJ,HasenauerJ,KreutzC.2019.Benchmarkproblems
+fordynamicmodelingofintracellularprocesses.Bioinformatics. 35,3073–3082.https://doi.org/10.
+1093/bioinformatics/btz020PMID:30624608
+PLOSComputationalBiology|https://doi.org/10.1371/journal.pcbi.1011515 September29,2023 31/31
