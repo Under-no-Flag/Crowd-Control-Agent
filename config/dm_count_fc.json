@@ -1,0 +1,21 @@
+{
+  "profile": "crowd-control",
+  "region": "cn-shanghai",
+  "function_name": "crowd-dm-count-qnrf",
+  "registry": "crpi-na3xqyskfx1i4i93.cn-shanghai.personal.cr.aliyuncs.com",
+  "repository": "wby-workspace/wby-images",
+  "image_tag": "dm-count-qnrf-20261111-16ef954a",
+  "gpu_type": "fc.gpu.tesla.1",
+  "gpu_memory_mb": 16384,
+  "cpu": 4,
+  "memory_mb": 8192,
+  "instance_concurrency": 1,
+  "reserved_concurrency": 1,
+  "min_instances": 0,
+  "timeout_seconds": 60,
+  "idle_timeout_seconds": 300,
+  "test_budget_cny": 10,
+  "max_test_seconds": 300,
+  "max_test_requests": 4,
+  "camera_count": 1
+}

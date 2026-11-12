@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source_geojson": "config/sources/2026-11-12_新增相机目标区域.geojson",
+  "source_crs": "EPSG:4326",
+  "projected_crs": "EPSG:32651",
+  "local_origin_easting_m": 355776.1107084543,
+  "local_origin_northing_m": 3457272.9634662997,
+  "mount_height_above_surface_m": 8.0,
+  "pitch_down_deg": 51.651524393586605,
+  "vertical_fov_deg": 50.0,
+  "resolution": [
+    1280,
+    720
+  ],
+  "clip_start_s": 80.0,
+  "clip_duration_s": 20.0,
+  "preview_time_overrides_s": {
+    "region_01": 337.0,
+    "region_02": 298.8,
+    "region_03": 308.4,
+    "region_04": 302.0,
+    "region_05": 448.4,
+    "region_06": 172.8,
+    "region_07": 502.2
+  },
+  "preview_time_basis": "Existing recorded trajectories: choose populated frames for visual review only. Camera pose selection uses the supplied polygons, not future crowd truth.",
+  "partial_coverage_allowed": true,
+  "region_numbering": "Visible polygons in source feature order; points and visibility=false polygons are retained as source context. IDs are independent of A-Q business zones.",
+  "orientation_mode_by_region": {
+    "region_01": "cross_platform",
+    "region_02": "cross_platform",
+    "region_03": "oblique_platform",
+    "region_04": "oblique_platform",
+    "region_05": "cross_platform",
+    "region_06": "oblique_platform",
+    "region_07": "cross_platform",
+    "region_08": "oblique_platform",
+    "region_09": "cross_platform",
+    "region_10": "oblique_platform",
+    "region_11": "cross_platform",
+    "region_12": "oblique_platform",
+    "region_13": "cross_platform",
+    "region_14": "oblique_platform"
+  },
+  "oblique_angle_from_cross_deg": 45.0,
+  "pose_policy": "Mix land-to-river transverse views and 45-degree oblique views. Regions 1,2 follow the transverse user arrows; 3,4,6 follow the oblique arrows; the remaining regions alternate. Estimate local platform direction from adjacent polygon centres.",
+  "height_adjustment_policy": "Raise the camera vertically by two metres; retain horizontal position, focus point, heading and field of view."
+}

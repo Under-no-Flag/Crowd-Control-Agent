@@ -1,0 +1,4513 @@
+{
+  "source_project": "E:\\MassMotion\\Bund_v2038_20261109\\bund_v2038.mm",
+  "output_dir": "D:\\PHDResearch\\Crowd-Control-Agent\\artifacts\\bund_reference",
+  "seed": 20261110,
+  "threads": 8,
+  "frame_rate": 5,
+  "duration": 660,
+  "portals": {
+    "RW_Stair05_low": {
+      "position": [
+        46.27553647692996,
+        0.14,
+        27.018898841065443
+      ],
+      "floor": "LowerPromenade",
+      "half_width": 0.45
+    },
+    "RW_Stair05_high": {
+      "position": [
+        46.114717997911775,
+        3.118,
+        42.13176674050717
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair06_low": {
+      "position": [
+        45.478907912071506,
+        0.14,
+        74.38755315926784
+      ],
+      "floor": "LowerPromenade",
+      "half_width": 0.45
+    },
+    "RW_Stair06_high": {
+      "position": [
+        45.62266460140859,
+        3.118,
+        53.798477034178674
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair04_low": {
+      "position": [
+        46.39194225250326,
+        0.14,
+        -80.08238623612228
+      ],
+      "floor": "LowerPromenade",
+      "half_width": 0.45
+    },
+    "RW_Stair04_high": {
+      "position": [
+        58.29866243494048,
+        3.118,
+        -78.00964428342233
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Ramp07_low": {
+      "position": [
+        49.351515855740054,
+        0.14,
+        120.0168933321103
+      ],
+      "floor": "LowerPromenade",
+      "half_width": 0.45
+    },
+    "RW_Ramp07_high": {
+      "position": [
+        58.76808585005431,
+        3.118,
+        208.57599451918935
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair08_low": {
+      "position": [
+        66.24119875347353,
+        0.14,
+        262.5638396240647
+      ],
+      "floor": "LowerPromenade",
+      "half_width": 0.45
+    },
+    "RW_Stair08_high": {
+      "position": [
+        62.880293059054324,
+        3.118,
+        246.13352579798268
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_01_low": {
+      "position": [
+        64.55533967444187,
+        3.124,
+        -83.67865349860288
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_01_high": {
+      "position": [
+        58.08784308007474,
+        3.888,
+        -84.6497728624811
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair34_02_low": {
+      "position": [
+        65.45064813058795,
+        3.124,
+        -90.4119567331293
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_02_high": {
+      "position": [
+        58.97795408803997,
+        3.888,
+        -91.34758382473203
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair34_03_low": {
+      "position": [
+        66.80716178055229,
+        3.124,
+        -100.86957231287312
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_03_high": {
+      "position": [
+        60.33256485824164,
+        3.888,
+        -101.79209837194134
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair34_04_low": {
+      "position": [
+        68.1718880511095,
+        3.124,
+        -111.13494671252546
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_04_high": {
+      "position": [
+        61.70520431034069,
+        3.888,
+        -112.11113177868548
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair34_05_low": {
+      "position": [
+        69.6334603607584,
+        3.124,
+        -121.34753646704749
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_05_high": {
+      "position": [
+        63.17824618221035,
+        3.888,
+        -122.39689788964196
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair34_06_low": {
+      "position": [
+        71.2093965001284,
+        3.124,
+        -131.50370995234292
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_06_high": {
+      "position": [
+        64.77033601329933,
+        3.888,
+        -132.64760382939536
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair34_07_low": {
+      "position": [
+        72.94649038309703,
+        3.124,
+        -141.68265088214895
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_07_high": {
+      "position": [
+        66.52353372578969,
+        3.888,
+        -142.91422716960886
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair34_08_low": {
+      "position": [
+        74.80604049576652,
+        3.124,
+        -152.01372420815974
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_08_high": {
+      "position": [
+        68.38984420882332,
+        3.888,
+        -153.28022110434026
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair34_09_low": {
+      "position": [
+        76.70548036630291,
+        3.124,
+        -162.35921215568322
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_09_high": {
+      "position": [
+        70.29552671377522,
+        3.888,
+        -163.65681720222693
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair34_10_low": {
+      "position": [
+        78.66698670712546,
+        3.124,
+        -172.62062916649617
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_10_high": {
+      "position": [
+        72.27003645571634,
+        3.888,
+        -173.98077311621867
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair34_11_low": {
+      "position": [
+        80.72674143421531,
+        3.124,
+        -182.756462079894
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_11_high": {
+      "position": [
+        74.35464894664406,
+        3.888,
+        -184.227912920106
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair34_12_low": {
+      "position": [
+        82.75467642141949,
+        3.124,
+        -191.87487218192493
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair34_12_high": {
+      "position": [
+        76.41892282174457,
+        3.888,
+        -193.4956646222743
+      ],
+      "floor": "Platform34Raised",
+      "half_width": 0.45
+    },
+    "RW_Stair02_low": {
+      "position": [
+        76.85949218622618,
+        0.13,
+        -351.28402840152535
+      ],
+      "floor": "LowerPromenade",
+      "half_width": 0.45
+    },
+    "RW_Stair02_high": {
+      "position": [
+        95.78728115591537,
+        3.108,
+        -367.08447376427875
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair03A_low": {
+      "position": [
+        74.38184420030599,
+        0.13,
+        -225.5530216072648
+      ],
+      "floor": "LowerPromenade",
+      "half_width": 0.45
+    },
+    "RW_Stair03A_high": {
+      "position": [
+        71.5420232790064,
+        1.62,
+        -214.35758602718394
+      ],
+      "floor": "Landing03",
+      "half_width": 0.45
+    },
+    "RW_Stair03B_low": {
+      "position": [
+        75.4441738678491,
+        1.62,
+        -207.22932594102716
+      ],
+      "floor": "Landing03",
+      "half_width": 0.45
+    },
+    "RW_Stair03B_high": {
+      "position": [
+        85.21474536767984,
+        3.108,
+        -204.7509477045536
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair09_low": {
+      "position": [
+        120.12999470523438,
+        1.148,
+        423.28361052966204
+      ],
+      "floor": "Landing09",
+      "half_width": 0.45
+    },
+    "RW_Stair09_high": {
+      "position": [
+        127.11433336789351,
+        3.108,
+        438.4009448917232
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Ramp10_low": {
+      "position": [
+        185.01155927495154,
+        0.13,
+        561.8556130420967
+      ],
+      "floor": "LowerPromenade",
+      "half_width": 0.45
+    },
+    "RW_Ramp10_high": {
+      "position": [
+        143.6045996424926,
+        3.108,
+        470.67070099439326
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_Stair09Access_low": {
+      "position": [
+        117.62991695395111,
+        0.13,
+        430.89725853098867
+      ],
+      "floor": "LowerPromenade",
+      "half_width": 0.45
+    },
+    "RW_Stair09Access_high": {
+      "position": [
+        118.71038536619749,
+        1.148,
+        423.43642277476255
+      ],
+      "floor": "Landing09",
+      "half_width": 0.45
+    },
+    "RW_platform_south": {
+      "position": [
+        81.87689981986745,
+        3.124,
+        -219.77755689630615
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_platform_north": {
+      "position": [
+        80.59737914462573,
+        3.124,
+        295.7461711399029
+      ],
+      "floor": "MainPlatform",
+      "half_width": 0.45
+    },
+    "RW_lower_south": {
+      "position": [
+        38.0,
+        0.14,
+        -160.0
+      ],
+      "floor": "LowerPromenade",
+      "half_width": 0.45
+    },
+    "RW_lower_north": {
+      "position": [
+        45.0,
+        0.14,
+        180.0
+      ],
+      "floor": "LowerPromenade",
+      "half_width": 0.45
+    },
+    "RW_NJ_west": {
+      "position": [
+        -173.865719894965,
+        -1.04,
+        41.13021959981382
+      ],
+      "floor": "NJ_Ground",
+      "half_width": 0.45
+    },
+    "RW_NJ_east": {
+      "position": [
+        -8.0,
+        -1.04,
+        40.0
+      ],
+      "floor": "NJ_Ground",
+      "half_width": 0.45
+    }
+  },
+  "routes": [
+    {
+      "name": "RW_Stair05_up",
+      "origin": "RW_Stair05_low",
+      "destination": "RW_Stair05_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair05",
+      "channel_id": 5,
+      "direction": "up"
+    },
+    {
+      "name": "RW_Stair05_down",
+      "origin": "RW_Stair05_high",
+      "destination": "RW_Stair05_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair05",
+      "channel_id": 5,
+      "direction": "down"
+    },
+    {
+      "name": "RW_Stair06_up",
+      "origin": "RW_Stair06_low",
+      "destination": "RW_Stair06_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair06",
+      "channel_id": 6,
+      "direction": "up"
+    },
+    {
+      "name": "RW_Stair06_down",
+      "origin": "RW_Stair06_high",
+      "destination": "RW_Stair06_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair06",
+      "channel_id": 6,
+      "direction": "down"
+    },
+    {
+      "name": "RW_Stair04_up",
+      "origin": "RW_Stair04_low",
+      "destination": "RW_Stair04_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair04",
+      "channel_id": 4,
+      "direction": "up"
+    },
+    {
+      "name": "RW_Stair04_down",
+      "origin": "RW_Stair04_high",
+      "destination": "RW_Stair04_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair04",
+      "channel_id": 4,
+      "direction": "down"
+    },
+    {
+      "name": "RW_Ramp07_up",
+      "origin": "RW_Ramp07_low",
+      "destination": "RW_Ramp07_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Ramp07",
+      "channel_id": 7,
+      "direction": "up"
+    },
+    {
+      "name": "RW_Ramp07_down",
+      "origin": "RW_Ramp07_high",
+      "destination": "RW_Ramp07_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Ramp07",
+      "channel_id": 7,
+      "direction": "down"
+    },
+    {
+      "name": "RW_Stair08_up",
+      "origin": "RW_Stair08_low",
+      "destination": "RW_Stair08_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair08",
+      "channel_id": 8,
+      "direction": "up"
+    },
+    {
+      "name": "RW_Stair08_down",
+      "origin": "RW_Stair08_high",
+      "destination": "RW_Stair08_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair08",
+      "channel_id": 8,
+      "direction": "down"
+    },
+    {
+      "name": "RW_Stair34_01_up",
+      "origin": "RW_Stair34_01_low",
+      "destination": "RW_Stair34_01_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_01"
+    },
+    {
+      "name": "RW_Stair34_01_down",
+      "origin": "RW_Stair34_01_high",
+      "destination": "RW_Stair34_01_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_01"
+    },
+    {
+      "name": "RW_Stair34_02_up",
+      "origin": "RW_Stair34_02_low",
+      "destination": "RW_Stair34_02_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_02"
+    },
+    {
+      "name": "RW_Stair34_02_down",
+      "origin": "RW_Stair34_02_high",
+      "destination": "RW_Stair34_02_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_02"
+    },
+    {
+      "name": "RW_Stair34_03_up",
+      "origin": "RW_Stair34_03_low",
+      "destination": "RW_Stair34_03_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_03"
+    },
+    {
+      "name": "RW_Stair34_03_down",
+      "origin": "RW_Stair34_03_high",
+      "destination": "RW_Stair34_03_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_03"
+    },
+    {
+      "name": "RW_Stair34_04_up",
+      "origin": "RW_Stair34_04_low",
+      "destination": "RW_Stair34_04_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_04"
+    },
+    {
+      "name": "RW_Stair34_04_down",
+      "origin": "RW_Stair34_04_high",
+      "destination": "RW_Stair34_04_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_04"
+    },
+    {
+      "name": "RW_Stair34_05_up",
+      "origin": "RW_Stair34_05_low",
+      "destination": "RW_Stair34_05_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_05"
+    },
+    {
+      "name": "RW_Stair34_05_down",
+      "origin": "RW_Stair34_05_high",
+      "destination": "RW_Stair34_05_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_05"
+    },
+    {
+      "name": "RW_Stair34_06_up",
+      "origin": "RW_Stair34_06_low",
+      "destination": "RW_Stair34_06_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_06"
+    },
+    {
+      "name": "RW_Stair34_06_down",
+      "origin": "RW_Stair34_06_high",
+      "destination": "RW_Stair34_06_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_06"
+    },
+    {
+      "name": "RW_Stair34_07_up",
+      "origin": "RW_Stair34_07_low",
+      "destination": "RW_Stair34_07_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_07"
+    },
+    {
+      "name": "RW_Stair34_07_down",
+      "origin": "RW_Stair34_07_high",
+      "destination": "RW_Stair34_07_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_07"
+    },
+    {
+      "name": "RW_Stair34_08_up",
+      "origin": "RW_Stair34_08_low",
+      "destination": "RW_Stair34_08_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_08"
+    },
+    {
+      "name": "RW_Stair34_08_down",
+      "origin": "RW_Stair34_08_high",
+      "destination": "RW_Stair34_08_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_08"
+    },
+    {
+      "name": "RW_Stair34_09_up",
+      "origin": "RW_Stair34_09_low",
+      "destination": "RW_Stair34_09_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_09"
+    },
+    {
+      "name": "RW_Stair34_09_down",
+      "origin": "RW_Stair34_09_high",
+      "destination": "RW_Stair34_09_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_09"
+    },
+    {
+      "name": "RW_Stair34_10_up",
+      "origin": "RW_Stair34_10_low",
+      "destination": "RW_Stair34_10_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_10"
+    },
+    {
+      "name": "RW_Stair34_10_down",
+      "origin": "RW_Stair34_10_high",
+      "destination": "RW_Stair34_10_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_10"
+    },
+    {
+      "name": "RW_Stair34_11_up",
+      "origin": "RW_Stair34_11_low",
+      "destination": "RW_Stair34_11_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_11"
+    },
+    {
+      "name": "RW_Stair34_11_down",
+      "origin": "RW_Stair34_11_high",
+      "destination": "RW_Stair34_11_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_11"
+    },
+    {
+      "name": "RW_Stair34_12_up",
+      "origin": "RW_Stair34_12_low",
+      "destination": "RW_Stair34_12_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_12"
+    },
+    {
+      "name": "RW_Stair34_12_down",
+      "origin": "RW_Stair34_12_high",
+      "destination": "RW_Stair34_12_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair34_12"
+    },
+    {
+      "name": "RW_Stair02_up",
+      "origin": "RW_Stair02_low",
+      "destination": "RW_Stair02_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair02",
+      "channel_id": 2,
+      "direction": "up"
+    },
+    {
+      "name": "RW_Stair02_down",
+      "origin": "RW_Stair02_high",
+      "destination": "RW_Stair02_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Stair02",
+      "channel_id": 2,
+      "direction": "down"
+    },
+    {
+      "name": "RW_Ramp10_up",
+      "origin": "RW_Ramp10_low",
+      "destination": "RW_Ramp10_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Ramp10",
+      "channel_id": 10,
+      "direction": "up"
+    },
+    {
+      "name": "RW_Ramp10_down",
+      "origin": "RW_Ramp10_high",
+      "destination": "RW_Ramp10_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "expected_connection": "Ramp10",
+      "channel_id": 10,
+      "direction": "down"
+    },
+    {
+      "name": "RW_Channel03_up",
+      "origin": "RW_Stair03A_low",
+      "destination": "RW_Stair03B_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "channel_id": 3,
+      "direction": "up",
+      "expected_connections": [
+        "Stair03A",
+        "Stair03B"
+      ]
+    },
+    {
+      "name": "RW_Channel03_down",
+      "origin": "RW_Stair03B_high",
+      "destination": "RW_Stair03A_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "channel_id": 3,
+      "direction": "down",
+      "expected_connections": [
+        "Stair03B",
+        "Stair03A"
+      ]
+    },
+    {
+      "name": "RW_Channel09_up",
+      "origin": "RW_Stair09Access_low",
+      "destination": "RW_Stair09_high",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "channel_id": 9,
+      "direction": "up",
+      "expected_connections": [
+        "Stair09Access",
+        "Stair09"
+      ]
+    },
+    {
+      "name": "RW_Channel09_down",
+      "origin": "RW_Stair09_high",
+      "destination": "RW_Stair09Access_low",
+      "count": 18,
+      "start": 0,
+      "arrival_duration": 180,
+      "channel_id": 9,
+      "direction": "down",
+      "expected_connections": [
+        "Stair09",
+        "Stair09Access"
+      ]
+    },
+    {
+      "name": "RW_J_river_north",
+      "origin": "RW_platform_south",
+      "destination": "RW_platform_north",
+      "count": 100,
+      "start": 0,
+      "arrival_duration": 180
+    },
+    {
+      "name": "RW_J_river_south",
+      "origin": "RW_platform_north",
+      "destination": "RW_platform_south",
+      "count": 100,
+      "start": 0,
+      "arrival_duration": 180
+    },
+    {
+      "name": "RW_J_lower_north",
+      "origin": "RW_lower_south",
+      "destination": "RW_lower_north",
+      "count": 80,
+      "start": 0,
+      "arrival_duration": 180
+    },
+    {
+      "name": "RW_J_lower_south",
+      "origin": "RW_lower_north",
+      "destination": "RW_lower_south",
+      "count": 80,
+      "start": 0,
+      "arrival_duration": 180
+    },
+    {
+      "name": "RW_J_NJ_east",
+      "origin": "RW_NJ_west",
+      "destination": "RW_NJ_east",
+      "count": 60,
+      "start": 0,
+      "arrival_duration": 180
+    },
+    {
+      "name": "RW_J_NJ_west",
+      "origin": "RW_NJ_east",
+      "destination": "RW_NJ_west",
+      "count": 60,
+      "start": 0,
+      "arrival_duration": 180
+    }
+  ],
+  "cameras": [
+    {
+      "name": "channel_02",
+      "channel_id": 2,
+      "eye": [
+        71.62407660426106,
+        9.124,
+        -367.20554848155007
+      ],
+      "target": [
+        77.80274476484095,
+        2.45,
+        -363.8313337732371
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 45.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 60.0,
+      "duration": 20.0,
+      "source_feature_index_1based": 1,
+      "source_lon_lat": [
+        121.486228,
+        31.244077
+      ],
+      "source_crs": "EPSG:4326",
+      "projected_easting_northing_m": [
+        355847.73478505854,
+        3457640.1690147812
+      ],
+      "native_connection": null,
+      "upper_landing_distance_m": null,
+      "passage_connections": [
+        "Stair02"
+      ],
+      "source_visual_meshes": [
+        "02\u53f7_\u77f3\u9636"
+      ],
+      "visual_roi_clip_world_xz": [
+        76.0,
+        -376.0,
+        94.0,
+        -351.0
+      ],
+      "target_basis": "local passage window at channel-4-style pitch/FOV; not full-channel coverage",
+      "capture_roi_world_m": [
+        [
+          77.48531582370126,
+          1.5500000000000003,
+          -367.42288481245777
+        ],
+        [
+          77.48531582370126,
+          3.35,
+          -367.42288481245777
+        ],
+        [
+          80.99593459291398,
+          1.5500000000000003,
+          -365.5057108878355
+        ],
+        [
+          80.99593459291398,
+          3.35,
+          -365.5057108878355
+        ],
+        [
+          74.60955493676792,
+          1.5500000000000003,
+          -362.15695665863865
+        ],
+        [
+          74.60955493676792,
+          3.35,
+          -362.15695665863865
+        ],
+        [
+          78.12017370598065,
+          1.5500000000000003,
+          -360.2397827340164
+        ],
+        [
+          78.12017370598065,
+          3.35,
+          -360.2397827340164
+        ]
+      ],
+      "capture_roi_scope": "local_passage_window",
+      "capture_roi_projection_pixels": [
+        [
+          345.9971445178372,
+          558.8566847187658
+        ],
+        [
+          298.2795169109649,
+          442.3360459507935
+        ],
+        [
+          418.49986504699586,
+          306.63051765367504
+        ],
+        [
+          392.4575248638556,
+          192.56803457938335
+        ],
+        [
+          934.0028554821585,
+          558.8566847187662
+        ],
+        [
+          981.72048308903,
+          442.33604595079396
+        ],
+        [
+          861.5001349530075,
+          306.6305176536753
+        ],
+        [
+          887.5424751361483,
+          192.56803457938364
+        ]
+      ],
+      "roi_frustum_check_passed": true,
+      "yaw_from_positive_z_deg": 61.360731681305616,
+      "pitch_from_horizontal_deg": -43.47134655325534,
+      "mount_height_above_reference_platform_m": 6.0
+    },
+    {
+      "name": "channel_03",
+      "channel_id": 3,
+      "eye": [
+        80.4479320194805,
+        9.124,
+        -211.75834788614884
+      ],
+      "target": [
+        73.4751267133194,
+        1.71,
+        -220.7981378145076
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 45.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 60.0,
+      "duration": 20.0,
+      "source_feature_index_1based": 2,
+      "source_lon_lat": [
+        121.486343,
+        31.242676
+      ],
+      "source_crs": "EPSG:4326",
+      "projected_easting_northing_m": [
+        355856.55864047376,
+        3457484.721814186
+      ],
+      "native_connection": null,
+      "upper_landing_distance_m": null,
+      "passage_connections": [
+        "Stair03A",
+        "Stair03B"
+      ],
+      "source_visual_meshes": [
+        "03A\u53f7_\u77f3\u9636",
+        "03B\u53f7_\u77f3\u9636"
+      ],
+      "visual_roi_clip_world_xz": null,
+      "target_basis": "local passage window at channel-4-style pitch/FOV; not full-channel coverage",
+      "capture_roi_world_m": [
+        [
+          72.32120990218615,
+          0.8099999999999999,
+          -217.38222271120307
+        ],
+        [
+          72.32120990218615,
+          2.61,
+          -217.38222271120307
+        ],
+        [
+          69.87816015214088,
+          0.8099999999999999,
+          -220.54947829274423
+        ],
+        [
+          69.87816015214088,
+          2.61,
+          -220.54947829274423
+        ],
+        [
+          77.07209327449792,
+          0.8099999999999999,
+          -221.046797336271
+        ],
+        [
+          77.07209327449792,
+          2.61,
+          -221.046797336271
+        ],
+        [
+          74.62904352445264,
+          0.8099999999999999,
+          -224.21405291781215
+        ],
+        [
+          74.62904352445264,
+          2.61,
+          -224.21405291781215
+        ]
+      ],
+      "capture_roi_scope": "local_passage_window",
+      "capture_roi_projection_pixels": [
+        [
+          430.1616421184651,
+          488.9863502648641
+        ],
+        [
+          412.18767583749263,
+          385.3991422104979
+        ],
+        [
+          474.77076821677275,
+          341.5783418617873
+        ],
+        [
+          463.825893622989,
+          251.70685844971527
+        ],
+        [
+          849.8383578815357,
+          488.9863502648634
+        ],
+        [
+          867.8123241625083,
+          385.3991422104973
+        ],
+        [
+          805.2292317832264,
+          341.5783418617869
+        ],
+        [
+          816.17410637701,
+          251.7068584497149
+        ]
+      ],
+      "roi_frustum_check_passed": true,
+      "yaw_from_positive_z_deg": -142.35534739995748,
+      "pitch_from_horizontal_deg": -33.00000000000001,
+      "mount_height_above_reference_platform_m": 6.0
+    },
+    {
+      "name": "channel_04",
+      "channel_id": 4,
+      "eye": [
+        61.89455452444963,
+        11.124,
+        -81.29913252498955
+      ],
+      "target": [
+        52.764509519892066,
+        2.1594168109681178,
+        -78.83715055349982
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 45.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 60.0,
+      "duration": 20.0,
+      "source_feature_index_1based": 3,
+      "source_lon_lat": [
+        121.486167,
+        31.241497
+      ],
+      "source_crs": "EPSG:4326",
+      "projected_easting_northing_m": [
+        355838.0052629787,
+        3457354.2625988247
+      ],
+      "native_connection": "Stair04",
+      "upper_landing_distance_m": 6.063656766695858,
+      "passage_connections": [
+        "Stair04"
+      ],
+      "source_visual_meshes": [],
+      "visual_roi_clip_world_xz": null,
+      "target_basis": "native upper landing and first <=12m of passage; ROI includes feet and heads",
+      "capture_roi_world_m": [
+        [
+          57.10274168287137,
+          3.118,
+          -81.05624783372951
+        ],
+        [
+          57.10274168287137,
+          4.918,
+          -81.05624783372951
+        ],
+        [
+          56.14495862428952,
+          3.118,
+          -75.54614903250938
+        ],
+        [
+          56.14495862428952,
+          4.918,
+          -75.54614903250938
+        ],
+        [
+          48.545646063154216,
+          0.14000000000000012,
+          -82.54588148703522
+        ],
+        [
+          48.545646063154216,
+          1.9400000000000002,
+          -82.54588148703522
+        ],
+        [
+          47.58786300457237,
+          0.14000000000000012,
+          -77.03578268581508
+        ],
+        [
+          47.58786300457237,
+          1.9400000000000002,
+          -77.03578268581508
+        ]
+      ],
+      "capture_roi_scope": "native_upper_segment",
+      "capture_roi_projection_pixels": [
+        [
+          738.8024350597227,
+          611.9679393984677
+        ],
+        [
+          754.7483691443132,
+          504.6731799545039
+        ],
+        [
+          308.0501782746818,
+          438.5654969084558
+        ],
+        [
+          264.2498920666826,
+          327.96488196249885
+        ],
+        [
+          883.8894995084478,
+          324.9434303490566
+        ],
+        [
+          903.4555374467905,
+          248.58266148169952
+        ],
+        [
+          621.4962255717916,
+          251.48202879197362
+        ],
+        [
+          620.1599780056766,
+          177.44057252737537
+        ]
+      ],
+      "roi_frustum_check_passed": true,
+      "yaw_from_positive_z_deg": -74.90873525110898,
+      "pitch_from_horizontal_deg": -43.47134655325531,
+      "mount_height_above_reference_platform_m": 8.0
+    },
+    {
+      "name": "channel_05",
+      "channel_id": 5,
+      "eye": [
+        50.814183487789705,
+        9.124,
+        39.062618867028505
+      ],
+      "target": [
+        45.82522815096626,
+        2.53,
+        34.21591405375287
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 45.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 60.0,
+      "duration": 20.0,
+      "source_feature_index_1based": 4,
+      "source_lon_lat": [
+        121.486068,
+        31.24041
+      ],
+      "source_crs": "EPSG:4326",
+      "projected_easting_northing_m": [
+        355826.92489194206,
+        3457233.9008474327
+      ],
+      "native_connection": "Stair05",
+      "upper_landing_distance_m": 4.8775112237251435,
+      "passage_connections": [
+        "Stair05"
+      ],
+      "source_visual_meshes": [],
+      "visual_roi_clip_world_xz": null,
+      "target_basis": "local passage window at channel-4-style pitch/FOV; not full-channel coverage",
+      "capture_roi_world_m": [
+        [
+          45.169323445981476,
+          1.63,
+          37.761303879706965
+        ],
+        [
+          45.169323445981476,
+          3.4299999999999997,
+          37.761303879706965
+        ],
+        [
+          42.300289578937566,
+          1.63,
+          34.974075028364645
+        ],
+        [
+          42.300289578937566,
+          3.4299999999999997,
+          34.974075028364645
+        ],
+        [
+          49.350166722994956,
+          1.63,
+          33.45775307914109
+        ],
+        [
+          49.350166722994956,
+          3.4299999999999997,
+          33.45775307914109
+        ],
+        [
+          46.481132855951046,
+          1.63,
+          30.670524227798772
+        ],
+        [
+          46.481132855951046,
+          3.4299999999999997,
+          30.670524227798772
+        ]
+      ],
+      "capture_roi_scope": "local_passage_window",
+      "capture_roi_projection_pixels": [
+        [
+          342.0910529311837,
+          561.4986741030405
+        ],
+        [
+          292.9911832566271,
+          443.61024666252916
+        ],
+        [
+          416.28999502952195,
+          306.0980592020808
+        ],
+        [
+          389.6942255782463,
+          190.6990032942264
+        ],
+        [
+          937.9089470688161,
+          561.4986741030403
+        ],
+        [
+          987.0088167433727,
+          443.610246662529
+        ],
+        [
+          863.7100049704782,
+          306.09805920208066
+        ],
+        [
+          890.3057744217539,
+          190.6990032942263
+        ]
+      ],
+      "roi_frustum_check_passed": true,
+      "yaw_from_positive_z_deg": -134.17140422624104,
+      "pitch_from_horizontal_deg": -43.47134655325531,
+      "mount_height_above_reference_platform_m": 6.0
+    },
+    {
+      "name": "channel_06",
+      "channel_id": 6,
+      "eye": [
+        49.53102399513591,
+        9.124,
+        56.22958525503054
+      ],
+      "target": [
+        46.388338895464535,
+        2.53,
+        62.434724517299514
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 45.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 60.0,
+      "duration": 20.0,
+      "source_feature_index_1based": 5,
+      "source_lon_lat": [
+        121.486057,
+        31.240255
+      ],
+      "source_crs": "EPSG:4326",
+      "projected_easting_northing_m": [
+        355825.6417324494,
+        3457216.7338810447
+      ],
+      "native_connection": "Stair06",
+      "upper_landing_distance_m": 3.9878282037423927,
+      "passage_connections": [
+        "Stair06"
+      ],
+      "source_visual_meshes": [],
+      "visual_roi_clip_world_xz": null,
+      "target_basis": "local passage window at channel-4-style pitch/FOV; not full-channel coverage",
+      "capture_roi_world_m": [
+        [
+          49.968307006275055,
+          1.63,
+          62.00597246123478
+        ],
+        [
+          49.968307006275055,
+          3.4299999999999997,
+          62.00597246123478
+        ],
+        [
+          48.16102083598987,
+          1.63,
+          65.57440582879202
+        ],
+        [
+          48.16102083598987,
+          3.4299999999999997,
+          65.57440582879202
+        ],
+        [
+          44.6156569549392,
+          1.63,
+          59.295043205807005
+        ],
+        [
+          44.6156569549392,
+          3.4299999999999997,
+          59.295043205807005
+        ],
+        [
+          42.80837078465402,
+          1.63,
+          62.86347657336425
+        ],
+        [
+          42.80837078465402,
+          3.4299999999999997,
+          62.86347657336425
+        ]
+      ],
+      "capture_roi_scope": "local_passage_window",
+      "capture_roi_projection_pixels": [
+        [
+          342.0910529311842,
+          561.4986741030407
+        ],
+        [
+          292.9911832566277,
+          443.6102466625292
+        ],
+        [
+          416.2899950295223,
+          306.09805920208055
+        ],
+        [
+          389.69422557824663,
+          190.6990032942262
+        ],
+        [
+          937.908947068816,
+          561.498674103041
+        ],
+        [
+          987.0088167433726,
+          443.6102466625297
+        ],
+        [
+          863.7100049704778,
+          306.0980592020808
+        ],
+        [
+          890.3057744217534,
+          190.6990032942264
+        ]
+      ],
+      "roi_frustum_check_passed": true,
+      "yaw_from_positive_z_deg": -26.86061242294722,
+      "pitch_from_horizontal_deg": -43.471346553255295,
+      "mount_height_above_reference_platform_m": 6.0
+    },
+    {
+      "name": "channel_07",
+      "channel_id": 7,
+      "eye": [
+        60.16083744249772,
+        9.124,
+        205.0493736723438
+      ],
+      "target": [
+        58.76351384193103,
+        3.77,
+        199.57737327535986
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 45.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 60.0,
+      "duration": 20.0,
+      "source_feature_index_1based": 6,
+      "source_lon_lat": [
+        121.48619,
+        31.238914
+      ],
+      "source_crs": "EPSG:4326",
+      "projected_easting_northing_m": [
+        355836.2715458968,
+        3457067.9140926274
+      ],
+      "native_connection": "Ramp07",
+      "upper_landing_distance_m": 2.4174795474821558,
+      "passage_connections": [
+        "Ramp07"
+      ],
+      "source_visual_meshes": [],
+      "visual_roi_clip_world_xz": null,
+      "target_basis": "local passage window at channel-4-style pitch/FOV; not full-channel coverage",
+      "capture_roi_world_m": [
+        [
+          56.35162702930781,
+          2.87,
+          202.2574482748877
+        ],
+        [
+          56.35162702930781,
+          4.67,
+          202.2574482748877
+        ],
+        [
+          55.36194968366563,
+          2.87,
+          198.3818142942953
+        ],
+        [
+          55.36194968366563,
+          4.67,
+          198.3818142942953
+        ],
+        [
+          62.16507800019643,
+          2.87,
+          200.7729322564244
+        ],
+        [
+          62.16507800019643,
+          4.67,
+          200.7729322564244
+        ],
+        [
+          61.17540065455425,
+          2.87,
+          196.89729827583201
+        ],
+        [
+          61.17540065455425,
+          4.67,
+          196.89729827583201
+        ]
+      ],
+      "capture_roi_scope": "local_passage_window",
+      "capture_roi_projection_pixels": [
+        [
+          264.83222857890746,
+          613.7547436938185
+        ],
+        [
+          183.4863453306395,
+          469.99495525770953
+        ],
+        [
+          375.36688608927744,
+          296.2378162699209
+        ],
+        [
+          337.3234990860078,
+          155.27666350272983
+        ],
+        [
+          1015.1677714210917,
+          613.754743693816
+        ],
+        [
+          1096.5136546693593,
+          469.99495525770686
+        ],
+        [
+          904.6331139107219,
+          296.2378162699197
+        ],
+        [
+          942.6765009139915,
+          155.27666350272864
+        ]
+      ],
+      "roi_frustum_check_passed": true,
+      "yaw_from_positive_z_deg": -165.67514580535934,
+      "pitch_from_horizontal_deg": -43.47134655325534,
+      "mount_height_above_reference_platform_m": 6.0
+    },
+    {
+      "name": "channel_08",
+      "channel_id": 8,
+      "eye": [
+        65.76371098251548,
+        9.124,
+        248.03209974756464
+      ],
+      "target": [
+        64.46192144601076,
+        2.53,
+        254.8647834737805
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 45.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 60.0,
+      "duration": 20.0,
+      "source_feature_index_1based": 7,
+      "source_lon_lat": [
+        121.486255,
+        31.238527
+      ],
+      "source_crs": "EPSG:4326",
+      "projected_easting_northing_m": [
+        355841.8744194368,
+        3457024.931366552
+      ],
+      "native_connection": "Stair08",
+      "upper_landing_distance_m": 2.5533874462476907,
+      "passage_connections": [
+        "Stair08"
+      ],
+      "source_visual_meshes": [],
+      "visual_roi_clip_world_xz": null,
+      "target_basis": "local passage window at channel-4-style pitch/FOV; not full-channel coverage",
+      "capture_roi_world_m": [
+        [
+          67.7832259627461,
+          1.63,
+          253.4615955650835
+        ],
+        [
+          67.7832259627461,
+          3.4299999999999997,
+          253.4615955650835
+        ],
+        [
+          67.03459663739851,
+          1.63,
+          257.3909153704989
+        ],
+        [
+          67.03459663739851,
+          3.4299999999999997,
+          257.3909153704989
+        ],
+        [
+          61.88924625462302,
+          1.63,
+          252.3386515770621
+        ],
+        [
+          61.88924625462302,
+          3.4299999999999997,
+          252.3386515770621
+        ],
+        [
+          61.140616929275424,
+          1.63,
+          256.26797138247747
+        ],
+        [
+          61.140616929275424,
+          3.4299999999999997,
+          256.26797138247747
+        ]
+      ],
+      "capture_roi_scope": "local_passage_window",
+      "capture_roi_projection_pixels": [
+        [
+          342.0910529311834,
+          561.4986741030407
+        ],
+        [
+          292.99118325662675,
+          443.6102466625293
+        ],
+        [
+          416.28999502952144,
+          306.0980592020815
+        ],
+        [
+          389.69422557824566,
+          190.69900329422714
+        ],
+        [
+          937.908947068817,
+          561.4986741030411
+        ],
+        [
+          987.0088167433739,
+          443.6102466625299
+        ],
+        [
+          863.7100049704791,
+          306.09805920208186
+        ],
+        [
+          890.3057744217549,
+          190.69900329422748
+        ]
+      ],
+      "roi_frustum_check_passed": true,
+      "yaw_from_positive_z_deg": -10.78693557730217,
+      "pitch_from_horizontal_deg": -43.47134655325535,
+      "mount_height_above_reference_platform_m": 6.0
+    },
+    {
+      "name": "channel_09",
+      "channel_id": 9,
+      "eye": [
+        127.71058193023782,
+        9.124,
+        433.8087078728713
+      ],
+      "target": [
+        122.24629325807078,
+        2.52,
+        429.48798760754727
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 45.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 60.0,
+      "duration": 20.0,
+      "source_feature_index_1based": 8,
+      "source_lon_lat": [
+        121.486932,
+        31.236859
+      ],
+      "source_crs": "EPSG:4326",
+      "projected_easting_northing_m": [
+        355903.8212903845,
+        3456839.154758427
+      ],
+      "native_connection": null,
+      "upper_landing_distance_m": null,
+      "passage_connections": [
+        "Stair09Access",
+        "Stair09"
+      ],
+      "source_visual_meshes": [
+        "09\u53f7_\u53cc\u8dd1\u77f3\u9636\u4e0e\u4f11\u606f\u5e73\u53f0"
+      ],
+      "visual_roi_clip_world_xz": null,
+      "target_basis": "local passage window at channel-4-style pitch/FOV; not full-channel coverage",
+      "capture_roi_world_m": [
+        [
+          121.95436916147843,
+          1.62,
+          433.08170160866484
+        ],
+        [
+          121.95436916147843,
+          3.42,
+          433.08170160866484
+        ],
+        [
+          118.81674029681132,
+          1.62,
+          430.60071690343034
+        ],
+        [
+          118.81674029681132,
+          3.42,
+          430.60071690343034
+        ],
+        [
+          125.67584621933024,
+          1.62,
+          428.3752583116642
+        ],
+        [
+          125.67584621933024,
+          3.42,
+          428.3752583116642
+        ],
+        [
+          122.53821735466313,
+          1.62,
+          425.8942736064297
+        ],
+        [
+          122.53821735466313,
+          3.42,
+          425.8942736064297
+        ]
+      ],
+      "capture_roi_scope": "local_passage_window",
+      "capture_roi_projection_pixels": [
+        [
+          342.5849810859074,
+          561.1645926017699
+        ],
+        [
+          293.66115895298066,
+          443.4488189681093
+        ],
+        [
+          416.5686372240661,
+          306.16519681211435
+        ],
+        [
+          390.0430071254648,
+          190.93491101035224
+        ],
+        [
+          937.415018914096,
+          561.16459260177
+        ],
+        [
+          986.3388410470234,
+          443.44881896810955
+        ],
+        [
+          863.4313627759313,
+          306.16519681211446
+        ],
+        [
+          889.9569928745325,
+          190.93491101035235
+        ]
+      ],
+      "roi_frustum_check_passed": true,
+      "yaw_from_positive_z_deg": -128.33411380093736,
+      "pitch_from_horizontal_deg": -43.47134655325527,
+      "mount_height_above_reference_platform_m": 6.0
+    },
+    {
+      "name": "channel_10",
+      "channel_id": 10,
+      "eye": [
+        146.6061203078134,
+        9.124,
+        473.0930464207195
+      ],
+      "target": [
+        148.35138119810708,
+        3.77,
+        478.464207004253
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 45.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 60.0,
+      "duration": 20.0,
+      "source_feature_index_1based": 9,
+      "source_lon_lat": [
+        121.487136,
+        31.236507
+      ],
+      "source_crs": "EPSG:4326",
+      "projected_easting_northing_m": [
+        355922.7168287621,
+        3456799.870419879
+      ],
+      "native_connection": null,
+      "upper_landing_distance_m": null,
+      "passage_connections": [
+        "Ramp10"
+      ],
+      "source_visual_meshes": [
+        "10\u53f7_\u8fde\u7eed\u7f13\u5761\u4e0e\u7aef\u90e8\u7f13\u63a5"
+      ],
+      "visual_roi_clip_world_xz": [
+        139.0,
+        473.0,
+        158.0,
+        489.0
+      ],
+      "target_basis": "local passage window at channel-4-style pitch/FOV; not full-channel coverage",
+      "capture_roi_world_m": [
+        [
+          150.58648577807045,
+          2.87,
+          475.63501851342625
+        ],
+        [
+          150.58648577807045,
+          4.67,
+          475.63501851342625
+        ],
+        [
+          151.82259541270233,
+          2.87,
+          479.439231043132
+        ],
+        [
+          151.82259541270233,
+          4.67,
+          479.439231043132
+        ],
+        [
+          144.88016698351183,
+          2.87,
+          477.489182965374
+        ],
+        [
+          144.88016698351183,
+          4.67,
+          477.489182965374
+        ],
+        [
+          146.1162766181437,
+          2.87,
+          481.2933954950798
+        ],
+        [
+          146.1162766181437,
+          4.67,
+          481.2933954950798
+        ]
+      ],
+      "capture_roi_scope": "local_passage_window",
+      "capture_roi_projection_pixels": [
+        [
+          264.8322285789099,
+          613.7547436938185
+        ],
+        [
+          183.48634533064245,
+          469.99495525770953
+        ],
+        [
+          375.3668860892775,
+          296.23781626992013
+        ],
+        [
+          337.323499086008,
+          155.27666350272906
+        ],
+        [
+          1015.1677714210928,
+          613.7547436938177
+        ],
+        [
+          1096.5136546693607,
+          469.9949552577085
+        ],
+        [
+          904.6331139107202,
+          296.2378162699196
+        ],
+        [
+          942.6765009139895,
+          155.27666350272858
+        ]
+      ],
+      "roi_frustum_check_passed": true,
+      "yaw_from_positive_z_deg": 18.00062740280387,
+      "pitch_from_horizontal_deg": -43.471346553255316,
+      "mount_height_above_reference_platform_m": 6.0
+    },
+    {
+      "name": "region_01",
+      "camera_kind": "region",
+      "region_id": 1,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        60.51340438259212,
+        11.108,
+        -56.40831713310461
+      ],
+      "target": [
+        66.83306730095237,
+        3.108,
+        -56.06435100710951
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 337.0,
+      "source_feature_index_1based": 16,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "LowerPromenade",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 10.978,
+      "orientation_mode": "cross_platform",
+      "platform_tangent_xz": [
+        -0.054347482958295064,
+        0.998522083429354
+      ],
+      "horizontal_view_direction_xz": [
+        0.998522083429354,
+        0.054347482958295064
+      ],
+      "angle_from_platform_cross_deg": 0.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              65.49497137684375,
+              -72.93467573076487
+            ],
+            [
+              64.10539452370722,
+              -68.85160167049617
+            ],
+            [
+              64.10539452370722,
+              -68.85160167049617
+            ],
+            [
+              63.19761882792227,
+              -58.22070576436818
+            ],
+            [
+              61.336961057793815,
+              -40.61818005470559
+            ],
+            [
+              74.55563712469302,
+              -38.99572228966281
+            ],
+            [
+              75.32001546630636,
+              -53.06549468263984
+            ],
+            [
+              70.47339197492693,
+              -53.90799624985084
+            ],
+            [
+              72.34011036367156,
+              -71.95391236618161
+            ],
+            [
+              65.49497137684375,
+              -72.93467573076487
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 324.4077272344477,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.15789388575627,
+              -68.92183867940307
+            ],
+            [
+              75.70142332970117,
+              -42.162218271561024
+            ],
+            [
+              62.07313738991091,
+              -50.13681899003213
+            ],
+            [
+              62.74459639286612,
+              -62.473483101647496
+            ],
+            [
+              77.15789388575627,
+              -68.92183867940307
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              63.19761882792227,
+              -58.22070576436818
+            ],
+            [
+              62.327393060036336,
+              -49.98804111300377
+            ],
+            [
+              74.75766745572052,
+              -42.71445765837443
+            ],
+            [
+              75.32001546630636,
+              -53.06549468263984
+            ],
+            [
+              70.47339197492693,
+              -53.90799624985084
+            ],
+            [
+              71.7774625999103,
+              -66.5146911054402
+            ],
+            [
+              63.593183209172544,
+              -62.85313179292294
+            ],
+            [
+              63.19761882792227,
+              -58.22070576436818
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.548819119830225,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_02",
+      "camera_kind": "region",
+      "region_id": 2,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        59.19629483550967,
+        11.108,
+        -7.772169105219718
+      ],
+      "target": [
+        65.51800840331659,
+        3.108,
+        -7.468212423872554
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 298.8,
+      "source_feature_index_1based": 17,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "cross_platform",
+      "platform_tangent_xz": [
+        -0.04802589357246814,
+        0.9988460910203163
+      ],
+      "horizontal_view_direction_xz": [
+        0.9988460910203163,
+        0.04802589357246814
+      ],
+      "angle_from_platform_cross_deg": 0.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              59.762497992953286,
+              -29.996422507800162
+            ],
+            [
+              58.07160800910788,
+              3.019095159135759
+            ],
+            [
+              71.49449348181952,
+              3.6465400783345103
+            ],
+            [
+              74.22691078099888,
+              -28.911230857484043
+            ],
+            [
+              59.762497992953286,
+              -29.996422507800162
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 459.0593437537092,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.76124210290467,
+              -20.390797174032944
+            ],
+            [
+              74.47418525852032,
+              6.377506386928412
+            ],
+            [
+              60.79569427319669,
+              -1.5106694884020557
+            ],
+            [
+              61.389050521892656,
+              -13.851336689068377
+            ],
+            [
+              75.76124210290467,
+              -20.390797174032944
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              71.49449348181952,
+              3.6465400783345103
+            ],
+            [
+              73.42252396175797,
+              -19.32666198050377
+            ],
+            [
+              61.389050521892656,
+              -13.851336689068377
+            ],
+            [
+              60.79569427319669,
+              -1.5106694884020557
+            ],
+            [
+              69.58366712978109,
+              3.5572196197419816
+            ],
+            [
+              71.49449348181952,
+              3.6465400783345103
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.4464347819354654,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_03",
+      "camera_kind": "region",
+      "region_id": 3,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        58.2361734293966,
+        11.108,
+        67.43233022616613
+      ],
+      "target": [
+        62.63473967139518,
+        3.108,
+        71.9830518296352
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 308.4,
+      "source_feature_index_1based": 18,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "oblique_platform",
+      "platform_tangent_xz": [
+        -0.01699949508443374,
+        0.9998554981430438
+      ],
+      "horizontal_view_direction_xz": [
+        0.6949841446926494,
+        0.7190250611945502
+      ],
+      "angle_from_platform_cross_deg": 45.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              56.00135866331402,
+              56.76174501236528
+            ],
+            [
+              55.71525139384903,
+              84.58571365801618
+            ],
+            [
+              70.09065730363363,
+              85.22621053317562
+            ],
+            [
+              69.19234524806961,
+              67.36413823673502
+            ],
+            [
+              63.28889471641742,
+              67.17236078344285
+            ],
+            [
+              63.31320258311462,
+              65.39880458125845
+            ],
+            [
+              62.952458328567445,
+              56.96788577968255
+            ],
+            [
+              56.00135866331402,
+              56.76174501236528
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 318.9524648929239,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.9487480666869,
+              69.58093540285537
+            ],
+            [
+              59.67943192376269,
+              88.20597355681609
+            ],
+            [
+              55.11368971555176,
+              73.09047050981543
+            ],
+            [
+              63.99718945481259,
+              64.5039944586044
+            ],
+            [
+              78.9487480666869,
+              69.58093540285537
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              55.80975835798346,
+              75.39489927644104
+            ],
+            [
+              58.62506816893532,
+              84.71536067900644
+            ],
+            [
+              63.085196798116975,
+              84.91408191635637
+            ],
+            [
+              69.75093771991672,
+              78.4712129493367
+            ],
+            [
+              69.19234524806961,
+              67.36413823673502
+            ],
+            [
+              63.28889471641742,
+              67.17236078344285
+            ],
+            [
+              63.31320258311462,
+              65.39880458125845
+            ],
+            [
+              63.303600406780156,
+              65.17439305432815
+            ],
+            [
+              55.84067977319475,
+              72.38778768180428
+            ],
+            [
+              55.80975835798346,
+              75.39489927644104
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.6137348987622312,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_04",
+      "camera_kind": "region",
+      "region_id": 4,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        58.811933331892185,
+        11.108,
+        101.49791553889506
+      ],
+      "target": [
+        63.59537840908024,
+        3.108,
+        105.64220139909521
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 302.0,
+      "source_feature_index_1based": 19,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "oblique_platform",
+      "platform_tangent_xz": [
+        0.0714098002354243,
+        0.9974470614675933
+      ],
+      "horizontal_view_direction_xz": [
+        0.7557959350279757,
+        0.6548072270486851
+      ],
+      "angle_from_platform_cross_deg": 45.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              57.038570474716835,
+              99.23843855783343
+            ],
+            [
+              57.98349348886404,
+              120.64892935240641
+            ],
+            [
+              70.66130443039583,
+              120.04660680377856
+            ],
+            [
+              69.52435319835786,
+              98.74435477564111
+            ],
+            [
+              57.038570474716835,
+              99.23843855783343
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 269.2721712048001,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              79.63334229952696,
+              101.8080460164612
+            ],
+            [
+              62.0850144989489,
+              122.0627931700524
+            ],
+            [
+              56.20158991226454,
+              107.40981567711525
+            ],
+            [
+              64.2916832131699,
+              98.07201459880382
+            ],
+            [
+              79.63334229952696,
+              101.8080460164612
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              57.54709750976891,
+              110.76087291466852
+            ],
+            [
+              61.451173903161546,
+              120.4841799240864
+            ],
+            [
+              63.53861783045739,
+              120.38500550413289
+            ],
+            [
+              70.26499524686956,
+              112.62124160723516
+            ],
+            [
+              69.55690267598682,
+              99.3542113431858
+            ],
+            [
+              67.398095909729,
+              98.8284944140068
+            ],
+            [
+              63.50273421254411,
+              98.98264054028114
+            ],
+            [
+              57.34115350678232,
+              106.09450103661516
+            ],
+            [
+              57.54709750976891,
+              110.76087291466852
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.7528917748771198,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_05",
+      "camera_kind": "region",
+      "region_id": 5,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        63.01733754278534,
+        11.108,
+        188.3221374422188
+      ],
+      "target": [
+        69.33771984319898,
+        3.108,
+        187.9916534423828
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 448.4,
+      "source_feature_index_1based": 20,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "cross_platform",
+      "platform_tangent_xz": [
+        0.0522172742944204,
+        0.9986357475402436
+      ],
+      "horizontal_view_direction_xz": [
+        0.9986357475402436,
+        -0.0522172742944204
+      ],
+      "angle_from_platform_cross_deg": 0.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              62.3320149241481,
+              178.6925307144411
+            ],
+            [
+              64.94985333818477,
+              210.10407044366002
+            ],
+            [
+              79.73070590640418,
+              208.97621301794425
+            ],
+            [
+              75.49825970490929,
+              177.2099484684877
+            ],
+            [
+              62.3320149241481,
+              178.6925307144411
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 445.87962529839876,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.23571224767441,
+              174.10847065098545
+            ],
+            [
+              79.63509485727269,
+              200.8711371691859
+            ],
+            [
+              65.2355860352938,
+              194.39204927338778
+            ],
+            [
+              64.59044559775641,
+              182.05398085035972
+            ],
+            [
+              78.23571224767441,
+              174.10847065098545
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.49825970490929,
+              177.2099484684877
+            ],
+            [
+              72.28869910265117,
+              177.57136037032114
+            ],
+            [
+              64.59044559775641,
+              182.05398085035972
+            ],
+            [
+              65.2355860352938,
+              194.39204927338778
+            ],
+            [
+              78.58803735991063,
+              200.40001154669184
+            ],
+            [
+              75.49825970490929,
+              177.2099484684877
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.49384669708248996,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_06",
+      "camera_kind": "region",
+      "region_id": 6,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        63.912490890202726,
+        11.108,
+        217.82371868952376
+      ],
+      "target": [
+        69.12916567336117,
+        3.108,
+        221.40739784707796
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 172.8,
+      "source_feature_index_1based": 21,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "oblique_platform",
+      "platform_tangent_xz": [
+        0.1824457636068611,
+        0.9832159189831647
+      ],
+      "horizontal_view_direction_xz": [
+        0.8242472803287282,
+        0.5662300070383897
+      ],
+      "angle_from_platform_cross_deg": 45.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              56.767624096246436,
+              216.311410585884
+            ],
+            [
+              60.479176919790916,
+              237.4272104925476
+            ],
+            [
+              83.39065687230323,
+              233.86080934479833
+            ],
+            [
+              78.72207562194671,
+              213.06450920272619
+            ],
+            [
+              56.767624096246436,
+              216.311410585884
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 484.3804493974046,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              84.63810089669606,
+              215.80472335288712
+            ],
+            [
+              69.4635741603036,
+              237.89391367709234
+            ],
+            [
+              61.979268863800556,
+              223.99033109904934
+            ],
+            [
+              68.97499737363921,
+              213.80681887525841
+            ],
+            [
+              84.63810089669606,
+              215.80472335288712
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.89833721224107,
+              235.80536392032286
+            ],
+            [
+              80.64282821984548,
+              221.62054483379018
+            ],
+            [
+              79.18096432221431,
+              215.1086392351298
+            ],
+            [
+              71.51345354883766,
+              214.13061121636295
+            ],
+            [
+              68.44034352121481,
+              214.585101513586
+            ],
+            [
+              61.979268863800556,
+              223.99033109904934
+            ],
+            [
+              68.53715467780667,
+              236.1729056120122
+            ],
+            [
+              70.89833721224107,
+              235.80536392032286
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.5251172819902623,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_07",
+      "camera_kind": "region",
+      "region_id": 7,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        74.85674404531414,
+        11.108,
+        252.6507284034204
+      ],
+      "target": [
+        80.9056997345978,
+        3.108,
+        250.7888510802295
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 502.2,
+      "source_feature_index_1based": 22,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "cross_platform",
+      "platform_tangent_xz": [
+        0.2941811371681244,
+        0.9557496840357675
+      ],
+      "horizontal_view_direction_xz": [
+        0.9557496840357675,
+        -0.2941811371681244
+      ],
+      "angle_from_platform_cross_deg": 0.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.30472853360698,
+              246.9433027463965
+            ],
+            [
+              77.36924278939841,
+              256.17364194989204
+            ],
+            [
+              79.72708569007227,
+              264.8536597639322
+            ],
+            [
+              88.51680261490401,
+              262.97847859049216
+            ],
+            [
+              84.38927437871462,
+              244.4069576691836
+            ],
+            [
+              75.30472853360698,
+              246.9433027463965
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 174.3730137394638,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              86.14930066769543,
+              235.15485982706986
+            ],
+            [
+              94.03312786832166,
+              260.76821297583035
+            ],
+            [
+              78.48830582313481,
+              257.9964009585395
+            ],
+            [
+              74.85372033179353,
+              246.18818657610217
+            ],
+            [
+              86.14930066769543,
+              235.15485982706986
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.88580993918232,
+              249.54128842911018
+            ],
+            [
+              78.48830582313481,
+              257.9964009585395
+            ],
+            [
+              87.77766828316139,
+              259.6527960221063
+            ],
+            [
+              84.38927437871462,
+              244.4069576691836
+            ],
+            [
+              75.30472853360698,
+              246.9433027463965
+            ],
+            [
+              75.88580993918232,
+              249.54128842911018
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.7063787011688764,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_08",
+      "camera_kind": "region",
+      "region_id": 8,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        87.16727916659532,
+        11.108,
+        295.99664123304206
+      ],
+      "target": [
+        92.70667509717568,
+        3.108,
+        299.05793913128707
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 80.0,
+      "source_feature_index_1based": 23,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "oblique_platform",
+      "platform_tangent_xz": [
+        0.27686448188419527,
+        0.9609089752265801
+      ],
+      "horizontal_view_direction_xz": [
+        0.8752380050957456,
+        0.48369249987571655
+      ],
+      "angle_from_platform_cross_deg": 45.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              86.561549457605,
+              294.4382095565088
+            ],
+            [
+              91.64306229533395,
+              312.9119304129854
+            ],
+            [
+              100.72614066750975,
+              310.4864167049527
+            ],
+            [
+              95.82598784554284,
+              292.6803940148093
+            ],
+            [
+              86.561549457605,
+              294.4382095565088
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 176.84994917237222,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              107.59970102343843,
+              291.97875753952667
+            ],
+            [
+              94.63711571301545,
+              315.43445989359094
+            ],
+            [
+              85.84072350079056,
+              302.32156859058557
+            ],
+            [
+              91.81670741071119,
+              291.5080698550311
+            ],
+            [
+              107.59970102343843,
+              291.97875753952667
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.73818740899358,
+              309.6222789658469
+            ],
+            [
+              92.74716944150674,
+              312.6170934746207
+            ],
+            [
+              96.79085684165048,
+              311.53728123276085
+            ],
+            [
+              99.61099995217316,
+              306.4342531089578
+            ],
+            [
+              95.82598784554284,
+              292.6803940148093
+            ],
+            [
+              90.62329407951098,
+              293.6675424611243
+            ],
+            [
+              87.76982623046833,
+              298.83087145308235
+            ],
+            [
+              90.73818740899358,
+              309.6222789658469
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.8875028122313703,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_09",
+      "camera_kind": "region",
+      "region_id": 9,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        103.68975566290459,
+        11.108,
+        352.9669643835149
+      ],
+      "target": [
+        109.6156285071198,
+        3.108,
+        350.7442446234636
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 80.0,
+      "source_feature_index_1based": 24,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "cross_platform",
+      "platform_tangent_xz": [
+        0.3511951182139725,
+        0.9363022957051179
+      ],
+      "horizontal_view_direction_xz": [
+        0.9363022957051179,
+        -0.3511951182139725
+      ],
+      "angle_from_platform_cross_deg": 0.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.95849737769458,
+              342.19785460969433
+            ],
+            [
+              108.96985143609345,
+              362.37472403235734
+            ],
+            [
+              118.5382983944146,
+              359.29063463723287
+            ],
+            [
+              110.23056722298497,
+              339.88578898180276
+            ],
+            [
+              100.95849737769458,
+              342.19785460969433
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 208.4500704446358,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              113.90835925025027,
+              334.8228911628926
+            ],
+            [
+              123.32011709562207,
+              359.91506932885767
+            ],
+            [
+              107.63660277758868,
+              358.08427362431627
+            ],
+            [
+              103.29761390298617,
+              346.516330240052
+            ],
+            [
+              113.90835925025027,
+              334.8228911628926
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.5382983944146,
+              359.29063463723287
+            ],
+            [
+              110.23056722298497,
+              339.88578898180276
+            ],
+            [
+              109.04626141369228,
+              340.1811052165018
+            ],
+            [
+              103.29761390298617,
+              346.516330240052
+            ],
+            [
+              107.63660277758868,
+              358.08427362431627
+            ],
+            [
+              118.38743947244474,
+              359.3392592890111
+            ],
+            [
+              118.5382983944146,
+              359.29063463723287
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.7603996240912219,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_10",
+      "camera_kind": "region",
+      "region_id": 10,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        131.40045530598306,
+        11.108,
+        415.7001384595189
+      ],
+      "target": [
+        137.09112378057634,
+        3.108,
+        418.47011037450284
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 80.0,
+      "source_feature_index_1based": 25,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "oblique_platform",
+      "platform_tangent_xz": [
+        0.32631362002864,
+        0.9452615624174107
+      ],
+      "horizontal_view_direction_xz": [
+        0.8991394342961239,
+        0.43766228726456036
+      ],
+      "angle_from_platform_cross_deg": 45.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              137.38192213181173,
+              430.17166813649237
+            ],
+            [
+              145.805965458625,
+              427.18274466553703
+            ],
+            [
+              136.75742331601214,
+              406.21562896622345
+            ],
+            [
+              128.23055706336163,
+              409.75747608346865
+            ],
+            [
+              137.38192213181173,
+              430.17166813649237
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 205.07755617795544,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              151.59707438110163,
+              410.6282719150231
+            ],
+            [
+              139.8680632071027,
+              434.7245141061338
+            ],
+            [
+              130.40362083954352,
+              422.08533830441013
+            ],
+            [
+              135.81090498669099,
+              410.9765392357675
+            ],
+            [
+              151.59707438110163,
+              410.6282719150231
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              143.06583558988973,
+              428.15496645504993
+            ],
+            [
+              144.74064757616952,
+              424.7142096301748
+            ],
+            [
+              138.78373192803085,
+              410.9109540739699
+            ],
+            [
+              135.81090498669099,
+              410.9765392357675
+            ],
+            [
+              132.1492699898943,
+              418.4990526334743
+            ],
+            [
+              137.38192213181173,
+              430.17166813649237
+            ],
+            [
+              143.06583558988973,
+              428.15496645504993
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.7059127925727502,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_11",
+      "camera_kind": "region",
+      "region_id": 11,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        137.8201940131097,
+        11.108,
+        452.0733034836052
+      ],
+      "target": [
+        143.6927816425196,
+        3.108,
+        449.7133953005541
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 80.0,
+      "source_feature_index_1based": 26,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "cross_platform",
+      "platform_tangent_xz": [
+        0.3728712221020717,
+        0.9278831024046658
+      ],
+      "horizontal_view_direction_xz": [
+        0.9278831024046658,
+        -0.3728712221020717
+      ],
+      "angle_from_platform_cross_deg": 0.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              140.97804437053856,
+              438.8686259887181
+            ],
+            [
+              129.27770798210986,
+              444.58436886873096
+            ],
+            [
+              139.49046898749657,
+              464.0152830183506
+            ],
+            [
+              157.81129945942666,
+              454.84242173237726
+            ],
+            [
+              148.8336610622937,
+              435.65017837798223
+            ],
+            [
+              140.97804437053856,
+              438.8686259887181
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 456.2225158589746,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              147.61414582363392,
+              433.6965311814911
+            ],
+            [
+              157.60680650690216,
+              458.5630814714191
+            ],
+            [
+              141.88496254701593,
+              457.0974564249921
+            ],
+            [
+              137.27816706367273,
+              445.633531531217
+            ],
+            [
+              147.61414582363392,
+              433.6965311814911
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              156.39634154572732,
+              455.5508619249624
+            ],
+            [
+              148.46063619689798,
+              435.8030067342891
+            ],
+            [
+              144.32202253034322,
+              437.49859751850624
+            ],
+            [
+              137.27816706367273,
+              445.633531531217
+            ],
+            [
+              141.88496254701593,
+              457.0974564249921
+            ],
+            [
+              151.51442579559458,
+              457.9951362745552
+            ],
+            [
+              156.39634154572732,
+              455.5508619249624
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.5720535646214749,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_12",
+      "camera_kind": "region",
+      "region_id": 12,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        153.49637105289753,
+        11.108,
+        472.91441872737215
+      ],
+      "target": [
+        159.56064485060188,
+        3.108,
+        474.7257815855555
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 80.0,
+      "source_feature_index_1based": 27,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "oblique_platform",
+      "platform_tangent_xz": [
+        0.4751547228583427,
+        0.8799022612457656
+      ],
+      "horizontal_view_direction_xz": [
+        0.9581699823542067,
+        0.2861997290623092
+      ],
+      "angle_from_platform_cross_deg": 45.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              150.4584310275386,
+              470.04150308063254
+            ],
+            [
+              154.52169697755016,
+              479.4100600904785
+            ],
+            [
+              159.44065972155659,
+              488.9012014041655
+            ],
+            [
+              170.75700922915712,
+              483.4019015179947
+            ],
+            [
+              161.6825570545625,
+              464.31921460386366
+            ],
+            [
+              150.4584310275386,
+              470.04150308063254
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 268.2252873057897,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              172.60438619041295,
+              464.63728094821806
+            ],
+            [
+              164.9344545608273,
+              490.31549622206325
+            ],
+            [
+              153.54724655811773,
+              479.37676100364087
+            ],
+            [
+              157.08322236162815,
+              467.5386440202496
+            ],
+            [
+              172.60438619041295,
+              464.63728094821806
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              154.52169697755016,
+              479.4100600904785
+            ],
+            [
+              155.4534630465791,
+              481.2079032319472
+            ],
+            [
+              162.1111941981188,
+              487.6034268936566
+            ],
+            [
+              166.36147746221016,
+              485.53795672991583
+            ],
+            [
+              168.44913624409097,
+              478.54866996591306
+            ],
+            [
+              162.713059877743,
+              466.48626142504105
+            ],
+            [
+              157.08322236162815,
+              467.5386440202496
+            ],
+            [
+              153.93876206911906,
+              478.0660036123022
+            ],
+            [
+              154.52169697755016,
+              479.4100600904785
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.7447023635317955,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_13",
+      "camera_kind": "region",
+      "region_id": 13,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        169.6975902932932,
+        11.108,
+        511.26999222985074
+      ],
+      "target": [
+        175.42520829673268,
+        3.108,
+        508.5772530846298
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 80.0,
+      "source_feature_index_1based": 28,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "cross_platform",
+      "platform_tangent_xz": [
+        0.4254593221430062,
+        0.9049775495566803
+      ],
+      "horizontal_view_direction_xz": [
+        0.9049775495566803,
+        -0.4254593221430062
+      ],
+      "angle_from_platform_cross_deg": 0.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              166.36395358655136,
+              505.0718645090237
+            ],
+            [
+              172.48166718526045,
+              517.4619803214446
+            ],
+            [
+              184.4632392115891,
+              512.0826416602358
+            ],
+            [
+              177.88446678384207,
+              498.5775405955501
+            ],
+            [
+              166.36395358655136,
+              505.0718645090237
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 189.83634622304373,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              178.42177167254192,
+              492.36190106303576
+            ],
+            [
+              189.82375280892612,
+              516.6146002327774
+            ],
+            [
+              174.04373893008602,
+              516.0528206858572
+            ],
+            [
+              168.78722148541686,
+              504.87189214886365
+            ],
+            [
+              178.42177167254192,
+              492.36190106303576
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              184.4632392115891,
+              512.0826416602358
+            ],
+            [
+              177.88446678384207,
+              498.5775405955501
+            ],
+            [
+              170.37428582811665,
+              502.81116690542245
+            ],
+            [
+              168.78722148541686,
+              504.87189214886365
+            ],
+            [
+              174.04373893008602,
+              516.0528206858572
+            ],
+            [
+              175.50450261237233,
+              516.1048248961129
+            ],
+            [
+              184.4632392115891,
+              512.0826416602358
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.834234504086704,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    },
+    {
+      "name": "region_14",
+      "camera_kind": "region",
+      "region_id": 14,
+      "channel_id": null,
+      "native_connection": null,
+      "passage_connections": [],
+      "eye": [
+        187.51675780497567,
+        11.108,
+        544.8673874895252
+      ],
+      "target": [
+        193.46950553064693,
+        3.108,
+        547.0170959841926
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "vertical_fov_deg": 50.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "start": 80.0,
+      "duration": 20.0,
+      "preview_time_s": 80.0,
+      "source_feature_index_1based": 29,
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_crs": "EPSG:4326",
+      "target_floor": "MainPlatform",
+      "support_floor": "MainPlatform",
+      "mount_height_above_surface_m": 8.0,
+      "pitch_down_deg": 51.651524393586605,
+      "mount_height_above_support_surface_m": 8.0,
+      "orientation_mode": "oblique_platform",
+      "platform_tangent_xz": [
+        0.4248929915354872,
+        0.905243583652502
+      ],
+      "horizontal_view_direction_xz": [
+        0.9405485922196772,
+        0.3396591610329145
+      ],
+      "angle_from_platform_cross_deg": 45.0,
+      "target_polygon_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              191.28077550325543,
+              556.8557652491145
+            ],
+            [
+              202.97967801755294,
+              551.2507980861701
+            ],
+            [
+              195.7523461333476,
+              536.4064172725193
+            ],
+            [
+              183.75709421915235,
+              542.783393882215
+            ],
+            [
+              191.28077550325543,
+              556.8557652491145
+            ]
+          ]
+        ]
+      },
+      "target_area_m2": 215.47595052713933,
+      "visible_ground_footprint_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              207.0602270355055,
+              537.6785028231844
+            ],
+            [
+              197.9576239302534,
+              562.884478455179
+            ],
+            [
+              187.20393958895616,
+              551.3223546293647
+            ],
+            [
+              191.40040259326446,
+              539.7019485758336
+            ],
+            [
+              207.0602270355055,
+              537.6785028231844
+            ]
+          ]
+        ]
+      },
+      "target_intersection_world_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              201.98715719538765,
+              551.7263167606762
+            ],
+            [
+              202.50842410734717,
+              550.2828789958203
+            ],
+            [
+              197.00430963433715,
+              538.977853491478
+            ],
+            [
+              191.40040259326446,
+              539.7019485758336
+            ],
+            [
+              187.65483794555067,
+              550.0737741016396
+            ],
+            [
+              189.83454840431276,
+              554.1507271103783
+            ],
+            [
+              192.02072378077057,
+              556.5012545766235
+            ],
+            [
+              201.98715719538765,
+              551.7263167606762
+            ]
+          ]
+        ]
+      },
+      "geometric_target_visible_fraction": 0.771372430767548,
+      "partial_coverage_allowed": true,
+      "coverage_note": "Ground-plane frustum intersection; occlusion and avatar visibility require native preview inspection. Not an A-Q business zone."
+    }
+  ],
+  "camera_setup_provenance": {
+    "setup_file": "config\\reference_camera_setup.json",
+    "setup_sha256": "a66230f8097541699d63b416fd04821a23cbac4921d533bfa90bb28df97ba76d",
+    "source_geojson": "config/sources/2026-11-12_\u53c2\u8003\u4e16\u754c\u76f8\u673a\u70b9.geojson",
+    "source_geojson_sha256": "d3ec3ff3227dca16e5ae2daa1ba5c07eb4abbd93f3198b10c8747e2b056975e8",
+    "source_visual_inventory": "E:\\MassMotion\\Bund_v2038_20261109\\results\\blender_inventory.json",
+    "source_visual_inventory_sha256": "326f6ee2d8289a69d41201a198537944c86724fde5206fa79fa0bdc56a4ea3ca",
+    "total_source_points": 14,
+    "used_feature_indices_1based": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "unused_feature_indices_1based": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "mapping_basis": "GeoJSON features are unlabeled; features 3..7 match native channel 4..8 upper landings within about 2..6 metres under the scene georeference. Features 1..9 are therefore explicitly assigned to channels 2..10.",
+    "setup": {
+      "schema_version": 1,
+      "source_geojson": "config/sources/2026-11-12_\u53c2\u8003\u4e16\u754c\u76f8\u673a\u70b9.geojson",
+      "source_visual_inventory": "E:/MassMotion/Bund_v2038_20261109/results/blender_inventory.json",
+      "source_crs": "EPSG:4326",
+      "projected_crs": "EPSG:32651",
+      "local_origin_easting_m": 355776.1107084543,
+      "local_origin_northing_m": 3457272.9634662997,
+      "coordinate_convention": "MassMotion x=E-origin_E, z=origin_N-N, y=relative height; horizontal camera positions are not snapped",
+      "reference_platform_height_m": 3.124,
+      "mount_height_above_reference_platform_m": 8.0,
+      "passage_capture_length_m": 12.0,
+      "head_height_m": 1.8,
+      "vertical_fov_limits_deg": [
+        45.0,
+        100.0
+      ],
+      "fov_margin_deg": 8.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "clip_start_s": 60.0,
+      "clip_duration_s": 20.0,
+      "mapping_basis": "GeoJSON features are unlabeled; features 3..7 match native channel 4..8 upper landings within about 2..6 metres under the scene georeference. Features 1..9 are therefore explicitly assigned to channels 2..10.",
+      "channels": [
+        {
+          "channel_id": 2,
+          "source_feature_index_1based": 1,
+          "native_connection": null,
+          "visual_mesh_names": [
+            "02\u53f7_\u77f3\u9636"
+          ],
+          "visual_roi_clip_world_xz": [
+            76.0,
+            -376.0,
+            94.0,
+            -351.0
+          ],
+          "mount_height_m": 6.0,
+          "framing_mode": "local_passage",
+          "focus_point_world_m": [
+            86.32,
+            2.45,
+            -359.18
+          ],
+          "vertical_fov_deg": 45.0
+        },
+        {
+          "channel_id": 3,
+          "source_feature_index_1based": 2,
+          "native_connection": null,
+          "visual_mesh_names": [
+            "03A\u53f7_\u77f3\u9636",
+            "03B\u53f7_\u77f3\u9636"
+          ],
+          "mount_height_m": 6.0,
+          "framing_mode": "local_passage",
+          "focus_point_world_m": [
+            73.25,
+            1.71,
+            -221.09
+          ],
+          "vertical_fov_deg": 45.0,
+          "pitch_down_deg": 33.0
+        },
+        {
+          "channel_id": 4,
+          "source_feature_index_1based": 3,
+          "native_connection": "Stair04",
+          "mount_height_m": 8.0,
+          "target_world_m": [
+            52.764509519892066,
+            2.1594168109681178,
+            -78.83715055349982
+          ],
+          "vertical_fov_deg": 45.0
+        },
+        {
+          "channel_id": 5,
+          "source_feature_index_1based": 4,
+          "native_connection": "Stair05",
+          "framing_mode": "local_passage",
+          "focus_point_world_m": [
+            46.2,
+            2.53,
+            34.58
+          ],
+          "mount_height_m": 6.0,
+          "vertical_fov_deg": 45.0
+        },
+        {
+          "channel_id": 6,
+          "source_feature_index_1based": 5,
+          "native_connection": "Stair06",
+          "framing_mode": "local_passage",
+          "focus_point_world_m": [
+            45.55,
+            2.53,
+            64.09
+          ],
+          "mount_height_m": 6.0,
+          "vertical_fov_deg": 45.0
+        },
+        {
+          "channel_id": 7,
+          "source_feature_index_1based": 6,
+          "native_connection": "Ramp07",
+          "framing_mode": "local_passage",
+          "focus_point_world_m": [
+            57.85,
+            3.77,
+            196.0
+          ],
+          "mount_height_m": 6.0,
+          "vertical_fov_deg": 45.0
+        },
+        {
+          "channel_id": 8,
+          "source_feature_index_1based": 7,
+          "native_connection": "Stair08",
+          "framing_mode": "local_passage",
+          "focus_point_world_m": [
+            64.56,
+            2.53,
+            254.35
+          ],
+          "mount_height_m": 6.0,
+          "vertical_fov_deg": 45.0
+        },
+        {
+          "channel_id": 9,
+          "source_feature_index_1based": 8,
+          "native_connection": null,
+          "visual_mesh_names": [
+            "09\u53f7_\u53cc\u8dd1\u77f3\u9636\u4e0e\u4f11\u606f\u5e73\u53f0"
+          ],
+          "framing_mode": "local_passage",
+          "focus_point_world_m": [
+            122.78,
+            2.52,
+            429.91
+          ],
+          "mount_height_m": 6.0,
+          "vertical_fov_deg": 45.0
+        },
+        {
+          "channel_id": 10,
+          "source_feature_index_1based": 9,
+          "native_connection": null,
+          "visual_mesh_names": [
+            "10\u53f7_\u8fde\u7eed\u7f13\u5761\u4e0e\u7aef\u90e8\u7f13\u63a5"
+          ],
+          "visual_roi_clip_world_xz": [
+            139.0,
+            473.0,
+            158.0,
+            489.0
+          ],
+          "mount_height_m": 6.0,
+          "framing_mode": "local_passage",
+          "focus_point_world_m": [
+            150.8,
+            3.77,
+            486.0
+          ],
+          "vertical_fov_deg": 45.0
+        }
+      ],
+      "local_framing": {
+        "reference_channel_id": 4,
+        "vertical_fov_deg": 45.0,
+        "pitch_down_deg": 43.47134655325531,
+        "mount_height_m": 6.0,
+        "half_length_m": 2.0,
+        "half_width_m": 3.0,
+        "scope": "local passage close-up; does not force the entire stairway/ramp into frame"
+      }
+    },
+    "region_cameras": {
+      "setup_file": "config\\reference_region_camera_setup.json",
+      "setup_sha256": "147c5c66c7370d468667039bf27e39d680df10e008d038ee283306539301d69c",
+      "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+      "source_geojson_sha256": "9d88c1ddd0b3b0ca46371d5185e59b262f85dffb436fe9693e53ab47418ca5d2",
+      "added_camera_count": 14,
+      "excluded_source_features": [
+        {
+          "source_feature_index_1based": 1,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 2,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 3,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 4,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 5,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 6,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 7,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 8,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 9,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 10,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 11,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 12,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 13,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 14,
+          "reason": "context point"
+        },
+        {
+          "source_feature_index_1based": 15,
+          "reason": "hidden polygon"
+        }
+      ],
+      "setup": {
+        "schema_version": 1,
+        "source_geojson": "config/sources/2026-11-12_\u65b0\u589e\u76f8\u673a\u76ee\u6807\u533a\u57df.geojson",
+        "source_crs": "EPSG:4326",
+        "projected_crs": "EPSG:32651",
+        "local_origin_easting_m": 355776.1107084543,
+        "local_origin_northing_m": 3457272.9634662997,
+        "mount_height_above_surface_m": 8.0,
+        "pitch_down_deg": 51.651524393586605,
+        "vertical_fov_deg": 50.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "clip_start_s": 80.0,
+        "clip_duration_s": 20.0,
+        "preview_time_overrides_s": {
+          "region_01": 337.0,
+          "region_02": 298.8,
+          "region_03": 308.4,
+          "region_04": 302.0,
+          "region_05": 448.4,
+          "region_06": 172.8,
+          "region_07": 502.2
+        },
+        "preview_time_basis": "Existing recorded trajectories: choose populated frames for visual review only. Camera pose selection uses the supplied polygons, not future crowd truth.",
+        "partial_coverage_allowed": true,
+        "region_numbering": "Visible polygons in source feature order; points and visibility=false polygons are retained as source context. IDs are independent of A-Q business zones.",
+        "orientation_mode_by_region": {
+          "region_01": "cross_platform",
+          "region_02": "cross_platform",
+          "region_03": "oblique_platform",
+          "region_04": "oblique_platform",
+          "region_05": "cross_platform",
+          "region_06": "oblique_platform",
+          "region_07": "cross_platform",
+          "region_08": "oblique_platform",
+          "region_09": "cross_platform",
+          "region_10": "oblique_platform",
+          "region_11": "cross_platform",
+          "region_12": "oblique_platform",
+          "region_13": "cross_platform",
+          "region_14": "oblique_platform"
+        },
+        "oblique_angle_from_cross_deg": 45.0,
+        "pose_policy": "Mix land-to-river transverse views and 45-degree oblique views. Regions 1,2 follow the transverse user arrows; 3,4,6 follow the oblique arrows; the remaining regions alternate. Estimate local platform direction from adjacent polygon centres.",
+        "height_adjustment_policy": "Raise the camera vertically by two metres; retain horizontal position, focus point, heading and field of view."
+      }
+    }
+  },
+  "network_layout": "D:\\PHDResearch\\Crowd-Control-Agent\\artifacts\\bund_reference\\network_layout.json",
+  "network_revision": {
+    "name": "channels_02_10_bidirectional",
+    "source_project": "E:\\MassMotion\\Bund_v2038_20261109\\bund_v2038.mm",
+    "source_geometry": "config\\geometry\\2026-11-12_channel_passage_surfaces.json.gz",
+    "source_blend_sha256": "225edc4587987918b2c771989291337ddb851fe093dbfc0615eb5ee6e2150408",
+    "modified_original_objects": [
+      "MainPlatform",
+      "LowerPromenade"
+    ],
+    "added_objects": [
+      "Landing03",
+      "Landing09",
+      "Stair02",
+      "Stair03A",
+      "Stair03B",
+      "Stair09",
+      "Ramp10",
+      "Stair09Access"
+    ],
+    "source_geometry_sha256": "131e63295301a44a9f948d8e521d8db1301434317d10ebc469b28bce7de07d95",
+    "scope": "Source-aligned passage connections and required local landings; not full-site elevation calibration"
+  }
+}

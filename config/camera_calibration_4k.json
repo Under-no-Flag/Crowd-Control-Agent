@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "world": "MassMotion local metres; X/Z horizontal, +Y up",
+  "blender_world": "(X,Y,Z)=(mm_x,-mm_z,mm_y)",
+  "camera": "OpenCV: +X image right, +Y image down, +Z forward; homogeneous pixel s*[u,v,1]=K*(R*world_mm+t)",
+  "pixel_origin": "top-left; continuous pixel-edge convention; validate detector coordinate convention before pixel-centre adjustments",
+  "provenance": "Reconstructed with the exact rendering camera code and cross-checked against completed render report; no video-image calibration estimate",
+  "cameras": [
+    {
+      "camera_id": "01_stairs04",
+      "position_world_mm_m": [
+        75,
+        17,
+        -61
+      ],
+      "look_at_world_mm_m": [
+        52,
+        1.7,
+        -79
+      ],
+      "up_world_mm": [
+        -0.3654366433620453,
+        0.8858123421669006,
+        -0.28599393367767334
+      ],
+      "forward_world_mm": [
+        -0.6975817680358887,
+        -0.4640434980392456,
+        -0.5459335446357727
+      ],
+      "yaw_from_positive_z_deg": -128.04704187180712,
+      "pitch_from_horizontal_deg": -27.648336435177402,
+      "roll_about_view_deg": 0,
+      "blender_camera_to_world": [
+        [
+          0.616308331489563,
+          -0.3654366433620453,
+          0.6975815892219543,
+          75.0
+        ],
+        [
+          0.7875049710273743,
+          0.28599393367767334,
+          -0.5459335446357727,
+          61.0
+        ],
+        [
+          -1.0938230765589196e-08,
+          0.8858123421669006,
+          0.46404361724853516,
+          17.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "blender_quaternion_wxyz": [
+        0.7691465616226196,
+        0.4653683304786682,
+        0.226738840341568,
+        0.37474703788757324
+      ],
+      "world_mm_to_opencv_R": [
+        [
+          0.616308331489563,
+          -1.0938230765589196e-08,
+          -0.7875049710273743
+        ],
+        [
+          0.3654366433620453,
+          -0.8858123421669006,
+          0.28599393367767334
+        ],
+        [
+          -0.6975815892219543,
+          -0.46404361724853516,
+          -0.5459335446357727
+        ]
+      ],
+      "world_mm_to_opencv_t_m": [
+        -94.26092529296875,
+        5.0966901779174805,
+        26.905414581298828
+      ],
+      "K_pixels": [
+        [
+          4030.61474609375,
+          0.0,
+          1920.0
+        ],
+        [
+          0.0,
+          4030.614990234375,
+          1080.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "image_size": [
+        3840,
+        2160
+      ],
+      "vertical_fov_deg": 30,
+      "distortion": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clip_video_start_simulation_s": 60,
+      "frame_period_s": 0.2,
+      "frames": 100,
+      "last_observed_simulation_s": 79.8,
+      "projection_check_max_error_px": 0.0011254326730093856
+    },
+    {
+      "camera_id": "02_platform34",
+      "position_world_mm_m": [
+        95,
+        19,
+        -160
+      ],
+      "look_at_world_mm_m": [
+        72,
+        3.5,
+        -145
+      ],
+      "up_world_mm": [
+        -0.41174280643463135,
+        0.87083899974823,
+        0.26852792501449585
+      ],
+      "forward_world_mm": [
+        -0.7294239401817322,
+        -0.49156832695007324,
+        0.47571128606796265
+      ],
+      "yaw_from_positive_z_deg": -56.88865689709382,
+      "pitch_from_horizontal_deg": -29.443715374157776,
+      "roll_about_view_deg": 0,
+      "blender_camera_to_world": [
+        [
+          -0.5462678074836731,
+          -0.41174280643463135,
+          0.7294239401817322,
+          95.0
+        ],
+        [
+          0.8376105427742004,
+          -0.26852792501449585,
+          0.4757113754749298,
+          160.0
+        ],
+        [
+          -2.949080801784021e-08,
+          0.87083899974823,
+          0.49156829714775085,
+          19.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "blender_quaternion_wxyz": [
+        0.4113309383392334,
+        0.24015192687511444,
+        0.44333159923553467,
+        0.7593358755111694
+      ],
+      "world_mm_to_opencv_R": [
+        [
+          -0.5462678074836731,
+          -2.949080801784021e-08,
+          -0.8376105427742004
+        ],
+        [
+          0.41174280643463135,
+          -0.87083899974823,
+          -0.26852792501449585
+        ],
+        [
+          -0.7294239401817322,
+          -0.49156829714775085,
+          0.4757113754749298
+        ]
+      ],
+      "world_mm_to_opencv_t_m": [
+        -82.12223815917969,
+        -65.53409576416016,
+        154.7489013671875
+      ],
+      "K_pixels": [
+        [
+          4030.61474609375,
+          0.0,
+          1920.0
+        ],
+        [
+          0.0,
+          4030.614990234375,
+          1080.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "image_size": [
+        3840,
+        2160
+      ],
+      "vertical_fov_deg": 30,
+      "distortion": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clip_video_start_simulation_s": 70,
+      "frame_period_s": 0.2,
+      "frames": 100,
+      "last_observed_simulation_s": 89.8,
+      "projection_check_max_error_px": 0.0013810679320049757
+    },
+    {
+      "camera_id": "03_stairs05_06",
+      "position_world_mm_m": [
+        69,
+        18,
+        60
+      ],
+      "look_at_world_mm_m": [
+        46,
+        1.7,
+        43
+      ],
+      "up_world_mm": [
+        -0.39818626642227173,
+        0.8688086271286011,
+        -0.2943115234375
+      ],
+      "forward_world_mm": [
+        -0.6986752152442932,
+        -0.49514806270599365,
+        -0.5164121389389038
+      ],
+      "yaw_from_positive_z_deg": -126.46923562697992,
+      "pitch_from_horizontal_deg": -29.679514232686845,
+      "roll_about_view_deg": 0,
+      "blender_camera_to_world": [
+        [
+          0.5943909883499146,
+          -0.39818626642227173,
+          0.6986752152442932,
+          69.0
+        ],
+        [
+          0.8041762113571167,
+          0.2943115234375,
+          -0.5164120197296143,
+          -60.0
+        ],
+        [
+          6.097200966337368e-09,
+          0.8688086271286011,
+          0.49514803290367126,
+          18.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "blender_quaternion_wxyz": [
+        0.771986186504364,
+        0.44858986139297485,
+        0.22625897824764252,
+        0.3893730640411377
+      ],
+      "world_mm_to_opencv_R": [
+        [
+          0.5943909883499146,
+          6.097200966337368e-09,
+          -0.8041762113571167
+        ],
+        [
+          0.39818626642227173,
+          -0.8688086271286011,
+          0.2943115234375
+        ],
+        [
+          -0.6986752152442932,
+          -0.49514803290367126,
+          -0.5164120197296143
+        ]
+      ],
+      "world_mm_to_opencv_t_m": [
+        7.2375946044921875,
+        -29.49498748779297,
+        88.1059799194336
+      ],
+      "K_pixels": [
+        [
+          4030.61474609375,
+          0.0,
+          1920.0
+        ],
+        [
+          0.0,
+          4030.614990234375,
+          1080.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "image_size": [
+        3840,
+        2160
+      ],
+      "vertical_fov_deg": 30,
+      "distortion": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "clip_video_start_simulation_s": 80,
+      "frame_period_s": 0.2,
+      "frames": 100,
+      "last_observed_simulation_s": 99.8,
+      "projection_check_max_error_px": 0.000781631376639752
+    }
+  ],
+  "all_projection_checks_passed": true,
+  "has_common_observation_time": false,
+  "synchronization_note": "Current intervals 60..79.8,70..89.8,80..99.8 s have no common time for all three cameras. Do not merge them as a synchronous snapshot."
+}

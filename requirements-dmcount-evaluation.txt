@@ -1,0 +1,6 @@
+# Python 3.8 alphapose: cached model-output evaluation; does not alter torch.
+numpy>=1.24,<1.25
+scipy>=1.10,<1.11
+matplotlib>=3.7,<3.8
+shapely>=2.0,<2.1
+OpenEXR==3.2.4

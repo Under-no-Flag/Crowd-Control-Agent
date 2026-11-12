@@ -1,0 +1,20 @@
+{
+  "status": "posthoc_single_case_development_not_acceptance",
+  "state_time_s": 89.8,
+  "sample_interval_s": 0.2,
+  "forecast_horizons_s": [5,10,30],
+  "integration_rule": "right_endpoint_rectangle_over_future_intervals; t0 only used for initial state and peak",
+  "partition": "existing 32 image ROIs with fixed visible walkable joint-surface support areas",
+  "density_interpretation": "joint-region average density proxy; not fine-scale world density or injury probability",
+  "diagnostic_density_levels_ppm2": [0.5,1.0,1.5,2.0],
+  "density_levels_are_operational_warning_limits": false,
+  "hotspot_top_k": 3,
+  "diagnostic_cross_section": {"z_m":-140.0,"x_min_m":45.0,"x_max_m":90.0,"require_static_head_visible":true},
+  "cross_section_is_validated_business_gate": false,
+  "reference_trajectory_file": "artifacts/platform_1000/trajectories.csv",
+  "case_count": 1,
+  "independent_validation": false,
+  "operational_alarm_policy_registered": false,
+  "probabilistic_forecast_evaluated": false,
+  "acceptance_tolerances_registered": false
+}

@@ -1,0 +1,23 @@
+{
+  "status": "Single-case development protocol, not independent preregistration. The 5% area regularization was fixed on packing feasibility before first scoring; native-height adapter was corrected after development diagnostics using SDK calibration.",
+  "baseline_directory": "artifacts/platform_dmcount",
+  "output_directory": "artifacts/platform_dmcount_density",
+  "camera_id": "02_platform34",
+  "state_time_s": 89.8,
+  "position_seed": 20261114,
+  "image_mass_sampling": "fractional-overlap 8x8 count mass; uniform image coordinate within selected cell and ROI",
+  "world_mapping": "camera ray intersects walkable triangles translated upward by the existing head anchor",
+  "native_floor_adapter": "Use flat native floor elevations from the existing baseline SDK injection audit; ray-map at native height, retain input mesh height for SDK requests, and require both projections to remain in their owned ROI. No reference trajectories used.",
+  "multiple_legal_surfaces": "uniform probability over distinct legal surface intersections; ambiguity retained as a prior",
+  "uniform_fallback": false,
+  "legal_area_regularization_fraction": 0.05,
+  "regularization_reason": "Pure sharp image mass could not pack roi_1_1 under the unchanged 0.45m body spacing. Explicit fixed mixture chosen on geometry feasibility before reading evaluation truth; acceptance fractions are audited.",
+  "max_proposals_per_agent": 20000,
+  "keep_baseline_counts_individuals_horizontal_velocities_and_goals": true,
+  "image_evaluation_cell_sizes_px": [64, 128, 256],
+  "world_evaluation_cell_sizes_m": [1.0, 2.0],
+  "forecast_horizons_s": [5, 10, 30],
+  "diagnostic_density_levels_ppm2": [0.5, 1.0, 1.5, 2.0],
+  "truth_policy": "Reference trajectories are read only by the evaluation script, after initialization and simulation",
+  "image_truth_limit": "Generic head-anchor static-visibility projection proxy; no human-human occlusion annotation"
+}

@@ -1,0 +1,55 @@
+{
+  "cameras": [
+    {
+      "name": "01_stairs04",
+      "eye": [
+        75,
+        17,
+        -61
+      ],
+      "target": [
+        52,
+        1.7,
+        -79
+      ],
+      "start": 60,
+      "duration": 20
+    },
+    {
+      "name": "02_platform34",
+      "eye": [
+        95,
+        19,
+        -160
+      ],
+      "target": [
+        72,
+        3.5,
+        -145
+      ],
+      "start": 70,
+      "duration": 20
+    },
+    {
+      "name": "03_stairs05_06",
+      "eye": [
+        69,
+        18,
+        60
+      ],
+      "target": [
+        46,
+        1.7,
+        43
+      ],
+      "start": 80,
+      "duration": 20
+    }
+  ],
+  "fps": 5,
+  "resolution": [
+    3840,
+    2160
+  ],
+  "purpose": "Native 4K close-up frames at the same 5Hz and time interval as baseline API test; no upscaling or person-scale changes"
+}

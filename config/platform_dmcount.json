@@ -1,0 +1,18 @@
+{
+  "provider": "dm-count",
+  "model": "dm-count",
+  "python": "D:/Anaconda/envs/Alphapose/python.exe",
+  "weight_sha256": "16ef954a2cef40c66ee664f69273559553b735d5e2c9f90e2444f3c25dd45e05",
+  "frame_indices": [89,94,99],
+  "scene": "dense",
+  "tile_core": 768,
+  "halo": 64,
+  "max_side": 0,
+  "output_stride": 8,
+  "output_units": "count mass per image output cell, not persons per square metre",
+  "outside_region_policy": "keep border mass unassigned; do not renormalize",
+  "integer_policy": "round assigned total once; allocate by largest remainder",
+  "background_subtraction": false,
+  "baidu_roi_counts_used": false,
+  "status": "Reuse tested QNRF weights without training or count calibration"
+}

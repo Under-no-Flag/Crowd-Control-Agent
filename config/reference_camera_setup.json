@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "source_geojson": "config/sources/2026-11-12_参考世界相机点.geojson",
+  "source_visual_inventory": "E:/MassMotion/Bund_v2038_20261109/results/blender_inventory.json",
+  "source_crs": "EPSG:4326",
+  "projected_crs": "EPSG:32651",
+  "local_origin_easting_m": 355776.1107084543,
+  "local_origin_northing_m": 3457272.9634662997,
+  "coordinate_convention": "MassMotion x=E-origin_E, z=origin_N-N, y=relative height; horizontal camera positions are not snapped",
+  "reference_platform_height_m": 3.124,
+  "mount_height_above_reference_platform_m": 8.0,
+  "passage_capture_length_m": 12.0,
+  "head_height_m": 1.8,
+  "vertical_fov_limits_deg": [
+    45.0,
+    100.0
+  ],
+  "fov_margin_deg": 8.0,
+  "resolution": [
+    1280,
+    720
+  ],
+  "clip_start_s": 60.0,
+  "clip_duration_s": 20.0,
+  "mapping_basis": "GeoJSON features are unlabeled; features 3..7 match native channel 4..8 upper landings within about 2..6 metres under the scene georeference. Features 1..9 are therefore explicitly assigned to channels 2..10.",
+  "channels": [
+    {
+      "channel_id": 2,
+      "source_feature_index_1based": 1,
+      "native_connection": null,
+      "visual_mesh_names": [
+        "02号_石阶"
+      ],
+      "visual_roi_clip_world_xz": [
+        76.0,
+        -376.0,
+        94.0,
+        -351.0
+      ],
+      "mount_height_m": 6.0,
+      "framing_mode": "local_passage",
+      "focus_point_world_m": [
+        86.32,
+        2.45,
+        -359.18
+      ],
+      "vertical_fov_deg": 45.0
+    },
+    {
+      "channel_id": 3,
+      "source_feature_index_1based": 2,
+      "native_connection": null,
+      "visual_mesh_names": [
+        "03A号_石阶",
+        "03B号_石阶"
+      ],
+      "mount_height_m": 6.0,
+      "framing_mode": "local_passage",
+      "focus_point_world_m": [
+        73.25,
+        1.71,
+        -221.09
+      ],
+      "vertical_fov_deg": 45.0,
+      "pitch_down_deg": 33.0
+    },
+    {
+      "channel_id": 4,
+      "source_feature_index_1based": 3,
+      "native_connection": "Stair04",
+      "mount_height_m": 8.0,
+      "target_world_m": [
+        52.764509519892066,
+        2.1594168109681178,
+        -78.83715055349982
+      ],
+      "vertical_fov_deg": 45.0
+    },
+    {
+      "channel_id": 5,
+      "source_feature_index_1based": 4,
+      "native_connection": "Stair05",
+      "framing_mode": "local_passage",
+      "focus_point_world_m": [
+        46.2,
+        2.53,
+        34.58
+      ],
+      "mount_height_m": 6.0,
+      "vertical_fov_deg": 45.0
+    },
+    {
+      "channel_id": 6,
+      "source_feature_index_1based": 5,
+      "native_connection": "Stair06",
+      "framing_mode": "local_passage",
+      "focus_point_world_m": [
+        45.55,
+        2.53,
+        64.09
+      ],
+      "mount_height_m": 6.0,
+      "vertical_fov_deg": 45.0
+    },
+    {
+      "channel_id": 7,
+      "source_feature_index_1based": 6,
+      "native_connection": "Ramp07",
+      "framing_mode": "local_passage",
+      "focus_point_world_m": [
+        57.85,
+        3.77,
+        196.0
+      ],
+      "mount_height_m": 6.0,
+      "vertical_fov_deg": 45.0
+    },
+    {
+      "channel_id": 8,
+      "source_feature_index_1based": 7,
+      "native_connection": "Stair08",
+      "framing_mode": "local_passage",
+      "focus_point_world_m": [
+        64.56,
+        2.53,
+        254.35
+      ],
+      "mount_height_m": 6.0,
+      "vertical_fov_deg": 45.0
+    },
+    {
+      "channel_id": 9,
+      "source_feature_index_1based": 8,
+      "native_connection": null,
+      "visual_mesh_names": [
+        "09号_双跑石阶与休息平台"
+      ],
+      "framing_mode": "local_passage",
+      "focus_point_world_m": [
+        122.78,
+        2.52,
+        429.91
+      ],
+      "mount_height_m": 6.0,
+      "vertical_fov_deg": 45.0
+    },
+    {
+      "channel_id": 10,
+      "source_feature_index_1based": 9,
+      "native_connection": null,
+      "visual_mesh_names": [
+        "10号_连续缓坡与端部缓接"
+      ],
+      "visual_roi_clip_world_xz": [
+        139.0,
+        473.0,
+        158.0,
+        489.0
+      ],
+      "mount_height_m": 6.0,
+      "framing_mode": "local_passage",
+      "focus_point_world_m": [
+        150.8,
+        3.77,
+        486.0
+      ],
+      "vertical_fov_deg": 45.0
+    }
+  ],
+  "local_framing": {
+    "reference_channel_id": 4,
+    "vertical_fov_deg": 45.0,
+    "pitch_down_deg": 43.47134655325531,
+    "mount_height_m": 6.0,
+    "half_length_m": 2.0,
+    "half_width_m": 3.0,
+    "scope": "local passage close-up; does not force the entire stairway/ramp into frame"
+  }
+}
