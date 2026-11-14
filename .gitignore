@@ -1,6 +1,7 @@
 artifacts/
 __pycache__/
 *.pyc
+.DS_Store
 .dev.env
 .env
 .env.*
@@ -13,3 +14,5 @@ __pycache__/
 /doc/framework/literature/pdf/2026-11-10_D05_yu-twin-osse.pdf
 /doc/framework/literature/pdf/2026-11-10_D06_vid2sid.pdf
 /doc/framework/literature/pdf/2026-11-10_F07_urban-open-space-risk.pdf
+/doc/framework/literature/pdf/2026-11-12_A25_musuuza-seasonal-streamflow-assimilation.pdf
+/doc/framework/literature/pdf/2026-11-13_A30_nonlinear-functional-observability.pdf
