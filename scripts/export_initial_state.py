@@ -19,7 +19,7 @@ if latest_t is None:raise RuntimeError('No frame available at or before issue ti
 agents=[];hidden=[]
 for aid,r in latest.items():
     agents.append(dict(agent_id=aid,position_m=[float(r[k]) for k in ['x_m','y_m','z_m']],velocity_mps=[float(r[k]) for k in ['vx_mps','vy_mps','vz_mps']],speed_mps=float(r['speed_mps']),surface=r['floor'],destination_posterior=None,destination_observed=False))
-    hidden.append(dict(agent_id=aid,initial_goal=r['initial_goal'],current_goal=r['current_goal'],desired_speed_mps=float(r['desired_speed_mps'])))
+    hidden.append(dict(agent_id=aid,initial_goal=r.get('intended_final_goal',r['initial_goal']),current_goal=r['current_goal'],desired_speed_mps=float(r['desired_speed_mps'])))
 metadata=dict(issue_time_s=args.time,observation_time_s=latest_t,available_at_s=latest_t,coordinate_system='MassMotion local metres; Y up; horizontal X,Z',source='synthetic_reference_sdk_truth',video_detection_implemented=False)
 for name,data in [('initial_state',dict(metadata=metadata,agents=agents)),('hidden_truth',dict(metadata=metadata,agents=hidden))]:
     (args.directory/(name+'.json')).write_text(json.dumps(data,indent=2),encoding='utf8')

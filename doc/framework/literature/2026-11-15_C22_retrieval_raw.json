@@ -1,0 +1,1792 @@
+{
+  "id": "C22",
+  "doi": "10.1109/TAC.2020.2966717",
+  "pdf_url": "https://arxiv.org/pdf/1908.00468v3",
+  "openalex": {
+    "status": 200,
+    "data": {
+      "id": "https://openalex.org/W2965027687",
+      "doi": "https://doi.org/10.1109/tac.2020.2966717",
+      "title": "Data Informativity: A New Perspective on Data-Driven Analysis and Control",
+      "display_name": "Data Informativity: A New Perspective on Data-Driven Analysis and Control",
+      "publication_year": 2020,
+      "publication_date": "2020-01-15",
+      "ids": {
+        "openalex": "https://openalex.org/W2965027687",
+        "doi": "https://doi.org/10.1109/tac.2020.2966717",
+        "mag": "2965027687"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.1109/tac.2020.2966717",
+        "doi": "https://doi.org/10.1109/tac.2020.2966717",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/tac.2020.2966717",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S184954342",
+          "display_name": "IEEE Transactions on Automatic Control",
+          "issn_l": "0018-9286",
+          "issn": [
+            "0018-9286",
+            "1558-2523",
+            "2334-3303"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "ki-jl-1",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Transactions on Automatic Control",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W2965027687"
+      ],
+      "child_works_count": 0,
+      "type": "article",
+      "is_traditional": true,
+      "indexed_in": [
+        "arxiv",
+        "crossref",
+        "datacite"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/1908.00468",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5087952337",
+            "display_name": "Henk J. van Waarde",
+            "orcid": "https://orcid.org/0000-0002-2561-2682",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2561-2682"
+            ]
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I169381384",
+              "display_name": "University of Groningen",
+              "ror": "https://ror.org/012p63287",
+              "country_code": "NL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I169381384"
+              ]
+            }
+          ],
+          "countries": [
+            "NL"
+          ],
+          "is_corresponding": false,
+          "raw_author_name": "Henk J. van Waarde",
+          "raw_affiliation_strings": [
+            "Bernoulli Institute for Mathematics, Computer Science and Artificial Intelligence",
+            "Engineering and Technology Institute Groningen, University of Groningen, Groningen, AG, The Netherlands"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-2561-2682",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Bernoulli Institute for Mathematics, Computer Science and Artificial Intelligence",
+              "institution_ids": []
+            },
+            {
+              "raw_affiliation_string": "Engineering and Technology Institute Groningen, University of Groningen, Groningen, AG, The Netherlands",
+              "institution_ids": [
+                "https://openalex.org/I169381384"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5075605431",
+            "display_name": "Jaap Eising",
+            "orcid": "https://orcid.org/0000-0003-2155-8196",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2155-8196"
+            ]
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I169381384",
+              "display_name": "University of Groningen",
+              "ror": "https://ror.org/012p63287",
+              "country_code": "NL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I169381384"
+              ]
+            }
+          ],
+          "countries": [
+            "NL"
+          ],
+          "is_corresponding": false,
+          "raw_author_name": "Jaap Eising",
+          "raw_affiliation_strings": [
+            "Bernoulli Institute for Mathematics, Computer Science, and Artificial Intelligence, University of Groningen, Groningen, AG, The Netherlands"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-2155-8196",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Bernoulli Institute for Mathematics, Computer Science, and Artificial Intelligence, University of Groningen, Groningen, AG, The Netherlands",
+              "institution_ids": [
+                "https://openalex.org/I169381384"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5045235248",
+            "display_name": "Harry L. Trentelman",
+            "orcid": "https://orcid.org/0000-0001-9463-8651",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-9463-8651"
+            ]
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I169381384",
+              "display_name": "University of Groningen",
+              "ror": "https://ror.org/012p63287",
+              "country_code": "NL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I169381384"
+              ]
+            }
+          ],
+          "countries": [
+            "NL"
+          ],
+          "is_corresponding": false,
+          "raw_author_name": "Harry L. Trentelman",
+          "raw_affiliation_strings": [
+            "Bernoulli Institute for Mathematics, Computer Science, and Artificial Intelligence, University of Groningen, Groningen, AG, The Netherlands"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-9463-8651",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Bernoulli Institute for Mathematics, Computer Science, and Artificial Intelligence, University of Groningen, Groningen, AG, The Netherlands",
+              "institution_ids": [
+                "https://openalex.org/I169381384"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5000993019",
+            "display_name": "M. Kanat Camlibel",
+            "orcid": "https://orcid.org/0000-0002-2407-8166",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2407-8166"
+            ]
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I169381384",
+              "display_name": "University of Groningen",
+              "ror": "https://ror.org/012p63287",
+              "country_code": "NL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I169381384"
+              ]
+            }
+          ],
+          "countries": [
+            "NL"
+          ],
+          "is_corresponding": false,
+          "raw_author_name": "M. Kanat Camlibel",
+          "raw_affiliation_strings": [
+            "Bernoulli Institute for Mathematics, Computer Science, and Artificial Intelligence, University of Groningen, Groningen, AG, The Netherlands"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-2407-8166",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Bernoulli Institute for Mathematics, Computer Science, and Artificial Intelligence, University of Groningen, Groningen, AG, The Netherlands",
+              "institution_ids": [
+                "https://openalex.org/I169381384"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 1,
+      "corresponding_author_ids": [],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I169381384"
+      ],
+      "apc_list": {
+        "value": 2045,
+        "currency": "USD",
+        "value_usd": 2045
+      },
+      "apc_paid": null,
+      "fwci": 24.3088,
+      "has_fulltext": true,
+      "cited_by_count": 554,
+      "citation_normalized_percentile": {
+        "value": 0.99919109,
+        "is_in_top_1_percent": true,
+        "is_in_top_10_percent": true
+      },
+      "cited_by_percentile_year": {
+        "min": 99,
+        "max": 100
+      },
+      "biblio": {
+        "volume": "65",
+        "issue": "11",
+        "first_page": "4753",
+        "last_page": "4768"
+      },
+      "is_retracted": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T11236",
+        "display_name": "Control Systems and Identification",
+        "score": 0.9976000189781189,
+        "subfield": {
+          "id": "https://openalex.org/subfields/2207",
+          "display_name": "Control and Systems Engineering"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/22",
+          "display_name": "Engineering"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/3",
+          "display_name": "Physical Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T11236",
+          "display_name": "Control Systems and Identification",
+          "score": 0.9976000189781189,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2207",
+            "display_name": "Control and Systems Engineering"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/22",
+            "display_name": "Engineering"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10791",
+          "display_name": "Advanced Control Systems Optimization",
+          "score": 0.0005000000237487257,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2207",
+            "display_name": "Control and Systems Engineering"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/22",
+            "display_name": "Engineering"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11749",
+          "display_name": "Iterative Learning Control Systems",
+          "score": 0.0005000000237487257,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2207",
+            "display_name": "Control and Systems Engineering"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/22",
+            "display_name": "Engineering"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/data-informativity",
+          "display_name": "data informativity",
+          "score": 0.9449999928474426
+        },
+        {
+          "id": "https://openalex.org/keywords/persistent-excitation",
+          "display_name": "persistent excitation",
+          "score": 0.9129999876022339
+        },
+        {
+          "id": "https://openalex.org/keywords/data-driven-control",
+          "display_name": "data-driven control",
+          "score": 0.925000011920929
+        },
+        {
+          "id": "https://openalex.org/keywords/data-driven-analysis",
+          "display_name": "data-driven analysis",
+          "score": 0.878000020980835
+        },
+        {
+          "id": "https://openalex.org/keywords/system-identification",
+          "display_name": "system identification",
+          "score": 0.9070000052452087
+        },
+        {
+          "id": "https://openalex.org/keywords/model-free-control",
+          "display_name": "model-free control",
+          "score": 0.5799999833106995
+        },
+        {
+          "id": "https://openalex.org/keywords/necessary-and-sufficient-conditions",
+          "display_name": "necessary and sufficient conditions",
+          "score": 0.7450000047683716
+        },
+        {
+          "id": "https://openalex.org/keywords/model-based-control",
+          "display_name": "model-based control",
+          "score": 0.5519999861717224
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C116834253",
+          "wikidata": "https://www.wikidata.org/wiki/Q2039217",
+          "display_name": "Identification (biology)",
+          "level": 2,
+          "score": 0.7333638072013855
+        },
+        {
+          "id": "https://openalex.org/C41008148",
+          "wikidata": "https://www.wikidata.org/wiki/Q21198",
+          "display_name": "Computer science",
+          "level": 0,
+          "score": 0.6592575311660767
+        },
+        {
+          "id": "https://openalex.org/C2779343474",
+          "wikidata": "https://www.wikidata.org/wiki/Q3109175",
+          "display_name": "Context (archaeology)",
+          "level": 2,
+          "score": 0.6394597291946411
+        },
+        {
+          "id": "https://openalex.org/C12713177",
+          "wikidata": "https://www.wikidata.org/wiki/Q1900281",
+          "display_name": "Perspective (graphical)",
+          "level": 2,
+          "score": 0.6022260785102844
+        },
+        {
+          "id": "https://openalex.org/C2775924081",
+          "wikidata": "https://www.wikidata.org/wiki/Q55608371",
+          "display_name": "Control (management)",
+          "level": 2,
+          "score": 0.5608859658241272
+        },
+        {
+          "id": "https://openalex.org/C119247159",
+          "wikidata": "https://www.wikidata.org/wiki/Q1366192",
+          "display_name": "System identification",
+          "level": 3,
+          "score": 0.5099073648452759
+        },
+        {
+          "id": "https://openalex.org/C17500928",
+          "wikidata": "https://www.wikidata.org/wiki/Q959968",
+          "display_name": "Control system",
+          "level": 2,
+          "score": 0.4508053660392761
+        },
+        {
+          "id": "https://openalex.org/C2780801425",
+          "wikidata": "https://www.wikidata.org/wiki/Q5164392",
+          "display_name": "Construct (python library)",
+          "level": 2,
+          "score": 0.42014995217323303
+        },
+        {
+          "id": "https://openalex.org/C124101348",
+          "wikidata": "https://www.wikidata.org/wiki/Q172491",
+          "display_name": "Data mining",
+          "level": 1,
+          "score": 0.39271092414855957
+        },
+        {
+          "id": "https://openalex.org/C127413603",
+          "wikidata": "https://www.wikidata.org/wiki/Q11023",
+          "display_name": "Engineering",
+          "level": 0,
+          "score": 0.19579163193702698
+        },
+        {
+          "id": "https://openalex.org/C154945302",
+          "wikidata": "https://www.wikidata.org/wiki/Q11660",
+          "display_name": "Artificial intelligence",
+          "level": 1,
+          "score": 0.1547769010066986
+        },
+        {
+          "id": "https://openalex.org/C2780009758",
+          "wikidata": "https://www.wikidata.org/wiki/Q6804172",
+          "display_name": "Measure (data warehouse)",
+          "level": 2,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C151730666",
+          "wikidata": "https://www.wikidata.org/wiki/Q7205",
+          "display_name": "Paleontology",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C86803240",
+          "wikidata": "https://www.wikidata.org/wiki/Q420",
+          "display_name": "Biology",
+          "level": 0,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C59822182",
+          "wikidata": "https://www.wikidata.org/wiki/Q441",
+          "display_name": "Botany",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C199360897",
+          "wikidata": "https://www.wikidata.org/wiki/Q9143",
+          "display_name": "Programming language",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C119599485",
+          "wikidata": "https://www.wikidata.org/wiki/Q43035",
+          "display_name": "Electrical engineering",
+          "level": 1,
+          "score": 0.0
+        }
+      ],
+      "mesh": [],
+      "locations_count": 6,
+      "locations": [
+        {
+          "id": "doi:10.1109/tac.2020.2966717",
+          "doi": "https://doi.org/10.1109/tac.2020.2966717",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1109/tac.2020.2966717",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S184954342",
+            "display_name": "IEEE Transactions on Automatic Control",
+            "issn_l": "0018-9286",
+            "issn": [
+              "0018-9286",
+              "1558-2523",
+              "2334-3303"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "listed_in": [
+              "anvur-class-a",
+              "anvur-scientific",
+              "cwts-core",
+              "dongbi-a",
+              "jufo-3",
+              "ki-jl-1",
+              "norway-2",
+              "poland-200",
+              "russia-white-list-1"
+            ],
+            "host_organization": "https://openalex.org/P4310319808",
+            "host_organization_name": "Institute of Electrical and Electronics Engineers",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319808"
+            ],
+            "host_organization_lineage_names": [
+              "Institute of Electrical and Electronics Engineers"
+            ],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "IEEE Transactions on Automatic Control",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmh:oai:arXiv.org:1908.00468",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "http://arxiv.org/abs/1908.00468",
+          "pdf_url": "https://arxiv.org/pdf/1908.00468",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv (Cornell University)",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        },
+        {
+          "id": "mag:2965027687",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://arxiv.org/pdf/1908.00468",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv (Cornell University)",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "arXiv (Cornell University)",
+          "raw_type": null
+        },
+        {
+          "id": "pmh:oai:pure.rug.nl:openaire/2b2dc929-47c4-477e-be47-2b8a9bbafd96",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://research.rug.nl/files/206449403/Data_Informativity_A_New_Perspective_on_Data_Driven_Analysis_and_Control.pdf",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306400420",
+            "display_name": "University of Groningen research database (University of Groningen / Centre for Information Technology)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I169381384",
+            "host_organization_name": "University of Groningen",
+            "host_organization_lineage": [
+              "https://openalex.org/I169381384"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "other-oa",
+          "license_id": "https://openalex.org/licenses/other-oa",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "van Waarde, H, Eising, J, Trentelman, H L & Camlibel, K 2020, 'Data informativity : A new perspective on data-driven analysis and control', IEEE-Transactions on Automatic Control, vol. 65, no. 11, pp. 4753 - 4768. https://doi.org/10.1109/TAC.2020.2966717",
+          "raw_type": "info:eu-repo/semantics/article"
+        },
+        {
+          "id": "pmh:rug:oai:pure.rug.nl:publications/2b2dc929-47c4-477e-be47-2b8a9bbafd96",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://research.rug.nl/en/publications/2b2dc929-47c4-477e-be47-2b8a9bbafd96",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306400420",
+            "display_name": "University of Groningen research database (University of Groningen / Centre for Information Technology)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I169381384",
+            "host_organization_name": "University of Groningen",
+            "host_organization_lineage": [
+              "https://openalex.org/I169381384"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "other-oa",
+          "license_id": "https://openalex.org/licenses/other-oa",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "IEEE-Transactions on Automatic Control, 65(11), 4753 - 4768. IEEE-INST ELECTRICAL ELECTRONICS ENGINEERS INC",
+          "raw_type": "info:eu-repo/semantics/article"
+        },
+        {
+          "id": "doi:10.48550/arxiv.1908.00468",
+          "doi": "https://doi.org/10.48550/arxiv.1908.00468",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.48550/arxiv.1908.00468",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv (Cornell University)",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": null,
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "Preprint"
+        }
+      ],
+      "best_oa_location": {
+        "id": "pmh:oai:arXiv.org:1908.00468",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "http://arxiv.org/abs/1908.00468",
+        "pdf_url": "https://arxiv.org/pdf/1908.00468",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv (Cornell University)",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I205783295",
+          "host_organization_name": "Cornell University",
+          "host_organization_lineage": [
+            "https://openalex.org/I205783295"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "sustainable_development_goals": [],
+      "study_designs": [],
+      "awards": [],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320320933",
+          "display_name": "Rijksuniversiteit Groningen",
+          "ror": "https://ror.org/012p63287"
+        }
+      ],
+      "has_content": {
+        "pdf": true,
+        "grobid_xml": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W2965027687.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W2965027687.grobid-xml"
+      },
+      "referenced_works_count": 50,
+      "referenced_works": [
+        "https://openalex.org/W178056938",
+        "https://openalex.org/W1488266386",
+        "https://openalex.org/W1531324864",
+        "https://openalex.org/W1612640671",
+        "https://openalex.org/W1891899051",
+        "https://openalex.org/W1973485529",
+        "https://openalex.org/W1982182688",
+        "https://openalex.org/W1983313164",
+        "https://openalex.org/W1986460220",
+        "https://openalex.org/W2006905088",
+        "https://openalex.org/W2015893195",
+        "https://openalex.org/W2019375098",
+        "https://openalex.org/W2024691418",
+        "https://openalex.org/W2038436774",
+        "https://openalex.org/W2040871222",
+        "https://openalex.org/W2051352619",
+        "https://openalex.org/W2074744798",
+        "https://openalex.org/W2087562315",
+        "https://openalex.org/W2108530859",
+        "https://openalex.org/W2112876741",
+        "https://openalex.org/W2121832485",
+        "https://openalex.org/W2125023505",
+        "https://openalex.org/W2127863965",
+        "https://openalex.org/W2144463138",
+        "https://openalex.org/W2149811200",
+        "https://openalex.org/W2155002476",
+        "https://openalex.org/W2395955964",
+        "https://openalex.org/W2480611454",
+        "https://openalex.org/W2512923311",
+        "https://openalex.org/W2615836285",
+        "https://openalex.org/W2752679121",
+        "https://openalex.org/W2762472281",
+        "https://openalex.org/W2766597078",
+        "https://openalex.org/W2854640194",
+        "https://openalex.org/W2891102807",
+        "https://openalex.org/W2898811836",
+        "https://openalex.org/W2900691863",
+        "https://openalex.org/W2900838060",
+        "https://openalex.org/W2912498790",
+        "https://openalex.org/W2913981879",
+        "https://openalex.org/W2922542205",
+        "https://openalex.org/W2943040161",
+        "https://openalex.org/W2946420919",
+        "https://openalex.org/W2952672134",
+        "https://openalex.org/W2966348706",
+        "https://openalex.org/W2972180738",
+        "https://openalex.org/W2972609400",
+        "https://openalex.org/W2979207987",
+        "https://openalex.org/W2980070341",
+        "https://openalex.org/W3002782398"
+      ],
+      "related_works": [
+        "https://openalex.org/W2972018796",
+        "https://openalex.org/W4210280576",
+        "https://openalex.org/W4315488685",
+        "https://openalex.org/W4388666692",
+        "https://openalex.org/W4391022008",
+        "https://openalex.org/W7128159332",
+        "https://openalex.org/W4380904090",
+        "https://openalex.org/W4394863111",
+        "https://openalex.org/W7214043870",
+        "https://openalex.org/W4304990710"
+      ],
+      "abstract_inverted_index": {
+        "The": [
+          0
+        ],
+        "use": [
+          1,
+          149
+        ],
+        "of": [
+          2,
+          13,
+          38,
+          49,
+          94,
+          114,
+          131,
+          150
+        ],
+        "persistently": [
+          3,
+          80,
+          151
+        ],
+        "exciting": [
+          4,
+          152
+        ],
+        "data": [
+          5,
+          19,
+          56,
+          75,
+          95,
+          161
+        ],
+        "has": [
+          6
+        ],
+        "recently": [
+          7
+        ],
+        "been": [
+          8,
+          21
+        ],
+        "popularized": [
+          9
+        ],
+        "in": [
+          10,
+          70,
+          121
+        ],
+        "the": [
+          11,
+          50,
+          55,
+          92,
+          129,
+          148
+        ],
+        "context": [
+          12
+        ],
+        "data-driven": [
+          14,
+          98,
+          124,
+          155
+        ],
+        "analysis": [
+          15,
+          99,
+          105
+        ],
+        "and": [
+          16,
+          27,
+          88,
+          100,
+          106,
+          135
+        ],
+        "control.": [
+          17
+        ],
+        "Such": [
+          18
+        ],
+        "have": [
+          20
+        ],
+        "used": [
+          22
+        ],
+        "to": [
+          23,
+          28,
+          72
+        ],
+        "assess": [
+          24
+        ],
+        "system-theoretic": [
+          25
+        ],
+        "properties": [
+          26
+        ],
+        "construct": [
+          29
+        ],
+        "control": [
+          30,
+          101,
+          137,
+          143,
+          156
+        ],
+        "laws,": [
+          31
+        ],
+        "without": [
+          32
+        ],
+        "using": [
+          33
+        ],
+        "a": [
+          34,
+          41,
+          58,
+          67
+        ],
+        "system": [
+          35,
+          53,
+          133,
+          166
+        ],
+        "model.": [
+          36
+        ],
+        "Persistency": [
+          37
+        ],
+        "excitation": [
+          39,
+          115
+        ],
+        "is": [
+          40,
+          116,
+          126,
+          138,
+          157
+        ],
+        "strong": [
+          42
+        ],
+        "condition": [
+          43
+        ],
+        "that": [
+          44,
+          76,
+          112,
+          162
+        ],
+        "also": [
+          45
+        ],
+        "allows": [
+          46
+        ],
+        "unique": [
+          47
+        ],
+        "identification": [
+          48,
+          134
+        ],
+        "underlying": [
+          51
+        ],
+        "dynamical": [
+          52
+        ],
+        "from": [
+          54
+        ],
+        "within": [
+          57
+        ],
+        "given": [
+          59
+        ],
+        "model": [
+          60
+        ],
+        "class.": [
+          61
+        ],
+        "In": [
+          62,
+          119
+        ],
+        "this": [
+          63,
+          83
+        ],
+        "article,": [
+          64
+        ],
+        "we": [
+          65,
+          85
+        ],
+        "develop": [
+          66
+        ],
+        "new": [
+          68
+        ],
+        "framework": [
+          69
+        ],
+        "order": [
+          71
+        ],
+        "work": [
+          73
+        ],
+        "with": [
+          74,
+          160
+        ],
+        "are": [
+          77,
+          163
+        ],
+        "not": [
+          78,
+          117
+        ],
+        "necessarily": [
+          79
+        ],
+        "exciting.": [
+          81
+        ],
+        "Within": [
+          82
+        ],
+        "framework,": [
+          84
+        ],
+        "investigate": [
+          86
+        ],
+        "necessary": [
+          87
+        ],
+        "sufficient": [
+          89
+        ],
+        "conditions": [
+          90
+        ],
+        "on": [
+          91
+        ],
+        "informativity": [
+          93
+        ],
+        "for": [
+          96,
+          165
+        ],
+        "several": [
+          97
+        ],
+        "problems.": [
+          102
+        ],
+        "For": [
+          103,
+          140
+        ],
+        "certain": [
+          104,
+          141
+        ],
+        "design": [
+          107
+        ],
+        "problems,": [
+          108,
+          144
+        ],
+        "our": [
+          109,
+          145
+        ],
+        "results": [
+          110,
+          146
+        ],
+        "reveal": [
+          111
+        ],
+        "persistency": [
+          113
+        ],
+        "necessary.": [
+          118
+        ],
+        "fact,": [
+          120
+        ],
+        "these": [
+          122
+        ],
+        "cases,": [
+          123
+        ],
+        "analysis/control": [
+          125
+        ],
+        "possible": [
+          127,
+          158
+        ],
+        "while": [
+          128
+        ],
+        "combination": [
+          130
+        ],
+        "(unique)": [
+          132
+        ],
+        "model-based": [
+          136
+        ],
+        "not.": [
+          139
+        ],
+        "other": [
+          142
+        ],
+        "justify": [
+          147
+        ],
+        "data,": [
+          153
+        ],
+        "as": [
+          154
+        ],
+        "only": [
+          159
+        ],
+        "informative": [
+          164
+        ],
+        "identification.": [
+          167
+        ]
+      },
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 93
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 127
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 101
+        },
+        {
+          "year": 2023,
+          "cited_by_count": 93
+        },
+        {
+          "year": 2022,
+          "cited_by_count": 59
+        },
+        {
+          "year": 2021,
+          "cited_by_count": 45
+        },
+        {
+          "year": 2020,
+          "cited_by_count": 36
+        }
+      ],
+      "updated_date": "2026-11-14T11:04:58.165337",
+      "created_date": "2019-08-13T00:00:00"
+    }
+  },
+  "crossref": {
+    "status": 200,
+    "data": {
+      "status": "ok",
+      "message-type": "work",
+      "message-version": "1.0.0",
+      "message": {
+        "indexed": {
+          "date-parts": [
+            [
+              2026,
+              11,
+              15
+            ]
+          ],
+          "date-time": "2026-11-15T01:23:21Z",
+          "timestamp": 1794705801937,
+          "version": "4.9.1"
+        },
+        "reference-count": 51,
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "issue": "11",
+        "license": [
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2020,
+                  11,
+                  1
+                ]
+              ],
+              "date-time": "2020-11-01T00:00:00Z",
+              "timestamp": 1604188800000
+            },
+            "content-version": "vor",
+            "delay-in-days": 0,
+            "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+          },
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2020,
+                  11,
+                  1
+                ]
+              ],
+              "date-time": "2020-11-01T00:00:00Z",
+              "timestamp": 1604188800000
+            },
+            "content-version": "stm-asf",
+            "delay-in-days": 0,
+            "URL": "https://doi.org/10.15223/policy-029"
+          },
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2020,
+                  11,
+                  1
+                ]
+              ],
+              "date-time": "2020-11-01T00:00:00Z",
+              "timestamp": 1604188800000
+            },
+            "content-version": "stm-asf",
+            "delay-in-days": 0,
+            "URL": "https://doi.org/10.15223/policy-037"
+          }
+        ],
+        "funder": [
+          {
+            "name": "Centre for Data Science and Systems Complexity"
+          },
+          {
+            "DOI": "10.13039/501100001721",
+            "name": "Rijksuniversiteit Groningen",
+            "doi-asserted-by": "publisher",
+            "id": [
+              {
+                "id": "10.13039/501100001721",
+                "id-type": "DOI",
+                "asserted-by": "publisher"
+              }
+            ]
+          }
+        ],
+        "content-domain": {
+          "domain": [],
+          "crossmark-restriction": false
+        },
+        "short-container-title": [
+          "IEEE Trans. Automat. Contr."
+        ],
+        "published-print": {
+          "date-parts": [
+            [
+              2020,
+              11
+            ]
+          ]
+        },
+        "DOI": "10.1109/tac.2020.2966717",
+        "type": "journal-article",
+        "created": {
+          "date-parts": [
+            [
+              2020,
+              1,
+              15
+            ]
+          ],
+          "date-time": "2020-01-15T16:06:32Z",
+          "timestamp": 1579104392000
+        },
+        "page": "4753-4768",
+        "source": "Crossref",
+        "is-referenced-by-count": 510,
+        "title": [
+          "Data Informativity: A New Perspective on Data-Driven Analysis and Control"
+        ],
+        "prefix": "10.1109",
+        "volume": "65",
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0002-2561-2682",
+            "authenticated-orcid": false,
+            "given": "Henk J.",
+            "family": "van Waarde",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-2155-8196",
+            "authenticated-orcid": false,
+            "given": "Jaap",
+            "family": "Eising",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-9463-8651",
+            "authenticated-orcid": false,
+            "given": "Harry L.",
+            "family": "Trentelman",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0002-2407-8166",
+            "authenticated-orcid": false,
+            "given": "M. Kanat",
+            "family": "Camlibel",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "member": "263",
+        "reference": [
+          {
+            "key": "ref39",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.sysconle.2016.04.006"
+          },
+          {
+            "key": "ref38",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1080/00207170801942170"
+          },
+          {
+            "key": "ref33",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.ifacol.2017.08.1052"
+          },
+          {
+            "key": "ref32",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/DDCLS.2018.8515909"
+          },
+          {
+            "key": "ref31",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/DDCLS.2017.8068116"
+          },
+          {
+            "key": "ref30",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.ins.2014.07.048"
+          },
+          {
+            "key": "ref37",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.sysconle.2004.09.003"
+          },
+          {
+            "key": "ref36",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/LCSYS.2019.2917162"
+          },
+          {
+            "key": "ref35",
+            "article-title": "A trajectory-based framework for data-driven system analysis and control",
+            "author": "berberich",
+            "year": "2019"
+          },
+          {
+            "key": "ref34",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.ifacol.2017.08.1053"
+          },
+          {
+            "key": "ref28",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.automatica.2008.12.012"
+          },
+          {
+            "key": "ref27",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.ins.2012.07.014"
+          },
+          {
+            "key": "ref29",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/TNN.2011.2170219"
+          },
+          {
+            "key": "ref2",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1007/978-1-4613-0465-4"
+          },
+          {
+            "key": "ref1",
+            "author": "ljung",
+            "year": "1999",
+            "journal-title": "System Identification Theory for the User"
+          },
+          {
+            "key": "ref20",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/S1474-6670(17)56683-5"
+          },
+          {
+            "key": "ref22",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.23919/ECC.2019.8795639"
+          },
+          {
+            "key": "ref21",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.ifacol.2018.11.059"
+          },
+          {
+            "key": "ref24",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.jfranklin.2016.08.006"
+          },
+          {
+            "key": "ref23",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/j.automatica.2013.02.054"
+          },
+          {
+            "key": "ref26",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1080/00207179.2013.810345"
+          },
+          {
+            "key": "ref25",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/TAC.2008.925810"
+          },
+          {
+            "key": "ref50",
+            "article-title": "Robust data-driven state-feedback design",
+            "author": "berberich",
+            "year": "2019"
+          },
+          {
+            "key": "ref51",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1007/s10208-019-09426-y"
+          },
+          {
+            "key": "ref10",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/0005-1098(95)00045-X"
+          },
+          {
+            "key": "ref11",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1115/1.1286868"
+          },
+          {
+            "key": "ref40",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/TAC.2019.2959924"
+          },
+          {
+            "key": "ref12",
+            "first-page": "3372",
+            "article-title": "Model-free subspace-based LQG-design",
+            "volume": "5",
+            "author": "favoreel",
+            "year": "1999",
+            "journal-title": "Proc Amer Control Conf"
+          },
+          {
+            "key": "ref13",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/ACC.2005.1470171"
+          },
+          {
+            "key": "ref14",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.23919/ECC.2007.7068299"
+          },
+          {
+            "key": "ref15",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/CDC.2018.8619347"
+          },
+          {
+            "key": "ref16",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/LCSYS.2018.2868183"
+          },
+          {
+            "key": "ref17",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/LCSYS.2019.2914090"
+          },
+          {
+            "key": "ref18",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/CDC.2018.8619022"
+          },
+          {
+            "key": "ref19",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.23919/ACC.2019.8814663"
+          },
+          {
+            "key": "ref4",
+            "author": "åström",
+            "year": "1989",
+            "journal-title": "Adaptive Control"
+          },
+          {
+            "key": "ref3",
+            "first-page": "759",
+            "article-title": "Optimum settings for automatic controllers",
+            "volume": "64",
+            "author": "ziegler",
+            "year": "1942",
+            "journal-title": "Trans ASME"
+          },
+          {
+            "key": "ref6",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/37.710876"
+          },
+          {
+            "key": "ref5",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/CDC.1994.411185"
+          },
+          {
+            "key": "ref8",
+            "first-page": "295",
+            "article-title": "Reinforcement learning applied to linear quadratic regulation",
+            "author": "bradtke",
+            "year": "0",
+            "journal-title": "Proc Adv Neural Inf Process Syst"
+          },
+          {
+            "key": "ref7",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/9.587340"
+          },
+          {
+            "key": "ref49",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1080/00207179208934363"
+          },
+          {
+            "key": "ref9",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/CDC.1994.411242"
+          },
+          {
+            "key": "ref46",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1137/130912839"
+          },
+          {
+            "key": "ref45",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1007/978-1-4471-0339-4"
+          },
+          {
+            "key": "ref48",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1080/00207178908559631"
+          },
+          {
+            "key": "ref47",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1016/0024-3795(88)90125-5"
+          },
+          {
+            "key": "ref42",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/CDC40024.2019.9029522"
+          },
+          {
+            "key": "ref41",
+            "article-title": "Data-driven model predictive control with stability and robustness guarantees",
+            "author": "berberich",
+            "year": "0"
+          },
+          {
+            "key": "ref44",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/CDC.2013.6760547"
+          },
+          {
+            "key": "ref43",
+            "doi-asserted-by": "publisher",
+            "DOI": "10.1109/TAC.2009.2034199"
+          }
+        ],
+        "container-title": [
+          "IEEE Transactions on Automatic Control"
+        ],
+        "original-title": [],
+        "link": [
+          {
+            "URL": "http://xplorestaging.ieee.org/ielx7/9/9240131/08960476.pdf?arnumber=8960476",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "deposited": {
+          "date-parts": [
+            [
+              2022,
+              4,
+              27
+            ]
+          ],
+          "date-time": "2022-04-27T12:07:28Z",
+          "timestamp": 1651061248000
+        },
+        "score": 1,
+        "resource": {
+          "primary": {
+            "URL": "https://ieeexplore.ieee.org/document/8960476/"
+          }
+        },
+        "subtitle": [],
+        "short-title": [],
+        "issued": {
+          "date-parts": [
+            [
+              2020,
+              11
+            ]
+          ]
+        },
+        "references-count": 51,
+        "journal-issue": {
+          "issue": "11"
+        },
+        "URL": "https://doi.org/10.1109/tac.2020.2966717",
+        "relation": {},
+        "ISSN": [
+          "0018-9286",
+          "1558-2523",
+          "2334-3303"
+        ],
+        "issn-type": [
+          {
+            "value": "0018-9286",
+            "type": "print"
+          },
+          {
+            "value": "1558-2523",
+            "type": "electronic"
+          },
+          {
+            "value": "2334-3303",
+            "type": "electronic"
+          }
+        ],
+        "subject": [],
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              11
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "unpaywall": {
+    "status": "not_queried",
+    "reason": "No valid configured contact email; no invented email used."
+  },
+  "http_status": 200,
+  "final_url": "https://arxiv.org/pdf/1908.00468v3",
+  "download_status": "downloaded",
+  "local_pdf_path": "doc\\framework\\literature\\pdf\\2026-11-15_C22_data-informativity.pdf"
+}

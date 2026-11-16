@@ -6,7 +6,7 @@ not skeletal gait animation. Run --python ... -- --preview or --camera NAME.
 """
 import bpy,json,math,random,time,sys,bisect,argparse,traceback
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Vector,Matrix
 from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view
 
@@ -58,7 +58,8 @@ cams={}
 for c in data['cameras']:
     cam=bpy.data.objects.new('ReferenceCamera_'+c['name'],bpy.data.cameras.new('ReferenceCamera_'+c['name']));scene.collection.objects.link(cam)
     cam.location=mm_to_blender(c['eye']);target=mm_to_blender(c['target'])
-    cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler()
+    forward=(target-cam.location).normalized();right=forward.cross(mm_to_blender(c.get('up',[0,1,0]))).normalized();up=right.cross(forward)
+    cam.rotation_euler=Matrix((right,up,-forward)).transposed().to_euler()
     cam.data.type='PERSP';cam.data.sensor_fit='VERTICAL';cam.data.sensor_height=24
     cam.data.lens=12/math.tan(math.radians(c.get('vertical_fov_deg',30.0)/2));cam.data.clip_start=.05;cam.data.clip_end=12000
     cams[c['name']]=cam

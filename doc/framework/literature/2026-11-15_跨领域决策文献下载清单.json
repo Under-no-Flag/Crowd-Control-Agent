@@ -1,0 +1,457 @@
+{
+  "date": "2026-11-15",
+  "scope": "10 related cross-field papers; 8 full-text analyses, 2 abstract/preview-only records",
+  "new_papers_with_pdf": 5,
+  "new_pdf_files": 7,
+  "existing_pdf_papers_reused": 1,
+  "not_downloaded_pdf_papers": [
+    "C15",
+    "C23",
+    "C25",
+    "C26"
+  ],
+  "algorithm_execution": "No paper code or experiments executed",
+  "papers": [
+    {
+      "id": "C15",
+      "title": "Nonidentifiability in Model Calibration and Implications for Medical Decision Making",
+      "authors": [
+        "Fernando Alarid-Escudero",
+        "Richard F. MacLehose",
+        "Yadira Peralta",
+        "Karen M. Kuntz",
+        "Eva A. Enns"
+      ],
+      "year": 2018,
+      "venue": "Medical Decision Making 38(7):810-821",
+      "doi": "10.1177/0272989X18792283",
+      "download_status": "failed",
+      "full_text_status": "html_not_pdf",
+      "local_pdf_path": null,
+      "local_markdown_path": "doc/framework/literature/markdown/2026-11-13_C15_calibration-nonidentifiability.md",
+      "download_error": "Existing complete PMC text reused; PDF download attempts failed",
+      "source_platforms": [
+        "PMC",
+        "OpenAlex"
+      ],
+      "fetched_at": "2026-11-15",
+      "citation_count": null,
+      "code_url": null
+    },
+    {
+      "id": "C16",
+      "title": "Safe Policy Improvement by Minimizing Robust Baseline Regret",
+      "authors": [
+        "Marek Petrik",
+        "Mohammad Ghavamzadeh",
+        "Yinlam Chow"
+      ],
+      "year": 2016,
+      "venue": "NeurIPS 2016",
+      "doi": null,
+      "download_status": "downloaded",
+      "download_action_this_turn": "reused_existing_verified_pdf",
+      "full_text_status": "open_pdf",
+      "local_pdf_path": "doc/framework/literature/pdf/2026-11-13_C16_robust-baseline-regret.pdf",
+      "local_markdown_path": "doc/framework/literature/markdown/2026-11-13_C16_robust-baseline-regret.md",
+      "pdf_url": "https://papers.nips.cc/paper_files/paper/2016/file/9a3d458322d70046f63dfd8b0153ece4-Paper.pdf",
+      "source_platforms": [
+        "NeurIPS"
+      ],
+      "fetched_at": "2026-11-15",
+      "citation_count": null,
+      "code_url": null,
+      "pdf_pages": 9,
+      "bytes": 456693,
+      "sha256": "b4950c9d5aaab966adb43a5b8d98359857ea8c2ec88cdd60ce7cca59db4cf0f0"
+    },
+    {
+      "id": "C20",
+      "title": "Reinforcement Learning with Perceptual Aliasing: The Perceptual Distinctions Approach",
+      "authors": [
+        "Lonnie Chrisman"
+      ],
+      "year": 1992,
+      "venue": "AAAI-92, 183-188",
+      "doi": null,
+      "publication_type": "conference",
+      "version": "Published proceedings",
+      "pdf_url": "https://cdn.aaai.org/AAAI/1992/AAAI92-029.pdf",
+      "local_pdf_path": "doc/framework/literature/pdf/2026-11-15_C20_perceptual-aliasing.pdf",
+      "local_markdown_path": "doc/framework/literature/markdown/2026-11-15_C20_perceptual-aliasing.md",
+      "pdf_pages": 6,
+      "bytes": 1147265,
+      "sha256": "13d6e7fc8313656015e08d88f8f47b4a5821e6156dccbc679ed56dac06cc1a63",
+      "download_status": "downloaded",
+      "download_error": null,
+      "full_text_status": "open_pdf",
+      "citation_count": null,
+      "code_url": null,
+      "license": null,
+      "fetched_at": "2026-11-15",
+      "source_platforms": [
+        "AAAI"
+      ],
+      "open_access_status": "unknown",
+      "openalex_check": {
+        "status": "not_applicable",
+        "reason": "No verified DOI"
+      },
+      "unpaywall_check": {
+        "status": "not_applicable",
+        "reason": "No verified DOI"
+      },
+      "resolver_attempt": {
+        "tool": "cli-anything-endnote25 find-full-text download",
+        "identifier": "https://cdn.aaai.org/AAAI/1992/AAAI92-029.pdf",
+        "status": "downloaded",
+        "method": "url",
+        "error": null
+      },
+      "download_source": "AAAI publisher"
+    },
+    {
+      "id": "C21",
+      "title": "Planning and acting in partially observable stochastic domains",
+      "authors": [
+        "Leslie Pack Kaelbling",
+        "Michael L. Littman",
+        "Anthony R. Cassandra"
+      ],
+      "year": 1998,
+      "venue": "Artificial Intelligence 101, 99-134",
+      "doi": "10.1016/S0004-3702(98)00023-X",
+      "publication_type": "journal-article",
+      "version": "Published Elsevier article, university archive",
+      "pdf_url": "https://people.smp.uq.edu.au/YoniNazarathy/Control4406_2014/resources/KaelblingLittmanCassandra1998.pdf",
+      "local_pdf_path": "doc/framework/literature/pdf/2026-11-15_C21_planning-acting-pomdp.pdf",
+      "local_markdown_path": "doc/framework/literature/markdown/2026-11-15_C21_planning-acting-pomdp.md",
+      "pdf_pages": 36,
+      "bytes": 2667408,
+      "sha256": "f0d7c6e2d8cfec5cc4f43e1805e1624616744c077b31abd3bb9546238ee0b08b",
+      "download_status": "downloaded",
+      "download_error": null,
+      "full_text_status": "open_pdf",
+      "citation_count": null,
+      "code_url": null,
+      "license": null,
+      "fetched_at": "2026-11-15",
+      "source_platforms": [
+        "OpenAlex",
+        "Crossref",
+        "University of Queensland"
+      ],
+      "openalex_check": {
+        "http_status": 200,
+        "id": "https://openalex.org/W2168359464",
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "bronze",
+          "oa_url": "https://www.sciencedirect.com/science/article/pii/S000437029800023X/pdf",
+          "any_repository_has_fulltext": false
+        },
+        "best_oa_location": {
+          "id": "doi:10.1016/s0004-3702(98)00023-x",
+          "doi": "https://doi.org/10.1016/s0004-3702(98)00023-x",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1016/s0004-3702(98)00023-x",
+          "pdf_url": "https://www.sciencedirect.com/science/article/pii/S000437029800023X/pdf",
+          "source": {
+            "id": "https://openalex.org/S196139623",
+            "display_name": "Artificial Intelligence",
+            "issn_l": "0004-3702",
+            "issn": [
+              "0004-3702",
+              "1872-7921"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "listed_in": [
+              "anvur-class-a",
+              "anvur-scientific",
+              "ccf-a",
+              "cwts-core",
+              "dongbi-a",
+              "doyens",
+              "erih-plus",
+              "jufo-3",
+              "norway-2",
+              "poland-200",
+              "russia-white-list-1",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310320990",
+            "host_organization_name": "Elsevier BV",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320990"
+            ],
+            "host_organization_lineage_names": [
+              "Elsevier BV"
+            ],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Artificial Intelligence",
+          "raw_type": "journal-article"
+        }
+      },
+      "open_access_status": "bronze",
+      "unpaywall_check": {
+        "status": "not_queried",
+        "reason": "No valid configured contact email; no invented email used."
+      },
+      "crossref_check": {
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "resolver_attempt": {
+        "tool": "cli-anything-endnote25 find-full-text download",
+        "identifier": "10.1016/S0004-3702(98)00023-X",
+        "status": "failed",
+        "method": "doi",
+        "error": "DOI route exposed no PDF; linkinghub.elsevier.com HTTP 403"
+      },
+      "download_source": "University of Queensland public archive"
+    },
+    {
+      "id": "C22",
+      "title": "Data Informativity: A New Perspective on Data-Driven Analysis and Control",
+      "authors": [
+        "Henk J. van Waarde",
+        "Jaap Eising",
+        "Harry L. Trentelman",
+        "M. Kanat Camlibel"
+      ],
+      "year": 2020,
+      "venue": "IEEE Transactions on Automatic Control 65(11), 4753-4768",
+      "doi": "10.1109/TAC.2020.2966717",
+      "publication_type": "journal-article",
+      "version": "IEEE published version with TONGJI UNIVERSITY access watermark",
+      "pdf_url": "https://ieeexplore.ieee.org/stampPDF/getPDF.jsp?tp=&arnumber=8960476&tag=1",
+      "local_pdf_path": "doc/framework/literature/pdf/2026-11-15_C22_data-informativity.pdf",
+      "local_markdown_path": "doc/framework/literature/markdown/2026-11-15_C22_data-informativity.md",
+      "pdf_pages": 16,
+      "bytes": 747769,
+      "sha256": "ab567e4f057a9fbdd95f7c28707d9fec1e642acfa9900f5c37df9f8111e7a509",
+      "download_status": "downloaded",
+      "download_error": null,
+      "full_text_status": "open_pdf",
+      "citation_count": null,
+      "code_url": null,
+      "license": null,
+      "fetched_at": "2026-11-15",
+      "source_platforms": [
+        "OpenAlex",
+        "Crossref",
+        "IEEE Xplore"
+      ],
+      "openalex_check": {
+        "http_status": 200,
+        "id": "https://openalex.org/W2965027687",
+        "open_access": {
+          "is_oa": true,
+          "oa_status": "green",
+          "oa_url": "https://arxiv.org/pdf/1908.00468",
+          "any_repository_has_fulltext": true
+        },
+        "best_oa_location": {
+          "id": "pmh:oai:arXiv.org:1908.00468",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "http://arxiv.org/abs/1908.00468",
+          "pdf_url": "https://arxiv.org/pdf/1908.00468",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv (Cornell University)",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        }
+      },
+      "open_access_status": "green",
+      "unpaywall_check": {
+        "status": "not_queried",
+        "reason": "No valid configured contact email; no invented email used."
+      },
+      "crossref_check": {
+        "status": 200
+      },
+      "resolver_attempt": {
+        "tool": "cli-anything-endnote25 find-full-text download",
+        "identifier": "10.1109/TAC.2020.2966717",
+        "status": "downloaded",
+        "method": "crossref-link",
+        "error": null
+      },
+      "download_source": "IEEE Xplore, institutionally reachable",
+      "access_note": "Licensed institutional PDF acquired by resolver; no paywall bypass. OpenAlex OA status pertains to available arXiv version, not publisher license.",
+      "arxiv_id": "1908.00468",
+      "additional_versions": [
+        {
+          "version": "arXiv:1908.00468v3, 2020-01-10",
+          "pdf_url": "https://arxiv.org/pdf/1908.00468v3",
+          "local_pdf_path": "doc/framework/literature/pdf/2026-11-15_C22_data-informativity_arxiv-v3.pdf",
+          "local_markdown_path": "doc/framework/literature/markdown/2026-11-15_C22_data-informativity_arxiv-v3.md",
+          "pdf_pages": 16,
+          "sha256": "f1c607a04ca423685c724e7bd99c2679c1b5fcd07ea561a7cf6cafa624e3fe04",
+          "bytes": 344877,
+          "download_status": "downloaded"
+        }
+      ]
+    },
+    {
+      "title": "Robust output feedback model predictive control of constrained linear systems",
+      "authors": [
+        "D.Q. Mayne",
+        "S.V. Raković",
+        "R. Findeisen",
+        "F. Allgöwer"
+      ],
+      "year": 2006,
+      "venue": "Automatica",
+      "doi": "10.1016/j.automatica.2006.03.005",
+      "url": "https://doi.org/10.1016/j.automatica.2006.03.005",
+      "source_platforms": [
+        "Crossref"
+      ],
+      "fetched_at": "2026-11-15",
+      "citation_count": null,
+      "full_text_status": "open_pdf",
+      "download_status": "failed",
+      "id": "C23",
+      "version": "Published article; web-extracted full text only",
+      "local_pdf_path": null,
+      "download_error": "Public author PDF timed out; web extraction read",
+      "code_url": null
+    },
+    {
+      "title": "Minimax regret treatment choice with covariates or with limited validity of experiments",
+      "authors": [
+        "Jörg Stoye"
+      ],
+      "year": 2012,
+      "venue": "Journal of Econometrics",
+      "doi": "10.1016/j.jeconom.2011.06.012",
+      "url": "https://doi.org/10.1016/j.jeconom.2011.06.012",
+      "source_platforms": [
+        "Crossref"
+      ],
+      "fetched_at": "2026-11-15",
+      "citation_count": null,
+      "full_text_status": "open_pdf",
+      "download_status": "downloaded",
+      "id": "C24",
+      "version": "Author manuscript dated 2011-04-25; journal publication 2012",
+      "pdf_url": "https://stoye.economics.cornell.edu/docs/CeMMAP-Stoye.pdf",
+      "local_pdf_path": "doc/framework/literature/pdf/2026-11-15_C24_minimax-regret-limited-validity.pdf",
+      "local_markdown_path": "doc/framework/literature/markdown/2026-11-15_C24_minimax-regret-limited-validity.md",
+      "code_url": null,
+      "pdf_pages": 45,
+      "bytes": 466893,
+      "sha256": "163b379edeb27eae8c3b3339244c1267c29d7bbf0de01ef8dfe8af739170146b"
+    },
+    {
+      "title": "Partially observable Markov decision process for perimeter control based on a stochastic macroscopic fundamental diagram",
+      "authors": [
+        "HongSheng Qi"
+      ],
+      "year": 2024,
+      "venue": "Physica A: Statistical Mechanics and its Applications",
+      "doi": "10.1016/j.physa.2023.129481",
+      "url": "https://doi.org/10.1016/j.physa.2023.129481",
+      "source_platforms": [
+        "Crossref"
+      ],
+      "fetched_at": "2026-11-15",
+      "citation_count": null,
+      "full_text_status": "needs_institution",
+      "download_status": "failed",
+      "id": "C25",
+      "version": "Publisher abstract and visible sections only",
+      "local_pdf_path": null,
+      "download_error": "Publisher HTTP403; OpenAlex closed; no open copy found",
+      "code_url": null
+    },
+    {
+      "id": "C26",
+      "title": "The Optimal Control of Partially Observable Markov Processes over a Finite Horizon",
+      "authors": [
+        "Richard D. Smallwood",
+        "Edward J. Sondik"
+      ],
+      "year": 1973,
+      "venue": "Operations Research 21(5):1071-1088",
+      "doi": "10.1287/opre.21.5.1071",
+      "download_status": "failed",
+      "full_text_status": "anti_bot_blocked",
+      "local_pdf_path": null,
+      "download_error": "OpenAlex closed; author ResearchGate candidate HTTP403 and version not verifiable",
+      "source_platforms": [
+        "INFORMS",
+        "OpenAlex"
+      ],
+      "fetched_at": "2026-11-15",
+      "citation_count": null,
+      "code_url": null
+    },
+    {
+      "id": "C27",
+      "title": "Robust partially observable Markov decision process",
+      "authors": [
+        "Takayuki Osogami"
+      ],
+      "year": 2015,
+      "venue": "ICML, PMLR 37:106-115",
+      "doi": null,
+      "pdf_url": "https://proceedings.mlr.press/v37/osogami15.pdf",
+      "version": "Published proceedings; supplementary material separately retained",
+      "download_status": "downloaded",
+      "full_text_status": "open_pdf",
+      "local_pdf_path": "doc/framework/literature/pdf/2026-11-15_C27_robust-pomdp.pdf",
+      "local_markdown_path": "doc/framework/literature/markdown/2026-11-15_C27_robust-pomdp.md",
+      "source_platforms": [
+        "PMLR"
+      ],
+      "fetched_at": "2026-11-15",
+      "supplements": [
+        {
+          "pdf_url": "https://proceedings.mlr.press/v37/osogami15-supp.pdf",
+          "local_pdf_path": "doc/framework/literature/pdf/2026-11-15_C27_robust-pomdp-supp.pdf",
+          "local_markdown_path": "doc/framework/literature/markdown/2026-11-15_C27_robust-pomdp-supp.md",
+          "pdf_pages": 1,
+          "bytes": 242357,
+          "sha256": "d4d9c62e13d115a7726dcd3e61bda9d8fc4be56b7a862a34049eacd7abe4106a"
+        }
+      ],
+      "citation_count": null,
+      "code_url": null,
+      "pdf_pages": 10,
+      "bytes": 367622,
+      "sha256": "863f0cb023cd4e0d42a12f16b0f9499e0a07f6f9a2789869ff58f9b09f53c3c0"
+    }
+  ]
+}

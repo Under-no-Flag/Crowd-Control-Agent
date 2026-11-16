@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "status": "development",
+  "base_behavior_config": "config/bund_behavior.json",
+  "cutoff_s": 1800,
+  "history_s": 120,
+  "horizon_s": 1200,
+  "arrival_start_s": 180,
+  "arrival_duration_s": 2820,
+  "population": {
+    "west_end": 452,
+    "henan_junction": 676
+  },
+  "native_seed": 20261114,
+  "threads": 8,
+  "cohort_limit": 8,
+  "remaining_dwell_s": {
+    "short": 20,
+    "long": 600
+  },
+  "routes": {
+    "allowed_channels": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "up_weights": {
+      "4": 0.3,
+      "5": 0.25,
+      "6": 0.25,
+      "7": 0.1,
+      "8": 0.1
+    },
+    "down_weights": {
+      "4": 0.1,
+      "5": 0.1,
+      "6": 0.2,
+      "7": 0.3,
+      "8": 0.3
+    },
+    "tour_terminal_channel": 8
+  },
+  "controls": {
+    "u0": {
+      "label": "4-8全部双向",
+      "duration_s": 0,
+      "channel_modes": {}
+    },
+    "u7_up": {
+      "label": "7号只上不下",
+      "duration_s": 360,
+      "channel_modes": {
+        "7": "up_only"
+      }
+    }
+  },
+  "max_native_runs": 6,
+  "max_concurrent_runs": 2,
+  "notes": [
+    "Development configuration exploration; fixed before results; not independent confirmation.",
+    "Native dt=0.2 s; observations remain all 23 cameras at 1 Hz over 120 s."
+  ]
+}

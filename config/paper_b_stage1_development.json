@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "development",
+  "base_behavior_config": "config/bund_behavior.json",
+  "cutoff_s": 1800,
+  "history_s": 120,
+  "horizon_s": 1200,
+  "arrival_start_s": 180,
+  "arrival_duration_s": 2820,
+  "population": {"west_end": 226, "henan_junction": 338},
+  "native_seed": 20261114,
+  "threads": 8,
+  "cohort_limit": 8,
+  "remaining_dwell_s": {"short": 20, "long": 600},
+  "controls": {"u0": 0, "u1": 180},
+  "control_channel": 7,
+  "max_native_runs": 6,
+  "notes": [
+    "Synthetic known demand plan; not calibrated field demand.",
+    "First eight viewing arrivals in [cutoff-history,cutoff) form the planned dwell cohort.",
+    "No future outcome is used to choose the cohort or tune its departure times.",
+    "Development cutoff is fixed at 1800s; independent validation protocol is not frozen.",
+    "Stop at the horizon with all remaining people accounted for. This is not an evacuation run."
+  ]
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "title": "Coupling an agent-based model and an ensemble Kalman filter for real-time crowd modelling",
+    "authors": [
+      "Keiran Suchak",
+      "Minh Kieu",
+      "Yannick Oswald",
+      "Jonathan A. Ward",
+      "Nick Malleson"
+    ],
+    "year": 2024,
+    "venue": "Royal Society Open Science",
+    "doi": "10.1098/rsos.231553",
+    "url": "https://doi.org/10.1098/rsos.231553",
+    "source_platforms": [
+      "Crossref"
+    ],
+    "fetched_at": "2026-11-15",
+    "citation_count": null,
+    "full_text_status": "not_assessed_by_api",
+    "download_status": "not_requested"
+  },
+  {
+    "title": "Data Informativity: A New Perspective on Data-Driven Analysis and Control",
+    "authors": [
+      "Henk J. van Waarde",
+      "Jaap Eising",
+      "Harry L. Trentelman",
+      "M. Kanat Camlibel"
+    ],
+    "year": 2020,
+    "venue": "IEEE Transactions on Automatic Control",
+    "doi": "10.1109/TAC.2020.2966717",
+    "url": "https://doi.org/10.1109/tac.2020.2966717",
+    "source_platforms": [
+      "Crossref"
+    ],
+    "fetched_at": "2026-11-15",
+    "citation_count": null,
+    "full_text_status": "not_assessed_by_api",
+    "download_status": "not_requested"
+  },
+  {
+    "title": "Robust output feedback model predictive control of constrained linear systems",
+    "authors": [
+      "D.Q. Mayne",
+      "S.V. Raković",
+      "R. Findeisen",
+      "F. Allgöwer"
+    ],
+    "year": 2006,
+    "venue": "Automatica",
+    "doi": "10.1016/j.automatica.2006.03.005",
+    "url": "https://doi.org/10.1016/j.automatica.2006.03.005",
+    "source_platforms": [
+      "Crossref"
+    ],
+    "fetched_at": "2026-11-15",
+    "citation_count": null,
+    "full_text_status": "not_assessed_by_api",
+    "download_status": "not_requested"
+  },
+  {
+    "title": "Minimax regret treatment choice with covariates or with limited validity of experiments",
+    "authors": [
+      "Jörg Stoye"
+    ],
+    "year": 2012,
+    "venue": "Journal of Econometrics",
+    "doi": "10.1016/j.jeconom.2011.06.012",
+    "url": "https://doi.org/10.1016/j.jeconom.2011.06.012",
+    "source_platforms": [
+      "Crossref"
+    ],
+    "fetched_at": "2026-11-15",
+    "citation_count": null,
+    "full_text_status": "not_assessed_by_api",
+    "download_status": "not_requested"
+  },
+  {
+    "title": "Effect of density control in partially observable asymmetric-exit evacuation under guidance: Strategic suggestion under time delay",
+    "authors": [
+      "Fengqiang Gao",
+      "Yuyue Yan",
+      "Zhihao Chen",
+      "Linxiao Zheng",
+      "Huan Ren"
+    ],
+    "year": 2022,
+    "venue": "Applied Mathematics and Computation",
+    "doi": "10.1016/j.amc.2021.126838",
+    "url": "https://doi.org/10.1016/j.amc.2021.126838",
+    "source_platforms": [
+      "Crossref"
+    ],
+    "fetched_at": "2026-11-15",
+    "citation_count": null,
+    "full_text_status": "not_assessed_by_api",
+    "download_status": "not_requested"
+  },
+  {
+    "title": "Partially observable Markov decision process for perimeter control based on a stochastic macroscopic fundamental diagram",
+    "authors": [
+      "HongSheng Qi"
+    ],
+    "year": 2024,
+    "venue": "Physica A: Statistical Mechanics and its Applications",
+    "doi": "10.1016/j.physa.2023.129481",
+    "url": "https://doi.org/10.1016/j.physa.2023.129481",
+    "source_platforms": [
+      "Crossref"
+    ],
+    "fetched_at": "2026-11-15",
+    "citation_count": null,
+    "full_text_status": "not_assessed_by_api",
+    "download_status": "not_requested"
+  },
+  {
+    "title": "Density control in pedestrian evacuation with incorrect feedback information: Data correction",
+    "authors": [
+      "Tundong Liu",
+      "Fengqiang Gao",
+      "Weihong Zhou",
+      "Yuyue Yan"
+    ],
+    "year": 2024,
+    "venue": "Physica A: Statistical Mechanics and its Applications",
+    "doi": "10.1016/j.physa.2024.129795",
+    "url": "https://doi.org/10.1016/j.physa.2024.129795",
+    "source_platforms": [
+      "Crossref"
+    ],
+    "fetched_at": "2026-11-15",
+    "citation_count": null,
+    "full_text_status": "not_assessed_by_api",
+    "download_status": "not_requested"
+  }
+]

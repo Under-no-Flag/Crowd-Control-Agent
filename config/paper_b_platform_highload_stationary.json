@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "status": "development",
+  "base_behavior_config": "config/bund_behavior.json",
+  "cutoff_s": 300,
+  "history_s": 120,
+  "horizon_s": 1200,
+  "arrival_start_s": 0,
+  "arrival_duration_s": 1,
+  "population": {
+    "west_end": 2000,
+    "henan_junction": 3000
+  },
+  "native_seed": 20261117,
+  "threads": 8,
+  "cohort_limit": 300,
+  "remaining_dwell_s": {
+    "short": 20,
+    "long": 600
+  },
+  "routes": {
+    "allowed_channels": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "up_weights": {
+      "4": 0.3,
+      "5": 0.25,
+      "6": 0.25,
+      "7": 0.1,
+      "8": 0.1
+    },
+    "down_weights": {
+      "4": 0.05,
+      "5": 0.05,
+      "6": 0.1,
+      "7": 0.4,
+      "8": 0.4
+    },
+    "tour_terminal_channel": 8
+  },
+  "controls": {
+    "u0": {
+      "label": "4-8全部双向",
+      "duration_s": 0,
+      "channel_modes": {}
+    },
+    "u78_up": {
+      "label": "7/8只上不下600秒",
+      "duration_s": 600,
+      "channel_modes": {
+        "7": "up_only",
+        "8": "up_only"
+      }
+    }
+  },
+  "max_native_runs": 4,
+  "max_concurrent_runs": 2,
+  "notes": [
+    "Platform initial occupancy, not a simulation of 5000 road arrivals.",
+    "Population origin labels designate eventual return destinations only.",
+    "New compatible pair: not compatible with the earlier 47-person platform observation.",
+    "Require actual MainPlatform occupancy >=4500 at cutoff; native dt=1 s.",
+    "300 uncertain dwell people; background remaining dwell 60-1200 s fixed across worlds.",
+    "Engineering correction: default spread-out wait moved people beyond target region. Stand-still viewing retains initial occupancy. Original failed placement run preserved."
+  ],
+  "cohort_selection_history_s": 299,
+  "frame_rate": 1,
+  "minimum_cutoff_active": 4000,
+  "minimum_cutoff_platform": 4500,
+  "platform_initialization": {
+    "spacing_m": 0.9,
+    "boundary_margin_m": 0.6,
+    "background_remaining_s": [
+      60,
+      1200
+    ],
+    "wait_style": "stand_still"
+  }
+}

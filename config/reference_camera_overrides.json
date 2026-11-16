@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "source_project": "D:\\PHDResearch\\Crowd-Control-Agent\\artifacts\\bund_behavior\\bund_behavior_cameras_20261114.mm",
+  "source_sha256": "6a1923430d360d1cb69cc634df81332d3c8db003092d6ecd8929c8c59356e50b",
+  "precedence": "Manual saved viewpoints override automatic channel and region placement",
+  "cameras": {
+    "channel_02": {
+      "source_bookmark": "camera-channel-02",
+      "eye": [
+        59.465051,
+        22.257792,
+        -373.845677
+      ],
+      "target": [
+        77.802745,
+        2.45,
+        -363.831334
+      ],
+      "up": [
+        0.603819,
+        0.725719,
+        0.32975
+      ],
+      "vertical_fov_deg": 45.0,
+      "native_viewpoint": {
+        "CenterPoint": "[77.802745,2.450000,-363.831334]",
+        "EyePoint": "[59.465051,22.257792,-373.845677]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.603819,0.725719,0.329750]",
+        "VerticalFov": "45.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "channel_03": {
+      "source_bookmark": "camera-channel-03",
+      "eye": [
+        87.723266,
+        21.887081,
+        -201.272093
+      ],
+      "target": [
+        77.248568,
+        -5.259886,
+        -214.603639
+      ],
+      "up": [
+        -0.524017,
+        0.529718,
+        -0.666937
+      ],
+      "vertical_fov_deg": 45.0,
+      "native_viewpoint": {
+        "CenterPoint": "[77.248568,-5.259886,-214.603639]",
+        "EyePoint": "[87.723266,21.887081,-201.272093]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[-0.524017,0.529718,-0.666937]",
+        "VerticalFov": "45.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "channel_04": {
+      "source_bookmark": "camera-channel-04",
+      "eye": [
+        66.34546,
+        13.209203,
+        -81.720759
+      ],
+      "target": [
+        53.969137,
+        1.057173,
+        -78.383394
+      ],
+      "up": [
+        -0.664264,
+        0.725719,
+        0.179124
+      ],
+      "vertical_fov_deg": 45.0,
+      "native_viewpoint": {
+        "CenterPoint": "[53.969137,1.057173,-78.383394]",
+        "EyePoint": "[66.345460,13.209203,-81.720759]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[-0.664264,0.725719,0.179124]",
+        "VerticalFov": "45.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "channel_05": {
+      "source_bookmark": "camera-channel-05",
+      "eye": [
+        52.134188,
+        14.067893,
+        38.833523
+      ],
+      "target": [
+        45.638938,
+        1.207874,
+        36.235676
+      ],
+      "up": [
+        -0.815624,
+        0.477849,
+        -0.326218
+      ],
+      "vertical_fov_deg": 45.0,
+      "native_viewpoint": {
+        "CenterPoint": "[45.638938,1.207874,36.235676]",
+        "EyePoint": "[52.134188,14.067893,38.833523]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[-0.815624,0.477849,-0.326218]",
+        "VerticalFov": "45.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "channel_06": {
+      "source_bookmark": "camera-channel-06",
+      "eye": [
+        50.052527,
+        19.565781,
+        46.235141
+      ],
+      "target": [
+        42.982328,
+        4.035691,
+        62.406012
+      ],
+      "up": [
+        -0.264639,
+        0.750734,
+        0.605281
+      ],
+      "vertical_fov_deg": 45.0,
+      "native_viewpoint": {
+        "CenterPoint": "[42.982328,4.035691,62.406012]",
+        "EyePoint": "[50.052527,19.565781,46.235141]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[-0.264639,0.750734,0.605281]",
+        "VerticalFov": "45.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "channel_07": {
+      "source_bookmark": "camera-channel-07",
+      "eye": [
+        65.122285,
+        15.635011,
+        207.979301
+      ],
+      "target": [
+        58.589433,
+        3.43822,
+        200.721513
+      ],
+      "up": [
+        -0.522254,
+        0.624987,
+        -0.580208
+      ],
+      "vertical_fov_deg": 45.0,
+      "native_viewpoint": {
+        "CenterPoint": "[58.589433,3.438220,200.721513]",
+        "EyePoint": "[65.122285,15.635011,207.979301]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[-0.522254,0.624987,-0.580208]",
+        "VerticalFov": "45.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "channel_08": {
+      "source_bookmark": "camera-channel-08",
+      "eye": [
+        65.392143,
+        13.398385,
+        243.671096
+      ],
+      "target": [
+        64.35702,
+        1.729238,
+        254.108783
+      ],
+      "up": [
+        -0.073396,
+        0.668495,
+        0.740086
+      ],
+      "vertical_fov_deg": 45.0,
+      "native_viewpoint": {
+        "CenterPoint": "[64.357020,1.729238,254.108783]",
+        "EyePoint": "[65.392143,13.398385,243.671096]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[-0.073396,0.668495,0.740086]",
+        "VerticalFov": "45.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "channel_09": {
+      "source_bookmark": "camera-channel-09",
+      "eye": [
+        129.494214,
+        13.534763,
+        438.484069
+      ],
+      "target": [
+        122.246293,
+        2.52,
+        429.487988
+      ],
+      "up": [
+        -0.432934,
+        0.723752,
+        -0.537355
+      ],
+      "vertical_fov_deg": 45.0,
+      "native_viewpoint": {
+        "CenterPoint": "[122.246293,2.520000,429.487988]",
+        "EyePoint": "[129.494214,13.534763,438.484069]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[-0.432934,0.723752,-0.537355]",
+        "VerticalFov": "45.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "channel_10": {
+      "source_bookmark": "camera-channel-10",
+      "eye": [
+        145.528419,
+        19.600635,
+        471.906328
+      ],
+      "target": [
+        142.35374,
+        4.352197,
+        474.755764
+      ],
+      "up": [
+        -0.716683,
+        0.269415,
+        0.643258
+      ],
+      "vertical_fov_deg": 45.0,
+      "native_viewpoint": {
+        "CenterPoint": "[142.353740,4.352197,474.755764]",
+        "EyePoint": "[145.528419,19.600635,471.906328]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[-0.716683,0.269415,0.643258]",
+        "VerticalFov": "45.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_01": {
+      "source_bookmark": "RW_camera_region_01",
+      "eye": [
+        57.861231,
+        14.46536,
+        -56.552669
+      ],
+      "target": [
+        66.833067,
+        3.108,
+        -56.064351
+      ],
+      "up": [
+        0.783093,
+        0.620443,
+        0.042622
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[66.833067,3.108000,-56.064351]",
+        "EyePoint": "[57.861231,14.465360,-56.552669]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.783093,0.620443,0.042622]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_02": {
+      "source_bookmark": "RW_camera_region_02",
+      "eye": [
+        53.43815,
+        16.54577,
+        -6.690437
+      ],
+      "target": [
+        64.594243,
+        2.427959,
+        -6.154036
+      ],
+      "up": [
+        0.783347,
+        0.620443,
+        0.037664
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[64.594243,2.427959,-6.154036]",
+        "EyePoint": "[53.438150,16.545770,-6.690437]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.783347,0.620443,0.037664]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_03": {
+      "source_bookmark": "RW_camera_region_03",
+      "eye": [
+        55.942036,
+        15.280517,
+        65.058835
+      ],
+      "target": [
+        62.63474,
+        3.108,
+        71.983052
+      ],
+      "up": [
+        0.545043,
+        0.620443,
+        0.563897
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[62.634740,3.108000,71.983052]",
+        "EyePoint": "[55.942036,15.280517,65.058835]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.545043,0.620443,0.563897]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_04": {
+      "source_bookmark": "RW_camera_region_04",
+      "eye": [
+        55.842272,
+        17.242045,
+        99.295753
+      ],
+      "target": [
+        63.614236,
+        4.45031,
+        108.211588
+      ],
+      "up": [
+        0.48246,
+        0.678899,
+        0.553469
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[63.614236,4.450310,108.211588]",
+        "EyePoint": "[55.842272,17.242045,99.295753]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.482460,0.678899,0.553469]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_05": {
+      "source_bookmark": "RW_camera_region_05",
+      "eye": [
+        57.857146,
+        17.639494,
+        188.591956
+      ],
+      "target": [
+        69.33772,
+        3.108,
+        187.991653
+      ],
+      "up": [
+        0.783182,
+        0.620443,
+        -0.040951
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[69.337720,3.108000,187.991653]",
+        "EyePoint": "[57.857146,17.639494,188.591956]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.783182,0.620443,-0.040951]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_06": {
+      "source_bookmark": "RW_camera_region_06",
+      "eye": [
+        53.092781,
+        18.528568,
+        205.219349
+      ],
+      "target": [
+        68.344407,
+        1.767799,
+        219.557964
+      ],
+      "up": [
+        0.455371,
+        0.780613,
+        0.428112
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[68.344407,1.767799,219.557964]",
+        "EyePoint": "[53.092781,18.528568,205.219349]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.455371,0.780613,0.428112]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_07": {
+      "source_bookmark": "RW_camera_region_07",
+      "eye": [
+        67.784752,
+        20.328044,
+        252.441191
+      ],
+      "target": [
+        80.054864,
+        2.242881,
+        251.741805
+      ],
+      "up": [
+        0.825754,
+        0.562063,
+        -0.047067
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[80.054864,2.242881,251.741805]",
+        "EyePoint": "[67.784752,20.328044,252.441191]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.825754,0.562063,-0.047067]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_08": {
+      "source_bookmark": "RW_camera_region_08",
+      "eye": [
+        79.546393,
+        14.497229,
+        295.973124
+      ],
+      "target": [
+        89.488239,
+        4.433842,
+        303.853084
+      ],
+      "up": [
+        0.487041,
+        0.783435,
+        0.386032
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[89.488239,4.433842,303.853084]",
+        "EyePoint": "[79.546393,14.497229,295.973124]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.487041,0.783435,0.386032]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_09": {
+      "source_bookmark": "RW_camera_region_09",
+      "eye": [
+        96.426311,
+        15.593359,
+        355.68003
+      ],
+      "target": [
+        107.190284,
+        1.061865,
+        351.642602
+      ],
+      "up": [
+        0.734297,
+        0.620443,
+        -0.275425
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[107.190284,1.061865,351.642602]",
+        "EyePoint": "[96.426311,15.593359,355.680030]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.734297,0.620443,-0.275425]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_10": {
+      "source_bookmark": "RW_camera_region_10",
+      "eye": [
+        124.156752,
+        14.251866,
+        406.919875
+      ],
+      "target": [
+        135.902849,
+        2.123684,
+        418.927552
+      ],
+      "up": [
+        0.409347,
+        0.810755,
+        0.418462
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[135.902849,2.123684,418.927552]",
+        "EyePoint": "[124.156752,14.251866,406.919875]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.409347,0.810755,0.418462]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_11": {
+      "source_bookmark": "RW_camera_region_11",
+      "eye": [
+        124.074993,
+        18.806052,
+        459.085957
+      ],
+      "target": [
+        143.692782,
+        3.108,
+        449.713395
+      ],
+      "up": [
+        0.528199,
+        0.810755,
+        -0.252352
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[143.692782,3.108000,449.713395]",
+        "EyePoint": "[124.074993,18.806052,459.085957]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.528199,0.810755,-0.252352]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_12": {
+      "source_bookmark": "RW_camera_region_12",
+      "eye": [
+        147.448056,
+        12.388357,
+        470.425646
+      ],
+      "target": [
+        159.560645,
+        3.108,
+        474.725782
+      ],
+      "up": [
+        0.551653,
+        0.810755,
+        0.195845
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[159.560645,3.108000,474.725782]",
+        "EyePoint": "[147.448056,12.388357,470.425646]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.551653,0.810755,0.195845]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_13": {
+      "source_bookmark": "RW_camera_region_13",
+      "eye": [
+        162.46773,
+        21.206243,
+        514.668984
+      ],
+      "target": [
+        175.425208,
+        3.108,
+        508.577253
+      ],
+      "up": [
+        0.70973,
+        0.620443,
+        -0.333667
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[175.425208,3.108000,508.577253]",
+        "EyePoint": "[162.467730,21.206243,514.668984]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.709730,0.620443,-0.333667]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    },
+    "region_14": {
+      "source_bookmark": "RW_camera_region_14",
+      "eye": [
+        181.402463,
+        19.325106,
+        542.659339
+      ],
+      "target": [
+        193.469506,
+        3.108,
+        547.017096
+      ],
+      "up": [
+        0.737627,
+        0.620443,
+        0.266378
+      ],
+      "vertical_fov_deg": 50.0,
+      "native_viewpoint": {
+        "CenterPoint": "[193.469506,3.108000,547.017096]",
+        "EyePoint": "[181.402463,19.325106,542.659339]",
+        "GeometryType": "Viewpoint",
+        "Magnification": "1.000000",
+        "UpDirection": "[0.737627,0.620443,0.266378]",
+        "VerticalFov": "50.000000",
+        "ViewpointType": "0"
+      }
+    }
+  }
+}
