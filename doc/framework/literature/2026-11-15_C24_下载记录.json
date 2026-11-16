@@ -1,0 +1,1217 @@
+{
+  "id": "C24",
+  "doi": "10.1016/j.jeconom.2011.06.012",
+  "pdf_url": "https://stoye.economics.cornell.edu/docs/CeMMAP-Stoye.pdf",
+  "source_platforms": [
+    "Crossref",
+    "OpenAlex",
+    "author institution"
+  ],
+  "fetched_at": "2026-11-15",
+  "resolver_attempt": {
+    "command": "cli-anything-endnote25 find-full-text download --doi",
+    "status": "failed",
+    "reason": "DOI publisher linkinghub returned HTTP 403; no candidate PDF"
+  },
+  "unpaywall": {
+    "status": "not_queried",
+    "reason": "No verified email available; no fabricated email used"
+  },
+  "crossref": {
+    "status_code": 200,
+    "result": {
+      "status": "ok",
+      "message-type": "work",
+      "message-version": "1.0.0",
+      "message": {
+        "indexed": {
+          "date-parts": [
+            [
+              2026,
+              8,
+              17
+            ]
+          ],
+          "date-time": "2026-08-17T18:41:32Z",
+          "timestamp": 1786992092488,
+          "version": "build-2736575974"
+        },
+        "reference-count": 40,
+        "publisher": "Elsevier BV",
+        "issue": "1",
+        "license": [
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2012,
+                  1,
+                  1
+                ]
+              ],
+              "date-time": "2012-01-01T00:00:00Z",
+              "timestamp": 1325376000000
+            },
+            "content-version": "tdm",
+            "delay-in-days": 0,
+            "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+          }
+        ],
+        "content-domain": {
+          "domain": [],
+          "crossmark-restriction": false
+        },
+        "short-container-title": [
+          "Journal of Econometrics"
+        ],
+        "published-print": {
+          "date-parts": [
+            [
+              2012,
+              1
+            ]
+          ]
+        },
+        "DOI": "10.1016/j.jeconom.2011.06.012",
+        "type": "journal-article",
+        "created": {
+          "date-parts": [
+            [
+              2011,
+              6,
+              26
+            ]
+          ],
+          "date-time": "2011-06-26T14:57:23Z",
+          "timestamp": 1309100243000
+        },
+        "page": "138-156",
+        "source": "Crossref",
+        "is-referenced-by-count": 77,
+        "title": [
+          "Minimax regret treatment choice with covariates or with limited validity of experiments"
+        ],
+        "prefix": "10.1016",
+        "volume": "166",
+        "author": [
+          {
+            "given": "Jörg",
+            "family": "Stoye",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "member": "78",
+        "reference": [
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000005",
+            "doi-asserted-by": "crossref",
+            "first-page": "444",
+            "DOI": "10.1080/01621459.1996.10476902",
+            "article-title": "Identification of causal effects using instrumental variables",
+            "volume": "91",
+            "author": "Angrist",
+            "year": "1996",
+            "journal-title": "Journal of the American Statistical Association"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000010",
+            "doi-asserted-by": "crossref",
+            "first-page": "1172",
+            "DOI": "10.1080/01621459.1997.10474074",
+            "article-title": "Bounds on treatment effects from studies with imperfect compliance",
+            "volume": "92",
+            "author": "Balke",
+            "year": "1997",
+            "journal-title": "Journal of the American Statistical Association"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000015",
+            "unstructured": "Bergemann, D., Schlag, K.H., 2007. Robust monopoly pricing. Cowles Foundation Discussion Paper 1527R."
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000020",
+            "doi-asserted-by": "crossref",
+            "first-page": "560",
+            "DOI": "10.1162/JEEA.2008.6.2-3.560",
+            "article-title": "Pricing without priors",
+            "volume": "6",
+            "author": "Bergemann",
+            "year": "2008",
+            "journal-title": "Journal of the European Economic Association (Papers and Proceedings)"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000025",
+            "doi-asserted-by": "crossref",
+            "first-page": "F427",
+            "DOI": "10.1111/j.1468-0297.2006.01130.x",
+            "article-title": "Profiling problems with partially identified structure",
+            "volume": "116",
+            "author": "Brock",
+            "year": "2006",
+            "journal-title": "Economic Journal"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000030",
+            "doi-asserted-by": "crossref",
+            "first-page": "441",
+            "DOI": "10.1111/j.1538-4616.2010.00380.x",
+            "article-title": "Competitive lending with partial knowledge of loan repayment: some positive and normagive analysis",
+            "volume": "43",
+            "author": "Brock",
+            "year": "2011",
+            "journal-title": "Journal of Money, Credit, and Banking"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000035",
+            "doi-asserted-by": "crossref",
+            "first-page": "293",
+            "DOI": "10.1080/01621459.1970.10481080",
+            "article-title": "Selecting one of two treatments when the responses are dichotomous",
+            "volume": "65",
+            "author": "Canner",
+            "year": "1970",
+            "journal-title": "Journal of the American Statistical Association"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000040",
+            "doi-asserted-by": "crossref",
+            "first-page": "255",
+            "DOI": "10.1016/S0304-4076(99)00039-1",
+            "article-title": "Econometrics and decision theory",
+            "volume": "95",
+            "author": "Chamberlain",
+            "year": "2000",
+            "journal-title": "Journal of Econometrics"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000045",
+            "series-title": "The Oxford Handbook of Bayesian Econometrics",
+            "article-title": "Bayesian aspects of treatment choice",
+            "author": "Chamberlain",
+            "year": "2011"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000050",
+            "first-page": "171",
+            "article-title": "Contributi all’Analisi Sequenziale nel Controllo di Accettazione per Variabili",
+            "volume": "6",
+            "author": "Cucconi",
+            "year": "1968",
+            "journal-title": "Atti dell’ Associazione Italiana per il Controllo della Qualità"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000055",
+            "doi-asserted-by": "crossref",
+            "first-page": "141",
+            "DOI": "10.1016/j.jeconom.2004.04.006",
+            "article-title": "Program evaluation as a decision problem",
+            "volume": "125",
+            "author": "Dehejia",
+            "year": "2005",
+            "journal-title": "Journal of Econometrics"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000060",
+            "unstructured": "Eozenou, P., Rivas, J., Schlag, K.H., 2006. Minimax Regret in Practice — Four Examples on Treatment Choice. Discussion paper, European University Institute."
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000065",
+            "series-title": "Nonparametric Statistics and Related Topics",
+            "article-title": "On some nonparametric selection procedures",
+            "author": "Gupta",
+            "year": "1992"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000070",
+            "doi-asserted-by": "crossref",
+            "first-page": "409",
+            "DOI": "10.1353/jhr.2009.0012",
+            "article-title": "Partially identifying treatment effects with an application to covering the uninsured",
+            "volume": "44",
+            "author": "Hill",
+            "year": "2009",
+            "journal-title": "Journal of Human Resources"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000075",
+            "doi-asserted-by": "crossref",
+            "first-page": "1683",
+            "DOI": "10.3982/ECTA6630",
+            "article-title": "Asymptotics for statistical treatment rules",
+            "volume": "77",
+            "author": "Hirano",
+            "year": "2009",
+            "journal-title": "Econometrica"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000080",
+            "doi-asserted-by": "crossref",
+            "first-page": "343",
+            "DOI": "10.2307/145818",
+            "article-title": "Anatomy of the selection problem",
+            "volume": "24",
+            "author": "Manski",
+            "year": "1989",
+            "journal-title": "Journal of Human Resources"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000085",
+            "doi-asserted-by": "crossref",
+            "first-page": "415",
+            "DOI": "10.1016/S0304-4076(99)00045-7",
+            "article-title": "Identification problems and decisions under ambiguity: empirical analysis of treatment response and normative analysis of treatment choice",
+            "volume": "95",
+            "author": "Manski",
+            "year": "2000",
+            "journal-title": "Journal of Econometrics"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000090",
+            "series-title": "Partial Identification of Probability Distributions",
+            "author": "Manski",
+            "year": "2003"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000095",
+            "doi-asserted-by": "crossref",
+            "first-page": "1221",
+            "DOI": "10.1111/j.1468-0262.2004.00530.x",
+            "article-title": "Statistical treatment rules for heterogeneous populations",
+            "volume": "72",
+            "author": "Manski",
+            "year": "2004",
+            "journal-title": "Econometrica"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000100",
+            "doi-asserted-by": "crossref",
+            "first-page": "F385",
+            "DOI": "10.1111/j.1468-0297.2006.01128.x",
+            "article-title": "Search profiling with partial knowledge of deterrence",
+            "volume": "116",
+            "author": "Manski",
+            "year": "2006",
+            "journal-title": "Economic Journal"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000105",
+            "doi-asserted-by": "crossref",
+            "first-page": "105",
+            "DOI": "10.1016/j.jeconom.2006.06.006",
+            "article-title": "Minimax-regret treatment choice with missing outcome data",
+            "volume": "139",
+            "author": "Manski",
+            "year": "2007",
+            "journal-title": "Journal of Econometrics"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000110",
+            "series-title": "Identification for Prediction and Decision",
+            "author": "Manski",
+            "year": "2007"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000115",
+            "doi-asserted-by": "crossref",
+            "first-page": "1013",
+            "DOI": "10.1111/j.1468-2354.2009.00558.x",
+            "article-title": "Diversified treatment under ambiguity",
+            "volume": "50",
+            "author": "Manski",
+            "year": "2009",
+            "journal-title": "International Economic Review"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000120",
+            "doi-asserted-by": "crossref",
+            "unstructured": "Manski, C.F., 2010. Identification of Treatment Effects with Social Interactions. Discussion paper, Northwestern University.",
+            "DOI": "10.1920/wp.cem.2010.0110"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000125",
+            "doi-asserted-by": "crossref",
+            "first-page": "1998",
+            "DOI": "10.1016/j.jspi.2006.06.037",
+            "article-title": "Admissible treatment rules for a risk-averse planner with experimental data on an innovation",
+            "volume": "137",
+            "author": "Manski",
+            "year": "2007",
+            "journal-title": "Journal of Statistical Planning and Inference"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000130",
+            "doi-asserted-by": "crossref",
+            "first-page": "241",
+            "DOI": "10.1007/BF00133643",
+            "article-title": "Minimax, information, and ultrapessimism",
+            "volume": "33",
+            "author": "Parmigiani",
+            "year": "1992",
+            "journal-title": "Theory and Decision"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000135",
+            "doi-asserted-by": "crossref",
+            "first-page": "55",
+            "DOI": "10.1080/01621459.1951.10500768",
+            "article-title": "The theory of statistical decisions",
+            "volume": "46",
+            "author": "Savage",
+            "year": "1951",
+            "journal-title": "Journal of the American Statistical Association"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000140",
+            "series-title": "The Foundations of Statistics",
+            "author": "Savage",
+            "year": "1954"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000145",
+            "unstructured": "Schlag, K.H., 2003. how to minimize maximum regret under repeated decision-making. Discussion paper, European University Institute."
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000150",
+            "unstructured": "Schlag, K.H., 2006. Eleven. Discussion paper, European University Institute."
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000155",
+            "doi-asserted-by": "crossref",
+            "first-page": "190",
+            "DOI": "10.1017/S0266466607070089",
+            "article-title": "Minimax regret treatment choice with incomplete data and many treatments",
+            "volume": "23",
+            "author": "Stoye",
+            "year": "2007",
+            "journal-title": "Econometric Theory"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000160",
+            "doi-asserted-by": "crossref",
+            "first-page": "70",
+            "DOI": "10.1016/j.jeconom.2009.02.013",
+            "article-title": "Minimax regret treatment choice with finite samples",
+            "volume": "151",
+            "author": "Stoye",
+            "year": "2009",
+            "journal-title": "Journal of Econometrics"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000165",
+            "doi-asserted-by": "crossref",
+            "first-page": "239",
+            "DOI": "10.1080/15598608.2009.10411923",
+            "article-title": "Minimax regret treatment choice with missing data: an application to young offenders",
+            "volume": "3",
+            "author": "Stoye",
+            "year": "2009",
+            "journal-title": "Journal of Statistical Theory and Practice"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000170",
+            "doi-asserted-by": "crossref",
+            "unstructured": "Stoye, J., 2009c. Minimax regret, in: S.N. Durlauf, L.E. Blume (Eds.), The New Palgrave Dictionary of Economics.",
+            "DOI": "10.1057/978-1-349-95121-5_2965-1"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000175",
+            "unstructured": "Tetenov, A., 2009. Measuring Precision of Statistical Inference on Partially Identified Parameters. Discussion paper, Collegio Carlo Alberto."
+          },
+          {
+            "issue": "1",
+            "key": "10.1016/j.jeconom.2011.06.012_br000180",
+            "doi-asserted-by": "crossref",
+            "first-page": "157",
+            "DOI": "10.1016/j.jeconom.2011.06.013",
+            "article-title": "Statistical Treatment Choice Based on Asymmetric Minimax Regret Criteria",
+            "volume": "166",
+            "author": "Tetenov",
+            "year": "2012",
+            "journal-title": "Journal of Econometrics"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000185",
+            "doi-asserted-by": "crossref",
+            "first-page": "331",
+            "DOI": "10.1111/1468-0262.00277",
+            "article-title": "Independence, monotonicity, and latent index models: an equivalence result",
+            "volume": "70",
+            "author": "Vytlacil",
+            "year": "2002",
+            "journal-title": "Econometrica"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000190",
+            "doi-asserted-by": "crossref",
+            "first-page": "265",
+            "DOI": "10.2307/1969022",
+            "article-title": "Statistical decision functions which minimize the maximum risk",
+            "volume": "46",
+            "author": "Wald",
+            "year": "1945",
+            "journal-title": "Annals of Mathematics"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000195",
+            "series-title": "Statistical Decision Functions",
+            "author": "Wald",
+            "year": "1950"
+          },
+          {
+            "key": "10.1016/j.jeconom.2011.06.012_br000200",
+            "doi-asserted-by": "crossref",
+            "first-page": "981",
+            "DOI": "10.1111/j.1747-9991.2007.00106.x",
+            "article-title": "Evidence in medicine and evidence-based medicine",
+            "volume": "2",
+            "author": "Worrall",
+            "year": "2007",
+            "journal-title": "Philosophical Compass"
+          }
+        ],
+        "container-title": [
+          "Journal of Econometrics"
+        ],
+        "original-title": [],
+        "language": "en",
+        "link": [
+          {
+            "URL": "https://api.elsevier.com/content/article/PII:S0304407611001254?httpAccept=text/xml",
+            "content-type": "text/xml",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://api.elsevier.com/content/article/PII:S0304407611001254?httpAccept=text/plain",
+            "content-type": "text/plain",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          }
+        ],
+        "deposited": {
+          "date-parts": [
+            [
+              2019,
+              6,
+              12
+            ]
+          ],
+          "date-time": "2019-06-12T07:00:45Z",
+          "timestamp": 1560322845000
+        },
+        "score": 1,
+        "resource": {
+          "primary": {
+            "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0304407611001254"
+          }
+        },
+        "subtitle": [],
+        "short-title": [],
+        "issued": {
+          "date-parts": [
+            [
+              2012,
+              1
+            ]
+          ]
+        },
+        "references-count": 40,
+        "journal-issue": {
+          "issue": "1",
+          "published-print": {
+            "date-parts": [
+              [
+                2012,
+                1
+              ]
+            ]
+          }
+        },
+        "alternative-id": [
+          "S0304407611001254"
+        ],
+        "URL": "https://doi.org/10.1016/j.jeconom.2011.06.012",
+        "relation": {},
+        "ISSN": [
+          "0304-4076"
+        ],
+        "issn-type": [
+          {
+            "value": "0304-4076",
+            "type": "print"
+          }
+        ],
+        "subject": [],
+        "published": {
+          "date-parts": [
+            [
+              2012,
+              1
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "openalex": {
+    "status_code": 200,
+    "result": {
+      "id": "https://openalex.org/W2155375412",
+      "doi": "https://doi.org/10.1016/j.jeconom.2011.06.012",
+      "title": "Minimax regret treatment choice with covariates or with limited validity of experiments",
+      "display_name": "Minimax regret treatment choice with covariates or with limited validity of experiments",
+      "publication_year": 2011,
+      "publication_date": "2011-06-26",
+      "ids": {
+        "openalex": "https://openalex.org/W2155375412",
+        "doi": "https://doi.org/10.1016/j.jeconom.2011.06.012",
+        "mag": "2155375412"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.1016/j.jeconom.2011.06.012",
+        "doi": "https://doi.org/10.1016/j.jeconom.2011.06.012",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1016/j.jeconom.2011.06.012",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S127742747",
+          "display_name": "Journal of Econometrics",
+          "issn_l": "0304-4076",
+          "issn": [
+            "0304-4076",
+            "1872-6895"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "abdc-a-star",
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320990",
+          "host_organization_name": "Elsevier BV",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320990"
+          ],
+          "host_organization_lineage_names": [
+            "Elsevier BV"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of Econometrics",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W2155375412"
+      ],
+      "child_works_count": 0,
+      "type": "article",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref"
+      ],
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5061049329",
+            "display_name": "Jörg Stoye",
+            "orcid": "https://orcid.org/0000-0001-8704-3131",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8704-3131"
+            ]
+          },
+          "institutions": [
+            {
+              "id": "https://openalex.org/I205783295",
+              "display_name": "Cornell University",
+              "ror": "https://ror.org/05bnh6r87",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "raw_author_name": "Jörg Stoye",
+          "raw_affiliation_strings": [
+            "Department of Economics, Cornell University, Uris Hall, Ithaca, NY 14853, United States"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Economics, Cornell University, Uris Hall, Ithaca, NY 14853, United States",
+              "institution_ids": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 1,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5061049329"
+      ],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I205783295"
+      ],
+      "apc_list": {
+        "value": 4570,
+        "currency": "USD",
+        "value_usd": 4570
+      },
+      "apc_paid": null,
+      "fwci": 2.0095,
+      "has_fulltext": false,
+      "cited_by_count": 128,
+      "citation_normalized_percentile": {
+        "value": 0.87116813,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": {
+        "min": 88,
+        "max": 100
+      },
+      "biblio": {
+        "volume": "166",
+        "issue": "1",
+        "first_page": "138",
+        "last_page": "156"
+      },
+      "is_retracted": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T10845",
+        "display_name": "Advanced Causal Inference Techniques",
+        "score": 0.9994999766349792,
+        "subfield": {
+          "id": "https://openalex.org/subfields/2613",
+          "display_name": "Statistics and Probability"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/26",
+          "display_name": "Mathematics"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/3",
+          "display_name": "Physical Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T10845",
+          "display_name": "Advanced Causal Inference Techniques",
+          "score": 0.9994999766349792,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2613",
+            "display_name": "Statistics and Probability"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/26",
+            "display_name": "Mathematics"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10315",
+          "display_name": "Decision-Making and Behavioral Economics",
+          "score": 9.999999747378752e-05,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1800",
+            "display_name": "General Decision Sciences"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/18",
+            "display_name": "Decision Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11235",
+          "display_name": "Statistical Methods in Clinical Trials",
+          "score": 9.999999747378752e-05,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2613",
+            "display_name": "Statistics and Probability"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/26",
+            "display_name": "Mathematics"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/minimax-regret",
+          "display_name": "minimax regret",
+          "score": 0.9900000095367432
+        },
+        {
+          "id": "https://openalex.org/keywords/treatment-selection",
+          "display_name": "treatment selection",
+          "score": 0.9049999713897705
+        },
+        {
+          "id": "https://openalex.org/keywords/covariate-effects",
+          "display_name": "covariate effects",
+          "score": 0.5299999713897705
+        },
+        {
+          "id": "https://openalex.org/keywords/partial-identification",
+          "display_name": "partial identification",
+          "score": 0.7919999957084656
+        },
+        {
+          "id": "https://openalex.org/keywords/missing-data",
+          "display_name": "missing data",
+          "score": 0.6029999852180481
+        },
+        {
+          "id": "https://openalex.org/keywords/selective-attrition",
+          "display_name": "selective attrition",
+          "score": 0.8169999718666077
+        },
+        {
+          "id": "https://openalex.org/keywords/scoring-rules",
+          "display_name": "scoring rules",
+          "score": 0.7369999885559082
+        },
+        {
+          "id": "https://openalex.org/keywords/game-theoretic-analysis",
+          "display_name": "game-theoretic analysis",
+          "score": 0.6380000114440918
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C50817715",
+          "wikidata": "https://www.wikidata.org/wiki/Q79895177",
+          "display_name": "Regret",
+          "level": 2,
+          "score": 0.8860362768173218
+        },
+        {
+          "id": "https://openalex.org/C119043178",
+          "wikidata": "https://www.wikidata.org/wiki/Q320723",
+          "display_name": "Covariate",
+          "level": 2,
+          "score": 0.7613940238952637
+        },
+        {
+          "id": "https://openalex.org/C149728462",
+          "wikidata": "https://www.wikidata.org/wiki/Q751319",
+          "display_name": "Minimax",
+          "level": 2,
+          "score": 0.7370450496673584
+        },
+        {
+          "id": "https://openalex.org/C33923547",
+          "wikidata": "https://www.wikidata.org/wiki/Q395",
+          "display_name": "Mathematics",
+          "level": 0,
+          "score": 0.5218621492385864
+        },
+        {
+          "id": "https://openalex.org/C2908647359",
+          "wikidata": "https://www.wikidata.org/wiki/Q2625603",
+          "display_name": "Population",
+          "level": 2,
+          "score": 0.49630528688430786
+        },
+        {
+          "id": "https://openalex.org/C149782125",
+          "wikidata": "https://www.wikidata.org/wiki/Q160039",
+          "display_name": "Econometrics",
+          "level": 1,
+          "score": 0.4619048237800598
+        },
+        {
+          "id": "https://openalex.org/C198531522",
+          "wikidata": "https://www.wikidata.org/wiki/Q485146",
+          "display_name": "Sample (material)",
+          "level": 2,
+          "score": 0.4548150300979614
+        },
+        {
+          "id": "https://openalex.org/C148220186",
+          "wikidata": "https://www.wikidata.org/wiki/Q7111912",
+          "display_name": "Outcome (game theory)",
+          "level": 2,
+          "score": 0.4415643513202667
+        },
+        {
+          "id": "https://openalex.org/C84839998",
+          "wikidata": "https://www.wikidata.org/wiki/Q5249245",
+          "display_name": "Decision rule",
+          "level": 2,
+          "score": 0.4189515709877014
+        },
+        {
+          "id": "https://openalex.org/C105795698",
+          "wikidata": "https://www.wikidata.org/wiki/Q12483",
+          "display_name": "Statistics",
+          "level": 1,
+          "score": 0.3197188973426819
+        },
+        {
+          "id": "https://openalex.org/C126255220",
+          "wikidata": "https://www.wikidata.org/wiki/Q141495",
+          "display_name": "Mathematical optimization",
+          "level": 1,
+          "score": 0.3057248592376709
+        },
+        {
+          "id": "https://openalex.org/C144237770",
+          "wikidata": "https://www.wikidata.org/wiki/Q747534",
+          "display_name": "Mathematical economics",
+          "level": 1,
+          "score": 0.2995372414588928
+        },
+        {
+          "id": "https://openalex.org/C71924100",
+          "wikidata": "https://www.wikidata.org/wiki/Q11190",
+          "display_name": "Medicine",
+          "level": 0,
+          "score": 0.09377959370613098
+        },
+        {
+          "id": "https://openalex.org/C99454951",
+          "wikidata": "https://www.wikidata.org/wiki/Q932068",
+          "display_name": "Environmental health",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C43617362",
+          "wikidata": "https://www.wikidata.org/wiki/Q170050",
+          "display_name": "Chromatography",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C185592680",
+          "wikidata": "https://www.wikidata.org/wiki/Q2329",
+          "display_name": "Chemistry",
+          "level": 0,
+          "score": 0.0
+        }
+      ],
+      "mesh": [],
+      "locations_count": 2,
+      "locations": [
+        {
+          "id": "doi:10.1016/j.jeconom.2011.06.012",
+          "doi": "https://doi.org/10.1016/j.jeconom.2011.06.012",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1016/j.jeconom.2011.06.012",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S127742747",
+            "display_name": "Journal of Econometrics",
+            "issn_l": "0304-4076",
+            "issn": [
+              "0304-4076",
+              "1872-6895"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "listed_in": [
+              "abdc-a-star",
+              "anvur-class-a",
+              "anvur-scientific",
+              "cwts-core",
+              "dongbi-a",
+              "jufo-3",
+              "norway-2",
+              "poland-200",
+              "russia-white-list-1",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310320990",
+            "host_organization_name": "Elsevier BV",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320990"
+            ],
+            "host_organization_lineage_names": [
+              "Elsevier BV"
+            ],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of Econometrics",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmh:oai:RePEc:eee:econom:v:166:y:2012:i:1:p:138-156",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "http://www.sciencedirect.com/science/article/pii/S0304407611001254",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306401271",
+            "display_name": "RePEc: Research Papers in Economics",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I77793887",
+            "host_organization_name": "Federal Reserve Bank of St. Louis",
+            "host_organization_lineage": [
+              "https://openalex.org/I77793887"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "article"
+        }
+      ],
+      "best_oa_location": null,
+      "sustainable_development_goals": [],
+      "study_designs": [],
+      "awards": [],
+      "funders": [],
+      "has_content": {
+        "pdf": false,
+        "grobid_xml": false
+      },
+      "content_urls": null,
+      "referenced_works_count": 41,
+      "referenced_works": [
+        "https://openalex.org/W257607149",
+        "https://openalex.org/W645342318",
+        "https://openalex.org/W1514143470",
+        "https://openalex.org/W1544362532",
+        "https://openalex.org/W1574539612",
+        "https://openalex.org/W1598105370",
+        "https://openalex.org/W1965761421",
+        "https://openalex.org/W1972857495",
+        "https://openalex.org/W1974105420",
+        "https://openalex.org/W1975019852",
+        "https://openalex.org/W1994931912",
+        "https://openalex.org/W1999637731",
+        "https://openalex.org/W2007910058",
+        "https://openalex.org/W2010246382",
+        "https://openalex.org/W2012592152",
+        "https://openalex.org/W2020622903",
+        "https://openalex.org/W2046495522",
+        "https://openalex.org/W2051523430",
+        "https://openalex.org/W2075128985",
+        "https://openalex.org/W2087114096",
+        "https://openalex.org/W2087698439",
+        "https://openalex.org/W2089451063",
+        "https://openalex.org/W2099856398",
+        "https://openalex.org/W2104167746",
+        "https://openalex.org/W2114245126",
+        "https://openalex.org/W2114291426",
+        "https://openalex.org/W2117660545",
+        "https://openalex.org/W2138290169",
+        "https://openalex.org/W2141565644",
+        "https://openalex.org/W2160120336",
+        "https://openalex.org/W2161893832",
+        "https://openalex.org/W2164950879",
+        "https://openalex.org/W2181628481",
+        "https://openalex.org/W2187187284",
+        "https://openalex.org/W2319356411",
+        "https://openalex.org/W3122852197",
+        "https://openalex.org/W3125149023",
+        "https://openalex.org/W3145304038",
+        "https://openalex.org/W4246506621",
+        "https://openalex.org/W4248864030",
+        "https://openalex.org/W4299579057"
+      ],
+      "related_works": [
+        "https://openalex.org/W3471288",
+        "https://openalex.org/W7097017611",
+        "https://openalex.org/W2117660545",
+        "https://openalex.org/W7096165866",
+        "https://openalex.org/W2141565644",
+        "https://openalex.org/W2185431829",
+        "https://openalex.org/W2012592152",
+        "https://openalex.org/W4408027434",
+        "https://openalex.org/W2104167746",
+        "https://openalex.org/W7129726978"
+      ],
+      "abstract_inverted_index": null,
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 14
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 34
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 13
+        },
+        {
+          "year": 2023,
+          "cited_by_count": 9
+        },
+        {
+          "year": 2022,
+          "cited_by_count": 8
+        },
+        {
+          "year": 2021,
+          "cited_by_count": 12
+        },
+        {
+          "year": 2020,
+          "cited_by_count": 7
+        },
+        {
+          "year": 2019,
+          "cited_by_count": 6
+        },
+        {
+          "year": 2018,
+          "cited_by_count": 6
+        },
+        {
+          "year": 2017,
+          "cited_by_count": 6
+        },
+        {
+          "year": 2016,
+          "cited_by_count": 2
+        },
+        {
+          "year": 2015,
+          "cited_by_count": 3
+        },
+        {
+          "year": 2014,
+          "cited_by_count": 4
+        },
+        {
+          "year": 2013,
+          "cited_by_count": 1
+        },
+        {
+          "year": 2012,
+          "cited_by_count": 1
+        }
+      ],
+      "updated_date": "2026-11-14T11:04:58.165337",
+      "created_date": "2016-06-24T00:00:00"
+    }
+  },
+  "semantic_scholar": {
+    "status_code": 200,
+    "result": {
+      "paperId": "543fc8c1399b27d06756146500e807c0d8ea11d9",
+      "externalIds": {
+        "MAG": "2155375412",
+        "DOI": "10.1016/J.JECONOM.2011.06.012",
+        "CorpusId": 52036852
+      },
+      "title": "Minimax regret treatment choice with covariates or with limited validity of experiments",
+      "year": 2012,
+      "openAccessPdf": {
+        "url": "",
+        "status": "CLOSED",
+        "license": null
+      },
+      "authors": [
+        {
+          "authorId": "29959472",
+          "name": "J. Stoye"
+        }
+      ]
+    }
+  },
+  "download_status": "downloaded",
+  "full_text_status": "open_pdf",
+  "download_source": "https://stoye.economics.cornell.edu/docs/CeMMAP-Stoye.pdf",
+  "local_pdf_path": "doc\\framework\\literature\\pdf\\2026-11-15_C24_minimax-regret-limited-validity.pdf",
+  "local_text_path": "doc\\framework\\literature\\markdown\\2026-11-15_C24_minimax-regret-limited-validity.md",
+  "sha256": "163b379edeb27eae8c3b3339244c1267c29d7bbf0de01ef8dfe8af739170146b",
+  "pages": 45,
+  "bytes": 466893,
+  "pdf_metadata": {
+    "format": "PDF 1.5",
+    "title": "joe10resubfinal1.dvi",
+    "author": "Stoye",
+    "subject": "",
+    "keywords": "",
+    "creator": "PScript5.dll Version 5.2.2",
+    "producer": "Acrobat Distiller 9.4.2 (Windows)",
+    "creationDate": "D:20110425181831-04'00'",
+    "modDate": "D:20110425181831-04'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "title": "Minimax regret treatment choice with covariates or with limited validity of experiments",
+  "authors": [
+    "Jörg Stoye"
+  ],
+  "year": 2012,
+  "venue": "Journal of Econometrics",
+  "actual_version": "Author manuscript dated April 25, 2011; 45 PDF pages, associated with 2012 journal article; not publisher pagination",
+  "publication_type": "journal-article",
+  "open_access_status": "closed_in_index_author_manuscript_publicly_accessible",
+  "reading_status": "local_full_pdf_read",
+  "reading_scope": "Definitions and benchmark; section4; Proposition7 and proof method; limitations and conclusion. Formula4 visually checked on author manuscript PDF p20.",
+  "notes_path": "doc\\framework\\literature\\2026-11-15_C23-C24_阅读笔记.md"
+}

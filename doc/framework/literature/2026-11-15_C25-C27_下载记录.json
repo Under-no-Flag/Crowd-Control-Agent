@@ -1,0 +1,24 @@
+[
+  {
+    "id": "C27",
+    "url": "https://proceedings.mlr.press/v37/osogami15.pdf",
+    "fetched_at": "2026-11-15",
+    "download_status": "downloaded",
+    "full_text_status": "open_pdf",
+    "local_pdf_path": "doc\\framework\\literature\\pdf\\2026-11-15_C27_robust-pomdp.pdf",
+    "local_markdown_path": "doc\\framework\\literature\\markdown\\2026-11-15_C27_robust-pomdp.md",
+    "pages": 10,
+    "sha256": "863f0cb023cd4e0d42a12f16b0f9499e0a07f6f9a2789869ff58f9b09f53c3c0",
+    "first_page": "Robust partially observable Markov decision process\nTakayuki Osogami\nOSOGAMI@JP.IBM.COM\nIBM Research - Tokyo, Tokyo, Japan\nAbstract\nWe seek to ﬁnd the robust policy that maximizes\nthe expected cumulative reward for the worst\ncase when a partially observable Markov deci-\nsion process (POMDP) has uncertain parameters\nwhose values are only known to be in a given\nregion. We prove that the robust value function,\nwhich represents the expected cumulative reward\nthat can be obtained with the robust poli"
+  },
+  {
+    "id": "C26",
+    "url": "https://www.researchgate.net/profile/Edward-Sondik/publication/242931586_The_Optimal_Control_of_Partially_Observable_Markov_Process_over_the_Infinite_Horizon_Discounted_Costs/links/5e8485bb299bf130796e1a84/The-Optimal-Control-of-Partially-Observable-Markov-Process-over-the-Infinite-Horizon-Discounted-Costs.pdf?origin=publication_detail",
+    "fetched_at": "2026-11-15",
+    "http_status": 403,
+    "final_url": "https://www.researchgate.net/profile/Edward-Sondik/publication/242931586_The_Optimal_Control_of_Partially_Observable_Markov_Process_over_the_Infinite_Horizon_Discounted_Costs/links/5e8485bb299bf130796e1a84/The-Optimal-Control-of-Partially-Observable-Markov-Process-over-the-Infinite-Horizon-Discounted-Costs.pdf?origin=publication_detail",
+    "download_status": "failed",
+    "full_text_status": "anti_bot_blocked",
+    "download_error": "PDF signature absent"
+  }
+]

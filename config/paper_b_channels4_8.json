@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "status": "development",
+  "base_behavior_config": "config/bund_behavior.json",
+  "cutoff_s": 1800,
+  "history_s": 120,
+  "horizon_s": 1200,
+  "arrival_start_s": 180,
+  "arrival_duration_s": 2820,
+  "population": {"west_end": 226, "henan_junction": 338},
+  "native_seed": 20261114,
+  "threads": 8,
+  "cohort_limit": 8,
+  "remaining_dwell_s": {"short": 20, "long": 600},
+  "routes": {
+    "allowed_channels": [4, 5, 6, 7, 8],
+    "up_weights": {"4": 0.30, "5": 0.25, "6": 0.25, "7": 0.10, "8": 0.10},
+    "down_weights": {"4": 0.10, "5": 0.10, "6": 0.20, "7": 0.30, "8": 0.30},
+    "tour_terminal_channel": 8
+  },
+  "controls": {
+    "u0": {"label": "4-8全部双向", "duration_s": 0, "channel_modes": {}},
+    "u7_up": {"label": "7号只上不下", "duration_s": 360, "channel_modes": {"7": "up_only"}},
+    "u7_down": {"label": "7号只下不上", "duration_s": 360, "channel_modes": {"7": "down_only"}},
+    "u_split": {"label": "4/5只上，6/7/8只下", "duration_s": 360, "channel_modes": {"4": "up_only", "5": "up_only", "6": "down_only", "7": "down_only", "8": "down_only"}}
+  },
+  "max_native_runs": 10,
+  "max_concurrent_runs": 2,
+  "notes": [
+    "User requested supplement restricted to channels 4-8; other numbered channels are closed throughout.",
+    "Same synthetic demand, camera poses, cutoff and dwell hypotheses as the first pilot, with a newly defined 4-8 circulation loop.",
+    "Tour ends near channel 8. A fixed per-arrival down channel is assigned before intervention; blocked committed agents wait for restoration.",
+    "Up-channel selection can reselect among currently permitted channels before commitment, matching the existing controller.",
+    "Eight branches use one seed; this is a controlled development supplement, not independent stochastic validation."
+  ]
+}

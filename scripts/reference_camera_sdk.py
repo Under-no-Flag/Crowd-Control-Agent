@@ -24,4 +24,10 @@ def patch_camera_fovs(path, cameras):
         node=objects.find('RW_camera_'+camera['name']+'/Attributes/AttrBookmarkViewpoint/Data/VerticalFov')
         if node is None:raise RuntimeError('Missing saved camera FOV: '+camera['name'])
         node.set('v','%.6f'%camera.get('vertical_fov_deg',30.0))
+        if camera.get('native_viewpoint'):
+            data=objects.find('RW_camera_'+camera['name']+'/Attributes/AttrBookmarkViewpoint/Data')
+            for key,value in camera['native_viewpoint'].items():
+                element=data.find(key)
+                if element is None:raise RuntimeError('Missing viewpoint field '+key)
+                element.set('v',value)
     tree.write(path,encoding='UTF-8',xml_declaration=True)

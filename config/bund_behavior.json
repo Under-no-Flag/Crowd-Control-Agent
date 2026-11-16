@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "parameter_status": "User-authorized demonstration values; not field calibration",
+  "max_target_gap_m": 40.0,
+  "maximum_transition_gap_m": 50.0,
+  "duration_s": 7200,
+  "frame_rate": 5,
+  "threads": 8,
+  "seed": 20261112,
+  "arrival_start_s": 180,
+  "arrival_duration_s": 240,
+  "population": {
+    "west_end": 48,
+    "henan_junction": 72
+  },
+  "up_channel_weights": {
+    "2": 0.04,
+    "3": 0.06,
+    "4": 0.3,
+    "5": 0.25,
+    "6": 0.25,
+    "7": 0.1
+  },
+  "diverted_up_channel_weights": {
+    "2": 0.35,
+    "3": 0.35,
+    "4": 0.15,
+    "5": 0.15
+  },
+  "down_channel": 10,
+  "viewing_stop_s": 20,
+  "right_hand_lane_offset_m": 3.0,
+  "queue_zone_capacity": 8,
+  "queue_zone_count": 3,
+  "batch_interval_s": 90,
+  "batch_max_people": 8,
+  "control_windows": [
+    {
+      "start_s": 120,
+      "end_s": 2400,
+      "keep_right": true,
+      "batch_release": true,
+      "north_diversion": true,
+      "channel_modes": {
+        "2": "up_only",
+        "3": "up_only",
+        "4": "closed",
+        "5": "up_only",
+        "6": "up_only",
+        "7": "up_only",
+        "8": "down_only",
+        "9": "two_way",
+        "10": "down_only"
+      }
+    }
+  ],
+  "diversion_batch_pattern": [
+    "direct",
+    "north"
+  ],
+  "north_diversion_gate_independence": true,
+  "default_preset": "normal",
+  "presets": [
+    "normal",
+    "mixed_controls"
+  ],
+  "geometry_layout": "config/geometry/bund_behavior_layout.json",
+  "notes": [
+    "Three zones fill front to rear; rear zones advance only after front spaces are vacated.",
+    "Excess arrivals remain in an explicit upstream waiting ledger; no one is deleted by a control.",
+    "North diversion changes the crossing location only; channel selection is a separate policy.",
+    "Blocked channel commitments wait or reselect before the channel; people already on a channel finish crossing."
+  ],
+  "navigation_grid_m": 0.2,
+  "intermediate_node_fraction": 0.1,
+  "max_retained_target_gap_m": 500
+}

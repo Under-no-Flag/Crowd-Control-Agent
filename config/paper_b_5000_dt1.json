@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "status": "development",
+  "base_behavior_config": "config/bund_behavior.json",
+  "cutoff_s": 2400,
+  "history_s": 120,
+  "horizon_s": 1200,
+  "arrival_start_s": 60,
+  "arrival_duration_s": 1800,
+  "population": {
+    "west_end": 2000,
+    "henan_junction": 3000
+  },
+  "native_seed": 20261116,
+  "threads": 8,
+  "cohort_limit": 240,
+  "remaining_dwell_s": {
+    "short": 20,
+    "long": 600
+  },
+  "routes": {
+    "allowed_channels": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "up_weights": {
+      "4": 0.3,
+      "5": 0.25,
+      "6": 0.25,
+      "7": 0.1,
+      "8": 0.1
+    },
+    "down_weights": {
+      "4": 0.05,
+      "5": 0.05,
+      "6": 0.1,
+      "7": 0.4,
+      "8": 0.4
+    },
+    "tour_terminal_channel": 8
+  },
+  "controls": {
+    "u0": {
+      "label": "4-8全部双向",
+      "duration_s": 0,
+      "channel_modes": {}
+    },
+    "u78_up": {
+      "label": "7/8只上不下600秒",
+      "duration_s": 600,
+      "channel_modes": {
+        "7": "up_only",
+        "8": "up_only"
+      }
+    }
+  },
+  "max_native_runs": 4,
+  "max_concurrent_runs": 2,
+  "notes": [
+    "5000-person development scenario construction, native dt=1 s explicitly requested by user.",
+    "Require at least 4000 actual active agents before intervention; report platform load separately.",
+    "Two observation-compatible dwell worlds, each with paired two-way and 7/8 up-only controls; not independent validation.",
+    "1 Hz trajectories may omit subsecond connection transitions; native gate commands and full-controller audit also retained."
+  ],
+  "cohort_selection_history_s": 1200,
+  "frame_rate": 1,
+  "minimum_cutoff_active": 4000
+}

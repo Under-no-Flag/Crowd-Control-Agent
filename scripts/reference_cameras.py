@@ -11,15 +11,39 @@ import numpy as np
 from pyproj import Transformer
 
 
-def camera_axes(eye, target):
+def camera_axes(eye, target, up_hint=(0.,1.,0.)):
     forward = np.asarray(target, dtype=float)-np.asarray(eye, dtype=float)
     forward /= np.linalg.norm(forward)
-    right = np.cross(forward, [0., 1., 0.])
+    right = np.cross(forward, up_hint)
     if np.linalg.norm(right) < 1e-8:
         raise ValueError("Camera direction is parallel to the up vector")
     right /= np.linalg.norm(right)
     up = np.cross(right, forward)
     return forward, right, up
+
+
+def refresh_manual_camera_diagnostics(cameras):
+    """Recompute pose-derived diagnostics; do not force edited views to old ROIs."""
+    from shapely.geometry import Polygon, mapping, shape
+    for c in cameras:
+        if c.get('pose_source')!='user_saved_massmotion_viewpoint':continue
+        forward,right,up=camera_axes(c['eye'],c['target'],c['up']);eye=np.asarray(c['eye'])
+        width,height=c['resolution'];tv=math.tan(math.radians(c['vertical_fov_deg']/2));th=tv*width/height
+        if c.get('capture_roi_world_m'):
+            rel=np.asarray(c['capture_roi_world_m'])-eye;depth=rel@forward;fy=height/2/tv
+            uv=np.stack([width/2+(rel@right)*fy/depth,height/2-(rel@up)*fy/depth],axis=1)
+            c['capture_roi_projection_pixels']=uv.tolist();c['roi_frustum_check_passed']=bool(np.all(depth>0) and np.all(uv>=0) and np.all(uv[:,0]<=width) and np.all(uv[:,1]<=height))
+        if c.get('target_polygon_world_xz'):
+            corners=[]
+            for x,y in [(-1,1),(1,1),(1,-1),(-1,-1)]:
+                ray=forward+right*x*th+up*y*tv
+                if ray[1]>=0:break
+                point=eye+(3.108-eye[1])/ray[1]*ray;corners.append([float(point[0]),float(point[2])])
+            if len(corners)==4:
+                footprint=Polygon(corners);region=shape(c['target_polygon_world_xz']);intersection=footprint.intersection(region)
+                c.update(visible_ground_footprint_world_xz=mapping(footprint),target_intersection_world_xz=mapping(intersection),geometric_target_visible_fraction=float(intersection.area/region.area),coverage_note='Recomputed ground-plane frustum intersection at platform Y=3.108m; occlusion not evaluated.')
+            c['mount_height_above_surface_m']=float(eye[1]-3.108);c['pitch_down_deg']=-c['pitch_from_horizontal_deg']
+    return cameras
 
 
 def fit_pose(eye, roi, resolution, limits, margin):
@@ -172,4 +196,10 @@ def build_channel_cameras(root: Path, network):
         region_cameras,region_provenance=build_region_cameras(root,network)
         cameras.extend(region_cameras)
         provenance['region_cameras']=region_provenance
+    from reference_camera_overrides import apply_camera_overrides
+    cameras=apply_camera_overrides(root,cameras)
+    cameras=refresh_manual_camera_diagnostics(cameras)
+    if any(c.get('pose_source')=='user_saved_massmotion_viewpoint' for c in cameras):
+        provenance['manual_override_file']='config/reference_camera_overrides.json'
+        provenance['effective_pose_policy']='Manual saved viewpoints override automatic pose and framing diagnostics'
     return cameras, provenance
