@@ -1,0 +1,336 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 992" width="1460" height="992">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 20px; font-weight: 700; fill: #162436; letter-spacing: 0.4px; }
+      .spine-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 13px; font-weight: 700; }
+      .spine-sub { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 10.8px; font-weight: 600; }
+      .box-hdr { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 12.8px; font-weight: 700; }
+      .pill-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 10.6px; font-weight: 700; fill: #FFFFFF; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.4px; font-weight: 400; fill: #293545; }
+      .body-b { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.4px; font-weight: 600; fill: #162436; }
+      .sub { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 10.7px; font-weight: 400; fill: #4A5868; }
+      .edge-lbl { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 10.6px; font-weight: 600; fill: #3E4C59; }
+      .tbl-hdr { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.4px; font-weight: 700; fill: #2B3948; }
+      .tbl-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11px; font-weight: 400; fill: #293545; }
+      .tbl-b { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11px; font-weight: 600; fill: #162436; }
+      .code-id { font-family: "SFMono-Regular", "Menlo", "Consolas", monospace; font-size: 11px; font-weight: 600; fill: #1D5687; }
+      .math { font-family: "STIX Two Math", "STIX Two Text", "STIXGeneral", "Times New Roman", "PingFang SC", serif; font-size: 11.5px; fill: #162436; }
+      .mi { font-style: italic; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-ochre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#8A5A10"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#1D5687"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#126782"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#286B45"/>
+    </marker>
+    <marker id="arr-eval" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#3E4C59"/>
+    </marker>
+  </defs>
+
+  <!-- 标题 -->
+  <g id="title-bar">
+    <text x="730" y="30" text-anchor="middle" class="title">A / B / C 统一代码框架：共享客流仿真内核、可替换方法模块与隔离评价架构</text>
+  </g>
+
+  <!-- 左侧五层架构脊柱（无左侧装饰色条，按行设色，无红紫） -->
+  <g id="left-spine">
+    <!-- Row 1: 暖赭棕 -->
+    <rect x="28" y="82" width="114" height="134" rx="4" fill="#FAF2E1" stroke="#8A5A10" stroke-width="1.2"/>
+    <text x="85" y="134" text-anchor="middle" class="spine-txt" fill="#784D0C">任务编排</text>
+    <text x="85" y="154" text-anchor="middle" class="spine-txt" fill="#784D0C">与配置门控</text>
+    <text x="85" y="174" text-anchor="middle" class="spine-sub" fill="#8A5A10">（含 C 替换点）</text>
+
+    <line x1="85" y1="216" x2="85" y2="236" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-slate)"/>
+
+    <!-- Row 2: 深海蓝 -->
+    <rect x="28" y="238" width="114" height="160" rx="4" fill="#E8F1F8" stroke="#1D5687" stroke-width="1.2"/>
+    <text x="85" y="302" text-anchor="middle" class="spine-txt" fill="#1D5687">因果监控</text>
+    <text x="85" y="322" text-anchor="middle" class="spine-txt" fill="#1D5687">与初态推断</text>
+    <text x="85" y="342" text-anchor="middle" class="spine-sub" fill="#1D5687">（含 A 替换点）</text>
+
+    <line x1="85" y1="398" x2="85" y2="420" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-slate)"/>
+
+    <!-- Row 3: 湖泊青 -->
+    <rect x="28" y="422" width="114" height="156" rx="4" fill="#E5F3F7" stroke="#126782" stroke-width="1.2"/>
+    <text x="85" y="484" text-anchor="middle" class="spine-txt" fill="#126782">共享客流</text>
+    <text x="85" y="504" text-anchor="middle" class="spine-txt" fill="#126782">仿真内核</text>
+    <text x="85" y="524" text-anchor="middle" class="spine-sub" fill="#126782">（平行对照/守恒）</text>
+
+    <line x1="85" y1="578" x2="85" y2="600" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-slate)"/>
+
+    <!-- Row 4: 森林松绿 -->
+    <rect x="28" y="602" width="114" height="152" rx="4" fill="#E7F4EC" stroke="#286B45" stroke-width="1.2"/>
+    <text x="85" y="662" text-anchor="middle" class="spine-txt" fill="#286B45">管控评估</text>
+    <text x="85" y="682" text-anchor="middle" class="spine-txt" fill="#286B45">与指挥交付</text>
+    <text x="85" y="702" text-anchor="middle" class="spine-sub" fill="#286B45">（含 B 替换点）</text>
+
+    <line x1="85" y1="754" x2="85" y2="776" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-slate)"/>
+
+    <!-- Row 5: 青石板灰 -->
+    <rect x="28" y="778" width="114" height="186" rx="4" fill="#ECEFF3" stroke="#3E4C59" stroke-width="1.2"/>
+    <text x="85" y="864" text-anchor="middle" class="spine-txt" fill="#3E4C59">隔离真值评价</text>
+    <text x="85" y="884" text-anchor="middle" class="spine-txt" fill="#3E4C59">与实验预设</text>
+  </g>
+
+  <!-- ==================== 第 1 层：任务协议、配置解析与主动编排层（暖赭棕系） ==================== -->
+  <g id="row-1-orchestration">
+    <!-- 1.1 任务协议与分层配置 -->
+    <rect x="168" y="82" width="302" height="134" rx="4" fill="#FFFCF7" stroke="#C9A66B" stroke-width="1.2"/>
+    <text x="182" y="104" class="box-hdr" fill="#784D0C">业务任务与分层配置 (contracts / config)</text>
+    <line x1="182" y1="112" x2="456" y2="112" stroke="#E6D5B8"/>
+    <text x="182" y="133" class="body">• <tspan class="body-b">任务目标：</tspan>A—Q 分区预测或通道管控推演</text>
+    <text x="182" y="154" class="body">• <tspan class="body-b">协议红线：</tspan>截点 <tspan class="math"><tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">issue</tspan></tspan>、排队上限、总预算</text>
+    <text x="182" y="175" class="body">• <tspan class="body-b">合并顺序：</tspan>默认 &lt; 预设 &lt; 配置文件 &lt; 开关</text>
+    <text x="182" y="198" class="sub">协议安全红线与损失权重禁止被编排策略篡改</text>
+
+    <line x1="470" y1="149" x2="492" y2="149" stroke="#8A5A10" stroke-width="1.3" marker-end="url(#arr-ochre)"/>
+
+    <!-- 1.2 编排与主动诊断策略接口（论文 C 替换点） -->
+    <rect x="494" y="82" width="486" height="134" rx="4" fill="#FBF5E8" stroke="#8A5A10" stroke-width="1.6"/>
+    <text x="508" y="104" class="box-hdr" fill="#784D0C">编排与主动诊断策略接口 (methods/policies)</text>
+    <rect x="876" y="89" width="92" height="20" rx="3" fill="#8A5A10"/>
+    <text x="922" y="103" text-anchor="middle" class="pill-txt">论文 C 替换点</text>
+    <line x1="508" y1="114" x2="968" y2="114" stroke="#DFC79A"/>
+    <text x="508" y="135" class="body">• <tspan class="body-b">A / B 预设：</tspan>按固定单轮执行流程调用指定模块</text>
+    <text x="508" y="156" class="body">• <tspan class="body-b">C 对比基线：</tspan>固定配置 ｜ 专家规则 ｜ 数值目标查询 ｜ 通用工具 Agent</text>
+    <text x="508" y="177" class="body">• <tspan class="body-b">论文 C 策略：</tspan>按任务选配 S0 或群体特征 <tspan class="math"><tspan class="mi">z</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> (C1)，共享预算补查上下游相机</text>
+    <text x="520" y="197" class="sub">或追加平行对照排障 (C4)，区分观景驻留与通道受阻并执行可回退修订 (C2/C5)</text>
+
+    <line x1="980" y1="138" x2="1004" y2="138" stroke="#8A5A10" stroke-width="1.3" marker-end="url(#arr-ochre)"/>
+    <line x1="1004" y1="162" x2="980" y2="162" stroke="#8A5A10" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-ochre)"/>
+
+    <!-- 1.3 场景目录与硬门控校验器 -->
+    <rect x="1006" y="82" width="400" height="134" rx="4" fill="#FFFCF7" stroke="#C9A66B" stroke-width="1.2"/>
+    <text x="1020" y="104" class="box-hdr" fill="#784D0C">场景注册表与硬门控校验 (SceneSpec / Gate)</text>
+    <line x1="1020" y1="112" x2="1392" y2="112" stroke="#E6D5B8"/>
+    <text x="1020" y="133" class="body">• <tspan class="body-b">三维全域：</tspan>可行走面（含 2—10 号双向通道）与 A—Q 红线</text>
+    <text x="1020" y="154" class="body">• <tspan class="body-b">感知目录：</tspan>23 台局部相机视锥映射（独立于业务区边界）</text>
+    <text x="1020" y="175" class="body">• <tspan class="body-b">硬校验器：</tspan>校验双时钟 (<tspan class="math"><tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">obs</tspan>≤<tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">avail</tspan>≤<tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">issue</tspan></tspan>)、量纲与预算</text>
+    <text x="1020" y="198" class="sub">未知字段或不兼容模块组合显式报错，禁止静默回退</text>
+  </g>
+
+  <!-- 层间连接 1 -> 2：核验后的查询与模块配置下发 -->
+  <line x1="1206" y1="216" x2="1206" y2="227" stroke="#1D5687" stroke-width="1.2"/>
+  <line x1="306" y1="227" x2="1206" y2="227" stroke="#1D5687" stroke-width="1.2"/>
+  <line x1="306" y1="227" x2="306" y2="236" stroke="#1D5687" stroke-width="1.2" marker-end="url(#arr-navy)"/>
+  <line x1="724" y1="227" x2="724" y2="236" stroke="#1D5687" stroke-width="1.2" marker-end="url(#arr-navy)"/>
+  <line x1="1206" y1="227" x2="1206" y2="236" stroke="#1D5687" stroke-width="1.2" marker-end="url(#arr-navy)"/>
+
+  <!-- ==================== 第 2 层：因果监控网关与行人初态推断层（深海蓝系） ==================== -->
+  <g id="row-2-observation-init">
+    <!-- 2.1 数据源与因果观测网关 -->
+    <rect x="168" y="238" width="276" height="160" rx="4" fill="#F6FAFD" stroke="#7FA8CC" stroke-width="1.2"/>
+    <text x="182" y="260" class="box-hdr" fill="#1D5687">数据源与因果观测网关 (observations)</text>
+    <line x1="182" y1="268" x2="430" y2="268" stroke="#C6DBEE"/>
+    <text x="182" y="289" class="body">• 阶段 1 参考世界坐标 / 阶段 2 监控视频</text>
+    <text x="182" y="310" class="body">• 23 台相机视锥掩码、去重与过线计数</text>
+    <text x="182" y="331" class="body">• 输出 <tspan class="math">ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan></tspan>；<tspan class="body-b">视野盲区保持未知，禁填零</tspan></text>
+    <rect x="182" y="346" width="248" height="38" rx="3" fill="#FFFFFF" stroke="#9BBCD8"/>
+    <text x="306" y="363" text-anchor="middle" class="sub">盲区真值、真实驻留与未来真实来流</text>
+    <text x="306" y="378" text-anchor="middle" class="body-b" fill="#3E4C59">经左侧通道单向隔离至底层评价库</text>
+
+    <line x1="444" y1="308" x2="466" y2="308" stroke="#1D5687" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+
+    <!-- 2.2 行人初态推断接口（论文 A 替换点） -->
+    <rect x="468" y="238" width="512" height="160" rx="4" fill="#EDF4FB" stroke="#1D5687" stroke-width="1.6"/>
+    <text x="482" y="260" class="box-hdr" fill="#1D5687">行人状态与行为初始化接口 (methods/initialization)</text>
+    <rect x="876" y="245" width="92" height="20" rx="3" fill="#1D5687"/>
+    <text x="922" y="259" text-anchor="middle" class="pill-txt">论文 A 替换点</text>
+    <line x1="482" y1="270" x2="968" y2="270" stroke="#B7D1E8"/>
+    <text x="482" y="291" class="body">• <tspan class="body-b">可切换基线：</tspan>随机布人 ｜ 单帧视觉密度布人 ｜ 简单人数守恒 S0 ｜ 同化基线</text>
+    <text x="482" y="312" class="body">• <tspan class="body-b">论文 A 方法：</tspan>断面人数守恒反推盲区滞留人数 + 停留轨迹区分主动观景与排队</text>
+    <text x="482" y="333" class="body">• 条件剩余驻留分布 → 七元群体特征 <tspan class="math"><tspan class="mi">z</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> → 五步生成场内 <tspan class="math"><tspan class="mi">X</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> 与门外排队 <tspan class="math"><tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan></text>
+    <rect x="482" y="348" width="484" height="36" rx="3" fill="#FFFFFF" stroke="#9BBCD8"/>
+    <text x="724" y="371" text-anchor="middle" class="math">输出场内外无重漏的扩展初态集合   <tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan> = (<tspan class="mi">X</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>) ∈ 𝒳<tspan baseline-shift="sub" font-size="72%">A</tspan>(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>)</text>
+
+    <line x1="980" y1="308" x2="1004" y2="308" stroke="#1D5687" stroke-width="1.3" marker-end="url(#arr-navy)"/>
+
+    <!-- 2.3 上游来流边界与现场管控机制 -->
+    <rect x="1006" y="238" width="400" height="160" rx="4" fill="#F6FAFD" stroke="#7FA8CC" stroke-width="1.2"/>
+    <text x="1020" y="260" class="box-hdr" fill="#1D5687">外部来流边界与管控机制 (boundaries / controls)</text>
+    <line x1="1020" y1="268" x2="1392" y2="268" stroke="#C6DBEE"/>
+    <text x="1020" y="290" class="body">• <tspan class="body-b">外部到达客流：</tspan>共享因果预测器 <tspan class="math"><tspan class="mi">B̂</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>)</tspan> 给出上游来流人数 <tspan class="math"><tspan class="mi">d</tspan></tspan></text>
+    <text x="1020" y="312" class="body">• <tspan class="body-b">疏散与步速：</tspan>前方剩余容量与下游疏散能力 <tspan class="math"><tspan class="mi">b</tspan></tspan>、冻结标定 <tspan class="math"><tspan class="mi">θ̄</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan></tspan></text>
+    <text x="1020" y="334" class="body">• <tspan class="body-b">管控指令映射：</tspan>现状 <tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> 与候选 <tspan class="math"><tspan class="mi">u</tspan></tspan>（通道点位、放行率 <tspan class="math"><tspan class="mi">c</tspan></tspan>、时长 <tspan class="math"><tspan class="mi">T</tspan></tspan>）</text>
+    <text x="1020" y="356" class="body">• <tspan class="body-b">行人响应参数：</tspan>现场引导服从率与邻接通道改道比例 <tspan class="math"><tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">resp</tspan></tspan></text>
+    <text x="1020" y="380" class="sub">A 主实验固定 u₀ 与 B̂₀；B/C 将未知来流与服从率纳入相容情景</text>
+  </g>
+
+  <!-- 左侧隔离真值单向走廊（从数据源 2.1 直达底层隔离评价库 5.1，零交叉） -->
+  <path d="M 168 365 L 154 365 L 154 848 L 166 848" fill="none" stroke="#3E4C59" stroke-width="1.3" stroke-dasharray="4,2.5" marker-end="url(#arr-eval)"/>
+
+  <!-- 层间连接 2 -> 3：初态、来流边界与措施送入仿真调度内核 -->
+  <line x1="724" y1="398" x2="724" y2="410" stroke="#126782" stroke-width="1.2"/>
+  <line x1="1206" y1="398" x2="1206" y2="410" stroke="#126782" stroke-width="1.2"/>
+  <line x1="380" y1="410" x2="1206" y2="410" stroke="#126782" stroke-width="1.2"/>
+  <line x1="380" y1="410" x2="380" y2="420" stroke="#126782" stroke-width="1.3" marker-end="url(#arr-teal)"/>
+
+  <!-- ==================== 第 3 层：共享客流仿真内核与诊断反馈层（湖泊青系） ==================== -->
+  <g id="row-3-simulation-kernel">
+    <!-- 3.1 相容情景装配与平行对照调度 -->
+    <rect x="168" y="422" width="422" height="156" rx="4" fill="#F2FAFC" stroke="#6CAEC2" stroke-width="1.3"/>
+    <text x="182" y="444" class="box-hdr" fill="#126782">相容情景装配与平行对照调度 (simulation/Runner)</text>
+    <line x1="182" y1="452" x2="576" y2="452" stroke="#CBE4EC"/>
+    <text x="182" y="473" class="body">• <tspan class="body-b">多相机观测一致性筛选：</tspan>同时匹配各相机人数、流向与过线流量</text>
+    <text x="182" y="494" class="body">• <tspan class="body-b">同批客流平行对照推演：</tspan>固定共同前态 <tspan class="math"><tspan class="mi">s</tspan></tspan> 与随机源 <tspan class="math"><tspan class="mi">ξ</tspan></tspan> 平行运行 (<tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">u</tspan></tspan>)</text>
+    <text x="182" y="515" class="body">• <tspan class="body-b">MassMotion 原生核验：</tspan>核查注入人数、驻留计时及通道实际开闭</text>
+    <rect x="182" y="530" width="394" height="34" rx="3" fill="#FFFFFF" stroke="#99CBD9"/>
+    <text x="379" y="551" text-anchor="middle" class="math">联合装配相容情景  <tspan class="mi">s</tspan> = (<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">d</tspan>, <tspan class="mi">b</tspan>, <tspan class="mi">θ</tspan>) ∈ 𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>)，禁独立硬拼</text>
+
+    <line x1="590" y1="500" x2="614" y2="500" stroke="#126782" stroke-width="1.4" marker-end="url(#arr-teal)"/>
+
+    <!-- 3.2 业务分区统计与人数守恒核查 -->
+    <rect x="616" y="422" width="392" height="156" rx="4" fill="#F2FAFC" stroke="#6CAEC2" stroke-width="1.3"/>
+    <text x="630" y="444" class="box-hdr" fill="#126782">A—Q 分区统计与人数守恒核查 (analysis)</text>
+    <line x1="630" y1="452" x2="994" y2="452" stroke="#CBE4EC"/>
+    <text x="630" y="473" class="body">• 提取 A—Q 共 17 区逐区与合计人数、局部瓶颈密度及累计通行量</text>
+    <text x="630" y="494" class="body">• <tspan class="body-b">限流排队积压与分流人数守恒：</tspan>被拦客流全额计入门外排队 <tspan class="math"><tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">k+1</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></tspan></text>
+    <text x="642" y="515" class="body">或邻道改道 <tspan class="math"><tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></tspan>，并计入推演期末未消散排队代价（严禁静默删人）</text>
+    <rect x="630" y="530" width="364" height="34" rx="3" fill="#FFFFFF" stroke="#99CBD9"/>
+    <text x="812" y="551" text-anchor="middle" class="math"><tspan class="mi">A</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> = min{ <tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> + <tspan class="mi">D</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan> − <tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan>,  <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">ctrl</tspan>(<tspan class="mi">u</tspan>),  <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">recv</tspan>(<tspan class="mi">u</tspan>) }</text>
+
+    <line x1="1008" y1="500" x2="1032" y2="500" stroke="#8A5A10" stroke-width="1.3" stroke-dasharray="4,2.5" marker-end="url(#arr-ochre)"/>
+
+    <!-- 3.3 策略可见诊断反馈包 -->
+    <rect x="1034" y="422" width="372" height="156" rx="4" fill="#FFFDF8" stroke="#8A5A10" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <text x="1048" y="444" class="box-hdr" fill="#784D0C">策略可见诊断反馈包 (DiagnosticBundle)</text>
+    <line x1="1048" y1="452" x2="1392" y2="452" stroke="#E6D5B8"/>
+    <text x="1048" y="473" class="body">• <tspan class="body-b">历史残差诊断：</tspan>人数吻合但续跑清空过快、通道未生效告警</text>
+    <text x="1048" y="494" class="body">• <tspan class="body-b">守恒与敏感性：</tspan>场内外人数账目核查、措施结论跨零分歧工况</text>
+    <text x="1048" y="515" class="body">• <tspan class="body-b">资源余量：</tspan>当前轮次已耗仿真次数与剩余可查询预算</text>
+    <rect x="1048" y="530" width="344" height="34" rx="3" fill="#FAF2E1" stroke="#DFC79A"/>
+    <text x="1220" y="551" text-anchor="middle" class="body-b" fill="#784D0C">仅含合法历史与内部诊断，绝不混入留出测试真值评分</text>
+  </g>
+
+  <!-- 右侧外环虚线反馈总线：3.3 诊断反馈包 -> 1.2 论文 C 策略接口（全程零交叉，充足留白） -->
+  <path d="M 1406 500 L 1432 500 L 1432 64 L 737 64 L 737 80" fill="none" stroke="#8A5A10" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arr-ochre)"/>
+  <text x="1085" y="57" text-anchor="middle" class="edge-lbl" fill="#784D0C">诊断反馈闭环：论文 C 据历史残差与措施分歧补查监控 / 跑对照 / 修订配置</text>
+
+  <!-- 层间连接 3 -> 4：固定 u0 预测直达交付，平行对照进入论文 B 评估 -->
+  <path d="M 660 578 L 660 590 L 348 590 L 348 600" fill="none" stroke="#286B45" stroke-width="1.2" marker-end="url(#arr-green)"/>
+  <line x1="812" y1="578" x2="812" y2="600" stroke="#286B45" stroke-width="1.3" marker-end="url(#arr-green)"/>
+  <!-- B 的措施分歧向上回传至 3.3 诊断反馈包（直通无交叉） -->
+  <line x1="1058" y1="602" x2="1058" y2="580" stroke="#8A5A10" stroke-width="1.3" stroke-dasharray="4,2.5" marker-end="url(#arr-ochre)"/>
+
+  <!-- ==================== 第 4 层：管控效果评估、指挥交付与证据存档（森林松绿系） ==================== -->
+  <g id="row-4-assessment-delivery">
+    <!-- 4.1 面向现场指挥的结构化交付 -->
+    <rect x="168" y="602" width="360" height="152" rx="4" fill="#F3FAF6" stroke="#75B390" stroke-width="1.2"/>
+    <text x="182" y="624" class="box-hdr" fill="#286B45">面向现场指挥的结构化交付 (Output)</text>
+    <line x1="182" y1="632" x2="514" y2="632" stroke="#C5E3D1"/>
+    <text x="182" y="653" class="body">• <tspan class="body-b">A 预测输出：</tspan>A—Q 逐区与总人数、拥挤时段及包络</text>
+    <text x="182" y="674" class="body">• <tspan class="body-b">B/C 管控交付：</tspan>点位 + 限流强度—时长带 + 排队余量</text>
+    <text x="182" y="695" class="body">• <tspan class="body-b">启用条件：</tspan>现场执勤可查阈值（如门外排队 ≤ 46 人）</text>
+    <rect x="182" y="710" width="332" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
+    <text x="348" y="730" text-anchor="middle" class="body-b" fill="#1F5738">四档：直接方案 / 优选 / 核验预备方案 / 联动告警</text>
+
+    <line x1="552" y1="678" x2="530" y2="678" stroke="#286B45" stroke-width="1.4" marker-end="url(#arr-green)"/>
+
+    <!-- 4.2 管控评估与方案生成接口（论文 B 替换点） -->
+    <rect x="552" y="602" width="532" height="152" rx="4" fill="#E7F4EC" stroke="#286B45" stroke-width="1.6"/>
+    <text x="566" y="624" class="box-hdr" fill="#286B45">管控措施评估与方案生成接口 (methods/assessment)</text>
+    <rect x="980" y="609" width="92" height="20" rx="3" fill="#286B45"/>
+    <text x="1026" y="623" text-anchor="middle" class="pill-txt">论文 B 替换点</text>
+    <line x1="566" y1="634" x2="1072" y2="634" stroke="#A6D1B8"/>
+    <text x="566" y="655" class="body">• <tspan class="body-b">可切换基线：</tspan>固定人数阈值 ｜ 纯黑盒神经网络代理 ｜ 均匀摊派稳健 ｜ 固定池 OCBA</text>
+    <text x="566" y="676" class="body">• <tspan class="body-b">论文 B 方法：</tspan>人数守恒队列底数 <tspan class="math"><tspan class="mi">g</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan><tspan baseline-shift="super" font-size="72%">q</tspan></tspan> + 在线随机克里金残差引导空白补点，</text>
+    <text x="578" y="697" class="body">在总次数 <tspan class="math"><tspan class="mi">B</tspan><tspan baseline-shift="sub" font-size="72%">sim</tspan></tspan> 内按 OCBA 加密回溢临界点，并以真实微观仿真终审选出稳健方案 <tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="super" font-size="72%">*</tspan></tspan></text>
+    <rect x="566" y="710" width="504" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
+    <text x="818" y="731" text-anchor="middle" class="math">安全可行集  𝒰<tspan baseline-shift="sub" font-size="72%">acc</tspan>(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) :  sup<tspan baseline-shift="sub" font-size="72%">s</tspan> <tspan class="mi">g</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>) ≤ 0,   <tspan text-decoration="overline">Δ<tspan class="mi">J</tspan></tspan>(<tspan class="mi">u</tspan>) ≤ <tspan class="mi">ε</tspan><tspan baseline-shift="sub" font-size="72%">loss</tspan></text>
+
+    <line x1="1084" y1="678" x2="1108" y2="678" stroke="#3E4C59" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-eval)"/>
+
+    <!-- 4.3 可追溯运行档案 -->
+    <rect x="1110" y="602" width="296" height="152" rx="4" fill="#F6F8FA" stroke="#8C9BAE" stroke-width="1.2"/>
+    <text x="1124" y="624" class="box-hdr" fill="#3E4C59">可追溯运行档案 (provenance)</text>
+    <line x1="1124" y1="632" x2="1392" y2="632" stroke="#D5DCE4"/>
+    <text x="1124" y="654" class="body">• 层级标识：<tspan class="code-id">exp/task/iter/scen/rep</tspan></text>
+    <text x="1124" y="676" class="body">• 保存完整生效配置哈希、模块版本、</text>
+    <text x="1136" y="696" class="body">信息截点、随机种子及引擎原生产物</text>
+    <text x="1124" y="720" class="body-b" fill="#2B3948">• 报告内每项数字与建议双向绑定运行 ID</text>
+    <text x="1124" y="740" class="sub">严禁语言模型脱离仿真数值口头编造结论</text>
+  </g>
+
+  <!-- 层间连接 4 -> 5：冻结交付方案送入独立离线评价器 -->
+  <line x1="348" y1="754" x2="348" y2="776" stroke="#3E4C59" stroke-width="1.4" marker-end="url(#arr-eval)"/>
+
+  <!-- ==================== 第 5 层：单向隔离评价与四类实验预设矩阵（青石板灰系） ==================== -->
+  <g id="row-5-evaluation-presets">
+    <!-- 5.1 单向物理隔离真值与独立离线评价器 -->
+    <rect x="168" y="778" width="380" height="186" rx="4" fill="#F2F5F8" stroke="#3E4C59" stroke-width="1.4" stroke-dasharray="5,3"/>
+    <text x="182" y="800" class="box-hdr" fill="#3E4C59">隔离参考真值库与离线评价器 (evaluation)</text>
+    <line x1="182" y1="808" x2="534" y2="808" stroke="#C5CFD9"/>
+    <text x="182" y="829" class="body">• <tspan class="body-b">隔离真值库：</tspan>盲区真实人数、真实驻留/去向、未来真实</text>
+    <text x="194" y="848" class="sub">上游来流人数及参考世界下各措施真实演化轨迹</text>
+    <text x="182" y="870" class="body">• <tspan class="body-b">评价 A：</tspan>综合预测误差 <tspan class="math">ℒ<tspan baseline-shift="sub" font-size="72%">A</tspan></tspan>、条件净增益 <tspan class="math">Δℛ</tspan>、包络覆盖率</text>
+    <text x="182" y="892" class="body">• <tspan class="body-b">评价 B/C：</tspan>有效推荐覆盖率、推荐中有害建议率 <tspan class="math">HarmRate<tspan baseline-shift="sub" font-size="72%">rec</tspan></tspan>、</text>
+    <text x="194" y="911" class="sub">全域平均净代价 ΔJ<tspan baseline-shift="super" font-size="72%">ref</tspan>、竞争机制判别率与合理假设误排率</text>
+    <rect x="182" y="922" width="352" height="30" rx="3" fill="#FFFFFF" stroke="#B0BDCB"/>
+    <text x="358" y="941" text-anchor="middle" class="body-b" fill="#3E4C59">单向只读边界：测试集留出评分严禁回流编排循环调参</text>
+
+    <!-- 5.2 四类独立实验预设切换矩阵 -->
+    <rect x="570" y="778" width="836" height="186" rx="4" fill="#FFFFFF" stroke="#8C9BAE" stroke-width="1.2"/>
+    <rect x="570" y="778" width="836" height="28" rx="3" fill="#ECEFF3"/>
+    <text x="988" y="797" text-anchor="middle" class="box-hdr" fill="#2B3948">共用代码底座下的四类实验预设切换矩阵（配置开关驱动，零源码硬编码分支）</text>
+    <line x1="570" y1="806" x2="1406" y2="806" stroke="#9AA8B8"/>
+
+    <!-- 表头 (806..832) -->
+    <rect x="571" y="807" width="834" height="25" fill="#F6F8FA"/>
+    <line x1="570" y1="832" x2="1406" y2="832" stroke="#BCC7D4"/>
+    <line x1="658" y1="806" x2="658" y2="964" stroke="#D5DCE4"/>
+    <line x1="848" y1="806" x2="848" y2="964" stroke="#D5DCE4"/>
+    <line x1="1044" y1="806" x2="1044" y2="964" stroke="#D5DCE4"/>
+    <line x1="1236" y1="806" x2="1236" y2="964" stroke="#D5DCE4"/>
+
+    <text x="614" y="824" text-anchor="middle" class="tbl-hdr">实验预设</text>
+    <text x="753" y="824" text-anchor="middle" class="tbl-hdr">C 编排与诊断位点</text>
+    <text x="946" y="824" text-anchor="middle" class="tbl-hdr">A 行人初始化位点</text>
+    <text x="1140" y="824" text-anchor="middle" class="tbl-hdr">B 措施评估位点</text>
+    <text x="1321" y="824" text-anchor="middle" class="tbl-hdr">独立验证归因目标</text>
+
+    <!-- Preset 1: paper_a (832..865) -->
+    <line x1="570" y1="865" x2="1406" y2="865" stroke="#E4E9EF"/>
+    <text x="614" y="853" text-anchor="middle" class="code-id">paper_a</text>
+    <text x="753" y="853" text-anchor="middle" class="tbl-txt">固定单轮执行流程</text>
+    <rect x="853" y="837" width="186" height="23" rx="2" fill="#E8F1F8"/>
+    <text x="946" y="853" text-anchor="middle" class="tbl-b" fill="#1D5687">切换 S0 / 密度 / 群体特征 z₀</text>
+    <text x="1140" y="853" text-anchor="middle" class="tbl-txt">固定现行措施 u₀（仅预测）</text>
+    <text x="1321" y="853" text-anchor="middle" class="tbl-txt">盲区与行为约束净增益 Δℛ</text>
+
+    <!-- Preset 2: paper_b (865..898) -->
+    <line x1="570" y1="898" x2="1406" y2="898" stroke="#E4E9EF"/>
+    <text x="614" y="886" text-anchor="middle" class="code-id">paper_b</text>
+    <text x="753" y="886" text-anchor="middle" class="tbl-txt">固定相容筛选流程</text>
+    <text x="946" y="886" text-anchor="middle" class="tbl-txt">固定可独立运行简单 S0</text>
+    <rect x="1049" y="870" width="182" height="23" rx="2" fill="#E7F4EC"/>
+    <text x="1140" y="886" text-anchor="middle" class="tbl-b" fill="#286B45">切换阈值 / 稳健 / 论文 B 法</text>
+    <text x="1321" y="886" text-anchor="middle" class="tbl-txt">压低有害率并保持推荐覆盖</text>
+
+    <!-- Preset 3: paper_c (898..931) -->
+    <line x1="570" y1="931" x2="1406" y2="931" stroke="#E4E9EF"/>
+    <text x="614" y="919" text-anchor="middle" class="code-id">paper_c</text>
+    <rect x="663" y="903" width="180" height="23" rx="2" fill="#FAF2E1"/>
+    <text x="753" y="919" text-anchor="middle" class="tbl-b" fill="#784D0C">切换规则 / 数值 / C Agent</text>
+    <text x="946" y="919" text-anchor="middle" class="tbl-txt">共享库按任务选 S0 或 z₀</text>
+    <text x="1140" y="919" text-anchor="middle" class="tbl-txt">按任务调预测或平行对照</text>
+    <text x="1321" y="919" text-anchor="middle" class="tbl-txt">按需选配与主动排障收益</text>
+
+    <!-- Preset 4: joint_ab (931..964) -->
+    <text x="614" y="952" text-anchor="middle" class="code-id">joint_ab</text>
+    <text x="753" y="952" text-anchor="middle" class="tbl-txt">固定交叉实验协议</text>
+    <text x="946" y="952" text-anchor="middle" class="tbl-txt">交叉切换：S0 vs. 论文 A z₀</text>
+    <text x="1140" y="952" text-anchor="middle" class="tbl-txt">交叉切换：基线 vs. 论文 B</text>
+    <text x="1321" y="952" text-anchor="middle" class="tbl-txt">精细初态收窄分歧联合收益</text>
+  </g>
+</svg>

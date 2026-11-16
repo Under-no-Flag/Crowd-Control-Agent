@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 956" width="1440" height="956">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 20px; font-weight: 700; fill: #162436; letter-spacing: 0.5px; }
+      .spine-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .box-hdr { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 13px; font-weight: 700; }
+      .tbl-hdr { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5C3D0A; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.6px; font-weight: 400; fill: #293545; }
+      .tbl-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.3px; font-weight: 400; fill: #293545; }
+      .body-b { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.6px; font-weight: 600; fill: #162436; }
+      .sub { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 10.9px; font-weight: 400; fill: #52606D; }
+      .tag { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.2px; font-weight: 500; fill: #1D5687; }
+      .math { font-family: "STIX Two Math", "STIX Two Text", "STIXGeneral", "Times New Roman", "PingFang SC", serif; font-size: 11.5px; fill: #162436; }
+      .mi { font-style: italic; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-r1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#1D5687"/>
+    </marker>
+    <marker id="arr-r2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#8A5A10"/>
+    </marker>
+    <marker id="arr-r3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#126782"/>
+    </marker>
+    <marker id="arr-r4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#286B45"/>
+    </marker>
+    <marker id="arr-r5" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.8 L 8.8 5 L 1 8.2 z" fill="#3E4C59"/>
+    </marker>
+  </defs>
+
+  <!-- 标题 -->
+  <g id="title-bar">
+    <text x="720" y="36" text-anchor="middle" class="title">论文 C 研究框架：面向客流预测与管控推演的任务导向建模与主动诊断 Agent</text>
+  </g>
+
+  <!-- 左侧行阶段标签（无左侧装饰色条，按行设色） -->
+  <g id="left-spine">
+    <!-- Row 1: 深海蓝 -->
+    <rect x="36" y="58" width="116" height="132" rx="4" fill="#E8F1F8" stroke="#1D5687" stroke-width="1.2"/>
+    <text x="94" y="119" text-anchor="middle" class="spine-txt" fill="#1D5687">现实业务</text>
+    <text x="94" y="139" text-anchor="middle" class="spine-txt" fill="#1D5687">与核心问题</text>
+
+    <line x1="94" y1="190" x2="94" y2="208" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-slate)"/>
+
+    <!-- Row 2: 暖赭棕 -->
+    <rect x="36" y="210" width="116" height="294" rx="4" fill="#FAF2E1" stroke="#8A5A10" stroke-width="1.2"/>
+    <text x="94" y="352" text-anchor="middle" class="spine-txt" fill="#784D0C">研究现状</text>
+    <text x="94" y="372" text-anchor="middle" class="spine-txt" fill="#784D0C">与研究缺口</text>
+
+    <line x1="94" y1="504" x2="94" y2="522" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-slate)"/>
+
+    <!-- Row 3: 湖泊青 -->
+    <rect x="36" y="524" width="116" height="104" rx="4" fill="#E5F3F7" stroke="#126782" stroke-width="1.2"/>
+    <text x="94" y="581" text-anchor="middle" class="spine-txt" fill="#126782">拟研究问题</text>
+
+    <line x1="94" y1="628" x2="94" y2="646" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-slate)"/>
+
+    <!-- Row 4: 森林松绿 -->
+    <rect x="36" y="648" width="116" height="134" rx="4" fill="#E7F4EC" stroke="#286B45" stroke-width="1.2"/>
+    <text x="94" y="720" text-anchor="middle" class="spine-txt" fill="#286B45">研究方案</text>
+
+    <line x1="94" y1="782" x2="94" y2="800" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-slate)"/>
+
+    <!-- Row 5: 青石板灰 -->
+    <rect x="36" y="802" width="116" height="124" rx="4" fill="#ECEFF3" stroke="#3E4C59" stroke-width="1.2"/>
+    <text x="94" y="869" text-anchor="middle" class="spine-txt" fill="#3E4C59">实验设计</text>
+  </g>
+
+  <!-- ==================== 第 1 行：现实业务与核心问题（深海蓝系） ==================== -->
+  <g id="layer-1-problem-business">
+    <!-- 现实应用与业务 -->
+    <rect x="172" y="58" width="452" height="132" rx="4" fill="#F6FAFD" stroke="#7FA8CC" stroke-width="1.2"/>
+    <text x="188" y="80" class="box-hdr" fill="#1D5687">现实场景与业务需求</text>
+    <line x1="188" y1="89" x2="608" y2="89" stroke="#C6DBEE" stroke-width="1"/>
+    <text x="188" y="110" class="body">对象：外滩多分区客流预警与通道管控推演（监控覆盖不均）</text>
+
+    <rect x="188" y="121" width="132" height="26" rx="3" fill="#FFFFFF" stroke="#9BBCD8"/>
+    <text x="254" y="138" text-anchor="middle" class="tag">单区客流态势推演</text>
+    <rect x="332" y="121" width="132" height="26" rx="3" fill="#FFFFFF" stroke="#9BBCD8"/>
+    <text x="398" y="138" text-anchor="middle" class="tag">指定管控措施校核</text>
+    <rect x="476" y="121" width="132" height="26" rx="3" fill="#FFFFFF" stroke="#9BBCD8"/>
+    <text x="542" y="138" text-anchor="middle" class="tag">推演异常主动排障</text>
+
+    <text x="188" y="171" class="sub">业务关切：仅输入区域与管控意图，免除手工填报人数、步速与分支</text>
+
+    <line x1="624" y1="124" x2="652" y2="124" stroke="#1D5687" stroke-width="1.4" marker-end="url(#arr-r1)"/>
+
+    <!-- 核心问题 -->
+    <rect x="654" y="58" width="750" height="132" rx="4" fill="#EDF4FB" stroke="#1D5687" stroke-width="1.3"/>
+    <text x="670" y="80" class="box-hdr" fill="#1D5687">核心问题</text>
+    <line x1="670" y1="89" x2="1388" y2="89" stroke="#B7D1E8" stroke-width="1"/>
+    <text x="670" y="110" class="body">• <tspan class="body-b">不同任务依赖不同客流特征：</tspan>预测区域人数与评估通道限流，对驻留时长、门外排队及来流的敏感度迥异</text>
+    <text x="670" y="131" class="body">• <tspan class="body-b">局部视频不全且异常多因同形：</tspan>“历史续跑清空过快”可源于驻留漏配、出口受阻或步速偏高，重跑难辨真因</text>
+    <line x1="670" y1="142" x2="1388" y2="142" stroke="#B7D1E8" stroke-dasharray="3,2"/>
+    <text x="670" y="164" class="body-b" fill="#163F63">当目标区域、视频覆盖与管控任务变化时，Agent 如何按任务选配恰当的行人初态与措施机制模块，</text>
+    <text x="670" y="181" class="body-b" fill="#163F63">并在有限预算内主动补查监控证据、执行对照排障与可回退修订，改善客流预测与管控决策质量？</text>
+  </g>
+
+  <!-- 核心问题 -> 对照核心问题的局限 纵向锚定线 -->
+  <line x1="864" y1="190" x2="864" y2="208" stroke="#8A5A10" stroke-width="1.3" marker-end="url(#arr-r2)"/>
+
+  <!-- ==================== 第 2 行：研究现状与缺口（暖赭棕系） ==================== -->
+  <g id="layer-2-sota-gap">
+    <!-- 左侧：已有解决方案对比表 -->
+    <rect x="172" y="210" width="852" height="294" rx="4" fill="#FFFCF7"/>
+    <rect x="172" y="210" width="852" height="28" rx="3" fill="#FAF2E1"/>
+    <line x1="172" y1="238" x2="1024" y2="238" stroke="#C9A66B" stroke-width="1"/>
+    <line x1="398" y1="210" x2="398" y2="504" stroke="#E6D5B8" stroke-width="1"/>
+    <line x1="704" y1="210" x2="704" y2="504" stroke="#E6D5B8" stroke-width="1"/>
+    <rect x="172" y="210" width="852" height="294" rx="4" fill="none" stroke="#B8924E" stroke-width="1.2"/>
+
+    <text x="285" y="229" text-anchor="middle" class="tbl-hdr">已有解决方案与代表文献</text>
+    <text x="551" y="229" text-anchor="middle" class="tbl-hdr">已解决环节（优势）</text>
+    <text x="864" y="229" text-anchor="middle" class="tbl-hdr">对照核心问题的局限</text>
+
+    <!-- Row 1 (238..304.5) -->
+    <line x1="172" y1="304.5" x2="1024" y2="304.5" stroke="#EFE4CE"/>
+    <text x="184" y="263" class="body-b">行人仿真自然语言 Agent</text>
+    <text x="184" y="284" class="sub">PedAgent, 2026 (TBS)</text>
+    <text x="410" y="263" class="tbl-txt">打通自然语言指令、知识检索与行人仿真分</text>
+    <text x="410" y="284" class="tbl-txt">析链路，降低现场管理人员的建模操作门槛</text>
+    <text x="716" y="263" class="tbl-txt">依赖人工提供人数或按“很拥挤=90%容量”</text>
+    <text x="716" y="284" class="tbl-txt">补全初态，未接入局部视频约束盲区与驻留</text>
+
+    <!-- Row 2 (304.5..371) -->
+    <line x1="172" y1="371" x2="1024" y2="371" stroke="#EFE4CE"/>
+    <text x="184" y="330" class="body-b">交通工具编排与研发 Agent</text>
+    <text x="184" y="351" class="sub">TrafficGPT; Open-TI; TR-Agent</text>
+    <text x="410" y="330" class="tbl-txt">实现交通分析工具自动拆解调用，或依据代</text>
+    <text x="410" y="351" class="tbl-txt">码运行反馈多轮迭代改进离线交通模型公式</text>
+    <text x="716" y="330" class="tbl-txt">面向路网指标查询或离线研发，未处理行人</text>
+    <text x="716" y="351" class="tbl-txt">局部监控时效截点、门外排队守恒与通道核验</text>
+
+    <!-- Row 3 (371..437.5) -->
+    <line x1="172" y1="437.5" x2="1024" y2="437.5" stroke="#EFE4CE"/>
+    <text x="184" y="396" class="body-b">优化器选择与目标导向实验</text>
+    <text x="184" y="417" class="sub">ParaOpt-Agent, 2026; 目标导向 BED</text>
+    <text x="410" y="396" class="tbl-txt">结合任务特征选择仿真参数优化器，或针对</text>
+    <text x="410" y="417" class="tbl-txt">关心的输出量而非全参数评估新增观测价值</text>
+    <text x="716" y="396" class="tbl-txt">假定模型状态粒度固定，无法按任务切换简</text>
+    <text x="716" y="417" class="tbl-txt">单守恒与群体行为表示或排查驻留/受阻混淆</text>
+
+    <!-- Row 4 (437.5..504) -->
+    <text x="184" y="463" class="body-b">通用大模型工具与科学发现</text>
+    <text x="184" y="484" class="sub">BoxingGym, 2025; ReAct 编排</text>
+    <text x="410" y="463" class="tbl-txt">支持多步观察、提出竞争假设并调用外部工</text>
+    <text x="410" y="484" class="tbl-txt">具，具备跨任务语义解析与结构化规划能力</text>
+    <text x="716" y="463" class="tbl-txt">易将脚本零报错当措施生效、用文字臆造服</text>
+    <text x="716" y="484" class="tbl-txt">从率，或无外部证据时过早排除合理客流解释</text>
+
+    <line x1="1024" y1="357" x2="1048" y2="357" stroke="#8A5A10" stroke-width="1.4" marker-end="url(#arr-r2)"/>
+
+    <!-- 右侧：研究缺口 -->
+    <rect x="1050" y="210" width="354" height="294" rx="4" fill="#FBF5E8" stroke="#8A5A10" stroke-width="1.3"/>
+    <text x="1064" y="232" class="box-hdr" fill="#784D0C">研究缺口（Research Gaps）</text>
+    <line x1="1064" y1="241" x2="1390" y2="241" stroke="#DFC79A" stroke-width="1"/>
+
+    <text x="1064" y="266" class="body-b" fill="#6E4509">1. 自然语言编排与现场视频证据脱节</text>
+    <text x="1064" y="286" class="sub">既有行人 Agent 依赖人工填参或语义猜数，未严格区分</text>
+    <text x="1064" y="304" class="sub">实测视频监控、守恒推断状态、历史先验与假设情景</text>
+
+    <line x1="1064" y1="319" x2="1390" y2="319" stroke="#EAE0CC"/>
+
+    <text x="1064" y="342" class="body-b" fill="#6E4509">2. 缺少按任务目标切换模型粒度的机制</text>
+    <text x="1064" y="362" class="sub">未明确何时简单人数守恒 S0 已足够、何时必须启用驻留</text>
+    <text x="1064" y="380" class="sub">与排队状态，全开复杂模块浪费算力、全简配漏掉瓶颈</text>
+
+    <line x1="1064" y1="395" x2="1390" y2="395" stroke="#EAE0CC"/>
+
+    <text x="1064" y="418" class="body-b" fill="#6E4509">3. 缺少受守恒约束的主动补证与排障闭环</text>
+    <text x="1064" y="438" class="sub">面对续跑清空过快或限流结论分歧，缺少定向补查上下游</text>
+    <text x="1064" y="456" class="sub">相机、平行对照检验假设及无证据保留多解释的准则</text>
+  </g>
+
+  <!-- 层间连接 2 -> 3 -->
+  <path d="M 1227 504 L 1227 514 L 370 514 L 370 522" fill="none" stroke="#126782" stroke-width="1.2" marker-end="url(#arr-r3)"/>
+  <line x1="788" y1="514" x2="788" y2="522" stroke="#126782" stroke-width="1.2" marker-end="url(#arr-r3)"/>
+  <line x1="1206" y1="514" x2="1206" y2="522" stroke="#126782" stroke-width="1.2" marker-end="url(#arr-r3)"/>
+
+  <!-- ==================== 第 3 行：拟研究问题（湖泊青系） ==================== -->
+  <g id="layer-3-rqs">
+    <rect x="172" y="524" width="396" height="104" rx="4" fill="#F2FAFC" stroke="#6CAEC2" stroke-width="1.2"/>
+    <text x="188" y="547" class="box-hdr" fill="#126782">问题一：任务导向的状态与措施配置选择 (C1/C3)</text>
+    <line x1="188" y1="556" x2="552" y2="556" stroke="#CBE4EC"/>
+    <text x="188" y="579" class="body">针对客流人数预测或通道限流评估，如何按相机覆盖选</text>
+    <text x="188" y="599" class="body">配初态粒度（S0 或 <tspan class="math"><tspan class="mi">z</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan>）、上游来流边界与通道放行机制？</text>
+
+    <rect x="590" y="524" width="396" height="104" rx="4" fill="#F2FAFC" stroke="#6CAEC2" stroke-width="1.2"/>
+    <text x="606" y="547" class="box-hdr" fill="#126782">问题二：面向决策分歧的监控与试验选择 (C4)</text>
+    <line x1="606" y1="556" x2="970" y2="556" stroke="#CBE4EC"/>
+    <text x="606" y="579" class="body">共享总预算 <tspan class="math"><tspan class="mi">B</tspan><tspan baseline-shift="sub" font-size="72%">total</tspan></tspan> 下，补查哪台上下游相机历史窗口或</text>
+    <text x="606" y="599" class="body">追加哪组同批客流平行对照试验最能消除措施结论分歧？</text>
+
+    <rect x="1008" y="524" width="396" height="104" rx="4" fill="#F2FAFC" stroke="#6CAEC2" stroke-width="1.2"/>
+    <text x="1024" y="547" class="box-hdr" fill="#126782">问题三：多因推演异常诊断与有边界交付 (C2/C5)</text>
+    <line x1="1024" y1="556" x2="1388" y2="556" stroke="#CBE4EC"/>
+    <text x="1024" y="579" class="body">如何据历史拟合残差与人数守恒定位驻留漏配或通道未</text>
+    <text x="1024" y="599" class="body">生效，并在缺外部证据时保留多解释、绑定运行记录交付？</text>
+  </g>
+
+  <!-- 层间连接 3 -> 4 -->
+  <line x1="370" y1="628" x2="370" y2="637" stroke="#286B45" stroke-width="1.2"/>
+  <line x1="788" y1="628" x2="788" y2="637" stroke="#286B45" stroke-width="1.2"/>
+  <line x1="1206" y1="628" x2="1206" y2="637" stroke="#286B45" stroke-width="1.2"/>
+  <line x1="315" y1="637" x2="1261" y2="637" stroke="#286B45" stroke-width="1.2"/>
+  <line x1="315" y1="637" x2="315" y2="646" stroke="#286B45" stroke-width="1.2" marker-end="url(#arr-r4)"/>
+  <line x1="632" y1="637" x2="632" y2="646" stroke="#286B45" stroke-width="1.2" marker-end="url(#arr-r4)"/>
+  <line x1="947" y1="637" x2="947" y2="646" stroke="#286B45" stroke-width="1.2" marker-end="url(#arr-r4)"/>
+  <line x1="1261" y1="637" x2="1261" y2="646" stroke="#286B45" stroke-width="1.2" marker-end="url(#arr-r4)"/>
+
+  <!-- ==================== 第 4 行：研究方案要点（森林松绿系） ==================== -->
+  <g id="layer-4-method">
+    <!-- Step 1 -->
+    <rect x="172" y="648" width="286" height="134" rx="4" fill="#F3FAF6" stroke="#75B390" stroke-width="1.2"/>
+    <text x="186" y="671" class="box-hdr" fill="#286B45">1. 任务解析与四类信息溯源</text>
+    <line x1="186" y1="680" x2="444" y2="680" stroke="#C5E3D1"/>
+    <text x="186" y="702" class="body">解析目标分区、时间截点与管控意图</text>
+    <text x="186" y="723" class="body">分清实测监控、守恒推断、先验与假设</text>
+    <rect x="186" y="736" width="258" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
+    <text x="315" y="757" text-anchor="middle" class="math">ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan> : <tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">obs</tspan> ≤ <tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>,  <tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">avail</tspan> ≤ <tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">issue</tspan></text>
+
+    <line x1="458" y1="715" x2="486" y2="715" stroke="#286B45" stroke-width="1.4" marker-end="url(#arr-r4)"/>
+
+    <!-- Step 2 -->
+    <rect x="488" y="648" width="288" height="134" rx="4" fill="#F3FAF6" stroke="#75B390" stroke-width="1.2"/>
+    <text x="502" y="671" class="box-hdr" fill="#286B45">2. 模块按需选配与硬门控</text>
+    <line x1="502" y1="680" x2="762" y2="680" stroke="#C5E3D1"/>
+    <text x="502" y="702" class="body">按任务与盲区选配 S0 或群体特征 <tspan class="math"><tspan class="mi">z</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan></text>
+    <text x="502" y="723" class="body">强制校验量纲、人数守恒与通道生效</text>
+    <rect x="502" y="736" width="260" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
+    <text x="632" y="757" text-anchor="middle" class="math"><tspan class="mi">π</tspan><tspan baseline-shift="sub" font-size="72%">C</tspan>(Task, ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) → Config ∈ ℳ<tspan baseline-shift="sub" font-size="72%">lib</tspan></text>
+
+    <line x1="776" y1="715" x2="802" y2="715" stroke="#286B45" stroke-width="1.4" marker-end="url(#arr-r4)"/>
+
+    <!-- Step 3 -->
+    <rect x="804" y="648" width="286" height="134" rx="4" fill="#F3FAF6" stroke="#75B390" stroke-width="1.2"/>
+    <text x="818" y="671" class="box-hdr" fill="#286B45">3. 定向补查监控与对照排障</text>
+    <line x1="818" y1="680" x2="1076" y2="680" stroke="#C5E3D1"/>
+    <text x="818" y="702" class="body">针对结论分歧补查上下游相机与历史窗</text>
+    <text x="818" y="723" class="body">平行对照区分观景驻留与通道受阻排队</text>
+    <rect x="818" y="736" width="258" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
+    <text x="947" y="757" text-anchor="middle" class="math"><tspan class="mi">a</tspan><tspan baseline-shift="sub" font-size="72%">t</tspan> ∈ {查相机窗, 跑对照, 修订, 停止}</text>
+
+    <line x1="1090" y1="715" x2="1116" y2="715" stroke="#286B45" stroke-width="1.4" marker-end="url(#arr-r4)"/>
+
+    <!-- Step 4 -->
+    <rect x="1118" y="648" width="286" height="134" rx="4" fill="#F3FAF6" stroke="#75B390" stroke-width="1.2"/>
+    <text x="1132" y="671" class="box-hdr" fill="#286B45">4. 可回退修订与证据链交付</text>
+    <line x1="1132" y1="680" x2="1390" y2="680" stroke="#C5E3D1"/>
+    <text x="1132" y="702" class="body">修复异常配置；缺外部证据保留多解释</text>
+    <text x="1132" y="723" class="body">输出预测/四档管控方案并绑定运行 ID</text>
+    <rect x="1132" y="736" width="258" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
+    <text x="1261" y="757" text-anchor="middle" class="math">∑ Cost(<tspan class="mi">a</tspan><tspan baseline-shift="sub" font-size="72%">t</tspan>) ≤ <tspan class="mi">B</tspan><tspan baseline-shift="sub" font-size="72%">total</tspan>,  结论 ↔ RunID</text>
+  </g>
+
+  <!-- 层间连接 4 -> 5 -->
+  <line x1="632" y1="782" x2="632" y2="791" stroke="#3E4C59" stroke-width="1.2"/>
+  <line x1="947" y1="782" x2="947" y2="791" stroke="#3E4C59" stroke-width="1.2"/>
+  <line x1="1261" y1="782" x2="1261" y2="791" stroke="#3E4C59" stroke-width="1.2"/>
+  <line x1="370" y1="791" x2="1261" y2="791" stroke="#3E4C59" stroke-width="1.2"/>
+  <line x1="370" y1="791" x2="370" y2="800" stroke="#3E4C59" stroke-width="1.2" marker-end="url(#arr-r5)"/>
+  <line x1="788" y1="791" x2="788" y2="800" stroke="#3E4C59" stroke-width="1.2" marker-end="url(#arr-r5)"/>
+  <line x1="1206" y1="791" x2="1206" y2="800" stroke="#3E4C59" stroke-width="1.2" marker-end="url(#arr-r5)"/>
+
+  <!-- ==================== 第 5 行：实验设计（青石板灰系） ==================== -->
+  <g id="layer-5-experiments">
+    <!-- 任务集 -->
+    <rect x="172" y="802" width="396" height="124" rx="4" fill="#F6F8FA" stroke="#8C9BAE" stroke-width="1.2"/>
+    <text x="188" y="825" class="box-hdr" fill="#3E4C59">多类业务与排障基准任务集</text>
+    <line x1="188" y1="834" x2="552" y2="834" stroke="#D5DCE4"/>
+    <text x="188" y="858" class="body">• <tspan class="body-b">两类核心业务：</tspan>单区客流预测与建议、多区指定限流推演</text>
+    <text x="200" y="878" class="sub">抗语义误导（同句“很拥挤”配不同监控）与未见相机缺失组合</text>
+    <text x="188" y="903" class="body">• <tspan class="body-b">排障测试：</tspan>驻留漏配清空过快、下游阻塞、通道配置未生效</text>
+
+    <line x1="568" y1="864" x2="588" y2="864" stroke="#3E4C59" stroke-width="1.3" marker-end="url(#arr-r5)"/>
+
+    <!-- 基线对照 -->
+    <rect x="590" y="802" width="396" height="124" rx="4" fill="#F6F8FA" stroke="#8C9BAE" stroke-width="1.2"/>
+    <text x="606" y="825" class="box-hdr" fill="#3E4C59">同模块库（<tspan class="math">ℳ<tspan baseline-shift="sub" font-size="72%">lib</tspan></tspan>）同监控机会同预算（<tspan class="math"><tspan class="mi">B</tspan><tspan baseline-shift="sub" font-size="72%">total</tspan></tspan>）对照</text>
+    <line x1="606" y1="834" x2="970" y2="834" stroke="#D5DCE4"/>
+    <text x="606" y="858" class="body">最佳固定配置 ｜ 全复杂模块 ｜ 专家规则 ｜ 数值目标查询</text>
+    <text x="606" y="881" class="body">同工具通用 LLM Agent ｜ 人工参数补全原型适配基线</text>
+    <text x="606" y="905" class="body-b" fill="#1F364D">消融：分别去除按任务选配 (C1)、主动补查 (C4) 与修订 (C5)</text>
+
+    <line x1="986" y1="864" x2="1006" y2="864" stroke="#3E4C59" stroke-width="1.3" marker-end="url(#arr-r5)"/>
+
+    <!-- 评价指标 -->
+    <rect x="1008" y="802" width="396" height="124" rx="4" fill="#F6F8FA" stroke="#8C9BAE" stroke-width="1.2"/>
+    <text x="1024" y="825" class="box-hdr" fill="#3E4C59">隔离参考真值与诊断评价指标</text>
+    <line x1="1024" y1="834" x2="1388" y2="834" stroke="#D5DCE4"/>
+    <rect x="1024" y="845" width="364" height="32" rx="3" fill="#FFFFFF" stroke="#BCC7D4"/>
+    <text x="1206" y="866" text-anchor="middle" class="math">ℒ<tspan baseline-shift="sub" font-size="72%">A</tspan><tspan baseline-shift="super" font-size="72%">ref</tspan> / Δ<tspan class="mi">J</tspan><tspan baseline-shift="super" font-size="72%">ref</tspan>  |  HarmRate<tspan baseline-shift="sub" font-size="72%">rec</tspan>  |  竞争机制判别率</text>
+    <text x="1024" y="899" class="sub">辅助核查：合理假设误排率、有效完成率、数字证据一致性与总耗时</text>
+  </g>
+</svg>
