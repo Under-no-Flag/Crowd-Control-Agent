@@ -1,0 +1,22 @@
+{
+  "model": "deterministic_two_queue_development_example_v1",
+  "time_step_minutes": 1,
+  "history_minutes": 2,
+  "evaluation_minutes": 10,
+  "initial_visitors": 60,
+  "initial_queue_by_zone": [0, 0],
+  "historical_departures_per_minute": 0,
+  "future_external_arrivals_per_minute": 0,
+  "queue_limit_people_per_zone": 22,
+  "worlds": [
+    {"id": "prefer_a", "join_queue_per_minute_by_zone": [5, 1]},
+    {"id": "prefer_b", "join_queue_per_minute_by_zone": [1, 5]},
+    {"id": "balanced", "join_queue_per_minute_by_zone": [3, 3]}
+  ],
+  "measures": [
+    {"id": "baseline", "service_capacity_people_per_minute_by_zone": [2, 2]},
+    {"id": "support_a", "service_capacity_people_per_minute_by_zone": [4, 2]},
+    {"id": "support_b", "service_capacity_people_per_minute_by_zone": [2, 4]},
+    {"id": "support_both", "service_capacity_people_per_minute_by_zone": [3, 3]}
+  ]
+}
