@@ -5,12 +5,12 @@
       .spine-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 13.5px; font-weight: 700; }
       .box-hdr { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 13px; font-weight: 700; }
       .tbl-hdr { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5C3D0A; }
-      .body { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.6px; font-weight: 400; fill: #293545; }
-      .tbl-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.3px; font-weight: 400; fill: #293545; }
-      .body-b { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.6px; font-weight: 600; fill: #162436; }
-      .sub { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 10.9px; font-weight: 400; fill: #52606D; }
-      .tag { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.2px; font-weight: 500; fill: #1D5687; }
-      .math { font-family: "STIX Two Math", "STIX Two Text", "STIXGeneral", "Times New Roman", "PingFang SC", serif; font-size: 11.5px; fill: #162436; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 400; fill: #293545; }
+      .tbl-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.2px; font-weight: 400; fill: #293545; }
+      .body-b { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 600; fill: #162436; }
+      .sub { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 10.8px; font-weight: 400; fill: #52606D; }
+      .tag { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.1px; font-weight: 500; fill: #1D5687; }
+      .math { font-family: "STIX Two Math", "STIX Two Text", "STIXGeneral", "Times New Roman", "PingFang SC", serif; font-size: 11.2px; fill: #162436; }
       .mi { font-style: italic; }
     </style>
 
@@ -36,10 +36,10 @@
 
   <!-- 标题 -->
   <g id="title-bar">
-    <text x="720" y="36" text-anchor="middle" class="title">论文 A 研究框架：局部视频观测下的行人仿真初始化与区域客流预测</text>
+    <text x="720" y="36" text-anchor="middle" class="title">论文 A 研究框架：局部视频观测下的行人仿真初始化与区域客流风险预测</text>
   </g>
 
-  <!-- 左侧行阶段标签（无左侧装饰色条，按行设色） -->
+  <!-- 左侧行阶段标签（无左侧装饰色条，按行设色，无红紫） -->
   <g id="left-spine">
     <!-- Row 1: 深海蓝 -->
     <rect x="36" y="58" width="116" height="132" rx="4" fill="#E8F1F8" stroke="#1D5687" stroke-width="1.2"/>
@@ -76,18 +76,18 @@
   <g id="layer-1-problem-business">
     <!-- 现实应用与业务 -->
     <rect x="172" y="58" width="452" height="132" rx="4" fill="#F6FAFD" stroke="#7FA8CC" stroke-width="1.2"/>
-    <text x="188" y="80" class="box-hdr" fill="#1D5687">现实场景与业务需求</text>
+    <text x="188" y="80" class="box-hdr" fill="#1D5687">现实场景与管控预警需求</text>
     <line x1="188" y1="89" x2="608" y2="89" stroke="#C6DBEE" stroke-width="1"/>
-    <text x="188" y="110" class="body">对象：外滩观景平台（A—Q 分区）与连接通道（局部监控含盲区）</text>
+    <text x="188" y="110" class="body">对象：外滩观景平台（A—Q 分区）与连接通道（局部视频含盲区）</text>
 
     <rect x="188" y="121" width="132" height="26" rx="3" fill="#FFFFFF" stroke="#9BBCD8"/>
-    <text x="254" y="138" text-anchor="middle" class="tag">短临客流态势预警</text>
+    <text x="254" y="138" text-anchor="middle" class="tag">超限风险提前预警</text>
     <rect x="332" y="121" width="132" height="26" rx="3" fill="#FFFFFF" stroke="#9BBCD8"/>
-    <text x="398" y="138" text-anchor="middle" class="tag">局部拥挤位置识别</text>
+    <text x="398" y="138" text-anchor="middle" class="tag">有效响应窗口判定</text>
     <rect x="476" y="121" width="132" height="26" rx="3" fill="#FFFFFF" stroke="#9BBCD8"/>
-    <text x="542" y="138" text-anchor="middle" class="tag">通道排队积压预判</text>
+    <text x="542" y="138" text-anchor="middle" class="tag">驻留/回溢致险归因</text>
 
-    <text x="188" y="171" class="sub">业务关切：未来区域人数、高密拥挤时段、通道排队长度及累计过线量</text>
+    <text x="188" y="171" class="sub">交付：负荷包络、超限概率与有效提前量（≥ <tspan class="math"><tspan class="mi">τ</tspan><tspan baseline-shift="sub" font-size="72%">act</tspan></tspan>）、控上游/疏出口指向</text>
 
     <line x1="624" y1="124" x2="652" y2="124" stroke="#1D5687" stroke-width="1.4" marker-end="url(#arr-r1)"/>
 
@@ -95,11 +95,11 @@
     <rect x="654" y="58" width="750" height="132" rx="4" fill="#EDF4FB" stroke="#1D5687" stroke-width="1.3"/>
     <text x="670" y="80" class="box-hdr" fill="#1D5687">核心问题</text>
     <line x1="670" y1="89" x2="1388" y2="89" stroke="#B7D1E8" stroke-width="1"/>
-    <text x="670" y="110" class="body">• <tspan class="body-b">视野盲区人数未知：</tspan>相机遮挡与视野间隙无法直接测得滞留人数，当空区或均匀外推会使总人数失真</text>
-    <text x="670" y="131" class="body">• <tspan class="body-b">行人状态单帧难辨：</tspan>通道口低速人群可能是主动观景驻留或受阻排队等待，后续离场消散速度截然不同</text>
+    <text x="670" y="110" class="body">• <tspan class="body-b">视野盲区人数未知：</tspan>相机遮挡与视野间隙无法直接测得滞留人数，当空区或均匀外推会漏算潜在超限基数</text>
+    <text x="670" y="131" class="body">• <tspan class="body-b">行为阶段单帧难辨：</tspan>通道口低速人群可能是主动观景驻留或受阻排队等待，后续消散速度与所需管控方向相反</text>
     <line x1="670" y1="142" x2="1388" y2="142" stroke="#B7D1E8" stroke-dasharray="3,2"/>
-    <text x="670" y="164" class="body-b" fill="#163F63">现行管控措施下，局部视频对应多种行人初态时，哪些群体特征真正决定未来区域与通道客流演化？</text>
-    <text x="670" y="181" class="body-b" fill="#163F63">如何融合多相机过线流量与历史停留记录约束这些特征，生成可注入行人仿真续跑的相容初态集？</text>
+    <text x="670" y="163" class="body-b" fill="#163F63">现行管控措施下，局部视频对应多种行人初态时，哪些群体特征决定负荷演化、超限风险事件及有效预警提前量？</text>
+    <text x="670" y="181" class="body-b" fill="#163F63">如何融合多相机守恒与停留记录构造相容初态集合，避免集合均值削峰漏报与“控上游 vs. 疏出口”管控方向误判？</text>
   </g>
 
   <!-- 核心问题 -> 对照核心问题的局限 纵向锚定线 -->
@@ -130,29 +130,29 @@
 
     <!-- Row 2 (304.5..371) -->
     <line x1="172" y1="371" x2="1024" y2="371" stroke="#EFE4CE"/>
-    <text x="184" y="330" class="body-b">点位过线计数与流向反推</text>
-    <text x="184" y="351" class="sub">Öztürk Hacar 等, 2026; 断面统计法</text>
-    <text x="410" y="330" class="tbl-txt">利用通道断面进出计数核算区域人数变化，</text>
-    <text x="410" y="351" class="tbl-txt">低成本生成相邻分区间的宏观转移流量</text>
-    <text x="716" y="330" class="tbl-txt">仅凭过线计数难以还原行人去向与内部积聚</text>
-    <text x="716" y="351" class="tbl-txt">位置，缺少可注入微观仿真的个体行为状态</text>
+    <text x="184" y="330" class="body-b">断面计数与不完全信息排队</text>
+    <text x="184" y="351" class="sub">Öztürk Hacar, 2026; Sonenberg, 2024</text>
+    <text x="410" y="330" class="tbl-txt">利用过线计数核算存量变化，并阐明初始人</text>
+    <text x="410" y="351" class="tbl-txt">群剩余停留分布对暂态负荷恢复的支配作用</text>
+    <text x="716" y="330" class="tbl-txt">宏观队列无空间几何与二维瓶颈对冲，难以</text>
+    <text x="716" y="351" class="tbl-txt">还原内部积聚形态并直接驱动微观行人仿真</text>
 
     <!-- Row 3 (371..437.5) -->
     <line x1="172" y1="437.5" x2="1024" y2="437.5" stroke="#EFE4CE"/>
-    <text x="184" y="396" class="body-b">密度数据同化与粒子滤波</text>
-    <text x="184" y="417" class="sub">Makinoshima, 2022; Clay; Murata</text>
-    <text x="410" y="396" class="tbl-txt">按区域密度或入流误差在线更新粒子权重，</text>
-    <text x="410" y="417" class="tbl-txt">同步估计行人出口偏好并驱动短期客流预测</text>
-    <text x="716" y="396" class="tbl-txt">离散去向易发生粒子退化，未联合约束盲区</text>
-    <text x="716" y="417" class="tbl-txt">人数、门外等待队列与已驻留人员剩余时长</text>
+    <text x="184" y="396" class="body-b">实时人群同化与行为效用估计</text>
+    <text x="184" y="417" class="sub">Makinoshima 等, 2024; Murata, 2026</text>
+    <text x="410" y="396" class="tbl-txt">在线更新粒子权重与潜在路线选择效用，改</text>
+    <text x="410" y="417" class="tbl-txt">善瓶颈拥挤触发改道时的局部峰值预测</text>
+    <text x="716" y="396" class="tbl-txt">未联合约束多相机盲区人口守恒、门外积压</text>
+    <text x="716" y="417" class="tbl-txt">队列及长时观景驻留人群的条件剩余停留分布</text>
 
     <!-- Row 4 (437.5..504) -->
-    <text x="184" y="463" class="body-b">瓶颈标定多解与输出可辨识</text>
-    <text x="184" y="484" class="sub">Gödel 等, 2022; Kreutz 等, 2012</text>
-    <text x="410" y="463" class="tbl-txt">揭示相同瓶颈流量对应多组步速与疏散时长</text>
-    <text x="410" y="484" class="tbl-txt">分化，提出无需全参数唯一即可约束目标输出</text>
-    <text x="716" y="463" class="tbl-txt">面向静态参数标定或解析方程，未界定连续</text>
-    <text x="716" y="484" class="tbl-txt">空间行人初态中哪些群体特征决定区域演化</text>
+    <text x="184" y="463" class="body-b">目标可观性与风险预警价值</text>
+    <text x="184" y="484" class="sub">Montanari, 2022; Mu, 2003; Roulin, 2007</text>
+    <text x="410" y="463" class="tbl-txt">揭示目标泛函可观、容量临界相变敏感放大</text>
+    <text x="410" y="484" class="tbl-txt">及低成本损比下集合概率触发的预警决策价值</text>
+    <text x="716" y="463" class="tbl-txt">面向光滑动力系统或水文集合预报，未建立</text>
+    <text x="716" y="484" class="tbl-txt">连接行人初态歧义、有效提前量与管控指向机制</text>
 
     <line x1="1024" y1="357" x2="1048" y2="357" stroke="#8A5A10" stroke-width="1.4" marker-end="url(#arr-r2)"/>
 
@@ -161,21 +161,21 @@
     <text x="1064" y="232" class="box-hdr" fill="#784D0C">研究缺口（Research Gaps）</text>
     <line x1="1064" y1="241" x2="1390" y2="241" stroke="#DFC79A" stroke-width="1"/>
 
-    <text x="1064" y="266" class="body-b" fill="#6E4509">1. 盲区人数缺失与驻留/排队混淆并存</text>
-    <text x="1064" y="286" class="sub">单帧视觉布人漏算盲区滞留人数，且把观景驻留当作</text>
-    <text x="1064" y="304" class="sub">普通通行人群，导致仿真续跑清空过快、瓶颈失真</text>
+    <text x="1064" y="264" class="body-b" fill="#6E4509">1. 盲区人数缺失与驻留/排队混淆反转管控指向</text>
+    <text x="1064" y="283" class="sub">漏算盲区存量或混淆观景驻留与出口排队，既导致</text>
+    <text x="1064" y="301" class="sub">续跑过早清空漏报，又会捏造回溢、误导管控着力点</text>
 
-    <line x1="1064" y1="319" x2="1390" y2="319" stroke="#EAE0CC"/>
+    <line x1="1064" y1="316" x2="1390" y2="316" stroke="#EAE0CC"/>
 
-    <text x="1064" y="342" class="body-b" fill="#6E4509">2. 决定未来客流的最小群体特征未明</text>
-    <text x="1064" y="362" class="sub">逐人精确坐标既难恢复也非预测必需，缺少界定“哪些</text>
-    <text x="1064" y="380" class="sub">群体初态特征必须约束、哪些个体差异可容忍”的准则</text>
+    <text x="1064" y="339" class="body-b" fill="#6E4509">2. 初态对临界相变与有效预警窗口的作用未明</text>
+    <text x="1064" y="358" class="sub">缺乏刻画容量红线亚临界敏感放大、长驻留记忆窗口</text>
+    <text x="1064" y="376" class="sub">及上游限流最短自然消散下界 <tspan class="math"><tspan class="mi">τ</tspan><tspan baseline-shift="sub" font-size="72%">clear</tspan></tspan> 的定量机制</text>
 
-    <line x1="1064" y1="395" x2="1390" y2="395" stroke="#EAE0CC"/>
+    <line x1="1064" y1="391" x2="1390" y2="391" stroke="#EAE0CC"/>
 
-    <text x="1064" y="418" class="body-b" fill="#6E4509">3. 初始化真实收益易与外部误差混淆</text>
-    <text x="1064" y="438" class="sub">初态偏差常与上游来流预测误差或步速参数失配正负</text>
-    <text x="1064" y="456" class="sub">抵消，缺少剥离外部干扰以检验初始化净增益的协议</text>
+    <text x="1064" y="414" class="body-b" fill="#6E4509">3. 均值削峰漏报与外部误差抵消缺乏严格剥离</text>
+    <text x="1064" y="433" class="sub">先求集合均值再判超限会削平洪峰造成漏报，且初态</text>
+    <text x="1064" y="451" class="sub">偏差易与来流/参数误差抵消，缺乏决策价值归因协议</text>
   </g>
 
   <!-- 层间连接 2 -> 3 -->
@@ -186,22 +186,22 @@
   <!-- ==================== 第 3 行：拟研究问题（湖泊青系） ==================== -->
   <g id="layer-3-rqs">
     <rect x="172" y="524" width="396" height="104" rx="4" fill="#F2FAFC" stroke="#6CAEC2" stroke-width="1.2"/>
-    <text x="188" y="547" class="box-hdr" fill="#126782">问题一：决定客流演化的群体初态特征界定</text>
+    <text x="188" y="547" class="box-hdr" fill="#126782">问题一：面向负荷与风险预警的群体特征及记忆窗口</text>
     <line x1="188" y1="556" x2="552" y2="556" stroke="#CBE4EC"/>
-    <text x="188" y="579" class="body">多种符合局部监控的行人初态中，哪些微观坐标差异可</text>
-    <text x="188" y="599" class="body">忽略，哪些群体特征主导未来区域负荷与通道排队演化？</text>
+    <text x="188" y="579" class="body">哪些群体特征主导容量临界相变、覆盖现场响应时延的</text>
+    <text x="188" y="599" class="body">有效预警提前量（≥ <tspan class="math"><tspan class="mi">τ</tspan><tspan baseline-shift="sub" font-size="72%">act</tspan></tspan>）以及驻留/回溢致险归因？</text>
 
     <rect x="590" y="524" width="396" height="104" rx="4" fill="#F2FAFC" stroke="#6CAEC2" stroke-width="1.2"/>
-    <text x="606" y="547" class="box-hdr" fill="#126782">问题二：盲区存量守恒与驻留/排队联合推断</text>
+    <text x="606" y="547" class="box-hdr" fill="#126782">问题二：盲区存量守恒与驻留/排队时序联合推断</text>
     <line x1="606" y1="556" x2="970" y2="556" stroke="#CBE4EC"/>
-    <text x="606" y="579" class="body">如何融合多相机历史人数锚点、断面流量与停留轨迹，</text>
-    <text x="606" y="599" class="body">收窄盲区人数、已驻留人员剩余时长及近期去向范围？</text>
+    <text x="606" y="579" class="body">如何融合多相机历史人数锚点、断面流量与已停留时长，</text>
+    <text x="606" y="599" class="body">联合收窄盲区人数、条件剩余驻留分布与近期目标相容集？</text>
 
     <rect x="1008" y="524" width="396" height="104" rx="4" fill="#F2FAFC" stroke="#6CAEC2" stroke-width="1.2"/>
-    <text x="1024" y="547" class="box-hdr" fill="#126782">问题三：个体行人生成核验与净增益归因</text>
+    <text x="1024" y="547" class="box-hdr" fill="#126782">问题三：个体提升核验、概率预警与净收益归因</text>
     <line x1="1024" y1="556" x2="1388" y2="556" stroke="#CBE4EC"/>
-    <text x="1024" y="579" class="body">如何由群体特征生成场内外无重漏的个体初态注入引擎，</text>
-    <text x="1024" y="599" class="body">并在来流与参数偏差下严格分离出初始化的净预测收益？</text>
+    <text x="1024" y="579" class="body">如何生成场内外无重漏初态并按成本损比触发概率预警，</text>
+    <text x="1024" y="599" class="body">在外部来流与参数偏差下严格分离出初始化的净决策收益？</text>
   </g>
 
   <!-- 层间连接 3 -> 4 -->
@@ -218,18 +218,18 @@
   <g id="layer-4-method">
     <!-- Step 1 -->
     <rect x="172" y="648" width="286" height="134" rx="4" fill="#F3FAF6" stroke="#75B390" stroke-width="1.2"/>
-    <text x="186" y="671" class="box-hdr" fill="#286B45">1. 七元群体特征表示</text>
+    <text x="186" y="671" class="box-hdr" fill="#286B45">1. 七元群体表示与记忆分解</text>
     <line x1="186" y1="680" x2="444" y2="680" stroke="#C5E3D1"/>
-    <text x="186" y="702" class="body">提炼区域人数、空间分布、流向与目标</text>
-    <text x="186" y="723" class="body">主动驻留比例、剩余停留时长与队列</text>
+    <text x="186" y="702" class="body">提炼人数、局部积聚、流向与近期目标</text>
+    <text x="186" y="723" class="body">分离长记忆观景驻留、剩余时长与队列</text>
     <rect x="186" y="736" width="258" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
-    <text x="315" y="757" text-anchor="middle" class="math"><tspan class="mi">z</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan> = {<tspan class="mi">n</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan>, <tspan class="mi">φ</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan>, <tspan class="mi">π</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan><tspan baseline-shift="super" font-size="70%">dir</tspan>, <tspan class="mi">π</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan><tspan baseline-shift="super" font-size="70%">goal</tspan>, <tspan class="mi">α</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan>, <tspan class="mi">ν</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan><tspan baseline-shift="super" font-size="70%">rem</tspan>, <tspan class="mi">q</tspan><tspan baseline-shift="sub" font-size="72%">e</tspan>}</text>
+    <text x="315" y="757" text-anchor="middle" class="math"><tspan class="mi">z</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan> = {<tspan class="mi">n</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan>, <tspan class="mi">φ</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan>, <tspan class="mi">π</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan><tspan baseline-shift="super" font-size="70%">dir</tspan>, <tspan class="mi">π</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan><tspan baseline-shift="super" font-size="70%">goal</tspan>, <tspan class="mi">α</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan><tspan baseline-shift="super" font-size="70%">dwell</tspan>, <tspan class="mi">ν</tspan><tspan baseline-shift="sub" font-size="72%">r</tspan><tspan baseline-shift="super" font-size="70%">rem</tspan>, <tspan class="mi">q</tspan><tspan baseline-shift="sub" font-size="72%">e</tspan>}</text>
 
     <line x1="458" y1="715" x2="486" y2="715" stroke="#286B45" stroke-width="1.4" marker-end="url(#arr-r4)"/>
 
     <!-- Step 2 -->
     <rect x="488" y="648" width="288" height="134" rx="4" fill="#F3FAF6" stroke="#75B390" stroke-width="1.2"/>
-    <text x="502" y="671" class="box-hdr" fill="#286B45">2. 断面人数守恒与盲区反推</text>
+    <text x="502" y="671" class="box-hdr" fill="#286B45">2. 断面人口守恒与盲区反推</text>
     <line x1="502" y1="680" x2="762" y2="680" stroke="#C5E3D1"/>
     <text x="502" y="702" class="body">多相机可见去重 + 断面有向过线记账</text>
     <text x="502" y="723" class="body">结合历史人数锚点锁定盲区人数区间</text>
@@ -242,21 +242,21 @@
     <rect x="804" y="648" width="286" height="134" rx="4" fill="#F3FAF6" stroke="#75B390" stroke-width="1.2"/>
     <text x="818" y="671" class="box-hdr" fill="#286B45">3. 驻留/排队区分与剩余时长</text>
     <line x1="818" y1="680" x2="1076" y2="680" stroke="#C5E3D1"/>
-    <text x="818" y="702" class="body">依流线畅通度区分观景驻留与通道排队</text>
+    <text x="818" y="702" class="body">依流线畅通度区分观景驻留与受阻排队</text>
     <text x="818" y="723" class="body">按已停留时长 <tspan class="math"><tspan class="mi">a</tspan></tspan> 更新条件剩余驻留分布</text>
     <rect x="818" y="736" width="258" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
-    <text x="947" y="757" text-anchor="middle" class="math"><tspan class="mi">P</tspan>(<tspan class="mi">D</tspan>−<tspan class="mi">a</tspan>&gt;<tspan class="mi">τ</tspan> | <tspan class="mi">D</tspan>&gt;<tspan class="mi">a</tspan>) = <tspan class="mi">P</tspan>(<tspan class="mi">D</tspan>&gt;<tspan class="mi">a</tspan>+<tspan class="mi">τ</tspan>)/<tspan class="mi">P</tspan>(<tspan class="mi">D</tspan>&gt;<tspan class="mi">a</tspan>)</text>
+    <text x="947" y="757" text-anchor="middle" class="math"><tspan class="mi">S</tspan><tspan baseline-shift="sub" font-size="72%">D|a</tspan>(<tspan class="mi">τ</tspan><tspan baseline-shift="sub" font-size="72%">dur</tspan>) = <tspan class="mi">P</tspan>(<tspan class="mi">D</tspan>&gt;<tspan class="mi">a</tspan>+<tspan class="mi">τ</tspan><tspan baseline-shift="sub" font-size="72%">dur</tspan>) / <tspan class="mi">P</tspan>(<tspan class="mi">D</tspan>&gt;<tspan class="mi">a</tspan>)</text>
 
     <line x1="1090" y1="715" x2="1116" y2="715" stroke="#286B45" stroke-width="1.4" marker-end="url(#arr-r4)"/>
 
     <!-- Step 4 -->
     <rect x="1118" y="648" width="286" height="134" rx="4" fill="#F3FAF6" stroke="#75B390" stroke-width="1.2"/>
-    <text x="1132" y="671" class="box-hdr" fill="#286B45">4. 五步个体生成与注入核验</text>
+    <text x="1132" y="671" class="box-hdr" fill="#286B45">4. 个体提升核验与概率预警</text>
     <line x1="1132" y1="680" x2="1390" y2="680" stroke="#C5E3D1"/>
-    <text x="1132" y="702" class="body">可见锚定→盲区补人→行为属性联合赋值</text>
-    <text x="1132" y="723" class="body">场内外队列无重漏接续 + 引擎生效核验</text>
+    <text x="1132" y="702" class="body">可见锚定→盲区补人→队列接续→集合续跑</text>
+    <text x="1132" y="723" class="body">输出负荷包络、有效提前量与致险归因</text>
     <rect x="1132" y="736" width="258" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
-    <text x="1261" y="757" text-anchor="middle" class="math">‖<tspan class="mi">μ</tspan>(<tspan class="mi">x̂</tspan>)−<tspan class="mi">μ</tspan>(<tspan class="mi">x</tspan><tspan baseline-shift="super" font-size="72%">*</tspan>)‖ ≤ 2<tspan class="mi">ε</tspan><tspan baseline-shift="sub" font-size="72%">lift</tspan> + <tspan class="mi">L</tspan><tspan baseline-shift="sub" font-size="72%">z</tspan>‖Ψ(<tspan class="mi">x̂</tspan>)−Ψ(<tspan class="mi">x</tspan><tspan baseline-shift="super" font-size="72%">*</tspan>)‖</text>
+    <text x="1261" y="757" text-anchor="middle" class="math"><tspan class="mi">P</tspan><tspan baseline-shift="sub" font-size="72%">evt</tspan>(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) ≥ <tspan class="mi">κ</tspan><tspan baseline-shift="sub" font-size="72%">CL</tspan> = <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">warn</tspan>/<tspan class="mi">L</tspan><tspan baseline-shift="sub" font-size="72%">miss</tspan>,  <tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">lead</tspan> ≥ <tspan class="mi">τ</tspan><tspan baseline-shift="sub" font-size="72%">act</tspan></text>
   </g>
 
   <!-- 层间连接 4 -> 5 -->
@@ -270,13 +270,13 @@
 
   <!-- ==================== 第 5 行：实验设计（青石板灰系） ==================== -->
   <g id="layer-5-experiments">
-    <!-- 场景与信息消融 -->
+    <!-- 场景、分层与记忆窗口消融 -->
     <rect x="172" y="802" width="396" height="124" rx="4" fill="#F6F8FA" stroke="#8C9BAE" stroke-width="1.2"/>
-    <text x="188" y="825" class="box-hdr" fill="#3E4C59">测试场景与信息/特征消融</text>
+    <text x="188" y="825" class="box-hdr" fill="#3E4C59">测试场景、亚临界分层与记忆窗口</text>
     <line x1="188" y1="834" x2="552" y2="834" stroke="#D5DCE4"/>
-    <text x="188" y="858" class="body">• <tspan class="body-b">外滩多相机平台：</tspan>A—Q 共 17 区与 2—10 号双向通道，</text>
-    <text x="200" y="878" class="sub">改变 23 台相机覆盖率、历史窗长度 L 与观景驻留比例 α</text>
-    <text x="188" y="903" class="body">• <tspan class="body-b">观测与特征消融：</tspan>逐项开闭锚点、轨迹、驻留时长与去向</text>
+    <text x="188" y="857" class="body">• <tspan class="body-b">外滩多相机平台：</tspan>A—Q 共 17 区与 2—10 号双向通道</text>
+    <text x="188" y="880" class="body">• <tspan class="body-b">安全裕度分层：</tspan>区分畅通区 / 临近红线亚临界区 / 饱和区</text>
+    <text x="188" y="903" class="body">• <tspan class="body-b">初态记忆窗口：</tspan>1—15 min 初态/边界方差比 <tspan class="math">VR(<tspan class="mi">k</tspan>)</tspan> 归因</text>
 
     <line x1="568" y1="864" x2="588" y2="864" stroke="#3E4C59" stroke-width="1.3" marker-end="url(#arr-r5)"/>
 
@@ -284,18 +284,18 @@
     <rect x="590" y="802" width="396" height="124" rx="4" fill="#F6F8FA" stroke="#8C9BAE" stroke-width="1.2"/>
     <text x="606" y="825" class="box-hdr" fill="#3E4C59">同输入（<tspan class="math">ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">B̂</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan>）对照与三层参数交叉</text>
     <line x1="606" y1="834" x2="970" y2="834" stroke="#D5DCE4"/>
-    <text x="606" y="858" class="body">随机布人 ｜ 单帧视觉密度布人 ｜ 简单守恒 S0 ｜ 同化基线</text>
-    <text x="606" y="881" class="body">三层参数：同参上限 <tspan class="math"><tspan class="mi">θ</tspan><tspan baseline-shift="super" font-size="72%">*</tspan></tspan> → 独立标定 <tspan class="math"><tspan class="mi">θ̄</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan></tspan> → 来流/步速偏差</text>
-    <text x="606" y="905" class="body-b" fill="#1F364D">增设真实初态 <tspan class="math"><tspan class="mi">x</tspan><tspan baseline-shift="super" font-size="72%">*</tspan></tspan> 诊断行，识别初态与模型误差偶然抵消</text>
+    <text x="606" y="857" class="body">随机布人 ｜ 视觉密度布人 ｜ 简单守恒 S0 ｜ 同化基线</text>
+    <text x="606" y="880" class="body">均值判超限 vs 概率判超限；三层参数 <tspan class="math"><tspan class="mi">θ</tspan><tspan baseline-shift="super" font-size="72%">*</tspan>→<tspan class="mi">θ̄</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>→</tspan>误设偏差</text>
+    <text x="606" y="904" class="body-b" fill="#1F364D">增设真实初态 <tspan class="math"><tspan class="mi">x</tspan><tspan baseline-shift="super" font-size="72%">*</tspan></tspan> 诊断行，审计初态与模型误差抵消</text>
 
     <line x1="986" y1="864" x2="1006" y2="864" stroke="#3E4C59" stroke-width="1.3" marker-end="url(#arr-r5)"/>
 
     <!-- 评价指标 -->
     <rect x="1008" y="802" width="396" height="124" rx="4" fill="#F6F8FA" stroke="#8C9BAE" stroke-width="1.2"/>
-    <text x="1024" y="825" class="box-hdr" fill="#3E4C59">隔离参考真值评价指标</text>
+    <text x="1024" y="825" class="box-hdr" fill="#3E4C59">连续负荷—风险预警双层评价指标</text>
     <line x1="1024" y1="834" x2="1388" y2="834" stroke="#D5DCE4"/>
     <rect x="1024" y="845" width="364" height="32" rx="3" fill="#FFFFFF" stroke="#BCC7D4"/>
-    <text x="1206" y="866" text-anchor="middle" class="math">ℒ<tspan baseline-shift="sub" font-size="72%">A</tspan><tspan baseline-shift="super" font-size="72%">(ℓ)</tspan> (人数 / 密度 / 队列 / 通行量)  |  Δℛ(𝒜, 𝒜<tspan baseline-shift="sub" font-size="72%">0</tspan>; <tspan class="mi">θ</tspan>)</text>
-    <text x="1024" y="899" class="sub">辅助核查：拥挤超限时刻偏差、个体采样波动 ε<tspan baseline-shift="sub" font-size="72%">lift</tspan> 与包络覆盖率</text>
+    <text x="1206" y="866" text-anchor="middle" class="math">ℒ<tspan baseline-shift="sub" font-size="72%">A</tspan><tspan baseline-shift="super" font-size="72%">(ℓ)</tspan> · Δℛ  |  BSS · <tspan class="mi">V</tspan>(<tspan class="mi">κ</tspan><tspan baseline-shift="sub" font-size="72%">CL</tspan>)  |  <tspan class="mi">t</tspan><tspan baseline-shift="sub" font-size="72%">lead</tspan> ≥ <tspan class="mi">τ</tspan><tspan baseline-shift="sub" font-size="72%">act</tspan> 命中率</text>
+    <text x="1024" y="899" class="sub">同步核验：致险主导机理（驻留积压 vs 出口回溢）归因率与 <tspan class="math"><tspan class="mi">ε</tspan><tspan baseline-shift="sub" font-size="72%">lift</tspan></tspan></text>
   </g>
 </svg>

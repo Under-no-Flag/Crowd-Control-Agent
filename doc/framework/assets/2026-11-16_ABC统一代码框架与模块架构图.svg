@@ -229,7 +229,7 @@
     <rect x="168" y="602" width="360" height="152" rx="4" fill="#F3FAF6" stroke="#75B390" stroke-width="1.2"/>
     <text x="182" y="624" class="box-hdr" fill="#286B45">面向现场指挥的结构化交付 (Output)</text>
     <line x1="182" y1="632" x2="514" y2="632" stroke="#C5E3D1"/>
-    <text x="182" y="653" class="body">• <tspan class="body-b">A 预测输出：</tspan>A—Q 逐区与总人数、拥挤时段及包络</text>
+    <text x="182" y="653" class="body">• <tspan class="body-b">A 预警输出：</tspan>负荷包络、超限概率、有效提前量与致险归因</text>
     <text x="182" y="674" class="body">• <tspan class="body-b">B/C 管控交付：</tspan>点位 + 限流强度—时长带 + 排队余量</text>
     <text x="182" y="695" class="body">• <tspan class="body-b">启用条件：</tspan>现场执勤可查阈值（如门外排队 ≤ 46 人）</text>
     <rect x="182" y="710" width="332" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
@@ -273,7 +273,7 @@
     <line x1="182" y1="808" x2="534" y2="808" stroke="#C5CFD9"/>
     <text x="182" y="829" class="body">• <tspan class="body-b">隔离真值库：</tspan>盲区真实人数、真实驻留/去向、未来真实</text>
     <text x="194" y="848" class="sub">上游来流人数及参考世界下各措施真实演化轨迹</text>
-    <text x="182" y="870" class="body">• <tspan class="body-b">评价 A：</tspan>综合预测误差 <tspan class="math">ℒ<tspan baseline-shift="sub" font-size="72%">A</tspan></tspan>、条件净增益 <tspan class="math">Δℛ</tspan>、包络覆盖率</text>
+    <text x="182" y="870" class="body">• <tspan class="body-b">评价 A：</tspan>负荷损失 <tspan class="math">ℒ<tspan baseline-shift="sub" font-size="72%">A</tspan></tspan>、预警价值 <tspan class="math"><tspan class="mi">V</tspan>(<tspan class="mi">κ</tspan><tspan baseline-shift="sub" font-size="72%">CL</tspan>)</tspan>、提前量与归因率</text>
     <text x="182" y="892" class="body">• <tspan class="body-b">评价 B/C：</tspan>有效推荐覆盖率、推荐中有害建议率 <tspan class="math">HarmRate<tspan baseline-shift="sub" font-size="72%">rec</tspan></tspan>、</text>
     <text x="194" y="911" class="sub">全域平均净代价 ΔJ<tspan baseline-shift="super" font-size="72%">ref</tspan>、竞争机制判别率与合理假设误排率</text>
     <rect x="182" y="922" width="352" height="30" rx="3" fill="#FFFFFF" stroke="#B0BDCB"/>
@@ -305,8 +305,8 @@
     <text x="753" y="853" text-anchor="middle" class="tbl-txt">固定单轮执行流程</text>
     <rect x="853" y="837" width="186" height="23" rx="2" fill="#E8F1F8"/>
     <text x="946" y="853" text-anchor="middle" class="tbl-b" fill="#1D5687">切换 S0 / 密度 / 群体特征 z₀</text>
-    <text x="1140" y="853" text-anchor="middle" class="tbl-txt">固定现行措施 u₀（仅预测）</text>
-    <text x="1321" y="853" text-anchor="middle" class="tbl-txt">盲区与行为约束净增益 Δℛ</text>
+    <text x="1140" y="853" text-anchor="middle" class="tbl-txt">固定 <tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> 输出预警与归因</text>
+    <text x="1321" y="853" text-anchor="middle" class="tbl-txt">负荷精度与预警价值 <tspan class="math"><tspan class="mi">V</tspan>(<tspan class="mi">κ</tspan><tspan baseline-shift="sub" font-size="72%">CL</tspan>)</tspan></text>
 
     <!-- Preset 2: paper_b (865..898) -->
     <line x1="570" y1="898" x2="1406" y2="898" stroke="#E4E9EF"/>
