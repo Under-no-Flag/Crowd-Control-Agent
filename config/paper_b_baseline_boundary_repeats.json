@@ -1,0 +1,10 @@
+{
+  "status": "exploratory_followup_after_development_scores",
+  "layer": "L1",
+  "actions": ["baseline", "allocate_a"],
+  "worlds": ["short_dwell", "long_dwell"],
+  "postcutoff_order_seeds": [261121, 261122, 261123, 261124],
+  "queue_limit": 180,
+  "window_s": 140,
+  "stopping": "run every registered pair; keep unchanged cutoff, service loss and synthetic constraint; count exceedances by world and retain paired service differences"
+}

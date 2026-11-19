@@ -1,0 +1,13 @@
+{
+  "source":"artifacts/paper_b_baselines/native_commit_once_20261118_v1",
+  "tasks":["H1","H2"],
+  "worlds":["demand_b","balanced","demand_a"],
+  "actions":["baseline","fixed_a","fixed_b"],
+  "budgets":[5,7,9],
+  "primary_budget":7,
+  "random_orders":20,
+  "initial":"Query U0 in all worlds and then both remaining actions in the balanced world. All methods receive the same five initial cells.",
+  "objective":"Certify any common feasible action if only one is possible; otherwise use full information to return the common action of minimum worst feasible-world regret. Feasibility checks both native receiver queue peaks at the frozen limit. Pool coverage is finite.",
+  "boundary_score":"Use the balanced-world action margin plus each queried U0 extreme-minus-centre margin as an additive forecast of signed queue margins, direction by direction. Prefer an uneliminated action whose predicted maximum margin is closest to zero. After an action has failed, its unqueried cells are last. No unqueried extreme outcome is visible.",
+  "comparison":"Stratified round robin, uniform random remaining order and boundary priority. Same event, pool, initial conditions, exact stopping certificate, action clock and budget. Unit is a native world-action cell including the paired U0 shared once per world. Costs are measured archive run seconds, excluding offline evaluator."
+}

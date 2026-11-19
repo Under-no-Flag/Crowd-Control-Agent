@@ -1,0 +1,9 @@
+{
+  "scope": "development sensitivity on the L2 lower-demand world",
+  "world": "lower_demand",
+  "horizon_s": 600,
+  "read_at_s": [140, 300, 600],
+  "continuous_clear_s": 30,
+  "postcutoff_order_seeds": [null, 261120],
+  "minimum_active_exclusive": 5000
+}

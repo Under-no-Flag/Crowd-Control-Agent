@@ -1,0 +1,32 @@
+{
+  "split": "Prospective finite-panel synthetic decision test. Retain all six tasks even if no action helps. No physical venue mapping or field bookings.",
+  "base": "artifacts/paper_b_baselines/dev_20261118_v1/work/L1/effective_config.json",
+  "public_calibration": "artifacts/paper_b_baselines/transfer_actions_20261118_v1/public/calibration.json",
+  "database_root": "E:/PHDResearch/Crowd-Control-Agent/paper_b_baselines",
+  "actions": ["baseline","allocate_a","allocate_b"],
+  "work_a_rates": [2,3,4,6,8,9,10],
+  "work_seed": 261231,
+  "work_order": 261232,
+  "known_total_rate": 12,
+  "envelopes": {"balanced":[4,4],"toward_a":[8,2],"toward_b":[2,8]},
+  "tasks": [
+    {"id":"H01","envelope":"balanced","history":[2,3,1,2],"seed":261241,"order":261251},
+    {"id":"H02","envelope":"toward_a","history":[1,2,3,2],"seed":261242,"order":261252},
+    {"id":"H03","envelope":"toward_b","history":[3,2,2,1],"seed":261243,"order":261253},
+    {"id":"H04","envelope":"balanced","history":[3,1,2,2],"seed":261244,"order":261254},
+    {"id":"H05","envelope":"toward_b","history":[2,1,2,3],"seed":261245,"order":261255},
+    {"id":"H06","envelope":"toward_a","history":[1,3,2,2],"seed":261246,"order":261256}
+  ],
+  "reference": "Over 100 s each confirmed side accounts for 100 times its public minimum rate, with the remaining participants unassigned at issue. For each event evaluate the two possible sides receiving all unassigned requests. First endpoint starts after 4 s, second after 16 s; swap delays for H04-H06. The private schedule and reference assignment order are never provided to a policy.",
+  "work": "Work replays use the same synthetic total of 1200, uniform warmup of two requests per side each second and immediate future start. Published bounds give 3 candidate splits: endpoints and midpoint among the available splits. No-booking uses [2,6,10] in every task. Both arms have three worlds, identical budgets and the same code.",
+  "observation": "Native anonymous local trajectory and a simulated commitment register both available at cutoff 81. Quality residual computed from the prior frozen centres and component tolerances. Report both natural recommendations and a common sensitivity gate residual <=1; no fitting here. This sensitivity gate is not a target coverage guarantee.",
+  "budget": [5,7,9],
+  "primary_budget": 7,
+  "methods": ["maintain","rule","point","mean","random","stratified","boundary"],
+  "policy": "Rule uses the side with greater published minimum, ties use U0. Point uses middle split; mean requires all nine cells; robust policies share original five probes and exact stopping certificate. Uniform random is a fixed prespecified permutation draw per event. Budget is a cap. The default is U0. Predictions across all six events must be sealed before the first reference action is run.",
+  "cutoff_s":81,
+  "window_s":140,
+  "queue_limit":180,
+  "material_person_s":1400,
+  "weights":"Each of two reference worlds within a history has weight 1/2, each of six synthetic event designs has weight 1/6. This stratified panel does not estimate event prevalence. Independent support for a formal coverage-matched superiority claim remains separate."
+}

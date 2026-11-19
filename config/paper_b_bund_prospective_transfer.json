@@ -1,0 +1,15 @@
+{
+  "split":"prospective_external_to_development_replays",
+  "source_panel":"artifacts/paper_b_baselines/bund_controls_20261118_v2",
+  "camera_gate":"config/paper_b_bund_o3_transfer.json",
+  "sources":["Hcal","Hcheck"],
+  "histories":[
+    {"id":"repeat","seed":261181,"warmup_s":200,"warmup_rate":5,"block_s":100},
+    {"id":"new_schedule","seed":261182,"warmup_s":180,"warmup_rate":5,"block_s":105}
+  ],
+  "register_all":true,
+  "methods":["maintain","point","mean","coarse_robust","compatible_robust"],
+  "selection":"All options in the source panel have executed. Choose minimum worst-case service regret among eligible source histories for the robust rules. Keep U0 unless every eligible source improves relative to U0 by more than the registered service band. Point uses closest normalized public residual, mean uses equal design weights and mean improvement. Empty compatible pool defaults to U0 with no direct recommendation.",
+  "primary":"Signed change in total pending person-seconds versus the matched U0 over 200s. Also record service regret versus the best realized alternative, abstention and separate service deterioration beyond the development band.",
+  "scope":"Two synthetic histories including one same-generator repeat. Whole-system service endpoint; no field safety label. All future demand balanced. Freeze recommendations from masked public bundles before running either alternative on either history."
+}

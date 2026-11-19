@@ -1,0 +1,46 @@
+{
+  "status": "development_scene_construction",
+  "model": "anonymous_two_zone_hall_v2_physical_service",
+  "service_location": "receiver",
+  "seed": 261119,
+  "threads": 1,
+  "frame_rate": 1,
+  "history_start_s": 1,
+  "cutoff_s": 81,
+  "evaluation_s": 140,
+  "grid_columns": 100,
+  "grid_rows": 66,
+  "grid_spacing_m": 1.5,
+  "minimum_active_exclusive": 5000,
+  "internal_request_window_s": 100,
+  "external_arrival_window_s": 70,
+  "external_people_per_direction_per_s": 1,
+  "world_requests_per_s": {
+    "lower_demand": [
+      3,
+      3
+    ],
+    "intermediate_demand": [
+      6,
+      6
+    ],
+    "participation_stress": [
+      27,
+      27
+    ]
+  },
+  "admission_capacity_per_s": {
+    "baseline": [
+      4,
+      4
+    ]
+  },
+  "queue_limit_per_direction_people": 180,
+  "receiver_strip_depth_m": 10,
+  "receiver_cell_width_m": 5,
+  "observation": "Dynamic masked history at 1 Hz. Use only exported public tables for inference.",
+  "primary": "Scene construction and conservation; baseline only.",
+  "secondary": "Region counts, service and movement records.",
+  "history_requests_per_side_s": 3,
+  "layout": "buffer_corridor_receivers"
+}

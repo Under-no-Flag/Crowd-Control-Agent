@@ -1,0 +1,11 @@
+{
+  "parent": "artifacts/paper_b_baselines/l3_dwell_action_cross_20261119_v1",
+  "output": "artifacts/paper_b_baselines/l3_demand_action_cross_20261119_v1",
+  "baseline_rates": [10, 10],
+  "alternate_rates": [12, 8],
+  "actions": ["two_way", "up_only", "down_only"],
+  "horizon_s": 200,
+  "switch_cost_person_s": 10,
+  "service_band_person_s": 2000,
+  "scope": "Mechanism comparison in the synthetic Bund reference model on all six histories of the parent T07 study, with no remaining dwell and matched seeds. Reuse the ready branches for the equal first-block allocation. Extend each history with all three actions under a different order of directional requests. The schedule swaps the two rates in the second block, with the same total each second and same lifetime demand by direction. Retain all outcomes, including null and weak effects. This is a new set of reference continuations on existing histories, not new independent histories or a field safety validation."
+}

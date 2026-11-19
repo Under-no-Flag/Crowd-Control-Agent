@@ -1,0 +1,17 @@
+{
+  "split": "development",
+  "archive": "artifacts/paper_b_baselines/dev_20261118_v1/bund_histories",
+  "histories": ["Hcal", "Hcheck"],
+  "reference_first_rates": [10, 10],
+  "alternative_first_rates": [12, 8],
+  "control": "two_way",
+  "primary_horizon_s": 200,
+  "secondary_horizons_s": [60, 140],
+  "comparison": "Matched future directional request order only. Same total issued every second and same final total per direction. Service endpoint is unfinished first-transfer request person-seconds.",
+  "field_sampling": {
+    "source": "artifacts/paper_b_scene_bank/v1/L4",
+    "series": "camera_roi_1",
+    "days": ["2026-07-10", "2026-07-11", "2026-07-12"],
+    "method": "At 17:00 map the available field camera sample and proxy receipt times to the 60 s synthetic history. Use only timestamps, apply the same cadence to all synthetic cameras. Do not impute absent seconds or carry 1 Hz velocities across releases."
+  }
+}

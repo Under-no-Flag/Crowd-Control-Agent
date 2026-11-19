@@ -1,0 +1,15 @@
+{
+  "output": "artifacts/paper_b_baselines/screen_region_20261119_v1",
+  "work_library": "artifacts/paper_b_baselines/multi_history_20261119_v1",
+  "split_seeds": {"evaluation": 19121900},
+  "events_per_stratum": 4,
+  "envelopes": ["balanced","toward_a","toward_b"],
+  "evaluation_delays": [10,20],
+  "order": ["original","slow","fast"],
+  "cell_allowance": 14,
+  "windows": {"primary":140,"lower_load_followup":240},
+  "scope": "Independent synthetic A by B factorial. Keep the three booking envelopes, two warm-up totals, all four independent events per stratum and both endpoint futures. Freeze all choices from public histories before starting the reference branches. The 140 second primary population is all 24 histories. Follow only the 12 lower-total histories through 240 seconds where the accounting floor exceeds 5000. At 240 score frozen 140-second decisions with the unchanged material band as duration sensitivity.",
+  "comparisons": "A: joint public-history filtering versus coarse pooling at the same total simulator-seconds allowance, both checking both receiving areas. B: both-area versus first-area-only screening after the same joint filter. Full two-by-two gives the interaction. The coarse arm uses fixed predeclared source order and no residuals. Every arm pays the common event-history acquisition, the joint arm also pays all three historical probe fees. In a secondary equal-count diagnostic enumerate every same-size subset of the original three, with the same information and charge for learning the count, treating the subsets as uniform design alternatives. Preserve an empty pool, same priority order, default and budgets. Include nearest admitted single-history as a point-history ablation. Exhaustive eligibility uses all cells and is distinct from budget-limited action selection.",
+  "primary": "All-task harmful-execution rate difference, including default. Harm = either side above 180 people or service loss versus matched U0 above 1400 person-seconds. Secondary: violations on each side, service cost, direct coverage, harm among direct only (NA if empty), actions actually changed, preventions and new harms, cost in simulated seconds and measured native serial time. For every candidate action separately compare full-pool permission, rejection and unknown with both sides of each reference future. For B distinguish withdrawing an unsafe permission from actually preventing a harmful execution. Equal weights within event then across histories. Report paired descriptive 95 percent stratified event bootstrap intervals for all-task risk differences (4000 fixed draws; seed 19121988). No earlier event is pooled with this new set.",
+  "sample": "Four independent histories per design stratum are a resource choice for paired error decomposition. No minimum-effect power claim; no performance-based expansion or event exclusion."
+}

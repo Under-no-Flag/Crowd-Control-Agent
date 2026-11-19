@@ -5,6 +5,7 @@ import json
 import os
 import random
 import struct
+import sys
 import traceback
 from collections import deque
 from pathlib import Path
@@ -30,7 +31,19 @@ def run(out, cfg, world, control):
         project.set_frame_rate(cfg["frame_rate"])
         project.set_duration_in_seconds(duration)
         project.set_random_seed(cfg["seed"])
-        project.create_floor("Hall", rectangle(-half_width, -goal_z-4, half_width, goal_z+4))
+        hall = rectangle(-half_width, -goal_z-4, half_width, goal_z+4)
+        if cfg.get("layout") == "buffer_corridor_receivers":
+            # Wide end halls connect to a central aisle. The spawn grid fits inside the aisle.
+            w, e, g = half_width, half_width+12, goal_z+4
+            b = goal_z/2
+            sections = [(-g,e),(-b,w),(b,w),(g,e)]
+            triangles = []
+            for (z0,width0),(z1,width1) in zip(sections,sections[1:]):
+                left0,right0 = mm.Vec3d(-width0,0,z0),mm.Vec3d(width0,0,z0)
+                left1,right1 = mm.Vec3d(-width1,0,z1),mm.Vec3d(width1,0,z1)
+                triangles.extend([mm.Tri3d(left0,left1,right1),mm.Tri3d(left0,right1,right0)])
+            hall = mm.MeshGeometry.create(triangles)
+        project.create_floor("Hall", hall)
         for name, z in [("A", goal_z), ("B", -goal_z)]:
             project.create_portal(name, rectangle(-half_width+2, z-1, half_width-2, z+1))
         project.create_profile("Visitors")
@@ -71,6 +84,7 @@ def run(out, cfg, world, control):
     exited = [0, 0]
     demand = [0, 0]
     twins = cfg["world_requests_per_s"][world]
+    history_rates = cfg.get("history_rates_per_side")
     order = list(range(len(visitors)))
     random.Random(cfg["seed"]).shuffle(order)
     order_cursor = 0
@@ -94,14 +108,30 @@ def run(out, cfg, world, control):
             queues[side].append(person)
 
     capacity = [0, 0]
+    feedback=cfg.get("delayed_feedback")
+    if feedback:
+        sys.path.insert(0,str(out.parent.parent))
+        from paper_b_queue_feedback import choose
+        policy=feedback["policies"][control]
+        sensor_samples,decisions,executed=[],[],{}
+        scheduled={}
+        current="baseline"
     with (out/"frames.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(heads)
         while not sim.is_done():
             t = int(round(sim.get_clock().get_current_second()))
             offset = t-cutoff
-            if 0 <= offset < cfg["internal_request_window_s"]:
-                for side, count in enumerate(twins):
+            if offset == 0 and "postcutoff_order_seed" in cfg:
+                remaining = order[order_cursor:]
+                random.Random(cfg["postcutoff_order_seed"]).shuffle(remaining)
+                order[order_cursor:] = remaining
+            warm = cfg.get("history_requests_per_side_s", 0)
+            if history_rates is not None and 1 <= t < cutoff:
+                warm = history_rates[t-1]
+            release_offset = offset - cfg.get("remaining_dwell_s", {}).get(world, 0)
+            if (warm and 1 <= t < cutoff) or 0 <= release_offset < cfg["internal_request_window_s"]:
+                for side, count in enumerate([warm,warm] if offset < 0 else twins):
                     for index in order[order_cursor:order_cursor+count]:
                         arrive_or_walk(side, visitors[index])
                     order_cursor += count
@@ -113,9 +143,22 @@ def run(out, cfg, world, control):
                         z = (-1 if side == 0 else 1)*(goal_z-8)
                         pending.append((side, request(x, z)))
                         total_created += 1
-            if offset >= 0:
-                capacity = cfg["admission_capacity_per_s"][control]
-                if control == cfg.get("queue_feedback_measure"):
+            if offset >= 0 or warm or history_rates is not None:
+                measure = control if offset >= 0 else "baseline"
+                capacity = cfg["admission_capacity_per_s"][measure]
+                if feedback and offset>=0:
+                    if t in scheduled:
+                        current=scheduled.pop(t)
+                    if (offset>=feedback["report_lag_s"] and
+                            (offset-feedback["report_lag_s"])%feedback["period_s"]==0 and
+                            t+feedback["action_lag_s"]<duration):
+                        visible=[s for s in sensor_samples if s["available_at"]<=t]
+                        decision=choose(feedback,policy,visible,t,t+feedback["action_lag_s"],executed,current)
+                        decisions.append(decision)
+                        scheduled[decision["effective"]]=decision["action"]
+                    executed[t]=current
+                    capacity=feedback["actions"][current]
+                if measure == cfg.get("queue_feedback_measure"):
                     # Only queue lengths measured at the last completed native step are available.
                     delta = len(queues[0])-len(queues[1])
                     if delta:
@@ -123,7 +166,7 @@ def run(out, cfg, world, control):
                         capacity = [capacity[0]+(extra if delta>0 else -extra),
                                     capacity[1]+(extra if delta<0 else -extra)]
                 delivery = cfg.get("extra_service_interval_by_world", {}).get(world, 1)
-                if offset % delivery:
+                if offset >= 0 and offset % delivery:
                     capacity = cfg["admission_capacity_per_s"]["baseline"]
                 for side, slots in enumerate(capacity):
                     for _ in range(min(slots, len(queues[side]))):
@@ -158,6 +201,9 @@ def run(out, cfg, world, control):
                     raise RuntimeError("Unexpected native exit error")
                 exited[side] += 1
             active = sim.get_all_agents()
+            if feedback and second>=cutoff-feedback["period_s"] and (second-cutoff)%feedback["period_s"]==0:
+                sensor_samples.append(dict(observed_at=second,available_at=second+feedback["report_lag_s"],
+                                    queue=[len(q) for q in queues],admitted=list(admitted)))
             if len(active) != total_created-sum(exited):
                 raise RuntimeError("Native population conservation failed")
             if cfg["history_start_s"] <= second <= cutoff:
@@ -201,6 +247,9 @@ def run(out, cfg, world, control):
                     data.extend([len(approaching), *strip, *capacity, outside])
                 writer.writerow(data)
     del sim
+    if feedback:
+        (out/"feedback.json").write_text(json.dumps(dict(samples=sensor_samples,decisions=decisions,executed=executed)),
+                                         encoding="utf-8")
     replay = project.create_simulation_run("AllocationReplay")
     replay.connect(str(database))
     project.save(str(out/"replay.mm"))

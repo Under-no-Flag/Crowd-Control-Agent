@@ -1,0 +1,22 @@
+{
+  "scope": "Prospective synthetic open-loop panel with an actual native-work-history acceptance gate. Separate retrospective replay of six prior cases. No field dates or site operations.",
+  "parent": "artifacts/paper_b_baselines/advance_commitments_20261119_v1",
+  "calibration": "artifacts/paper_b_baselines/transfer_actions_20261118_v1/public/calibration.json",
+  "centres": {"slow":"artifacts/paper_b_baselines/dev_20261118_v1/prior/L1","fast":"artifacts/paper_b_baselines/dev_20261118_v1/work/L1"},
+  "base_work_name": "original",
+  "gate": "Maximum absolute difference across three observed features divided by frozen development widths, at most one for every admitted native work history. Signed source trajectory must match all of its work-world/action branches. Never enlarge tolerance on evaluation histories.",
+  "tasks": 12,
+  "task_order": ["balanced","toward_a","toward_b","toward_b","balanced","toward_a","toward_a","toward_b","balanced","balanced","toward_b","toward_a"],
+  "event_seed_start": 261301,
+  "order_seed_start": 261331,
+  "history_generator": "Each event draws an independent random permutation of eight 10-second prehistory blocks. Odd-numbered blocks of three events use rates [0,1,1,2,2,3,3,4], even-numbered blocks of three use [1,2,2,3,3,4,4,5]. Keep every drawn task. Rates are within-event input counts per side per second, never supplied as microstate to the policy.",
+  "reference": "Within each event evaluate both ends of its published booking interval on the same native prehistory. Delays are 8 and 22 simulated seconds, swapped on even event numbers. Work worlds use immediate starts. Assess all three fixed actions in both worlds. No outcome-dependent additions or exclusions.",
+  "budget": [7,14,27],
+  "primary_budget": 14,
+  "target_coverage": 0.6666666666666666,
+  "arms": ["single_strict","nearest_strict","all_strict","all_coarse"],
+  "methods": ["maintain","rule","point","mean","random","stratified","live_first","boundary"],
+  "decision": "Use the public booking endpoints and midpoint in each work history. Single-strict admits only the old work history if actually compatible. Nearest-strict selects the closest passing history; all-strict retains all passing. All-coarse admits all three without testing. Stable order is ascending residual then source identifier for all arms. For robust methods start with U0 in every world (centre first), then both alternative actions in the first centre. At insufficient budget retain unresolved scope. Remaining cells are in action/offset/source round-robin order. Live-first stably prioritizes actions not yet seen infeasible; boundary also orders by absolute predicted signed margin. Same native-cost unit, initial coverage and finite-pool certificate. Mean needs the entire admitted pool. Published rule and maintain are information-appropriate comparators independent of work occupancy.",
+  "endpoints": "Target two-thirds direct recommendations with frozen historical quality cutoffs from the old six calibration packets; also natural coverage, common empirical coverage, all-task loss and violations including default. No interpolation. Report matched risk only at achieved points; NA without direct recommendations. Equal weight by future, then event. Prospective finite-panel evidence, not a powered prevalence or superiority study.",
+  "cost": "All methods have the same incremental cap in work cells per event. Record precomputation and compatibility search costs separately from scoring. Do not infer cold-start savings from cell counts."
+}

@@ -1,0 +1,10 @@
+{
+  "split": "development_observation_ablation",
+  "native_history_manifest": "artifacts/paper_b_baselines/dev_20261118_v1/bund_histories/audit.json",
+  "source_registration": "config/paper_b_dynamic_history_pairs.json",
+  "predictions": ["persistence", "linear_last_two"],
+  "metric": "Per-camera absolute error of visible camera-local track counts at the cutoff versus the full O3 frame, averaged only over cameras with supported truth and prediction. Report the denominator for every history and method.",
+  "coverage": "Cameras with positive camera-local evidence in the O3 target. Absent camera rows remain unavailable. No summation across spatially overlapping cameras.",
+  "observation": "External cadence transfer only. Source camera's upload clock proxy is used as recorded. No cross-site calibration of detection, spatial error or camera correspondence.",
+  "scope": "One pair of O3 count histories crossed with three archived sampling schedules. The six combinations are nested within two synthetic development histories."
+}

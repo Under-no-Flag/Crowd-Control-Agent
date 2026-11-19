@@ -1,0 +1,17 @@
+{
+  "parent": "config/paper_b_l3_shared_service.json",
+  "panel": "artifacts/paper_b_baselines/l3_o3_recalibration_20261119_v1",
+  "work_histories": ["Hcal","Hcheck"],
+  "families": {
+    "Hcal": "artifacts/paper_b_baselines/bund_controls_20261118_v2/Hcal/effective_config.json",
+    "Hcheck": "artifacts/paper_b_baselines/bund_controls_20261118_v2/Hcheck/effective_config.json",
+    "outside": "artifacts/paper_b_baselines/bund_prospective_20261118_v1/new_schedule/effective_config.json"
+  },
+  "calibration_seeds": {
+    "Hcal": [19121001,19121002,19121003,19121004,19121005,19121006,19121007,19121008,19121009],
+    "Hcheck": [19121101,19121102,19121103,19121104,19121105,19121106,19121107,19121108,19121109]
+  },
+  "test_seeds": {"Hcal":[19121201,19121202],"Hcheck":[19121301,19121302],"outside":[19121401,19121402]},
+  "gate":"For each working family compute the maximum of the publicly defined componentwise scaled O3 residuals. Any mask disagreement or no shared measurement yields positive infinity. In each in-family group of nine independent calibration histories freeze the ninth order statistic. A finite cutoff accepts a finite residual at or below it. An infinite cutoff yields an uncalibrated gate and abstention. Always report the original unit-width gate alongside. Evaluate all six held-out histories against both working families. No future service data enter any stage.",
+  "estimands":"How often is a known family retained; how often do unrelated families pass; when both families are absent does the gate recognize it? These describe the six held-out histories, not real-world population rates. The nominal 90 percent order-statistic interpretation requires within-family exchangeability with continuous random ranks or conservative treatment of ties and a finite cutoff. Report finite sample size, ties, missing masks and both errors. No retroactive sign-off on the earlier service decisions."
+}

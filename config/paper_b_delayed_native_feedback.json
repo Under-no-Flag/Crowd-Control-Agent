@@ -1,0 +1,18 @@
+{
+  "split": "anonymous_native_closed_loop_development",
+  "base": "artifacts/paper_b_baselines/dev_20261118_v1/work/L1/effective_config.json",
+  "histories": [{"id":"H1","seed":261171,"warmup":2},{"id":"H2","seed":261172,"warmup":3}],
+  "paired_future_seed": 261173,
+  "worlds": {"balanced":[6,6],"demand_a":[8,4],"demand_b":[4,8]},
+  "protocol": {
+    "period_s":10, "report_lag_s":5, "action_lag_s":2, "forecast_s":20,
+    "world_budget":3, "switch_cost_person_s":10, "queue_limit":180, "rule_deadband":10,
+    "actions":{"baseline":[4,4],"assist_a":[6,2],"assist_b":[2,6]},
+    "policies":{"baseline":"maintain","feedback_rule":"rule","rolling_point":"point","rolling_robust":"stratified","rolling_boundary":"boundary"},
+    "rate_offsets":[[-1,1],[0,0],[1,-1]]
+  },
+  "public_sensor":"Two receiver service counters on each policy's own trajectory. Publish observed queue and cumulative admitted at a fixed lag; the model estimates realized receiver arrivals from consecutive samples and admissions.",
+  "score":"Any side peak above 180; sum outstanding request person-seconds over 140s plus 10 person-seconds per switch; report each separately. Equal design weights within history. Both future uncertainty and resource totals fixed across policies.",
+  "budget":"Up to 3 surrogate worlds times 3 actions per update. Native physics charged to evaluation, including the fixed comparator. Full-budget boundary and stratified should produce identical trajectories.",
+  "timing":"First issue at cutoff+5, first execution at cutoff+7. Forecast 20s following execution, fixed at each eligible issue. Initial resource split is balanced."
+}

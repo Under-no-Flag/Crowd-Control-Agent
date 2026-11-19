@@ -16,6 +16,12 @@ try:
             actual={e.tag:e.get('v') for e in xml.find(name+'/Attributes/AttrBookmarkViewpoint/Data')}
             assert actual==c['native_viewpoint'],name
         assert len(p.get_simulation_runs())>0
+        if 'warmup_requests' in manifest.get('effective_protocol',{}):
+            from pathlib import Path
+            native_run=p.get_simulation_run('GuidedVisitReplay')
+            branch=Path(spec['output_dir'])
+            assert native_run.is_connected() and (branch/native_run.get_database_file_name()).resolve()==(branch/'behavior.mmdb').resolve()
+            assert p.get_frame_rate()==manifest['effective_protocol']['native_hz']
         if 'frame_rate' in manifest.get('effective_protocol',{}):
             assert p.get_frame_rate()==manifest['effective_protocol']['frame_rate'],'Replay frame rate mismatch'
         if manifest.get('effective_protocol',{}).get('schema_version')==2:

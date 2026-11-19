@@ -1,0 +1,51 @@
+{
+  "status": "development",
+  "source_project": "artifacts/bund_behavior/bund_behavior.mm",
+  "behavior_config": "config/bund_behavior.json",
+  "camera_config": "config/bund_reference.json",
+  "channels": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "study_channel": 7,
+  "controls": [
+    "two_way"
+  ],
+  "cutoff_s": 221,
+  "history_s": 20,
+  "control_s": 95,
+  "horizon_s": 200,
+  "initial_per_level": 3000,
+  "request_block_s": 95,
+  "world_first_rates_up_down": {
+    "future_balanced": [
+      10,
+      10
+    ],
+    "future_shifted": [
+      12,
+      8
+    ]
+  },
+  "minimum_active_exclusive": 5000,
+  "grid_spacing_m": 1.25,
+  "edge_margin_m": 0.7,
+  "seed": 261118,
+  "threads": 1,
+  "native_hz": 1,
+  "response": "At the start of a requested trip choose the nearest allowed approach; preserve intended receiving-side destination and final Nanjing Road exit. Existing travelers continue.",
+  "outcomes": [
+    "requested_direction_floor_arrivals",
+    "completed_sampled_native_passages",
+    "pending_first_trips",
+    "actual_site_population",
+    "site_exits"
+  ],
+  "warmup_requests": {
+    "duration_s": 220,
+    "per_level_per_s": 5
+  }
+}

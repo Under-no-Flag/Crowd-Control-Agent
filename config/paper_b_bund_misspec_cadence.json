@@ -1,0 +1,10 @@
+{
+  "split":"L3 development factorial transfer",
+  "source_sets":{"source_1":["Hcal"],"source_2":["Hcheck"],"both":["Hcal","Hcheck"]},
+  "observation_modes":["full_count_60s","field_2026-07-10","field_2026-07-11","field_2026-07-12"],
+  "field_config":"config/paper_b_dynamic_history_pairs.json",
+  "gate":"For each source freeze count tolerances from its three clean 20-second means. For the test compare per-camera mean visible counts on exactly the same sampled seconds in candidate and target. Require identical availability masks, at least one common measurement, and all measured residuals within width. Velocity is excluded in all arms. Missing counts remain unavailable. Release cadence is crossed with candidate mechanism, with no refitting.",
+  "reference_family":{"repeat":"Hcal","new_schedule":null},
+  "policy":"Same minimax service regret and material-improvement rule as the prospective parent. No compatible candidate abstains to U0.",
+  "estimands":"Within each history and cadence report passing-source set, direct coverage, realized excess service cost and regret. Compare equal-sized singleton libraries; the target schedule is absent from both in the new-family task. Calendar schedules and candidate worlds do not create extra histories."
+}

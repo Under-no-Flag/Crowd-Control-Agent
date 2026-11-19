@@ -1,0 +1,10 @@
+{
+  "layer": "L1",
+  "candidate_warmup_requests_per_side_s": [2, 3],
+  "common_prior": "same initial occupancy anchor, background geometry, prospective demand and permitted dwell alternatives",
+  "coarse": "retain both historical request rates under the initial occupancy anchor",
+  "filtered": "retain candidate if its causal masked archive matches all published O2 samples exactly",
+  "reference": "public O2 track csv only",
+  "evaluation": "same-world second post-cutoff order realization",
+  "budget_note": "full grid mechanism comparison; charge historical replay and show actual issued queries separately"
+}

@@ -1,0 +1,11 @@
+{
+  "source": "D:/CrowdSTForecast/data/datasets/mysql-20260501-20260801-20261016T031414Z-71d4f4",
+  "days": ["2026-07-10", "2026-07-11", "2026-07-12"],
+  "decision_time": "17:00:00",
+  "history_minutes": 60,
+  "series": {
+    "camera_roi_1": {"table": "event_camera_density", "code": "31010113001321034014", "support": "Camera ROI area_count (people per reported sample)"},
+    "lbs_region_1": {"table": "lbs_population", "code": "200099", "support": "Nanjing Road pedestrian street LBS region data_count (people estimate)"},
+    "lbs_region_2": {"table": "lbs_population", "code": "4151772519864110784", "support": "Bund waterfront LBS region data_count (people estimate)"}
+  }
+}

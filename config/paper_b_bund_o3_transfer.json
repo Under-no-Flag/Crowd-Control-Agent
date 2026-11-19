@@ -1,0 +1,13 @@
+{
+  "split":"prospective_development_service_transfer",
+  "source_history":"Hcal",
+  "evaluation_history":"Hcheck",
+  "blocks":3,
+  "block_s":20,
+  "features":["mean visible track count per second","mean horizontal speed among measured velocities"],
+  "minimum_width":[1.0,0.05],
+  "width":"For each source camera and feature, use the larger of its measurement floor and the two successive 20-second block changes in that source history. Compare terminal block in new history to source terminal block; require every jointly observed feature within width. An unmatched feature mask fails the check. Consistently unmeasured components remain NA.",
+  "methods":["maintain","coarse_one_world","exact_history","joint_history"],
+  "selection":"Minimum whole-system pending-request burden in the source world, ties in declared order. Change from U0 only if source improvement exceeds the registered 200s material band. No compatible source yields abstain and default U0.",
+  "interpretation":"Single candidate replay transfer. Source temporal drift is a development tolerance, not an estimate of inter-event error. The comparison only evaluates service. No safety certification or method ranking."
+}

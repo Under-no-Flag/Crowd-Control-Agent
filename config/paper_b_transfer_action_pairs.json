@@ -1,0 +1,23 @@
+{
+  "split": "development_transfer_unseen_action_outcomes",
+  "source": "artifacts/paper_b_baselines/dev_20261118_v1",
+  "histories": [
+    {"id":"observation_01","rate":3,"seed":261142},
+    {"id":"observation_02","rate":2,"seed":261141},
+    {"id":"observation_03","rate":3,"seed":261141},
+    {"id":"observation_04","rate":2,"seed":261142}
+  ],
+  "evaluation_order_seed": 261161,
+  "priors": {"2":"prior/L1","3":"work/L1"},
+  "worlds": ["short_dwell","long_dwell"],
+  "world_budgets": [1,2,4],
+  "primary_budget": 4,
+  "primary_method": "stratified",
+  "arms": ["coarse","filtered","target_only"],
+  "methods": ["maintain","rule","point","mean","random","stratified","boundary"],
+  "query_unit": "all three paired actions in one candidate world",
+  "rule": "if visible crossings differ by more than 20 percent of their sum, favour the side with more crossings; ties or no crossings use baseline",
+  "point": "minimum maximum absolute standardized historical residual among admitted families, then first registered dwell",
+  "primary": "Equal-history direct coverage and conditional harm; two dwell outcomes equally weighted within history. All executed actions including fallback scored on both queues and material loss. Budget is a maximum. Four histories nest in two shared initialization seeds and one geometry.",
+  "sealed_order": "Publish anonymized O2 for every preregistered validation history, freeze decisions using only public data and archived candidate simulations, then generate new evaluation outcomes. Do not use validation-family answers or new outcomes to update widths."
+}

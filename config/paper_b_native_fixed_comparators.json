@@ -1,0 +1,6 @@
+{
+  "source":"artifacts/paper_b_baselines/native_feedback_20261118_v2",
+  "policies":{"baseline":"maintain","fixed_a":"fixed_a","fixed_b":"fixed_b"},
+  "selection":"Measure every constant allocation on the same prehistory and arrival stream. All actions start at the same first lawful actuation time and incur the same switch charge. A deployable one-update comparator locks the first choice of each online method for the entire horizon.",
+  "diagnostic":"Best fixed allocation per realized world is a hindsight lower bound on fixed-policy service loss, never a deployable baseline. Also report the best feasible fixed allocation when one exists. Full policy outcomes and clock checks retained."
+}

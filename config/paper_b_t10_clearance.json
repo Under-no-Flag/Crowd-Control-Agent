@@ -1,0 +1,10 @@
+{
+  "panel": "artifacts/paper_b_baselines/t10_coverage_20261119_v1",
+  "select": "First two registered evaluation replicates at the lower prehistory total in all three booking strata. Six events, both endpoint futures, all three fixed actions. Select by input accounting only, before any primary outcome is opened.",
+  "replicates": [0, 1],
+  "level": 0,
+  "windows": [100, 140, 200, 240, 320, 420],
+  "endpoint": "Extend the original native duration to 420 seconds after decision. Require every observed per-second field including cutoff and second 140 to equal the signed 140 second reference path. Recompute cumulative uncompleted-request person seconds, any-side queue violation, new post-140 violation and service deltas versus paired baseline. Compute first time the full request ledger is empty at or after the last scheduled arrival, confirm it stays empty; right-censor at 420. Use unchanged absolute service tolerance only as a sensitivity readout.",
+  "floor": "Only lower-total strata can be guaranteed to keep strictly above 5000 for arbitrarily long windows with the exact original people and demand. 6600 minus 320 warm-up requests minus 1200 subsequent internal requests leaves 5080 initial people who never request departure; incoming external people cannot reduce this floor.",
+  "status": "Supplementary time-window test registered after sealing all test recommendations and before opening native evaluation outcomes. No change to original T10 endpoints or evaluation inclusion."
+}

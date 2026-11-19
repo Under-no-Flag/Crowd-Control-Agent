@@ -1,0 +1,17 @@
+{
+  "source":"artifacts/paper_b_baselines/dev_20261118_v1/bund_histories",
+  "gate":"config/paper_b_bund_o3_transfer.json",
+  "histories":[
+    {"id":"c1","split":"calibration","family":"Hcal","seed":261191},
+    {"id":"c2","split":"calibration","family":"Hcheck","seed":261192},
+    {"id":"c3","split":"calibration","family":"Hcal","seed":261193},
+    {"id":"c4","split":"calibration","family":"Hcheck","seed":261194},
+    {"id":"v1","split":"validation","family":"Hcheck","seed":261201},
+    {"id":"v2","split":"validation","family":"Hcal","seed":261202},
+    {"id":"v3","split":"validation","family":"Hcheck","seed":261203},
+    {"id":"v4","split":"validation","family":"Hcal","seed":261204}
+  ],
+  "operation":"Only U0 and only through the issue time. Preserve each source family's sampling layout, generator and applied warmup. Archive exact O3 input before testing.",
+  "fit":"Retain the original per-camera source scales. Fit one common multiplier, max(1, maximum joint standardized residual on matched-family calibration histories). Unmatched feature masks still reject. Freeze before validating. Return both sources, one source or no sources without tie breaking.",
+  "endpoints":"For each validation history compare identity hash, old temporal tolerances and newly calibrated tolerances. Report inclusion of true family, inclusion of other family, singleton, empty and both. Four calibration and four validation seeds on two source families are not independent field events."
+}

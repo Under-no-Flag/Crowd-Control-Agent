@@ -1,0 +1,13 @@
+{
+  "split": "development operating-point transfer",
+  "parent_registration": "config/paper_b_transfer_action_pairs.json",
+  "nominal_target": 0.6666666666666666,
+  "target_rationale": "Four of six independent-from-check calibration packets. Selected for calibration-grid resolution; not a formal T10 target.",
+  "budgets": [1,2,4],
+  "arm": "filtered",
+  "calibration_seeds": [261131,261132,261133],
+  "quality_score": "Minimum across candidate centres of maximum absolute feature residual divided by frozen coordinatewise width. Smaller indicates a closer public replay match.",
+  "gate": "For each method and budget select the smallest calibration score threshold reaching four direct packets. Preserve original abstention, include threshold ties. If unreachable, keep all natural recommendations and report target unavailable.",
+  "curve": "Always-abstain, every unique public calibration score, and natural coverage. Fit and score in separate processes, with calibration and operating decisions sealed before reading action outcomes.",
+  "reported_loss": "Realized two-sided violation, harm including material service loss, executed mean paired delta-J versus U0; equal nested weights. Show paired checks by initialization seed. No formal interval from two seed clusters."
+}

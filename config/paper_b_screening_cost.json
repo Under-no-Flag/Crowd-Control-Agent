@@ -1,0 +1,8 @@
+{
+  "scope": "Retrospective L1 study A, four published histories in two seed clusters, prior outcomes already known to investigators. Validate the cost implication separately from performance on new events.",
+  "arms": ["coarse", "filtered", "filtered_cold_fit"],
+  "common_native_seconds": [663, 1326, 1490, 1982, 2652],
+  "basis": "One action branch costs 221 simulated seconds including the 81 s shared initialization. A world evaluation buys all three paired actions. Reproduce two centre histories at 82 seconds each, checking identical public extraction and the actual final simulation time. For a previously unfitted filter add its six development calibration histories once per task as a cold-start sensitivity. Same complete-counterfactual scoring table and same stratified decision rule for all arms.",
+  "timing": "Native seconds set the common computational allowance. Serial sums of measured native process elapsed time exclude evaluator work. Centre construction plus public feature extraction wall time are recorded separately. No GPU, deployment-latency or parallel throughput claim.",
+  "endpoints": "Direct recommendation count, conditional harm (undefined without recommendations), executed service difference including default and attained compute per submitted history. Fixed original queue and service endpoints."
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "L1 development transfer check; predecision observations only",
+  "reference_warmup_rates": [2, 3],
+  "calibration_seeds": [261131, 261132, 261133],
+  "validation_seeds": [261141, 261142],
+  "features": ["mean visible occupancy", "visible crossings toward positive z", "visible crossings toward negative z"],
+  "tolerance": "componentwise largest matched-family calibration residual, with a one-person minimum",
+  "candidate_centres": "two fixed native development replays using seed 261119",
+  "interpretation": "stochastic realizations on one geometry; no deployment confidence guarantee; do not retune using validation"
+}

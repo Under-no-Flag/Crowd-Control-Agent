@@ -28,7 +28,7 @@ def execute(exp, branch, root):
     project = mm.Project.open(str(root/cfg["source_project"]))
     for journey in list(project.get_journeys()):
         project.remove_and_delete_object(journey.get_name())
-    cutoff, horizon = cfg["cutoff_s"], cfg["horizon_s"]
+    cutoff, horizon = cfg["cutoff_s"], 0 if cfg.get("history_only") else cfg["horizon_s"]
     project.set_working_directory(str(branch))
     project.set_start_time_in_seconds(0)
     project.set_duration_in_seconds(cutoff+horizon)
@@ -84,6 +84,9 @@ def execute(exp, branch, root):
     full_hash = hashlib.sha256()
     nmin = len(agents)
     forbidden = []
+    dwell = cfg.get("remaining_dwell_at_cutoff_s", {}).get(spec["world"],0)
+    waiting_for_dwell = collections.defaultdict(list)
+    deferred_requests = 0
     with (branch/"trajectories.csv").open("w", newline="") as hist, (branch/"frames.csv").open("w", newline="") as series:
         hw, sw = csv.writer(hist), csv.writer(series)
         hw.writerow(["time_s","agent_id","x_m","y_m","z_m"])
@@ -103,10 +106,15 @@ def execute(exp, branch, root):
                     up = getattr(mm.ConnectionObjectDirection, build["direction_map"][edge]["up"])
                     a, b = mm.ConnectionObjectDirection.BOX_TO_BALL, mm.ConnectionObjectDirection.BALL_TO_BOX
                     sim.close_gate(gate_ids[edge], up if blocked == "up" else (b if up == a else a))
-            if 0 <= offset < 2*cfg["request_block_s"]:
+            warm = cfg.get("warmup_requests", {})
+            rates = None
+            if 1 <= t <= warm.get("duration_s", 0):
+                rates = [warm["per_level_per_s"]] * 2
+            elif 0 <= offset < 2*cfg["request_block_s"]:
                 rates = cfg["world_first_rates_up_down"][spec["world"]]
                 if offset >= cfg["request_block_s"]:
                     rates = list(reversed(rates))
+            if rates is not None:
                 for side, count in enumerate(rates):
                     for index in range(next_request[side], next_request[side]+count):
                         _, _, ranked, final = seeds[index]
@@ -125,15 +133,19 @@ def execute(exp, branch, root):
                         route.append(layout["anchors"][final])
                         person = agents[index]
                         aid = person.get_id()
-                        person.clear_tasks()
-                        person.add_task_as_active(mm.SeekPortalTask(ports[route[0]], True))
-                        for name in route[1:]:
-                            person.add_task_as_last(mm.SeekPortalTask(ports[name], True))
-                        person.add_task_as_last(mm.ExitTask())
+                        ready_at = max(t,cutoff+dwell) if offset>=0 else t
+                        waiting_for_dwell[ready_at].append((person,route))
+                        deferred_requests += int(ready_at>t)
                         origin_side[aid] = side
                         pending.add(aid)
                     next_request[side] += count
                     demand[side] += count
+            for person,route in waiting_for_dwell.pop(t,[]):
+                person.clear_tasks()
+                person.add_task_as_active(mm.SeekPortalTask(ports[route[0]], True))
+                for name in route[1:]:
+                    person.add_task_as_last(mm.SeekPortalTask(ports[name], True))
+                person.add_task_as_last(mm.ExitTask())
             step = sim.step()
             sec = int(round(sim.get_clock().get_current_second()))
             if sec == 1:
@@ -155,7 +167,7 @@ def execute(exp, branch, root):
                 floor = floor_names.get(str(person.get_current_floor_id()), "")
                 per_floor[floor] += 1
                 if sec <= cutoff:
-                    if floor != seeds[aid_to_index[aid]][0]:
+                    if (not warm or sec == 1) and floor != seeds[aid_to_index[aid]][0]:
                         wrong_floor.add(aid)
                     if sec >= cutoff-cfg["history_s"]-1:
                         pos, vel = person.get_position(), person.get_velocity()
@@ -188,7 +200,7 @@ def execute(exp, branch, root):
                             pending.remove(aid)
                             finished.add(aid)
                 previous_floor[aid] = floor
-            if sec >= cutoff:
+            if sec >= cutoff or (warm and sec >= cutoff-cfg["history_s"]):
                 nmin = min(nmin, len(live))
                 if nmin <= cfg["minimum_active_exclusive"]:
                     raise ValueError("Insufficient measured population")
@@ -196,7 +208,9 @@ def execute(exp, branch, root):
                              *rerouted,departures,len(pending)])
             if sec % 60 == 0:
                 write(branch/"progress.json",dict(second=sec, active=len(live), arrivals=first_arrived))
-    if wrong_floor or forbidden or demand != [width,width] or min(first_arrived) == 0:
+    expected_requests = (cfg["warmup_requests"]["duration_s"]*cfg["warmup_requests"]["per_level_per_s"]
+                         if cfg.get("history_only") else width)
+    if waiting_for_dwell or wrong_floor or forbidden or demand != [expected_requests]*2 or min(first_arrived) == 0:
         raise ValueError("Check initial floors, gate violations, demand and transfers: "+repr(
             (len(wrong_floor), forbidden[:3], demand, first_arrived)))
     del sim
@@ -208,6 +222,7 @@ def execute(exp, branch, root):
         return [[phase,ch,directions[side],n] for (phase,ch,side),n in sorted(counter.items())]
     return dict(success=True, native_done=True, final_second=sec, minimum_active=nmin, exits=departures,
                 requests=demand, first_level_arrivals=first_arrived, rerouted=rerouted, unresolved=len(pending),
+                deferred_requests=deferred_requests,
                 history_sha256=full_hash.hexdigest(), observed_gate_violations=len(forbidden),
                 physical_entries=counts(entries), complete_sampled_passages=counts(traversals), issues=issues)
 

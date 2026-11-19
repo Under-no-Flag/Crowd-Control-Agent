@@ -1,0 +1,9 @@
+{
+  "panel": "artifacts/paper_b_baselines/multi_history_20261119_v1",
+  "micro_repeats": ["P01","P02","P03","P04","P05","P06"],
+  "repeat_orders": [261401,261402,261403,261404,261405,261406],
+  "design": "First six registered events, all three booking envelopes at both mean warmup levels. Retain every selected event. Keep predecision state and observed packet unchanged. Within each future rerun all actions, altering only the paired postcutoff request-order seed. Prospective supplementary replication sealed after main predictions and before opening aggregate outcomes.",
+  "precision": "Use at most one paired risk contribution per history, average the two futures within each seed. For the first six histories estimate within-H order sensitivity from both matched seeds. Estimate between-H variation of the paired ratio influence on all 12 first-seed histories. Show approximate independent-history requirements for 95% half widths 0.05, 0.10, 0.15 conditional on design mix and attained coverage; no estimate when zero denominator or zero estimated variance. Quantify disagreement sparsity and explain why a zero empirical interval is insufficient.",
+  "comparators":["stratified","live_first"],
+  "scope":"Design precision diagnostics only. Do not change target, decisions, eligibility or budgets using repeat outcomes."
+}

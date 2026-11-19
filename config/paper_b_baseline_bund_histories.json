@@ -1,0 +1,11 @@
+{
+  "scope": "predecision-only development of the public observation interface; no access to formal outcomes",
+  "history_s": 60,
+  "controls": ["two_way"],
+  "histories": [
+    {"id": "Hcal", "seed": 261151, "warmup_s": 200, "per_level_per_s": 5, "block_s": 100},
+    {"id": "Hcheck", "seed": 261152, "warmup_s": 200, "per_level_per_s": 4, "block_s": 110}
+  ],
+  "screen": "verify lawful cutoff, actual bidirectional flow, native minimum population, nonempty public O3 and moving observations. Record every attempted history.",
+  "field_observations": false
+}

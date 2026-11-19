@@ -1,0 +1,12 @@
+{
+  "panel":"artifacts/paper_b_baselines/l3_dwell_action_cross_20261119_v1",
+  "histories":"config/paper_b_l3_o3_recalibration.json",
+  "dwell_protocol":"config/paper_b_baseline_t07_dwell.json",
+  "work":"artifacts/paper_b_baselines/bund_controls_20261118_v2",
+  "horizon":200,
+  "material":2000,
+  "switch_cost":10,
+  "design":"Use all six seeds from the previous observation-only holdout. The public histories and their admission results are known, all 36 future branches are new. Hold a balanced demand schedule, visitor locations, requests, seed and control duration fixed within history. Cross the two previously registered remaining-dwell states with all three previously registered fixed actions. Potential requests are counted at their original issue. The latest delayed start is before ordinary service resumes, so request-time route choice and departure take place under the same command.",
+  "primary":"For each non-default action within each history calculate the change in its service effect relative to ordinary operation when initial remaining dwell changes from 0 to 30 s. Use the same 200s loss of pending first-transfer person-seconds, plus ten person-seconds for each command change. Report the count crossing the predeclared harmful-service threshold (+2000), material benefit threshold (-2000) and magnitude of interaction. Keep all pairs and aggregate the two assigned directions with equal weights inside each of the six histories. Report the per-history paired differences rather than treating all actions and worlds as independent.",
+  "secondary":"Separately score fixed working-library service recommendations using the old and independently calibrated O3 gate, nearest work history and default. In every admitted source a candidate must have net loss versus current practice <=2000. Choose minimax service regret among common eligible actions; change from ordinary operation only when every retained source predicts benefit greater than 2000. Empty input abstains to ordinary operation. Separately compare truth-side permission on every candidate, information gain from knowing dwell, and remaining uncompleted requests. This experiment assesses bounded whole-system service with no additional site safety label or site tuning."
+}

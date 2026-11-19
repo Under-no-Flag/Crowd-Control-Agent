@@ -1,0 +1,17 @@
+{
+  "layer": "L0",
+  "split": "development_interface",
+  "steps": 12,
+  "forecast_steps": 3,
+  "sensor_lag_steps": 1,
+  "action_delay_steps": 1,
+  "switch_charge": 2,
+  "queue_limit": 5,
+  "actions": {"balanced": [3,3], "assist_a": [4,2], "assist_b": [2,4]},
+  "initial_queue": [1,1],
+  "work_patterns": {"neutral":[[3,3]], "a":[[4,2]], "b":[[2,4]], "ab":[[4,2],[2,4]], "ba":[[2,4],[4,2]]},
+  "score_patterns": {"neutral":[[3,3]], "a":[[4,2]], "b":[[2,4]], "ab":[[4,2],[2,4]], "ba":[[2,4],[4,2]], "outside_support":[[3,2],[3,4],[2,3]]},
+  "world_budget_per_decision": 5,
+  "empty_pool_default": "balanced",
+  "decision_timing": "one-tick-lagged queues and prior executed controls; current pending control known; new decision applies next tick"
+}

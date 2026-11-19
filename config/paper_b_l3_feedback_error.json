@@ -1,0 +1,7 @@
+{
+  "base": "config/paper_b_l3_shared_service.json",
+  "radius_people": [0, 1, 5],
+  "replicates": [901,902,903,904,905,906,907,908],
+  "design": "On each observed terminal camera count in both feedback clips, add an integer drawn uniformly from minus radius to plus radius and truncate at zero. Preserve the support mask even if an observed count rounds to zero. Use shared errors across policies and assigned starts within each event, issue, camera, level and replicate. Do not alter the predecision O3 history. These are synthetic counting errors, not field calibration.",
+  "primary": "Evaluate the frozen trend feedback rule and its original timing held fixed at the first issue. Feedback occurs before either time of return. For each event average the two assigned starts within replicate, then the replicate outcomes within event; retain four independent histories. No change to choice, threshold or costs. Zero noise must reproduce every sealed original trend decision."
+}

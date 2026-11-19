@@ -1,0 +1,16 @@
+{
+  "source_config": "config/paper_b_scene_bank_field.json",
+  "days": ["2026-05-02", "2026-05-05", "2026-05-16", "2026-05-19", "2026-06-02", "2026-06-06", "2026-06-16", "2026-06-20", "2026-07-04", "2026-07-07", "2026-07-18", "2026-07-21"],
+  "inclusion": "First and third Tuesday and Saturday in May, June and July. All selected dates, issues and supports retained. Disjoint from the three pilot dates. No outcome-based replacement.",
+  "issue_hours": [11,14,17,20],
+  "history_minutes": 60,
+  "horizons_minutes": [5,15,30,60],
+  "primary_horizon_minutes": 15,
+  "target_window_minutes": 5,
+  "trend_block_minutes": 20,
+  "policies": ["persistence","two_block_trend"],
+  "trend": "Median count and median reference time in each of the last two disjoint 20-minute blocks ending at issue. Extrapolate line through those centres to forecast horizon. Lower bound zero. No estimate if either block empty.",
+  "primary": "Paired absolute error in reported people on each fixed measurement support, averaged over jointly available issues within calendar date then equally over dates. Negative trend-minus-persistence favours trend. Complete-case sample sizes and all denominators recorded.",
+  "truth": "Latest reference time in the disjoint horizon-specific right-closed 5 minute bin. Choose earliest proxy availability at duplicate reference times, median simultaneous reports at tied availability. Missing stays NA.",
+  "scope": "Reported camera ROI or individual LBS region only. Retrospective external measurement forecast baseline. No observed policy labels, actual-throughput ground truth or identifiable field policy effect."
+}

@@ -1,0 +1,8 @@
+{
+  "source": "artifacts/paper_b_baselines/bund_controls_20261118_v2",
+  "histories": ["Hcal","Hcheck"],
+  "observed_offsets_s": [0,60,120],
+  "history_s": 3,
+  "publish_lag_s": 5,
+  "scope": "Post-action feedback publishing contract on three existing policy trajectories, including the unchanged comparator. Render the same cameras and static occlusion from each branch's own archived positions. No dynamic action switching in this experiment."
+}

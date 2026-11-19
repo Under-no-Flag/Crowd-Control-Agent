@@ -1,0 +1,12 @@
+{
+  "split": "development_fixed_balanced_demand",
+  "archive": "artifacts/paper_b_baselines/dev_20261118_v1/bund_histories",
+  "histories": ["Hcal","Hcheck"],
+  "controls": ["two_way","up_only","down_only"],
+  "reference_first_rates": [10,10],
+  "horizon_s": 200,
+  "secondary_windows_s": [60,140],
+  "material_service_difference_person_s": 2000,
+  "interpretation": "Design band of ten pending requests on average over 200 seconds. Report whole-system paired service changes. No site safety rating. All histories and fixed alternatives included.",
+  "reused": "Previously validated two-way reference. Identical prehistory, source model, initial population and intended requests required."
+}

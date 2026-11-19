@@ -1,0 +1,9 @@
+{
+  "parent": "artifacts/paper_b_baselines/l3_dwell_action_cross_20261119_v1",
+  "output": "artifacts/paper_b_baselines/l3_blind_and_delivery_20261119_v1",
+  "seeds": ["19121201", "19121301", "19121401"],
+  "shifted_people": 40,
+  "response_delay_s": 20,
+  "receiving_wait_s": 25,
+  "scope": "One history from each previously frozen family, by smallest registered seed. Each twin changes one factor and reruns all three fixed actions. Blind placement relocates 40 not-yet-requesting visitors on the same level between disjoint positions outside all camera frusta, keeping identifiers, destinations and demand times. Independently project the entire history and require exact public equality for the primary blind interpretation; report every rejection. The response variant delays execution only for newly rerouted trips after cutoff. The receiving variant adds a timed wait task after reaching the target-side landing, with 200-second service and departures tracked separately. These are synthetic interventions on latent assumptions, not field estimates or capacity standards."
+}

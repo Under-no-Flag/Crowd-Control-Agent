@@ -63,7 +63,20 @@ def prepare(exp, cfg_path):
     fields = set(("status source_project behavior_config camera_config channels study_channel controls cutoff_s "
                   "history_s control_s horizon_s initial_per_level request_block_s world_first_rates_up_down "
                   "minimum_active_exclusive grid_spacing_m edge_margin_m seed threads native_hz response outcomes").split())
-    if set(cfg) != fields or cfg["status"] != "development" or cfg["channels"] != [4,5,6,7,8]:
+    dynamic = "warmup_requests" in cfg
+    possible_fields = fields | ({"warmup_requests"} if dynamic else set())
+    if "history_only" in cfg:
+        if cfg["history_only"] is not True or not dynamic or cfg["controls"]!=["two_way"] or len(cfg["world_first_rates_up_down"])!=1:
+            raise ValueError("History-only calibration needs one unchanged dynamic reference")
+        possible_fields.add("history_only")
+    if "remaining_dwell_at_cutoff_s" in cfg:
+        possible_fields.add("remaining_dwell_at_cutoff_s")
+        dwell = cfg["remaining_dwell_at_cutoff_s"]
+        if (not dynamic or cfg["controls"] != ["two_way"] or
+                set(dwell) != set(cfg["world_first_rates_up_down"]) or
+                any(type(v) != int or not 0 <= v < cfg["horizon_s"] for v in dwell.values())):
+            raise ValueError("Fixed-policy dwell experiment needs one registered latent duration per world")
+    if set(cfg) != possible_fields or cfg["status"] != "development" or cfg["channels"] != [4,5,6,7,8]:
         raise ValueError("Unsupported protocol fields, status or channel set")
     for key in ("cutoff_s","history_s","control_s","horizon_s","initial_per_level","request_block_s",
                 "minimum_active_exclusive","threads","seed","native_hz"):
@@ -74,12 +87,17 @@ def prepare(exp, cfg_path):
         raise ValueError("Invalid sampling geometry or initial population")
     if cfg["native_hz"] != 1 or not 0 < cfg["control_s"] < cfg["horizon_s"]:
         raise ValueError("Unsupported timing")
+    warm = cfg.get("warmup_requests", {"duration_s": 0, "per_level_per_s": 0})
+    if dynamic and (set(warm) != {"duration_s","per_level_per_s"} or
+                    any(type(v) != int or v <= 0 for v in warm.values()) or warm["duration_s"] >= cfg["cutoff_s"]):
+        raise ValueError("Warmup must be shared, after birth and before the decision")
+    reserved = warm["duration_s"] * warm["per_level_per_s"]
     for rates in cfg["world_first_rates_up_down"].values():
-        if len(rates)!=2 or any(type(n)!=int or n<=0 for n in rates) or sum(rates)*cfg["request_block_s"] != cfg["initial_per_level"]:
+        if len(rates)!=2 or any(type(n)!=int or n<=0 for n in rates) or reserved+sum(rates)*cfg["request_block_s"] != cfg["initial_per_level"]:
             raise ValueError("Release schedule must include every initial visitor")
     if 2*cfg["request_block_s"] > cfg["horizon_s"] or cfg["history_s"]+1 >= cfg["cutoff_s"]:
         raise ValueError("Incomplete request/history windows")
-    if cfg["controls"] != ["two_way", "up_only", "down_only"] or cfg["study_channel"] not in cfg["channels"]:
+    if cfg["controls"] not in ([["two_way"], ["two_way", "up_only", "down_only"]] if dynamic else [["two_way", "up_only", "down_only"]]) or cfg["study_channel"] not in cfg["channels"]:
         raise ValueError("Unsupported guidance matrix")
     exp.mkdir(parents=True, exist_ok=False)
     layout_file = derive(ROOT, exp, {"base_behavior_config": cfg["behavior_config"]})

@@ -30,9 +30,13 @@ def validate(cfg):
                     "admission_capacity_per_s queue_limit_per_direction_people receiver_strip_depth_m "
                     "receiver_cell_width_m observation primary secondary").split())
     optional = {"service_location", "queue_feedback_measure", "transferable_slots_per_s",
-                "extra_service_interval_by_world"}
+                "extra_service_interval_by_world","layout","history_requests_per_side_s","remaining_dwell_s",
+                "postcutoff_order_seed","delayed_feedback","history_rates_per_side"}
     if required-cfg.keys() or cfg.keys()-required-optional:
         raise ValueError("Missing or unrecognized service experiment configuration fields")
+    if "delayed_feedback" in cfg:
+        from paper_b_queue_feedback import validate_feedback
+        validate_feedback(cfg["delayed_feedback"],cfg)
     if cfg["frame_rate"] != 1 or cfg["history_start_s"] != 1 or cfg["cutoff_s"] < 2:
         raise ValueError("This runner records 1 Hz history beginning at second 1")
     n = cfg["grid_columns"]*cfg["grid_rows"]
@@ -48,7 +52,23 @@ def validate(cfg):
     for pair in list(demand.values())+list(supply.values()):
         if len(pair) != 2 or any(type(n) != int or n < 0 for n in pair):
             raise ValueError("Each pair must contain two nonnegative integer counts per second")
-    if any(sum(v)*cfg["internal_request_window_s"] > n for v in demand.values()):
+    warm = cfg.get("history_requests_per_side_s", 0)
+    if type(warm) != int or warm < 0 or cfg.get("layout", "rectangle") not in ("rectangle","buffer_corridor_receivers"):
+        raise ValueError("Invalid dynamic history or layout")
+    history_requests = 2*warm*(cfg["cutoff_s"]-1)
+    if "history_rates_per_side" in cfg:
+        rates = cfg["history_rates_per_side"]
+        if (warm or not isinstance(rates, list) or len(rates) != cfg["cutoff_s"]-1
+                or any(type(rate) != int or rate < 0 for rate in rates)):
+            raise ValueError("A history profile requires one nonnegative count per side per second and no scalar warmup")
+        history_requests = 2*sum(rates)
+    if "postcutoff_order_seed" in cfg and type(cfg["postcutoff_order_seed"]) != int:
+        raise ValueError("postcutoff_order_seed must be an integer")
+    delays = cfg.get("remaining_dwell_s", {})
+    if delays and (set(delays) != set(demand) or any(type(d) != int or d < 0 or
+                  d+cfg["internal_request_window_s"] > cfg["evaluation_s"] for d in delays.values())):
+        raise ValueError("Residual dwell must be specified for every world and fit the evaluation")
+    if any(history_requests+sum(v)*cfg["internal_request_window_s"] > n for v in demand.values()):
         raise ValueError("Scheduled initial requests exceed initial visitors")
     intervals = cfg.get("extra_service_interval_by_world", {})
     if intervals and (set(intervals) != set(demand) or any(type(v) != int or v < 1 for v in intervals.values())):
@@ -85,13 +105,14 @@ def branch(exp, cfg, scenario):
         frames = [{key: int(value) for key, value in row.items()} for row in csv.DictReader(stream)]
     times = list(range(cfg["cutoff_s"], cfg["cutoff_s"]+cfg["evaluation_s"]+1))
     assert [r["second"] for r in frames] == times
-    assert frames[0]["active"] == cfg["grid_columns"]*cfg["grid_rows"]
+    assert frames[0]["active"]+frames[0]["completed_a"]+frames[0]["completed_b"] == cfg["grid_columns"]*cfg["grid_rows"]
     assert min(r["active"] for r in frames) == result["min_active"] > cfg["minimum_active_exclusive"]
     peaks = [max(r["q_a"], r["q_b"]) for r in frames]
     limit = cfg["queue_limit_per_direction_people"]
     last = frames[-1]
     assert last["requests_a"]+last["requests_b"] == (
-        cfg["internal_request_window_s"]*sum(cfg["world_requests_per_s"][world])
+        2*sum(cfg.get("history_rates_per_side", [cfg.get("history_requests_per_side_s",0)]*(cfg["cutoff_s"]-1)))
+        + cfg["internal_request_window_s"]*sum(cfg["world_requests_per_s"][world])
         + 2*cfg["external_people_per_direction_per_s"]*cfg["external_arrival_window_s"])
     extra = {}
     if cfg.get("service_location") == "receiver":
@@ -118,7 +139,10 @@ def main():
     exp = args.experiment.resolve()
     exp.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(args.config, exp/"effective_config.json")
-    for path in [Path(__file__), ROOT/"scripts/paper_b_service_allocation_sdk.py"]:
+    sources=[Path(__file__), ROOT/"scripts/paper_b_service_allocation_sdk.py"]
+    if "delayed_feedback" in cfg:
+        sources.extend(ROOT/"scripts"/name for name in ("paper_b_queue_feedback.py","paper_b_baseline_decisions.py"))
+    for path in sources:
         shutil.copyfile(path, exp/path.name)
     if json.loads((exp/"effective_config.json").read_text()) != cfg:
         raise RuntimeError("Configuration changed during freeze")

@@ -1,0 +1,10 @@
+{
+  "source":"artifacts/paper_b_baselines/bund_controls_20261118_v2",
+  "feedback":"artifacts/paper_b_baselines/bund_feedback_windows_20261118_v2",
+  "observed_offset_s":60,
+  "action_wait_s":2,
+  "histories":["Hcal","Hcheck"],
+  "modes":["continue","scheduled_restore","observed_restore"],
+  "rule":"Use the last two 20-second predecision blocks to predict the direction of change in each camera-local count. At the new receipt compare the latest observed camera count with the first post-issue packet for the same trajectory. If strictly more than half of jointly supported cameras disagree with their predecision direction of change, restore U0 after the execution lag. With no common channels restore U0. Ties continue. No future observations or action results enter the rule.",
+  "outcomes":"Prespecified whole-system service loss at 200s, switch count, plus loss including ten person-seconds per change of control. The alternatives differ only in when existing directional guidance returns to U0. One decision opportunity per trajectory; no optimized site rule."
+}

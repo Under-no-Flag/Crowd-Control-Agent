@@ -1,0 +1,17 @@
+{
+  "split": "development",
+  "scene_bank": "artifacts/paper_b_scene_bank/v1",
+  "layers": ["L1", "L2"],
+  "controls": {"baseline": [4, 4], "allocate_a": [6, 2], "allocate_b": [2, 6]},
+  "allocation_order_seeds": {"work": null, "evaluation": 261120},
+  "decision_window_s": 140,
+  "max_queue_per_side_people": 180,
+  "service_loss": "right endpoint sum of uncompleted requests over the decision window, person seconds",
+  "material_loss_person_s": 1400,
+  "material_loss_rationale": "Development sensitivity threshold: 10 additional pending requests on average over 140 s. Also report violations and raw paired loss separately.",
+  "world_weights": "equal per world within each history, design weights",
+  "default_action": "baseline",
+  "action_order": ["baseline", "allocate_a", "allocate_b"],
+  "forecast": "fixed list of development demand or dwell alternatives supplied by the experimental design; history validated by replay",
+  "formal_tasks": 0
+}

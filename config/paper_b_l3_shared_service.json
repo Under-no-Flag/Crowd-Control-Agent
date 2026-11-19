@@ -1,0 +1,21 @@
+{
+  "panel": "artifacts/paper_b_baselines/l3_shared_service_20261119_v1",
+  "native": "artifacts/paper_b_baselines/l3_shared_service_20261119_v1/native",
+  "template": "artifacts/paper_b_baselines/bund_prospective_20261118_v1",
+  "work": "artifacts/paper_b_baselines/bund_restore_update_20261118_v1",
+  "work_histories": ["Hcal","Hcheck"],
+  "work_public": "artifacts/paper_b_baselines/bund_feedback_windows_20261118_v2",
+  "work_initial": "artifacts/paper_b_baselines/dev_20261118_v1/bund_histories",
+  "histories": [
+    {"id":"S01","template":"repeat","seed":19120301},
+    {"id":"S02","template":"new_schedule","seed":19120302},
+    {"id":"S03","template":"repeat","seed":19120303},
+    {"id":"S04","template":"new_schedule","seed":19120304}
+  ],
+  "offset_s": 60, "publication_s": 5, "execution_s": 2, "clip_s": 3, "score_s": 200,
+  "material_person_s": 2000, "switch_person_s": 10, "budgets": [1,2,4],
+  "observation_gate": "config/paper_b_bund_o3_transfer.json",
+  "design": "Four new independent seeds equally distributed between the two established balanced service schedules. Include all four. Each history has two nested, assigned initial guidance conditions. Operators choose the time to return to ordinary service, either at the registered early time or the original time. Both choices have exactly two changes of mode. A separate ordinary-service comparator has zero changes. Decisions on the assigned conditions do not select a direction. One held-out native future per history. No field threshold or field safety endpoint.",
+  "primary": "Event-paired rolling minus fixed pending person-seconds plus switching cost, first equal weight over assigned starts then equal weight over histories. Each rolling policy sees its own start-prefix response. Compare each with its own original decision frozen. Independently score all alternatives and report interval censoring at the scoring horizon. Separate operating points by budget.",
+  "rules": "Before outcomes, freeze an ordinary timing default, a trend-disagreement rule, nearest-history and two minimax-regret rules. The frozen trend rule has no feedback and keeps the original timing. Rolling trend uses the existing disagreement rule. Model rules use the existing initial O3 gate and work-only replay outcomes for both return times. On feedback require compatible local count changes, measured against the fixed one-person counting floor and magnitude of that development history's own change. Missing masks must agree. Point uses nearest residual ignoring eligibility. Standard and boundary order only differ in which eligible history is queried first, with one shared initial query, full enumeration required for certification. Work queries are per duration per history. Unresolved or no support keeps original timing. For all model rules, early return requires a service improvement beyond the registered material band in every retained history. Also report service changes without thresholding. No future outcomes or evaluator paths passed to decision rules."
+}

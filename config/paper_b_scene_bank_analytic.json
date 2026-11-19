@@ -1,0 +1,5 @@
+{
+  "loads": [2, 4, 7],
+  "controls": {"balanced": [3, 3], "assist_a": [4, 2], "assist_b": [2, 4]},
+  "expected": {"2": "common", "4": "conditional", "7": "all_infeasible"}
+}

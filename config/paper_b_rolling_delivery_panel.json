@@ -1,0 +1,21 @@
+{
+  "scope": "Prospective T11 anonymous receiver-service experiment, with paired implementation uncertainty and new synthetic decision histories.",
+  "base_protocol": "config/paper_b_delayed_native_feedback.json",
+  "database_root": "E:/PHDResearch/Crowd-Control-Agent/paper_b_baselines",
+  "events": [
+    {"id":"F01","seed":261711,"order":261741,"profile":[0,1,1,2,2,3,3,4],"demand":[6,6],"delay":8},
+    {"id":"F02","seed":261712,"order":261742,"profile":[1,2,2,3,3,4,4,5],"demand":[8,4],"delay":18},
+    {"id":"F03","seed":261713,"order":261743,"profile":[0,1,1,2,2,3,3,4],"demand":[4,8],"delay":18},
+    {"id":"F04","seed":261714,"order":261744,"profile":[1,2,2,3,3,4,4,5],"demand":[6,6],"delay":18},
+    {"id":"F05","seed":261715,"order":261745,"profile":[0,1,1,2,2,3,3,4],"demand":[8,4],"delay":8},
+    {"id":"F06","seed":261716,"order":261746,"profile":[1,2,2,3,3,4,4,5],"demand":[4,8],"delay":8}
+  ],
+  "delivery": {"full":1,"alternating":2},
+  "methods": ["rule","point","cell_stratified","cell_boundary","stratified"],
+  "action_budget": 8,
+  "material_loss_person_s": 1400,
+  "design": "Independently permute each event's eight pre-cutoff blocks using its event seed. Hold demand, delay, order and initialization fixed across both fulfillment worlds and all policies. Keep every event. No field dates or interventions.",
+  "information": "At each 10-second issue use only own available receiver queue and cumulative admissions with a 5-second reporting lag and the known commanded actions. Controllers assume full delivery. The evaluator keeps actual fulfillment cadence, future arrivals and native branch outcomes private.",
+  "contrast": "For each method compare updating every eligible issue with fixing its first decision on exactly the same initial feedback, lag, action set and resource total. Charge 10 person-seconds per change in commanded action including the first from baseline, and no command charge for uncommanded loss of fulfillment. Fallback is balanced. Also compare the two cell schedulers at the same 8-of-9 cap. Full three-world stratified and a never-switch policy are diagnostics.",
+  "endpoints": "First report paired (rolling minus once) any-side queue violation and total service burden plus switch cost, equal weight across the two worlds within each event and across the six events. Report each delivery world separately, fraction harmful relative to baseline (any limit violation or net loss >1400 person-seconds), switch counts, positive/negative/tied event differences, actual query cost, action and sensor divergence. Repeated issues and paired worlds do not increase independent event count. No formal T10 endpoint or population prevalence."
+}
