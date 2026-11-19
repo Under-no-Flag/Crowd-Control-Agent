@@ -164,7 +164,7 @@
     <text x="1020" y="312" class="body">• <tspan class="body-b">疏散与步速：</tspan>前方剩余容量与下游疏散能力 <tspan class="math"><tspan class="mi">b</tspan></tspan>、冻结标定 <tspan class="math"><tspan class="mi">θ̄</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan></tspan></text>
     <text x="1020" y="334" class="body">• <tspan class="body-b">管控指令映射：</tspan>现状 <tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> 与候选 <tspan class="math"><tspan class="mi">u</tspan></tspan>（通道点位、放行率 <tspan class="math"><tspan class="mi">c</tspan></tspan>、时长 <tspan class="math"><tspan class="mi">T</tspan></tspan>）</text>
     <text x="1020" y="356" class="body">• <tspan class="body-b">行人响应参数：</tspan>现场引导服从率与邻接通道改道比例 <tspan class="math"><tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">resp</tspan></tspan></text>
-    <text x="1020" y="380" class="sub">A 主实验固定 u₀ 与 B̂₀；B/C 将未知来流与服从率纳入相容情景</text>
+    <text x="1020" y="380" class="sub">A 主实验固定 <tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> 与 <tspan class="math"><tspan class="mi">B̂</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan>；B/C 将未知来流与服从率纳入相容情景</text>
   </g>
 
   <!-- 左侧隔离真值单向走廊（从数据源 2.1 直达底层隔离评价库 5.1，零交叉） -->
@@ -229,7 +229,7 @@
     <rect x="168" y="602" width="360" height="152" rx="4" fill="#F3FAF6" stroke="#75B390" stroke-width="1.2"/>
     <text x="182" y="624" class="box-hdr" fill="#286B45">面向现场指挥的结构化交付 (Output)</text>
     <line x1="182" y1="632" x2="514" y2="632" stroke="#C5E3D1"/>
-    <text x="182" y="653" class="body">• <tspan class="body-b">A 预警输出：</tspan>负荷包络、超限概率、有效提前量与致险归因</text>
+    <text x="182" y="653" class="body">• <tspan class="body-b">A 预警输出：</tspan>逐轨判超限概率、有效提前量(≥<tspan class="math"><tspan class="mi">τ</tspan><tspan baseline-shift="sub" font-size="72%">act</tspan></tspan>)与归因</text>
     <text x="182" y="674" class="body">• <tspan class="body-b">B/C 管控交付：</tspan>点位 + 限流强度—时长带 + 排队余量</text>
     <text x="182" y="695" class="body">• <tspan class="body-b">启用条件：</tspan>现场执勤可查阈值（如门外排队 ≤ 46 人）</text>
     <rect x="182" y="710" width="332" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
@@ -273,7 +273,7 @@
     <line x1="182" y1="808" x2="534" y2="808" stroke="#C5CFD9"/>
     <text x="182" y="829" class="body">• <tspan class="body-b">隔离真值库：</tspan>盲区真实人数、真实驻留/去向、未来真实</text>
     <text x="194" y="848" class="sub">上游来流人数及参考世界下各措施真实演化轨迹</text>
-    <text x="182" y="870" class="body">• <tspan class="body-b">评价 A：</tspan>负荷损失 <tspan class="math">ℒ<tspan baseline-shift="sub" font-size="72%">A</tspan></tspan>、预警价值 <tspan class="math"><tspan class="mi">V</tspan>(<tspan class="mi">κ</tspan><tspan baseline-shift="sub" font-size="72%">CL</tspan>)</tspan>、提前量与归因率</text>
+    <text x="182" y="870" class="body">• <tspan class="body-b">评价 A：</tspan>负荷与超限损失 <tspan class="math">ℒ<tspan baseline-shift="sub" font-size="72%">A</tspan>/ℒ<tspan baseline-shift="sub" font-size="72%">event</tspan></tspan>、<tspan class="math"><tspan class="mi">V</tspan>(<tspan class="mi">κ</tspan><tspan baseline-shift="sub" font-size="72%">CL</tspan>)</tspan> 与归因率</text>
     <text x="182" y="892" class="body">• <tspan class="body-b">评价 B/C：</tspan>有效推荐覆盖率、推荐中有害建议率 <tspan class="math">HarmRate<tspan baseline-shift="sub" font-size="72%">rec</tspan></tspan>、</text>
     <text x="194" y="911" class="sub">全域平均净代价 ΔJ<tspan baseline-shift="super" font-size="72%">ref</tspan>、竞争机制判别率与合理假设误排率</text>
     <rect x="182" y="922" width="352" height="30" rx="3" fill="#FFFFFF" stroke="#B0BDCB"/>
@@ -304,9 +304,9 @@
     <text x="614" y="853" text-anchor="middle" class="code-id">paper_a</text>
     <text x="753" y="853" text-anchor="middle" class="tbl-txt">固定单轮执行流程</text>
     <rect x="853" y="837" width="186" height="23" rx="2" fill="#E8F1F8"/>
-    <text x="946" y="853" text-anchor="middle" class="tbl-b" fill="#1D5687">切换 S0 / 密度 / 群体特征 z₀</text>
-    <text x="1140" y="853" text-anchor="middle" class="tbl-txt">固定 <tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> 输出预警与归因</text>
-    <text x="1321" y="853" text-anchor="middle" class="tbl-txt">负荷精度与预警价值 <tspan class="math"><tspan class="mi">V</tspan>(<tspan class="mi">κ</tspan><tspan baseline-shift="sub" font-size="72%">CL</tspan>)</tspan></text>
+    <text x="946" y="853" text-anchor="middle" class="tbl-b" fill="#1D5687">切换 S0 / 密度 / 群体特征 <tspan class="math"><tspan class="mi">z</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan></text>
+    <text x="1140" y="853" text-anchor="middle" class="tbl-txt">固定 <tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan>，逐轨判超限与归因</text>
+    <text x="1321" y="853" text-anchor="middle" class="tbl-txt">负荷/超限损失、<tspan class="math">VR(<tspan class="mi">k</tspan>)</tspan> 与 <tspan class="math"><tspan class="mi">V</tspan>(<tspan class="mi">κ</tspan><tspan baseline-shift="sub" font-size="72%">CL</tspan>)</tspan></text>
 
     <!-- Preset 2: paper_b (865..898) -->
     <line x1="570" y1="898" x2="1406" y2="898" stroke="#E4E9EF"/>
@@ -322,14 +322,14 @@
     <text x="614" y="919" text-anchor="middle" class="code-id">paper_c</text>
     <rect x="663" y="903" width="180" height="23" rx="2" fill="#FAF2E1"/>
     <text x="753" y="919" text-anchor="middle" class="tbl-b" fill="#784D0C">切换规则 / 数值 / C Agent</text>
-    <text x="946" y="919" text-anchor="middle" class="tbl-txt">共享库按任务选 S0 或 z₀</text>
+    <text x="946" y="919" text-anchor="middle" class="tbl-txt">共享库按任务选 S0 或 <tspan class="math"><tspan class="mi">z</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan></text>
     <text x="1140" y="919" text-anchor="middle" class="tbl-txt">按任务调预测或平行对照</text>
     <text x="1321" y="919" text-anchor="middle" class="tbl-txt">按需选配与主动排障收益</text>
 
     <!-- Preset 4: joint_ab (931..964) -->
     <text x="614" y="952" text-anchor="middle" class="code-id">joint_ab</text>
     <text x="753" y="952" text-anchor="middle" class="tbl-txt">固定交叉实验协议</text>
-    <text x="946" y="952" text-anchor="middle" class="tbl-txt">交叉切换：S0 vs. 论文 A z₀</text>
+    <text x="946" y="952" text-anchor="middle" class="tbl-txt">交叉切换：S0 vs. 论文 A <tspan class="math"><tspan class="mi">z</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan></text>
     <text x="1140" y="952" text-anchor="middle" class="tbl-txt">交叉切换：基线 vs. 论文 B</text>
     <text x="1321" y="952" text-anchor="middle" class="tbl-txt">精细初态收窄分歧联合收益</text>
   </g>
