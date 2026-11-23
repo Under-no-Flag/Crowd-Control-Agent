@@ -1,0 +1,15 @@
+{
+  "template": "artifacts/paper_b_baselines/multi_history_20261119_v1/templates/original.json",
+  "database_root": "E:/PHDResearch/Crowd-Control-Agent/paper_b_baselines",
+  "actions": ["baseline", "allocate_a", "allocate_b"],
+  "search_order_seeds": [261232, 23110401, 23110402, 23110403],
+  "confirmation_order_seeds": [23110411, 23110412, 23110413],
+  "parallel_batches": 5,
+  "supplement": {
+    "quiet": {"rates": [3,3], "dwell_s": 0},
+    "stress": {"rates": [12,12], "dwell_s": 0},
+    "delayed_a": {"rates": [8,4], "dwell_s": 20}
+  },
+  "history": "One common anonymized two-receiver history from the frozen original work template. The seven original demand splits, balanced lower and higher totals, and one residual-dwell comparison share identical predecision geometry and movement. Task-specific advance demand bounds determine which of these worlds are admissible. Added worlds are declared stress/sensitivity alternatives, not field frequencies.",
+  "replicates": "Keep the physical initial history and origin seed fixed. Change only the postcutoff order of still-unrequested visitors. One order per replicate is shared across worlds and actions. Four search orders; three disjoint confirmation orders. Historical first search order supplies seven already archived ordinary demand splits. Confirmations are kept separately from search observations."
+}

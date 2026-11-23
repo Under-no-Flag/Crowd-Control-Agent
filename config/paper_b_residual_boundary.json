@@ -1,0 +1,13 @@
+{
+  "parent_config": "config/paper_b_residual_experiment.json",
+  "output": "artifacts/paper_b_baselines/residual_boundary_20261123_v1",
+  "database_root": "E:/PHDResearch/Crowd-Control-Agent/paper_b_baselines/residual_boundary_20261123_v1",
+  "postcutoff_order_seeds": [23110741, 23110742, 23110743],
+  "near_redline_people": 18,
+  "rates_and_dwells": [
+    {"rates":[9,3],"dwells":[3,7,11,15]},
+    {"rates":[3,9],"dwells":[3,7,11,15]},
+    {"rates":[6,6],"dwells":[10,16]}
+  ],
+  "target": "Fixed anonymous stress grid motivated by the completed parent development panel. Forecasts freeze before any new branch. Report all 30 cells and inclusive held-out mean g +/-18 within each side, with actual above-limit denominators and signed errors. Positive g is an exceedance. A zero denominator carries no estimated rate. Each observation is a three-order mean, one history across the entire grid."
+}

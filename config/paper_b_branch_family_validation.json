@@ -1,0 +1,16 @@
+{
+  "parent_preset": "config/paper_b_residual_experiment.json",
+  "visible_rule": "artifacts/paper_b_baselines/residual_visible_rule_20261123_v1/registration.json",
+  "families": {
+    "blind_cohort": "artifacts/paper_b_baselines/branch_blind_cohort_20261123_v1",
+    "regret_compromise": "artifacts/paper_b_baselines/branch_regret_compromise_20261123_v1"
+  },
+  "decision_methods": ["rule", "visible_count_rule", "point", "mean", "unpaired", "blackbox", "uniform", "ocba", "residual"],
+  "base_action": "baseline",
+  "world_weight": "equal",
+  "endpoints": {
+    "blind_cohort": "Each hidden future has a nonempty feasible action set. Both sets are disjoint, the public booked directional rates are identical and no single future requires a capacity alert.",
+    "regret_compromise": "All three actions pass the registered gates. Two futures have different, strict local optima. The unique equal-weight mean winner differs from the unique minimax-regret winner, which wins neither individual future."
+  },
+  "protocol": "Construct on development runs; score all registered public evaluation histories. Freeze decisions for both budgets before generating the evaluation futures for that family. No pooling of worlds or seeds as independent histories."
+}

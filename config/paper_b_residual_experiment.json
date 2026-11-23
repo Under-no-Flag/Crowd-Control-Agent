@@ -1,0 +1,20 @@
+{
+  "bank": "artifacts/paper_b_baselines/residual_bank_20261123_v1",
+  "output": "artifacts/paper_b_baselines/residual_validation_20261123_v1",
+  "native_root": "E:/PHDResearch/Crowd-Control-Agent/paper_b_baselines/residual_reference_20261123_v1",
+  "t10": "artifacts/paper_b_baselines/t10_coverage_20261119_v1",
+  "calibration": "artifacts/paper_b_baselines/transfer_actions_20261118_v1/public/calibration.json",
+  "loss": {"terminal_pending_s": 10, "material_person_s": 1400},
+  "risk": {"queue_limit_people": 180, "z": 1.96, "min_confirmation_reps": 3},
+  "search": {"method": "residual", "min_reps": 3, "beta": 2, "length_scale": 0.45, "g_prior_sd": 60, "dJ_prior_sd": 2000, "epsilon_g": 1, "epsilon_J": 1, "acquisition": "straddle"},
+  "budgets": [{"name": "primary", "search": 36, "confirmation": 54}, {"name": "limited", "search": 24, "confirmation": 18}],
+  "methods": ["rule", "point", "mean", "unpaired", "blackbox", "uniform", "ocba", "residual"],
+  "prospective": [
+    {"id":"F01","history_seed":261231,"order":6230201,"blocks":[2,2,2,2,2,2,2,2],"booked":[2,2],"total":12,"delays":[3,13]},
+    {"id":"F02","history_seed":6230102,"order":6230202,"blocks":[2,2,2,2,2,2,2,2],"booked":[8,2],"total":12,"delays":[12,2]},
+    {"id":"F03","history_seed":6230103,"order":6230203,"blocks":[1,2,2,3,1,2,3,2],"booked":[3,3],"total":6,"delays":[2,12]},
+    {"id":"F04","history_seed":6230104,"order":6230204,"blocks":[2,2,3,3,2,2,3,3],"booked":[12,12],"total":24,"delays":[12,2]},
+    {"id":"F05","history_seed":6230105,"order":6230205,"blocks":[2,1,2,3,2,2,3,1],"booked":[2,8],"total":12,"delays":[2,12]},
+    {"id":"F06","history_seed":6230106,"order":6230206,"blocks":[0,3,1,4,1,3,0,4],"booked":[4,4],"total":12,"delays":[12,2]}
+  ]
+}

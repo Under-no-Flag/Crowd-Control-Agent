@@ -1,0 +1,123 @@
+{
+  "bank": "artifacts/paper_b_baselines/residual_bank_20261123_v1",
+  "output": "artifacts/paper_b_baselines/residual_matched_load_20261123_v1",
+  "native_root": "E:/PHDResearch/Crowd-Control-Agent/paper_b_baselines/residual_matched_load_20261123_v1",
+  "t10": "artifacts/paper_b_baselines/t10_coverage_20261119_v1",
+  "calibration": "artifacts/paper_b_baselines/transfer_actions_20261118_v1/public/calibration.json",
+  "loss": {
+    "terminal_pending_s": 10,
+    "material_person_s": 1400
+  },
+  "risk": {
+    "queue_limit_people": 180,
+    "z": 1.96,
+    "min_confirmation_reps": 3
+  },
+  "search": {
+    "method": "residual",
+    "min_reps": 3,
+    "beta": 2,
+    "length_scale": 0.45,
+    "g_prior_sd": 60,
+    "dJ_prior_sd": 2000,
+    "epsilon_g": 1,
+    "epsilon_J": 1,
+    "acquisition": "straddle"
+  },
+  "budgets": [
+    {
+      "name": "primary",
+      "search": 36,
+      "confirmation": 54
+    },
+    {
+      "name": "limited",
+      "search": 24,
+      "confirmation": 18
+    }
+  ],
+  "methods": [
+    "rule",
+    "point",
+    "mean",
+    "unpaired",
+    "blackbox",
+    "uniform",
+    "ocba",
+    "residual"
+  ],
+  "prospective": [
+    {
+      "id": "G01",
+      "history_seed": 261231,
+      "order": 6230301,
+      "blocks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "booked": [
+        12,
+        12
+      ],
+      "total": 24,
+      "delays": [
+        1,
+        17
+      ]
+    },
+    {
+      "id": "G02",
+      "history_seed": 261231,
+      "order": 6230302,
+      "blocks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "booked": [
+        3,
+        3
+      ],
+      "total": 6,
+      "delays": [
+        1,
+        17
+      ]
+    },
+    {
+      "id": "G03",
+      "history_seed": 261231,
+      "order": 6230303,
+      "blocks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "booked": [
+        6,
+        4
+      ],
+      "total": 12,
+      "delays": [
+        1,
+        17
+      ]
+    }
+  ]
+}

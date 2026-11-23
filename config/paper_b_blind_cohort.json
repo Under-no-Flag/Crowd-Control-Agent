@@ -1,0 +1,17 @@
+{
+  "booked": [5, 5],
+  "duration_s": 60,
+  "hidden_rate": 9,
+  "pilot_history": 261231,
+  "pilot_order": 23111501,
+  "work_history": 261231,
+  "search_orders": [23111511, 23111512, 23111513, 23111514],
+  "confirmation_orders": [23111521, 23111522, 23111523],
+  "events": {
+    "C00": {"history_seed": 261231, "orders": [23111540]},
+    "C01": {"history_seed": 23111531, "orders": [23111541, 23111542]},
+    "C02": {"history_seed": 23111532, "orders": [23111543, 23111544]}
+  },
+  "history_rates_per_side": 2,
+  "protocol": "Two destination assignments share bookings and exactly the same camera-blind source people. New reference histories publish 81 s probes before decisions. The forward outcome uses fresh held-out order seeds."
+}

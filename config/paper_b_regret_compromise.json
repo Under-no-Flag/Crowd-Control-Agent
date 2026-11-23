@@ -1,0 +1,31 @@
+{
+  "family": "branch_regret_compromise_20261123_v1",
+  "objective": "Opposite local optima of three equal-total rigid allocations. Compare equal-weight mean loss and maximum within-world regret on the complete native action grid.",
+  "database_root": "E:/PHDResearch/Crowd-Control-Agent/paper_b_baselines",
+  "actions": {"baseline":[3,5],"allocate_a":[5,3],"balanced":[4,4]},
+  "booked_per_direction_s": [1,1],
+  "booking_window_after_issue_s": [72,97],
+  "cutoff_s": 81,
+  "evaluation_s": 140,
+  "queue_limit_people": 180,
+  "exit_segments_per_side":1,
+  "bay_mode":"receiver_entrance_line",
+  "receiver_line_abs_z_m":58,
+  "loss_tolerance_person_s": 1400,
+  "terminal_pending_s": 10,
+  "worlds": {
+    "a_wave": {"burst":[175,0],"onset_s":4,"paced_s":0,"paced_side":1},
+    "b_wave": {"burst":[0,120],"onset_s":6,"paced_s":55,"paced_side":0}
+  },
+  "development": {"history_seed":7132690,"order_seed":7132790},
+  "development_repeat": {"history_seed":7132691,"order_seed":7132791},
+  "working_history_seed": 7132600,
+  "search_seeds": [7132701,7132702,7132703,7132704],
+  "confirmation_seeds": [7132711,7132712,7132713],
+  "events": {
+    "R01": {"history_seed":7132601,"order_seeds":[7132721,7132722]},
+    "R02": {"history_seed":7132602,"order_seeds":[7132731,7132732]}
+  },
+  "coarse_exit_walk_s": 6,
+  "geometry": "Anonymous concourse with 6000 central residents and 300 people in each waiting bay. People wait at |z|=55.8 m until their exit request is released by the directional meter, then walk under native MassMotion dynamics. A person exits the modeled domain only after crossing into the receiving link at |z|=58 m. Native deletion completes service."
+}

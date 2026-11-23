@@ -1,0 +1,17 @@
+{
+  "role": "Post-main-study framework consistency comparison. Threshold and fixed action use development information only.",
+  "bank": "artifacts/paper_b_baselines/residual_bank_20261123_v1",
+  "output": "artifacts/paper_b_baselines/residual_visible_rule_20261123_v1",
+  "panels": {
+    "F": "config/paper_b_residual_experiment.json",
+    "G": "config/paper_b_residual_matched_load.json",
+    "P": "config/paper_b_residual_known_direction.json"
+  },
+  "transfer": "artifacts/paper_b_baselines/t10_coverage_20261119_v1",
+  "transfer_public_root": "E:/PHDResearch/Crowd-Control-Agent/paper_b_baselines/t10_coverage_20261119_v1/evaluation",
+  "development_statistic": "nearest_rank_upper_quartile",
+  "issue_feature": "last_available_frame_occupancy",
+  "operator": ">",
+  "trigger_action": "allocate_a",
+  "otherwise": "baseline"
+}
