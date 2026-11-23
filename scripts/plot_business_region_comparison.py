@@ -27,7 +27,7 @@ SCENE = Path("E:/MassMotion/Bund_v2038_20261109")
 DATE = "2026-11-12"
 STEM = f"{DATE}_MassMotion现有分区与A至Q分区对比"
 ASSETS = ROOT / "doc/record/assets"
-SOURCE_IMAGE = ROOT / "doc/framework/assets/2026-11-12_外滩滨水区实景安保示意图.png"
+SOURCE_IMAGE = ROOT / "doc/assets/2026-11-12_外滩滨水区实景安保示意图.png"
 PNG = ASSETS / f"{STEM}.png"
 SVG = ASSETS / f"{STEM}.svg"
 REPORT = ROOT / "doc/record" / f"{STEM}.md"
@@ -203,7 +203,7 @@ def main():
 
 ![MassMotion现有分区与用户A至Q分区对比](assets/{STEM}.png)
 
-[SVG矢量版](assets/{STEM}.svg)。[业务区域定义](../framework/2026-11-12_仿真域与业务区域定义.md)。
+[SVG矢量版](assets/{STEM}.svg)。[业务区域定义](../specs/2026-11-12_仿真域与业务区域定义.md)。
 
 ## 数据与范围
 

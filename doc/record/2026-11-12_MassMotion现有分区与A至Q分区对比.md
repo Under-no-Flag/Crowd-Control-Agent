@@ -4,7 +4,7 @@
 
 ![MassMotion现有分区与用户A至Q分区对比](assets/2026-11-12_MassMotion现有分区与A至Q分区对比.png)
 
-[SVG矢量版](assets/2026-11-12_MassMotion现有分区与A至Q分区对比.svg)。[业务区域定义](../framework/2026-11-12_仿真域与业务区域定义.md)。
+[SVG矢量版](assets/2026-11-12_MassMotion现有分区与A至Q分区对比.svg)。[业务区域定义](../specs/2026-11-12_仿真域与业务区域定义.md)。
 
 ## 数据与范围
 

@@ -95,11 +95,11 @@
     <rect x="654" y="58" width="750" height="132" rx="4" fill="#EDF4FB" stroke="#1D5687" stroke-width="1.3"/>
     <text x="670" y="80" class="box-hdr" fill="#1D5687">核心问题</text>
     <line x1="670" y1="89" x2="1388" y2="89" stroke="#B7D1E8" stroke-width="1"/>
-    <text x="670" y="110" class="body">• <tspan class="body-b">相同监控下效果分歧：</tspan>盲区人数、游客驻留与引导服从率未知，符合同一监控的客流在管控后结果分化</text>
-    <text x="670" y="131" class="body">• <tspan class="body-b">管控引发拥挤转移：</tspan>入口限流与分流把拥挤客流转向上游排队区或邻接通道，受缓冲容量与时长共同制约</text>
+    <text x="670" y="110" class="body">• <tspan class="body-b">内部状态不可辨识：</tspan>盲区存量、剩余驻留、目的地意图与既有排队未知，同监控客流在管控后结果分化</text>
+    <text x="670" y="131" class="body">• <tspan class="body-b">刚性管控引发拥挤转移：</tspan>入口限流与通道关闭将客流转向上游排队或邻接通道，受容量与时长共同制约</text>
     <line x1="670" y1="142" x2="1388" y2="142" stroke="#B7D1E8" stroke-dasharray="3,2"/>
-    <text x="670" y="164" class="body-b" fill="#163F63">局部视频观测与有限行人仿真次数下，如何识别人群管控措施的净减负效果与上下游排队回溢边界，</text>
-    <text x="670" y="181" class="body-b" fill="#163F63">形成不超限的安全可行措施集及现场核实条件，在压低有害管控建议的同时保持有效推荐覆盖？</text>
+    <text x="670" y="164" class="body-b" fill="#163F63">不完整观测、无法唯一确定行人内部状态时，如何区分可抵消状态与触发容量反转的关键状态，</text>
+    <text x="670" y="181" class="body-b" fill="#163F63">在有限仿真预算下可靠评估刚性管控措施，输出不超限可行方案与现场核实条件并压低有害建议？</text>
   </g>
 
   <!-- 核心问题 -> 对照核心问题的局限 纵向锚定线 -->
@@ -126,7 +126,7 @@
     <text x="410" y="263" class="tbl-txt">刻画行人微观交互，直观呈现入口限流缓解目标</text>
     <text x="410" y="284" class="tbl-txt">区拥挤但加剧上游排队积压的客流转移现象</text>
     <text x="716" y="263" class="tbl-txt">预设完整已知初态、来流与固定行为规则，无法</text>
-    <text x="716" y="284" class="tbl-txt">检验盲区人数与驻留未知时是否回溢或优劣对调</text>
+    <text x="716" y="284" class="tbl-txt">检验内部状态未知时是否回溢或措施优劣对调</text>
 
     <!-- Row 2 (304.5..371) -->
     <line x1="172" y1="371" x2="1024" y2="371" stroke="#EFE4CE"/>
@@ -134,15 +134,15 @@
     <text x="184" y="351" class="sub">Yang 等, 2025; Mai 等, 2026</text>
     <text x="410" y="330" class="tbl-txt">建立双向行人通行、排队回溢与改道机制，支持</text>
     <text x="410" y="351" class="tbl-txt">在线调节通道门控以平抑实时客流密度波动</text>
-    <text x="716" y="330" class="tbl-txt">假定全场客流可测且游客分流规则已知，难以处</text>
-    <text x="716" y="351" class="tbl-txt">理监控盲区及历史未执行引导时的服从率未知</text>
+    <text x="716" y="330" class="tbl-txt">假定全场客流可测且目的地/流向意图已知，难</text>
+    <text x="716" y="351" class="tbl-txt">以处理盲区存量、驻留与意图不可辨识情形</text>
 
     <!-- Row 3 (371..437.5) -->
     <line x1="172" y1="437.5" x2="1024" y2="437.5" stroke="#EFE4CE"/>
-    <text x="184" y="396" class="body-b">标定多解与引导服从率分析</text>
-    <text x="184" y="417" class="sub">Gödel 等, 2022; Mayr, 2022; Botelho</text>
-    <text x="410" y="396" class="tbl-txt">证实相同瓶颈流量对应多组行人参数与疏散时间</text>
-    <text x="410" y="417" class="tbl-txt">分化，且分流效果高度依赖游客引导服从率</text>
+    <text x="184" y="396" class="body-b">等拟合多解与状态不可辨识分析</text>
+    <text x="184" y="417" class="sub">Gödel 等, 2022; Botelho; Alarid</text>
+    <text x="410" y="396" class="tbl-txt">证实相同历史观测对应多组参数与内部状态，</text>
+    <text x="410" y="417" class="tbl-txt">在施加外部干预措施后，效果预测显著分化</text>
     <text x="716" y="396" class="tbl-txt">停留在预设参数扫描或单一指标展示，未从多相</text>
     <text x="716" y="417" class="tbl-txt">机监控约束初态并给出限流放行率—时长范围</text>
 
@@ -168,8 +168,8 @@
     <line x1="1064" y1="319" x2="1390" y2="319" stroke="#EAE0CC"/>
 
     <text x="1064" y="342" class="body-b" fill="#6E4509">2. 防回溢安全与有效推荐覆盖失衡</text>
-    <text x="1064" y="362" class="sub">按单一预测值选措施易在低服从或长驻留时引发回溢；跨</text>
-    <text x="1064" y="380" class="sub">情景错位保守比较又频繁弃权，缺少分层与附条件建议</text>
+    <text x="1064" y="362" class="sub">按单一预测选措施易在不利流向或长驻留时回溢；跨情</text>
+    <text x="1064" y="380" class="sub">景错位保守比较又频繁弃权，缺少分层与附条件建议</text>
 
     <line x1="1064" y1="395" x2="1390" y2="395" stroke="#EAE0CC"/>
 
@@ -186,10 +186,10 @@
   <!-- ==================== 第 3 行：拟研究问题（湖泊青系） ==================== -->
   <g id="layer-3-rqs">
     <rect x="172" y="524" width="396" height="104" rx="4" fill="#F2FAFC" stroke="#6CAEC2" stroke-width="1.2"/>
-    <text x="188" y="547" class="box-hdr" fill="#126782">问题一：客流未知量的抵消与结论反转规律</text>
+    <text x="188" y="547" class="box-hdr" fill="#126782">问题一：内部状态的抵消与容量反转规律</text>
     <line x1="188" y1="556" x2="552" y2="556" stroke="#CBE4EC"/>
-    <text x="188" y="579" class="body">多种符合监控的客流情况中，哪些未知量在同情景对比中</text>
-    <text x="188" y="599" class="body">相互抵消，哪些一旦撞上排队容量上限就让措施违规或对调？</text>
+    <text x="188" y="579" class="body">多种相容内部状态中，哪些在同情景对比中相互抵消，</text>
+    <text x="188" y="599" class="body">哪些一旦撞上容量上限就导致刚性措施违规或优劣对调？</text>
 
     <rect x="590" y="524" width="396" height="104" rx="4" fill="#F2FAFC" stroke="#6CAEC2" stroke-width="1.2"/>
     <text x="606" y="547" class="box-hdr" fill="#126782">问题二：有限仿真次数下的高危情景搜索</text>
@@ -221,9 +221,9 @@
     <text x="186" y="671" class="box-hdr" fill="#286B45">1. 多相机观测一致性筛选</text>
     <line x1="186" y1="680" x2="444" y2="680" stroke="#C5E3D1"/>
     <text x="186" y="702" class="body">守恒初态 S0 + 多视角人数与流向匹配</text>
-    <text x="186" y="723" class="body">关联上游来流、前方剩余容量与服从率</text>
+    <text x="186" y="723" class="body">结合上下游预测误差带与相容内部状态</text>
     <rect x="186" y="736" width="258" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
-    <text x="315" y="757" text-anchor="middle" class="math">𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) = { <tspan class="mi">s</tspan> = (<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">d</tspan>, <tspan class="mi">b</tspan>, <tspan class="mi">θ</tspan>) }</text>
+    <text x="315" y="757" text-anchor="middle" class="math">𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) = { <tspan class="mi">s</tspan> = (<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">d</tspan>, <tspan class="mi">b</tspan>, <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>) }</text>
 
     <line x1="458" y1="715" x2="486" y2="715" stroke="#286B45" stroke-width="1.4" marker-end="url(#arr-r4)"/>
 
@@ -275,7 +275,7 @@
     <text x="188" y="825" class="box-hdr" fill="#3E4C59">两阶段测试场景</text>
     <line x1="188" y1="834" x2="552" y2="834" stroke="#D5DCE4"/>
     <text x="188" y="858" class="body">• <tspan class="body-b">链式通道结构：</tspan>上游排队区—限流口—目标区—邻区瓶颈，</text>
-    <text x="200" y="878" class="sub">改变门外排队、上游来流、下游疏散能力与引导服从率 γ</text>
+    <text x="200" y="878" class="sub">改变盲区、排队、驻留、目的地 <tspan class="math"><tspan class="mi">α</tspan><tspan baseline-shift="sub" font-size="72%">R</tspan></tspan> 与上下游误差带</text>
     <text x="188" y="903" class="body">• <tspan class="body-b">外滩多相机路网：</tspan>区域与通道局部监控（含 A+B 交叉对比）</text>
 
     <line x1="568" y1="864" x2="588" y2="864" stroke="#3E4C59" stroke-width="1.3" marker-end="url(#arr-r5)"/>

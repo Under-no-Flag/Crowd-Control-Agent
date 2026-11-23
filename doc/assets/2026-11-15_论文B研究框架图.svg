@@ -73,11 +73,11 @@
       <text x="200" y="317" text-anchor="middle" class="math-compact" font-size="11.1px">
         ‖<tspan class="mi">H</tspan><tspan baseline-shift="sub" font-size="72%">κ</tspan>(<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>; <tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>) − <tspan class="mi">y</tspan><tspan baseline-shift="sub" font-size="72%">κ,−L:0</tspan>‖<tspan baseline-shift="sub" font-size="72%">Wκ</tspan> ≤ <tspan class="mi">τ</tspan><tspan baseline-shift="sub" font-size="72%">κ</tspan>, ∀<tspan class="mi">κ</tspan>∈𝒞<tspan baseline-shift="sub" font-size="72%">obs</tspan>
       </text>
-      <text x="200" y="342" text-anchor="middle" class="math-compact" font-size="11.1px">
-        <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">phys</tspan>(<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>, <tspan class="mi">θ</tspan>) ≤ 0,  <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">hist</tspan>(<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>, <tspan class="mi">θ</tspan>; <tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>) ≤ 0
+      <text x="200" y="342" text-anchor="middle" class="math-compact" font-size="10.8px">
+        <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">phys</tspan>(<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>, <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>) ≤ 0, <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">hist</tspan>(<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>, <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>; <tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>) ≤ 0
       </text>
       <text x="200" y="366" text-anchor="middle" class="math-sm">
-        ℋ(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) ∩ ℬ(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>, <tspan class="mi">θ</tspan>)   <tspan class="eq-tag">(B1–B2)</tspan>
+        ℋ(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) ∩ ℬ(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>, <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>)   <tspan class="eq-tag">(B1–B2)</tspan>
       </text>
       <rect x="56" y="389" width="88" height="24" rx="4" fill="#F0F5FA" stroke="#B7CCE0"/>
       <text x="100" y="405" text-anchor="middle" class="chip-txt">人数守恒</text>
@@ -95,23 +95,23 @@
       <text x="58" y="473" class="sub-hdr">相容客流情景集 <tspan class="math">𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>)</tspan></text>
       <rect x="56" y="483" width="288" height="44" rx="5" fill="#E6EFF8" stroke="#9BB9D9" stroke-width="1"/>
       <text x="200" y="510" text-anchor="middle" class="math">
-        𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) = { <tspan class="mi">s</tspan> = (<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">d</tspan>, <tspan class="mi">b</tspan>, <tspan class="mi">θ</tspan>) }   <tspan class="eq-tag">(B3)</tspan>
+        𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) = { <tspan class="mi">s</tspan> = (<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">d</tspan>, <tspan class="mi">b</tspan>, <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>) }   <tspan class="eq-tag">(B3)</tspan>
       </text>
       <rect x="56" y="539" width="138" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
-      <text x="125" y="557" text-anchor="middle" class="chip-txt" font-weight="600">场内人数与门外排队</text>
+      <text x="125" y="557" text-anchor="middle" class="chip-txt" font-weight="600">场内内部状态与排队</text>
       <text x="125" y="574" text-anchor="middle" class="math-sm"><tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan> = (<tspan class="mi">X</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>)</text>
 
       <rect x="206" y="539" width="138" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
-      <text x="275" y="557" text-anchor="middle" class="chip-txt" font-weight="600">上游来流人数</text>
+      <text x="275" y="557" text-anchor="middle" class="chip-txt" font-weight="600">上游预测来流(误差带)</text>
       <text x="275" y="574" text-anchor="middle" class="math-sm"><tspan class="mi">d</tspan><tspan baseline-shift="sub" font-size="72%">0:K−1</tspan></text>
 
       <rect x="56" y="592" width="138" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
-      <text x="125" y="610" text-anchor="middle" class="chip-txt" font-weight="600">前方容量/疏散能力</text>
+      <text x="125" y="610" text-anchor="middle" class="chip-txt" font-weight="600">下游预测能力(误差带)</text>
       <text x="125" y="627" text-anchor="middle" class="math-sm"><tspan class="mi">b</tspan><tspan baseline-shift="sub" font-size="72%">0:K−1</tspan></text>
 
       <rect x="206" y="592" width="138" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
-      <text x="275" y="610" text-anchor="middle" class="chip-txt" font-weight="600">引导服从与改道比例</text>
-      <text x="275" y="627" text-anchor="middle" class="math-sm"><tspan class="mi">θ</tspan> = (<tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>, <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">resp</tspan>)</text>
+      <text x="275" y="610" text-anchor="middle" class="chip-txt" font-weight="600">行走动力学参数</text>
+      <text x="275" y="627" text-anchor="middle" class="math-sm"><tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan></text>
     </g>
   </g>
 
@@ -141,7 +141,7 @@
 
       <rect x="432" y="242" width="318" height="42" rx="5" fill="#E6F4F2" stroke="#99CBC4"/>
       <text x="591" y="267" text-anchor="middle" class="math-compact">
-        <tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">k+1</tspan><tspan baseline-shift="super" font-size="72%">u,s,ξ</tspan> = <tspan class="mi">F</tspan>(<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u,s,ξ</tspan>, <tspan class="mi">d</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>, <tspan class="mi">b</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>, <tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>; <tspan class="mi">θ</tspan>, <tspan class="mi">ξ</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>)   <tspan class="eq-tag">(B4)</tspan>
+        <tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">k+1</tspan><tspan baseline-shift="super" font-size="72%">u,s,ξ</tspan> = <tspan class="mi">F</tspan>(<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u,s,ξ</tspan>, <tspan class="mi">d</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>, <tspan class="mi">b</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>, <tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>; <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>, <tspan class="mi">ξ</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>)   <tspan class="eq-tag">(B4)</tspan>
       </text>
     </g>
 
@@ -311,7 +311,7 @@
       <text x="1384" y="356" text-anchor="middle" class="math-compact">
         Ω<tspan baseline-shift="sub" font-size="72%">u</tspan> = { <tspan class="mi">s</tspan>∈𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) : <tspan class="mi">g</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan>(<tspan class="mi">u</tspan>;<tspan class="mi">s</tspan>)≤0 ∀<tspan class="mi">j</tspan>, Δ<tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>;<tspan class="mi">s</tspan>)≤<tspan class="mi">ε</tspan><tspan baseline-shift="sub" font-size="72%">loss</tspan> }   <tspan class="eq-tag">(B16)</tspan>
       </text>
-      <text x="1384" y="393" text-anchor="middle" class="chip-txt" fill="#1F5738">换算为执勤可查指标（如门外排队上界 Q̄<tspan baseline-shift="sub" font-size="72%">base</tspan> ≤ 46 人）</text>
+      <text x="1384" y="393" text-anchor="middle" class="chip-txt" fill="#1F5738">换算为执勤可查指标（如门外排队上界 Q̄<tspan baseline-shift="sub" font-size="72%">base</tspan> ≤ 36 人）</text>
     </g>
 
     <line x1="1384" y1="404" x2="1384" y2="426" stroke="#286B45" stroke-width="1.6" marker-end="url(#arrow-green)"/>
@@ -350,13 +350,13 @@
     <text x="403" y="727" text-anchor="middle" class="panel-hdr">理论机理支撑：为何局部观测与 S0 下仍能可靠判别</text>
 
     <rect x="46" y="754" width="350" height="124" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="58" y="775" class="sub-hdr">1. 共享背景不确定性的配对抵消 <tspan class="eq-tag">(B8)</tspan></text>
+    <text x="58" y="775" class="sub-hdr">1. 内部状态配对抵消与容量反转 <tspan class="eq-tag">(B8)</tspan></text>
     <rect x="56" y="786" width="330" height="44" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
     <text x="221" y="813" text-anchor="middle" class="math-compact">
       sup<tspan baseline-shift="sub" font-size="72%">s</tspan> [<tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>) − <tspan class="mi">J</tspan>(<tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>; <tspan class="mi">s</tspan>)] ≤ sup<tspan baseline-shift="sub" font-size="72%">s</tspan> <tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>) − inf<tspan baseline-shift="sub" font-size="72%">s</tspan> <tspan class="mi">J</tspan>(<tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>; <tspan class="mi">s</tspan>)
     </text>
     <text x="58" y="850" class="body-txt">• 消去措施无关项 <tspan class="math-sm"><tspan class="mi">J</tspan><tspan baseline-shift="sub" font-size="72%">shared</tspan>(<tspan class="mi">s</tspan>)</tspan>，只保留干预交互差异</text>
-    <text x="58" y="868" class="body-txt">• 绝对负荷区间宽时（如驻留歧义），相对减量仍可稳定</text>
+    <text x="58" y="868" class="body-txt">• 内部状态未知时（如驻留/意图），相对减量仍可稳定</text>
 
     <rect x="410" y="754" width="350" height="124" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
     <text x="422" y="775" class="sub-hdr">2. 守恒约束下的强度—时长可行窗口 <tspan class="eq-tag">(B9–B12)</tspan></text>

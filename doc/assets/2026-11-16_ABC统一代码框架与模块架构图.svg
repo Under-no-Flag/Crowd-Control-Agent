@@ -156,15 +156,15 @@
 
     <line x1="980" y1="308" x2="1004" y2="308" stroke="#1D5687" stroke-width="1.3" marker-end="url(#arr-navy)"/>
 
-    <!-- 2.3 上游来流边界与现场管控机制 -->
+    <!-- 2.3 上下游边界预测与刚性管控机制 -->
     <rect x="1006" y="238" width="400" height="160" rx="4" fill="#F6FAFD" stroke="#7FA8CC" stroke-width="1.2"/>
-    <text x="1020" y="260" class="box-hdr" fill="#1D5687">外部来流边界与管控机制 (boundaries / controls)</text>
+    <text x="1020" y="260" class="box-hdr" fill="#1D5687">上下游边界预测与刚性管控 (boundaries / controls)</text>
     <line x1="1020" y1="268" x2="1392" y2="268" stroke="#C6DBEE"/>
-    <text x="1020" y="290" class="body">• <tspan class="body-b">外部到达客流：</tspan>共享因果预测器 <tspan class="math"><tspan class="mi">B̂</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>)</tspan> 给出上游来流人数 <tspan class="math"><tspan class="mi">d</tspan></tspan></text>
-    <text x="1020" y="312" class="body">• <tspan class="body-b">疏散与步速：</tspan>前方剩余容量与下游疏散能力 <tspan class="math"><tspan class="mi">b</tspan></tspan>、冻结标定 <tspan class="math"><tspan class="mi">θ̄</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan></tspan></text>
-    <text x="1020" y="334" class="body">• <tspan class="body-b">管控指令映射：</tspan>现状 <tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> 与候选 <tspan class="math"><tspan class="mi">u</tspan></tspan>（通道点位、放行率 <tspan class="math"><tspan class="mi">c</tspan></tspan>、时长 <tspan class="math"><tspan class="mi">T</tspan></tspan>）</text>
-    <text x="1020" y="356" class="body">• <tspan class="body-b">行人响应参数：</tspan>现场引导服从率与邻接通道改道比例 <tspan class="math"><tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">resp</tspan></tspan></text>
-    <text x="1020" y="380" class="sub">A 主实验固定 <tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> 与 <tspan class="math"><tspan class="mi">B̂</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan>；B/C 将未知来流与服从率纳入相容情景</text>
+    <text x="1020" y="290" class="body">• <tspan class="body-b">上游预测来流：</tspan>因果预测器 <tspan class="math"><tspan class="mi">B̂</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>)</tspan> 给出 <tspan class="math"><tspan class="mi">d</tspan></tspan>（含误差带）</text>
+    <text x="1020" y="312" class="body">• <tspan class="body-b">下游预测能力：</tspan>监控预测给出 <tspan class="math"><tspan class="mi">b</tspan></tspan>（含误差带）与 <tspan class="math"><tspan class="mi">θ̄</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan></tspan></text>
+    <text x="1020" y="334" class="body">• <tspan class="body-b">刚性管控映射：</tspan>现状 <tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> 与候选 <tspan class="math"><tspan class="mi">u</tspan></tspan>（限流率 <tspan class="math"><tspan class="mi">c</tspan></tspan>、时长 <tspan class="math"><tspan class="mi">T</tspan></tspan>、开闭）</text>
+    <text x="1020" y="356" class="body">• <tspan class="body-b">相容内部状态：</tspan>盲区存量、剩余驻留、目的地意图与排队</text>
+    <text x="1020" y="380" class="sub">A 主实验固定 <tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> 与 <tspan class="math"><tspan class="mi">B̂</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan>；B/C 将内部状态与边界误差纳入情景</text>
   </g>
 
   <!-- 左侧隔离真值单向走廊（从数据源 2.1 直达底层隔离评价库 5.1，零交叉） -->
@@ -186,7 +186,7 @@
     <text x="182" y="494" class="body">• <tspan class="body-b">同批客流平行对照推演：</tspan>固定共同前态 <tspan class="math"><tspan class="mi">s</tspan></tspan> 与随机源 <tspan class="math"><tspan class="mi">ξ</tspan></tspan> 平行运行 (<tspan class="math"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">u</tspan></tspan>)</text>
     <text x="182" y="515" class="body">• <tspan class="body-b">MassMotion 原生核验：</tspan>核查注入人数、驻留计时及通道实际开闭</text>
     <rect x="182" y="530" width="394" height="34" rx="3" fill="#FFFFFF" stroke="#99CBD9"/>
-    <text x="379" y="551" text-anchor="middle" class="math">联合装配相容情景  <tspan class="mi">s</tspan> = (<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">d</tspan>, <tspan class="mi">b</tspan>, <tspan class="mi">θ</tspan>) ∈ 𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>)，禁独立硬拼</text>
+    <text x="379" y="551" text-anchor="middle" class="math">联合装配相容情景  <tspan class="mi">s</tspan> = (<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">d</tspan>, <tspan class="mi">b</tspan>, <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>) ∈ 𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>)，禁独立硬拼</text>
 
     <line x1="590" y1="500" x2="614" y2="500" stroke="#126782" stroke-width="1.4" marker-end="url(#arr-teal)"/>
 
@@ -231,7 +231,7 @@
     <line x1="182" y1="632" x2="514" y2="632" stroke="#C5E3D1"/>
     <text x="182" y="653" class="body">• <tspan class="body-b">A 预警输出：</tspan>逐轨判超限概率、有效提前量(≥<tspan class="math"><tspan class="mi">τ</tspan><tspan baseline-shift="sub" font-size="72%">act</tspan></tspan>)与归因</text>
     <text x="182" y="674" class="body">• <tspan class="body-b">B/C 管控交付：</tspan>点位 + 限流强度—时长带 + 排队余量</text>
-    <text x="182" y="695" class="body">• <tspan class="body-b">启用条件：</tspan>现场执勤可查阈值（如门外排队 ≤ 46 人）</text>
+    <text x="182" y="695" class="body">• <tspan class="body-b">启用条件：</tspan>现场执勤可查阈值（如门外排队 ≤ 36 人）</text>
     <rect x="182" y="710" width="332" height="32" rx="3" fill="#FFFFFF" stroke="#A6D1B8"/>
     <text x="348" y="730" text-anchor="middle" class="body-b" fill="#1F5738">四档：直接方案 / 优选 / 核验预备方案 / 联动告警</text>
 
