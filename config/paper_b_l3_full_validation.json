@@ -1,0 +1,20 @@
+{
+  "factorial": "config/paper_b_l3_service_factorial.json",
+  "parent": "config/paper_b_residual_experiment.json",
+  "working_template": "Hcal",
+  "coarse_calibration": "Hcheck",
+  "work_panel": "artifacts/paper_b_baselines/bund_controls_20261118_v2",
+  "search_orders": [241101,241102,241103,241104],
+  "confirmation_orders": [241111,241112,241113],
+  "reference_order": 241121,
+  "worlds": ["ready","both"],
+  "cell_m": 5,
+  "research_limit_people": 25,
+  "sample_step_s": 5,
+  "horizon_s": 200,
+  "terminal_s": 10,
+  "switch_person_s": 10,
+  "material_person_s": 2000,
+  "registration": "Measure the sampled maximum occupancy of a 5m cell separately on each of the two modeled floors. Only aggregate peaks are retained. This is a simulation criterion, separate from formal site queue safety. Keep every history irrespective of support and every branch irrespective of outcome. Test both disjoint menus and strict mean/minimax compromise on the same six-action grid. New order randomizes remaining applicants within their original floor at cutoff only. A fresh reference order is run after policy freeze on two registered histories, one per original in-support family.",
+  "prospective_histories":["19121201","19121301"]
+}

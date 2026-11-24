@@ -1,0 +1,11 @@
+{
+  "dwell_panel": "artifacts/paper_b_baselines/l3_dwell_action_cross_20261119_v1",
+  "timing_panel": "artifacts/paper_b_baselines/l3_demand_action_cross_20261119_v1",
+  "out": "artifacts/paper_b_baselines/l3_service_factorial_20261124_v1",
+  "native": "E:/PHDResearch/Crowd-Control-Agent/paper_b_baselines/l3_service_factorial_20261124_v1",
+  "design": "Complete the missing timing x dwell corner on every registered L3 history and action. Use the parent service horizon, switch charge and material band. Q1 tests whole-system service only. Physical queue safety is missing. Older corners are retrospective.",
+  "pairs": {"hidden_timing": ["ready", "timing"], "hidden_timing_with_dwell": ["dwell", "both"], "hidden_dwell": ["ready","dwell"], "hidden_dwell_with_timing":["timing","both"]},
+  "actions": ["two_way","up_only","down_only"],
+  "point_world": "first_in_pair",
+  "weights": "equal within each pair, then equal histories; report ties"
+}
