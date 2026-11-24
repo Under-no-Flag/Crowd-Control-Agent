@@ -1,6 +1,6 @@
 # 论文B：局部视频观测下的人群管控措施效果评估与方案生成数学方案
 
-首次创建：2026-11-13 ｜ 更新：2026-11-23 ｜ 版本：1.3
+首次创建：2026-11-13 ｜ 更新：2026-11-24 ｜ 版本：1.4
 
 本文定义论文 B 的核心研究问题、理论机制、决策判别模型与实验验证设计。论文 B 聚焦**不完整观测、无法唯一确定行人内部状态（盲区存量、剩余驻留时长、目的地/流向意图、通道排队状态）且上下游边界（上游来流与下游疏散通行能力）部分可观测/可预测（仅保留预测误差带）条件下，对刚性人群管控措施的可靠评估与方案生成**，目标是在有限的行人仿真次数预算内，区分“在措施对比中可抵消的内部状态”与“触发上下游容量反转的关键状态”，识别候选刚性措施的净减负效果与排队转移边界，在控制有害管控建议的同时保持有效的推荐覆盖。
 
@@ -60,36 +60,42 @@
 
 | 类别 | 符号 | 物理含义 |
 | --- | --- | --- |
-| **时空与监控信息** | $t_0, t_{\rm issue}, k, \Delta t, \mathcal{I}_0$ | 推演起点 $t_0$；指令评估时刻 $t_{\rm issue}$；时间步 $k \in \{-L,\dots,K\}$ 与步长 $\Delta t$；发布前可用监控与计划信息集 $\mathcal{I}_0$ |
-| **客流情景组成** | $\widetilde{X}_{-L:0}, \widetilde{X}_0=(X_0,Q_0), d, b, \theta_{\rm dyn}, s$ | 历史场内外客流状态序列 $\widetilde{X}_{-L:0}=(\widetilde{X}_{-L},\dots,\widetilde{X}_0)$ 及其在推演起点 $t_0$ 的末端初态 $\widetilde{X}_0$（含场内行人内部状态 $X_0$——盲区存量、剩余驻留时长、目的地/流向意图等，以及门外既有排队 $Q_0$）；由上下游监控部分观测并预测的外部到达客流 $d_{0:K-1}$ 与前方剩余容量/下游疏散通行能力 $b_{0:K-1}$（均仅保留预测误差带）；行走动力学参数 $\theta_{\rm dyn}$；完整客流情景 $s=(\widetilde{X}_0,d,b,\theta_{\rm dyn}) \in \mathcal{S}(\mathcal{I}_0)$ |
+| **时空与监控信息** | $t_0, t_{\rm issue}, k, \Delta t, \mathcal{I}_0$ | 推演起点 $t_0$；指令评估时刻 $t_{\rm issue}$；时间步 $k \in \{-L,\dots,K\}$ 与步长 $\Delta t$；发布前可用局部监控与计划信息集 $\mathcal{I}_0$ |
+| **客流情景组成** | $\widetilde{X}_{-L:0}, \widetilde{X}_0=(x_{{\rm vis},0}, z_{{\rm lat},0}), d, b, \theta_{\rm dyn}, s, \Sigma_{\rm tot}, \lambda^*$ | 历史场内外客流状态序列 $\widetilde{X}_{-L:0}=(\widetilde{X}_{-L},\dots,\widetilde{X}_0)$ 及其在推演起点 $t_0$ 的末端初态 $\widetilde{X}_0=(X_0,Q_0)=(x_{{\rm vis},0}, z_{{\rm lat},0})$（拆分为多相机可见区观测锚定分量 $x_{{\rm vis},0}$ 与不可唯一辨识潜变量 $z_{{\rm lat},0}$——含盲区存量、剩余驻留时长、目的地/流向意图及门外既有排队 $Q_0$）；上下游监控部分观测并预测的外部到达客流 $d_{0:K-1}$ 与前方剩余容量/下游疏散通行能力 $b_{0:K-1}$（保留预测误差带）；行走动力学参数 $\theta_{\rm dyn}$；观测—模型—仿真联合误差协方差 $\Sigma_{\rm tot}$ 与最小一致性松弛因子 $\lambda^*$；完整观测相容客流情景 $s=(\widetilde{X}_0,d,b,\theta_{\rm dyn}) \in \mathcal{S}(\mathcal{I}_0)$ |
 | **管控措施与随机性** | $u_0, u \in \mathcal{U}, \xi$ | 现行基准措施 $u_0$；候选刚性管控措施 $u$（含限流入口、物理放行速率上限、通道开关/单向化及起止时刻）；行人微观仿真随机种子流 $\xi$ |
 | **代价与安全红线** | $J(u;s), \Delta J(u;s), g_j(u;s)$ | 情景 $s$ 下措施 $u$ 的平均运行总代价 $J(u;s)$；相比维持现状的代价变化 $\Delta J(u;s)$；第 $j$ 处设施的安全超限指标 $g_j(u;s) \le 0$ |
 | **算力分配与残差代理** | $B_{\rm sim}, \mathcal{S}_N, M_n, \psi(s), g_j^{\rm q}, \mu_{g_j}^{(N)}, \sigma_{g_j}^{(N)}$ | 总仿真次数预算 $B_{\rm sim}$；已测情景集 $\mathcal{S}_N=\{s_1,\dots,s_N\}$ 及各情景重复次数 $M_n$；低维关键客流未知量向量 $\psi(s)$；人数守恒队列底数 $g_j^{\rm q}(u;s)$；随机克里金后验预测均值 $\mu_{g_j}^{(N)}$ 与总预测标准差 $\sigma_{g_j}^{(N)}$ |
 
-### 2.2 多相机观测一致性筛选与相容客流情景集
+### 2.2 多相机观测一致性筛选与观测相容客流情景集
 
-记 $\widetilde{X}_{-L:0} = (\widetilde{X}_{-L}, \dots, \widetilde{X}_0)$ 为历史时段 $[-L\Delta t, 0]$ 内的候选完整客流状态序列（含各步场内状态、行为演化与进出流量），其末端项即为推演起点 $t_0$ 的场内外初态 $\widetilde{X}_0$。给定已知历史措施记录 $u_{-L:0}$ 与当前提供有效画面的相机集合 $\mathcal{C}_{\rm obs}$，执行**多相机观测一致性筛选**，定义相容历史—参数集合：
+设推演起点为 $t_0$，指令评估发布时刻为 $t_{\rm issue} \ge t_0$，历史观测窗口为 $[-L\Delta t, 0]$。受双时钟非预见约束，决策前允许使用的局部观测信息集记为 $\mathcal{I}_0 = \{\omega : \operatorname{observed\_at}(\omega) \le t_0,\ \operatorname{available\_at}(\omega) \le t_{\rm issue}\} \cup \mathcal{P}_0 \cup \mathcal{K}_0$，包含有效相机集合 $\mathcal{C}_{\rm obs}$ 的历史局部观测 $y_{-L:0}$、场景几何与统计先验 $\mathcal{P}_0$ 以及历史与现行管控记录 $\mathcal{K}_0$（含 $u_{-L:0}$）。
+
+记 $\widetilde{X}_{-L:0} = (\widetilde{X}_{-L}, \dots, \widetilde{X}_0)$ 为历史时段内的候选完整客流状态序列，其末端初态 $\widetilde{X}_0 = (X_0, Q_0)$ 按可观测性显式拆分为**可见区观测锚定分量** $x_{{\rm vis},0}$ 与**不可唯一辨识潜变量分量** $z_{{\rm lat},0}$（涵盖盲区存量、游客剩余驻留时长、目的地/流向意图及门外既有排队）。为避免离线死模板匹配或逐维硬盒截断引发空池拒收与情景池过小问题，本文统一仿真历史匹配中的未排除集合（not-ruled-out-yet, NROY set）、控制论中的集员一致集（set-membership consistency set）与交通流反演中的守恒多面体，定义带松弛尺度 $\lambda \ge 1$ 的相容历史—参数集合：
 
 $$
-\mathcal{H}(\mathcal{I}_0) = \Big\{ (\widetilde{X}_{-L:0}, \theta_{\rm dyn}) :\ \mathcal{L}_{\rm obs}\big(H(\widetilde{X}_{-L:0}), y_{-L:0}\big) \le \tau_y,\ C_{\rm phys}(\widetilde{X}_{-L:0}, \theta_{\rm dyn}) \le 0,\ C_{\rm hist}(\widetilde{X}_{-L:0}, \theta_{\rm dyn}; u_{-L:0}) \le 0 \Big\},
+\mathcal{H}_\lambda(\mathcal{I}_0) = \Big\{ (\widetilde{X}_{-L:0}, \theta_{\rm dyn}) \in \mathcal{D}_{\rm phys} :\ \mathcal{L}_{\rm obs}\big(H(\widetilde{X}_{-L:0}; u_{-L:0}), y_{-L:0}\big) \le (\lambda \tau_\alpha)^2,\ C_{\rm hist}(\widetilde{X}_{-L:0}, \theta_{\rm dyn}; u_{-L:0}) \le 0 \Big\},
 \tag{B1}
 $$
 
-其中多视角匹配要求推测出的**同一条历史客流序列**必须同时对得上所有有效相机 $\kappa \in \mathcal{C}_{\rm obs}$ 的历史人数、行走流向与通道过线流量，不能为了凑准某台相机人数而与相邻相机的流向矛盾：
+其中 $\mathcal{D}_{\rm phys} = \{(\widetilde{X}_{-L:0}, \theta_{\rm dyn}) : C_{\rm phys}(\widetilde{X}_{-L:0}, \theta_{\rm dyn}) \le 0\}$ 为满足人数守恒、可行走区域与参数物理边界的守恒多面体可行域；$C_{\rm hist} \le 0$ 表示在已知历史措施 $u_{-L:0}$ 下的客流演化物理连贯性；$H(\cdot)$ 为全体有效相机 $\mathcal{C}_{\rm obs}$ 的联合观测算子（映射历史客流序列至各相机可见人数、行走流向与通道过线流量）。联合观测不可信度 $\mathcal{L}_{\rm obs}$ 采用总误差协方差归一化的马氏二次型，并在出现轻度偏差时通过最小一致性松弛因子 $\lambda^*(\mathcal{I}_0)$ 保障集合非空：
 
 $$
-\big\| H_\kappa(\widetilde{X}_{-L:0}; u_{-L:0}) - y_{\kappa,-L:0} \big\|_{W_\kappa} \le \tau_\kappa, \qquad \forall \kappa \in \mathcal{C}_{\rm obs}.
+\mathcal{L}_{\rm obs}\big(H(\widetilde{X}_{-L:0}; u_{-L:0}), y_{-L:0}\big) = \big(H(\widetilde{X}_{-L:0}; u_{-L:0}) - y_{-L:0}\big)^\top \Sigma_{\rm tot}^{-1} \big(H(\widetilde{X}_{-L:0}; u_{-L:0}) - y_{-L:0}\big), \qquad
+\Sigma_{\rm tot} = \Sigma_{\rm obs} + \Sigma_{\rm disc} + \Sigma_{\rm sim}, \qquad
+\lambda^*(\mathcal{I}_0) = \inf\big\{\lambda \ge 1 : \mathcal{H}_\lambda(\mathcal{I}_0) \neq \emptyset\big\}.
 \tag{B2}
 $$
 
-式中 $W_\kappa$ 为按各观测误差尺度归一化的权重矩阵；$C_{\rm phys} \le 0$ 表示人数守恒、可行走区域与参数合理范围约束；$C_{\rm hist} \le 0$ 表示历史客流演化的物理连贯性。取相容历史序列在 $t_0$ 时刻的末端初态 $\widetilde{X}_0$，结合由上下游相机部分观测并预测的外部来流与下游疏散通行能力误差带 $\mathcal{B}(\mathcal{I}_0, \widetilde{X}_{-L:0}, \theta_{\rm dyn})$（当仿真域包含带监控的上下游区域时，短期到达来流与下游通行能力均由监控直接观测或因果预测给出，仅保留监控范围外及未来窗口的预测误差带），得到完整监控相容客流情景集：
+式 (B2) 中，总误差协方差 $\Sigma_{\rm tot}$ 显式合并了多相机视觉检测误差 $\Sigma_{\rm obs}$、简化物理/仿真模型结构偏差 $\Sigma_{\rm disc}$ 与个体微观随机波动方差 $\Sigma_{\rm sim}$；基准置信阈值 $\tau_\alpha^2 = \chi^2_{m_{\rm obs}, 1-\alpha}$ 按有效观测维数 $m_{\rm obs}$ 与置信水平 $1-\alpha$ 标定。由此形成三档相容判定：当 $\lambda^*(\mathcal{I}_0) = 1$ 时直接取名义相容集 $\mathcal{H}_{\rm eff}(\mathcal{I}_0) = \mathcal{H}_1(\mathcal{I}_0)$；当 $1 < \lambda^*(\mathcal{I}_0) \le \lambda_{\max}$ 时存在轻度检测漂移或模型失配，取适度膨胀集 $\mathcal{H}_{\rm eff}(\mathcal{I}_0) = \mathcal{H}_{\gamma\lambda^*}(\mathcal{I}_0)$（膨胀系数 $\gamma \ge 1$）并同步标记保守度提升；仅当 $\lambda^*(\mathcal{I}_0) > \lambda_{\max}$ 时判定为严重观测异常，触发拒收与现场人工核验告警。
+
+取 $\mathcal{H}_{\rm eff}(\mathcal{I}_0)$ 在 $t_0$ 时刻的末端初态 $\widetilde{X}_0$，结合由上下游相机部分观测并因果预测的外部来流与下游疏散通行能力误差带 $\mathcal{B}(\mathcal{I}_0, \widetilde{X}_{-L:0}, \theta_{\rm dyn})$（当仿真域包含带监控的上下游区域时，短期到达来流与下游通行能力均由监控直接观测或因果预测给出，仅保留监控范围外及未来窗口的预测误差带），得到完整的**观测相容客流情景集**（observation-consistent scenario set）：
 
 $$
-\mathcal{S}(\mathcal{I}_0) = \Big\{ s = (\widetilde{X}_0, d, b, \theta_{\rm dyn}) :\ (\widetilde{X}_{-L:0}, \theta_{\rm dyn}) \in \mathcal{H}(\mathcal{I}_0),\ (d, b) \in \mathcal{B}(\mathcal{I}_0, \widetilde{X}_{-L:0}, \theta_{\rm dyn}) \Big\}.
+\mathcal{S}(\mathcal{I}_0) = \Big\{ s = (\widetilde{X}_0, d, b, \theta_{\rm dyn}) :\ (\widetilde{X}_{-L:0}, \theta_{\rm dyn}) \in \mathcal{H}_{\rm eff}(\mathcal{I}_0),\ (d, b) \in \mathcal{B}(\mathcal{I}_0, \widetilde{X}_{-L:0}, \theta_{\rm dyn}) \Big\}.
 \tag{B3}
 $$
 
-论文 B 主实验采用简单人数守恒、历史人数锚点与联合采样构造 `S0` 作为 $\mathcal{S}(\mathcal{I}_0)$ 的独立输入，保持盲区人数、进出流量、目的地流向与排队状态之间的人数守恒闭合，避免将互不相容的极端人数、极端来流偏差与极端目的地分布硬拼成不切实际的假想情景。
+论文 B 主实验的简单守恒初始化 `S0` 即按上述结构在线构造 $\mathcal{S}(\mathcal{I}_0)$：直接以当前多相机可见人数、断面过线流量与历史流量锚定 $x_{{\rm vis},0}$ 和人数守恒方程，在守恒多面体 $\mathcal{D}_{\rm phys}$ 内对潜变量 $z_{{\rm lat},0}$ 与边界误差带 $(d, b)$ 执行连续参数化采样（如拉丁超立方或低差异序列），再经式 (B2) 的联合不可信度检验与最小松弛机制筛得连续分布的相容情景池。该机制既避免离线单模板匹配导致的无谓空池拒收，又避免将互不相容的极端人数、极端来流与极端目的地分布硬拼成不切实际的假想情景。
 
 ### 2.3 同批客流平行对照推演与限流排队/分流人数守恒
 
