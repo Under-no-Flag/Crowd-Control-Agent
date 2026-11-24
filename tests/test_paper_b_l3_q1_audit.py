@@ -1,6 +1,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit_paper_b_l3_q1 import A, BAND, LIMIT, bounds, diagnostics, paired_changes
 
@@ -42,3 +44,37 @@ def test_paired_peak_contrasts_distinguish_new_and_preexisting_exceedances():
     assert (result["newly_over"], result["back_within"]) == (1, 1)
     assert result["peak_delta_people"] == [-2, 1]
     assert result["service_loss_beyond_band"] == 1
+
+
+def test_revised_limit_changes_joint_q1_but_preserves_service_bounds():
+    revised = 4 * LIMIT
+    matrix = study_pair(revised)
+    cells = {"h": matrix}
+    old = diagnostics(cells, list(matrix))
+    new = diagnostics(cells, list(matrix), limit=revised)
+    assert (old["point_joint_false_accept"], old["unmatched_joint_false_reject"]) == (0, 0)
+    assert (new["point_joint_false_accept"], new["unmatched_joint_false_reject"]) == (1, 1)
+    assert old["unmatched_excess_mean"] == new["unmatched_excess_mean"]
+    matrix["second"][A[2]]["peaks"][1] += 1
+    assert diagnostics(cells, list(matrix), limit=revised)["unmatched_joint_false_reject"] == 0
+    assert paired_changes(cells, limit=revised)["newly_over"] == 1
+
+
+def test_spatial_retest_scores_the_incumbent_after_abstention():
+    from run_paper_b_l3_order_bank import ROOT, paths
+
+    protocol, _, _, _ = paths()
+    if not (ROOT / protocol["work_panel"] / "registration.json").is_file():
+        pytest.skip("The native L3 scorer requires the local work-panel registration")
+    from evaluate_paper_b_l3_full import W
+    from score_paper_b_l3_spatial_retest import panel_score
+
+    matrix = dict(zip(W, study_pair(100).values(), strict=True))
+    matrix[W[1]][A[0]]["peaks"] = [101, 99]
+    decision = dict(action=None, menu=[], status="no_common")
+    policies = dict(q1=[], decisions=[dict(history="h", method="residual", budget="limited",
+                                           decision=decision, calls=dict(total=0))])
+    result = panel_score({"h": matrix}, policies, 100, {"joint": W})
+    summary = result["summary"]["limited/residual"]
+    assert (summary["issued"], summary["new_den"], summary["density_exceed"], summary["worlds"]) == (0, 0, 1, 2)
+    assert result["default_pass"] == 1

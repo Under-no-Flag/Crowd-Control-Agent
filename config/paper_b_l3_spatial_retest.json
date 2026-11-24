@@ -1,0 +1,16 @@
+{
+  "parent": "config/paper_b_l3_full_validation.json",
+  "output": "artifacts/paper_b_baselines/l3_spatial_retest_20261124_v2",
+  "native_root": "E:/PHDResearch/Crowd-Control-Agent/paper_b_baselines/l3_spatial_retest_20261124_v2",
+  "primary_nominal_density_people_m2": 4,
+  "sensitivity_nominal_density_people_m2": [1, 2, 3, 5],
+  "development_comparator": {
+    "history": "Hcheck",
+    "action": "two_way",
+    "statistic": "maximum_of_two_floor_cell_peaks_over_registered_horizon",
+    "sensitivity_percent": [90, 110]
+  },
+  "reference_orders_by_history": {"19121201": 241131, "19121301": 241132},
+  "endpoint": "A branch exceeds the research threshold when either modeled floor has a sampled cell count strictly greater than the limit. Equality passes. Use nominal square area. The development comparator measures change from one development incumbent, not capacity.",
+  "evaluation": "Rerun every policy at each threshold on the same public histories, search and confirmation banks. Freeze all decisions before opening the new orders. For each new order evaluate both worlds and all three actions. Score the six known histories, prior reference orders and new reference orders separately. Score the incumbent whenever no new measure is executed. Preserve service cost and tolerance."
+}

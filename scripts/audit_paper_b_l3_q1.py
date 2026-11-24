@@ -31,7 +31,7 @@ def bounds(matrix,worlds,action):
     return point,unmatched,robust
 
 
-def diagnostics(cells,worlds):
+def diagnostics(cells,worlds,limit=LIMIT):
     excess=[]
     counts=dict(histories=len(cells),nondefault_cells=0,point_service_false_accept=0,
                 unmatched_service_false_reject=0,point_joint_false_accept=0,unmatched_joint_false_reject=0,
@@ -39,12 +39,12 @@ def diagnostics(cells,worlds):
                 any_world_all_spatially_exceed=0,all_worlds_all_spatially_exceed=0)
     for history,matrix in cells.items():
         any_point=any_unmatched=False
-        saturated=[all(max(matrix[w][a]["peaks"])>LIMIT for a in A) for w in worlds]
+        saturated=[all(max(matrix[w][a]["peaks"])>limit for a in A) for w in worlds]
         counts["any_world_all_spatially_exceed"]+=int(any(saturated))
         counts["all_worlds_all_spatially_exceed"]+=int(all(saturated))
         for a in A[1:]:
             point,unmatched,paired=bounds(matrix,worlds,a)
-            local_pass=[max(matrix[w][a]["peaks"])<=LIMIT for w in worlds]
+            local_pass=[max(matrix[w][a]["peaks"])<=limit for w in worlds]
             point_only=point<=BAND<paired
             unmatched_only=paired<=BAND<unmatched
             point_joint=point<=BAND and local_pass[0]
@@ -64,7 +64,7 @@ def diagnostics(cells,worlds):
     return counts
 
 
-def paired_changes(cells):
+def paired_changes(cells,limit=LIMIT):
     """Compare a candidate with the incumbent in the same history and future."""
     peak_delta=[]
     service_delta=[]
@@ -78,8 +78,8 @@ def paired_changes(cells):
                 peak=max(candidate["peaks"])
                 peak_delta.append(peak-baseline_peak)
                 service_delta.append(candidate["total_J"]-base["total_J"])
-                newly_over+=int(baseline_peak<=LIMIT<peak)
-                back_within+=int(peak<=LIMIT<baseline_peak)
+                newly_over+=int(baseline_peak<=limit<peak)
+                back_within+=int(peak<=limit<baseline_peak)
     return dict(comparisons=len(peak_delta),peak_lower=sum(v<0 for v in peak_delta),
                 peak_equal=peak_delta.count(0),peak_higher=sum(v>0 for v in peak_delta),
                 peak_delta_people=[min(peak_delta),max(peak_delta)],newly_over=newly_over,back_within=back_within,
