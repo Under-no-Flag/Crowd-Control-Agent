@@ -1,6 +1,7 @@
 """Paired B5 network reruns on the anonymous receiver hall and the original Bund 3-D project."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
 import msvcrt
@@ -24,6 +25,21 @@ RAW = Path(SPEC["native_root"]).resolve()
 GATES = ROOT / "scripts/paper_b_b5_native_gates.py"
 
 
+@dataclass(frozen=True)
+class Experiment:
+    spec: dict
+    output: Path
+    native: Path
+
+    @classmethod
+    def from_preset(cls, path):
+        spec = load(path)
+        return cls(spec, ROOT / spec["output"], Path(spec["native_root"]).resolve())
+
+
+LEGACY = Experiment(SPEC, OUT, RAW)
+
+
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     unchanged(path, json.loads(json.dumps(data, allow_nan=False)))
@@ -45,18 +61,18 @@ def snapshot(path, body):
         raise ValueError("Changed registered adapter: " + str(path))
 
 
-def cells(role):
+def cells(role, experiment=LEGACY):
     for case in ("hall", "bund"):
-        panel = SPEC[case]
+        panel = experiment.spec[case]
         for history, order in panel[role]:
             for world in panel["worlds"]:
                 for action in panel[role + "_actions"]:
                     yield case, str(history), order, world, action
 
 
-def locations(cell):
+def locations(cell, experiment=LEGACY):
     case, history, order, world, action = cell
-    folder = RAW / case / history / str(order)
+    folder = experiment.native / case / history / str(order)
     if case == "bund":
         folder = folder / world
     branch = folder / (world if case == "hall" else "reference") / action
@@ -67,16 +83,16 @@ def key(cell):
     return "/".join(map(str, cell))
 
 
-def prepare(cell):
+def prepare(cell, experiment=LEGACY):
     case, history, order, world, action = cell
-    folder, branch = locations(cell)
-    panel = SPEC[case]
+    folder, branch = locations(cell, experiment)
+    panel = experiment.spec[case]
     if case == "hall":
         family = load(ROOT/"config/paper_b_blind_cohort.json")
         cfg = hall_config(int(history), order, family["duration_s"], family["hidden_rate"], family["booked"])
         cohort = dict(booked=family["booked"], hidden_rate=family["hidden_rate"], camera_half_width_m=20, destination=WORLDS)
         old_id = next(n for n, v in family["events"].items() if v["history_seed"] == int(history))
-        old = RAW.parent/"branch_blind_cohort_20261123_v1"/"reference"/old_id/"order0"
+        old = experiment.native.parent/"branch_blind_cohort_20261123_v1"/"reference"/old_id/"order0"
         same_file(old/"hall.mm", folder/"hall.mm")
         same_file(HELPER, folder/HELPER.name)
         same_file(GATES, folder/GATES.name)
@@ -87,6 +103,8 @@ def prepare(cell):
         old = ROOT/"artifacts/paper_b_baselines"
         parent = old/"bund_controls_20261118_v2"/history if history == "Hcheck" else old/"l3_dwell_action_cross_20261119_v1"/"native"/history/"ready"
         cfg = load(parent/"effective_config.json")
+        if "control_s" in panel:
+            cfg["control_s"] = panel["control_s"]
         timing = load(ROOT/"config/paper_b_l3_demand_action_cross.json")
         cfg.update(postcutoff_order=order, b5=panel, world_first_rates_up_down={"reference": timing["alternate_rates" if world == "both" else "baseline_rates"]},
                    remaining_dwell_at_cutoff_s={"reference": 30 if world == "both" else 0})
@@ -120,22 +138,23 @@ def registration():
     save(OUT/"registration.json", dict(spec=SPEC, framework_blob=blob, massmotion="11.0.12.0", inputs=sources, cases=configs))
 
 
-def execute(cell, role):
+def execute(cell, role, experiment=LEGACY):
     case, history, order, world, action = cell
-    folder, path = locations(cell)
-    receipt = OUT/"receipts"/role/(key(cell)+".json")
+    folder, path = locations(cell, experiment)
+    receipt = experiment.output/"receipts"/role/(key(cell)+".json")
     cfg = load(folder/"effective_config.json")
     database = path/("result.mmdb" if case == "hall" else "behavior.mmdb")
     if receipt.is_file():
         r = load(receipt)
-        if sha(database) != r["database"] or any(sha(path/n) != h for n,h in r["outputs"].items()):
+        if (r["config"] != sha(folder/"effective_config.json") or sha(database) != r["database"]
+                or any(sha(path/n) != h for n,h in r["outputs"].items())):
             raise ValueError("Changed native receipt " + str(path))
         return
     if path.exists():
-        relative = path.resolve().relative_to(RAW)
+        relative = path.resolve().relative_to(experiment.native)
         if relative.parts[0] != case or relative.parts[-1] != action:
             raise ValueError("Unexpected interrupted branch")
-        dest = RAW/"interrupted"/datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")/relative
+        dest = experiment.native/"interrupted"/datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")/relative
         dest.parent.mkdir(parents=True, exist_ok=True)
         path.rename(dest)
     if case == "hall":
@@ -149,11 +168,13 @@ def execute(cell, role):
         meta = load(path/"run_report.json")
         history_hash, minimum = meta["history_sha256"], meta["minimum_active"]
         outputs = ["run_report.json", "process_report.json", "b5_regions.csv", "b5_crossings.csv"]
+        if cfg["b5"].get("record_link_census"):
+            outputs.append("b5_link_census.csv")
     with sqlite3.connect(database.as_uri()+"?mode=ro", uri=True) as db:
         low, length = db.execute("select min(PopulationCount), count(*) from Population").fetchone()
         if db.execute("pragma quick_check").fetchone()[0] != "ok":
             raise ValueError("Native SQLite integrity failure")
-    if min(low, minimum) <= SPEC["minimum_exclusive"] or length != meta["final_second"]:
+    if min(low, minimum) <= experiment.spec["minimum_exclusive"] or length != meta["final_second"]:
         raise ValueError("Native population or length mismatch")
     outputs.extend(["b5_events.csv", "b5_gates.csv", "frames.csv"])
     save(receipt, dict(case=cell, history=history_hash, database=sha(database), minimum=min(low, minimum), frames=length,

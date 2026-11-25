@@ -1,6 +1,7 @@
 """Directed queue and region balances, and transport kernels for a one-second clock."""
 import math
 from collections import Counter
+from dataclasses import dataclass
 
 
 def gate_step(queue, arrivals, inbound, outbound, control, receiving):
@@ -14,18 +15,62 @@ def gate_step(queue, arrivals, inbound, outbound, control, receiving):
     return admitted, max(0, waiting - admitted)
 
 
+@dataclass
+class EntranceBalance:
+    queues: dict
+    in_transit: dict
+    admitted: dict
+
+
+def entrance_step(queues, in_transit, first_arrivals, leaves, arrivals, drops, capacities):
+    """Advance B5 by one interval. Link keys contain both directed entrances.
+
+    The queue and walking stocks describe service status within the physical regions.
+    Only a physical boundary crossing changes a visitor's region.
+    """
+    if capacities.keys() != queues.keys() or (first_arrivals.keys() | drops.keys()) - queues.keys():
+        raise ValueError("Unknown or missing entrance")
+    if (leaves.keys() | arrivals.keys()) - in_transit.keys():
+        raise ValueError("Unregistered diversion link")
+    inbound, outbound = Counter(), Counter(drops)
+    next_transit = {}
+    for (source, target), previous in in_transit.items():
+        if source == target or source not in queues or target not in queues:
+            raise ValueError("Invalid diversion endpoints")
+        link = source, target
+        leaving, arriving = leaves.get(link, 0), arrivals.get(link, 0)
+        if any(not math.isfinite(n) or n < 0 for n in (previous, leaving, arriving)):
+            raise ValueError("Invalid diversion stock or flow")
+        remaining = previous + leaving - arriving
+        if remaining < -1e-8:
+            raise ValueError("More arrivals than walkers on this diversion link")
+        next_transit[link] = max(0, remaining)
+        outbound[source] += leaving
+        inbound[target] += arriving
+    next_queues, admitted = {}, {}
+    for edge, queue in queues.items():
+        if not math.isfinite(drops.get(edge, 0)) or drops.get(edge, 0) < 0:
+            raise ValueError("Invalid departure from the domain")
+        admitted[edge], next_queues[edge] = gate_step(
+            queue, first_arrivals.get(edge, 0), inbound[edge], outbound[edge], *capacities[edge])
+    return EntranceBalance(next_queues, next_transit, admitted)
+
+
 def region_step(stocks, physical_crossings):
     result = dict(stocks)
+    if "outside" in result or any(not math.isfinite(n) or n < 0 for n in result.values()):
+        raise ValueError("Invalid physical region stocks")
     for (origin, target), value in physical_crossings.items():
-        if value < 0 or origin == target:
+        if (not math.isfinite(value) or value < 0 or origin == target
+                or any(n != "outside" and n not in stocks for n in (origin, target))):
             raise ValueError("Invalid crossing")
         if origin != "outside":
             result[origin] -= value
         if target != "outside":
             result[target] += value
-    if any(v < 0 for v in result.values()):
+    if any(v < -1e-8 for v in result.values()):
         raise ValueError("Negative regional population")
-    return result
+    return {name: max(0, value) for name, value in result.items()}
 
 
 def delay_kernel(samples):

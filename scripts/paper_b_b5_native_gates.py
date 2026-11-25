@@ -38,6 +38,9 @@ class BundEntrances(Journal):
                 self.region[obj] = str(ch)
         self.region_sizes = self.table(directory / "b5_regions.csv", "second region people")
         self.crossings = self.table(directory / "b5_crossings.csv", "second agent origin target")
+        self.link_census = None
+        if cfg["b5"].get("record_link_census"):
+            self.link_census = self.table(directory / "b5_link_census.csv", "second side origin target people")
 
     def mode_limit(self, channel, side, mode):
         if channel != self.cfg["study_channel"]:
@@ -121,6 +124,17 @@ class BundEntrances(Journal):
                 self.tasks(person, route, True)
                 self.event(t, person, "admit", side, edge, edge)
             self.capacity.writerow([t, side, edge, control, receiving, admitted, len(queue)])
+        if self.link_census is not None:
+            # Snapshot the active walking tasks after service, independently of event totals.
+            counts = Counter((trip[0], trip[1][0], edge) for _, trip, edge, _ in self.moving.values()
+                             if trip[1][0] != edge)
+            origin = self.cfg["study_channel"]
+            if any(source != origin for _, source, _ in counts):
+                raise ValueError("Unregistered diversion link")
+            for target in self.channels:
+                if target != origin:
+                    for side in range(2):
+                        self.link_census.writerow([t, side, origin, target, counts[side, origin, target]])
 
     def transition(self, t, aid, old, new):
         origin, target = self.region.get(old, "other"), self.region.get(new, "other")

@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from paper_b_b5_network import delay_kernel, gate_step, limits
-from run_paper_b_b5_network import OUT, SPEC, cells, key, load, locations, save, sha
+from paper_b_b5_network import delay_kernel, entrance_step, limits
+from run_paper_b_b5_network import LEGACY, OUT, SPEC, cells, key, load, locations, save, sha
 
 
 def read_events(branch):
@@ -61,19 +61,19 @@ def schedule(line, t, n, kernel):
             line[t+lag] += n*p
 
 
-def simulate(cell, model, kernels, routing):
+def simulate(cell, model, kernels, routing, experiment=LEGACY):
+    if model not in ("instant", "free_speed", "same_second", "network", "adjacent", "revised"):
+        raise ValueError(f"Unknown B5 model {model!r}")
     case, _, _, world, action = cell
-    folder, _ = locations(cell)
-    cfg, panel = load(folder/"effective_config.json"), SPEC[case]
+    folder, _ = locations(cell, experiment)
+    cfg, panel = load(folder/"effective_config.json"), experiment.spec[case]
     cut = cfg["cutoff_s"]
     end = cut + (cfg["evaluation_s"] if case == "hall" else panel["horizon_s"])
     edges = [(s,s) for s in range(2)] if case == "hall" else [(ch,s) for ch in cfg["channels"] for s in range(2)]
     due = {e:np.zeros(end+1) for e in edges}
-    moves = {e:np.zeros(end+1) for e in edges}
-    queue = dict.fromkeys(edges, 0.)
 
     def transport(kind, side, edge):
-        if model == "instant" or kind == "divert" and model == "same_second":
+        if model == "instant" or kind == "divert" and model in ("same_second", "adjacent"):
             return {0:1.}
         if model == "free_speed":
             rows, gap = cfg["grid_rows"], cfg["grid_spacing_m"]
@@ -115,33 +115,56 @@ def simulate(cell, model, kernels, routing):
                 for (edge,_), weight in routing[side].items():
                     schedule(due[edge,side], start, n*weight, transport("start",side,edge))
 
-    out=[]
+    links = [] if case == "hall" else [((cfg["study_channel"], side), (ch, side))
+            for ch in cfg["channels"] if ch != cfg["study_channel"] for side in range(2)]
+    moves = {link: np.zeros(end + 1) for link in links}
+    transit = dict.fromkeys(links, 0.)
+    queue = dict.fromkeys(edges, 0.)
+    detailed = model in ("revised", "adjacent")
+    out, permitted, walking, after_service = [], [], [], []
     for t in range(end+1):
         capacity = {e:limits(case,cfg,panel,action,t,*e) for e in edges}
-        available = {e:queue[e]+due[e][t]+moves[e][t] for e in edges}
-        diverted = dict.fromkeys(edges,0.)
-        if case == "bund" and model != "instant":
+        first = {edge: line[t] for edge, line in due.items()}
+        available = {e:queue[e]+first[e] for e in edges}
+        arrivals = {link: line[t] for link, line in moves.items()}
+        for (_, dest), count in arrivals.items():
+            available[dest] += count
+        leaves = {}
+        if case == "bund" and model != "instant" and t < end:
             for e in edges:
                 edge, side = e
                 if capacity[e][0] or not available[e]:
                     continue
-                diverted[e]=available[e]
-                options={alt:p for (pref,alt),p in routing[side].items() if pref==edge}
+                options={alt:p for (pref,alt),p in routing[side].items() if pref==edge and capacity[alt,side][0]>0}
                 total=sum(options.values())
+                if not total:
+                    raise ValueError("Closed approach has no calibrated accessible alternative")
                 for dest, fraction in options.items():
                     n=available[e]*fraction/total
-                    if model == "same_second":
+                    link = (e, (dest, side))
+                    leaves[link] = n
+                    if model in ("same_second", "adjacent"):
                         available[dest,side] += n
+                        arrivals[link] += n
                     else:
                         curve=transport("divert",side,dest)
                         if curve.get(0,0)>0:
                             raise ValueError("Distinct entrance areas must have positive transfer time")
-                        schedule(moves[dest,side],t,n,curve)
+                        schedule(moves[link],t,n,curve)
         if t>cut:
             out.append([available[e] for e in edges])
-        for e in edges:
-            _, queue[e] = gate_step(available[e],0,0,diverted[e],*capacity[e])
-    return dict(edges=edges, queue_before_service=out)
+        if t < end:
+            step = entrance_step(queue, transit, first, leaves, arrivals, {}, capacity)
+            queue, transit = step.queues, step.in_transit
+            if detailed:
+                permitted.append([step.admitted[e] for e in edges])
+                if t >= cut:
+                    walking.append([transit[link] for link in links])
+                    after_service.append([queue[e] for e in edges])
+    result = dict(edges=edges, queue_before_service=out)
+    if detailed:
+        result.update(links=links, permits_from_start=permitted, transit_after_service=walking, queue_after_service=after_service)
+    return result
 
 
 def predict():

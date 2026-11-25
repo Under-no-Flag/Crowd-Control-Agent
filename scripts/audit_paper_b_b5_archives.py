@@ -6,22 +6,23 @@ from pathlib import Path
 import sqlite3
 
 from paper_b_b5_network import region_step
-from run_paper_b_b5_network import CONSOLE, OUT, ROOT, SPEC, key, load, locations, save, sha
+from run_paper_b_b5_network import CONSOLE, LEGACY, ROOT, key, load, locations, save, sha
 from summarize_paper_b_bund_direction import command
 
 
-def coordinates(cell, role):
-    case=cell[0]; folder, branch=locations(cell); cfg=load(folder/"effective_config.json")
-    receipt=load(OUT/"receipts"/role/(key(cell)+".json"))
+def coordinates(cell, role, experiment=LEGACY):
+    case=cell[0]; folder, branch=locations(cell, experiment); cfg=load(folder/"effective_config.json")
+    receipt=load(experiment.output/"receipts"/role/(key(cell)+".json"))
     db=branch/("result.mmdb" if case=="hall" else "behavior.mmdb")
     if sha(db)!=receipt["database"]:
         raise ValueError("Changed archive")
-    directory=OUT/"archive"/role/key(cell)
+    directory=experiment.output/"archive"/role/key(cell)
     reader=ROOT/"scripts/read_paper_b_b5_native_sdk.py"
     out=directory/"positions.json"
-    end=cfg["cutoff_s"]+(cfg["evaluation_s"] if case=="hall" else SPEC["bund"]["horizon_s"])
+    panel=experiment.spec["bund"]
+    end=cfg["cutoff_s"]+(cfg["evaluation_s"] if case=="hall" else panel["horizon_s"])
     job=dict(case=case,folder=str(branch),database=str(db),config=str(folder/"effective_config.json"),output=str(out),
-             end=end,cell_m=SPEC["bund"]["cell_m"],sample_step_s=SPEC["bund"]["sample_step_s"],sha256=receipt["database"],reader=sha(reader))
+             end=end,cell_m=panel["cell_m"],sample_step_s=panel["sample_step_s"],sha256=receipt["database"],reader=sha(reader))
     if case=="bund":
         intervals=directory/"floor_intervals.json"
         with sqlite3.connect(db.as_uri()+"?mode=ro",uri=True) as conn:
@@ -41,8 +42,19 @@ def coordinates(cell, role):
     return points
 
 
-def regions(cell, points, live):
-    case=cell[0]; folder,branch=locations(cell); cfg=load(folder/"effective_config.json"); cut=cfg["cutoff_s"]
+def bund_floor_regions(cfg, layout):
+    mapping = {"LowerPromenade": "lower", "MainPlatform": "upper"}
+    for ch in cfg["channels"]:
+        row = layout["events"]["channel_"+str(ch)]
+        for name in row["connections"]+[layout["portals"][m]["floor"] for m in row["mid_portals"]]:
+            if name in mapping and mapping[name] != str(ch):
+                raise ValueError("Floor belongs to multiple physical regions")
+            mapping[name] = str(ch)
+    return mapping
+
+
+def regions(cell, points, live, experiment=LEGACY):
+    case=cell[0]; folder,branch=locations(cell, experiment); cfg=load(folder/"effective_config.json"); cut=cfg["cutoff_s"]
     if case=="hall":
         region=("a","b","center"); stock_error=balance_error=0
         prev=None
@@ -55,13 +67,9 @@ def regions(cell, points, live):
                 balance_error=max(balance_error,max(abs(rebuilt[n]-expected[n]) for n in region))
             prev=expected
         return dict(stock_error=stock_error,balance_error=balance_error,checks=(len(points["rows"])-1)*len(region))
-    end=cut+SPEC["bund"]["horizon_s"]
+    end=cut+experiment.spec["bund"]["horizon_s"]
     layout=load(folder/"geometry/behavior_layout.json")
-    mapping={"LowerPromenade":"lower","MainPlatform":"upper"}
-    for ch in cfg["channels"]:
-        row=layout["events"]["channel_"+str(ch)]
-        for n in row["connections"]+[layout["portals"][m]["floor"] for m in row["mid_portals"]]:
-            mapping[n]=str(ch)
+    mapping=bund_floor_regions(cfg, layout)
     stocks=defaultdict(dict)
     with (branch/"b5_regions.csv").open(newline="") as stream:
         for r in csv.DictReader(stream):

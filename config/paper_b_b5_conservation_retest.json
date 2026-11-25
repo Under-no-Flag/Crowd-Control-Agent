@@ -1,0 +1,33 @@
+{
+  "definition_commit": "6c6bdf3",
+  "calibration_preset": "config/paper_b_b5_network.json",
+  "output": "artifacts/paper_b_baselines/b5_conservation_20261125_v2",
+  "native_root": "E:/PHDResearch/Crowd-Control-Agent/paper_b_baselines/b5_conservation_20261125_v2",
+  "minimum_exclusive": 5000,
+  "hall": {
+    "evaluation": [[23111531, 25112511], [23111532, 25112512]],
+    "worlds": ["left", "right"],
+    "evaluation_actions": ["baseline", "allocate_a", "allocate_b"],
+    "receiving_probe_history": 23111532,
+    "receiving_probe_offsets_s": [35, 75],
+    "receiving_probe_rates": [3, 3],
+    "queue_limit": 180,
+    "service_band_person_s": 1400
+  },
+  "bund": {
+    "evaluation": [["19121202", 25112521], ["19121302", 25112522]],
+    "worlds": ["ready", "both"],
+    "evaluation_actions": ["two_way", "metered", "up_only", "down_only", "closed"],
+    "control_s": 45,
+    "tail_radius_m": 5.0,
+    "receiving_slots_per_edge_s": 4,
+    "metered_slots_per_edge_s": 1,
+    "record_link_census": true,
+    "horizon_s": 200,
+    "cell_m": 5,
+    "sample_step_s": 5,
+    "cell_limits": [100, 159],
+    "service_band_person_s": 2000
+  },
+  "protocol": "Use only the frozen Experiment 2 development histories for walking times, route fractions and post-permit crossings. Seal predictions before creating any evaluation branch. At t apply admissions and record each directed bypass after service, then measure physical region crossings through t+1. Evaluate 45 s intervention and 155 s recovery on the Bund; use all five measures at both issue histories. Compare adjacent versus spatially separated entrances, and permit-as-crossing versus delayed physical crossings. Count conditional measures using native local cell peaks and paired service cost. No outcome-dependent stopping."
+}

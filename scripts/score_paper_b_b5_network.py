@@ -11,7 +11,7 @@ import numpy as np
 from audit_paper_b_b5_archives import coordinates, regions
 from paper_b_b5_network import gate_step, limits
 from predict_paper_b_b5_network import read_events
-from run_paper_b_b5_network import OUT, SPEC, cells, key, load, locations, save, sha
+from run_paper_b_b5_network import LEGACY, OUT, cells, key, load, locations, save, sha
 
 
 def frame_records(path):
@@ -19,9 +19,10 @@ def frame_records(path):
         return [{k:int(v) for k,v in row.items()} for row in csv.DictReader(stream)]
 
 
-def gate_audit(cell, live, forecasts):
-    case, _, _, _, action=cell; folder,branch=locations(cell); cfg=load(folder/"effective_config.json")
-    cut=cfg["cutoff_s"]; horizon=cfg["evaluation_s"] if case=="hall" else SPEC[case]["horizon_s"]
+def gate_audit(cell, live, forecasts, experiment=LEGACY):
+    case, _, _, _, action=cell; folder,branch=locations(cell, experiment); cfg=load(folder/"effective_config.json")
+    panel=experiment.spec[case]
+    cut=cfg["cutoff_s"]; horizon=cfg["evaluation_s"] if case=="hall" else panel["horizon_s"]
     end=cut+horizon
     home, moved, diverted, assigned, observed_admit = [Counter() for _ in range(5)]
     state={}; routes={}; reached=[]; control_diverts=0; transfer_net=Counter(); release=Counter(); requests=[]
@@ -54,7 +55,7 @@ def gate_audit(cell, live, forecasts):
             state[aid]=("queue",side,target)
         elif kind=="divert":
             require_state(aid,"queue",side,origin)
-            if origin==target or aid in routes or limits(case,cfg,SPEC[case],action,t,origin,side)[0]!=0:
+            if origin==target or aid in routes or limits(case,cfg,panel,action,t,origin,side)[0]!=0:
                 raise ValueError("Invalid origin or double counted diversion")
             routes[aid]=(t,side,origin,target); state[aid]=("transfer",side,target)
             diverted[t,origin,side]+=1; assigned[t,target,side]+=1; transfer_net[t]+=1
@@ -94,7 +95,7 @@ def gate_audit(cell, live, forecasts):
                 if t not in (0,end):
                     raise ValueError("Missing native service step")
                 continue
-            row=matrix[ix]; posted,receiving=limits(case,cfg,SPEC[case],action,t,c,s)
+            row=matrix[ix]; posted,receiving=limits(case,cfg,panel,action,t,c,s)
             if (row["control"], row["receiving"])!=(posted,receiving):
                 raise ValueError("Native directional capacities differ from the registered intervention")
             served,after=gate_step(prev[e],home[ix]+moved[ix],0,diverted[ix],posted,receiving)
@@ -129,15 +130,16 @@ def gate_audit(cell, live, forecasts):
         request_identity=hashlib.sha256(json.dumps(sorted(requests),separators=(',',':')).encode()).hexdigest())
 
 
-def one(cell, predictions):
-    case=cell[0]; folder,branch=locations(cell); cfg=load(folder/"effective_config.json"); cut=cfg["cutoff_s"]
-    horizon=cfg["evaluation_s"] if case=="hall" else SPEC[case]["horizon_s"]
+def one(cell, predictions, experiment=LEGACY):
+    case=cell[0]; folder,branch=locations(cell, experiment); cfg=load(folder/"effective_config.json"); cut=cfg["cutoff_s"]
+    panel=experiment.spec[case]
+    horizon=cfg["evaluation_s"] if case=="hall" else panel["horizon_s"]
     live={r["second"]:r for r in frame_records(branch/"frames.csv")}
-    receipt=load(OUT/"receipts/evaluation"/(key(cell)+".json"))
+    receipt=load(experiment.output/"receipts/evaluation"/(key(cell)+".json"))
     if any(sha(branch/n)!=v for n,v in receipt["outputs"].items()):
         raise ValueError("Native output differs from receipt")
-    gate=gate_audit(cell,live,predictions[key(cell)])
-    coords=coordinates(cell,"evaluation"); region=regions(cell,coords,live)
+    gate=gate_audit(cell,live,predictions[key(cell)],experiment)
+    coords=coordinates(cell,"evaluation",experiment); region=regions(cell,coords,live,experiment)
     obs={n:v for n,v in coords.items() if n not in ("rows","database")}
     if obs['absent'] or obs['position_misses'] or obs['floor_misses'] or region['stock_error'] or region['balance_error'] or region.get('crossing_id_mismatch',0):
         raise ValueError(f"Independent archive disagrees: {cell} {obs} {region}")
@@ -149,7 +151,7 @@ def one(cell, predictions):
         cohort=dict(members=[v[0] for v in individual["agents"]],bookings=individual['booked_source_sha256'])
     else:
         outstanding=[r["unfinished_first_trips"] for r in window]
-        if [r[0] for r in coords["rows"]]!=list(range(cut+SPEC[case]["sample_step_s"],cut+horizon+1,SPEC[case]["sample_step_s"])):
+        if [r[0] for r in coords["rows"]]!=list(range(cut+panel["sample_step_s"],cut+horizon+1,panel["sample_step_s"])):
             raise ValueError("Unaligned native grid measurements")
         peak=max(max(r[1:3]) for r in coords["rows"]); cohort=None
         native=load(branch/"run_report.json")
@@ -161,10 +163,11 @@ def one(cell, predictions):
                 floor_grid=coords["rows"] if case=="bund" else [])
 
 
-def summarize(rows):
+def summarize(rows, experiment=LEGACY):
     result={}
     for case in ("hall","bund"):
-        dataset={c:rows[key(c)] for c in cells("evaluation") if c[0]==case}
+        panel=experiment.spec[case]
+        dataset={c:rows[key(c)] for c in cells("evaluation", experiment) if c[0]==case}
         for paired in {c[:4] for c in dataset}:
             if len({r['gate']['request_identity'] for c,r in dataset.items() if c[:4]==paired})!=1:
                 raise ValueError('The applied measures did not see the same visitor IDs and demand times')
@@ -175,23 +178,23 @@ def summarize(rows):
                 peak_rmse=float(np.sqrt(np.mean(d*d))),peak_bias=float(np.mean(d)),peak_mae=float(np.mean(abs(d))),
                 trajectory_rmse=float(np.sqrt(np.mean([g["errors"][model]["trajectory_mse"] for g in gates]))))
             if case=="hall":
-                lim=SPEC[case]["queue_limit"]; preds=np.asarray([g["errors"][model]["predicted_peaks"] for g in gates])>lim
+                lim=panel["queue_limit"]; preds=np.asarray([g["errors"][model]["predicted_peaks"] for g in gates])>lim
                 truth=np.asarray([g["peaks"] for g in gates])>lim
                 p.update(false_alarms=int((preds&~truth).sum()),misses=int((~preds&truth).sum()),actual_positive=int(truth.sum()),tests=int(truth.size))
             stats[model]=p
         delay=[d for g in gates for d in g["reached_delays"]]
         common={}; menus={}
         incumbent="baseline" if case=="hall" else "two_way"
-        for limit in ([SPEC[case]["queue_limit"]] if case=="hall" else SPEC[case]["cell_limits"]):
+        for limit in ([panel["queue_limit"]] if case=="hall" else panel["cell_limits"]):
             opts={};counts=Counter()
             for c,r in dataset.items():
                 b=dataset[c[:-1]+(incumbent,)]
-                good=bool(r["peak"]<=limit and r["J"]-b["J"]<=SPEC[case]["service_band_person_s"])
+                good=bool(r["peak"]<=limit and r["J"]-b["J"]<=panel["service_band_person_s"])
                 opts.setdefault((c[1],c[3]),[])
                 if good:
                     opts[c[1],c[3]].append(c[-1]); counts[c[-1]]+=1
             common[str(limit)]={h:sorted(set.intersection(*(set(v) for (hist,_),v in opts.items() if hist==h))) for h in sorted({c[1] for c in dataset})}
-            menus[str(limit)]=dict(counts={a:counts[a] for a in SPEC[case]["evaluation_actions"]},worlds={"/".join(k):v for k,v in opts.items()},
+            menus[str(limit)]=dict(counts={a:counts[a] for a in panel["evaluation_actions"]},worlds={"/".join(k):v for k,v in opts.items()},
                 spatial_pass=sum(r["peak"]<=limit for r in dataset.values()))
         if case=="hall":
             for group in {c[:3] for c in dataset}:
@@ -219,10 +222,10 @@ def summarize(rows):
             def ambiguity(groups):
                 spread=[v for v in groups.values() if len(v)>1]
                 return dict(same_count_different_peaks=len(spread),max_spread=max((max(v)-min(v) for v in spread),default=0),
-                            straddles={str(limit):sum(min(v)<=limit<max(v) for v in spread) for limit in SPEC[case]["cell_limits"]})
+                            straddles={str(limit):sum(min(v)<=limit<max(v) for v in spread) for limit in panel["cell_limits"]})
             result[case]["same_floor_count"]=dict(all=ambiguity(loose),same_history_world_second=ambiguity(paired))
             action_checks={}
-            for action in SPEC[case]["evaluation_actions"]:
+            for action in panel["evaluation_actions"]:
                 chosen=[r for c,r in dataset.items() if c[-1]==action]
                 entries=[sum(r['region']['control_entries'][s] for r in chosen) for s in (0,1)]
                 maximum=[max(r['gate']['maximum_admitted_per_step'][s] for r in chosen) for s in (0,1)]
