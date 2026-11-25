@@ -1,0 +1,7 @@
+{
+  "id": "quays_group64",
+  "base_id": "festival_commercial_streets_20261125",
+  "scene": "quays",
+  "arrival": "grouped",
+  "visitors_per_group_per_hall": 64
+}

@@ -1,2 +1,7 @@
 # Preserve original PDF bytes and avoid text diffs for scholarly source files.
 *.pdf binary
+
+# The native station project is registered by the SHA-256 of its delivered bytes.
+models/anonymous_station/station.mm binary
+models/scenic_gorge/gorge.mm binary
+models/festival_streets/*.mm binary

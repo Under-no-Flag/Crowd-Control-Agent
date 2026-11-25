@@ -1,0 +1,64 @@
+{
+  "id": "festival_commercial_streets_20261125",
+  "fps": 5, "duration_s": 540, "opening_s": 24,
+  "warm_per_origin": 8, "post_per_origin": 120,
+  "steady_interval_s": 2, "batch_starts_after_open_s": [0, 52, 104], "batch_duration_s": 16,
+  "arrivals": ["steady", "grouped"], "seeds": [251313, 251317, 251329],
+  "service_reference_people_per_m2": 1.0, "sustained_s": 10, "exit_check_s": 180,
+  "phase_s": 22, "changeover_s": 3, "stagger_window_s": 180,
+  "screens": {"seed": 251313, "arrival": "grouped", "second": 105},
+  "scenes": {
+    "quays": {
+      "title": "锦渡会馆商街", "stem": "quays", "controls": ["usual", "stagger", "parallel"],
+      "dwell_s": [8, 16],
+      "floors": {
+        "NorthCourt": [-41,-18,4,20,0], "SouthCourt": [-41,-18,-23,-5,0],
+        "Forum": [-14,-1,-10,11,0], "CanalWalk": [-12,22,-23,-16,0], "MarketSquare": [24,47,-23,14,0]
+      },
+      "links": {
+        "NorthDoor": ["link",[-19,0,7.7],[-13,0,7.7],3.8,true],
+        "SouthDoor": ["link",[-19,0,-7.5],[-13,0,-7.5],3.8,true],
+        "Arcade": ["link",[-2,0,0.8],[25,0,0.8],4.8,false],
+        "CanalDoor": ["link",[-19,0,-19],[-11,0,-19],3.6,true],
+        "QuayLanding": ["link",[21,0,-19],[25,0,-19],3.6,false]
+      },
+      "origins": {
+        "NorthCourt": {"spawn": [-38,-32,8,16], "gather": [-28,11], "exit": "NorthExit"},
+        "SouthCourt": {"spawn": [-38,-32,-19,-10], "gather": [-28,-14], "exit": "SouthExit"}
+      },
+      "exits": {"NorthExit": [44,0,7], "SouthExit": [44,0,-13]},
+      "counters": [[33,0,-14],[38,0,-14],[33,0,-6],[38,0,-6],[33,0,4],[38,0,4]],
+      "cameras": [
+        {"name":"overview","eye":[-34,75,-94],"target":[1,0,-3],"vertical_fov_deg":36},
+        {"name":"detail","eye":[-16,31,-48],"target":[-3,0,-2],"vertical_fov_deg":41}
+      ]
+    },
+    "terraces": {
+      "title": "青禾里坡地夜市", "stem": "terraces", "controls": ["usual", "courtyard", "court_walk"],
+      "dwell_s": [18,34],
+      "floors": {
+        "LowerPlaza": [-44,-23,-15,15,0], "ShopStreet": [-18,9,-2.9,2.9,0],
+        "UpperSquare": [26,48,-15,15,3], "FoodCourt": [-14,9,6,18,0], "GardenWalk": [-16,9,-14,-8,0]
+      },
+      "links": {
+        "StreetEntry": ["link",[-24,0,0],[-17,0,0],4.4,false],
+        "HighRamp": ["ramp",[8,0,0],[27,3,0],4.6,false],
+        "CourtWest": ["link",[-10,0,2],[-10,0,6.95],3.2,false],
+        "CourtEast": ["link",[4.8,0,2],[4.8,0,6.95],3.2,false],
+        "GardenEntry": ["link",[-24,0,-11],[-15,0,-11],3.8,false],
+        "GardenRamp": ["ramp",[8,0,-11],[27,3,-11],3.8,true]
+      },
+      "origins": {
+        "LowerPlaza": {"spawn": [-40,-33,-4,7], "gather": [-28,2], "exit": "UpperExit"},
+        "UpperSquare": {"spawn": [35,42,-5,7], "gather": [31,1], "exit": "LowerExit"}
+      },
+      "exits": {"LowerExit": [-41,0,-10], "UpperExit": [45,3,10]},
+      "counters": [[-14,0,1.9],[-10,0,1.9],[-6,0,1.9],[-2,0,1.9],[2,0,1.9],[6,0,1.9]],
+      "inside_counters": [[-11,0,12],[-7.8,0,14],[-4.6,0,12],[-1.4,0,14],[1.8,0,12],[5,0,14]],
+      "cameras": [
+        {"name":"overview","eye":[-32,68,-94],"target":[1,1,1],"vertical_fov_deg":36},
+        {"name":"detail","eye":[-8,25,-36],"target":[-3,1,2],"vertical_fov_deg":42}
+      ]
+    }
+  }
+}

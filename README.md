@@ -8,9 +8,15 @@
 
 [A/B/C统一代码框架与模块架构](doc/framework/ABC统一代码框架与模块架构.md)给出共享执行内核、A/B方法接口、C策略反馈及独立评价隔离的Mermaid设计草案；尚未实施。
 
+论文 B 的**匿名双接收区现用双端车站模型**。旅客从两条站台经横通道和楼梯到东西站厅，从实际闸道出站。决策只接收两端闸前计数及其可用时间，客流生成器逐人抽取出口偏好。运行 `python scripts/run_paper_b_station_receivers.py all --out artifacts/station_base` 可复现实验。原矩形走廊和预约族保留为历史对照。[原生工程](models/anonymous_station/station.mm) · [场景截图、措施能力与无预约实验](doc/record/2026-11-25_匿名双接收区双端车站无预约管控实验.md)
+
+论文 B 新增**青岚峡观瀑景区**。游客从入口广场过窄桥到平台拍照，可沿原桥或上层山道返回。48 个无预约原生分支比较双向、单向环游和入口暂缓放行，逐区检查桥面、入口和楼梯脚的负荷。[可编辑场景](models/scenic_gorge/gorge.mm) · [原生截图、逐分支结果与复跑](doc/record/2026-11-25_青岚峡观瀑景区客流管控原生实验.md)
+
+论文 B 的两座**文旅商业街**采用独立的可编辑 MassMotion 工程。锦渡会馆商街比较两馆轮放与沿河分流，青禾里坡地夜市比较沿街取餐、内院取餐和坡道分向。45 个无预约分支同时核对主街、等候区、接收区负荷和游客行程。[锦渡会馆工程](models/festival_streets/quays.mm) · [青禾里夜市工程](models/festival_streets/terraces.mm) · [事件参考、场景截图及实验结果](doc/record/2026-11-25_米纳与梨泰院启发的两类文旅商街管控实验.md)
+
 论文 B 外滩 L3 的空间红线复测使用每个 5 米方格 100 人的绝对密度研究门槛，同时与开发历史的常规措施峰值比较。复跑命令为 `python scripts/run_paper_b_l3_spatial_retest.py`。[当前 L3 复测配置](config/paper_b_l3_spatial_retest.json) · [阈值与实验结果](doc/record/2026-11-24_外滩L3空间红线修订与论文B复测.md)
 
-论文 B 在 T10 匿名双接收区按最新观测相容定义直接生成情景，再用原生回放检验。运行 `python scripts/run_paper_b_t10_observation_pool.py all` 可复现 36 题的固定模板对照、在线情景池和抽查结果。[实验配置](config/paper_b_t10_online_pool.json) · [空池、情景多样性与原生验证](doc/record/2026-11-24_论文B新观测相容定义的T10空池与情景多样性检验.md)
+历史 T10 匿名双接收区按观测相容定义直接生成情景，再用原生回放检验。运行 `python scripts/run_paper_b_t10_observation_pool.py all` 可复现 36 题的固定模板对照、在线情景池和抽查结果。[实验配置](config/paper_b_t10_online_pool.json) · [空池、情景多样性与原生验证](doc/record/2026-11-24_论文B新观测相容定义的T10空池与情景多样性检验.md)
 
 论文 B 的式（B5）复验在匿名双接收区和外滩多层三维工程中逐人核对到队与绕行，按有向通道核对放行，并从原生数据库重建逐秒分区人数。实验保留原自由步速底数和提前计入到达的对照。[实验预设](config/paper_b_b5_network.json) · [两组原生复验与结果](doc/record/2026-11-24_式B5匿名双区与外滩多层多通道原生复验.md)
 

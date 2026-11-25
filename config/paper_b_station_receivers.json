@@ -1,0 +1,27 @@
+{
+  "id": "station_receivers_20261125_v1",
+  "cutoff_s": 30,
+  "measurement_end_s": 175,
+  "duration_s": 850,
+  "native_hz": 1,
+  "native_seed": 251125,
+  "history_seed": 15403,
+  "precut_hall_arrivals_per_s": 2,
+  "pulse_starts_after_cut_s": [0, 25, 51],
+  "pulse_duration_s": 12,
+  "alighters_per_second": 16,
+  "car_centres_x_m": [-24, -8, 8, 24],
+  "door_offsets_x_m": [-3.5, 3.5],
+  "policy": {
+    "inspection_period_s": 5,
+    "report_lag_s": 2,
+    "staff_walk_s": 8,
+    "min_approach_people": 12,
+    "min_side_difference": 6
+  },
+  "actions": ["usual", "open_west", "open_east", "field_dispatch"],
+  "design": {"seeds": [251131], "west_probabilities": [0.0, 0.5, 1.0]},
+  "reference": {"seeds": [251141, 251147], "west_probabilities": [0.15, 0.5, 0.85]},
+  "screen": {"min_relative_approach_person_s_gain": 0.05, "max_side_peak_increase_people": 3, "max_stair_peak_increase_people": 3, "max_completion_shortfall_people": 0},
+  "screenshots": {"second": 105, "phase": "reference", "seed": 251141, "west_probability": 0.15, "action": "field_dispatch"}
+}

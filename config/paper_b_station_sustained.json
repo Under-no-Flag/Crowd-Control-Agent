@@ -1,0 +1,10 @@
+{
+  "id": "station_sustained_20261125_v1",
+  "histories": [
+    {"id": "H2", "history_seed": 252011, "native_seed": 252021},
+    {"id": "H3", "history_seed": 252013, "native_seed": 252023}
+  ],
+  "actions": ["usual", "field_dispatch", "sustained_dispatch"],
+  "design": {"west_probabilities": [0.0, 0.5, 1.0], "seeds": [252031]},
+  "reference": {"west_probabilities": [0.15, 0.5, 0.85], "seeds": [252041, 252047]}
+}
