@@ -1,404 +1,157 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 920" width="1600" height="920">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000" role="img" aria-labelledby="title desc">
+  <title id="title">局部视频观测下的人群管控措施评估与方案生成</title>
+  <desc id="desc">以外滩七号通道为例，从推演请求和观测构建相容客流情景，用守恒与容量界预先判别不可行措施。对其余组合开展同情景微观仿真，复核后形成可执行方案、条件方案或联动建议。</desc>
   <defs>
     <style>
-      .title-main { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 22px; font-weight: 700; fill: #16202A; }
-      .title-sub { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 13px; font-weight: 400; fill: #4A5568; }
-      .col-hdr { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 15.5px; font-weight: 700; fill: #FFFFFF; }
-      .panel-hdr { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #FFFFFF; }
-      .sub-hdr { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 13px; font-weight: 700; fill: #1E293B; }
-      .body-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11.8px; font-weight: 400; fill: #334155; }
-      .chip-txt { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; font-size: 11px; font-weight: 500; fill: #1E293B; }
-      .badge-num { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
-      .edge-lbl { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11px; font-weight: 600; fill: #475569; }
-      .math { font-family: "STIX Two Math", "STIX Two Text", "STIXGeneral", "Times New Roman", "PingFang SC", serif; font-size: 12.6px; fill: #0F172A; }
-      .math-compact { font-family: "STIX Two Math", "STIX Two Text", "STIXGeneral", "Times New Roman", "PingFang SC", serif; font-size: 11.6px; fill: #0F172A; }
-      .math-sm { font-family: "STIX Two Math", "STIX Two Text", "STIXGeneral", "Times New Roman", "PingFang SC", serif; font-size: 11.8px; fill: #0F172A; }
-      .mi { font-style: italic; }
-      .eq-tag { font-family: "STIX Two Text", "Times New Roman", serif; font-size: 10.5px; fill: #64748B; }
+      text {font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;fill:#263b43}
+      .title {font-size:34px;font-weight:650;letter-spacing:0.45px;fill:#1f3842}
+      .example {font-size:18px;fill:#3b535d}
+      .stage {font-size:25px;font-weight:650}
+      .subhead {font-size:19px;font-weight:650}
+      .body {font-size:17px;font-weight:400}
+      .route {font-size:16px;font-weight:550;fill:#3e5b67}
+      .action {font-size:18px;font-weight:650}
+      .deliver {font-size:17px;font-weight:500}
+      .edge {fill:none;stroke:#59727c;stroke-width:1.65;stroke-linejoin:round;marker-end:url(#arrow)}
     </style>
-
-    <marker id="arrow-main" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
-    </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2B5B84"/>
-    </marker>
-    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E6B6B"/>
-    </marker>
-    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#A65E1E"/>
-    </marker>
-    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#286B45"/>
-    </marker>
-    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3E4C59"/>
-    </marker>
-    <marker id="arrow-theory" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/>
-    </marker>
+    <marker id="arrow" markerWidth="8" markerHeight="8" viewBox="0 0 10 10" refX="8.5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#59727c"/></marker>
   </defs>
-
-  <!-- 标题区 -->
-  <g id="header-title">
-    <text x="800" y="36" text-anchor="middle" class="title-main">论文 B 数学方案框架：局部视频观测下的人群管控措施效果评估与方案生成</text>
-    <text x="800" y="58" text-anchor="middle" class="title-sub">
-      独立固定简单初始化 <tspan font-weight="600" fill="#2B5B84">S0</tspan> ｜ 共享监控信息集 <tspan class="math-sm">ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan></tspan> 与总仿真次数 <tspan class="math-sm"><tspan class="mi">B</tspan><tspan baseline-shift="sub" font-size="72%">sim</tspan></tspan> ｜ 同情景对比与动态算力分配闭环
-    </text>
+  <rect width="1280" height="1000" fill="#ffffff"/>
+  <g id="request-example">
+    <text x="36" y="60" class="title">局部视频观测下的人群管控措施评估与方案生成</text>
+    <text x="38" y="98" class="action" style="fill:#315c72">推演请求示例</text>
+    <text x="164" y="98" class="example">外滩 7 号通道采取限流或单向通行后，哪一侧容易回溢？与维持双向通行相比，哪种措施更合适？</text>
+    <line x1="37" y1="121" x2="1244" y2="121" stroke="#a9b9c0" stroke-width="1"/>
   </g>
-
-  <!-- ================= 第 1 栏：监控相容客流情景集 ================= -->
-  <g id="stage-1-scenario">
-    <rect x="30" y="76" width="340" height="588" rx="10" fill="#F4F7FB" stroke="#2B5B84" stroke-width="1.8"/>
-    <path d="M 30 86 Q 30 76 40 76 L 360 76 Q 370 76 370 86 L 370 116 L 30 116 Z" fill="#2B5B84"/>
-    <text x="200" y="102" text-anchor="middle" class="col-hdr">① 监控相容客流情景生成</text>
-
-    <!-- 1a 输入信息 -->
-    <g id="stage-1a-input">
-      <rect x="46" y="132" width="308" height="106" rx="7" fill="#FFFFFF" stroke="#B7CCE0" stroke-width="1.2"/>
-      <text x="58" y="153" class="sub-hdr">发布前可用监控与计划信息 <tspan class="math">ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan></tspan></text>
-      <text x="58" y="175" class="body-txt">• 多相机局部监控 <tspan class="math-sm"><tspan class="mi">y</tspan><tspan baseline-shift="sub" font-size="72%">κ,−L:0</tspan></tspan>（<tspan class="math-sm"><tspan class="mi">κ</tspan> ∈ 𝒞<tspan baseline-shift="sub" font-size="72%">obs</tspan></tspan>）</text>
-      <text x="58" y="196" class="body-txt">• 历史措施 <tspan class="math-sm"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan></tspan>、场地几何与先验 <tspan class="math-sm">𝒫<tspan baseline-shift="sub" font-size="72%">0</tspan>, 𝒦<tspan baseline-shift="sub" font-size="72%">0</tspan></tspan></text>
-      <text x="58" y="218" class="body-txt">• 简单人数守恒初态集 <tspan font-weight="700" fill="#2B5B84">S0</tspan></text>
-    </g>
-
-    <line x1="200" y1="238" x2="200" y2="262" stroke="#2B5B84" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
-
-    <!-- 1b 多相机观测一致性筛选 -->
-    <g id="stage-1b-consistency">
-      <rect x="46" y="264" width="308" height="162" rx="7" fill="#FFFFFF" stroke="#B7CCE0" stroke-width="1.2"/>
-      <text x="58" y="285" class="sub-hdr">多相机观测一致性筛选</text>
-      <rect x="56" y="295" width="288" height="84" rx="5" fill="#E6EFF8" stroke="#9BB9D9" stroke-width="1"/>
-      <text x="200" y="317" text-anchor="middle" class="math-compact" font-size="11.1px">
-        ‖<tspan class="mi">H</tspan><tspan baseline-shift="sub" font-size="72%">κ</tspan>(<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>; <tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>) − <tspan class="mi">y</tspan><tspan baseline-shift="sub" font-size="72%">κ,−L:0</tspan>‖<tspan baseline-shift="sub" font-size="72%">Wκ</tspan> ≤ <tspan class="mi">τ</tspan><tspan baseline-shift="sub" font-size="72%">κ</tspan>, ∀<tspan class="mi">κ</tspan>∈𝒞<tspan baseline-shift="sub" font-size="72%">obs</tspan>
-      </text>
-      <text x="200" y="342" text-anchor="middle" class="math-compact" font-size="10.8px">
-        <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">phys</tspan>(<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>, <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>) ≤ 0, <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">hist</tspan>(<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>, <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>; <tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>) ≤ 0
-      </text>
-      <text x="200" y="366" text-anchor="middle" class="math-sm">
-        ℋ(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) ∩ ℬ(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">−L:0</tspan>, <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>)   <tspan class="eq-tag">(B1–B2)</tspan>
-      </text>
-      <rect x="56" y="389" width="88" height="24" rx="4" fill="#F0F5FA" stroke="#B7CCE0"/>
-      <text x="100" y="405" text-anchor="middle" class="chip-txt">人数守恒</text>
-      <rect x="156" y="389" width="88" height="24" rx="4" fill="#F0F5FA" stroke="#B7CCE0"/>
-      <text x="200" y="405" text-anchor="middle" class="chip-txt">几何可达</text>
-      <rect x="256" y="389" width="88" height="24" rx="4" fill="#F0F5FA" stroke="#B7CCE0"/>
-      <text x="300" y="405" text-anchor="middle" class="chip-txt">多视角流向匹配</text>
-    </g>
-
-    <line x1="200" y1="426" x2="200" y2="450" stroke="#2B5B84" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
-
-    <!-- 1c 相容情景集 S(I0) -->
-    <g id="stage-1c-set">
-      <rect x="46" y="452" width="308" height="196" rx="7" fill="#FFFFFF" stroke="#B7CCE0" stroke-width="1.2"/>
-      <text x="58" y="473" class="sub-hdr">相容客流情景集 <tspan class="math">𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>)</tspan></text>
-      <rect x="56" y="483" width="288" height="44" rx="5" fill="#E6EFF8" stroke="#9BB9D9" stroke-width="1"/>
-      <text x="200" y="510" text-anchor="middle" class="math">
-        𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) = { <tspan class="mi">s</tspan> = (<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">d</tspan>, <tspan class="mi">b</tspan>, <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>) }   <tspan class="eq-tag">(B3)</tspan>
-      </text>
-      <rect x="56" y="539" width="138" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
-      <text x="125" y="557" text-anchor="middle" class="chip-txt" font-weight="600">场内内部状态与排队</text>
-      <text x="125" y="574" text-anchor="middle" class="math-sm"><tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan> = (<tspan class="mi">X</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>, <tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>)</text>
-
-      <rect x="206" y="539" width="138" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
-      <text x="275" y="557" text-anchor="middle" class="chip-txt" font-weight="600">上游预测来流(误差带)</text>
-      <text x="275" y="574" text-anchor="middle" class="math-sm"><tspan class="mi">d</tspan><tspan baseline-shift="sub" font-size="72%">0:K−1</tspan></text>
-
-      <rect x="56" y="592" width="138" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
-      <text x="125" y="610" text-anchor="middle" class="chip-txt" font-weight="600">下游预测能力(误差带)</text>
-      <text x="125" y="627" text-anchor="middle" class="math-sm"><tspan class="mi">b</tspan><tspan baseline-shift="sub" font-size="72%">0:K−1</tspan></text>
-
-      <rect x="206" y="592" width="138" height="44" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
-      <text x="275" y="610" text-anchor="middle" class="chip-txt" font-weight="600">行走动力学参数</text>
-      <text x="275" y="627" text-anchor="middle" class="math-sm"><tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan></text>
-    </g>
+  <g id="request-inputs">
+    <text x="37" y="186" class="stage" style="fill:#315c72">明确推演请求</text>
+    <rect x="221" y="143" width="1023" height="123" fill="#f2f7f9" stroke="#9bb4bf" stroke-width="1.2"/>
+    <line x1="558" y1="159" x2="558" y2="249" stroke="#b8cbd3" stroke-width="1"/>
+    <line x1="892" y1="159" x2="892" y2="249" stroke="#b8cbd3" stroke-width="1"/>
+  <g id="requested-task">
+    <text x="239" y="172" class="subhead" style="fill:#315c72">任务与候选措施</text>
+    <text x="239" y="204" class="body">目标区域、推演起点与预测时长</text>
+    <text x="239" y="229" class="body">现行及候选措施的点位、类型、</text>
+    <text x="239" y="254" class="body">方向、限流强度与持续时长</text>
   </g>
-
-  <!-- 栏间主箭头 1 -> 2 -->
-  <line x1="370" y1="370" x2="404" y2="370" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-main)"/>
-
-  <!-- ================= 第 2 栏：同批客流平行对照与排队守恒 ================= -->
-  <g id="stage-2-counterfactual">
-    <rect x="406" y="76" width="370" height="588" rx="10" fill="#F1F8F7" stroke="#1E6B6B" stroke-width="1.8"/>
-    <path d="M 406 86 Q 406 76 416 76 L 766 76 Q 776 76 776 86 L 776 116 L 406 116 Z" fill="#1E6B6B"/>
-    <text x="591" y="102" text-anchor="middle" class="col-hdr">② 同批客流平行对照与排队守恒</text>
-
-    <!-- 2a 同批客流平行对照 -->
-    <g id="stage-2a-paired-sim">
-      <rect x="422" y="132" width="338" height="162" rx="7" fill="#FFFFFF" stroke="#A7D4CE" stroke-width="1.2"/>
-      <text x="434" y="153" class="sub-hdr">同批客流平行对照推演（固定随机源）</text>
-
-      <rect x="432" y="164" width="318" height="32" rx="5" fill="#F1F5F9" stroke="#94A3B8"/>
-      <text x="444" y="184" class="body-txt" font-weight="600" fill="#475569">现状 <tspan class="math-sm"><tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan></tspan></text>
-      <line x1="506" y1="180" x2="562" y2="180" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow-main)"/>
-      <text x="652" y="184" text-anchor="middle" class="math-sm"><tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u₀,s,ξ</tspan> → <tspan class="mi">J</tspan>(<tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>; <tspan class="mi">s</tspan>)</text>
-
-      <rect x="432" y="203" width="318" height="32" rx="5" fill="#E3F2F0" stroke="#1E6B6B"/>
-      <text x="444" y="223" class="body-txt" font-weight="700" fill="#1E6B6B">候选 <tspan class="math-sm"><tspan class="mi">u</tspan>∈𝒰</tspan></text>
-      <line x1="506" y1="219" x2="562" y2="219" stroke="#1E6B6B" stroke-width="1.4" marker-end="url(#arrow-teal)"/>
-      <text x="652" y="223" text-anchor="middle" class="math-sm"><tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u,s,ξ</tspan> → <tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>)</text>
-
-      <rect x="432" y="242" width="318" height="42" rx="5" fill="#E6F4F2" stroke="#99CBC4"/>
-      <text x="591" y="267" text-anchor="middle" class="math-compact">
-        <tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">k+1</tspan><tspan baseline-shift="super" font-size="72%">u,s,ξ</tspan> = <tspan class="mi">F</tspan>(<tspan class="mi">X̃</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u,s,ξ</tspan>, <tspan class="mi">d</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>, <tspan class="mi">b</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>, <tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>; <tspan class="mi">θ</tspan><tspan baseline-shift="sub" font-size="72%">dyn</tspan>, <tspan class="mi">ξ</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan>)   <tspan class="eq-tag">(B4)</tspan>
-      </text>
-    </g>
-
-    <line x1="591" y1="294" x2="591" y2="316" stroke="#1E6B6B" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
-
-    <!-- 2b 限流排队积压与分流人数守恒 -->
-    <g id="stage-2b-risk-transfer">
-      <rect x="422" y="318" width="338" height="190" rx="7" fill="#FFFFFF" stroke="#A7D4CE" stroke-width="1.2"/>
-      <text x="434" y="339" class="sub-hdr">限流排队积压与分流人数守恒</text>
-
-      <!-- 微型物理风险转移拓扑示意 -->
-      <rect x="434" y="349" width="84" height="36" rx="5" fill="#FEF3C7" stroke="#D97706"/>
-      <text x="476" y="365" text-anchor="middle" class="chip-txt" font-weight="600">门外排队</text>
-      <text x="476" y="379" text-anchor="middle" class="math-sm"><tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> + <tspan class="mi">D</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan></text>
-
-      <line x1="518" y1="367" x2="544" y2="367" stroke="#1E6B6B" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
-
-      <rect x="546" y="349" width="88" height="36" rx="5" fill="#E3F2F0" stroke="#1E6B6B"/>
-      <text x="590" y="365" text-anchor="middle" class="chip-txt" font-weight="600">限流入口</text>
-      <text x="590" y="379" text-anchor="middle" class="math-sm">放行 <tspan class="mi">A</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
-
-      <line x1="634" y1="367" x2="660" y2="367" stroke="#1E6B6B" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
-
-      <rect x="662" y="349" width="86" height="36" rx="5" fill="#EFF6FF" stroke="#3B82F6"/>
-      <text x="705" y="365" text-anchor="middle" class="chip-txt" font-weight="600">目标区 <tspan class="mi">R</tspan></text>
-      <text x="705" y="379" text-anchor="middle" class="math-sm">余量 <tspan class="mi">C</tspan><tspan baseline-shift="super" font-size="72%">recv</tspan></text>
-
-      <!-- 改道箭头与标签完全错开 -->
-      <path d="M 590 385 L 590 403 L 660 403" fill="none" stroke="#9A3412" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arrow-amber)"/>
-      <text x="580" y="407" text-anchor="end" class="chip-txt" fill="#9A3412">未放行客流积压 / 改道</text>
-      <rect x="662" y="391" width="86" height="24" rx="4" fill="#FFF7ED" stroke="#EA580C"/>
-      <text x="705" y="407" text-anchor="middle" class="math-sm">邻区 <tspan class="mi">R′</tspan> (<tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan>)</text>
-
-      <rect x="432" y="423" width="318" height="74" rx="5" fill="#E6F4F2" stroke="#99CBC4"/>
-      <text x="591" y="444" text-anchor="middle" class="math-compact">
-        <tspan class="mi">A</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> = min{ <tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> + <tspan class="mi">D</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan> − <tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan>, <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">ctrl</tspan>(<tspan class="mi">u</tspan>), <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">recv</tspan>(<tspan class="mi">u</tspan>) }
-      </text>
-      <text x="591" y="468" text-anchor="middle" class="math-compact">
-        <tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">k+1</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> = <tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> + <tspan class="mi">D</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan> − <tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> − <tspan class="mi">A</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan>   <tspan class="eq-tag">(B5)</tspan>
-      </text>
-      <text x="591" y="489" text-anchor="middle" class="chip-txt" fill="#0F4C4C">人数守恒：被拦客流全部计入门外排队或邻区分流</text>
-    </g>
-
-    <line x1="591" y1="508" x2="591" y2="530" stroke="#1E6B6B" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
-
-    <!-- 2c 相对代价差与安全硬约束 -->
-    <g id="stage-2c-metrics">
-      <rect x="422" y="532" width="338" height="116" rx="7" fill="#FFFFFF" stroke="#A7D4CE" stroke-width="1.2"/>
-      <text x="434" y="553" class="sub-hdr">单情景相对效应与安全硬约束</text>
-      <rect x="432" y="563" width="318" height="74" rx="5" fill="#E6F4F2" stroke="#99CBC4"/>
-      <text x="591" y="585" text-anchor="middle" class="math">
-        Δ<tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>) = <tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>) − <tspan class="mi">J</tspan>(<tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>; <tspan class="mi">s</tspan>)   <tspan class="eq-tag">(B6)</tspan>
-      </text>
-      <text x="591" y="611" text-anchor="middle" class="math-compact">
-        <tspan class="mi">g</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>) = ℛ<tspan baseline-shift="sub" font-size="72%">ξ</tspan>[ max<tspan baseline-shift="sub" font-size="72%">k</tspan>(<tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">j,k</tspan><tspan baseline-shift="super" font-size="72%">u,s,ξ</tspan> − <tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">j,max</tspan>) ] ≤ 0   <tspan class="eq-tag">(B7)</tspan>
-      </text>
-      <text x="591" y="630" text-anchor="middle" class="chip-txt" fill="#475569">含末端队列代价；局部回溢单列硬约束</text>
-    </g>
+  <g id="field-inputs">
+    <text x="577" y="172" class="subhead" style="fill:#315c72">截至签发时可用的资料</text>
+    <text x="577" y="204" class="body">场地路网、相机覆盖及既有管控记录</text>
+    <text x="577" y="229" class="body">推演起点前的人数、流向和过线流量</text>
+    <text x="577" y="254" class="body">上游来流与下游通行能力的预测范围</text>
   </g>
-
-  <!-- 栏间主箭头 2 -> 3 -->
-  <line x1="776" y1="370" x2="810" y2="370" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-main)"/>
-
-  <!-- ================= 第 3 栏：有限次数高危情景搜索 ================= -->
-  <g id="stage-3-budget">
-    <rect x="812" y="76" width="350" height="588" rx="10" fill="#FDF8F2" stroke="#A65E1E" stroke-width="1.8"/>
-    <path d="M 812 86 Q 812 76 822 76 L 1152 76 Q 1162 76 1162 86 L 1162 116 L 812 116 Z" fill="#A65E1E"/>
-    <text x="987" y="102" text-anchor="middle" class="col-hdr">③ 有限次数高危情景搜索</text>
-
-    <!-- 3a 预筛与CRN估计 -->
-    <g id="stage-3a-prescreen">
-      <rect x="828" y="132" width="318" height="122" rx="7" fill="#FFFFFF" stroke="#E8C7A4" stroke-width="1.2"/>
-      <text x="840" y="153" class="sub-hdr">人数守恒队列底数与平行对照均值</text>
-      <text x="840" y="174" class="body-txt">1. 守恒式 (B11–B12) 给队列底数 <tspan class="math-sm"><tspan class="mi">g</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan><tspan baseline-shift="super" font-size="72%">q</tspan></tspan> 并筛必回溢时长</text>
-      <text x="840" y="194" class="body-txt">2. 已测情景 <tspan class="math-sm">𝒮<tspan baseline-shift="sub" font-size="72%">N</tspan></tspan> 跑 <tspan class="math-sm"><tspan class="mi">M</tspan><tspan baseline-shift="sub" font-size="72%">n</tspan></tspan> 次对齐种子平行对照：</text>
-      <rect x="838" y="204" width="298" height="40" rx="5" fill="#FBF0E4" stroke="#E2B487"/>
-      <text x="987" y="229" text-anchor="middle" class="math-compact">
-        Δ̂<tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan><tspan baseline-shift="sub" font-size="72%">n</tspan>) = (1/<tspan class="mi">M</tspan><tspan baseline-shift="sub" font-size="72%">n</tspan>)∑Δℓ<tspan baseline-shift="sub" font-size="72%">n</tspan><tspan baseline-shift="super" font-size="72%">(m)</tspan>,  <tspan class="mi">σ̂</tspan><tspan baseline-shift="sub" font-size="72%">gj</tspan><tspan baseline-shift="super" font-size="72%">2</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan><tspan baseline-shift="sub" font-size="72%">n</tspan>)  <tspan class="eq-tag">(B17)</tspan>
-      </text>
-    </g>
-
-    <line x1="987" y1="254" x2="987" y2="276" stroke="#A65E1E" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
-
-    <!-- 3b 误差分解与自适应循环 -->
-    <g id="stage-3b-adaptive">
-      <rect x="828" y="278" width="318" height="224" rx="7" fill="#FFFFFF" stroke="#E8C7A4" stroke-width="1.2"/>
-      <text x="840" y="299" class="sub-hdr">随机克里金残差引导 + 红线投算 + 真实终审</text>
-      <rect x="838" y="309" width="298" height="58" rx="5" fill="#FBF0E4" stroke="#E2B487"/>
-      <text x="987" y="331" text-anchor="middle" class="math-compact">
-        <tspan class="mi">ĝ</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan><tspan baseline-shift="sub" font-size="72%">n</tspan>) = <tspan class="mi">g</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan><tspan baseline-shift="super" font-size="72%">q</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan><tspan baseline-shift="sub" font-size="72%">n</tspan>) + <tspan class="mi">δ</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan>(<tspan class="mi">ψ</tspan>(<tspan class="mi">s</tspan><tspan baseline-shift="sub" font-size="72%">n</tspan>)) + <tspan class="mi">ε</tspan><tspan baseline-shift="sub" font-size="72%">j,n</tspan>,  <tspan class="mi">δ</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan>∼𝒢𝒫
-      </text>
-      <text x="987" y="354" text-anchor="middle" class="math-sm">
-        <tspan class="mi">U</tspan><tspan baseline-shift="sub" font-size="72%">gj</tspan><tspan baseline-shift="super" font-size="72%">(N)</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>) = <tspan class="mi">μ</tspan><tspan baseline-shift="sub" font-size="72%">gj</tspan><tspan baseline-shift="super" font-size="72%">(N)</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>) + <tspan class="mi">β</tspan><tspan baseline-shift="sub" font-size="72%">ucb</tspan><tspan class="mi">σ</tspan><tspan baseline-shift="sub" font-size="72%">gj</tspan><tspan baseline-shift="super" font-size="72%">(N)</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>)  <tspan class="eq-tag">(B18–B19)</tspan>
-      </text>
-
-      <!-- 两类误差定向补算 -->
-      <rect x="838" y="378" width="144" height="74" rx="5" fill="#FFF7ED" stroke="#F59E0B"/>
-      <text x="910" y="396" text-anchor="middle" class="chip-txt" font-weight="700" fill="#9A3412">空白主动补点 <tspan class="eq-tag">(B20)</tspan></text>
-      <text x="910" y="416" text-anchor="middle" class="chip-txt">按 Straddle/UCB 补测</text>
-      <text x="910" y="434" text-anchor="middle" class="chip-txt">真仿证伪反例即早停</text>
-
-      <rect x="992" y="378" width="144" height="74" rx="5" fill="#FFF7ED" stroke="#F59E0B"/>
-      <text x="1064" y="396" text-anchor="middle" class="chip-txt" font-weight="700" fill="#9A3412">红线 OCBA 加密 <tspan class="eq-tag">(B21)</tspan></text>
-      <text x="1064" y="416" text-anchor="middle" class="math-sm"><tspan class="mi">w</tspan><tspan baseline-shift="sub" font-size="72%">n</tspan> ∝ <tspan class="mi">σ̂</tspan><tspan baseline-shift="sub" font-size="72%">gj</tspan> / max(|<tspan class="mi">ĝ</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan>|, <tspan class="mi">ε</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>)</text>
-      <text x="1064" y="434" text-anchor="middle" class="chip-txt">真实微观仿真终审拍板</text>
-
-      <!-- 预算循环提示条 + 原生循环箭头图标 -->
-      <rect x="838" y="462" width="298" height="28" rx="4" fill="#FEF3C7" stroke="#D97706"/>
-      <path d="M 861 472 A 5.5 5.5 0 1 1 857 480" fill="none" stroke="#92400E" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M 859 470 L 864 472 L 860 476 Z" fill="#92400E"/>
-      <text x="995" y="480" text-anchor="middle" class="chip-txt" font-weight="600" fill="#92400E">代理仅引导选点，真实仿真耗尽 <tspan class="math-sm"><tspan class="mi">B</tspan><tspan baseline-shift="sub" font-size="72%">sim</tspan></tspan> 终审</text>
-    </g>
-
-    <line x1="987" y1="502" x2="987" y2="524" stroke="#A65E1E" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
-
-    <!-- 3c 效应上下界与四态划分 -->
-    <g id="stage-3c-bounds">
-      <rect x="828" y="526" width="318" height="122" rx="7" fill="#FFFFFF" stroke="#E8C7A4" stroke-width="1.2"/>
-      <text x="840" y="547" class="sub-hdr">相容集相对效应边界</text>
-      <rect x="838" y="557" width="298" height="38" rx="5" fill="#FBF0E4" stroke="#E2B487"/>
-      <text x="987" y="581" text-anchor="middle" class="math-compact">
-        <tspan text-decoration="underline">Δ<tspan class="mi">J</tspan></tspan>(<tspan class="mi">u</tspan>) = inf<tspan baseline-shift="sub" font-size="72%">s∈𝒮</tspan> Δ<tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>),   <tspan text-decoration="overline">Δ<tspan class="mi">J</tspan></tspan>(<tspan class="mi">u</tspan>) = sup<tspan baseline-shift="sub" font-size="72%">s∈𝒮</tspan> Δ<tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>)   <tspan class="eq-tag">(B13)</tspan>
-      </text>
-      <rect x="838" y="606" width="72" height="30" rx="4" fill="#DCFCE7" stroke="#16A34A"/>
-      <text x="874" y="625" text-anchor="middle" class="chip-txt" fill="#166534">改善 &lt; −<tspan class="mi">δ</tspan></text>
-      <rect x="914" y="606" width="66" height="30" rx="4" fill="#F1F5F9" stroke="#94A3B8"/>
-      <text x="947" y="625" text-anchor="middle" class="chip-txt">[−<tspan class="mi">δ</tspan>, <tspan class="mi">δ</tspan>]</text>
-      <rect x="984" y="606" width="80" height="30" rx="4" fill="#FEF9C3" stroke="#CA8A04"/>
-      <text x="1024" y="625" text-anchor="middle" class="chip-txt" fill="#854D0E">情景依赖</text>
-      <rect x="1068" y="606" width="68" height="30" rx="4" fill="#FEF3C7" stroke="#B45309"/>
-      <text x="1102" y="625" text-anchor="middle" class="chip-txt" fill="#78350F">恶化 &gt; <tspan class="mi">δ</tspan></text>
-    </g>
+  <g id="decision-criteria">
+    <text x="911" y="172" class="subhead" style="fill:#315c72">评价条件与计算预算</text>
+    <text x="911" y="204" class="body">排队容量、局部拥挤红线</text>
+    <text x="911" y="229" class="body">相对现状可容许的服务损失</text>
+    <text x="911" y="254" class="body">可用的微观仿真次数</text>
   </g>
-
-  <!-- 栏间主箭头 3 -> 4 -->
-  <line x1="1162" y1="370" x2="1196" y2="370" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-main)"/>
-
-  <!-- ================= 第 4 栏：管控方案、余量与启用条件生成（森林松绿系，无红紫） ================= -->
-  <g id="stage-4-decision">
-    <rect x="1198" y="76" width="372" height="588" rx="10" fill="#F2FAF5" stroke="#286B45" stroke-width="1.8"/>
-    <path d="M 1198 86 Q 1198 76 1208 76 L 1560 76 Q 1570 76 1570 86 L 1570 116 L 1198 116 Z" fill="#286B45"/>
-    <text x="1384" y="102" text-anchor="middle" class="col-hdr">④ 管控方案、余量与启用条件生成</text>
-
-    <!-- 4a 可接受集与最小最大后悔 -->
-    <g id="stage-4a-acceptable">
-      <rect x="1214" y="132" width="340" height="142" rx="7" fill="#FFFFFF" stroke="#A6D1B8" stroke-width="1.2"/>
-      <text x="1226" y="153" class="sub-hdr">安全可行措施集与稳健优选</text>
-      <rect x="1224" y="163" width="320" height="98" rx="5" fill="#E6F4EC" stroke="#8FC4A8"/>
-      <text x="1384" y="186" text-anchor="middle" class="math-compact">
-        𝒰<tspan baseline-shift="sub" font-size="72%">acc</tspan>(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) = { <tspan class="mi">u</tspan>∈𝒰 : sup<tspan baseline-shift="sub" font-size="72%">s</tspan> <tspan class="mi">g</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan>(<tspan class="mi">u</tspan>;<tspan class="mi">s</tspan>)≤0 ∀<tspan class="mi">j</tspan>, <tspan text-decoration="overline">Δ<tspan class="mi">J</tspan></tspan>(<tspan class="mi">u</tspan>)≤<tspan class="mi">ε</tspan><tspan baseline-shift="sub" font-size="72%">loss</tspan> }
-      </text>
-      <text x="1384" y="204" text-anchor="middle" class="eq-tag">(B14) 不触发回溢底线 + 允许等待代价裕度</text>
-      <line x1="1240" y1="214" x2="1528" y2="214" stroke="#B7D9C6" stroke-dasharray="3,2"/>
-      <text x="1384" y="236" text-anchor="middle" class="math-compact">
-        <tspan class="mi">u</tspan><tspan baseline-shift="super" font-size="72%">*</tspan> ∈ arg min<tspan baseline-shift="sub" font-size="72%">u∈𝒰acc</tspan> sup<tspan baseline-shift="sub" font-size="72%">s∈𝒮</tspan> [ <tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>;<tspan class="mi">s</tspan>) − min<tspan baseline-shift="sub" font-size="72%">v∈𝒰feas(s)</tspan> <tspan class="mi">J</tspan>(<tspan class="mi">v</tspan>;<tspan class="mi">s</tspan>) ]
-      </text>
-      <text x="1384" y="253" text-anchor="middle" class="eq-tag">(B15) 最坏后悔最小优选</text>
-    </g>
-
-    <line x1="1384" y1="274" x2="1384" y2="296" stroke="#286B45" stroke-width="1.6" marker-end="url(#arrow-green)"/>
-
-    <!-- 4b 有效客流范围与现场核实条件 -->
-    <g id="stage-4b-domain">
-      <rect x="1214" y="298" width="340" height="106" rx="7" fill="#FFFFFF" stroke="#A6D1B8" stroke-width="1.2"/>
-      <text x="1226" y="319" class="sub-hdr">有效客流范围与现场核实阈值</text>
-      <rect x="1224" y="329" width="320" height="44" rx="5" fill="#E6F4EC" stroke="#8FC4A8"/>
-      <text x="1384" y="356" text-anchor="middle" class="math-compact">
-        Ω<tspan baseline-shift="sub" font-size="72%">u</tspan> = { <tspan class="mi">s</tspan>∈𝒮(ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>) : <tspan class="mi">g</tspan><tspan baseline-shift="sub" font-size="72%">j</tspan>(<tspan class="mi">u</tspan>;<tspan class="mi">s</tspan>)≤0 ∀<tspan class="mi">j</tspan>, Δ<tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>;<tspan class="mi">s</tspan>)≤<tspan class="mi">ε</tspan><tspan baseline-shift="sub" font-size="72%">loss</tspan> }   <tspan class="eq-tag">(B16)</tspan>
-      </text>
-      <text x="1384" y="393" text-anchor="middle" class="chip-txt" fill="#1F5738">换算为执勤可查指标（如门外排队上界 Q̄<tspan baseline-shift="sub" font-size="72%">base</tspan> ≤ 36 人）</text>
-    </g>
-
-    <line x1="1384" y1="404" x2="1384" y2="426" stroke="#286B45" stroke-width="1.6" marker-end="url(#arrow-green)"/>
-
-    <!-- 4c 四档具体业务交付内容 -->
-    <g id="stage-4c-tiers">
-      <rect x="1214" y="428" width="340" height="220" rx="7" fill="#FFFFFF" stroke="#A6D1B8" stroke-width="1.2"/>
-      <text x="1226" y="449" class="sub-hdr">四档具体交付（参数 + 安全余量 + 启用前提）</text>
-
-      <rect x="1224" y="460" width="320" height="40" rx="5" fill="#ECFDF5" stroke="#10B981"/>
-      <rect x="1232" y="469" width="76" height="22" rx="4" fill="#059669"/>
-      <text x="1270" y="484" text-anchor="middle" class="badge-num">① 直接方案</text>
-      <text x="1316" y="484" class="chip-txt">点位 + 限流强度—时长带 + 最坏排队余量</text>
-
-      <rect x="1224" y="506" width="320" height="40" rx="5" fill="#EFF6FF" stroke="#3B82F6"/>
-      <rect x="1232" y="515" width="76" height="22" rx="4" fill="#2563EB"/>
-      <text x="1270" y="530" text-anchor="middle" class="badge-num">② 对比优选</text>
-      <text x="1316" y="530" class="chip-txt">安全可行清单 + 首选 <tspan class="math-sm"><tspan class="mi">u</tspan><tspan baseline-shift="super" font-size="72%">*</tspan></tspan> + 排队代价对比</text>
-
-      <rect x="1224" y="552" width="320" height="40" rx="5" fill="#FFFBEB" stroke="#F59E0B"/>
-      <rect x="1232" y="561" width="76" height="22" rx="4" fill="#D97706"/>
-      <text x="1270" y="576" text-anchor="middle" class="badge-num">③ 预备方案</text>
-      <text x="1316" y="576" class="chip-txt">措施参数 + 启用前现场核验排队阈值 <tspan class="math-sm">Ω<tspan baseline-shift="sub" font-size="72%">u</tspan></tspan></text>
-
-      <rect x="1224" y="598" width="320" height="40" rx="5" fill="#F1F5F9" stroke="#64748B"/>
-      <rect x="1232" y="607" width="76" height="22" rx="4" fill="#475569"/>
-      <text x="1270" y="622" text-anchor="middle" class="badge-num">④ 联动告警</text>
-      <text x="1316" y="622" class="chip-txt">暂缓单点限流 + 远端截流与盲区补看位置</text>
-    </g>
   </g>
-
-  <!-- ================= 底部左栏：理论机理支撑 ================= -->
-  <g id="bottom-theory">
-    <rect x="30" y="704" width="746" height="190" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.6"/>
-    <path d="M 30 714 Q 30 704 40 704 L 766 704 Q 776 704 776 714 L 776 740 L 30 740 Z" fill="#475569"/>
-    <text x="403" y="727" text-anchor="middle" class="panel-hdr">理论机理支撑：为何局部观测与 S0 下仍能可靠判别</text>
-
-    <rect x="46" y="754" width="350" height="124" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="58" y="775" class="sub-hdr">1. 内部状态配对抵消与容量反转 <tspan class="eq-tag">(B8)</tspan></text>
-    <rect x="56" y="786" width="330" height="44" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
-    <text x="221" y="813" text-anchor="middle" class="math-compact">
-      sup<tspan baseline-shift="sub" font-size="72%">s</tspan> [<tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>) − <tspan class="mi">J</tspan>(<tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>; <tspan class="mi">s</tspan>)] ≤ sup<tspan baseline-shift="sub" font-size="72%">s</tspan> <tspan class="mi">J</tspan>(<tspan class="mi">u</tspan>; <tspan class="mi">s</tspan>) − inf<tspan baseline-shift="sub" font-size="72%">s</tspan> <tspan class="mi">J</tspan>(<tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>; <tspan class="mi">s</tspan>)
-    </text>
-    <text x="58" y="850" class="body-txt">• 消去措施无关项 <tspan class="math-sm"><tspan class="mi">J</tspan><tspan baseline-shift="sub" font-size="72%">shared</tspan>(<tspan class="mi">s</tspan>)</tspan>，只保留干预交互差异</text>
-    <text x="58" y="868" class="body-txt">• 内部状态未知时（如驻留/意图），相对减量仍可稳定</text>
-
-    <rect x="410" y="754" width="350" height="124" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
-    <text x="422" y="775" class="sub-hdr">2. 守恒约束下的强度—时长可行窗口 <tspan class="eq-tag">(B9–B12)</tspan></text>
-    <rect x="420" y="786" width="330" height="44" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
-    <text x="585" y="813" text-anchor="middle" class="math">
-      max{ 0, <tspan class="mi">λ</tspan> − (<tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">max</tspan> − <tspan class="mi">Q̄</tspan><tspan baseline-shift="sub" font-size="72%">0</tspan>)/<tspan class="mi">T</tspan> } ≤ <tspan class="mi">c</tspan> ≤ <tspan class="mi">c</tspan><tspan baseline-shift="sub" font-size="72%">max</tspan><tspan baseline-shift="super" font-size="72%">target</tspan>
-    </text>
-    <text x="422" y="850" class="body-txt">• 上游防回溢要求 <tspan class="math-sm"><tspan class="mi">c</tspan></tspan> 存在下界，且随持续时长 <tspan class="math-sm"><tspan class="mi">T</tspan></tspan> 升高</text>
-    <text x="422" y="868" class="body-txt">• 联合目标区上限，界定可行的有限时间调控窗口</text>
+  <g id="flow-from-request">
+    <path class="edge" d="M731 266 V297"/>
   </g>
-
-  <!-- 理论支撑向上虚线连接至 Stage 2 与 Stage 3 -->
-  <path d="M 591 704 L 591 666" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-theory)"/>
-  <path d="M 670 704 L 670 684 L 987 684 L 987 666" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-theory)"/>
-  <text x="830" y="679" text-anchor="middle" class="edge-lbl">理论界定预筛与配对准则</text>
-
-  <!-- ================= 底部右栏：独立参考验证与评价闭环（青石板灰系，无红紫） ================= -->
-  <g id="bottom-validation">
-    <rect x="812" y="704" width="758" height="190" rx="10" fill="#F4F6F9" stroke="#3E4C59" stroke-width="1.6"/>
-    <path d="M 812 714 Q 812 704 822 704 L 1560 704 Q 1570 704 1570 714 L 1570 740 L 812 740 Z" fill="#3E4C59"/>
-    <text x="1191" y="727" text-anchor="middle" class="panel-hdr">独立参考验证：同仿真次数多基线对照与三维决策评价闭环</text>
-
-    <rect x="828" y="754" width="322" height="124" rx="7" fill="#FFFFFF" stroke="#BCC7D4"/>
-    <text x="840" y="775" class="sub-hdr">同监控（<tspan class="math-sm">ℐ<tspan baseline-shift="sub" font-size="72%">0</tspan>, S0</tspan>）同次数（<tspan class="math-sm"><tspan class="mi">B</tspan><tspan baseline-shift="sub" font-size="72%">sim</tspan></tspan>）对照</text>
-    <text x="840" y="797" class="body-txt">• 阈值规则 / 单一预测 / 纯黑盒代理 / 错位最坏</text>
-    <text x="840" y="817" class="body-txt">• 均匀稳健 / 固定池 OCBA vs. <tspan font-weight="700" fill="#1F364D">守恒+残差引导法</tspan></text>
-    <text x="840" y="839" class="body-txt">• 场景：链式通道结构 → 外滩多相机耦合路网</text>
-    <text x="840" y="861" class="body-txt">• 拓展：替换 <tspan class="math-sm">S0</tspan> 为论文 A 初态的 <tspan font-weight="600">A+B</tspan> 交叉测试</text>
-
-    <rect x="1164" y="754" width="390" height="124" rx="7" fill="#FFFFFF" stroke="#BCC7D4"/>
-    <text x="1176" y="775" class="sub-hdr">隔离参考真值下的决策质量评价 <tspan class="eq-tag">(B29)</tspan></text>
-    <rect x="1174" y="785" width="370" height="62" rx="5" fill="#EBF0F5" stroke="#9FB0C0"/>
-    <text x="1359" y="809" text-anchor="middle" class="math-compact">
-      Coverage = (1/<tspan class="mi">n</tspan><tspan baseline-shift="sub" font-size="72%">task</tspan>)∑<tspan class="mi">χ</tspan><tspan baseline-shift="sub" font-size="72%">ℓ</tspan><tspan baseline-shift="super" font-size="72%">rec</tspan>,   HarmRate<tspan baseline-shift="sub" font-size="72%">rec</tspan> = ∑<tspan class="mi">χ</tspan><tspan baseline-shift="sub" font-size="72%">ℓ</tspan><tspan baseline-shift="super" font-size="72%">rec</tspan><tspan class="mi">χ</tspan><tspan baseline-shift="sub" font-size="72%">ℓ</tspan><tspan baseline-shift="super" font-size="72%">harm</tspan> / ∑<tspan class="mi">χ</tspan><tspan baseline-shift="sub" font-size="72%">ℓ</tspan><tspan baseline-shift="super" font-size="72%">rec</tspan>
-    </text>
-    <text x="1359" y="835" text-anchor="middle" class="math-compact">
-      <tspan text-decoration="overline">Δ<tspan class="mi">J</tspan><tspan baseline-shift="super" font-size="72%">ref</tspan></tspan><tspan baseline-shift="sub" font-size="72%">all</tspan> = (1/<tspan class="mi">n</tspan><tspan baseline-shift="sub" font-size="72%">task</tspan>) ∑ [ <tspan class="mi">J</tspan><tspan baseline-shift="sub" font-size="72%">ℓ</tspan><tspan baseline-shift="super" font-size="72%">ref</tspan>(<tspan class="mi">a</tspan><tspan baseline-shift="sub" font-size="72%">ℓ</tspan>) − <tspan class="mi">J</tspan><tspan baseline-shift="sub" font-size="72%">ℓ</tspan><tspan baseline-shift="super" font-size="72%">ref</tspan>(<tspan class="mi">u</tspan><tspan baseline-shift="sub" font-size="72%">0,ℓ</tspan>) ]
-    </text>
-    <text x="1359" y="866" text-anchor="middle" class="chip-txt" fill="#334155">同步核查真实超限人数、最坏后悔及条件满足率</text>
+  <g id="observation-consistent-scenarios">
+    <text x="37" y="346" class="stage" style="fill:#79603d">构建观测相容</text>
+    <text x="37" y="379" class="stage" style="fill:#79603d">客流情景</text>
+    <rect x="221" y="300" width="1023" height="126" fill="#fbf8f1" stroke="#b7a386" stroke-width="1.2"/>
+  <g id="latent-state">
+    <text x="239" y="332" class="subhead" style="fill:#79603d">构造候选客流状态</text>
+    <text x="239" y="364" class="body">根据可见客流和人数守恒，组合盲区</text>
+    <text x="239" y="388" class="body">人数、排队、剩余驻留时间与流向。</text>
   </g>
-
-  <!-- Stage 4 到独立验证的连线 -->
-  <line x1="1384" y1="664" x2="1384" y2="702" stroke="#3E4C59" stroke-width="2" marker-end="url(#arrow-slate)"/>
-  <text x="1394" y="688" class="edge-lbl" fill="#3E4C59">冻结方案 → 独立参考真值核验</text>
+  <g id="history-match">
+    <text x="579" y="332" class="subhead" style="fill:#79603d">核对历史观测</text>
+    <text x="579" y="364" class="body">逐相机比对人数、流向与过线量，</text>
+    <text x="579" y="388" class="body">保留误差范围内的候选状态。</text>
+  </g>
+  <g id="future-scenarios">
+    <text x="914" y="332" class="subhead" style="fill:#79603d">形成多种未来情景</text>
+    <text x="914" y="364" class="body">为保留的状态匹配相容的上游来流</text>
+    <text x="914" y="388" class="body">和下游通行能力，覆盖其预测误差。</text>
+  </g>
+    <path class="edge" d="M530 361 H561"/>
+    <path class="edge" d="M862 361 H893"/>
+  </g>
+  <g id="flow-to-prescreen">
+    <path class="edge" d="M529 426 V459"/>
+  </g>
+  <g id="capacity-prescreen">
+    <text x="37" y="502" class="stage" style="fill:#326773">仿真前的</text>
+    <text x="37" y="535" class="stage" style="fill:#326773">可行性预筛</text>
+    <rect x="221" y="462" width="599" height="114" fill="#f0f6f6" stroke="#93afb3" stroke-width="1.2"/>
+  <g id="conservation-bound">
+    <text x="239" y="492" class="subhead" style="fill:#326773">用人数守恒估计积压下界</text>
+    <text x="239" y="524" class="body">按最少到队、最多放行及改道人数推算积压，绕行者抵达才计入邻队。</text>
+    <text x="239" y="549" class="body">检验该下界能否推出预设指标越限。局部拥挤须核对同一空间范围。</text>
+  </g>
+    <path class="edge" d="M820 519 H863"/>
+    <rect x="866" y="462" width="378" height="114" fill="#f8faf9" stroke="#9aaeb3" stroke-width="1.2"/>
+  <g id="infeasible-for-unconditional-use">
+    <text x="884" y="492" class="subhead" style="fill:#326773">已能判定某相容情景必然越限</text>
+    <text x="884" y="524" class="body">记录越限位置与失效情景，将该措施</text>
+    <text x="884" y="549" class="body">移出无条件推荐集。</text>
+  </g>
+  </g>
+  <g id="flow-to-simulation">
+    <path class="edge" d="M529 576 V626"/>
+    <text x="545" y="608" class="route">其余组合按预测风险安排仿真</text>
+  </g>
+  <g id="paired-simulation">
+    <text x="37" y="673" class="stage" style="fill:#35665a">同情景微观</text>
+    <text x="37" y="706" class="stage" style="fill:#35665a">对照仿真</text>
+    <rect x="221" y="629" width="1023" height="124" fill="#f1f7f4" stroke="#92b1a5" stroke-width="1.2"/>
+  <g id="paired-runs">
+    <text x="239" y="659" class="subhead" style="fill:#35665a">配对运行 MassMotion</text>
+    <text x="239" y="691" class="body">同一情景共享初态、需求和随机源，</text>
+    <text x="239" y="715" class="body">分别运行现行措施与候选措施。</text>
+  </g>
+  <g id="targeted-runs">
+    <text x="579" y="659" class="subhead" style="fill:#35665a">比较措施效果并追加仿真</text>
+    <text x="579" y="691" class="body">比较回溢位置与时段、局部拥挤和</text>
+    <text x="579" y="715" class="body">服务损失，补测高风险与临界情景。</text>
+  </g>
+  <g id="independent-check">
+    <text x="914" y="659" class="subhead" style="fill:#35665a">独立复核入选方案</text>
+    <text x="914" y="691" class="body">用新的随机种子复核关键情景，</text>
+    <text x="914" y="715" class="body">比较各情景的效果与最小安全余量。</text>
+  </g>
+    <path class="edge" d="M530 691 H561"/>
+    <path class="edge" d="M862 691 H893"/>
+  </g>
+  <g id="flow-to-delivery">
+    <path class="edge" d="M731 753 V786"/>
+  </g>
+  <g id="field-delivery">
+    <text x="37" y="833" class="stage" style="fill:#415776">形成现场</text>
+    <text x="37" y="866" class="stage" style="fill:#415776">管控建议</text>
+    <rect x="221" y="789" width="1023" height="175" fill="#f4f6f9" stroke="#9fadb9" stroke-width="1.2"/>
+    <line x1="471" y1="803" x2="471" y2="872" stroke="#c3cdd4" stroke-width="1"/>
+    <line x1="718" y1="803" x2="718" y2="872" stroke="#c3cdd4" stroke-width="1"/>
+    <line x1="983" y1="803" x2="983" y2="872" stroke="#c3cdd4" stroke-width="1"/>
+  <g id="direct">
+    <text x="238" y="818" class="action" style="fill:#415776">各情景均安全有效</text>
+    <text x="238" y="845" class="body">给出可直接执行的措施</text>
+    <text x="238" y="871" class="body">及上下游安全余量。</text>
+  </g>
+  <g id="ranked">
+    <text x="487" y="818" class="action" style="fill:#415776">多个方案均可行</text>
+    <text x="487" y="845" class="body">列出可行方案与首选，</text>
+    <text x="487" y="871" class="body">比较等待和拥挤代价。</text>
+  </g>
+  <g id="conditional">
+    <text x="734" y="818" class="action" style="fill:#415776">仅部分情景可行</text>
+    <text x="734" y="845" class="body">给出预备方案与启用前</text>
+    <text x="734" y="871" class="body">须现场核实的客流阈值。</text>
+  </g>
+  <g id="escalation">
+    <text x="999" y="818" class="action" style="fill:#415776">单点措施缺乏安全方案</text>
+    <text x="999" y="845" class="body">明确暂缓措施、补看盲区</text>
+    <text x="999" y="871" class="body">及外围联动管控点位。</text>
+  </g>
+    <line x1="239" y1="882" x2="1226" y2="882" stroke="#b6c2ce" stroke-width="1"/>
+    <text x="239" y="912" class="action" style="fill:#415776">执行参数</text>
+    <text x="335" y="912" class="deliver">管控点位、措施类型与方向、限流强度与持续时长范围、启用前核验阈值</text>
+    <text x="239" y="941" class="action" style="fill:#415776">效果预报</text>
+    <text x="335" y="941" class="deliver">回溢与拥挤的位置和时段、上下游最小排队与密度余量、相对现状的服务变化</text>
+  </g>
 </svg>
