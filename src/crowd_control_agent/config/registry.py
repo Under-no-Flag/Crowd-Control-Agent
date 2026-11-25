@@ -62,6 +62,8 @@ class Registry:
 
 
 def builtins():
+    from crowd_control_agent.methods.assessment.bund import BundAssessment
+    from crowd_control_agent.simulation.bund import BundRunner, load_bund
     from crowd_control_agent.simulation.runner import StreetRunner, load_street
     registry = Registry()
     registry.register(ModuleSpec("initializer", "visible_counts", "1", VisibleCounts))
@@ -71,4 +73,6 @@ def builtins():
         registry.register_scene(SceneAdapter(name, "1", load_street, StreetRunner))
     registry.register(ModuleSpec("assessment", "paired_all_worlds", "1", PairedServiceScreen, streets))
     registry.register(ModuleSpec("assessment", "first_world", "1", lambda: PairedServiceScreen(True), streets))
+    registry.register_scene(SceneAdapter("bund_waterfront", "2", load_bund, BundRunner))
+    registry.register(ModuleSpec("assessment", "bund_wait_and_service", "1", BundAssessment, ("bund_waterfront",)))
     return registry

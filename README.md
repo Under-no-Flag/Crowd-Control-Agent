@@ -6,7 +6,7 @@
 
 文档按 [framework：四份核心研究方案](doc/framework/)、[feasibility：可行性与可解性分析](doc/feasibility/)、[specs：场景与评价规范定义](doc/specs/)、[plans：实施计划](doc/plans/)、[record：实验与运行记录](doc/record/) 分类；其中 `doc/framework/` 下 4 份持续迭代的核心研究方案不带日期前缀，其余文档统一使用 `YYYY-MM-DD_标题` 前缀。公共框架图、文献资料与数学教材分别位于 [assets](doc/assets/)、[literature](doc/literature/) 与 [refs](doc/refs/)，完整规则见 [AGENTS.md](AGENTS.md#文档组织与命名)。
 
-**A/B/C 统一框架已用于论文 B 的商街实验。** 从仓库根目录使用 Python 3.11+ 安装一次，之后通过同一个入口检查预设、运行设计和独立评分。原生运行使用 MassMotion 11，`plan` 可在无仿真器的机器上检查配置。独立评分需要先有已封存的设计结果。[架构设计及已接入范围](doc/framework/ABC统一代码框架与模块架构.md) · [预设与协议](config/experiments/) · [核心代码](src/crowd_control_agent/)
+**论文 B 的商街和外滩滨水游客实验共用 A/B/C 统一框架。** 从仓库根目录使用 Python 3.11+ 安装一次，之后通过同一个入口检查预设、运行设计和独立评分。原生运行使用 MassMotion 11，`plan` 可在无仿真器的机器上检查配置。独立评分需要先有已封存的设计结果。[架构设计及已接入范围](doc/framework/ABC统一代码框架与模块架构.md) · [预设与协议](config/experiments/) · [核心代码](src/crowd_control_agent/)
 
 ```powershell
 python -m pip install -e .
@@ -25,7 +25,9 @@ crowd-control evaluate --preset paper_b_quays --reference config/experiments/hel
 
 论文 B 的两座**文旅商业街**采用独立的可编辑 MassMotion 工程。锦渡会馆商街比较两馆轮放与沿河分流，青禾里坡地夜市比较沿街取餐、内院取餐和坡道分向。45 个无预约分支同时核对主街、等候区、接收区负荷和游客行程。[锦渡会馆工程](models/festival_streets/quays.mm) · [青禾里夜市工程](models/festival_streets/terraces.mm) · [事件参考、场景截图及实验结果](doc/record/2026-11-25_米纳与梨泰院启发的两类文旅商街管控实验.md)
 
-论文 B 外滩 L3 的空间红线复测使用每个 5 米方格 100 人的绝对密度研究门槛，同时与开发历史的常规措施峰值比较。复跑命令为 `python scripts/run_paper_b_l3_spatial_retest.py`。[当前 L3 复测配置](config/paper_b_l3_spatial_retest.json) · [阈值与实验结果](doc/record/2026-11-24_外滩L3空间红线修订与论文B复测.md)
+**当前外滩 L3** 使用 `crowd-control run --preset paper_b_bund_visits`。游客分时从边界入场，自愿观景后自行寻路，7 号坡道的两端由 MassMotion 原生门禁控制。评分分别统计观景、入口受阻、完成访问和局部高密度持续时长。公开输入为截点前两处局部计数。[当前情景库目录](config/experiments/scene_bank.json) · [数据、回放与复跑命令](doc/record/2026-11-25_外滩游客驻留原生排队与L3情景库修订.md)
+
+旧版 L3 的固定起行次序、门额和空间阈值实验保留用于历史复现。旧版“未完成首程人秒”包括观景和行走，将其用作入口等待会高估等待代价。[历史阈值实验](doc/record/2026-11-24_外滩L3空间红线修订与论文B复测.md)
 
 历史 T10 匿名双接收区按观测相容定义直接生成情景，再用原生回放检验。运行 `python scripts/run_paper_b_t10_observation_pool.py all` 可复现 36 题的固定模板对照、在线情景池和抽查结果。[实验配置](config/paper_b_t10_online_pool.json) · [空池、情景多样性与原生验证](doc/record/2026-11-24_论文B新观测相容定义的T10空池与情景多样性检验.md)
 

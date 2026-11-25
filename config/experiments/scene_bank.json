@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "levels": {
+    "L0": {"archive": "v1/L0", "use": "analytic_queue"},
+    "L1": {"archive": "v1/L1", "use": "historical_anonymous_two_zone"},
+    "L2": {"archive": "v1/L2", "use": "historical_anonymous_multi_zone"},
+    "L3": {
+      "scene": "bund_waterfront",
+      "preset": "paper_b_bund_visits",
+      "reference": "config/experiments/heldout/bund_visits.json",
+      "public_counts": "config/experiments/observations/bund_landings.csv",
+      "legacy": "v1/L3",
+      "legacy_use": "Historical prescribed releases, route allocation and conservation regression only. Outstanding first transfers include voluntary viewing and normal walking.",
+      "use": "Synthetic local waterfront visits, observed approaches, physical directional crossings and timed gate operations.",
+      "field_calibration": null
+    },
+    "L4": {"archive": "v1/L4", "use": "field_aggregate_observations"}
+  }
+}

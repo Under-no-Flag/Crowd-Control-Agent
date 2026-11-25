@@ -33,9 +33,13 @@ def evaluate(workflow, reference_file):
         for r in results:
             if r.branch.control == task.baseline:
                 continue
-            gain, time = paired_margins(task, r, baseline[r.branch.scenario, r.branch.seed])
-            comparisons.append({**asdict(r.branch), "recommended": r.branch.control in accepted,
-                                "exit_margin_people": gain, "duration_margin_s": time, "passed": min(gain, time) >= 0})
+            matched = baseline[r.branch.scenario, r.branch.seed]
+            if hasattr(workflow.assessment, "comparison"):
+                margins = workflow.assessment.comparison(task, r, matched)
+            else:
+                gain, time = paired_margins(task, r, matched)
+                margins = {"exit_margin_people": gain, "duration_margin_s": time, "passed": min(gain, time) >= 0}
+            comparisons.append({**asdict(r.branch), "recommended": r.branch.control in accepted, **margins})
         issued = [c for c in comparisons if c["recommended"]]
         harmful = sum(not c["passed"] for c in issued)
         score = {"decision_sha256": decision_sha, "native_branches": len(results), "case_histories": 1,

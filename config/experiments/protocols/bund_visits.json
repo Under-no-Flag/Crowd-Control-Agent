@@ -1,0 +1,21 @@
+{
+  "experiment_id": "paper_b_bund_visits_v2",
+  "task_id": "waterfront_120s",
+  "scene": "bund_waterfront",
+  "cutoff_s": 120,
+  "issue_s": 120,
+  "visible": ["lower_landing", "upper_landing"],
+  "scenarios": ["balanced_ordinary", "shifted_ordinary", "balanced_long", "shifted_long"],
+  "controls": ["two_way", "metered", "up_only", "down_only", "closed"],
+  "baseline": "two_way",
+  "design_seeds": [25112611],
+  "design_budget": 20,
+  "reference_budget": 20,
+  "sustained_s": 10,
+  "min_exit_gain_people": 0,
+  "scene_options": {},
+  "exit_check_s": 360,
+  "service_reference_people_per_m2": 4.0,
+  "counts_input": "bund_landings",
+  "reference_digest": "4eafa8636da97f5c545cda1e28847cc31f8a4d36f849c13d58fa2baae7c4fdd8"
+}

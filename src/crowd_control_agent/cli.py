@@ -13,18 +13,21 @@ from .provenance import read
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="crowd-control", description=__doc__)
-    parser.add_argument("stage", choices=["plan", "run", "evaluate"])
+    parser.add_argument("stage", choices=["plan", "run", "evaluate", "bank", "diagnose"])
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
     parser.add_argument("--preset", default="paper_b_quays")
     parser.add_argument("--config", type=Path, help="JSON settings overlay")
     parser.add_argument("--out", type=Path, help="Experiment storage root")
+    parser.add_argument("--bank-dir", type=Path, help="Destination for the versioned scene bank")
     parser.add_argument("--workers", type=int)
     for role in ("initializer", "policy", "assessment"):
         parser.add_argument("--" + role)
     parser.add_argument("--reference", type=Path, help="Committed input for the offline evaluation stage")
     args = parser.parse_args(argv)
-    if (args.stage == "evaluate") != (args.reference is not None):
-        parser.error("--reference is required exclusively for evaluate")
+    if (args.stage in ("evaluate", "bank")) != (args.reference is not None):
+        parser.error("--reference is required for evaluate and bank")
+    if args.bank_dir is not None and args.stage != "bank":
+        parser.error("--bank-dir applies to the bank stage")
     try:
         cli = {"modules": {role: getattr(args, role) for role in ("initializer", "policy", "assessment")
                            if getattr(args, role) is not None}}
@@ -38,11 +41,17 @@ def main(argv=None):
                 validate_plan(exp.task, proposal, exp.task.design_seeds, exp.task.design_budget, partial=True)
             result = {"effective": exp.scientific_config(), "workers": exp.workers,
                       "initial": asdict(workflow.initial), "first_proposal": [asdict(b) for b in proposal]}
+        elif args.stage == "diagnose":
+            from .experiments.bund_diagnostics import diagnose
+            result = diagnose(workflow)
         elif args.stage == "run":
             result = workflow.run()
-        else:
+        elif args.stage == "evaluate":
             from .evaluation.heldout import evaluate
             result = evaluate(workflow, args.reference)
+        else:
+            from .experiments.bund_bank import publish
+            result = publish(workflow, args.bank_dir or exp.workspace/"artifacts/paper_b_scene_bank/v2", args.reference)
     except (ValueError, OSError, RuntimeError) as exc:
         parser.exit(2, f"crowd-control: {exc}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))

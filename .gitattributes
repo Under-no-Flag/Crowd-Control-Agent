@@ -15,3 +15,7 @@ scripts/build_paper_b_scenic_gorge_sdk.py text eol=lf
 scripts/build_paper_b_station_sdk.py text eol=lf
 scripts/reference_camera_sdk.py text eol=lf
 scripts/reference_network_sdk.py text eol=lf
+
+# The waterfront bank fingerprints the delivered geometry and public counts.
+config/geometry/bund_behavior_layout.json text eol=crlf
+config/experiments/observations/bund_landings.csv text eol=lf
