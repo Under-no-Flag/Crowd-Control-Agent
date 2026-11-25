@@ -1,0 +1,8 @@
+{
+  "protocol": "quays_service",
+  "settings": {
+    "modules": {
+      "assessment": "paired_all_worlds"
+    }
+  }
+}

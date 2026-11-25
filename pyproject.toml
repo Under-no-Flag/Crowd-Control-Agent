@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crowd-control-agent"
+version = "0.1.0"
+description = "Shared execution framework for pedestrian simulation experiments"
+requires-python = ">=3.11"
+
+[project.scripts]
+crowd-control = "crowd_control_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,35 @@
+{
+  "experiment_id": "paper_b_quays_service",
+  "task_id": "opening_24s",
+  "scene": "quays",
+  "cutoff_s": 24,
+  "issue_s": 24,
+  "visible": [
+    "join",
+    "north_hold",
+    "south_hold",
+    "market_main"
+  ],
+  "scenarios": [
+    "steady",
+    "grouped"
+  ],
+  "controls": [
+    "usual",
+    "stagger",
+    "parallel"
+  ],
+  "baseline": "usual",
+  "design_seeds": [
+    251451
+  ],
+  "design_budget": 6,
+  "reference_budget": 12,
+  "sustained_s": 10,
+  "min_exit_gain_people": 0,
+  "scene_options": {"post_per_origin": 192},
+  "exit_check_s": 180,
+  "service_reference_people_per_m2": 1.0,
+  "counts_input": "quays_opening",
+  "reference_digest": "42efee805fe9cc531bc4dcc956e6025ac21fafd0db679c65000884d789991e60"
+}

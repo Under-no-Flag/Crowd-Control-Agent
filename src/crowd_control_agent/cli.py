@@ -1,0 +1,48 @@
+"""Run experiments from a checkout containing its registered native models and protocols."""
+import argparse
+from dataclasses import asdict
+import json
+from pathlib import Path
+
+from .config.experiment import resolve
+from .config.registry import builtins
+from .orchestration.experiment import Workflow
+from .orchestration.panel import validate_plan
+from .provenance import read
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="crowd-control", description=__doc__)
+    parser.add_argument("stage", choices=["plan", "run", "evaluate"])
+    parser.add_argument("--workspace", type=Path, default=Path.cwd())
+    parser.add_argument("--preset", default="paper_b_quays")
+    parser.add_argument("--config", type=Path, help="JSON settings overlay")
+    parser.add_argument("--out", type=Path, help="Experiment storage root")
+    parser.add_argument("--workers", type=int)
+    for role in ("initializer", "policy", "assessment"):
+        parser.add_argument("--" + role)
+    parser.add_argument("--reference", type=Path, help="Committed input for the offline evaluation stage")
+    args = parser.parse_args(argv)
+    if (args.stage == "evaluate") != (args.reference is not None):
+        parser.error("--reference is required exclusively for evaluate")
+    try:
+        cli = {"modules": {role: getattr(args, role) for role in ("initializer", "policy", "assessment")
+                           if getattr(args, role) is not None}}
+        if args.workers is not None:
+            cli["workers"] = args.workers
+        exp = resolve(args.workspace, args.preset, builtins(), read(args.config) if args.config else None, cli)
+        workflow = Workflow(exp, args.out or exp.workspace / "artifacts/unified")
+        if args.stage == "plan":
+            proposal = workflow.proposal([])
+            if proposal:
+                validate_plan(exp.task, proposal, exp.task.design_seeds, exp.task.design_budget, partial=True)
+            result = {"effective": exp.scientific_config(), "workers": exp.workers,
+                      "initial": asdict(workflow.initial), "first_proposal": [asdict(b) for b in proposal]}
+        elif args.stage == "run":
+            result = workflow.run()
+        else:
+            from .evaluation.heldout import evaluate
+            result = evaluate(workflow, args.reference)
+    except (ValueError, OSError, RuntimeError) as exc:
+        parser.exit(2, f"crowd-control: {exc}\n")
+    print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -6,7 +6,16 @@
 
 文档按 [framework：四份核心研究方案](doc/framework/)、[feasibility：可行性与可解性分析](doc/feasibility/)、[specs：场景与评价规范定义](doc/specs/)、[plans：实施计划](doc/plans/)、[record：实验与运行记录](doc/record/) 分类；其中 `doc/framework/` 下 4 份持续迭代的核心研究方案不带日期前缀，其余文档统一使用 `YYYY-MM-DD_标题` 前缀。公共框架图、文献资料与数学教材分别位于 [assets](doc/assets/)、[literature](doc/literature/) 与 [refs](doc/refs/)，完整规则见 [AGENTS.md](AGENTS.md#文档组织与命名)。
 
-[A/B/C统一代码框架与模块架构](doc/framework/ABC统一代码框架与模块架构.md)给出共享执行内核、A/B方法接口、C策略反馈及独立评价隔离的Mermaid设计草案；尚未实施。
+**A/B/C 统一框架已用于论文 B 的商街实验。** 从仓库根目录使用 Python 3.11+ 安装一次，之后通过同一个入口检查预设、运行设计和独立评分。原生运行使用 MassMotion 11，`plan` 可在无仿真器的机器上检查配置。独立评分需要先有已封存的设计结果。[架构设计及已接入范围](doc/framework/ABC统一代码框架与模块架构.md) · [预设与协议](config/experiments/) · [核心代码](src/crowd_control_agent/)
+
+```powershell
+python -m pip install -e .
+crowd-control plan --preset paper_b_quays
+crowd-control run --preset paper_b_quays
+crowd-control evaluate --preset paper_b_quays --reference config/experiments/heldout/quays_service.json
+```
+
+默认产物位于 `artifacts/unified/<experiment_id>/<task_id>/`。用 `--out` 指定数据盘，用 `--workspace` 指定包含配置与原生模型的仓库。模块选择和工作进程数的优先级由低到高是框架默认值、预设、`--config` JSON、命令行。预设引用的独立协议固定时钟、判据和预算。新增论文 B 实验沿用这个入口，论文 A 和 C 的替换位置分别是 `methods/initialization` 与 `methods/policies`。
 
 论文 B 的**匿名双接收区现用双端车站模型**。旅客从两条站台经横通道和楼梯到东西站厅，从实际闸道出站。决策只接收两端闸前计数及其可用时间，客流生成器逐人抽取出口偏好。运行 `python scripts/run_paper_b_station_receivers.py all --out artifacts/station_base` 可复现实验。原矩形走廊和预约族保留为历史对照。[原生工程](models/anonymous_station/station.mm) · [场景截图、措施能力与无预约实验](doc/record/2026-11-25_匿名双接收区双端车站无预约管控实验.md)
 

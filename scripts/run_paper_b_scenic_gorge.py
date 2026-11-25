@@ -1,38 +1,23 @@
 """Build, run and reopen the native scenic gorge panel. Each output directory is resumable."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
 from itertools import product
-import json
-import os
 from pathlib import Path
 import shutil
-import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from crowd_control_agent.provenance import exclusive, read, sha, write
+from crowd_control_agent.simulation.massmotion import CONSOLE, INSTALL, run_native_job
 
 from paper_b_scenic_gorge import validate
-from run_paper_b_station_receivers import INSTALL, ROOT, SCRIPTS, read, sha
+from run_paper_b_station_receivers import ROOT, SCRIPTS
 
 PRESET = ROOT/"config/paper_b_scenic_gorge.json"
 MODEL = ROOT/"models/scenic_gorge/gorge.mm"
-CONSOLE = INSTALL/"MassMotionConsole.exe"
 WORKER = SCRIPTS/"paper_b_scenic_gorge_native_sdk.py"
 SOURCES = [WORKER, SCRIPTS/"paper_b_scenic_gorge.py", SCRIPTS/"build_paper_b_scenic_gorge_sdk.py",
            SCRIPTS/"build_paper_b_station_sdk.py", SCRIPTS/"reference_camera_sdk.py", SCRIPTS/"reference_network_sdk.py"]
-
-
-def write(path, obj):
-    temporary = path.with_suffix(".part")
-    temporary.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding="utf8")
-    temporary.replace(path)
-
-
-@contextmanager
-def exclusive(root):
-    import msvcrt
-    with (root/"experiment.lock").open("a+b") as f:
-        f.seek(0)
-        msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
-        yield
 
 
 def native(root, cfg, folder, mode, **cell):
@@ -40,40 +25,6 @@ def native(root, cfg, folder, mode, **cell):
     products = {"build":["gorge.mm"], "run":["gorge.mmdb","playback.mm","frames.csv","visitors.csv","population.csv"],
                 "audit":["archive_counts.csv"],"capture":[c["name"]+".png" for c in cfg["cameras"]]}[mode]
     return run_native_job(folder,job,products,WORKER,"GORGE_JOB")
-
-
-def run_native_job(folder,job,products,worker,environment_key):
-    folder.mkdir(parents=True,exist_ok=True)
-    mode = job["mode"]
-    jobfile = folder/(mode+"_job.json")
-    receipt = folder/(mode+"_receipt.json")
-    seal = folder/(mode+"_files.json")
-    if seal.exists():
-        expected = read(seal)
-        if (set(expected)!={*products,receipt.name} or not jobfile.exists() or read(jobfile)!=job or not receipt.exists() or
-                any(not (folder/k).is_file() or sha(folder/k)!=v for k,v in expected.items())):
-            raise ValueError(f"Changed archived {mode} outputs in {folder}")
-        return read(receipt)
-    # Retain any interrupted attempts before the engine writes a new DB.
-    prior = [folder/k for k in [*products,jobfile.name,receipt.name,mode+".log"] if (folder/k).exists()]
-    if mode=="run":
-        prior.extend(folder.glob("*.mmdb-*"))
-    if prior:
-        from tempfile import mkdtemp
-        interrupted = Path(mkdtemp(prefix="interrupted_"+mode+"_",dir=folder))
-        for p in prior:
-            p.replace(interrupted/p.name)
-    write(jobfile,job)
-    args = [str(CONSOLE),"--project",str(INSTALL/"Examples/Journey_Simple.mm"),"--scriptfile",str(worker)]
-    with (folder/(mode+".log")).open("wb") as log:
-        code = subprocess.run(args,env={**os.environ,environment_key:str(jobfile)},stdout=log,stderr=subprocess.STDOUT).returncode
-    result = read(receipt) if receipt.is_file() else {}
-    if code or not result.get("success") or not all((folder/f).is_file() for f in products):
-        raise RuntimeError(f"{mode} in {folder} ({code}) {result}")
-    if mode=="audit" and result["different"]:
-        raise ValueError(f"Recorded camera observations differ in {folder}")
-    write(seal,{k:sha(folder/k) for k in [*products,receipt.name]})
-    return result
 
 
 def cells(cfg):

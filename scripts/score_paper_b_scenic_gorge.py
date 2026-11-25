@@ -1,7 +1,7 @@
 """Score physical bridge crossings, local crowding and upstream loads from native archives."""
 import csv
 from collections import Counter, defaultdict
-from itertools import accumulate, groupby
+from itertools import accumulate
 from math import ceil
 import sqlite3
 
@@ -9,13 +9,7 @@ from paper_b_scenic_gorge import FLOORS, LINKS, meter_state
 from run_paper_b_scenic_gorge import branch, cells, read, sha, write
 
 
-def records(path):
-    with path.open(encoding="utf8",newline="") as stream:
-        return [{k:int(v) for k,v in row.items()} for row in csv.DictReader(stream)]
-
-
-def longest(flags):
-    return max((sum(1 for _ in items) for yes,items in groupby(flags) if yes),default=0)
+from crowd_control_agent.analysis.series import longest, records
 
 
 def spatial_metrics(rows,cfg):

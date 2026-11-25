@@ -5,3 +5,13 @@
 models/anonymous_station/station.mm binary
 models/scenic_gorge/gorge.mm binary
 models/festival_streets/*.mm binary
+
+# The embedded simulator and the legacy registration share this exact source.
+src/crowd_control_agent/**/*.py text eol=lf
+scripts/paper_b_festival_streets.py text eol=lf
+scripts/paper_b_festival_streets_native_sdk.py text eol=lf
+scripts/build_paper_b_festival_streets_sdk.py text eol=lf
+scripts/build_paper_b_scenic_gorge_sdk.py text eol=lf
+scripts/build_paper_b_station_sdk.py text eol=lf
+scripts/reference_camera_sdk.py text eol=lf
+scripts/reference_network_sdk.py text eol=lf

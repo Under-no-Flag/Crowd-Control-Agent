@@ -2,6 +2,7 @@ artifacts/
 tmp/
 __pycache__/
 *.pyc
+*.egg-info/
 .DS_Store
 .dev.env
 .env

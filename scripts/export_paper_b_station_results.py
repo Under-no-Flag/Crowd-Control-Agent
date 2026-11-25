@@ -1,14 +1,15 @@
 """Export the station's native PNGs, branch table and one portable MassMotion playback."""
 import argparse
 import csv
-import io
 from pathlib import Path
 import shutil
-import xml.etree.ElementTree as ET
+import sys
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from crowd_control_agent.simulation.playback import add_playback
 from run_paper_b_station_receivers import PRESET, ROOT, folder, read, sha
 
 
@@ -26,25 +27,6 @@ def table_row(history, phase, delay, seed, west, action, row, usual, passed):
             "completed_at_850":row["final_completed"],"all_exited_at_s":row["cleared_at"],"complete_platform_routes":row["full_routes"],
             "west_reserve_passages":lanes.get("WestReserveLane",0),"east_reserve_passages":lanes.get("EastReserveLane",0),
             "passes_paired_screen":passed if action!="usual" else "","public_sha256":row["public_sha256"],"database_sha256":row["db_sha256"]}
-
-
-def add_playback(archive, directory, stem, run_name, playback_name, prefix=""):
-    tree = ET.parse(directory/"playback.mm")
-    objects = tree.find("Objects")
-    objects.remove(objects.find(run_name))
-    objects.find(playback_name+"/.//AttrSimulationRunDatabaseFileName/Data").set("v",stem+".mmdb")
-    tree.find(".//AttrSettingsFileName/Data").set("v",stem+".mm")
-    tree.find(".//AttrSettingsWorkingPath/Data").set("v",".")
-    xml = io.BytesIO()
-    tree.write(xml,encoding="UTF-8",xml_declaration=True)
-    launcher = [
-        "@echo off", "setlocal",
-        'if not defined MASSMOTION_HOME set "MASSMOTION_HOME=%ProgramFiles%\\Oasys\\MassMotion 11.0"',
-        f'start "" /D "%~dp0." "%MASSMOTION_HOME%\\MassMotion.exe" "%~dp0{stem}.mm"'
-    ]
-    archive.writestr(prefix+stem+".mm",xml.getvalue())
-    archive.write(directory/(stem+".mmdb"),prefix+stem+".mmdb")
-    archive.writestr(prefix+"OpenPlayback.cmd","\r\n".join(launcher)+"\r\n")
 
 
 def playback(directory, filename, stem="station", run_name="StationRun", playback_name="StationPlayback"):
