@@ -1,0 +1,429 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 840" width="1320" height="840" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">网络化排队分流、绕行在途与分区存量守恒机理示意图</title>
+  <desc id="fig-desc">以多层多通道公共步行空间平面抽象场景展示上游集散区、受控主通道、邻接替代通道与下游目标区的互斥空间划分，刻画上游在途行人、受控入口排队与服务放行断面、跨通道绕行在途链路、物理跨界断面以及细粒度局部网格密度复核之间的守恒关系。</desc>
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif; font-size: 20px; font-weight: 700; fill: #162836; letter-spacing: 0.4px; }
+      .subtitle { font-family: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif; font-size: 12.2px; font-weight: 400; fill: #4A5E6D; }
+      .zone-hdr { font-family: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif; font-size: 13.4px; font-weight: 700; }
+      .sec-hdr { font-family: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif; font-size: 12px; font-weight: 700; }
+      .lbl { font-family: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif; font-size: 11.4px; font-weight: 500; fill: #1E313F; }
+      .lbl-b { font-family: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif; font-size: 11.5px; font-weight: 700; fill: #162836; }
+      .note { font-family: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif; font-size: 10.5px; font-weight: 400; fill: #4E6170; }
+      .math { font-family: "STIX Two Math", "STIX Two Text", "Times New Roman", "PingFang SC", serif; font-size: 12.6px; fill: #162836; }
+      .math-sm { font-family: "STIX Two Math", "STIX Two Text", "Times New Roman", "PingFang SC", serif; font-size: 11.4px; fill: #162836; }
+      .mi { font-style: italic; }
+      .eq-hdr { font-family: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif; font-size: 12.4px; font-weight: 700; }
+      .leg { font-family: "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif; font-size: 11.2px; font-weight: 500; fill: #253847; }
+    </style>
+
+    <!-- 箭头定义（严禁红/紫） -->
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#1F567D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#156E7A"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#236B49"/>
+    </marker>
+    <marker id="arr-ochre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#9E5E16"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#4C5E6D"/>
+    </marker>
+
+    <!-- 禁行/铁马斜纹图案（冷石板灰） -->
+    <pattern id="barricade-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#E3E8EC"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#6E7F8D" stroke-width="2.2"/>
+    </pattern>
+
+    <!-- 细粒度局部空间网格底纹（松石绿浅线） -->
+    <pattern id="local-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#85B5A0" stroke-width="0.7" stroke-dasharray="2,2"/>
+    </pattern>
+
+    <!-- 俯视行人小人图元（头+双肩，默认朝右 +X 方向，可旋转） -->
+    <g id="ped-up">
+      <ellipse cx="-1" cy="0" rx="3.4" ry="6.2" fill="#4F8AB5" stroke="#1E4D70" stroke-width="0.9"/>
+      <circle cx="1.6" cy="0" r="3.1" fill="#1E4D70"/>
+    </g>
+    <g id="ped-queue">
+      <ellipse cx="-1" cy="0" rx="3.4" ry="6.2" fill="#E2A858" stroke="#8C5312" stroke-width="0.9"/>
+      <circle cx="1.6" cy="0" r="3.1" fill="#8C5312"/>
+    </g>
+    <g id="ped-detour">
+      <ellipse cx="-1" cy="0" rx="3.4" ry="6.2" fill="#4BA8B3" stroke="#125C66" stroke-width="0.9"/>
+      <circle cx="1.6" cy="0" r="3.1" fill="#125C66"/>
+    </g>
+    <g id="ped-pass">
+      <ellipse cx="-1" cy="0" rx="3.4" ry="6.2" fill="#5CA883" stroke="#1D5C3E" stroke-width="0.9"/>
+      <circle cx="1.6" cy="0" r="3.1" fill="#1D5C3E"/>
+    </g>
+    <g id="ped-stay">
+      <ellipse cx="0" cy="0" rx="4.4" ry="4.4" fill="#86A7B8" stroke="#345466" stroke-width="0.9"/>
+      <circle cx="0" cy="0" r="2.5" fill="#345466"/>
+    </g>
+  </defs>
+
+  <!-- 纯白背景 -->
+  <rect id="bg-canvas" x="0" y="0" width="1320" height="840" fill="#FFFFFF"/>
+
+  <!-- 标题区 -->
+  <g id="header-bar">
+    <text x="660" y="34" text-anchor="middle" class="title">网络化排队分流、绕行在途与全域分区人数守恒机理示意图</text>
+    <text x="660" y="55" text-anchor="middle" class="subtitle">区分上游在途步行、受控服务断面、跨通道绕行在途链路与分区物理跨界断面，统一表征入口限流、单向通行与通道关闭</text>
+  </g>
+
+  <!-- ==================== 场景平面主图区 (y = 72..574) ==================== -->
+  <g id="scene-zones">
+    <!-- 外围全覆盖仿真域框 -->
+    <rect x="20" y="72" width="1280" height="502" rx="6" fill="#FAFCFD" stroke="#B7C7D4" stroke-width="1.1"/>
+
+    <!-- 分区 r1：上游步行集散区（x = 104..584，左侧留足 84px 给外部入流） -->
+    <g id="zone-r1">
+      <rect x="104" y="92" width="480" height="462" rx="4" fill="#F2F7FB" stroke="#6E95B3" stroke-width="1.4" stroke-dasharray="6,3"/>
+      <text x="118" y="114" class="zone-hdr" fill="#1B4D72">分区 <tspan class="math" fill="#1B4D72"><tspan class="mi">r</tspan><tspan baseline-shift="sub" font-size="72%">1</tspan></tspan>：上游步行集散区（存量 <tspan class="math" fill="#1B4D72"><tspan class="mi">N</tspan><tspan baseline-shift="sub" font-size="72%">r1,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></tspan>）</text>
+      <text x="118" y="132" class="note">含上游在途步行者、两入口门外排队及绕行在途人群（均归属 <tspan class="math-sm"><tspan class="mi">r</tspan><tspan baseline-shift="sub" font-size="72%">1</tspan></tspan>，不重复计人）</text>
+    </g>
+
+    <!-- 放行后步行接近段（介于服务断面 x=498 与物理跨界断面 x=584 之间） -->
+    <g id="approach-buffer-main">
+      <rect x="498" y="170" width="86" height="86" fill="#EAF4EF" stroke="none"/>
+      <text x="541" y="185" text-anchor="middle" class="note" fill="#236B49">放行后接近段</text>
+    </g>
+    <g id="approach-buffer-alt">
+      <rect x="498" y="426" width="86" height="88" fill="#EAF4EF" stroke="none"/>
+      <text x="541" y="441" text-anchor="middle" class="note" fill="#236B49">放行后接近段</text>
+    </g>
+
+    <!-- 分区 r2：上方受控主通道本体（x = 584..912） -->
+    <g id="zone-r2">
+      <rect x="584" y="158" width="328" height="162" rx="3" fill="#FAF6ED" stroke="#A68854" stroke-width="1.4" stroke-dasharray="6,3"/>
+      <text x="748" y="178" text-anchor="middle" class="zone-hdr" fill="#78561F">分区 <tspan class="math" fill="#78561F"><tspan class="mi">r</tspan><tspan baseline-shift="sub" font-size="72%">2</tspan></tspan>：受控主通道本体（存量 <tspan class="math" fill="#78561F"><tspan class="mi">N</tspan><tspan baseline-shift="sub" font-size="72%">r2,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></tspan>）</text>
+      <line x1="584" y1="188" x2="912" y2="188" stroke="#5A6C7A" stroke-width="2.4"/>
+      <line x1="584" y1="310" x2="912" y2="310" stroke="#5A6C7A" stroke-width="2.4"/>
+      <line x1="588" y1="252" x2="908" y2="252" stroke="#7A8B99" stroke-width="1.6" stroke-dasharray="5,3"/>
+      <!-- 正向有向边 e -->
+      <rect x="586" y="190" width="324" height="60" fill="#F4FAF6"/>
+      <text x="748" y="207" text-anchor="middle" class="lbl-b" fill="#1F5F41">正向有向边 <tspan class="math-sm" fill="#1F5F41"><tspan class="mi">e</tspan></tspan>（入口限流：<tspan class="math-sm" fill="#1F5F41"><tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">ctrl</tspan>(<tspan class="mi">u</tspan>)</tspan> 下调）</text>
+      <!-- 反向有向边 ē -->
+      <rect x="586" y="254" width="324" height="54" fill="url(#barricade-hatch)"/>
+      <rect x="618" y="267" width="260" height="28" rx="3" fill="#FFFFFF" fill-opacity="0.93" stroke="#6E7F8D" stroke-width="1"/>
+      <text x="748" y="285" text-anchor="middle" class="lbl-b" fill="#3B4D5B">反向有向边 <tspan class="math-sm" fill="#3B4D5B"><tspan class="mi">ē</tspan></tspan>（单向禁行：<tspan class="math-sm" fill="#3B4D5B"><tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">ē,k</tspan><tspan baseline-shift="super" font-size="72%">ctrl</tspan>(<tspan class="mi">u</tspan>) = 0</tspan>）</text>
+    </g>
+
+    <!-- 通道间非通行建筑分隔带 -->
+    <g id="corridor-spacer">
+      <rect x="614" y="336" width="268" height="64" rx="4" fill="#EEF2F5" stroke="#B6C3CE" stroke-width="1"/>
+      <text x="748" y="363" text-anchor="middle" class="lbl-b" fill="#465968">建筑隔断 / 空间分离步行距离</text>
+      <text x="748" y="383" text-anchor="middle" class="note">改道行程耗时显著（非瞬时转入），形成绕行在途存量</text>
+    </g>
+
+    <!-- 分区 r4：下方邻接替代通道本体 -->
+    <g id="zone-r4">
+      <rect x="584" y="416" width="328" height="118" rx="3" fill="#FAF6ED" stroke="#A68854" stroke-width="1.4" stroke-dasharray="6,3"/>
+      <text x="748" y="436" text-anchor="middle" class="zone-hdr" fill="#78561F">分区 <tspan class="math" fill="#78561F"><tspan class="mi">r</tspan><tspan baseline-shift="sub" font-size="72%">4</tspan></tspan>：邻接替代通道（存量 <tspan class="math" fill="#78561F"><tspan class="mi">N</tspan><tspan baseline-shift="sub" font-size="72%">r4,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></tspan>）</text>
+      <line x1="584" y1="446" x2="912" y2="446" stroke="#5A6C7A" stroke-width="2.4"/>
+      <line x1="584" y1="522" x2="912" y2="522" stroke="#5A6C7A" stroke-width="2.4"/>
+      <rect x="586" y="448" width="324" height="72" fill="#F4FAF6"/>
+      <text x="748" y="466" text-anchor="middle" class="lbl-b" fill="#1F5F41">邻接有向边 <tspan class="math-sm" fill="#1F5F41"><tspan class="mi">e</tspan>′ ∈ 𝒩(<tspan class="mi">e</tspan>)</tspan>（常规放行：<tspan class="math-sm" fill="#1F5F41"><tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">e′,k</tspan><tspan baseline-shift="super" font-size="72%">ctrl</tspan>(<tspan class="mi">u</tspan>)</tspan>）</text>
+    </g>
+
+    <!-- 分区 r3：下游目标保护区 / 观景平台（x = 912..1208，右侧留足 92px 给下游疏散） -->
+    <g id="zone-r3">
+      <rect x="912" y="92" width="296" height="462" rx="4" fill="#F0F8F4" stroke="#5D9A7E" stroke-width="1.4" stroke-dasharray="6,3"/>
+      <text x="926" y="114" class="zone-hdr" fill="#1D5E41">分区 <tspan class="math" fill="#1D5E41"><tspan class="mi">r</tspan><tspan baseline-shift="sub" font-size="72%">3</tspan></tspan>：下游目标区（存量 <tspan class="math" fill="#1D5E41"><tspan class="mi">N</tspan><tspan baseline-shift="sub" font-size="72%">r3,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></tspan>）</text>
+      <text x="926" y="133" class="note">前方剩余容量制约可接纳上限 <tspan class="math-sm"><tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">recv</tspan>(<tspan class="mi">u</tspan>)</tspan></text>
+
+      <!-- 细粒度局部拥挤网格核验示意区 -->
+      <rect x="1016" y="294" width="174" height="114" rx="3" fill="url(#local-grid)" stroke="#236B49" stroke-width="1.3"/>
+      <rect x="1064" y="326" width="48" height="48" fill="#D5ECE0" fill-opacity="0.72" stroke="#1D5C3E" stroke-width="1.4"/>
+      <text x="1103" y="311" text-anchor="middle" class="lbl-b" fill="#1D5C3E">细粒度局部空间网格</text>
+      <text x="1103" y="396" text-anchor="middle" class="note" fill="#1D5C3E">峰值 <tspan class="math-sm" fill="#1D5C3E"><tspan class="mi">η</tspan><tspan baseline-shift="sub" font-size="72%">j,k</tspan></tspan> 须由微观仿真复核</text>
+    </g>
+  </g>
+
+  <!-- ==================== 绕行在途链路（置于队列框底层，采用 butt 端点绝不遮挡队列框文字） ==================== -->
+  <g id="detour-transit-link">
+    <!-- 宽路径严格起止于两队列框外边界 y=258..424，butt 平口端点不越界 -->
+    <path d="M 402 258 C 402 316, 408 366, 408 424" fill="none" stroke="#CFE9EC" stroke-width="40" stroke-linecap="butt"/>
+    <path d="M 402 260 C 402 316, 408 366, 408 421" fill="none" stroke="#156E7A" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arr-teal)"/>
+
+    <!-- 绕行链路标签卡片（右侧空隙） -->
+    <rect x="438" y="308" width="136" height="72" rx="4" fill="#E8F6F8" stroke="#2D8B97" stroke-width="1.1"/>
+    <text x="506" y="327" text-anchor="middle" class="sec-hdr" fill="#125C66">绕行在途链路</text>
+    <text x="506" y="346" text-anchor="middle" class="math" fill="#125C66"><tspan class="mi">M</tspan><tspan baseline-shift="sub" font-size="72%">e→e′,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+    <text x="506" y="366" text-anchor="middle" class="note" fill="#125C66">步行传输时滞，不瞬移</text>
+
+    <!-- 离开与抵达标注（加宽留足左右边距） -->
+    <rect x="234" y="274" width="138" height="25" rx="3" fill="#FFFFFF" stroke="#5EA9B3" stroke-width="0.9"/>
+    <text x="303" y="291" text-anchor="middle" class="lbl" fill="#125C66">改道离开 <tspan class="math-sm" fill="#125C66"><tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e→e′,k</tspan><tspan baseline-shift="super" font-size="72%">leave,u</tspan></tspan></text>
+    <line x1="372" y1="286" x2="400" y2="286" stroke="#156E7A" stroke-width="1"/>
+
+    <rect x="234" y="382" width="138" height="25" rx="3" fill="#FFFFFF" stroke="#5EA9B3" stroke-width="0.9"/>
+    <text x="303" y="399" text-anchor="middle" class="lbl" fill="#125C66">改道抵达 <tspan class="math-sm" fill="#125C66"><tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e→e′,k</tspan><tspan baseline-shift="super" font-size="72%">arr,u</tspan></tspan></text>
+    <line x1="372" y1="394" x2="404" y2="394" stroke="#156E7A" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== 受控入口门外队列框（置于绕行链路之上，文字清晰零遮挡） ==================== -->
+  <g id="queues-boxes">
+    <g id="queue-box-main">
+      <rect x="308" y="168" width="190" height="90" rx="4" fill="#FCF3E3" stroke="#B87A2A" stroke-width="1.3"/>
+      <text x="403" y="185" text-anchor="middle" class="sec-hdr" fill="#8C5312">受控入口 <tspan class="math-sm" fill="#8C5312"><tspan class="mi">e</tspan></tspan> 门外队列 <tspan class="math-sm" fill="#8C5312"><tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></tspan></text>
+      <text x="403" y="250" text-anchor="middle" class="note" fill="#8C5312">等候池 <tspan class="math-sm" fill="#8C5312"><tspan class="mi">W</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></tspan>；受限后积压或分流</text>
+    </g>
+
+    <g id="queue-box-alt">
+      <rect x="336" y="424" width="162" height="90" rx="4" fill="#FCF3E3" stroke="#B87A2A" stroke-width="1.3"/>
+      <text x="417" y="441" text-anchor="middle" class="sec-hdr" fill="#8C5312">邻道入口 <tspan class="math-sm" fill="#8C5312"><tspan class="mi">e</tspan>′</tspan> 队列 <tspan class="math-sm" fill="#8C5312"><tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">e′,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></tspan></text>
+      <text x="417" y="506" text-anchor="middle" class="note" fill="#8C5312">改道者实际抵达后才计入</text>
+    </g>
+  </g>
+
+  <!-- ==================== 两类关键断面线（服务放行断面 vs 分区物理跨界断面） ==================== -->
+  <g id="control-sections">
+    <!-- 断面①：受控入口服务/放行断面（x = 498） -->
+    <line x1="498" y1="164" x2="498" y2="262" stroke="#9E5E16" stroke-width="3.2"/>
+    <line x1="498" y1="420" x2="498" y2="518" stroke="#9E5E16" stroke-width="3.2"/>
+    <rect x="444" y="138" width="112" height="22" rx="3" fill="#FFF7E8" stroke="#B87A2A" stroke-width="1"/>
+    <text x="500" y="153" text-anchor="middle" class="lbl-b" fill="#8C5312">① 服务放行断面</text>
+
+    <!-- 断面②：分区物理跨界断面（x = 584 与 x = 912） -->
+    <line x1="584" y1="186" x2="584" y2="252" stroke="#236B49" stroke-width="3.4"/>
+    <line x1="584" y1="444" x2="584" y2="524" stroke="#236B49" stroke-width="3.4"/>
+    <line x1="912" y1="186" x2="912" y2="252" stroke="#236B49" stroke-width="3.4"/>
+    <line x1="912" y1="444" x2="912" y2="524" stroke="#236B49" stroke-width="3.4"/>
+
+    <!-- 断面②顶部两个标签均置于通道上方留白区（x = 592..904），绝不侵占 r3 标题 -->
+    <rect x="592" y="114" width="136" height="22" rx="3" fill="#EAF6F0" stroke="#4D9171" stroke-width="1"/>
+    <text x="660" y="129" text-anchor="middle" class="lbl-b" fill="#1D5C3E">② 分区物理跨界断面</text>
+    <path d="M 618 136 L 587 184" fill="none" stroke="#236B49" stroke-width="1.1" stroke-dasharray="3,2"/>
+
+    <rect x="768" y="114" width="136" height="22" rx="3" fill="#EAF6F0" stroke="#4D9171" stroke-width="1"/>
+    <text x="836" y="129" text-anchor="middle" class="lbl-b" fill="#1D5C3E">② 下游物理跨界断面</text>
+    <path d="M 886 136 L 910 184" fill="none" stroke="#236B49" stroke-width="1.1" stroke-dasharray="3,2"/>
+  </g>
+
+  <!-- ==================== 客流人群俯视示意 ==================== -->
+  <!-- 1. 上游在途步行人群 -->
+  <g id="crowd-upstream">
+    <use href="#ped-up" transform="translate(132, 222) rotate(-6)"/>
+    <use href="#ped-up" transform="translate(154, 250) rotate(4)"/>
+    <use href="#ped-up" transform="translate(136, 294) rotate(8)"/>
+    <use href="#ped-up" transform="translate(178, 234) rotate(-10)"/>
+    <use href="#ped-up" transform="translate(192, 270) rotate(-2)"/>
+    <use href="#ped-up" transform="translate(164, 326) rotate(12)"/>
+    <use href="#ped-up" transform="translate(208, 304) rotate(5)"/>
+    <use href="#ped-up" transform="translate(142, 400) rotate(10)"/>
+    <use href="#ped-up" transform="translate(178, 418) rotate(14)"/>
+    <use href="#ped-up" transform="translate(212, 446) rotate(8)"/>
+    <use href="#ped-up" transform="translate(150, 468) rotate(-4)"/>
+    <use href="#ped-up" transform="translate(196, 488) rotate(-6)"/>
+
+    <rect x="114" y="340" width="110" height="42" rx="3" fill="#FFFFFF" fill-opacity="0.92" stroke="#8EB1CC" stroke-width="0.9"/>
+    <text x="169" y="357" text-anchor="middle" class="lbl-b" fill="#1E4D70">上游在途人群</text>
+    <text x="169" y="374" text-anchor="middle" class="note" fill="#1E4D70">未抵队尾不计 <tspan class="math-sm"><tspan class="mi">D</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></tspan></text>
+  </g>
+
+  <!-- 2. 受控主入口门外排队人群 -->
+  <g id="crowd-queue-main">
+    <use href="#ped-queue" transform="translate(332, 204)"/>
+    <use href="#ped-queue" transform="translate(356, 204)"/>
+    <use href="#ped-queue" transform="translate(380, 204)"/>
+    <use href="#ped-queue" transform="translate(404, 204)"/>
+    <use href="#ped-queue" transform="translate(428, 204)"/>
+    <use href="#ped-queue" transform="translate(452, 204)"/>
+    <use href="#ped-queue" transform="translate(476, 204)"/>
+
+    <use href="#ped-queue" transform="translate(342, 225)"/>
+    <use href="#ped-queue" transform="translate(366, 225)"/>
+    <use href="#ped-queue" transform="translate(390, 225)"/>
+    <use href="#ped-queue" transform="translate(414, 225)"/>
+    <use href="#ped-queue" transform="translate(438, 225)"/>
+    <use href="#ped-queue" transform="translate(462, 225)"/>
+  </g>
+
+  <!-- 3. 邻接入口门外排队人群 -->
+  <g id="crowd-queue-alt">
+    <use href="#ped-queue" transform="translate(372, 464)"/>
+    <use href="#ped-queue" transform="translate(400, 464)"/>
+    <use href="#ped-queue" transform="translate(428, 464)"/>
+    <use href="#ped-queue" transform="translate(456, 464)"/>
+    <use href="#ped-queue" transform="translate(388, 485)"/>
+    <use href="#ped-queue" transform="translate(418, 485)"/>
+    <use href="#ped-queue" transform="translate(448, 485)"/>
+  </g>
+
+  <!-- 4. 绕行在途链路上的步行人群 -->
+  <g id="crowd-detour">
+    <use href="#ped-detour" transform="translate(402, 282) rotate(88)"/>
+    <use href="#ped-detour" transform="translate(404, 314) rotate(86)"/>
+    <use href="#ped-detour" transform="translate(406, 344) rotate(88)"/>
+    <use href="#ped-detour" transform="translate(407, 374) rotate(89)"/>
+    <use href="#ped-detour" transform="translate(408, 402) rotate(90)"/>
+  </g>
+
+  <!-- 5. 放行后接近段与通道内穿行人群（避开 A 箭头位置） -->
+  <g id="crowd-transit">
+    <!-- 上方接近段 -->
+    <use href="#ped-pass" transform="translate(544, 232)"/>
+    <use href="#ped-pass" transform="translate(564, 212)"/>
+    <!-- 上方通道 r2 内 -->
+    <use href="#ped-pass" transform="translate(636, 228)"/>
+    <use href="#ped-pass" transform="translate(690, 234)"/>
+    <use href="#ped-pass" transform="translate(748, 226)"/>
+    <use href="#ped-pass" transform="translate(808, 232)"/>
+    <use href="#ped-pass" transform="translate(864, 228)"/>
+    <!-- 下方接近段 -->
+    <use href="#ped-pass" transform="translate(544, 496)"/>
+    <use href="#ped-pass" transform="translate(564, 474)"/>
+    <!-- 下方通道 r4 内 -->
+    <use href="#ped-pass" transform="translate(636, 490)"/>
+    <use href="#ped-pass" transform="translate(696, 500)"/>
+    <use href="#ped-pass" transform="translate(756, 488)"/>
+    <use href="#ped-pass" transform="translate(816, 498)"/>
+    <use href="#ped-pass" transform="translate(870, 490)"/>
+  </g>
+
+  <!-- 6. 下游目标区 r3 观景停留人群 -->
+  <g id="crowd-target">
+    <use href="#ped-stay" transform="translate(966, 198)"/>
+    <use href="#ped-stay" transform="translate(1010, 186)"/>
+    <use href="#ped-stay" transform="translate(1054, 212)"/>
+    <use href="#ped-stay" transform="translate(1108, 192)"/>
+    <use href="#ped-stay" transform="translate(1156, 220)"/>
+    <use href="#ped-stay" transform="translate(990, 250)"/>
+    <use href="#ped-stay" transform="translate(1050, 258)"/>
+    <use href="#ped-stay" transform="translate(1136, 256)"/>
+    <!-- 细粒度局部高密网格内（6 人密集点） -->
+    <use href="#ped-stay" transform="translate(1076, 338)"/>
+    <use href="#ped-stay" transform="translate(1090, 336)"/>
+    <use href="#ped-stay" transform="translate(1102, 344)"/>
+    <use href="#ped-stay" transform="translate(1078, 354)"/>
+    <use href="#ped-stay" transform="translate(1092, 358)"/>
+    <use href="#ped-stay" transform="translate(1104, 362)"/>
+    <!-- 网格外南侧 -->
+    <use href="#ped-stay" transform="translate(968, 456)"/>
+    <use href="#ped-stay" transform="translate(1014, 488)"/>
+    <use href="#ped-stay" transform="translate(1070, 462)"/>
+    <use href="#ped-stay" transform="translate(1126, 484)"/>
+    <use href="#ped-stay" transform="translate(1164, 448)"/>
+  </g>
+
+  <!-- ==================== 关键流量箭头与物理符号标注 ==================== -->
+  <g id="flow-arrows">
+    <!-- 外部来流进入 r1（位于 x = 20..104 宽裕左侧边栏） -->
+    <line x1="34" y1="302" x2="100" y2="302" stroke="#1F567D" stroke-width="2.2" marker-end="url(#arr-navy)"/>
+    <text x="64" y="274" text-anchor="middle" class="lbl-b" fill="#1F567D">外部入流</text>
+    <text x="64" y="292" text-anchor="middle" class="math-sm" fill="#1F567D"><tspan class="mi">Φ</tspan><tspan baseline-shift="sub" font-size="72%">ext→r1,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+
+    <!-- 实际抵达队列队尾 D_e,k 与 D_e',k -->
+    <path d="M 228 228 Q 266 218, 304 218" fill="none" stroke="#1F567D" stroke-width="2" marker-end="url(#arr-navy)"/>
+    <text x="266" y="207" text-anchor="middle" class="math" fill="#1F567D"><tspan class="mi">D</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+
+    <path d="M 232 468 Q 282 474, 332 474" fill="none" stroke="#1F567D" stroke-width="2" marker-end="url(#arr-navy)"/>
+    <text x="282" y="462" text-anchor="middle" class="math" fill="#1F567D"><tspan class="mi">D</tspan><tspan baseline-shift="sub" font-size="72%">e′,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+
+    <!-- 少量放弃离开流 V_e,k^{drop,u}（箭尾与文字清晰分离） -->
+    <path d="M 332 168 Q 318 148, 286 148" fill="none" stroke="#4C5E6D" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-slate)"/>
+    <text x="228" y="152" text-anchor="middle" class="note" fill="#3B4D5B">放弃离开 <tspan class="math-sm" fill="#3B4D5B"><tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">drop,u</tspan></tspan></text>
+
+    <!-- 受控服务断面放行量 A_e,k 与 A_e',k -->
+    <line x1="488" y1="214" x2="526" y2="214" stroke="#9E5E16" stroke-width="2.2" marker-end="url(#arr-ochre)"/>
+    <text x="518" y="203" text-anchor="middle" class="math" fill="#8C5312"><tspan class="mi">A</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+
+    <line x1="488" y1="474" x2="526" y2="474" stroke="#9E5E16" stroke-width="2.2" marker-end="url(#arr-ochre)"/>
+    <text x="518" y="463" text-anchor="middle" class="math" fill="#8C5312"><tspan class="mi">A</tspan><tspan baseline-shift="sub" font-size="72%">e′,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+
+    <!-- 分区物理跨界流 Φ_{r1->r2}, Φ_{r2->r3}, Φ_{r1->r4}, Φ_{r4->r3} -->
+    <line x1="572" y1="228" x2="616" y2="228" stroke="#236B49" stroke-width="2.2" marker-end="url(#arr-green)"/>
+    <rect x="546" y="259" width="76" height="21" rx="3" fill="#FFFFFF" fill-opacity="0.94" stroke="#7CB397" stroke-width="0.9"/>
+    <text x="584" y="274" text-anchor="middle" class="math-sm" fill="#1D5C3E"><tspan class="mi">Φ</tspan><tspan baseline-shift="sub" font-size="72%">r1→r2,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+
+    <line x1="890" y1="228" x2="940" y2="228" stroke="#236B49" stroke-width="2.2" marker-end="url(#arr-green)"/>
+    <rect x="876" y="259" width="76" height="21" rx="3" fill="#FFFFFF" fill-opacity="0.94" stroke="#7CB397" stroke-width="0.9"/>
+    <text x="914" y="274" text-anchor="middle" class="math-sm" fill="#1D5C3E"><tspan class="mi">Φ</tspan><tspan baseline-shift="sub" font-size="72%">r2→r3,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+
+    <line x1="572" y1="490" x2="616" y2="490" stroke="#236B49" stroke-width="2.2" marker-end="url(#arr-green)"/>
+    <rect x="546" y="528" width="76" height="21" rx="3" fill="#FFFFFF" fill-opacity="0.94" stroke="#7CB397" stroke-width="0.9"/>
+    <text x="584" y="543" text-anchor="middle" class="math-sm" fill="#1D5C3E"><tspan class="mi">Φ</tspan><tspan baseline-shift="sub" font-size="72%">r1→r4,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+
+    <line x1="890" y1="490" x2="940" y2="490" stroke="#236B49" stroke-width="2.2" marker-end="url(#arr-green)"/>
+    <rect x="876" y="528" width="76" height="21" rx="3" fill="#FFFFFF" fill-opacity="0.94" stroke="#7CB397" stroke-width="0.9"/>
+    <text x="914" y="543" text-anchor="middle" class="math-sm" fill="#1D5C3E"><tspan class="mi">Φ</tspan><tspan baseline-shift="sub" font-size="72%">r4→r3,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+
+    <!-- 下游疏散出口流出（位于 x = 1208..1300 宽裕右侧边栏） -->
+    <line x1="1212" y1="350" x2="1282" y2="350" stroke="#236B49" stroke-width="2.2" marker-end="url(#arr-green)"/>
+    <text x="1250" y="322" text-anchor="middle" class="lbl-b" fill="#1D5C3E">下游疏散</text>
+    <text x="1250" y="340" text-anchor="middle" class="math-sm" fill="#1D5C3E"><tspan class="mi">Φ</tspan><tspan baseline-shift="sub" font-size="72%">r3→ext,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+    <text x="1250" y="370" text-anchor="middle" class="note" fill="#1D5C3E">受 <tspan class="math-sm" fill="#1D5C3E"><tspan class="mi">b</tspan><tspan baseline-shift="sub" font-size="72%">k</tspan></tspan> 约束</text>
+  </g>
+
+  <!-- ==================== 底部数学守恒方程三栏面板 (y = 590..762) ==================== -->
+  <g id="equations-panel">
+    <!-- 栏 1：式 (3.7) -->
+    <g id="eq-detour">
+      <rect x="20" y="590" width="414" height="172" rx="4" fill="#F2FAFB" stroke="#6FAAB3" stroke-width="1.2"/>
+      <text x="36" y="613" class="eq-hdr" fill="#125C66">（1）跨通道绕行在途链路守恒（式 3.7）</text>
+      <line x1="36" y1="622" x2="418" y2="622" stroke="#C5E2E6" stroke-width="1"/>
+      <text x="36" y="647" class="math"><tspan class="mi">M</tspan><tspan baseline-shift="sub" font-size="72%">e→e′,k+1</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> = <tspan class="mi">M</tspan><tspan baseline-shift="sub" font-size="72%">e→e′,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> + <tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e→e′,k</tspan><tspan baseline-shift="super" font-size="72%">leave,u</tspan> − <tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e→e′,k</tspan><tspan baseline-shift="super" font-size="72%">arr,u</tspan></text>
+      <text x="36" y="677" class="math"><tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">out,u</tspan> = ∑<tspan baseline-shift="sub" font-size="68%">e′∈𝒩(e)</tspan> <tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e→e′,k</tspan><tspan baseline-shift="super" font-size="72%">leave,u</tspan> + <tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">drop,u</tspan></text>
+      <text x="36" y="707" class="math"><tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">in,u</tspan> = ∑<tspan baseline-shift="sub" font-size="68%">e″:e∈𝒩(e″)</tspan> <tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e″→e,k</tspan><tspan baseline-shift="super" font-size="72%">arr,u</tspan></text>
+      <text x="36" y="742" class="note">分离离开原入口与抵达邻道队尾；紧邻入口时退化为 <tspan class="math-sm"><tspan class="mi">M</tspan> ≡ 0</tspan></text>
+    </g>
+
+    <!-- 栏 2：式 (3.8) -->
+    <g id="eq-queue">
+      <rect x="453" y="590" width="414" height="172" rx="4" fill="#FCF7EE" stroke="#C29453" stroke-width="1.2"/>
+      <text x="469" y="613" class="eq-hdr" fill="#8C5312">（2）受控服务断面排队与放行守恒（式 3.8）</text>
+      <line x1="469" y1="622" x2="851" y2="622" stroke="#E8D3B3" stroke-width="1"/>
+      <text x="469" y="647" class="math"><tspan class="mi">W</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> = <tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> + <tspan class="mi">D</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> + <tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">in,u</tspan> − <tspan class="mi">V</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">out,u</tspan></text>
+      <text x="469" y="677" class="math"><tspan class="mi">A</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> = min{ <tspan class="mi">W</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan>, <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">ctrl</tspan>(<tspan class="mi">u</tspan>), <tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">recv</tspan>(<tspan class="mi">u</tspan>) }</text>
+      <text x="469" y="707" class="math"><tspan class="mi">Q</tspan><tspan baseline-shift="sub" font-size="72%">e,k+1</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> = <tspan class="mi">W</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> − <tspan class="mi">A</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan>,   ∀<tspan class="mi">e</tspan> ∈ ℰ</text>
+      <text x="469" y="742" class="note">以有向边上限 <tspan class="math-sm"><tspan class="mi">C</tspan><tspan baseline-shift="sub" font-size="72%">e,k</tspan><tspan baseline-shift="super" font-size="72%">ctrl</tspan>(<tspan class="mi">u</tspan>)</tspan> 统一表征限流、单向化与通道关闭</text>
+    </g>
+
+    <!-- 栏 3：式 (3.9) -->
+    <g id="eq-zone">
+      <rect x="886" y="590" width="414" height="172" rx="4" fill="#F2F9F5" stroke="#6EA88C" stroke-width="1.2"/>
+      <text x="902" y="613" class="eq-hdr" fill="#1D5C3E">（3）全域互斥分区物理跨界守恒（式 3.9）</text>
+      <line x1="902" y1="622" x2="1284" y2="622" stroke="#C5E3D3" stroke-width="1"/>
+      <text x="902" y="655" class="math"><tspan class="mi">N</tspan><tspan baseline-shift="sub" font-size="72%">r,k+1</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> = <tspan class="mi">N</tspan><tspan baseline-shift="sub" font-size="72%">r,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan> + ∑<tspan baseline-shift="sub" font-size="66%">r′∈ℛ∪{ext}</tspan> <tspan class="mi">Φ</tspan><tspan baseline-shift="sub" font-size="72%">r′→r,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan></text>
+      <text x="954" y="685" class="math">− ∑<tspan baseline-shift="sub" font-size="66%">r″∈ℛ∪{ext}</tspan> <tspan class="mi">Φ</tspan><tspan baseline-shift="sub" font-size="72%">r→r″,k</tspan><tspan baseline-shift="super" font-size="72%">u</tspan>,   ∀<tspan class="mi">r</tspan> ∈ ℛ</text>
+      <text x="902" y="720" class="note">服务断面①与物理跨界断面②时间戳分离，放行后仍存在步行传输</text>
+      <text x="902" y="742" class="note">式 3.9 闭合分区总存量；局部单格峰值 <tspan class="math-sm"><tspan class="mi">η</tspan><tspan baseline-shift="sub" font-size="72%">j,k</tspan></tspan> 由微观仿真独立复核</text>
+    </g>
+  </g>
+
+  <!-- ==================== 底部紧凑图例条 (y = 776..824) ==================== -->
+  <g id="legend-bar">
+    <rect x="20" y="776" width="1280" height="46" rx="4" fill="#F7F9FB" stroke="#CAD6E0" stroke-width="1"/>
+
+    <use href="#ped-up" transform="translate(48, 799)"/>
+    <text x="64" y="803" class="leg">上游在途行人</text>
+
+    <use href="#ped-queue" transform="translate(174, 799)"/>
+    <text x="190" y="803" class="leg">门外排队行人</text>
+
+    <use href="#ped-detour" transform="translate(300, 799)"/>
+    <text x="316" y="803" class="leg">绕行在途行人</text>
+
+    <use href="#ped-pass" transform="translate(426, 799)"/>
+    <text x="442" y="803" class="leg">获准放行/通道穿行行人</text>
+
+    <use href="#ped-stay" transform="translate(612, 799)"/>
+    <text x="626" y="803" class="leg">目标区驻留行人</text>
+
+    <line x1="744" y1="787" x2="744" y2="811" stroke="#9E5E16" stroke-width="3.2"/>
+    <text x="756" y="803" class="leg">① 受控服务放行断面</text>
+
+    <line x1="910" y1="787" x2="910" y2="811" stroke="#236B49" stroke-width="3.4"/>
+    <text x="922" y="803" class="leg">② 分区物理跨界断面</text>
+
+    <rect x="1076" y="789" width="24" height="20" fill="url(#barricade-hatch)" stroke="#6E7F8D" stroke-width="1"/>
+    <text x="1108" y="803" class="leg">物理铁马/禁行方向</text>
+  </g>
+</svg>
