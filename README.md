@@ -17,6 +17,8 @@ crowd-control evaluate --preset paper_b_quays --reference config/experiments/hel
 
 默认产物位于 `artifacts/unified/<experiment_id>/<task_id>/`。用 `--out` 指定数据盘，用 `--workspace` 指定包含配置与原生模型的仓库。模块选择和工作进程数的优先级由低到高是框架默认值、预设、`--config` JSON、命令行。预设引用的独立协议固定时钟、判据和预算。新增论文 B 实验沿用这个入口，论文 A 和 C 的替换位置分别是 `methods/initialization` 与 `methods/policies`。
 
+首个统一预设在 6 个设计分支上封存沿河分流，12 个留出分支中该措施有 2/4 个同批对照达标。原有 45 个商街分支经迁移后的评分器逐字段复现。[统一入口的原生实验与兼容性记录](doc/record/2026-11-25_统一架构接入论文B商街实验与留出复验.md)
+
 论文 B 的**匿名双接收区现用双端车站模型**。旅客从两条站台经横通道和楼梯到东西站厅，从实际闸道出站。决策只接收两端闸前计数及其可用时间，客流生成器逐人抽取出口偏好。运行 `python scripts/run_paper_b_station_receivers.py all --out artifacts/station_base` 可复现实验。原矩形走廊和预约族保留为历史对照。[原生工程](models/anonymous_station/station.mm) · [场景截图、措施能力与无预约实验](doc/record/2026-11-25_匿名双接收区双端车站无预约管控实验.md)
 
 论文 B 新增**青岚峡观瀑景区**。游客从入口广场过窄桥到平台拍照，可沿原桥或上层山道返回。48 个无预约原生分支比较双向、单向环游和入口暂缓放行，逐区检查桥面、入口和楼梯脚的负荷。[可编辑场景](models/scenic_gorge/gorge.mm) · [原生截图、逐分支结果与复跑](doc/record/2026-11-25_青岚峡观瀑景区客流管控原生实验.md)
