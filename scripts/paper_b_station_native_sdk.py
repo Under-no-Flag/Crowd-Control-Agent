@@ -41,6 +41,9 @@ def simulate(cfg, folder):
     pulse_rng = random.Random(job["seed"])
     doors = [car+dx for car in cfg["car_centres_x_m"] for dx in cfg["door_offsets_x_m"]]
     pulse_hash = hashlib.sha256()
+    if cfg.get("platform_stock"):
+        sys.path.insert(0, str(Path(job["scripts"]).parent/"src"))
+        from crowd_control_agent.simulation.paired_history import platform_stock
     created = completed = 0
     reports = []
     decision = None
@@ -69,6 +72,10 @@ def simulate(cfg, folder):
                     side = history_rng.randrange(2)
                     x = (-1 if side==0 else 1)*history_rng.uniform(45.2,48)
                     requests.append((SIDES[side]+"TicketHall", x, 5, history_rng.uniform(-4.5,4.5), side))
+                if cfg.get("platform_stock"):
+                    stock = platform_stock(cfg, now, cfg["history_seed"])
+                    requests.extend(stock)
+                    pulse_hash.update(repr(stock).encode("ascii"))
             elif any(0 <= now-cfg["cutoff_s"]-start < cfg["pulse_duration_s"] for start in cfg["pulse_starts_after_cut_s"]):
                 for i in range(cfg["alighters_per_second"]):
                     sign = 1 if i%2==0 else -1

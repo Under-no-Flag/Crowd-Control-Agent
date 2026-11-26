@@ -1,0 +1,40 @@
+{
+  "id": "paper_b_trc_development_20261126_v2",
+  "base_protocol": "config/experiments/protocols/five_sites.json",
+  "appendix_only": ["quays", "terraces"],
+  "public_period_s": 2, "inspection_delay_s": 20, "relative_sensor_errors": [0, 0.15],
+  "proposed_query_budgets": [12, 24],
+  "pilot_world_indices": [0, -1],
+  "sites": {
+    "station": {
+      "histories": 15, "first_history_seed": 26120101, "first_order": 27120101,
+      "history_parameter": "precut_hall_arrivals_per_s", "levels": [1, 2, 3],
+      "axes": {"platform_stock": [0, 8, 16, 24], "west_percent": [15, 38, 62, 85], "pulse_duration_s": [7, 10, 12]},
+      "controls": ["usual", "open_west", "open_east", "field_dispatch", "sustained_dispatch"],
+      "pilot_action": "open_west", "inspection": ["west", "east"], "unit": "approach person-seconds"
+    },
+    "gorge": {
+      "histories": 15, "first_history_seed": 26120201, "first_order": 27120201,
+      "history_parameter": "initial_viewers", "levels": [24, 36, 48],
+      "axes": {"arrival": ["even", "convoy"], "existing_residual_s": [[12, 26], [20, 40], [32, 64], [50, 90]], "new_dwell_s": [[12, 26], [20, 40], [32, 64], [50, 90]]},
+      "controls": ["two_way", "loop", "meter", "loop_meter"],
+      "pilot_action": "loop", "inspection": ["west_mouth", "east_mouth"], "unit": "completed exits at 300 s"
+    },
+    "bund_waterfront": {
+      "histories": 8, "first_history_seed": 26120301, "first_order": 27120301,
+      "history_parameter": "arrival_probability", "levels": [0.525, 0.65, 0.722],
+      "axes": {"lower_share": [0.28, 0.42, 0.58, 0.72], "dwell_max_s": [48, 72, 100], "future_arrival_multiplier": [0.8, 1, 1.2]},
+      "controls": ["two_way", "metered", "up_only", "down_only", "split"],
+      "pilot_action": "split", "inspection": ["lower_landing", "upper_landing"], "unit": "person-seconds",
+      "end_s": 600,
+      "activity_portals": {"CentralPlatformView": {"floor": "MainPlatform", "position": [65, 3.108, 145]},
+                           "CentralPromenadeExit": {"floor": "LowerPromenade", "position": [38, 0.13, 100]}},
+      "south_od": {"fraction": 0.5, "view": "CentralPlatformView",
+        "origins": {"upper": {"floor": "MainPlatform", "x": [62, 68], "y": 3.108, "z": [138, 149]}, "lower": {"floor": "LowerPromenade", "x": [34, 40], "y": 0.13, "z": [95, 102]}},
+        "exits": {"upper": ["CentralPlatformView"], "lower": ["CentralPromenadeExit"]}},
+      "north_exits": {"upper": ["BC_P_246", "BC_P_250"], "lower": ["BC_P_371"]},
+      "queue_limit_per_entrance": 45, "terminal_blocked_weight_s": [30, 60, 120],
+      "field_source": "config/paper_b_scene_bank_field.json"
+    }
+  }
+}

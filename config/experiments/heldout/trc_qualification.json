@@ -1,0 +1,9 @@
+{
+  "protocol": "paper_b_trc_development_20261126_v2",
+  "purpose": "independent physical qualification of the registered endpoint worlds and pilot action",
+  "sites": {
+    "station": {"history_seed": 28120101, "order": 29120101, "level_index": 1},
+    "gorge": {"history_seed": 28120201, "order": 29120201, "level_index": 1},
+    "bund_waterfront": {"history_seed": 28120301, "order": 29120301, "level_index": 1}
+  }
+}

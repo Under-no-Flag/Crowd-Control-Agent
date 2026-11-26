@@ -23,16 +23,30 @@ def visits(cfg, world, seed):
             half = (cfg["arrivals_until_s"] - cfg["issue_s"]) // 2
             lower = cfg["shifted_lower_fractions"][int(second >= cfg["issue_s"] + half)]
         for _ in range(cfg["arrival_slots_per_s"]):
-            if rng.random() >= cfg["arrival_probability"]:
+            probability = cfg["arrival_probability"] if before else cfg.get("future_arrival_probability", cfg["arrival_probability"])
+            if rng.random() >= probability:
                 continue
             # Draw before choosing the itinerary, so a change of OD mix cannot shift later arrivals.
             street, side, u, v, see, spot, end, duration, residual = [rng.random() for _ in range(9)]
             origin = "street" if street < cfg["street_fraction"] else ("lower" if side < lower else "upper")
             area = cfg["origins"][origin]
+            corridor = None
+            if origin != "street" and "south_od" in cfg:
+                south = cfg["south_od"]
+                fraction = south["fraction"]
+                if u < fraction:
+                    corridor = south
+                    area = south["origins"][origin]
+                    u /= fraction
+                else:
+                    u = (u - fraction) / (1 - fraction)
             x = area["x"][0] + u * (area["x"][1] - area["x"][0])
             z = area["z"][0] + v * (area["z"][1] - area["z"][0])
             scenic = cfg["view_zones"][int(spot * len(cfg["view_zones"]))] if see < cfg["view_probability"] else None
             destinations = cfg["local_exits"]["lower" if origin == "upper" or scenic else "upper"]
+            if corridor:
+                scenic = corridor["view"] if scenic else None
+                destinations = corridor["exits"]["lower" if origin == "upper" or scenic else "upper"]
             rows.append(dict(at=second, origin=origin, floor=area["floor"], xyz=[x, area["y"], z],
                              view=scenic, final=destinations[int(end * len(destinations))],
                              duration_u=duration, residual_u=residual))

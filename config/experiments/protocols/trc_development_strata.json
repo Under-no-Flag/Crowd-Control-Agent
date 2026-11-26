@@ -1,0 +1,22 @@
+{
+  "id": "development_strata_v1",
+  "scope": "Registered development histories only, one registered native order per history",
+  "station": {
+    "source": "Transport for London S1371 issue A7, Table 1 and section 3.3.1",
+    "url": "https://foi.tfl.gov.uk/FOI-0402-1920/S1371%20Station%20capacity%20Planning%20%28new%29.pdf",
+    "operation": "Normal operation, exiting passengers. Local facility planning references.",
+    "hall_x_absolute_m": [50, 56],
+    "hall_z_m": [-7, 7],
+    "queue_area_m2_per_person": 0.8,
+    "stair_rail_centre_m": 2.48,
+    "stair_rail_half_thickness_m": 0.045,
+    "one_way_stair_people_per_minute_m": 35,
+    "evaluation_seconds": [31, 175],
+    "flow_window_s": 60,
+    "occupancy_duration_s": 10,
+    "interpretation": "TicketHall approach occupancy including people in motion. A sustained space exceedance or a completed ascending flow over the short-window reference fails the local benchmark. The 10 s duration and peak rolling minute are synthetic stress-test conventions. No whole-building, emergency-egress or actual queue-tail rating."
+  },
+  "gorge": "Keep registered six-region sustained exposure and paired completion criteria",
+  "bund_waterfront": "Keep registered upper-platform exposure and directional entrance queue criteria",
+  "search": "Endpoints then middle and intervening worlds. Seek a failure for each alternative and a reversal, or exhaust one passing column. Full physical overload requires every registered cell."
+}

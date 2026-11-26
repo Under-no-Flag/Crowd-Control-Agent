@@ -1,0 +1,3 @@
+# MassMotion 仿真资源限制
+
+同一台机器同时运行的 MassMotion 仿真任务最多 **2 个**，在运行任务设置的仿真线程数合计最多 **8 个**。启动与续跑规则见 [AGENTS.md](AGENTS.md#massmotion)。

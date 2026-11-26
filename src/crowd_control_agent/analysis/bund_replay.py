@@ -22,7 +22,7 @@ def measure(job, out, mm):
     cfg = job["config"]
     cut, end = cfg["issue_s"], cfg["end_s"]
     layout = json.loads(Path(job["layout"]).read_bytes())
-    ports = layout["portals"]
+    ports = {**layout["portals"], **cfg.get("activity_portals", {})}
     channels = {name: int(n) for n, row in layout["network"]["channel_passages"].items()
                 for name in row["connections"]}
     endpoints = {}
@@ -82,6 +82,7 @@ def measure(job, out, mm):
                 if not gate_access(cfg, job["control"], t-1)[side == "down"]:
                     counts["closed_entries"] += 1
     peak = tail_m = max_inflight = 0
+    queue_peaks = Counter()
     prehash = hashlib.sha256()
     per_person = defaultdict(Counter)
     db = mm.Database.open(str(database))
@@ -153,9 +154,11 @@ def measure(job, out, mm):
                             counts["alternative_arrivals"] += 1
                     if t > cut:
                         channel_counts[str(entered)] += 1
+            queues = Counter()
             for (waypoint,side), agents in approaches.items():
                 blocked, length = entrance_queue(agents, endpoints[waypoint][int(side == "down")], cfg)
                 obs["blocked"] += len(blocked)
+                queues[f"{channels[waypoint]}_{side}"] += len(blocked)
                 obs["other_travel"] -= len(blocked)
                 frame_tail = max(frame_tail, length)
                 if t > cut:
@@ -174,6 +177,8 @@ def measure(job, out, mm):
                 raise ValueError("Native birth/exit boundary disagrees at "+str(t))
             max_cell = max(bins.values(), default=0)
             if t > cut:
+                for entrance, number in queues.items():
+                    queue_peaks[entrance] = max(number, queue_peaks[entrance])
                 counts.update({s:obs[s] for s in ("viewing","blocked","other_travel")})
                 tail_m = max(tail_m, frame_tail)
                 peak = max(peak, max_cell)
@@ -212,5 +217,5 @@ def measure(job, out, mm):
             "view_starts":len(begun), "peak_view_departures":max(view_exits.values(), default=0),
             "snapshots":decisions, "service":dict(counts), "longest":dict(longest), "peak_cell":peak,
             "max_tail_m":tail_m, "max_in_detour":max_inflight,
-            "verified_crossings":sum(map(len, runtime_entries.values())),
+            "entrance_queue_peaks":dict(queue_peaks), "verified_crossings":sum(map(len, runtime_entries.values())),
             "channel_entries":dict(channel_counts), "study_entries_during_control":dict(physical_entries)}

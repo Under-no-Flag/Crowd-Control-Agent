@@ -111,6 +111,7 @@ def audit(directory, cfg, action):
     if [r["second"] for r in rows]!=list(range(1,cfg["duration_s"]+1)):
         raise ValueError(f"Incomplete native clock at {directory}")
     expected = cfg["cutoff_s"]*cfg["precut_hall_arrivals_per_s"] + len(cfg["pulse_starts_after_cut_s"])*cfg["pulse_duration_s"]*cfg["alighters_per_second"]
+    expected += cfg.get("platform_stock", 0)
     if rows[-1]["created"]!=expected or any(r["created"]!=r["active"]+r["completed"] for r in rows):
         raise ValueError(f"Native demand or balance mismatch at {directory}")
     decision = native["decision"]

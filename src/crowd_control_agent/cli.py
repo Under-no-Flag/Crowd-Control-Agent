@@ -13,7 +13,7 @@ from .provenance import read
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="crowd-control", description=__doc__)
-    parser.add_argument("stage", choices=["plan", "register", "collect", "run", "evaluate", "bank", "diagnose", "report"])
+    parser.add_argument("stage", choices=["plan", "register", "collect", "run", "evaluate", "bank", "diagnose", "report", "query", "stratify", "strata-report"])
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
     parser.add_argument("--preset", default="paper_b_quays")
     parser.add_argument("--config", type=Path, help="JSON settings overlay")
@@ -31,6 +31,12 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "trc_sites":
+            from .orchestration.benchmark import command
+            print(json.dumps(command(args), ensure_ascii=False, indent=2))
+            return
+        if args.stage in ("query", "stratify", "strata-report"):
+            raise ValueError("This stage requires a benchmark preset")
         if preset.get("operating_panel")=="bund_operations":
             from .experiments.bund_controls import command
             print(json.dumps(command(args),ensure_ascii=False,indent=2))

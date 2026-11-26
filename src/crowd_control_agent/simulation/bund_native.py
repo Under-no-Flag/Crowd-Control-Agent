@@ -14,7 +14,7 @@ def run(job, out, cfg):
     from crowd_control_agent.simulation.bund_visits import gate_access, in_zone, remaining, visits
 
     layout = json.loads(Path(job["layout"]).read_bytes())
-    spots = layout["portals"]
+    spots = {**layout["portals"], **cfg.get("activity_portals", {})}
     plan = job.get("visitors")
     if plan is None:
         plan = visits(cfg, job["world"], job["seed"])
@@ -22,6 +22,10 @@ def run(job, out, cfg):
     for index, row in enumerate(plan):
         by_time[row["at"]].append((index, row))
     project = mm.Project.open(job["model"])
+    for name, spot in cfg.get("activity_portals", {}).items():
+        x, y, z = spot["position"]
+        corners = [mm.Vec2d(x+dx, z+dz) for dx, dz in ((-1,-1),(1,-1),(1,1),(-1,1))]
+        project.create_portal(name, mm.MeshGeometry.create_flat_polygon(y, corners)).set_visible(False)
     for journey in project.get_journeys():
         journey.set_enabled(False)
     project.set_working_directory(str(out))

@@ -19,6 +19,10 @@ crowd-control evaluate --preset paper_b_quays --reference config/experiments/hel
 
 首个统一预设在 6 个设计分支上封存沿河分流，12 个留出分支中该措施有 2/4 个同批对照达标。原有 45 个商街分支经迁移后的评分器逐字段复现。[统一入口的原生实验与兼容性记录](doc/record/2026-11-25_统一架构接入论文B商街实验与留出复验.md)
 
+论文 B 的三场景基准开发版使用 `crowd-control plan --preset paper_b_trc`。双端车站、青岚峡和外滩各自按原物理单位评价，提供带时钟的公开计数、按次计费的原生查询和独立物理复验。批次共用机器上的并行名额。[场景配置、运行记录与复跑命令](doc/record/2026-11-26_TRC三场景开发基准与外滩通道耦合核验.md)
+
+开发工况通过 `crowd-control stratify --preset paper_b_trc` 分类。每道题保留共同达标措施或排除各替代措施所需的原生证据。车站以公开规划指南和模型内尺寸设定闸前区及楼梯参照值。[虚拟车站容量依据与逐题分层协议](doc/record/2026-11-26_TRC虚拟车站容量依据与开发工况分层.md)
+
 论文 B 的**匿名双接收区现用双端车站模型**。旅客从两条站台经横通道和楼梯到东西站厅，从实际闸道出站。决策只接收两端闸前计数及其可用时间，客流生成器逐人抽取出口偏好。运行 `python scripts/run_paper_b_station_receivers.py all --out artifacts/station_base` 可复现实验。原矩形走廊和预约族保留为历史对照。[原生工程](models/anonymous_station/station.mm) · [场景截图、措施能力与无预约实验](doc/record/2026-11-25_匿名双接收区双端车站无预约管控实验.md)
 
 论文 B 新增**青岚峡观瀑景区**。游客从入口广场过窄桥到平台拍照，可沿原桥或上层山道返回。48 个无预约原生分支比较双向、单向环游和入口暂缓放行，逐区检查桥面、入口和楼梯脚的负荷。[可编辑场景](models/scenic_gorge/gorge.mm) · [原生截图、逐分支结果与复跑](doc/record/2026-11-25_青岚峡观瀑景区客流管控原生实验.md)
