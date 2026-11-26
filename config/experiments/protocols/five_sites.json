@@ -1,0 +1,25 @@
+{
+  "id": "paper_b_five_sites_20261125_v1",
+  "search_orders": [26112511, 26112513, 26112517],
+  "confirmation_orders": [26112523, 26112529],
+  "reference_digest": "829784c9c3509c7cd833c1a2d14b0ae25d2cc6c81fec0c187637bc46d8908bc2",
+  "methods": ["rule", "point", "mean", "unpaired", "blackbox", "uniform", "ocba", "residual"],
+  "budgets_in_complete_panels": [{"search": 1.5, "confirmation": 1.5}, {"search": 2.5, "confirmation": 2}],
+  "public_period_s": 2,
+  "z": 1.96,
+  "solver": {"min_reps":2,"length_scale":0.45,"beta":2,"region_scale":10,"epsilon_g":0.1,
+             "epsilon_J":0.1,"cost_tolerance":0,"initial_world":"nearest_to_feature_centre",
+             "forecast":"directed_fluid_queue","reference_world":"first_registered","reference_order_index":0},
+  "screens": {"station":"reduce approach person-seconds by 5 percent; individual gate and stair peaks at most baseline plus 3; no loss of exits",
+              "gorge":"no loss of exits at 300; less than 10 seconds continuously at 2 people/m2 on bridge, both stair feet, both mouths and plaza gate",
+              "quays":"no loss of exits at 180; less than 10 seconds continuously at 20 people in each registered cell",
+              "terraces":"no loss of exits at 180; less than 10 seconds continuously at 20 people in each registered cell",
+              "bund_waterfront":"no increase in blocked person-seconds; no loss of completed visits at 360; less than 10 seconds over 100 people per same-floor cell"},
+  "tasks": [
+    {"id":"bund","scene":"bund_waterfront","history_seed":26112501,"engine_seed":26112501,"controls":["two_way","metered","up_only","down_only","closed"],"worlds":["balanced_ordinary","shifted_ordinary","balanced_long","shifted_long"],"features":[[0,0],[1,0],[0,1],[1,1]],"visible":["lower_landing","upper_landing"],"lag":2,"cut":120,"check":360,"spatial_limit_s":10,"rule":{"threshold":50,"control":"metered"},"scale":2000,"model":"config/experiments/bund_waterfront.json"},
+    {"id":"station","scene":"station","history_seed":26112502,"engine_seed":26112602,"controls":["usual","open_west","open_east","field_dispatch","sustained_dispatch"],"worlds":["west15","west50","west85"],"features":[[0.15],[0.5],[0.85]],"visible":["west","east"],"lag":2,"cut":30,"check":175,"rule":{"threshold":12,"control":"field_dispatch"},"scale":300,"model":"config/paper_b_station_receivers.json"},
+    {"id":"gorge","scene":"gorge","history_seed":26112503,"engine_seed":26112503,"controls":["two_way","loop","meter","loop_meter"],"worlds":["even_short","even_long","convoy_short","convoy_long"],"features":[[0,0],[0,1],[1,0],[1,1]],"visible":["west_mouth","east_mouth","cell0","cell1","cell2","cell3","cell4"],"lag":3,"cut":30,"check":300,"spatial_limit_s":10,"rule":{"threshold":16,"control":"meter"},"scale":30,"model":"config/paper_b_scenic_gorge.json"},
+    {"id":"quays","scene":"quays","history_seed":26112504,"engine_seed":26112504,"controls":["usual","stagger","parallel"],"worlds":["steady","grouped"],"features":[[0],[1]],"visible":["join","north_hold","south_hold","market_main"],"lag":2,"cut":24,"check":180,"spatial_limit_s":10,"rule":{"threshold":20,"control":"stagger"},"scale":12,"attendance":192,"model":"config/paper_b_festival_streets.json"},
+    {"id":"terraces","scene":"terraces","history_seed":26112505,"engine_seed":26112505,"controls":["usual","courtyard","court_walk"],"worlds":["steady","grouped"],"features":[[0],[1]],"visible":["plaza_foot","high_landing","shopstreet0","court_door_west"],"lag":2,"cut":24,"check":180,"spatial_limit_s":10,"rule":{"threshold":20,"control":"courtyard"},"scale":12,"attendance":120,"model":"config/paper_b_festival_streets.json"}
+  ]
+}

@@ -157,6 +157,7 @@ def check_observations(folder, cfg):
     times = {cfg["cutoff_s"]-cfg["policy"]["report_lag_s"],cfg["cutoff_s"],cfg["measurement_end_s"],
              cfg["screenshots"]["second"]}
     times.update(range(cfg["cutoff_s"],cfg["measurement_end_s"],10))
+    times.update(job.get("public_check_seconds", ()))
     if result["decision"] and "report" in result["decision"]:
         times.add(result["decision"]["report"]["observed_at"])
     with (folder/"frames.csv").open(newline="") as stream:
@@ -194,3 +195,7 @@ try:
 except Exception:
     result = {"success":False,"error":traceback.format_exc()}
 (folder/(job["mode"]+"_native.json")).write_text(json.dumps(result,indent=2),encoding="utf8")
+if job.get("unified"):
+    if job["mode"] == "sensors" and result["success"]:
+        result["different"] = sum(s["live"] != s["archive"] for s in result["samples"])
+    (folder/(job["mode"]+"_receipt.json")).write_text(json.dumps(result),encoding="utf8")

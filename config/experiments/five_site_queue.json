@@ -1,0 +1,8 @@
+{
+  "interpretation": "Prospective effective directed service rates (people/s), travel times (s) and local stock shares for a coarse screening model. These are working priors, not certified receiving capacities.",
+  "station": {"capacity":{"ws":3.5,"es":3.5,"w":1.4,"e":1.4},"delay":{"ws":16,"es":16,"w":8,"e":8},"approach_s":24,"approach_residence":4},
+  "gorge": {"capacity":{"gate":3.2,"out":2.2,"back":2.2,"foot":3.2,"return":3.2},"delay":{"gate":8,"out":32,"back":32,"foot":77,"return":12},"approach_s":11,"photo_approach_s":13,"bridge_cell_share":0.20},
+  "quays": {"capacity":{"north":3.8,"south":3.6,"main":3.8,"side":3.6,"market":4.0},"delay":{"north":13,"south":13,"main":25,"side":38,"market":38},"approach_s":9,"local_share":0.35},
+  "terraces": {"capacity":{"low":4,"high":4,"main":3,"court":3.6,"garden":3.6},"delay":{"low":12,"high":12,"main":34,"court":35,"garden":36},"approach_s":8,"local_share":0.35},
+  "bund_waterfront": {"capacity":{"up":2.4,"down":2.4,"up_alt":4.0,"down_alt":4.0},"delay":{"up":48,"down":48,"up_alt":58,"down_alt":58},"approach_s":55,"diversion_s":45,"original_share":0.5,"local_share":0.55}
+}

@@ -97,13 +97,18 @@ def run():
     profile = p.get_profile("Shoppers").get_id()
     opts = mm.SimulationOptions()
     opts.add_extra_goals(list(ports.values()))
-    opts.set_random_seed(JOB["seed"])
+    opts.set_random_seed(JOB.get("engine_seed", JOB["seed"]))
     opts.set_thread_count(1)
     sim = mm.Simulation.create(p,"StreetRun",str(DATABASE),opts)
     issues = [i.get_summary()+" "+i.get_description() for i in sim.get_issues()]
     if not sim.is_valid() or issues:
         raise ValueError(repr(issues))
-    schedule = visitors(CFG,KEY,JOB["arrival"],JOB["seed"])
+    if "history_seed" in JOB:
+        sys.path.insert(0, str(Path(JOB["scripts"]).parent/"src"))
+        from crowd_control_agent.simulation.paired_history import street_schedule
+        schedule = street_schedule(visitors, CFG, KEY, JOB["arrival"], JOB["seed"], JOB["history_seed"])
+    else:
+        schedule = visitors(CFG,KEY,JOB["arrival"],JOB["seed"])
     by_time = defaultdict(list)
     for v in schedule:
         by_time[v.at].append(v)

@@ -1,0 +1,20 @@
+{
+  "id":"paper_b_bund_operations_20261125_v1",
+  "history_seed":26113601,
+  "design_order":26113611,
+  "worlds":["balanced_ordinary","shifted_long"],
+  "base_model":"config/experiments/bund_waterfront.json",
+  "horizons":[360,600],
+  "reference_order_digest":"ca0b167a263c0b61cb4f32b422b8a446e189a05ba33d482298f900117781bde6",
+  "camera":{"panorama_portal":"BC_P_246","radius_m":22,"lag_s":2},
+  "actions":[
+    {"id":"usual","gate7":"two_way","duration_s":90,"open_s":4,"gate6":"both"},
+    {"id":"meter4_60","gate7":"metered","duration_s":60,"open_s":4,"gate6":"both"},
+    {"id":"meter8_60","gate7":"metered","duration_s":60,"open_s":8,"gate6":"both"},
+    {"id":"meter4_90","gate7":"metered","duration_s":90,"open_s":4,"gate6":"both"},
+    {"id":"meter8_90","gate7":"metered","duration_s":90,"open_s":8,"gate6":"both"},
+    {"id":"seven_up","gate7":"up_only","duration_s":90,"open_s":4,"gate6":"both"},
+    {"id":"split","gate7":"up_only","duration_s":90,"open_s":4,"gate6":"down_only"}
+  ],
+  "decision":"in both registered worlds and both horizons require fewer or equal blocked person-seconds, no loss of exits and no same-cell exposure above 100 people for 10 consecutive seconds; among jointly passing alternatives minimize the worst extra blocking across both horizons, otherwise maintain usual access"
+}

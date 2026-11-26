@@ -13,7 +13,7 @@ from .provenance import read
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="crowd-control", description=__doc__)
-    parser.add_argument("stage", choices=["plan", "run", "evaluate", "bank", "diagnose"])
+    parser.add_argument("stage", choices=["plan", "register", "collect", "run", "evaluate", "bank", "diagnose", "report"])
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
     parser.add_argument("--preset", default="paper_b_quays")
     parser.add_argument("--config", type=Path, help="JSON settings overlay")
@@ -29,6 +29,26 @@ def main(argv=None):
     if args.bank_dir is not None and args.stage != "bank":
         parser.error("--bank-dir applies to the bank stage")
     try:
+        from .config.experiment import identifier
+        preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("operating_panel")=="bund_operations":
+            from .experiments.bund_controls import command
+            print(json.dumps(command(args),ensure_ascii=False,indent=2))
+            return
+        if "comparison" in preset:
+            if args.stage == "report":
+                from .evaluation.site_summary import export
+                from .orchestration.comparison import config
+                root = args.workspace.resolve()
+                spec = config(root,args.preset)
+                storage = (args.out or root/"artifacts/unified").resolve()/spec["id"]
+                print(json.dumps(export(root,storage,spec,root/"doc/record/assets"),ensure_ascii=False))
+                return
+            from .orchestration.comparison import command
+            print(json.dumps(command(args),ensure_ascii=False,indent=2))
+            return
+        if args.stage in ("register","collect","report"):
+            raise ValueError("This stage requires a multi-site comparison preset")
         cli = {"modules": {role: getattr(args, role) for role in ("initializer", "policy", "assessment")
                            if getattr(args, role) is not None}}
         if args.workers is not None:

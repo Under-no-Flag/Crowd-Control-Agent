@@ -1,0 +1,878 @@
+{
+  "decision": "bad8330fcf8ca4fe5a386e3c583814a85cadd5526489182be459d7432b834cc7",
+  "applied": "usual",
+  "consequences": [
+    {
+      "world": "balanced_ordinary",
+      "horizon": 360,
+      "extra_blocked": 0,
+      "extra_exits": 0,
+      "passed": true
+    },
+    {
+      "world": "balanced_ordinary",
+      "horizon": 600,
+      "extra_blocked": 0,
+      "extra_exits": 0,
+      "passed": true
+    },
+    {
+      "world": "shifted_long",
+      "horizon": 360,
+      "extra_blocked": 0,
+      "extra_exits": 0,
+      "passed": true
+    },
+    {
+      "world": "shifted_long",
+      "horizon": 600,
+      "extra_blocked": 0,
+      "extra_exits": 0,
+      "passed": false
+    }
+  ],
+  "oracle": {
+    "chosen": "usual",
+    "alternatives": [],
+    "pairs": {
+      "usual": [
+        {
+          "world": "balanced_ordinary",
+          "horizon": 360,
+          "extra_blocked": 0,
+          "extra_exits": 0,
+          "passed": true
+        },
+        {
+          "world": "balanced_ordinary",
+          "horizon": 600,
+          "extra_blocked": 0,
+          "extra_exits": 0,
+          "passed": true
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 360,
+          "extra_blocked": 0,
+          "extra_exits": 0,
+          "passed": true
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 600,
+          "extra_blocked": 0,
+          "extra_exits": 0,
+          "passed": false
+        }
+      ],
+      "meter4_60": [
+        {
+          "world": "balanced_ordinary",
+          "horizon": 360,
+          "extra_blocked": 1800,
+          "extra_exits": 7,
+          "passed": false
+        },
+        {
+          "world": "balanced_ordinary",
+          "horizon": 600,
+          "extra_blocked": 2620,
+          "extra_exits": 30,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 360,
+          "extra_blocked": 3130,
+          "extra_exits": 37,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 600,
+          "extra_blocked": 3138,
+          "extra_exits": 115,
+          "passed": false
+        }
+      ],
+      "meter8_60": [
+        {
+          "world": "balanced_ordinary",
+          "horizon": 360,
+          "extra_blocked": 592,
+          "extra_exits": -17,
+          "passed": false
+        },
+        {
+          "world": "balanced_ordinary",
+          "horizon": 600,
+          "extra_blocked": 1004,
+          "extra_exits": 13,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 360,
+          "extra_blocked": 1658,
+          "extra_exits": 16,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 600,
+          "extra_blocked": 1772,
+          "extra_exits": 99,
+          "passed": false
+        }
+      ],
+      "meter4_90": [
+        {
+          "world": "balanced_ordinary",
+          "horizon": 360,
+          "extra_blocked": 3346,
+          "extra_exits": 3,
+          "passed": false
+        },
+        {
+          "world": "balanced_ordinary",
+          "horizon": 600,
+          "extra_blocked": 6474,
+          "extra_exits": 62,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 360,
+          "extra_blocked": 3712,
+          "extra_exits": 37,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 600,
+          "extra_blocked": 3920,
+          "extra_exits": 185,
+          "passed": false
+        }
+      ],
+      "meter8_90": [
+        {
+          "world": "balanced_ordinary",
+          "horizon": 360,
+          "extra_blocked": 1153,
+          "extra_exits": -9,
+          "passed": false
+        },
+        {
+          "world": "balanced_ordinary",
+          "horizon": 600,
+          "extra_blocked": 1729,
+          "extra_exits": 22,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 360,
+          "extra_blocked": 2003,
+          "extra_exits": 19,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 600,
+          "extra_blocked": 1979,
+          "extra_exits": 27,
+          "passed": false
+        }
+      ],
+      "seven_up": [
+        {
+          "world": "balanced_ordinary",
+          "horizon": 360,
+          "extra_blocked": 759,
+          "extra_exits": 16,
+          "passed": false
+        },
+        {
+          "world": "balanced_ordinary",
+          "horizon": 600,
+          "extra_blocked": 2323,
+          "extra_exits": 50,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 360,
+          "extra_blocked": 424,
+          "extra_exits": 30,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 600,
+          "extra_blocked": 656,
+          "extra_exits": 59,
+          "passed": false
+        }
+      ],
+      "split": [
+        {
+          "world": "balanced_ordinary",
+          "horizon": 360,
+          "extra_blocked": 3781,
+          "extra_exits": -13,
+          "passed": false
+        },
+        {
+          "world": "balanced_ordinary",
+          "horizon": 600,
+          "extra_blocked": 7009,
+          "extra_exits": 39,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 360,
+          "extra_blocked": 4676,
+          "extra_exits": 4,
+          "passed": false
+        },
+        {
+          "world": "shifted_long",
+          "horizon": 600,
+          "extra_blocked": 7026,
+          "extra_exits": 38,
+          "passed": false
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "world": "balanced_ordinary",
+      "action": "usual",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 6914,
+          "exit": 361,
+          "still_present": 1382,
+          "last_blocked": 33,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 78
+        },
+        "600": {
+          "blocked": 9930,
+          "exit": 1023,
+          "still_present": 718,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 94
+        }
+      },
+      "stair6": {
+        "up": 62,
+        "down": 0,
+        "after_reopening": 68
+      },
+      "actual7": {
+        "down": 47,
+        "up": 200
+      },
+      "demand": "ee933071a90cdd1205e4574c97a61266828ec0287e5f93632b83dad96011384b",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "1b09b07871eb33be1cc1242220008c7d6c9454a6a2a7ebe1e4f6adf438e62f2e",
+      "births": 1740
+    },
+    {
+      "world": "balanced_ordinary",
+      "action": "meter4_60",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 8714,
+          "exit": 368,
+          "still_present": 1376,
+          "last_blocked": 61,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 73
+        },
+        "600": {
+          "blocked": 12550,
+          "exit": 1053,
+          "still_present": 688,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 1
+          },
+          "peak": 102
+        }
+      },
+      "stair6": {
+        "up": 42,
+        "down": 0,
+        "after_reopening": 88
+      },
+      "actual7": {
+        "down": 4,
+        "up": 64
+      },
+      "demand": "ee933071a90cdd1205e4574c97a61266828ec0287e5f93632b83dad96011384b",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "432a25e84d1f7ac624b52ccfe2be697da8ce0fde42239a1986c67b87bc550bbd",
+      "births": 1740
+    },
+    {
+      "world": "balanced_ordinary",
+      "action": "meter8_60",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 7506,
+          "exit": 344,
+          "still_present": 1399,
+          "last_blocked": 32,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 88
+        },
+        "600": {
+          "blocked": 10934,
+          "exit": 1036,
+          "still_present": 704,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 10
+          },
+          "peak": 108
+        }
+      },
+      "stair6": {
+        "up": 41,
+        "down": 0,
+        "after_reopening": 89
+      },
+      "actual7": {
+        "down": 22,
+        "up": 105
+      },
+      "demand": "ee933071a90cdd1205e4574c97a61266828ec0287e5f93632b83dad96011384b",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "0350d728d59fad7b94155cb2d0508bbbe6927a36a42ccb2a14c34b7ac47f20fc",
+      "births": 1740
+    },
+    {
+      "world": "balanced_ordinary",
+      "action": "meter4_90",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 10260,
+          "exit": 364,
+          "still_present": 1377,
+          "last_blocked": 74,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 72
+        },
+        "600": {
+          "blocked": 16404,
+          "exit": 1085,
+          "still_present": 656,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 99
+        }
+      },
+      "stair6": {
+        "up": 63,
+        "down": 0,
+        "after_reopening": 67
+      },
+      "actual7": {
+        "down": 5,
+        "up": 112
+      },
+      "demand": "ee933071a90cdd1205e4574c97a61266828ec0287e5f93632b83dad96011384b",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "af8a366a5fae25b43f1e0c2ba5e5eaf5248517d71e74138836f5db5674cbd346",
+      "births": 1740
+    },
+    {
+      "world": "balanced_ordinary",
+      "action": "meter8_90",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 8067,
+          "exit": 352,
+          "still_present": 1392,
+          "last_blocked": 38,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 88
+        },
+        "600": {
+          "blocked": 11659,
+          "exit": 1045,
+          "still_present": 696,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 18
+          },
+          "peak": 110
+        }
+      },
+      "stair6": {
+        "up": 63,
+        "down": 0,
+        "after_reopening": 67
+      },
+      "actual7": {
+        "down": 38,
+        "up": 184
+      },
+      "demand": "ee933071a90cdd1205e4574c97a61266828ec0287e5f93632b83dad96011384b",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "f1d9af019d4a91f7b515948e7080b20fe917e258e875ca7285ebe5920094778e",
+      "births": 1740
+    },
+    {
+      "world": "balanced_ordinary",
+      "action": "seven_up",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 7673,
+          "exit": 377,
+          "still_present": 1368,
+          "last_blocked": 58,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 89
+        },
+        "600": {
+          "blocked": 12253,
+          "exit": 1073,
+          "still_present": 667,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 89
+        }
+      },
+      "stair6": {
+        "up": 63,
+        "down": 0,
+        "after_reopening": 68
+      },
+      "actual7": {
+        "up": 201
+      },
+      "demand": "ee933071a90cdd1205e4574c97a61266828ec0287e5f93632b83dad96011384b",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "735d50d363803f78114b20074955be6041cdc808106efa5e273a196e1fcf9753",
+      "births": 1740
+    },
+    {
+      "world": "balanced_ordinary",
+      "action": "split",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 10695,
+          "exit": 348,
+          "still_present": 1395,
+          "last_blocked": 92,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 96
+        },
+        "600": {
+          "blocked": 16939,
+          "exit": 1062,
+          "still_present": 683,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 20
+          },
+          "peak": 107
+        }
+      },
+      "stair6": {
+        "up": 0,
+        "down": 0,
+        "after_reopening": 67
+      },
+      "actual7": {
+        "up": 201
+      },
+      "demand": "ee933071a90cdd1205e4574c97a61266828ec0287e5f93632b83dad96011384b",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "5c2db0f00b3869e293573df673eaa57d743fd730046203f01cc8d8420f99f991",
+      "births": 1740
+    },
+    {
+      "world": "shifted_long",
+      "action": "usual",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 7416,
+          "exit": 294,
+          "still_present": 1450,
+          "last_blocked": 16,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 96
+        },
+        "600": {
+          "blocked": 9430,
+          "exit": 944,
+          "still_present": 798,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 101
+          },
+          "peak": 117
+        }
+      },
+      "stair6": {
+        "up": 73,
+        "down": 0,
+        "after_reopening": 41
+      },
+      "actual7": {
+        "down": 29,
+        "up": 239
+      },
+      "demand": "0e327f019728d074ff8a26a248682b60d5d731bbf73b965b80c8b1fdd3e15fd7",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "65961113604622b7372e3a33b262d304d79e9d75931732cb57150022d0fbf16f",
+      "births": 1740
+    },
+    {
+      "world": "shifted_long",
+      "action": "meter4_60",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 10546,
+          "exit": 331,
+          "still_present": 1414,
+          "last_blocked": 31,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 74
+        },
+        "600": {
+          "blocked": 12568,
+          "exit": 1059,
+          "still_present": 683,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 6
+          },
+          "peak": 105
+        }
+      },
+      "stair6": {
+        "up": 47,
+        "down": 0,
+        "after_reopening": 68
+      },
+      "actual7": {
+        "down": 3,
+        "up": 68
+      },
+      "demand": "0e327f019728d074ff8a26a248682b60d5d731bbf73b965b80c8b1fdd3e15fd7",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "dbd610b6b94303b81ae4be398614b49d3597b7463c15810241b3405244440523",
+      "births": 1740
+    },
+    {
+      "world": "shifted_long",
+      "action": "meter8_60",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 9074,
+          "exit": 310,
+          "still_present": 1434,
+          "last_blocked": 26,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 81
+        },
+        "600": {
+          "blocked": 11202,
+          "exit": 1043,
+          "still_present": 698,
+          "last_blocked": 1,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 94
+        }
+      },
+      "stair6": {
+        "up": 46,
+        "down": 0,
+        "after_reopening": 68
+      },
+      "actual7": {
+        "down": 16,
+        "up": 107
+      },
+      "demand": "0e327f019728d074ff8a26a248682b60d5d731bbf73b965b80c8b1fdd3e15fd7",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "687aa3d6230c643f454af6aacf76323c1ad938e2b778a04404010b8dfbf7e041",
+      "births": 1740
+    },
+    {
+      "world": "shifted_long",
+      "action": "meter4_90",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 11128,
+          "exit": 331,
+          "still_present": 1414,
+          "last_blocked": 37,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 85
+        },
+        "600": {
+          "blocked": 13350,
+          "exit": 1129,
+          "still_present": 613,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 91
+        }
+      },
+      "stair6": {
+        "up": 77,
+        "down": 0,
+        "after_reopening": 38
+      },
+      "actual7": {
+        "down": 4,
+        "up": 121
+      },
+      "demand": "0e327f019728d074ff8a26a248682b60d5d731bbf73b965b80c8b1fdd3e15fd7",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "65af50080fef701f594bbfc36287b6d961af1ff33c2fa09b7e0fbe5fca5d25b7",
+      "births": 1740
+    },
+    {
+      "world": "shifted_long",
+      "action": "meter8_90",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 9419,
+          "exit": 313,
+          "still_present": 1433,
+          "last_blocked": 18,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 2
+          },
+          "peak": 102
+        },
+        "600": {
+          "blocked": 11409,
+          "exit": 971,
+          "still_present": 770,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 2
+          },
+          "peak": 102
+        }
+      },
+      "stair6": {
+        "up": 76,
+        "down": 0,
+        "after_reopening": 38
+      },
+      "actual7": {
+        "down": 24,
+        "up": 195
+      },
+      "demand": "0e327f019728d074ff8a26a248682b60d5d731bbf73b965b80c8b1fdd3e15fd7",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "615d1c4fe8571fa31034a7f2a3c0d0190bef2eed3760da8093c837fc3d3f98f8",
+      "births": 1740
+    },
+    {
+      "world": "shifted_long",
+      "action": "seven_up",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 7840,
+          "exit": 324,
+          "still_present": 1418,
+          "last_blocked": 33,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 0
+          },
+          "peak": 97
+        },
+        "600": {
+          "blocked": 10086,
+          "exit": 1003,
+          "still_present": 739,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 21
+          },
+          "peak": 104
+        }
+      },
+      "stair6": {
+        "up": 74,
+        "down": 0,
+        "after_reopening": 40
+      },
+      "actual7": {
+        "up": 234
+      },
+      "demand": "0e327f019728d074ff8a26a248682b60d5d731bbf73b965b80c8b1fdd3e15fd7",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "bcdfadd62dcd2bdfbb37623efb4c75215de4730fdd26f3f1027932bae7c43c79",
+      "births": 1740
+    },
+    {
+      "world": "shifted_long",
+      "action": "split",
+      "order": 26113623,
+      "periods": {
+        "360": {
+          "blocked": 12092,
+          "exit": 298,
+          "still_present": 1444,
+          "last_blocked": 74,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 6
+          },
+          "peak": 105
+        },
+        "600": {
+          "blocked": 16456,
+          "exit": 982,
+          "still_present": 758,
+          "last_blocked": 0,
+          "streak": {
+            "upper": 0,
+            "lower": 0,
+            "other": 6
+          },
+          "peak": 105
+        }
+      },
+      "stair6": {
+        "up": 0,
+        "down": 0,
+        "after_reopening": 40
+      },
+      "actual7": {
+        "up": 239
+      },
+      "demand": "0e327f019728d074ff8a26a248682b60d5d731bbf73b965b80c8b1fdd3e15fd7",
+      "history": "86ab2fa4700bf10f10578d229dbe2b498fbb532e93a4efd524cb505b2131449b",
+      "photos": "7b108b9e1d0af9cd6091839446faa8556f46e989427a3caa2561e2d71358aca2",
+      "database": "00876136e41b3a627837e4fc5947401d33f217f54df036e66b7400f9a7e971c9",
+      "births": 1740
+    }
+  ]
+}

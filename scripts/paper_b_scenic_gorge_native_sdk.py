@@ -49,7 +49,7 @@ def run(cfg):
     ports = {item.get_name():item.get_id() for item in project.get_portals()}
     profile = project.get_profile("Visitors").get_id()
     opts = mm.SimulationOptions()
-    opts.set_random_seed(JOB["seed"])
+    opts.set_random_seed(JOB.get("engine_seed", JOB["seed"]))
     opts.set_thread_count(1)
     opts.add_extra_goals(list(ports.values()))
     database = OUT/"gorge.mmdb"
@@ -58,7 +58,12 @@ def run(cfg):
     if not sim.is_valid() or issues:
         raise RuntimeError("Native initialization: "+repr(issues))
     sim.open_gate(gate_id)
-    rows = visitors(cfg,JOB["arrival"],JOB["dwell"],JOB["seed"])
+    if "history_seed" in JOB:
+        sys.path.insert(0, str(Path(JOB["scripts"]).parent/"src"))
+        from crowd_control_agent.simulation.paired_history import gorge_schedule
+        rows = gorge_schedule(visitors, cfg, JOB["arrival"], JOB["dwell"], JOB["seed"], JOB["history_seed"])
+    else:
+        rows = visitors(cfg,JOB["arrival"],JOB["dwell"],JOB["seed"])
     plans = defaultdict(list)
     for row in rows:
         plans[row.at].append(row)
@@ -204,6 +209,9 @@ try:
         result = run(cfg)
     elif JOB["mode"]=="audit":
         result = audit_positions(cfg)
+        if JOB.get("measure_return"):
+            from audit_paper_b_gorge_return import recount
+            result["return_route"] = recount(JOB)
     elif JOB["mode"]=="capture":
         result = capture(cfg)
     else:

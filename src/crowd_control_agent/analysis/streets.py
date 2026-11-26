@@ -47,28 +47,31 @@ def camera_metrics(rows,areas,cfg):
     return result
 
 
-def expected_path(key,control,origin,names):
+def expected_path(key,control,origin,names,*,in_progress=False):
+    def matches(route):
+        return names == (route[:len(names)] if in_progress else route)
     if key=="quays":
         if origin=="SouthCourt" and control=="parallel":
-            return names==[origin,"CanalDoor","CanalWalk","QuayLanding","MarketSquare"]
+            return matches([origin,"CanalDoor","CanalWalk","QuayLanding","MarketSquare"])
         door = "NorthDoor" if origin=="NorthCourt" else "SouthDoor"
-        return names==[origin,door,"Forum","Arcade","MarketSquare"]
+        return matches([origin,door,"Forum","Arcade","MarketSquare"])
     if origin=="UpperSquare":
         if control=="court_walk":
-            return names==[origin,"GardenRamp","GardenWalk","GardenEntry","LowerPlaza"]
-        return names==[origin,"HighRamp","ShopStreet","StreetEntry","LowerPlaza"]
+            return matches([origin,"GardenRamp","GardenWalk","GardenEntry","LowerPlaza"])
+        return matches([origin,"HighRamp","ShopStreet","StreetEntry","LowerPlaza"])
     if control=="usual":
-        return names==[origin,"StreetEntry","ShopStreet","HighRamp","UpperSquare"]
-    return (len(names)==9 and names[:3]==[origin,"StreetEntry","ShopStreet"] and names[3] in ("CourtWest","CourtEast")
-            and names[4]=="FoodCourt" and names[5] in ("CourtWest","CourtEast") and names[6:]==["ShopStreet","HighRamp","UpperSquare"])
+        return matches([origin,"StreetEntry","ShopStreet","HighRamp","UpperSquare"])
+    return any(matches([origin,"StreetEntry","ShopStreet",entry,"FoodCourt",leave,"ShopStreet","HighRamp","UpperSquare"])
+               for entry in ("CourtWest","CourtEast") for leave in ("CourtWest","CourtEast"))
 
 
-def shop_intervals(db,key,control,roster,fps):
+def shop_intervals(db,key,control,roster,fps,active,last_tick):
     """A reached purchase portal followed by a new locomotion goal brackets the prescribed wait."""
     starts = defaultdict(list)
     for agent,t in db.execute("select AgentID,FirstFrame from TargetActorStatesRTree order by AgentID,FirstFrame"):
         starts[int(agent)].append(int(t))
     served = {}
+    ongoing = set()
     sql = """select F.AgentID,O.ObjectName,F.LastFrame from WaypointTimesRTree F join ObjectDB O
              on F.TargetActorID=O.ObjectID where O.ObjectName like 'Shop%' or O.ObjectName like 'CourtShop%'"""
     prefix = "CourtShop" if key=="terraces" and control!="usual" else "Shop"
@@ -80,14 +83,22 @@ def shop_intervals(db,key,control,roster,fps):
         if agent in served or name!=prefix+"%02d"%int(row["counter"]):
             raise ValueError("Visitor served twice or at a different assigned shop")
         later = starts[agent]
-        end = later[bisect_left(later,t)]
+        idx = bisect_left(later,t)
+        if idx==len(later):
+            if agent not in active or t+int(row["dwell"])*fps < last_tick-1:
+                raise ValueError("Missing native completion of purchase")
+            served[agent] = t,last_tick
+            ongoing.add(agent)
+            continue
+        end = later[idx]
         actual = end-t
         if actual-int(row["dwell"])*fps not in (0,1):
             raise ValueError(f"Native service length differs from the assigned duration for {agent}")
         served[agent] = t,end
-    if set(served)!={a for a,r in roster.items() if int(r["dwell"])>0}:
+    assigned = {a for a,r in roster.items() if int(r["dwell"])>0}
+    if set(served)-assigned or assigned-set(served)-active:
         raise ValueError("Missing effective purchase or unexpected service for a through visitor")
-    return served
+    return served,len(served)-len(ongoing)
 
 
 def delta_add(series,start,end):
@@ -99,7 +110,7 @@ def limits(values):
     return max(values),sum(values)
 
 
-def native_metrics(db,key,control,cfg,roster,population):
+def native_metrics(db,key,control,cfg,roster,population,*,allow_unfinished=False):
     fps = cfg["fps"]
     length = len(population)
     cut = cfg["opening_s"]*fps
@@ -108,7 +119,10 @@ def native_metrics(db,key,control,cfg,roster,population):
     zones = {n:[0]*(length+1) for n in (*scene["floors"],*scene["links"])}
     mix = {n:[0]*(length+1) for n in scene["origins"]}
     service_in_street = [0]*(length+1)
-    service_intervals = shop_intervals(db,key,control,roster,fps)
+    active = {int(a) for a, in db.execute("select AgentID from AgentInfo where EndState=0")}
+    if active and not allow_unfinished:
+        raise ValueError("Visitors remain in the street at the horizon")
+    service_intervals,finished_services = shop_intervals(db,key,control,roster,fps,active,length)
     gates = gate_audit(db,key,control,cfg,length)
     entries = Counter()
     paths = defaultdict(list)
@@ -135,7 +149,8 @@ def native_metrics(db,key,control,cfg,roster,population):
             lo,hi = max(start,t),min(stop,end)
             if hi>lo:
                 delta_add(service_in_street,lo,hi)
-    if set(paths)!=set(roster) or any(not expected_path(key,control,roster[a]["origin"],v) for a,v in paths.items()):
+    if set(paths)!=set(roster) or any(not expected_path(key,control,roster[a]["origin"],v,in_progress=a in active)
+                                      for a,v in paths.items()):
         raise ValueError("An actual route differs from the operated street network")
     stocks = {n:list(accumulate(v))[:length] for n,v in zones.items()}
     if list(map(sum,zip(*stocks.values())))!=population:
@@ -156,20 +171,26 @@ def native_metrics(db,key,control,cfg,roster,population):
     lives = defaultdict(list)
     endpoints = {}
     sql = """select L.AgentID,L.FirstFrame,L.LastFrame,I.EndState,O.ObjectName from AgentLifetimes L join
-             AgentInfo I using(AgentID) join AgentEndpoints E using(AgentID) left join ObjectDB O on O.GlobalID=E.EndActorID"""
+             AgentInfo I using(AgentID) left join AgentEndpoints E using(AgentID) left join ObjectDB O on O.GlobalID=E.EndActorID"""
     for agent,first,last,status,exit_name in db.execute(sql):
         origin = roster[int(agent)]["origin"]
-        if status!=1 or exit_name!=scene["origins"][origin]["exit"] or int(first)!=int(roster[int(agent)]["at"])*fps:
+        if int(first)!=int(roster[int(agent)]["at"])*fps or agent in endpoints:
             raise ValueError("Unexpected native birth, deletion or exit destination")
-        lives[origin].append((int(last)-int(first)+1)/fps)
+        if agent in active:
+            if exit_name is not None or int(last)<length-1:
+                raise ValueError("Unfinished visitor disappeared before the observation horizon")
+        elif status==1 and exit_name==scene["origins"][origin]["exit"]:
+            lives[origin].append((int(last)-int(first)+1)/fps)
+        else:
+            raise ValueError("Unexpected native deletion or exit destination")
         endpoints[int(agent)] = (int(last)+1)/fps
     if set(endpoints)!=set(roster):
         raise ValueError("Missing native lifetimes")
     for label,origin in [("first",first_origin),("second",second_origin)]:
         times = sorted(lives[origin])
         stats[label+"_origin"] = origin
-        stats[label+"_trip_p90_s"] = times[ceil(.9*len(times))-1]
-    return dict(**stats,complete_routes=len(paths),verified_purchases=len(service_intervals),
+        stats[label+"_trip_p90_s"] = times[ceil(.9*len(times))-1] if times else None
+    return dict(**stats,complete_routes=len(paths)-len(active),verified_purchases=finished_services,
                 actual_canal_passages=entries["CanalWalk"],actual_food_court_visits=entries["FoodCourt"],
                 actual_garden_passages=entries["GardenWalk"],two_origins_in_main_s=sum(a>0 and b>0 for a,b in zip(*mixed))/fps,
                 shop_and_through_in_street_s=shop_overlap,confirmed_shopping_in_street_person_s=sum(shopping)/fps,
@@ -177,7 +198,7 @@ def native_metrics(db,key,control,cfg,roster,population):
                 gate_state_checks=length*len(gates))
 
 
-def score_archive(directory, cfg, cell):
+def score_archive(directory, cfg, cell, *, allow_unfinished=False):
     key,seed,arrival,control = cell
     products = {"run": {key+".mmdb", "playback.mm", "frames.csv", "visitors.csv", "population.csv"},
                 "audit": {"archive_counts.csv", "shop_checks.csv"}}
@@ -197,7 +218,9 @@ def score_archive(directory, cfg, cell):
     ticks = cfg["duration_s"]*fps
     areas = sensors(key)
     if (not native["success"] or not audit["success"] or audit["different"] or audit["counter_checks"]!=len(areas)*cfg["duration_s"]
-            or native["completed"]!=native["created"] or len(roster)!=native["created"] or len(roster)!=total
+            or (not allow_unfinished and native["completed"]!=native["created"])
+            or live[-1]["completed"]!=native["completed"] or live[-1]["created"]!=native["created"]
+            or len(roster)!=native["created"] or len(roster)!=total
             or [r["second"] for r in live]!=list(range(1,cfg["duration_s"]+1))
             or [r["frame"] for r in cams]!=[(i+1)*fps-1 for i in range(len(live))]
             or any(r["live"]+r["completed"]!=r["created"] for r in live)
@@ -209,14 +232,16 @@ def score_archive(directory, cfg, cell):
         population = [by_frame.get(f,0) for f in range(ticks)]
         if [r["frame"] for r in pop]!=list(range(ticks)) or population!=[r["created"]-r["completed_before"] for r in pop]:
             raise ValueError("Native frame population differs from completed arrivals minus exits")
-        physical = native_metrics(db,key,control,cfg,roster,population)
+        physical = native_metrics(db,key,control,cfg,roster,population,allow_unfinished=allow_unfinished)
+        if physical["complete_routes"]!=native["completed"]:
+            raise ValueError("Actual exits disagree with the native population ledger")
     with (directory/"shop_checks.csv").open() as stream:
         near = list(csv.DictReader(stream))
     return dict(scene=key,seed=seed,arrival=arrival,control=control,
                 **camera_metrics(cams[cfg["opening_s"]:],areas,cfg),**physical,
                 total_visitors=total,successful_exits=native["completed"],
                 completed_at_service_check=live[cfg["exit_check_s"]-1]["completed"],
-                all_exited_at_s=next(v["second"] for v in live if v["completed"]==total),
+                all_exited_at_s=next((v["second"] for v in live if v["completed"]==total),None),
                 shoppers_observed_near_counter=sum(int(r["longest_near_shop_s"])>0 for r in near),
                 stationary_shopping_and_through_1hz_s=audit["street_mixed_shopping_seconds"],
                 camera_checks=audit["counter_checks"],population_checks=ticks,
