@@ -68,7 +68,7 @@ def neighbour_states(database):
 
 
 def verify_neighbour(directory, cfg, split):
-    start, duration, end = cfg["issue_s"], cfg["control_s"], cfg["end_s"]
+    start, duration, end = cfg.get("control_at_s",cfg["issue_s"]), cfg["control_s"], cfg["end_s"]
     for side, intervals in neighbour_states(directory/"waterfront.mmdb").items():
         states={t:code for first,last,code in intervals for t in range(first,min(last+1,end))}
         if any(states.get(t)!=(0 if split and side=="Ball" and start<=t<start+duration else 2) for t in range(end)):

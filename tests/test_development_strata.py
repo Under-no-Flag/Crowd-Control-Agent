@@ -24,12 +24,19 @@ def test_no_common_is_not_a_physical_capacity_failure():
 
 def test_waterfront_can_certify_one_column_but_reversal_requires_failure_for_each_control():
     controls = ["two_way","split","meter"]
-    rows = {(0,"split"):{"spatial_pass":True},(1,"split"):{"spatial_pass":False}}
+    def row(w, spatial=True):
+        return dict(public="p", order=1, demand=str(w), exits=10,
+                    spatial_pass=spatial, cost_by_terminal_weight={"60":100})
+    rows = {(0,"split"):row(0),(1,"split"):row(1,False)}
+    assert certificate("bund_waterfront",controls,2,rows,{})["reversals"] == {}
+    rows.update({(w,"two_way"):row(w) for w in range(2)})
     assert certificate("bund_waterfront",controls,2,rows,{})["category"] == "unresolved"
-    rows[1,"meter"] = {"spatial_pass":False}
+    rows[1,"meter"] = row(1,False)
     assert certificate("bund_waterfront",controls,2,rows,{})["category"] == "no_common_alternative_with_reversal"
-    rows[1,"split"] = {"spatial_pass":True}
+    rows[1,"split"] = row(1)
     assert certificate("bund_waterfront",controls,2,rows,{})["common"] == ["split"]
+    rows[1,"split"]["exits"] -= 1
+    assert not certificate("bund_waterfront",controls,2,rows,{})["common"]
 
 
 def test_station_counts_completed_upward_crossings_and_sustained_exposure(tmp_path):

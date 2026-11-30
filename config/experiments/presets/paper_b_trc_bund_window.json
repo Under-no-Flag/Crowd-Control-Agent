@@ -1,0 +1,16 @@
+{
+  "benchmark": "bund_split_window",
+  "id": "bund_split_window_20261127_v1",
+  "parent_revision": "config/experiments/protocols/trc_confirmatory.json",
+  "reference": "config/experiments/heldout/bund_split_window.json",
+  "history": 11,
+  "diagnostic_world": 8,
+  "duration_s": 300,
+  "load": 0.51,
+  "axes": {
+    "lower_share": [0.28, 0.42],
+    "dwell_max_s": [48, 60],
+    "future_arrival_multiplier": [0.95, 1.08]
+  },
+  "development": [[95112701, 96112701], [95112702, 96112711]]
+}

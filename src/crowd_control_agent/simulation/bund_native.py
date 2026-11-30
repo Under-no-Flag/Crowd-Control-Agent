@@ -58,7 +58,10 @@ def run(job, out, cfg):
         gates.append((obj.get_id(), direction))
         gate_ends.append("Box" if direction == mm.ConnectionObjectDirection.BOX_TO_BALL else "Ball")
     opts = mm.SimulationOptions()
-    opts.set_thread_count(1)
+    threads = cfg.get("simulation_threads", 1)
+    if type(threads) is not int or not 1 <= threads <= 4:
+        raise ValueError("Expected 1 to 4 MassMotion simulation threads")
+    opts.set_thread_count(threads)
     opts.set_random_seed(cfg["history_seed"])
     opts.add_extra_goals(list(ports.values()))
     database = out / "waterfront.mmdb"
@@ -185,7 +188,7 @@ def run(job, out, cfg):
     replay.connect(str(database))
     project.save(str(out / "playback.mm"))
     project.close()
-    return {"births": len(identities), "exits": exits, "gate_ends":gate_ends}
+    return {"births": len(identities), "exits": exits, "gate_ends":gate_ends, "simulation_threads": threads}
 
 
 def main():

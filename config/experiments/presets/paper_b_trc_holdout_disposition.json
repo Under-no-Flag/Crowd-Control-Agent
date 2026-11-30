@@ -1,0 +1,4 @@
+{
+  "benchmark": "trc_holdout_disposition",
+  "revision": "config/experiments/protocols/trc_confirmatory.json"
+}

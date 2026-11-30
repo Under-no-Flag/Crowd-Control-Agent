@@ -19,9 +19,15 @@ crowd-control evaluate --preset paper_b_quays --reference config/experiments/hel
 
 首个统一预设在 6 个设计分支上封存沿河分流，12 个留出分支中该措施有 2/4 个同批对照达标。原有 45 个商街分支经迁移后的评分器逐字段复现。[统一入口的原生实验与兼容性记录](doc/record/2026-11-25_统一架构接入论文B商街实验与留出复验.md)
 
-论文 B 的三场景基准开发版使用 `crowd-control plan --preset paper_b_trc`。双端车站、青岚峡和外滩各自按原物理单位评价，提供带时钟的公开计数、按次计费的原生查询和独立物理复验。批次共用机器上的并行名额。[场景配置、运行记录与复跑命令](doc/record/2026-11-26_TRC三场景开发基准与外滩通道耦合核验.md)
+论文 B 当前的三场景基准入口为 `crowd-control plan --preset paper_b_trc`。参评方法读取当时可用的计数，自行提出客流假设，按格购买不同未来次序的仿真。开发分层、独立留出和延迟管控使用同一套原生模型。[接口、核验进度与复跑命令](doc/record/2026-11-26_TRC条件工况与随机查询基准修复.md)
 
-开发工况通过 `crowd-control stratify --preset paper_b_trc` 分类。每道题保留共同达标措施或排除各替代措施所需的原生证据。车站以公开规划指南和模型内尺寸设定闸前区及楼梯参照值。[虚拟车站容量依据与逐题分层协议](doc/record/2026-11-26_TRC虚拟车站容量依据与开发工况分层.md)
+双端车站、青岚峡景区和外滩的全景与关键通行位置见[MassMotion 三场景多视角截图](doc/record/2026-11-30_MassMotion三场景多视角截图.md)。
+
+完整核验和断点续跑使用 `crowd-control verify --preset paper_b_trc --reference config/experiments/heldout/trc_test_confirmatory.json --out <原输出根> --workers 2`。查看当前原生结果使用同一输出根运行 `crowd-control report --preset paper_b_trc`。
+
+外滩 6、7 号通道的延长分流实验使用 `paper_b_trc_bund_window`。原三场景留出集按 `paper_b_trc_holdout_disposition` 分别记录已分类历史与驻留支持冲突。[分流时长、独立留出与续跑命令](doc/record/2026-11-27_外滩分流时长配对实验.md)
+
+原版 46 段开发历史的证据保留在原记录中。复现当时的代码与判据使用提交 `6175d4f`。车站闸前区及楼梯的规划参照继续沿用。[原版三场景开发记录](doc/record/2026-11-26_TRC三场景开发基准与外滩通道耦合核验.md) · [车站参照与逐题分层依据](doc/record/2026-11-26_TRC虚拟车站容量依据与开发工况分层.md)
 
 论文 B 的**匿名双接收区现用双端车站模型**。旅客从两条站台经横通道和楼梯到东西站厅，从实际闸道出站。决策只接收两端闸前计数及其可用时间，客流生成器逐人抽取出口偏好。运行 `python scripts/run_paper_b_station_receivers.py all --out artifacts/station_base` 可复现实验。原矩形走廊和预约族保留为历史对照。[原生工程](models/anonymous_station/station.mm) · [场景截图、措施能力与无预约实验](doc/record/2026-11-25_匿名双接收区双端车站无预约管控实验.md)
 

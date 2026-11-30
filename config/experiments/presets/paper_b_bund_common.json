@@ -1,0 +1,12 @@
+{
+  "benchmark": "bund_common_control",
+  "id": "bund_common_control_20261130_v1",
+  "parent": "config/experiments/presets/paper_b_bund_lane_access.json",
+  "reference": "config/experiments/heldout/bund_common.json",
+  "development": [33120011,45301100],
+  "worlds": [[0.28,100,1.2],[0.28,48,0.8],[0.72,48,1.2],[0.72,100,0.8],[0.28,48,1.2],[0.72,100,1.2],[0.28,100,0.8],[0.72,48,0.8]],
+  "sensor": {"name":"lower_landing","lag_s":2,"period_s":2,"samples":5,"mean_minimum":20},
+  "extend": {"start":120,"review":210,"stop":420},
+  "trigger": {"review":230,"stop":420},
+  "repair": {"arrival_probability":0.40,"arrivals_until_s":220,"clearance_s":120,"routine_reopen_s":300}
+}

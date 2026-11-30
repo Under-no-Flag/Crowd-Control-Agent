@@ -1,0 +1,14 @@
+{
+  "benchmark": "bund_lane_access",
+  "id": "bund_lane_access_20261130_v1",
+  "base": "config/experiments/bund_waterfront.json",
+  "sites": "config/experiments/protocols/trc_sites.json",
+  "control_s": 300,
+  "gap_m": 0.25,
+  "new_lower_origin": {"floor": "LowerPromenade", "x": [40, 43], "y": 0.13, "z": [116, 119]},
+  "load": 0.525,
+  "development": [33120011, 45301100],
+  "worlds": [[0.28,100,1.2],[0.28,48,0.8],[0.72,48,1.2],[0.72,100,0.8],[0.28,48,1.2],[0.72,100,1.2],[0.28,100,0.8],[0.72,48,0.8]],
+  "independent": [[98113001,98213001],[98113002,98213011]],
+  "orders": 2
+}

@@ -1,0 +1,209 @@
+{
+  "design_sha256": "4a50db45d0a13d812dab1b9a27952ae130c70dfc89de0e669b96495c0b413186",
+  "native_archives_verified": 37,
+  "peak_timing": {
+    "two_way": {
+      "peak": 61,
+      "possible_seconds": [
+        388
+      ]
+    },
+    "split": {
+      "peak": 51,
+      "possible_seconds": [
+        396
+      ]
+    }
+  },
+  "cases": {
+    "original/h11/r0": {
+      "durations": {
+        "90": {
+          "common": false,
+          "worlds_measured": 1,
+          "worlds_registered": 36,
+          "worlds_passing": 0,
+          "failure_worlds": [
+            "8"
+          ],
+          "passing_with_strict_service_gain": 0,
+          "passing_with_baseline_spatial_failure": 0
+        },
+        "300": {
+          "common": false,
+          "worlds_measured": 2,
+          "worlds_registered": 36,
+          "worlds_passing": 1,
+          "failure_worlds": [
+            "0"
+          ],
+          "passing_with_strict_service_gain": 1,
+          "passing_with_baseline_spatial_failure": 1
+        }
+      },
+      "pairs_sha256": "f9625ce33e8378127a5900498f930abbcaae35603ce9a12a6cec6d58221c1975"
+    },
+    "development/h01/r0": {
+      "durations": {
+        "90": {
+          "common": false,
+          "worlds_measured": 1,
+          "worlds_registered": 8,
+          "worlds_passing": 0,
+          "failure_worlds": [
+            "0"
+          ],
+          "passing_with_strict_service_gain": 0,
+          "passing_with_baseline_spatial_failure": 0
+        },
+        "300": {
+          "common": false,
+          "worlds_measured": 1,
+          "worlds_registered": 8,
+          "worlds_passing": 0,
+          "failure_worlds": [
+            "0"
+          ],
+          "passing_with_strict_service_gain": 0,
+          "passing_with_baseline_spatial_failure": 0
+        }
+      },
+      "pairs_sha256": "8be80413ff9bfd4d69fd13377f59126a598e497a5b4af745854e7a8c85ae4984"
+    },
+    "development/h02/r0": {
+      "durations": {
+        "90": {
+          "common": false,
+          "worlds_measured": 2,
+          "worlds_registered": 8,
+          "worlds_passing": 1,
+          "failure_worlds": [
+            "1"
+          ],
+          "passing_with_strict_service_gain": 1,
+          "passing_with_baseline_spatial_failure": 1
+        },
+        "300": {
+          "common": false,
+          "worlds_measured": 1,
+          "worlds_registered": 8,
+          "worlds_passing": 0,
+          "failure_worlds": [
+            "0"
+          ],
+          "passing_with_strict_service_gain": 0,
+          "passing_with_baseline_spatial_failure": 0
+        }
+      },
+      "pairs_sha256": "7622d53f35b5fa5f43a87bbd93a1001a5c52ae0dc32440427294e18a645f279b"
+    },
+    "independent/h01/r0": {
+      "durations": {
+        "90": {
+          "common": false,
+          "worlds_measured": 4,
+          "worlds_registered": 8,
+          "worlds_passing": 3,
+          "failure_worlds": [
+            "3"
+          ],
+          "passing_with_strict_service_gain": 3,
+          "passing_with_baseline_spatial_failure": 3
+        },
+        "300": {
+          "common": false,
+          "worlds_measured": 1,
+          "worlds_registered": 8,
+          "worlds_passing": 0,
+          "failure_worlds": [
+            "0"
+          ],
+          "passing_with_strict_service_gain": 0,
+          "passing_with_baseline_spatial_failure": 0
+        }
+      },
+      "pairs_sha256": "1094293aae7d1b15729cd750b5ecf0a8ce4964b529bd2c3c030256a4ae40ee5f"
+    },
+    "independent/h01/r1": {
+      "durations": {
+        "90": {
+          "common": false,
+          "worlds_measured": 1,
+          "worlds_registered": 8,
+          "worlds_passing": 0,
+          "failure_worlds": [
+            "0"
+          ],
+          "passing_with_strict_service_gain": 0,
+          "passing_with_baseline_spatial_failure": 0
+        },
+        "300": {
+          "common": false,
+          "worlds_measured": 1,
+          "worlds_registered": 8,
+          "worlds_passing": 0,
+          "failure_worlds": [
+            "0"
+          ],
+          "passing_with_strict_service_gain": 0,
+          "passing_with_baseline_spatial_failure": 0
+        }
+      },
+      "pairs_sha256": "9e73a90efb801193604108afe1107e3b7b726373317e51339332b2b92e2e484d"
+    },
+    "independent/h02/r0": {
+      "durations": {
+        "90": {
+          "common": false,
+          "worlds_measured": 1,
+          "worlds_registered": 8,
+          "worlds_passing": 0,
+          "failure_worlds": [
+            "0"
+          ],
+          "passing_with_strict_service_gain": 0,
+          "passing_with_baseline_spatial_failure": 0
+        },
+        "300": {
+          "common": false,
+          "worlds_measured": 1,
+          "worlds_registered": 8,
+          "worlds_passing": 0,
+          "failure_worlds": [
+            "0"
+          ],
+          "passing_with_strict_service_gain": 0,
+          "passing_with_baseline_spatial_failure": 0
+        }
+      },
+      "pairs_sha256": "6a734ca6dff02b3650a28adabda540f483970595bf7b87ad1ce0f7c6aa1fbde4"
+    },
+    "independent/h02/r1": {
+      "durations": {
+        "90": {
+          "common": false,
+          "worlds_measured": 4,
+          "worlds_registered": 8,
+          "worlds_passing": 3,
+          "failure_worlds": [
+            "3"
+          ],
+          "passing_with_strict_service_gain": 3,
+          "passing_with_baseline_spatial_failure": 0
+        },
+        "300": {
+          "common": false,
+          "worlds_measured": 1,
+          "worlds_registered": 8,
+          "worlds_passing": 0,
+          "failure_worlds": [
+            "0"
+          ],
+          "passing_with_strict_service_gain": 0,
+          "passing_with_baseline_spatial_failure": 0
+        }
+      },
+      "pairs_sha256": "0353ebc7c83d018c99384b0587e4eaf460ea2ff8786ed4e5cc572127cec770f1"
+    }
+  }
+}

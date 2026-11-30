@@ -63,9 +63,9 @@ def certificate(site, controls, count, rows, capacity):
         physical[w,a] = ok
         if a == base:
             continue
-        if site != "bund_waterfront" and (w,base) not in rows:
+        if (w,base) not in rows:
             continue
-        admissible = ok and (site == "bund_waterfront" or comparison(site,row,rows[w,base])["passes"])
+        admissible = ok and comparison(site,row,rows[w,base])["passes"]
         (passed if admissible else failed)[a].append(w)
     common = [a for a in actions if len(passed[a]) == count]
     reversal = {a: [passed[a][0], failed[a][0]] for a in actions if passed[a] and failed[a]}

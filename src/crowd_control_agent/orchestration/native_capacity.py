@@ -2,6 +2,7 @@
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from tempfile import gettempdir
+from time import sleep
 
 from crowd_control_agent.provenance import exclusive
 
@@ -25,4 +26,19 @@ def reserve_workers(workers, threads_per_job, directory=None):
                     break
             if allocated != requested:
                 raise RuntimeError("Another benchmark run is using the requested MassMotion capacity")
+        yield
+
+
+@contextmanager
+def queued_worker(threads_per_job):
+    """Wait for one host slot when independent single-history evaluations share the machine."""
+    with ExitStack() as held:
+        while True:
+            try:
+                held.enter_context(reserve_workers(1, threads_per_job))
+                break
+            except RuntimeError as exc:
+                if str(exc) != "Another benchmark run is using the requested MassMotion capacity":
+                    raise
+                sleep(0.5)
         yield

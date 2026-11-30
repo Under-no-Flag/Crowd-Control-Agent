@@ -13,6 +13,10 @@ scripts/paper_b_festival_streets_native_sdk.py text eol=lf
 scripts/build_paper_b_festival_streets_sdk.py text eol=lf
 scripts/build_paper_b_scenic_gorge_sdk.py text eol=lf
 scripts/build_paper_b_station_sdk.py text eol=lf
+scripts/paper_b_station_native_sdk.py text eol=lf
+scripts/run_paper_b_station_receivers.py text eol=lf
+scripts/paper_b_scenic_gorge_native_sdk.py text eol=lf
+scripts/score_paper_b_scenic_gorge.py text eol=lf
 scripts/reference_camera_sdk.py text eol=lf
 scripts/reference_network_sdk.py text eol=lf
 

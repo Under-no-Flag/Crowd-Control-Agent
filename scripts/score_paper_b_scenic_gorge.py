@@ -35,7 +35,8 @@ def verify_control(live,cfg,control,native):
     for r in live:
         t = r["second"]-1
         seen = t-rule["report_lag_s"]
-        if control in ("meter","loop_meter") and t>=cfg["cutoff_s"] and (t-cfg["cutoff_s"])%rule["sample_period_s"]==0 and seen in observed:
+        start = cfg.get("control_at_s",cfg["cutoff_s"])
+        if control in ("meter","loop_meter") and t>=start and (t-start)%rule["sample_period_s"]==0 and seen in observed:
             camera = observed[seen]
             bridge = max(camera[f"cell{i}"] for i in range(5))
             west,east = camera["west_mouth"],camera["east_mouth"]
@@ -74,12 +75,21 @@ def physical(db,live,cfg,control,population,roster):
     for person,seq in paths.items():
         if seq[0][0]!=("FallsDeck" if roster[person] else "EntryPlaza"):
             raise ValueError("Database birth region differs from the input")
-        for (a,_,_),(name,start,stop),(b,_,_) in zip(seq,seq[1:],seq[2:]):
+        for i,(name,start,stop) in enumerate(seq[1:],1):
+            a = seq[i-1][0]
             if name=="TimberBridge":
-                direction = {("WestLanding","FallsDeck"):"in",("FallsDeck","WestLanding"):"out"}.get((a,b))
-                if direction is None:
+                b = seq[i+1][0] if i+1<len(seq) else None
+                direction = {"WestLanding":"in","FallsDeck":"out"}.get(a)
+                if direction is None or b not in ("FallsDeck","WestLanding",None) or (b is None and stop!=size):
                     raise ValueError("Unexpected bridge path")
-                route[direction] += 1
+                if b==a:
+                    route["turnback_"+direction] += 1
+                elif b is None:
+                    route["still_on_bridge"] += 1
+                else:
+                    route[direction] += 1
+                if direction=="out" and start >= cfg.get("control_at_s",0)*fps+int("control_at_s" in cfg):
+                    route["restricted_out"] += 1
                 directions[direction][start] += 1
                 directions[direction][stop] -= 1
             if a=="EntryPlaza" and name=="EntryGate" and live[start//fps]["closed_in"]:
@@ -89,7 +99,7 @@ def physical(db,live,cfg,control,population,roster):
         names = [item[0] for item in seq]
         route["ridge"] += sum(names[i:i+5]==["FallsDeck","RidgeUp","RidgeTrail","RidgeDown","EntryPlaza"]
                               for i in range(len(names)-4))
-    if control in ("loop","loop_meter") and route["out"]:
+    if control in ("loop","loop_meter") and route["restricted_out"]:
         raise ValueError("Recorded reverse crossing on the one-way bridge")
     regional = {}
     for name,stock in stocks.items():
@@ -97,7 +107,9 @@ def physical(db,live,cfg,control,population,roster):
         regional[name+"_person_s"] = sum(stock[cut:])/fps
     inward,outward = (list(accumulate(directions[k]))[:size] for k in ("in","out"))
     return {**regional,"inward_bridge_crossings":route["in"],"return_bridge_crossings":route["out"],
-            "complete_ridge_returns":route["ridge"],"mixed_bridge_s":sum(a>0 and b>0 for a,b in zip(inward[cut:],outward[cut:]))/fps,
+            "complete_ridge_returns":route["ridge"],"turnbacks_to_west":route["turnback_in"],
+            "turnbacks_to_deck":route["turnback_out"],"unfinished_bridge_entries":route["still_on_bridge"],
+            "mixed_bridge_s":sum(a>0 and b>0 for a,b in zip(inward[cut:],outward[cut:]))/fps,
             "gate_entries_on_closing_frame":closed_entries["transition"],"gate_entries_later_while_closed":closed_entries["later"]}
 
 
@@ -134,7 +146,7 @@ def one(folder,cfg,control):
         sql = """select O.ObjectName,count(*) from AgentEndpoints E join ObjectDB O on O.GlobalID=E.EndActorID
                  join AgentInfo I on I.AgentID=E.AgentID where I.EndState=1 group by O.ObjectName"""
         exits = dict(db.execute(sql))
-        if exits!={"ValleyExit":native["completed"]}:
+        if exits!=({"ValleyExit":native["completed"]} if native["completed"] else {}):
             raise ValueError("Successful exits occurred outside the visitor exit")
         lifetimes = sorted((b-a+1)/fps for a,b in db.execute("""select L.FirstFrame,L.LastFrame from
                        AgentLifetimes L join AgentInfo I on I.AgentID=L.AgentID where I.EndState=1"""))

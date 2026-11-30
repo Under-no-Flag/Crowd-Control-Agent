@@ -83,18 +83,14 @@ def stratify(args, workers):
             write(path,result)
             if result["category"] != "unresolved":
                 return name,h,result["category"]
-            w,a = next_cell(controls,count,rows,result,paired=name != "bund_waterfront")
+            w,a = next_cell(controls,count,rows,result,paired=True)
             with completion_lock:
                 sole_history = remaining == {job}
             batch = [(w,a)]
-            if workers==2 and sole_history and name=="bund_waterfront":
-                # These spatial tests are independent of a paired baseline. Reuse
-                # the idle second slot, keeping both native witnesses in the panel.
-                if a==controls[0]:
-                    extra_cells = [(i,a) for i in range(count) if i!=w and (i,a) not in rows]
-                else:
-                    others = dict.fromkeys([site["pilot_action"],*controls[1:]])
-                    extra_cells = [(w,b) for b in others if b!=a and (w,b) not in rows]
+            if workers==2 and sole_history and name=="bund_waterfront" and (w,controls[0]) in rows:
+                # Both candidate controls use the same acquired baseline.
+                others = dict.fromkeys([site["pilot_action"],*controls[1:]])
+                extra_cells = [(w,b) for b in others if b!=a and (w,b) not in rows]
                 batch.extend(extra_cells[:1])
             if len(batch)==1:
                 accept(acquire(batch[0]))

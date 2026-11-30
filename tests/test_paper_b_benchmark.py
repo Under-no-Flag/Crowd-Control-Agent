@@ -98,7 +98,7 @@ def test_queue_cost_and_hard_spatial_screen_are_separate():
     common = {"public":"p", "demand":"d", "order":1, "exits":8, "spatial_pass":True}
     result = comparison("bund_waterfront", dict(common,cost_by_terminal_weight={"60":100}),
                         dict(common,cost_by_terminal_weight={"60":80}))
-    assert result["passes"] and result["service_cost_change_person_s"] == {"60":20}
+    assert not result["passes"] and result["service_cost_change_person_s"] == {"60":20}
     with pytest.raises(ValueError):
         comparison("gorge", dict(common, demand="another"), common)
 

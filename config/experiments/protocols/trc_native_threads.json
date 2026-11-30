@@ -1,0 +1,52 @@
+{
+  "id": "native_threads_20261127",
+  "design": "trc_conditional_20261127_v2",
+  "threads": {
+    "development": 1,
+    "test": 4
+  },
+  "single_thread_histories": {
+    "test": {
+      "station": [
+        1
+      ]
+    }
+  },
+  "changed_inputs": [
+    {
+      "keys": [
+        "native",
+        "inputs",
+        "scripts/paper_b_station_native_sdk.py"
+      ],
+      "previous": "c893718d793d05a1c729731e713a35c1e2dd12da35a3e410fc355ebb48a015a7",
+      "current": "dcc7db0e2c822a7ae3ad8895d01ec506c3bd6bf152a3e960dc103394a03ec956"
+    },
+    {
+      "keys": [
+        "native",
+        "inputs",
+        "scripts/paper_b_scenic_gorge_native_sdk.py"
+      ],
+      "previous": "550aa79ae2d2c66663de4e4e6d8c53262b7355557975405fe46352722cccbe59",
+      "current": "982191d7a716bc77550b6134935f4d3ab14a0b86ab459587b8a5b00912ca0e67"
+    },
+    {
+      "keys": [
+        "native",
+        "inputs",
+        "src/crowd_control_agent/simulation/bund_native.py"
+      ],
+      "previous": "9d53126902a89d7dcab71aed9f34670ebd90588038d08f93476f70c94deaaa18",
+      "current": "86d4d9ba239d29152bb8e166f53cd25904df4a016f9d7f5474138b1ad033628e"
+    },
+    {
+      "keys": [
+        "adapters",
+        "conditional_sites.py"
+      ],
+      "previous": "a83e3ade4e0ed7edf478393b883d6bce5b811afca4525734df92fdced210fbed",
+      "current": "568a93a085865478d60e0a9585db1581c675da57a6cf3cf43ea2a0071aada52e"
+    }
+  ]
+}
