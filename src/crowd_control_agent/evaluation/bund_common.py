@@ -1,4 +1,6 @@
 """Check native archives, observation cutoffs and all-world decision evidence."""
+from collections import Counter
+import csv
 from functools import lru_cache
 from pathlib import Path
 
@@ -7,6 +9,15 @@ from crowd_control_agent.experiments.bund_controls import verify_neighbour
 from crowd_control_agent.experiments.bund_window import paired_result
 from crowd_control_agent.provenance import digest, freeze, read, sha
 from crowd_control_agent.simulation.bund_visits import visits
+
+
+def passage_counts(folder,start,stop):
+    counts=Counter()
+    with (folder/"crossings.csv").open(newline="") as fh:
+        for entry in csv.DictReader(fh):
+            if start <= int(entry["second"])-1 < stop:
+                counts[entry["channel"]+"_"+entry["side"]]+=1
+    return dict(counts)
 
 
 def score(args,spec):
@@ -76,6 +87,10 @@ def score(args,spec):
                     if group=="repair":
                         for f,key in ((base,"routine_reopen_s"),(trial,"clearance_s")):
                             verify_reopen(f,spec["repair"][key],600)
+                        window=[spec["repair"]["clearance_s"],spec["repair"]["routine_reopen_s"]]
+                        counts={name:passage_counts(f,*window) for name,f in (("routine",base),("early",trial))}
+                        if counts["routine"].get("6_down",0) or counts["routine"].get("6_up",0):
+                            raise ValueError("Routine branch admitted visitors before scheduled reopening")
                     else:
                         for f,j in ((base,bj),(trial,tj)):
                             verify_neighbour(f,j["config"],j["control"]=="up_only")
@@ -95,6 +110,10 @@ def score(args,spec):
                         cost_change=result["cost_change"],completed_change=result["exits_change"],
                         passes=result["passes"],baseline_spatial_pass=b["spatial_pass"],signal=r.get("signal"),
                         baseline_database=b["database"],trial_database=t["database"]))
+                    outcomes[-1]["cost_change_by_terminal_weight"]={
+                        key:v-b["cost_by_terminal_weight"][key] for key,v in t["cost_by_terminal_weight"].items()}
+                    if group=="repair":
+                        outcomes[-1]["passages_during_extra_opening"]=counts
                 flags=[v["passes"] for v in outcomes]
                 if not flags or not all(flags[:-1]) or flags[-1] and len(flags)!=len(spec["worlds"]):
                     raise ValueError("Invalid screen stop")

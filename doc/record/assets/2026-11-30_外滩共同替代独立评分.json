@@ -1,0 +1,1935 @@
+{
+  "design": "f200c7cbc91c21d439d150d02b0c4a0d4f60715ba73d586476eb082520a6bf15",
+  "archives": 92,
+  "screens": {
+    "development/access/h11r0": {
+      "extend": {
+        "common": false,
+        "useful_common": false,
+        "outcomes": [
+          {
+            "world": 0,
+            "branch": "long",
+            "base_exits": 1005,
+            "exits": 1161,
+            "base_peak": 102,
+            "peak": 28,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -25535,
+            "completed_change": 156,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": {
+              "observed_s": [
+                200,
+                202,
+                204,
+                206,
+                208
+              ],
+              "available_s": [
+                202,
+                204,
+                206,
+                208,
+                210
+              ],
+              "counts": [
+                17,
+                19,
+                20,
+                25,
+                28
+              ],
+              "high": true
+            },
+            "baseline_database": "2a82ea95e784a39edf2b3a3be9924b16c87f3191bdd7fa58887205d358f0f618",
+            "trial_database": "1392cc79f597887d86328894951f8a5f563cd4eb8c3aae600041a57af223a411",
+            "cost_change_by_terminal_weight": {
+              "30": -23345,
+              "60": -25535,
+              "120": -29915
+            }
+          },
+          {
+            "world": 1,
+            "branch": "short",
+            "base_exits": 1007,
+            "exits": 1008,
+            "base_peak": 28,
+            "peak": 34,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -141,
+            "completed_change": 1,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": {
+              "observed_s": [
+                200,
+                202,
+                204,
+                206,
+                208
+              ],
+              "available_s": [
+                202,
+                204,
+                206,
+                208,
+                210
+              ],
+              "counts": [
+                10,
+                14,
+                13,
+                16,
+                16
+              ],
+              "high": false
+            },
+            "baseline_database": "75eaae09511b6387d0c911741ce46013d5bd92eb31717abfa3d0383ecf0d9cfc",
+            "trial_database": "a1ec797ec7aa9fd8faeb0619a030af19d3ada84e0ac23f444dafc8c36470d93a",
+            "cost_change_by_terminal_weight": {
+              "30": -141,
+              "60": -141,
+              "120": -141
+            }
+          },
+          {
+            "world": 2,
+            "branch": "long",
+            "base_exits": 1152,
+            "exits": 1201,
+            "base_peak": 119,
+            "peak": 36,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -13538,
+            "completed_change": 49,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": {
+              "observed_s": [
+                200,
+                202,
+                204,
+                206,
+                208
+              ],
+              "available_s": [
+                202,
+                204,
+                206,
+                208,
+                210
+              ],
+              "counts": [
+                54,
+                52,
+                52,
+                53,
+                55
+              ],
+              "high": true
+            },
+            "baseline_database": "30e6275a7c5fcf29ae0d54eb344420d9271d8aba65701296428927c4fb26e486",
+            "trial_database": "2231733bfca2da11f3b846223d903b7967d900b92e3860e254f49bc1a5427931",
+            "cost_change_by_terminal_weight": {
+              "30": -13538,
+              "60": -13538,
+              "120": -13538
+            }
+          },
+          {
+            "world": 3,
+            "branch": "long",
+            "base_exits": 1010,
+            "exits": 997,
+            "base_peak": 32,
+            "peak": 11,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -1364,
+            "completed_change": -13,
+            "passes": false,
+            "baseline_spatial_pass": true,
+            "signal": {
+              "observed_s": [
+                200,
+                202,
+                204,
+                206,
+                208
+              ],
+              "available_s": [
+                202,
+                204,
+                206,
+                208,
+                210
+              ],
+              "counts": [
+                27,
+                27,
+                25,
+                26,
+                25
+              ],
+              "high": true
+            },
+            "baseline_database": "46c09dbeb27c133d3abb872fc8779047d5debe82c0e5677adf1890ffe9c2ac59",
+            "trial_database": "e3f2e547851f2193b47192704dde43ecaea56a309f1c7440ea8885b12ada8109",
+            "cost_change_by_terminal_weight": {
+              "30": -1364,
+              "60": -1364,
+              "120": -1364
+            }
+          }
+        ]
+      },
+      "trigger": {
+        "common": false,
+        "useful_common": false,
+        "outcomes": [
+          {
+            "world": 0,
+            "branch": "late",
+            "base_exits": 1005,
+            "exits": 1179,
+            "base_peak": 102,
+            "peak": 35,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -23972,
+            "completed_change": 174,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": {
+              "observed_s": [
+                220,
+                222,
+                224,
+                226,
+                228
+              ],
+              "available_s": [
+                222,
+                224,
+                226,
+                228,
+                230
+              ],
+              "counts": [
+                21,
+                23,
+                24,
+                22,
+                25
+              ],
+              "high": true
+            },
+            "baseline_database": "2a82ea95e784a39edf2b3a3be9924b16c87f3191bdd7fa58887205d358f0f618",
+            "trial_database": "c4936312b38648b5313144abbabbc57a76c5dbb1140ccd3ae00ba0f5287bab15",
+            "cost_change_by_terminal_weight": {
+              "30": -21812,
+              "60": -23972,
+              "120": -28292
+            }
+          },
+          {
+            "world": 1,
+            "branch": "usual",
+            "base_exits": 1007,
+            "exits": 1007,
+            "base_peak": 28,
+            "peak": 28,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": 0,
+            "completed_change": 0,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": {
+              "observed_s": [
+                220,
+                222,
+                224,
+                226,
+                228
+              ],
+              "available_s": [
+                222,
+                224,
+                226,
+                228,
+                230
+              ],
+              "counts": [
+                19,
+                17,
+                17,
+                14,
+                16
+              ],
+              "high": false
+            },
+            "baseline_database": "75eaae09511b6387d0c911741ce46013d5bd92eb31717abfa3d0383ecf0d9cfc",
+            "trial_database": "75eaae09511b6387d0c911741ce46013d5bd92eb31717abfa3d0383ecf0d9cfc",
+            "cost_change_by_terminal_weight": {
+              "30": 0,
+              "60": 0,
+              "120": 0
+            }
+          },
+          {
+            "world": 2,
+            "branch": "usual",
+            "base_exits": 1152,
+            "exits": 1152,
+            "base_peak": 119,
+            "peak": 119,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": 0,
+            "completed_change": 0,
+            "passes": false,
+            "baseline_spatial_pass": false,
+            "signal": {
+              "observed_s": [
+                220,
+                222,
+                224,
+                226,
+                228
+              ],
+              "available_s": [
+                222,
+                224,
+                226,
+                228,
+                230
+              ],
+              "counts": [
+                12,
+                14,
+                14,
+                16,
+                19
+              ],
+              "high": false
+            },
+            "baseline_database": "30e6275a7c5fcf29ae0d54eb344420d9271d8aba65701296428927c4fb26e486",
+            "trial_database": "30e6275a7c5fcf29ae0d54eb344420d9271d8aba65701296428927c4fb26e486",
+            "cost_change_by_terminal_weight": {
+              "30": 0,
+              "60": 0,
+              "120": 0
+            }
+          }
+        ]
+      }
+    },
+    "development/repair/h11r0": {
+      "early": {
+        "common": true,
+        "useful_common": true,
+        "outcomes": [
+          {
+            "world": 0,
+            "branch": "early",
+            "base_exits": 695,
+            "exits": 723,
+            "base_peak": 43,
+            "peak": 17,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4731,
+            "completed_change": 28,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": null,
+            "baseline_database": "259e1d5fec22d0c41d1419b524ad212acb816219f298bf200d6ba1536b88af97",
+            "trial_database": "28a1fd76f9220c9f5ace7b0d5feba1c96d9f82ec7bf72c119eacacb41319aa77",
+            "cost_change_by_terminal_weight": {
+              "30": -4731,
+              "60": -4731,
+              "120": -4731
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "7_up": 194,
+                "8_down": 90,
+                "5_up": 73,
+                "7_down": 49,
+                "5_down": 57
+              },
+              "early": {
+                "6_down": 142,
+                "7_up": 130,
+                "8_down": 90,
+                "5_up": 41,
+                "7_down": 17,
+                "6_up": 97
+              }
+            }
+          },
+          {
+            "world": 1,
+            "branch": "early",
+            "base_exits": 574,
+            "exits": 580,
+            "base_peak": 48,
+            "peak": 21,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4324,
+            "completed_change": 6,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "8a745f6e1f5340d91274a0b06b5ce6285968d71ea9cfe1569c3e78874b5c4c79",
+            "trial_database": "4297406c591aa7ed31a8e331c2098b1831804bbc1c5d543a77e3604b81abbe49",
+            "cost_change_by_terminal_weight": {
+              "30": -4324,
+              "60": -4324,
+              "120": -4324
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "7_up": 145,
+                "8_down": 62,
+                "5_up": 60,
+                "7_down": 46,
+                "5_down": 64
+              },
+              "early": {
+                "6_down": 155,
+                "7_up": 99,
+                "8_down": 62,
+                "5_up": 36,
+                "7_down": 14,
+                "6_up": 71
+              }
+            }
+          },
+          {
+            "world": 2,
+            "branch": "early",
+            "base_exits": 710,
+            "exits": 728,
+            "base_peak": 50,
+            "peak": 27,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4470,
+            "completed_change": 18,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "559653704cfe0db640685499e42b446a41f0f4b76cfe3f602aca77103532bd6f",
+            "trial_database": "fba35367e07172c8e2e4deade4f348afde4dda4f05697c53ce1bc7ad216e600a",
+            "cost_change_by_terminal_weight": {
+              "30": -4470,
+              "60": -4470,
+              "120": -4470
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "7_up": 184,
+                "8_down": 91,
+                "5_up": 80,
+                "7_down": 52,
+                "5_down": 71
+              },
+              "early": {
+                "6_down": 159,
+                "7_up": 131,
+                "8_down": 90,
+                "5_up": 41,
+                "7_down": 16,
+                "6_up": 92
+              }
+            }
+          },
+          {
+            "world": 3,
+            "branch": "early",
+            "base_exits": 569,
+            "exits": 579,
+            "base_peak": 47,
+            "peak": 6,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4436,
+            "completed_change": 10,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "b25ab1c67762c11d7855d47e9ad4a00c199182ed7cee7502f4128a93cb716819",
+            "trial_database": "9f448e8ea736145a6cfec5318019bb672674aa2a378360f5b2cdf74af55537e9",
+            "cost_change_by_terminal_weight": {
+              "30": -4436,
+              "60": -4436,
+              "120": -4436
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "7_up": 138,
+                "8_down": 58,
+                "5_up": 58,
+                "7_down": 38,
+                "5_down": 55
+              },
+              "early": {
+                "6_down": 139,
+                "7_up": 103,
+                "8_down": 58,
+                "5_up": 35,
+                "7_down": 12,
+                "6_up": 59
+              }
+            }
+          },
+          {
+            "world": 4,
+            "branch": "early",
+            "base_exits": 690,
+            "exits": 729,
+            "base_peak": 49,
+            "peak": 22,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4525,
+            "completed_change": 39,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "1c47ce602ee21943ffe6ce7b752f122d366d5571fd37450c64f55e8077ef4de3",
+            "trial_database": "d1f4e5fa73a0dbd6973e2d02def08720506a69b574c63b6881af5aaa92605ad8",
+            "cost_change_by_terminal_weight": {
+              "30": -4495,
+              "60": -4525,
+              "120": -4585
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "7_up": 194,
+                "8_down": 92,
+                "5_up": 73,
+                "7_down": 55,
+                "5_down": 75
+              },
+              "early": {
+                "6_down": 158,
+                "7_up": 130,
+                "8_down": 92,
+                "5_up": 41,
+                "7_down": 18,
+                "6_up": 96
+              }
+            }
+          },
+          {
+            "world": 5,
+            "branch": "early",
+            "base_exits": 698,
+            "exits": 726,
+            "base_peak": 47,
+            "peak": 21,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4294,
+            "completed_change": 28,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "33ddc4ed52fb34fcef0105b7f31bca819cc4d23b58c637ed9650122771ffb1eb",
+            "trial_database": "2c350169e5452284399be8796d3ec446c7782f33b583296f3a4af6dc16452fc3",
+            "cost_change_by_terminal_weight": {
+              "30": -4294,
+              "60": -4294,
+              "120": -4294
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "7_up": 184,
+                "8_down": 86,
+                "5_up": 80,
+                "7_down": 45,
+                "5_down": 65
+              },
+              "early": {
+                "6_down": 145,
+                "7_up": 130,
+                "8_down": 86,
+                "5_up": 40,
+                "7_down": 16,
+                "6_up": 93
+              }
+            }
+          },
+          {
+            "world": 6,
+            "branch": "early",
+            "base_exits": 566,
+            "exits": 574,
+            "base_peak": 47,
+            "peak": 8,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4555,
+            "completed_change": 8,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "2e283b93af892715b73ae8a26b1fb4e9db482eb0cf6efe9141ede77a452a6e9a",
+            "trial_database": "a15f8f4ae91ec1112d65834f02769f8c5797f0118d32091b55ff405bc78a6abd",
+            "cost_change_by_terminal_weight": {
+              "30": -4555,
+              "60": -4555,
+              "120": -4555
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "7_up": 146,
+                "8_down": 60,
+                "5_up": 60,
+                "7_down": 42,
+                "5_down": 51
+              },
+              "early": {
+                "6_down": 140,
+                "7_up": 99,
+                "8_down": 60,
+                "5_up": 36,
+                "7_down": 13,
+                "6_up": 71
+              }
+            }
+          },
+          {
+            "world": 7,
+            "branch": "early",
+            "base_exits": 577,
+            "exits": 580,
+            "base_peak": 47,
+            "peak": 15,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4298,
+            "completed_change": 3,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "31ea3759ef0b03e22bea5142a1f05cbaccfa2bd0c713b8b09952341a7b712cda",
+            "trial_database": "645497d373b932d8f84352c3c7e07a87baa06297f327c0d702ad69a53b4c7000",
+            "cost_change_by_terminal_weight": {
+              "30": -4298,
+              "60": -4298,
+              "120": -4298
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "7_up": 139,
+                "8_down": 62,
+                "5_up": 58,
+                "7_down": 44,
+                "5_down": 67
+              },
+              "early": {
+                "6_down": 160,
+                "7_up": 103,
+                "8_down": 62,
+                "5_up": 35,
+                "7_down": 12,
+                "6_up": 59
+              }
+            }
+          }
+        ]
+      }
+    },
+    "independent/repair/h01r0": {
+      "early": {
+        "common": true,
+        "useful_common": true,
+        "outcomes": [
+          {
+            "world": 0,
+            "branch": "early",
+            "base_exits": 590,
+            "exits": 680,
+            "base_peak": 53,
+            "peak": 19,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4901,
+            "completed_change": 90,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "1b92d80bf7c54b2ed2b903a9544dfd9509306ba5d4fdb5d5c41883dd30939f82",
+            "trial_database": "78b00b6f4a8a29695c93b964fd6be22cf95627778122976becd8a1ad9d21ee60",
+            "cost_change_by_terminal_weight": {
+              "30": -4901,
+              "60": -4901,
+              "120": -4901
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 79,
+                "5_up": 73,
+                "5_down": 84,
+                "7_up": 186,
+                "7_down": 41
+              },
+              "early": {
+                "6_down": 172,
+                "8_down": 79,
+                "5_up": 38,
+                "7_up": 143,
+                "6_up": 83,
+                "7_down": 11
+              }
+            }
+          },
+          {
+            "world": 1,
+            "branch": "early",
+            "base_exits": 450,
+            "exits": 653,
+            "base_peak": 48,
+            "peak": 9,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5041,
+            "completed_change": 203,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "ad1c2822ae2b5bdd23d87a27f0eabebac965c75fe0b388089f841465d33c6a37",
+            "trial_database": "3ff4951cc67e77a22dd6cb3ccfd883ae74eae555dce1f8ebe5328a1b07783e9a",
+            "cost_change_by_terminal_weight": {
+              "30": -5041,
+              "60": -5041,
+              "120": -5041
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 50,
+                "5_up": 65,
+                "5_down": 81,
+                "7_up": 155,
+                "7_down": 45
+              },
+              "early": {
+                "6_down": 183,
+                "8_down": 51,
+                "5_up": 38,
+                "7_up": 123,
+                "6_up": 57,
+                "7_down": 9
+              }
+            }
+          },
+          {
+            "world": 2,
+            "branch": "early",
+            "base_exits": 581,
+            "exits": 774,
+            "base_peak": 48,
+            "peak": 22,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4449,
+            "completed_change": 193,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "8cd8ab005723e6e1f7b651f7159ff91880996a37aca9232821ad39a525ef1582",
+            "trial_database": "b1059e685496205ae33bde7476c286ee5c35d27bf2868b46ef7474b56b0d8423",
+            "cost_change_by_terminal_weight": {
+              "30": -4449,
+              "60": -4449,
+              "120": -4449
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 73,
+                "5_up": 81,
+                "5_down": 83,
+                "7_up": 203,
+                "7_down": 46
+              },
+              "early": {
+                "6_down": 171,
+                "8_down": 73,
+                "5_up": 38,
+                "7_up": 153,
+                "6_up": 93,
+                "7_down": 7
+              }
+            }
+          },
+          {
+            "world": 3,
+            "branch": "early",
+            "base_exits": 515,
+            "exits": 650,
+            "base_peak": 44,
+            "peak": 10,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4233,
+            "completed_change": 135,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": null,
+            "baseline_database": "0974a9d9f4518455109d7c232c7eb8c3ce917f9d8dd009d7e6f1f57009a59883",
+            "trial_database": "95dd063cb76290cc6023e5360df451341f4dc42e8bffd45093c04b11dcc1f8bf",
+            "cost_change_by_terminal_weight": {
+              "30": -4233,
+              "60": -4233,
+              "120": -4233
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 49,
+                "5_up": 71,
+                "5_down": 64,
+                "7_up": 152,
+                "7_down": 42
+              },
+              "early": {
+                "6_down": 152,
+                "8_down": 49,
+                "5_up": 37,
+                "7_up": 119,
+                "6_up": 67,
+                "7_down": 9
+              }
+            }
+          },
+          {
+            "world": 4,
+            "branch": "early",
+            "base_exits": 580,
+            "exits": 688,
+            "base_peak": 53,
+            "peak": 24,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4911,
+            "completed_change": 108,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "d73a018d16a38818ce5180ec17ea7e6035f29362ea5d4e980d657c93d6ffb8f0",
+            "trial_database": "5929201698eb5eb0de2a718ff8a8a527bebf3926112443f1606756df76524d99",
+            "cost_change_by_terminal_weight": {
+              "30": -4911,
+              "60": -4911,
+              "120": -4911
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 83,
+                "5_up": 75,
+                "5_down": 93,
+                "7_up": 187,
+                "7_down": 45
+              },
+              "early": {
+                "6_down": 195,
+                "8_down": 83,
+                "5_up": 38,
+                "7_up": 143,
+                "6_up": 83,
+                "7_down": 10
+              }
+            }
+          },
+          {
+            "world": 5,
+            "branch": "early",
+            "base_exits": 599,
+            "exits": 765,
+            "base_peak": 40,
+            "peak": 15,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4368,
+            "completed_change": 166,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": null,
+            "baseline_database": "bf400f5f1c1c6d010b054ecc0259bd9d262b7ffee4ca7982df42ea9599c3d89b",
+            "trial_database": "b12c226921f33f3f967383e15a9346933b7136c8e0d2260fa5126b65d4a1d683",
+            "cost_change_by_terminal_weight": {
+              "30": -4368,
+              "60": -4368,
+              "120": -4368
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 69,
+                "5_up": 81,
+                "5_down": 75,
+                "7_up": 203,
+                "7_down": 38
+              },
+              "early": {
+                "6_down": 155,
+                "8_down": 68,
+                "5_up": 38,
+                "7_up": 154,
+                "6_up": 91,
+                "7_down": 8
+              }
+            }
+          },
+          {
+            "world": 6,
+            "branch": "early",
+            "base_exits": 487,
+            "exits": 648,
+            "base_peak": 44,
+            "peak": 7,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4684,
+            "completed_change": 161,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": null,
+            "baseline_database": "817c090d33cdd9cdfcf03925f4f7d17afe5b069268d5e032812df5b09c9df5fa",
+            "trial_database": "c40f05c14762bb59050ecefa0842cfe44d39be5478bd3386ecd080ab219b38df",
+            "cost_change_by_terminal_weight": {
+              "30": -4684,
+              "60": -4684,
+              "120": -4684
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 47,
+                "5_up": 63,
+                "5_down": 70,
+                "7_up": 155,
+                "7_down": 43
+              },
+              "early": {
+                "6_down": 164,
+                "8_down": 47,
+                "5_up": 38,
+                "7_up": 124,
+                "6_up": 57,
+                "7_down": 9
+              }
+            }
+          },
+          {
+            "world": 7,
+            "branch": "early",
+            "base_exits": 498,
+            "exits": 653,
+            "base_peak": 48,
+            "peak": 10,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4843,
+            "completed_change": 155,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "9145af710c02fba4e77df7afb08fa65dc036be32457761e86b3500b20cd7ef1c",
+            "trial_database": "3f0b12773e893eaf7f2044292f495e5429738944a75a646c53ea3b271edd8f4b",
+            "cost_change_by_terminal_weight": {
+              "30": -4843,
+              "60": -4843,
+              "120": -4843
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 55,
+                "5_up": 71,
+                "5_down": 73,
+                "7_up": 152,
+                "7_down": 45
+              },
+              "early": {
+                "6_down": 170,
+                "8_down": 55,
+                "5_up": 37,
+                "7_up": 119,
+                "6_up": 67,
+                "7_down": 9
+              }
+            }
+          }
+        ]
+      }
+    },
+    "independent/repair/h01r1": {
+      "early": {
+        "common": true,
+        "useful_common": true,
+        "outcomes": [
+          {
+            "world": 0,
+            "branch": "early",
+            "base_exits": 603,
+            "exits": 757,
+            "base_peak": 44,
+            "peak": 12,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4580,
+            "completed_change": 154,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": null,
+            "baseline_database": "b37e320d099d24ef4e892849586d6700afd77100274a88a96d82a506cf582f85",
+            "trial_database": "71d9aeb669c4b47701edb272dd1925ab77c3a7eb056136a646cf93337fe52380",
+            "cost_change_by_terminal_weight": {
+              "30": -4580,
+              "60": -4580,
+              "120": -4580
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 72,
+                "5_up": 74,
+                "5_down": 76,
+                "7_up": 204,
+                "7_down": 42
+              },
+              "early": {
+                "6_down": 160,
+                "8_down": 73,
+                "5_up": 38,
+                "7_up": 143,
+                "6_up": 97,
+                "7_down": 11
+              }
+            }
+          },
+          {
+            "world": 1,
+            "branch": "early",
+            "base_exits": 440,
+            "exits": 631,
+            "base_peak": 49,
+            "peak": 7,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4929,
+            "completed_change": 191,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "963a18b90c9ff263533187e26f1ded5b34e098204bec1b8ff0c7031e9e081065",
+            "trial_database": "96fe088d8ad183c9f4be792d0dd75e75f07524bff2c55720a508d7b773ac771d",
+            "cost_change_by_terminal_weight": {
+              "30": -4929,
+              "60": -4929,
+              "120": -4929
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 49,
+                "5_up": 58,
+                "5_down": 79,
+                "7_up": 138,
+                "7_down": 45
+              },
+              "early": {
+                "6_down": 177,
+                "8_down": 49,
+                "5_up": 28,
+                "7_up": 105,
+                "6_up": 61,
+                "7_down": 11
+              }
+            }
+          },
+          {
+            "world": 2,
+            "branch": "early",
+            "base_exits": 601,
+            "exits": 767,
+            "base_peak": 49,
+            "peak": 15,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4822,
+            "completed_change": 166,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "bd1062884444960e2931bad9c5db0ca49705b2a0fa0c6b583295fd94188f945e",
+            "trial_database": "a35513c0fa4e865046bf284e3aab4b2ea98779c61ac96a585f91c8ad3c098fa8",
+            "cost_change_by_terminal_weight": {
+              "30": -4822,
+              "60": -4822,
+              "120": -4822
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 78,
+                "5_up": 74,
+                "5_down": 77,
+                "7_up": 209,
+                "7_down": 38
+              },
+              "early": {
+                "6_down": 161,
+                "8_down": 78,
+                "5_up": 38,
+                "7_up": 146,
+                "6_up": 101,
+                "7_down": 9
+              }
+            }
+          },
+          {
+            "world": 3,
+            "branch": "early",
+            "base_exits": 532,
+            "exits": 626,
+            "base_peak": 46,
+            "peak": 8,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4602,
+            "completed_change": 94,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "b08ddf4a4bff1b3481f2343c7ff0435a51d240da2b913d3379be7aa2f0ed5cc8",
+            "trial_database": "d1d1b44bc7ac17dd43eaefa9b355fa450c965805de54723401395ef6754f9389",
+            "cost_change_by_terminal_weight": {
+              "30": -4602,
+              "60": -4602,
+              "120": -4602
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 46,
+                "5_up": 60,
+                "5_down": 65,
+                "7_up": 143,
+                "7_down": 39
+              },
+              "early": {
+                "6_down": 151,
+                "8_down": 47,
+                "5_up": 28,
+                "7_up": 104,
+                "6_up": 71,
+                "7_down": 9
+              }
+            }
+          },
+          {
+            "world": 4,
+            "branch": "early",
+            "base_exits": 562,
+            "exits": 764,
+            "base_peak": 47,
+            "peak": 20,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4727,
+            "completed_change": 202,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "9aee578cac54cc5b6d3254c107bcb29b327380e8fd020449b1380beb04001c19",
+            "trial_database": "d385e7f781fd1d30a0224d414ae1da62248f3826bc4564cd4f3733cb87c388e1",
+            "cost_change_by_terminal_weight": {
+              "30": -4727,
+              "60": -4727,
+              "120": -4727
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 75,
+                "5_up": 70,
+                "5_down": 94,
+                "7_up": 204,
+                "7_down": 46
+              },
+              "early": {
+                "6_down": 179,
+                "8_down": 75,
+                "5_up": 38,
+                "7_up": 143,
+                "6_up": 97,
+                "7_down": 11
+              }
+            }
+          },
+          {
+            "world": 5,
+            "branch": "early",
+            "base_exits": 601,
+            "exits": 757,
+            "base_peak": 42,
+            "peak": 17,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4366,
+            "completed_change": 156,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": null,
+            "baseline_database": "3bcf55910d762cc05d15ce48d531c6ec8f592452660e6c3f9518acd691401c6f",
+            "trial_database": "f53abae8c749682bdd183b61d7329d81eb038dfb0c0a116cdb36912970332938",
+            "cost_change_by_terminal_weight": {
+              "30": -4366,
+              "60": -4366,
+              "120": -4366
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 71,
+                "5_up": 75,
+                "5_down": 71,
+                "7_up": 209,
+                "7_down": 31
+              },
+              "early": {
+                "6_down": 144,
+                "8_down": 72,
+                "5_up": 38,
+                "7_up": 145,
+                "6_up": 101,
+                "7_down": 8
+              }
+            }
+          },
+          {
+            "world": 6,
+            "branch": "early",
+            "base_exits": 482,
+            "exits": 628,
+            "base_peak": 49,
+            "peak": 9,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4516,
+            "completed_change": 146,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "9c59d910d0937af76b2cc94c3ccd6f6eea5ac9961d2303f4b7e88de913f521b2",
+            "trial_database": "bc96d3e5359d77843dbc047023e66f1b338b70660caa0286e02b6c29ff6a3ef4",
+            "cost_change_by_terminal_weight": {
+              "30": -4516,
+              "60": -4516,
+              "120": -4516
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 47,
+                "5_up": 58,
+                "5_down": 73,
+                "7_up": 136,
+                "7_down": 39
+              },
+              "early": {
+                "6_down": 160,
+                "8_down": 47,
+                "5_up": 28,
+                "7_up": 106,
+                "6_up": 61,
+                "7_down": 11
+              }
+            }
+          },
+          {
+            "world": 7,
+            "branch": "early",
+            "base_exits": 480,
+            "exits": 631,
+            "base_peak": 50,
+            "peak": 12,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4903,
+            "completed_change": 151,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "817549449fc3908b8c4b8212b3523a39d4d31adf8341ff75879b3adc40ba8512",
+            "trial_database": "3e1ee3f6125b3ec9f6f876d773df5074f2f84a8ac6b53152e2cc0504b54e04c0",
+            "cost_change_by_terminal_weight": {
+              "30": -4903,
+              "60": -4903,
+              "120": -4903
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "8_down": 49,
+                "5_up": 60,
+                "5_down": 70,
+                "7_up": 143,
+                "7_down": 46
+              },
+              "early": {
+                "6_down": 165,
+                "8_down": 49,
+                "5_up": 28,
+                "7_up": 105,
+                "6_up": 71,
+                "7_down": 9
+              }
+            }
+          }
+        ]
+      }
+    },
+    "independent/repair/h02r0": {
+      "early": {
+        "common": true,
+        "useful_common": true,
+        "outcomes": [
+          {
+            "world": 0,
+            "branch": "early",
+            "base_exits": 701,
+            "exits": 738,
+            "base_peak": 50,
+            "peak": 16,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5221,
+            "completed_change": 37,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "3c34757fbf9a073959edd18afdbaf4d6450ae2077c7e86f5984c344bdd8899c5",
+            "trial_database": "3ae55e25b053201e9bc1d6a6411f689c7645652a9f2a7cdd30814135935a80cd",
+            "cost_change_by_terminal_weight": {
+              "30": -5221,
+              "60": -5221,
+              "120": -5221
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 63,
+                "7_down": 36,
+                "7_up": 203,
+                "8_down": 81,
+                "5_down": 66
+              },
+              "early": {
+                "6_down": 152,
+                "5_up": 36,
+                "7_down": 12,
+                "7_up": 147,
+                "8_down": 82,
+                "6_up": 84
+              }
+            }
+          },
+          {
+            "world": 1,
+            "branch": "early",
+            "base_exits": 563,
+            "exits": 621,
+            "base_peak": 50,
+            "peak": 11,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5146,
+            "completed_change": 58,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "bf20e8709f47e619e5c550b6cb5c36cccaa61ccb72e92c48bf2b81d2c9cb8729",
+            "trial_database": "e5252eb2f36495d434f9f73e74c963d6b92ccd1b135ad4834ecc159496c8e920",
+            "cost_change_by_terminal_weight": {
+              "30": -5146,
+              "60": -5146,
+              "120": -5146
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 50,
+                "7_down": 44,
+                "7_up": 149,
+                "8_down": 63,
+                "5_down": 69
+              },
+              "early": {
+                "6_down": 159,
+                "5_up": 28,
+                "7_down": 15,
+                "7_up": 111,
+                "8_down": 63,
+                "6_up": 61
+              }
+            }
+          },
+          {
+            "world": 2,
+            "branch": "early",
+            "base_exits": 664,
+            "exits": 750,
+            "base_peak": 60,
+            "peak": 18,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5328,
+            "completed_change": 86,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "291251fa6a55cf3052a371e87f5d9b5a62eea78ea2ce2922d4f8f099819441d8",
+            "trial_database": "064e0c7c4200c4b0252b39b20805b0b64719d82e290c05dfcc84f5b9a89456e2",
+            "cost_change_by_terminal_weight": {
+              "30": -5328,
+              "60": -5328,
+              "120": -5328
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 66,
+                "7_down": 50,
+                "7_up": 182,
+                "8_down": 101,
+                "5_down": 71
+              },
+              "early": {
+                "6_down": 158,
+                "5_up": 36,
+                "7_down": 11,
+                "7_up": 138,
+                "8_down": 101,
+                "6_up": 75
+              }
+            }
+          },
+          {
+            "world": 3,
+            "branch": "early",
+            "base_exits": 606,
+            "exits": 619,
+            "base_peak": 44,
+            "peak": 8,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4733,
+            "completed_change": 13,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": null,
+            "baseline_database": "4157163709b2afe35e11c4e85ce4fef879e18b0af4de6e190b81ba39e231a690",
+            "trial_database": "aa84b60fc894c1866fdec22926dc20b95cfebbfa8235cac8123470f43b214ef5",
+            "cost_change_by_terminal_weight": {
+              "30": -4733,
+              "60": -4733,
+              "120": -4733
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 54,
+                "7_down": 33,
+                "7_up": 136,
+                "8_down": 62,
+                "5_down": 57
+              },
+              "early": {
+                "6_down": 142,
+                "5_up": 29,
+                "7_down": 14,
+                "7_up": 107,
+                "8_down": 62,
+                "6_up": 55
+              }
+            }
+          },
+          {
+            "world": 4,
+            "branch": "early",
+            "base_exits": 572,
+            "exits": 749,
+            "base_peak": 53,
+            "peak": 22,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5307,
+            "completed_change": 177,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "76463e53c8b058e3be4a9c1c8437fe03351fb8de3301244460b378f94e0d4987",
+            "trial_database": "05669c941fc1344a4af32fe4af232988dddf6db7a9cccb1761fd7210625f007d",
+            "cost_change_by_terminal_weight": {
+              "30": -5307,
+              "60": -5307,
+              "120": -5307
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 62,
+                "7_down": 52,
+                "7_up": 203,
+                "8_down": 84,
+                "5_down": 73
+              },
+              "early": {
+                "6_down": 165,
+                "5_up": 36,
+                "7_down": 12,
+                "7_up": 146,
+                "8_down": 85,
+                "6_up": 85
+              }
+            }
+          },
+          {
+            "world": 5,
+            "branch": "early",
+            "base_exits": 692,
+            "exits": 740,
+            "base_peak": 56,
+            "peak": 17,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5212,
+            "completed_change": 48,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "18195519b3ee3bb84f9ee49641415c9bc52425a862cc555eedb3603b9c8d8ab6",
+            "trial_database": "be9004db731857dc4435cad5b63afe57371ba86ba80cd162e8f5542689bfd493",
+            "cost_change_by_terminal_weight": {
+              "30": -5212,
+              "60": -5212,
+              "120": -5212
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 66,
+                "7_down": 42,
+                "7_up": 182,
+                "8_down": 95,
+                "5_down": 55
+              },
+              "early": {
+                "6_down": 144,
+                "5_up": 36,
+                "7_down": 11,
+                "7_up": 138,
+                "8_down": 96,
+                "6_up": 75
+              }
+            }
+          },
+          {
+            "world": 6,
+            "branch": "early",
+            "base_exits": 595,
+            "exits": 616,
+            "base_peak": 50,
+            "peak": 5,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4990,
+            "completed_change": 21,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "c223c31c89c210d0a8f424ce0085145c4d883c56b505f234999c457f6e4e49ed",
+            "trial_database": "e517a1e870b684edd1caad3a60ec36214dbfd81fc7ca95b5091c4a2243854b8d",
+            "cost_change_by_terminal_weight": {
+              "30": -4990,
+              "60": -4990,
+              "120": -4990
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 50,
+                "7_down": 40,
+                "7_up": 149,
+                "8_down": 62,
+                "5_down": 53
+              },
+              "early": {
+                "6_down": 143,
+                "5_up": 28,
+                "7_down": 14,
+                "7_up": 111,
+                "8_down": 62,
+                "6_up": 61
+              }
+            }
+          },
+          {
+            "world": 7,
+            "branch": "early",
+            "base_exits": 611,
+            "exits": 622,
+            "base_peak": 50,
+            "peak": 9,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5092,
+            "completed_change": 11,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "1a2ebfeaba90215eff31dac6b49dbf6383c081781d0a908b8dd780ecd7a4cdbf",
+            "trial_database": "db5b0694c8cd38f7979d8595c3cbd33bc8231e99e9ddb9c966dc5629db0e6dbd",
+            "cost_change_by_terminal_weight": {
+              "30": -5092,
+              "60": -5092,
+              "120": -5092
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 54,
+                "7_down": 44,
+                "7_up": 137,
+                "8_down": 68,
+                "5_down": 73
+              },
+              "early": {
+                "6_down": 162,
+                "5_up": 29,
+                "7_down": 15,
+                "7_up": 107,
+                "8_down": 69,
+                "6_up": 55
+              }
+            }
+          }
+        ]
+      }
+    },
+    "independent/repair/h02r1": {
+      "early": {
+        "common": true,
+        "useful_common": true,
+        "outcomes": [
+          {
+            "world": 0,
+            "branch": "early",
+            "base_exits": 681,
+            "exits": 725,
+            "base_peak": 49,
+            "peak": 16,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5015,
+            "completed_change": 44,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "e1d6c65e71148b273778245be17810313a09bb827edab12b00f3997609804c42",
+            "trial_database": "a774c12fcab3a7a1d6111c1c775801504769c2626375c3dc313b4cc9c9c932b0",
+            "cost_change_by_terminal_weight": {
+              "30": -5015,
+              "60": -5015,
+              "120": -5015
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 68,
+                "7_down": 33,
+                "7_up": 202,
+                "8_down": 85,
+                "5_down": 70
+              },
+              "early": {
+                "6_down": 152,
+                "5_up": 37,
+                "7_down": 13,
+                "7_up": 147,
+                "8_down": 84,
+                "6_up": 88
+              }
+            }
+          },
+          {
+            "world": 1,
+            "branch": "early",
+            "base_exits": 610,
+            "exits": 616,
+            "base_peak": 43,
+            "peak": 6,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5155,
+            "completed_change": 6,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": null,
+            "baseline_database": "232765d868583f6c5925d6540436f012ee9114dc75f44945a6e5511e776c06b3",
+            "trial_database": "29715c23db63bbe7042dc8d60e171100cf6956578f2282f792bf7b85fd404207",
+            "cost_change_by_terminal_weight": {
+              "30": -5155,
+              "60": -5155,
+              "120": -5155
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 48,
+                "7_down": 33,
+                "7_up": 142,
+                "8_down": 86,
+                "5_down": 75
+              },
+              "early": {
+                "6_down": 159,
+                "5_up": 24,
+                "7_down": 13,
+                "7_up": 115,
+                "8_down": 87,
+                "6_up": 53
+              }
+            }
+          },
+          {
+            "world": 2,
+            "branch": "early",
+            "base_exits": 642,
+            "exits": 737,
+            "base_peak": 53,
+            "peak": 15,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5491,
+            "completed_change": 95,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "d7158fcbc1f688202f8c5fc7f70e089079f1791e5e70bf830daac66203cac405",
+            "trial_database": "496b061490a9c4aff92061948f7eb4a315f4a073beb23082d02b6412e7013587",
+            "cost_change_by_terminal_weight": {
+              "30": -5491,
+              "60": -5491,
+              "120": -5491
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 65,
+                "7_down": 39,
+                "7_up": 193,
+                "8_down": 89,
+                "5_down": 70
+              },
+              "early": {
+                "6_down": 156,
+                "5_up": 37,
+                "7_down": 11,
+                "7_up": 142,
+                "8_down": 90,
+                "6_up": 85
+              }
+            }
+          },
+          {
+            "world": 3,
+            "branch": "early",
+            "base_exits": 601,
+            "exits": 615,
+            "base_peak": 42,
+            "peak": 7,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4658,
+            "completed_change": 14,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": null,
+            "baseline_database": "8c35a1dd5c73975cc04c2559f0632d954dea022fa5bf6ffff6ed4b2a053da860",
+            "trial_database": "12a94ad85af6c6f9b54d1d86d5272fa793cc8317f935597a08aff4555c5fe825",
+            "cost_change_by_terminal_weight": {
+              "30": -4658,
+              "60": -4658,
+              "120": -4658
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 50,
+                "7_down": 25,
+                "7_up": 155,
+                "8_down": 76,
+                "5_down": 50
+              },
+              "early": {
+                "6_down": 127,
+                "5_up": 25,
+                "7_down": 11,
+                "7_up": 121,
+                "8_down": 76,
+                "6_up": 60
+              }
+            }
+          },
+          {
+            "world": 4,
+            "branch": "early",
+            "base_exits": 685,
+            "exits": 734,
+            "base_peak": 46,
+            "peak": 23,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5096,
+            "completed_change": 49,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "719bdc317d84862ae4bf33f95e7046b99060d4bb85c4f51036c98e572404f07f",
+            "trial_database": "c8b6f38225a58703287b52326b0b2f86681292415cefc916514ffaac98b9993d",
+            "cost_change_by_terminal_weight": {
+              "30": -5096,
+              "60": -5096,
+              "120": -5096
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 66,
+                "7_down": 40,
+                "7_up": 202,
+                "8_down": 85,
+                "5_down": 85
+              },
+              "early": {
+                "6_down": 172,
+                "5_up": 37,
+                "7_down": 14,
+                "7_up": 148,
+                "8_down": 86,
+                "6_up": 88
+              }
+            }
+          },
+          {
+            "world": 5,
+            "branch": "early",
+            "base_exits": 649,
+            "exits": 729,
+            "base_peak": 51,
+            "peak": 9,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4933,
+            "completed_change": 80,
+            "passes": true,
+            "baseline_spatial_pass": false,
+            "signal": null,
+            "baseline_database": "5b460a0cd5499c36f1c4af3c2f3ddaa035310a736a4f94855d455f8a262e618d",
+            "trial_database": "cb3bd18831b30fc41e8c33274d6e16748371669861b6bf6e583b05f154b2071c",
+            "cost_change_by_terminal_weight": {
+              "30": -4933,
+              "60": -4933,
+              "120": -4933
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 69,
+                "7_down": 30,
+                "7_up": 193,
+                "8_down": 83,
+                "5_down": 61
+              },
+              "early": {
+                "6_down": 143,
+                "5_up": 37,
+                "7_down": 11,
+                "7_up": 142,
+                "8_down": 83,
+                "6_up": 85
+              }
+            }
+          },
+          {
+            "world": 6,
+            "branch": "early",
+            "base_exits": 599,
+            "exits": 613,
+            "base_peak": 45,
+            "peak": 5,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -5013,
+            "completed_change": 14,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": null,
+            "baseline_database": "6a3554740b67d89b4f93687d0fd4e6b3b257a259bad67fd07fac8746c6157baf",
+            "trial_database": "c18c8b970785e0de0313cd0b1468d13f218010158040b51c8102abe5088f4db7",
+            "cost_change_by_terminal_weight": {
+              "30": -5013,
+              "60": -5013,
+              "120": -5013
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 49,
+                "7_down": 32,
+                "7_up": 142,
+                "8_down": 84,
+                "5_down": 62
+              },
+              "early": {
+                "6_down": 139,
+                "5_up": 24,
+                "7_down": 12,
+                "7_up": 117,
+                "8_down": 84,
+                "6_up": 51
+              }
+            }
+          },
+          {
+            "world": 7,
+            "branch": "early",
+            "base_exits": 605,
+            "exits": 617,
+            "base_peak": 44,
+            "peak": 7,
+            "base_streak": 0,
+            "streak": 0,
+            "cost_change": -4998,
+            "completed_change": 12,
+            "passes": true,
+            "baseline_spatial_pass": true,
+            "signal": null,
+            "baseline_database": "296971cbe500efbeb32bba48fa0c4b0b40ae163f8cf0e9d1694aba7d254be5e4",
+            "trial_database": "f544bec96b85b48610569b2bbf6d73fa6ec9fae6bf5821f61f603c9f71a14a12",
+            "cost_change_by_terminal_weight": {
+              "30": -4998,
+              "60": -4998,
+              "120": -4998
+            },
+            "passages_during_extra_opening": {
+              "routine": {
+                "5_up": 50,
+                "7_down": 33,
+                "7_up": 155,
+                "8_down": 80,
+                "5_down": 66
+              },
+              "early": {
+                "6_down": 144,
+                "5_up": 25,
+                "7_down": 12,
+                "7_up": 120,
+                "8_down": 80,
+                "6_up": 60
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
