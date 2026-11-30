@@ -38,6 +38,8 @@ def main(argv=None):
         if preset.get("benchmark") == "bund_common_control":
             if args.stage == "score":
                 from .evaluation.bund_common import score as command
+            elif args.stage == "diagnose":
+                from .analysis.bund_ramp_motion import command
             else:
                 from .experiments.bund_common import command
             print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
