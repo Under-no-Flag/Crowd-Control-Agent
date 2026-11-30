@@ -1,0 +1,24 @@
+{
+  "id": "trc_publication_20261130",
+  "core": "config/experiments/protocols/trc_balanced.json",
+  "serial_core": "trc_balanced16_1130",
+  "reference": "config/experiments/heldout/trc_publication.json",
+  "gorge": {
+    "screen": "paper_b_gorge_viewing_coaches",
+    "selection_receipt": "ce638f1b9ce85f95cfb4695e8e3ace15205f7f04e7b40e7ff90f81bb1ae45263",
+    "public_operating_condition": "入园团客预约了至少 5 分钟的观景讲解，分三批接驳到达。截点前已在场的游客继续原行程。",
+    "viewers": 44,
+    "prior": {"new_dwell_s":[300,360]},
+    "timetable": {"convoy_starts_s_after_cutoff":[0,24,48],"convoy_duration_s":8},
+    "axes": {"arrival":["convoy"],"post_arrivals":[96],"existing_residual_s":[[30,40],[32,42]],"new_dwell_s":[[300,340],[302,342]]},
+    "development": [
+      {"seed":38113001,"order":48113000,"warm_arrivals":28},
+      {"seed":38113002,"order":48113100,"warm_arrivals":29},
+      {"seed":38113003,"order":48113200,"warm_arrivals":30}
+    ],
+    "test": [{"warm_arrivals":23},{"warm_arrivals":24},{"warm_arrivals":25}],
+    "require_full_clearance": true,
+    "spatial": {"density_people_per_cell": 15, "reduction_s": 5, "peak_reduction_people": 2},
+    "useful_history": "One common control, at least half of its worlds have strict service gain or registered spatial relief in every reference order."
+  }
+}

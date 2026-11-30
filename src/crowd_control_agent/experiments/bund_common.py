@@ -103,7 +103,7 @@ def branch(root,out,spec,parent,group,directory,history,order,state,tag):
     share,dwell,multiplier=state
     start=spec["trigger"]["review"] if tag=="late" else cfg["issue_s"]
     stop=spec["extend"]["review"] if tag=="short" else spec["extend"]["stop"]
-    cfg.update(history_seed=history,simulation_threads=4,end_s=site["end_s"],south_od=site["south_od"],
+    cfg.update(history_seed=history,simulation_threads=spec.get("simulation_threads",16),end_s=site["end_s"],south_od=site["south_od"],
                local_exits=site["north_exits"],activity_portals=site["activity_portals"],
                control_at_s=start,control_s=stop-start,shifted_lower_fractions=[share,1-share])
     if group=="access":
@@ -196,7 +196,7 @@ def screen(root,out,spec,parent,group,directory,history,order,candidates):
 
 
 def command(args,spec):
-    if args.stage not in ("plan","run","evaluate","report") or args.workers not in (None,1,2) or any(
+    if args.stage not in ("plan","run","evaluate","report") or args.workers not in (None,1) or any(
             (args.config,args.policy,args.assessment,args.initializer,args.bank_dir)):
         raise ValueError("Use registered common-control protocol")
     root=args.workspace.resolve()
@@ -222,6 +222,6 @@ def command(args,spec):
                 for i,(seed,first) in enumerate(ref["histories"],1):
                     for rep in range(ref["repeats"]):
                         jobs.append((group,out/"independent"/group/f"h{i:02}r{rep}",seed,first+rep,active))
-    with exclusive(out/args.stage), ThreadPoolExecutor(max_workers=args.workers or 2) as pool:
+    with exclusive(out/args.stage), ThreadPoolExecutor(1) as pool:
         pending=[pool.submit(screen,root,out,spec,parent,*job) for job in jobs]
         return {str(j[1]):f.result() for j,f in zip(jobs,pending)}

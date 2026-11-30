@@ -1,0 +1,27 @@
+{
+  "benchmark": "gorge_timetables",
+  "id": "gorge_viewing_coaches16_1130",
+  "revision": "config/experiments/protocols/trc_confirmatory.json",
+  "development": [[37113401,47113400],[37113402,47113500]],
+  "profiles": [
+    {"post":48,"starts":[0,22,44],"duration":8},
+    {"post":48,"starts":[6,36],"duration":12},
+    {"post":96,"starts":[0,24,48],"duration":8},
+    {"post":96,"starts":[6,38],"duration":12},
+    {"post":96,"starts":[0,30,60],"duration":8},
+    {"post":96,"starts":[4,30,56,82],"duration":6}
+  ],
+  "loads": [
+    {"viewers":18,"warm":26,"existing":[14,22]},
+    {"viewers":26,"warm":26,"existing":[14,22]},
+    {"viewers":34,"warm":26,"existing":[18,28]},
+    {"viewers":42,"warm":26,"existing":[12,18]},
+    {"viewers":44,"warm":26,"existing":[30,40]}
+  ],
+  "new_dwell_s": [300,340],
+  "require_full_clearance": true,
+  "public_operating_condition": "New tour parties stop at the viewpoint for at least five minutes. Visitors already in the park complete their previously assigned visits. Use the existing pedestrian network, controls, density limits and 300-second exit count.",
+  "prior": {"new_dwell_s":[8,360],"post_arrivals":[48,768]},
+  "spatial": {"density_people_per_cell":15,"reduction_s":5,"peak_reduction_people":2},
+  "selection": "Use the prospectively registered two-development-history ranking, two hidden interval offsets and independent confirmation. Also report 900-second exits to check that crowding was relieved over the complete visit."
+}

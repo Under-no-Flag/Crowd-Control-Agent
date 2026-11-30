@@ -23,7 +23,7 @@ crowd-control evaluate --preset paper_b_quays --reference config/experiments/hel
 
 双端车站、青岚峡景区和外滩的全景与关键通行位置见[MassMotion 三场景多视角截图](doc/record/2026-11-30_MassMotion三场景多视角截图.md)。
 
-完整核验和断点续跑使用 `crowd-control verify --preset paper_b_trc --reference config/experiments/heldout/trc_test_confirmatory.json --out <原输出根> --workers 2`。查看当前原生结果使用同一输出根运行 `crowd-control report --preset paper_b_trc`。
+原版留出分配可通过 `paper_b_trc_conditional_20261127` 及 `config/experiments/heldout/trc_test_confirmatory.json` 复现。修订的 `paper_b_trc_balanced` 保留其历史与未来次序，抬高外滩轻档停留上界，并将车站轻档按东西方向对半分配。主持端使用 `paper_b_trc_inspect20` 单独核对原反转题在等待 20 秒后的可解率。外滩检修专项沿用 `paper_b_bund_common` 的几何、措施与判据，四段留出历史的预设为 `paper_b_bund_common4`。[实验口径、截点支持及复跑命令](doc/record/2026-11-30_三场景留出库补充与延迟核验.md)
 
 外滩 6、7 号通道的延长分流实验使用 `paper_b_trc_bund_window`。原三场景留出集按 `paper_b_trc_holdout_disposition` 分别记录已分类历史与驻留支持冲突。[分流时长、独立留出与续跑命令](doc/record/2026-11-27_外滩分流时长配对实验.md)
 

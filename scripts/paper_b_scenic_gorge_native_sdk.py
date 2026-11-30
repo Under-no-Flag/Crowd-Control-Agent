@@ -55,9 +55,9 @@ def run(cfg):
     profile = project.get_profile("Visitors").get_id()
     opts = mm.SimulationOptions()
     opts.set_random_seed(JOB.get("engine_seed", JOB["seed"]))
-    threads = cfg.get("simulation_threads", 1)
-    if type(threads) is not int or not 1 <= threads <= 4:
-        raise ValueError("Expected 1 to 4 MassMotion simulation threads")
+    threads = cfg.get("simulation_threads", 16)
+    if type(threads) is not int or threads != 16:
+        raise ValueError("New MassMotion simulations require 16 threads")
     opts.set_thread_count(threads)
     opts.add_extra_goals(list(ports.values()))
     database = OUT/"gorge.mmdb"
@@ -220,7 +220,7 @@ try:
         result = {}
     elif JOB["mode"]=="run":
         result = run(cfg)
-        result["simulation_threads"] = cfg.get("simulation_threads", 1)
+        result["simulation_threads"] = cfg.get("simulation_threads", 16)
     elif JOB["mode"]=="audit":
         result = audit_positions(cfg)
         if JOB.get("measure_return"):

@@ -1,0 +1,11 @@
+{
+  "id": "trc_balanced_20261130",
+  "parent_revision": "config/experiments/protocols/trc_confirmatory.json",
+  "reference": "config/experiments/heldout/trc_balanced.json",
+  "parent_development_release": "doc/record/assets/2026-11-26_TRC条件工况基准核验.json",
+  "bund_light_dwell_max_s": [48,52],
+  "station_light_west_percent": [[18,24],[76,82]],
+  "station_extra_development": {"seed":37113016,"order":47113016},
+  "regular_bund_endpoint": "harm among recommended alternatives and correctness of all-controls overload alerts",
+  "repair_reopening_endpoint": "independent supplementary study in section 5.5"
+}

@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 
 from crowd_control_agent.provenance import read, sha, write
+from crowd_control_agent.orchestration.native_capacity import THREADS, single_console
 
 INSTALL = Path(os.environ.get("MASSMOTION_HOME", "C:/Program Files/Oasys/MassMotion 11.0"))
 CONSOLE = INSTALL / "MassMotionConsole.exe"
@@ -17,10 +18,19 @@ def run_native_job(folder,job,products,worker,environment_key,before_launch=None
     seal = folder/(mode+"_files.json")
     if seal.exists():
         expected = read(seal)
-        if (set(expected)!={*products,receipt.name} or not jobfile.exists() or read(jobfile)!=job or not receipt.exists() or
+        archived = read(jobfile) if jobfile.is_file() else None
+        if (mode=="run" and environment_key in ("BUND_WATERFRONT_JOB","STATION_JOB","GORGE_JOB") and
+                archived and "simulation_threads" not in job["config"] and
+                archived["config"].get("simulation_threads")==THREADS):
+            job={**job,"config":{**job["config"],"simulation_threads":THREADS}}
+        if (set(expected)!={*products,receipt.name} or archived!=job or not receipt.exists() or
                 any(not (folder/k).is_file() or sha(folder/k)!=v for k,v in expected.items())):
             raise ValueError(f"Changed archived {mode} outputs in {folder}")
         return read(receipt)
+    if mode=="run" and environment_key in ("BUND_WATERFRONT_JOB","STATION_JOB","GORGE_JOB"):
+        if job["config"].get("simulation_threads", THREADS) != THREADS:
+            raise ValueError("A new native branch needs a registered 16-thread pair")
+        job={**job,"config":{**job["config"],"simulation_threads":THREADS}}
     # Retain any interrupted attempts before the engine writes a new DB.
     prior = [folder/k for k in [*products,jobfile.name,receipt.name,mode+".log"] if (folder/k).exists()]
     if mode=="run":
@@ -35,7 +45,8 @@ def run_native_job(folder,job,products,worker,environment_key,before_launch=None
     with (folder/(mode+".log")).open("wb") as log:
         if before_launch is not None:
             before_launch()
-        code = subprocess.run(args,env={**os.environ,environment_key:str(jobfile)},stdout=log,stderr=subprocess.STDOUT).returncode
+        with single_console():
+            code = subprocess.run(args,env={**os.environ,environment_key:str(jobfile)},stdout=log,stderr=subprocess.STDOUT).returncode
     result = read(receipt) if receipt.is_file() else {}
     if code or not result.get("success") or not all((folder/f).is_file() for f in products):
         raise RuntimeError(f"{mode} in {folder} ({code}) {result}")

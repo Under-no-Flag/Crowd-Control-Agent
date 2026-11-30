@@ -1,0 +1,9 @@
+{
+  "benchmark": "trc_inspection_oracle",
+  "id": "inspection20_16_1130",
+  "serial_execution": "trc_inspect16_1130",
+  "revision": "config/experiments/protocols/trc_confirmatory.json",
+  "reference": "config/experiments/heldout/trc_test_confirmatory.json",
+  "delay_s": 20,
+  "low_rate": 0.25
+}

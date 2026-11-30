@@ -1,0 +1,18 @@
+{
+  "threads": 16,
+  "concurrent_simulations": 1,
+  "original": {
+    "design/registration.json": "d696a02123ea0b5c33258d97024ab55ae0e6e63507d27963260dc3471800aba1",
+    "disposition/final.json": "998143422a19b77b7905621db85f6835ccb99aec9b626f094a75e9d31437f311",
+    "curator/test_commitment.json": "3cf4d357a1565736d42f2f9d3e88a1e6f1ed15ce8eee025e57682c0ed6703afd",
+    "evaluation_design/v2/registration.json": "74bb23cfb3a1fd42ba261cbfe97a71cfac4c08cc686aa0f547ea421b0f0d12fc"
+  },
+  "balanced": {
+    "design/registration.json": "f915e831f4d1252dfcb65824db1277e5f774e5532c6c980118cfb2fc82da9c00",
+    "curator/test_commitment.json": "ca0a888b3b223726238eb5977c7e5a7d21c0fa947f81895b81240942732e19df"
+  },
+  "original_inspection": "inspection20_20261130_v2",
+  "original_reopening": "bund_repair_four_20261130",
+  "original_reopening_extension_sha256": "f0c9485c464a41e8b46bde938963ba057bb5b5ab531a273ee070146eacb497d5",
+  "original_reopening_release_sha256": "7c62d5393292e9063bad7f164094682f0ba7b257755472aabd7a000346b01b29"
+}

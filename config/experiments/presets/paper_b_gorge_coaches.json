@@ -1,0 +1,22 @@
+{
+  "benchmark": "gorge_timetables",
+  "id": "gorge_coaches16_1130",
+  "revision": "config/experiments/protocols/trc_confirmatory.json",
+  "development": [[37113201,47113200],[37113202,47113300]],
+  "profiles": [
+    {"post":48,"starts":[0],"duration":12},
+    {"post":48,"starts":[0,12,24],"duration":8},
+    {"post":96,"starts":[0,16,32],"duration":8}
+  ],
+  "loads": [
+    {"viewers":24,"warm":26,"existing":[18,28]},
+    {"viewers":42,"warm":26,"existing":[36,48]},
+    {"viewers":54,"warm":26,"existing":[56,68]},
+    {"viewers":54,"warm":26,"existing":[16,24]},
+    {"viewers":36,"warm":26,"existing":[62,74]},
+    {"viewers":42,"warm":26,"existing":[12,18]}
+  ],
+  "new_dwell_s": [8,16],
+  "spatial": {"density_people_per_cell":15,"reduction_s":5,"peak_reduction_people":2},
+  "selection": "Require both development seeds to pass with a strict exit gain or measured bridge relief. Rank by the weaker result. Keep all measured profiles."
+}

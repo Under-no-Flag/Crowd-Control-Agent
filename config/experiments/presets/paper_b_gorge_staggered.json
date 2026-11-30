@@ -1,0 +1,24 @@
+{
+  "benchmark": "gorge_timetables",
+  "id": "gorge_staggered16_1130",
+  "revision": "config/experiments/protocols/trc_confirmatory.json",
+  "development": [[37113201,47113200],[37113202,47113300]],
+  "profiles": [
+    {"post":48,"starts":[0,50],"duration":8},
+    {"post":48,"starts":[0,6,12,54],"duration":6},
+    {"post":96,"starts":[0,44],"duration":12},
+    {"post":96,"starts":[0,8,16,60],"duration":8},
+    {"post":48,"starts":[0,64],"duration":12},
+    {"post":96,"starts":[12,54],"duration":16}
+  ],
+  "loads": [
+    {"viewers":12,"warm":26,"existing":[12,20]},
+    {"viewers":24,"warm":26,"existing":[18,28]},
+    {"viewers":36,"warm":26,"existing":[26,36]},
+    {"viewers":42,"warm":26,"existing":[12,18]},
+    {"viewers":48,"warm":26,"existing":[44,54]}
+  ],
+  "new_dwell_s": [8,16],
+  "spatial": {"density_people_per_cell":15,"reduction_s":5,"peak_reduction_people":2},
+  "selection": "Development follow-up to the observed inlet closures at 80-110 seconds after warm-up. Use the same documented ranking, hidden-world expansion and untouched held-out confirmation."
+}

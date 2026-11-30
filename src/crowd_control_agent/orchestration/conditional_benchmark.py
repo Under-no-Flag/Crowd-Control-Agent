@@ -25,7 +25,13 @@ def prepare(bank):
     while True:
         try:
             with exclusive(bank.store/"prepare_lock"):
-                bank.prepare()
+                from .native_source_profile import enrolled_sources
+                with enrolled_sources(bank.store):
+                    if bank.design["id"]=="trc_conditional_20261127_v2" and (bank.store/"disposition/final.json").is_file():
+                        from crowd_control_agent.experiments.serial_benchmark import frozen_source
+                        frozen_source(bank)
+                    else:
+                        bank.prepare()
                 freeze(bank.store/"evaluation_design/v2/registration.json",
                        {**{path:sha(package/path) for path in sources},"classify":digest(getsource(classify))})
             return
@@ -80,23 +86,46 @@ def classify(bank,split,site,h,rep):
 def command(args):
     from crowd_control_agent.experiments.benchmark_revision import RevisedBenchmark
     preset = read(args.workspace/"config/experiments/presets"/(args.preset+".json"))
-    bank = (RevisedBenchmark(args.workspace,args.out,read(args.workspace/preset["revision"]))
-            if "revision" in preset else Benchmark(args.workspace,args.out))
+    if "supplement" in preset:
+        from crowd_control_agent.experiments.publication_benchmark import PublicationBenchmark
+        bank = PublicationBenchmark(args.workspace, args.out, read(args.workspace/preset["supplement"]))
+    elif "amendment" in preset:
+        from crowd_control_agent.experiments.amended_benchmark import AmendedBenchmark
+        bank = AmendedBenchmark(args.workspace,args.out,read(args.workspace/preset["amendment"]))
+        if "serial_execution" in preset:
+            from crowd_control_agent.experiments.serial_benchmark import SerialBenchmark
+            bank = SerialBenchmark(bank,preset["serial_execution"])
+    else:
+        bank = (RevisedBenchmark(args.workspace,args.out,read(args.workspace/preset["revision"]))
+                if "revision" in preset else Benchmark(args.workspace,args.out))
     if any((args.initializer,args.policy,args.assessment,args.bank_dir)):
         raise ValueError("The native benchmark is independent of solution methods")
     if args.stage=="plan":
         return {"id":bank.design["id"],"sites":{n:{s:bank.histories(s,n) for s in ("development","test")}
                 for n in bank.design["sites"]},"budgets":bank.design["budgets"],"replicates":bank.design["replicates"]}
-    workers = args.workers if args.workers is not None else (1 if args.stage in ("query","register","inspect") else 2)
+    workers = args.workers or 1
+    if workers!=1:
+        raise ValueError("Use one worker per MassMotion host")
     split = "test" if args.stage=="evaluate" else "development"
     if args.stage in ("evaluate","score","verify") and (not args.reference or read(args.reference)!=bank.test):
         raise ValueError("Use the independently registered test manifest")
     opts = read(args.config) if args.config else {}
+    amended = "amendment" in preset or "supplement" in preset
+    if amended and args.stage=="diagnose" and not opts:
+        from crowd_control_agent.evaluation.station_direction import diagnose
+        return diagnose(bank)
+    if amended and (args.stage in ("stratify","evaluate","strata-report","report") or
+                    args.stage=="collect" and opts in ({"from_archives":True},{"completed_only":True})):
+        from .amended_strata import command as amended_strata
+        return amended_strata(bank,args,opts)
     threads = bank.thread_policy["threads"] if bank.design["id"]==bank.thread_policy["design"] else {"development":1,"test":1}
     if args.stage=="verify":
-        from .benchmark_commissioning import verify
         if args.config:
             raise ValueError("Full verification uses the complete registered benchmark")
+        if amended:
+            from .amended_strata import verify
+        else:
+            from .benchmark_commissioning import verify
         return verify(bank,args,workers)
     if args.stage=="register" and args.config is None:
         prepare(bank)
@@ -107,7 +136,20 @@ def command(args):
             prepare(bank)
             while True:
                 try:
-                    return access(bank,args.stage,opts)
+                    active, timetable = bank, None
+                    if hasattr(bank,"public_context"):
+                        from crowd_control_agent.config.experiment import identifier
+                        context = opts if args.stage=="register" else read(bank.store/"participants"/
+                                  identifier(opts.get("trial"))/"registration.json")
+                        active,timetable=bank.public_context(context.get("split","development"),context["site"],context["history"])
+                        if timetable and args.stage=="query":
+                            active.validate_state(context["site"],opts.get("state"))
+                    response=access(active,args.stage,opts)
+                    if timetable and args.stage=="register":
+                        response["published_coach_timetable"]=timetable
+                        if condition:=bank.spec["gorge"].get("public_operating_condition"):
+                            response["published_operating_condition"]=condition
+                    return response
                 except RuntimeError as exc:
                     if "already holds the lock" not in str(exc):
                         raise

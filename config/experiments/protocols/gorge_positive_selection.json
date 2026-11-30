@@ -1,0 +1,11 @@
+{
+  "screen": "paper_b_gorge_coaches",
+  "qualify_profile": "Both development seeds pass the original safety and service requirements, physically close the inlet and have a strict exit gain or registered bridge relief.",
+  "rank_descending_lexicographic": ["minimum exits gained","minimum seconds relieved","minimum peak persons relieved"],
+  "tie_break": "earliest enrolled profile",
+  "hidden_worlds": {"existing_interval_offsets_s":[0,2],"new_interval_offsets_s":[0,2]},
+  "development_warm_arrivals": [28,29,30],
+  "test_warm_arrivals": [23,24,25],
+  "stable_history": "In every reference order the same action passes every world, and at least half the worlds have strict exit gain or registered spatial relief.",
+  "holdout_rule": "Freeze the selected operating family after development confirmation. Keep every independent history, including failures."
+}

@@ -1,0 +1,16 @@
+{
+  "benchmark": "gorge_arrival_screen",
+  "id": "gorge_screen16_20261130",
+  "revision": "config/experiments/protocols/trc_confirmatory.json",
+  "development": [[37013101,47013101],[37013102,47013111]],
+  "candidates": [
+    {"viewers":36,"warm":12,"arrival":"convoy","post":96,"existing":[16,24],"new":[10,18]},
+    {"viewers":48,"warm":12,"arrival":"convoy","post":96,"existing":[24,32],"new":[10,18]},
+    {"viewers":24,"warm":16,"arrival":"convoy","post":96,"existing":[18,26],"new":[12,20]},
+    {"viewers":36,"warm":10,"arrival":"convoy","post":144,"existing":[18,26],"new":[10,18]},
+    {"viewers":48,"warm":15,"arrival":"even","post":96,"existing":[25,33],"new":[12,20]},
+    {"viewers":20,"warm":10,"arrival":"convoy","post":144,"existing":[14,22],"new":[8,16]}
+  ],
+  "spatial": {"density_people_per_cell":15, "reduction_s":5, "peak_reduction_people":2},
+  "order": "development only; retain unsuccessful cells; repeated seeds for matched screening"
+}

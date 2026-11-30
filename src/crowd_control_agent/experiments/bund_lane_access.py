@@ -93,7 +93,7 @@ def run_cell(root, out, preset, group, folder, history, order, state, action):
     site = read(root/preset["sites"])["sites"]["bund_waterfront"]
     share,dwell,multiplier = state
     lanes = group.endswith("lanes")
-    cfg.update(history_seed=history,simulation_threads=4,end_s=site["end_s"],
+    cfg.update(history_seed=history,simulation_threads=16,end_s=site["end_s"],
                control_at_s=cfg["issue_s"],control_s=preset["control_s"],south_od=site["south_od"],
                activity_portals=site["activity_portals"],local_exits=site["north_exits"],
                arrival_probability=preset["load"],future_arrival_probability=preset["load"]*multiplier,
@@ -120,7 +120,7 @@ def measure_branch(root,cfg,site,folder,order,native_control):
     from types import SimpleNamespace
     runner = BundRunner(SimpleNamespace(native_config=cfg,workspace=root))
     runner.worker = root/"src/crowd_control_agent/experiments/bund_event_worker.py"
-    with exclusive(folder), queued_worker(4):
+    with exclusive(folder), queued_worker(cfg["simulation_threads"]):
         result = runner.run(Branch("shifted_long",native_control,order),
                             ExtendedInitialState((),(),ObservationBundle(())),folder,None)
     audit = read(folder/"audit_receipt.json")

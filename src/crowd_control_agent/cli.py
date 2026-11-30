@@ -31,6 +31,25 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "gorge_timetables":
+            if args.stage=="strata-report":
+                from .analysis.benchmark_supplement import coach_selection as command
+            else:
+                from .experiments.gorge_timetables import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
+        if preset.get("benchmark") == "trc_supplement_evidence":
+            from .analysis.benchmark_supplement import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
+        if preset.get("benchmark") == "gorge_arrival_screen":
+            from .experiments.gorge_arrivals import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
+        if preset.get("benchmark") == "trc_inspection_oracle":
+            from .evaluation.inspection_oracle import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
         if preset.get("benchmark") == "trc_holdout_disposition":
             from .evaluation.heldout_disposition import command
             print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
@@ -42,6 +61,10 @@ def main(argv=None):
                 from .analysis.bund_ramp_motion import command
             else:
                 from .experiments.bund_common import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
+        if preset.get("benchmark") == "bund_repair_extension":
+            from .orchestration.bund_repair_extension import command
             print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
             return
         if preset.get("benchmark") == "bund_lane_access":

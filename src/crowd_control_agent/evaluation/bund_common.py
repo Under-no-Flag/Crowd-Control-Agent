@@ -39,7 +39,10 @@ def score(args,spec):
         job=read(folder/"run_job.json")
         c=job["config"]
         a=read(folder/"audit_receipt.json")
-        if read(folder/"run_receipt.json")["simulation_threads"]!=4:
+        expected_threads=spec.get("simulation_threads",4)
+        if c["history_seed"] in spec.get("retained_four_thread_histories",[]):
+            expected_threads=4
+        if c["simulation_threads"]!=expected_threads or read(folder/"run_receipt.json")["simulation_threads"]!=expected_threads:
             raise ValueError("Unexpected thread configuration")
         row=read(folder/"measurement.json")
         roster=visits(c,job["world"],job["seed"])

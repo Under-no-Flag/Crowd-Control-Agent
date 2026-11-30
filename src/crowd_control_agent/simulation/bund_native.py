@@ -58,9 +58,9 @@ def run(job, out, cfg):
         gates.append((obj.get_id(), direction))
         gate_ends.append("Box" if direction == mm.ConnectionObjectDirection.BOX_TO_BALL else "Ball")
     opts = mm.SimulationOptions()
-    threads = cfg.get("simulation_threads", 1)
-    if type(threads) is not int or not 1 <= threads <= 4:
-        raise ValueError("Expected 1 to 4 MassMotion simulation threads")
+    threads = cfg.get("simulation_threads", 16)
+    if type(threads) is not int or threads != 16:
+        raise ValueError("New MassMotion simulations require 16 threads")
     opts.set_thread_count(threads)
     opts.set_random_seed(cfg["history_seed"])
     opts.add_extra_goals(list(ports.values()))

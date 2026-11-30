@@ -3,29 +3,46 @@ from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from tempfile import gettempdir
 from time import sleep
+import os
+import subprocess
 
 from crowd_control_agent.provenance import exclusive
+
+THREADS = 16
+BUSY = "Another benchmark run is using the requested MassMotion capacity"
 
 
 @contextmanager
 def reserve_workers(workers, threads_per_job, directory=None):
-    if not 1 <= workers <= 2 or threads_per_job < 1 or workers * threads_per_job > 8:
-        raise ValueError("MassMotion permits at most two parallel simulations and eight configured threads in total")
+    if workers != 1 or threads_per_job != THREADS:
+        raise ValueError("Use one MassMotion worker with 16 simulation threads")
     directory = directory or Path(gettempdir())/"crowd-control-agent-massmotion-capacity"
     with ExitStack() as held:
-        # Acquire slots in one common order. Failed partial reservations unwind.
-        for kind, capacity, requested in (("job", 2, workers), ("thread", 8, workers * threads_per_job)):
-            allocated = 0
-            for index in range(capacity):
-                try:
-                    held.enter_context(exclusive(directory/f"{kind}-{index}"))
-                except RuntimeError:
-                    continue
-                allocated += 1
-                if allocated == requested:
+        try:
+            held.enter_context(exclusive(directory/"job-0"))
+        except RuntimeError as exc:
+            raise RuntimeError(BUSY) from exc
+        yield
+
+
+@contextmanager
+def single_console():
+    """Serialize native launches, including callers outside the benchmark scheduler."""
+    directory = Path(gettempdir())/"crowd-control-agent-massmotion-capacity"/"console"
+    with ExitStack() as held:
+        while True:
+            try:
+                held.enter_context(exclusive(directory))
+                break
+            except RuntimeError:
+                sleep(1)
+        if os.name=="nt":
+            while True:
+                rows=subprocess.check_output(["tasklist","/FI","IMAGENAME eq MassMotionConsole.exe","/FO","CSV","/NH"],
+                    creationflags=subprocess.CREATE_NO_WINDOW)
+                if b'"massmotionconsole.exe"' not in rows.lower():
                     break
-            if allocated != requested:
-                raise RuntimeError("Another benchmark run is using the requested MassMotion capacity")
+                sleep(2)
         yield
 
 

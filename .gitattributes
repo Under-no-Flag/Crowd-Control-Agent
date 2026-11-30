@@ -23,3 +23,7 @@ scripts/reference_network_sdk.py text eol=lf
 # The waterfront bank fingerprints the delivered geometry and public counts.
 config/geometry/bund_behavior_layout.json text eol=crlf
 config/experiments/observations/bund_landings.csv text eol=lf
+
+# These new registrations record the exact bytes of the independent schedule and selection rules.
+config/experiments/heldout/bund_common_four.json text eol=lf
+config/experiments/protocols/gorge_positive_selection.json text eol=lf

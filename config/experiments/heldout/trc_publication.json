@@ -1,0 +1,7 @@
+{
+  "id": "trc_publication_test_20261130",
+  "development": "trc_publication_20261130",
+  "source": "config/experiments/heldout/trc_balanced.json",
+  "replicates": [0, 1],
+  "supplement_assignment": "Draw distinct new history and future-order seeds on the curator host before evaluation. Keep all enrolled histories."
+}
