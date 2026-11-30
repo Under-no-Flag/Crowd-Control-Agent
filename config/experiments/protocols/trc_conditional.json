@@ -1,0 +1,289 @@
+{
+  "id": "trc_conditional_20261126_v1",
+  "base": "config/experiments/protocols/trc_sites.json",
+  "budgets": [
+    12,
+    24,
+    36,
+    48
+  ],
+  "replicates": 16,
+  "terminal_weight_s": 60,
+  "delay_s": 20,
+  "development_seed": 33100000,
+  "development_order": 45100000,
+  "sites": {
+    "station": {
+      "development_histories": 15,
+      "load_levels": [
+        1,
+        2,
+        3
+      ],
+      "bands": [
+        {
+          "platform_stock": [
+            0,
+            4
+          ],
+          "west_percent": [
+            18,
+            24
+          ],
+          "pulse_duration_s": [
+            5,
+            6
+          ]
+        },
+        {
+          "platform_stock": [
+            0,
+            8,
+            16,
+            24
+          ],
+          "west_percent": [
+            15,
+            38,
+            62,
+            85
+          ],
+          "pulse_duration_s": [
+            7,
+            10,
+            12
+          ]
+        },
+        {
+          "platform_stock": [
+            16,
+            24
+          ],
+          "west_percent": [
+            88,
+            94
+          ],
+          "pulse_duration_s": [
+            15,
+            18
+          ]
+        }
+      ],
+      "overrides": [
+        {},
+        {},
+        {}
+      ],
+      "prior": {
+        "platform_stock": [
+          0,
+          32
+        ],
+        "west_percent": [
+          10,
+          95
+        ],
+        "pulse_duration_s": [
+          4,
+          20
+        ]
+      }
+    },
+    "gorge": {
+      "development_histories": 18,
+      "load_levels": [
+        18,
+        36,
+        60
+      ],
+      "bands": [
+        {
+          "arrival": [
+            "convoy"
+          ],
+          "existing_residual_s": [
+            [
+              22,
+              34
+            ],
+            [
+              26,
+              40
+            ]
+          ],
+          "new_dwell_s": [
+            [
+              22,
+              34
+            ],
+            [
+              26,
+              40
+            ]
+          ],
+          "post_arrivals": [
+            240,
+            288
+          ]
+        },
+        {
+          "arrival": [
+            "even",
+            "convoy"
+          ],
+          "existing_residual_s": [
+            [
+              12,
+              26
+            ],
+            [
+              50,
+              90
+            ]
+          ],
+          "new_dwell_s": [
+            [
+              12,
+              26
+            ],
+            [
+              50,
+              90
+            ]
+          ],
+          "post_arrivals": [
+            240,
+            288
+          ]
+        },
+        {
+          "arrival": [
+            "convoy"
+          ],
+          "existing_residual_s": [
+            [
+              32,
+              64
+            ],
+            [
+              50,
+              90
+            ]
+          ],
+          "new_dwell_s": [
+            [
+              32,
+              64
+            ],
+            [
+              50,
+              90
+            ]
+          ],
+          "post_arrivals": [
+            672,
+            768
+          ]
+        }
+      ],
+      "overrides": [
+        {},
+        {},
+        {}
+      ],
+      "prior": {
+        "arrival": [
+          "even",
+          "convoy"
+        ],
+        "existing_residual_s": [
+          8,
+          100
+        ],
+        "new_dwell_s": [
+          8,
+          100
+        ],
+        "post_arrivals": [
+          96,
+          768
+        ]
+      }
+    },
+    "bund_waterfront": {
+      "development_histories": 12,
+      "load_levels": [
+        0.32,
+        0.525,
+        0.76
+      ],
+      "bands": [
+        {
+          "lower_share": [
+            0.56,
+            0.62
+          ],
+          "dwell_max_s": [
+            48,
+            60
+          ],
+          "future_arrival_multiplier": [
+            0.75,
+            0.85
+          ]
+        },
+        {
+          "lower_share": [
+            0.28,
+            0.42,
+            0.58,
+            0.72
+          ],
+          "dwell_max_s": [
+            48,
+            72,
+            100
+          ],
+          "future_arrival_multiplier": [
+            0.8,
+            1,
+            1.2
+          ]
+        },
+        {
+          "lower_share": [
+            0.24,
+            0.32
+          ],
+          "dwell_max_s": [
+            88,
+            100
+          ],
+          "future_arrival_multiplier": [
+            1.15,
+            1.25
+          ]
+        }
+      ],
+      "overrides": [
+        {},
+        {},
+        {}
+      ],
+      "prior": {
+        "lower_share": [
+          0.2,
+          0.8
+        ],
+        "dwell_max_s": [
+          40,
+          110
+        ],
+        "future_arrival_multiplier": [
+          0.65,
+          1.3
+        ]
+      }
+    }
+  }
+}

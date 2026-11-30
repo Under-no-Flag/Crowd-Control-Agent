@@ -39,7 +39,12 @@ def run(cfg):
     for name,increasing in [("RidgeUp",True),("RidgeDown",False)]:
         stair = project.get_stair(name)
         stair.set_direction(directed(stair,"z",increasing))
-    if JOB["control"] in ("loop","loop_meter"):
+    timed = "control_at_s" in cfg
+    bridge = project.get_link("TimberBridge")
+    if timed:
+        bridge.set_gated(True)
+        reverse = directed(bridge,"x",False)
+    if not timed and JOB["control"] in ("loop","loop_meter"):
         mouth = project.get_link("TimberBridge")
         mouth.set_direction(directed(mouth,"x"))
     gate = project.get_link("EntryGate")
@@ -50,7 +55,10 @@ def run(cfg):
     profile = project.get_profile("Visitors").get_id()
     opts = mm.SimulationOptions()
     opts.set_random_seed(JOB.get("engine_seed", JOB["seed"]))
-    opts.set_thread_count(1)
+    threads = cfg.get("simulation_threads", 1)
+    if type(threads) is not int or not 1 <= threads <= 4:
+        raise ValueError("Expected 1 to 4 MassMotion simulation threads")
+    opts.set_thread_count(threads)
     opts.add_extra_goals(list(ports.values()))
     database = OUT/"gorge.mmdb"
     sim = mm.Simulation.create(project,"GorgeRun",str(database),opts)
@@ -58,6 +66,8 @@ def run(cfg):
     if not sim.is_valid() or issues:
         raise RuntimeError("Native initialization: "+repr(issues))
     sim.open_gate(gate_id)
+    if timed:
+        sim.open_gate(bridge.get_id())
     if "history_seed" in JOB:
         sys.path.insert(0, str(Path(JOB["scripts"]).parent/"src"))
         from crowd_control_agent.simulation.paired_history import gorge_schedule
@@ -83,7 +93,10 @@ def run(cfg):
         roster.writerow(["id","birth_at","initial","x","z","photo","dwell"])
         for t in range(cfg["duration_s"]):
             sample = t-rules["report_lag_s"]
-            if metered and t>=cut and (t-cut)%rules["sample_period_s"]==0 and sample in released_reports:
+            start = cfg.get("control_at_s",cut)
+            if timed and t==start and JOB["control"] in ("loop","loop_meter"):
+                sim.close_gate(bridge.get_id(),reverse)
+            if metered and t>=start and (t-start)%rules["sample_period_s"]==0 and sample in released_reports:
                 peak,west,east = released_reports[sample]
                 desired = meter_state(closed,peak,west,east,rules)
                 if closed!=desired:
@@ -207,6 +220,7 @@ try:
         result = {}
     elif JOB["mode"]=="run":
         result = run(cfg)
+        result["simulation_threads"] = cfg.get("simulation_threads", 1)
     elif JOB["mode"]=="audit":
         result = audit_positions(cfg)
         if JOB.get("measure_return"):

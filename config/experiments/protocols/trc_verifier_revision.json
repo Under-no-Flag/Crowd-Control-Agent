@@ -1,0 +1,23 @@
+{
+  "id": "gorge_same_landing_20261127",
+  "scope": "Host-side archive interpretation of same-landing turnbacks, unfinished entries and zero exits. No simulator or operating envelope changes.",
+  "files": [
+    {
+      "keys": [
+        "native",
+        "inputs",
+        "scripts/score_paper_b_scenic_gorge.py"
+      ],
+      "previous_sha256": "e3bde6d45fce8ce029047f5917efc486fb57cc73b7005755f3354bf93f7e1ed7",
+      "new_sha256": "3ad7f7b05930b0d14d3b05f8027ff6e474cdafbcf3eee8c4b76fae0f0a29c73c"
+    },
+    {
+      "keys": [
+        "adapters",
+        "conditional_sites.py"
+      ],
+      "previous_sha256": "8a29e073d7f153705180dcf5e9f650c2aec1a51245d499a6119ab16e525b12d2",
+      "new_sha256": "a83e3ade4e0ed7edf478393b883d6bce5b811afca4525734df92fdced210fbed"
+    }
+  ]
+}

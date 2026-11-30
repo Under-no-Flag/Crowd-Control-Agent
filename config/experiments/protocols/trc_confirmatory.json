@@ -1,0 +1,14 @@
+{
+  "id": "trc_conditional_20261127_v2",
+  "parent": "trc_conditional_20261126_v1",
+  "reference": "config/experiments/heldout/trc_test_confirmatory.json",
+  "revisions": {
+    "gorge": {
+      "0": {"axes": {"arrival": ["even", "convoy"], "post_arrivals": [96]}},
+      "1": {"axes": {"post_arrivals": [96, 288]}}
+    },
+    "bund_waterfront": {
+      "0": {"load": 0.48, "axes": {"lower_share": [0.26, 0.30], "dwell_max_s": [44, 48], "future_arrival_multiplier": [0.75, 0.8]}}
+    }
+  }
+}

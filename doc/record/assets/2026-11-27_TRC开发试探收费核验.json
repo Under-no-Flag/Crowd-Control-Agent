@@ -1,0 +1,442 @@
+{
+  "gorge_qualification2_convoy144": {
+    "budget": 12,
+    "calls": 2,
+    "registration_sha256": "3a10c293ae601c138542f2122286af92210ea86f3ce2ffc42f554604e3ddc8e7",
+    "ledger_sha256": "af32d5b3d10051f0b2afeb4b1e74db5fcaec3663df4c5ede63151fb334563bd1",
+    "probes": [
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_convoy144",
+          "state": {
+            "arrival": "convoy",
+            "post_arrivals": 144,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "meter",
+          "replicate": 0
+        },
+        "database": "63133cec8e90951a6ab12e6dc4a5655aa9403bba1faec4005c050a9d2448f185",
+        "order": 45200732,
+        "exit": 111,
+        "streak": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_convoy144",
+          "state": {
+            "arrival": "convoy",
+            "post_arrivals": 144,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "two_way",
+          "replicate": 0
+        },
+        "database": "1dc09400352f03e318f749998b23a7232edd6ffda99e392a7bbff9165cb4417c",
+        "order": 45200732,
+        "exit": 144,
+        "streak": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "gorge_qualification2_convoy192": {
+    "budget": 12,
+    "calls": 2,
+    "registration_sha256": "fa36d708ed7b88b12c68f7a80d25bb8455af0f8930512694edd5dfba71213482",
+    "ledger_sha256": "e20f3eeb8d15cdbf69504a88fff714f7b9a168121e083e950e680bfe8c0c9575",
+    "probes": [
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_convoy192",
+          "state": {
+            "arrival": "convoy",
+            "post_arrivals": 192,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "meter",
+          "replicate": 0
+        },
+        "database": "5fdaaf2b0d3013b45cb31f2cb6b09b055607eabe72bd2e6887ac280ce533fb8c",
+        "order": 45200732,
+        "exit": 104,
+        "streak": [
+          11,
+          0,
+          0,
+          38,
+          0,
+          0
+        ]
+      },
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_convoy192",
+          "state": {
+            "arrival": "convoy",
+            "post_arrivals": 192,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "two_way",
+          "replicate": 0
+        },
+        "database": "bf561bc17f2a0269c2c276c6df45900314620bef0614c38a38f9dcd5f1d2b102",
+        "order": 45200732,
+        "exit": 88,
+        "streak": [
+          8,
+          0,
+          0,
+          0,
+          0,
+          223
+        ]
+      }
+    ]
+  },
+  "gorge_qualification2_convoy96": {
+    "budget": 12,
+    "calls": 4,
+    "registration_sha256": "52024b71fdac388ffb97f1d14f88a70fd2816092cff134599bb95c7aa6af9530",
+    "ledger_sha256": "49afcfb6f3e812086f87d8f12eb75bf6c98fc08d6af4e38211a4ae7692f99fca",
+    "probes": [
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_convoy96",
+          "state": {
+            "arrival": "convoy",
+            "post_arrivals": 96,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "meter",
+          "replicate": 0
+        },
+        "database": "6568a02554cd14468c9f4079dcfd4f2dac9c55967bb4217844ca6ccc21ab8963",
+        "order": 45200732,
+        "exit": 109,
+        "streak": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_convoy96",
+          "state": {
+            "arrival": "convoy",
+            "post_arrivals": 96,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "two_way",
+          "replicate": 0
+        },
+        "database": "f4576321d07b11ce3b246cc5547dfd8855f0a16029a84d9cbb74eacd76f1e41f",
+        "order": 45200732,
+        "exit": 109,
+        "streak": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_convoy96",
+          "state": {
+            "arrival": "convoy",
+            "post_arrivals": 96,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "meter",
+          "replicate": 1
+        },
+        "database": "d9c384626e572db181453d9bb83909536afb882919d65905d821a8a4593980ea",
+        "order": 45200733,
+        "exit": 107,
+        "streak": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_convoy96",
+          "state": {
+            "arrival": "convoy",
+            "post_arrivals": 96,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "two_way",
+          "replicate": 1
+        },
+        "database": "2a34e1e49a4204b37f0ee31f02d52399b048df8190978a3055fc605ae7f2a5fd",
+        "order": 45200733,
+        "exit": 106,
+        "streak": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "gorge_qualification2_even96": {
+    "budget": 12,
+    "calls": 4,
+    "registration_sha256": "9b97854e51daf1ad921b359651087d6e00317a9741d854d12c51b58ac1bc537f",
+    "ledger_sha256": "3ddde63e711720c520b0f54ce9be7048f8109ed26e8f99d05cb4aa01054b667f",
+    "probes": [
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_even96",
+          "state": {
+            "arrival": "even",
+            "post_arrivals": 96,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "meter",
+          "replicate": 0
+        },
+        "database": "e87eeff1af96b332146827865e1ab0fa054ea050b755df03f7fc0bcab3ae0b78",
+        "order": 45200732,
+        "exit": 121,
+        "streak": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_even96",
+          "state": {
+            "arrival": "even",
+            "post_arrivals": 96,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "two_way",
+          "replicate": 0
+        },
+        "database": "22f713dca02509965ead8e967adeca58aa0cd6b411c519e4a3d69ac3c93ab1cc",
+        "order": 45200732,
+        "exit": 121,
+        "streak": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_even96",
+          "state": {
+            "arrival": "even",
+            "post_arrivals": 96,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "meter",
+          "replicate": 1
+        },
+        "database": "cc5772ab7e9368acbb5516934d37c5af061962497c30b02b2f0a7b900a79c935",
+        "order": 45200733,
+        "exit": 122,
+        "streak": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "static_input": {
+          "trial": "gorge_qualification2_even96",
+          "state": {
+            "arrival": "even",
+            "post_arrivals": 96,
+            "existing_residual_s": [
+              22,
+              34
+            ],
+            "new_dwell_s": [
+              22,
+              34
+            ]
+          },
+          "past_load": {
+            "initial_viewers": 18,
+            "warm_arrivals": 15
+          },
+          "control": "two_way",
+          "replicate": 1
+        },
+        "database": "c7eb4cc138ee452f396c30d44cfc0b976b4f6f707c0d8cc875b2fa04138cefb0",
+        "order": 45200733,
+        "exit": 122,
+        "streak": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

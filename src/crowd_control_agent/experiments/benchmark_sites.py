@@ -23,6 +23,15 @@ def observations(frames, case, site, protocol):
     """Noise draws use only public timestamps, sensor and history, shared by every action."""
     period, delay = protocol["public_period_s"], protocol["inspection_delay_s"]
     prefix = camera_history(frames, case, period)
+    if site.get("entry_counter"):
+        # Cumulative admissions at the public plaza entry, excluding initial deck occupants.
+        # The native archive audit reconciles these IDs and their birth floors.
+        import csv
+        from bisect import bisect_left
+        with (frames.parent/"visitors.csv").open(newline="") as stream:
+            times = sorted(int(r["birth_at"]) for r in csv.DictReader(stream) if r["initial"]=="False")
+        prefix.extend([t,t+case["lag"],"plaza_admitted",bisect_left(times,t)]
+                      for t in sorted({r[0] for r in prefix}))
     inspect_at = case["cut"] + delay
     observed_at = inspect_at - case["lag"]
     later, = [r for r in rows(frames) if int(r["second"]) == observed_at]
@@ -65,7 +74,7 @@ def waterfront(root, storage, cfg, site, w, control, order, folder):
                 reroute_arrivals=audit["service"].get("alternative_arrivals", 0)), folder/"archive_counts.csv"
 
 
-def materialize(root, storage, spec, templates, job):
+def materialize(root, storage, spec, templates, job, *, overrides=None, state=None, folder=None, gate_models=None):
     name, index, number, action = job
     site = spec["sites"][name]
     case = dict(templates[name])
@@ -74,11 +83,12 @@ def materialize(root, storage, spec, templates, job):
     case.update(history_seed=seed, engine_seed=seed)
     cfg = read(root/case["model"])
     cfg[site["history_parameter"]] = site["levels"][index % len(site["levels"])]
-    folder = storage/name/f"h{index+1:02d}"/f"w{number:02d}"/action
-    w = worlds(site)[number]
+    cfg.update(overrides or {})
+    folder = folder or storage/name/f"h{index+1:02d}"/f"w{number:02d}"/action
+    w = state if state is not None else worlds(site)[number]
     if name == "bund_waterfront":
         cfg.update(history_seed=seed)
-        result, frames = waterfront(root, storage, cfg, site, w, action, order, folder)
+        result, frames = waterfront(root, gate_models or storage, cfg, site, w, action, order, folder)
     elif name == "station":
         cfg.update(platform_stock=w["platform_stock"], pulse_duration_s=w["pulse_duration_s"])
         b = Branch(f'west{w["west_percent"]}', action, order)

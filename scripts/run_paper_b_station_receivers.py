@@ -148,11 +148,14 @@ def audit(directory, cfg, action):
                 stair_entries[name] = stair_entries.get(name,0)+1
         # Every alighter who reaches a vestibule has physically used the entire walking route.
         full_routes = 0
+        from crowd_control_agent.evaluation.station_routes import station_edges
+        edges = station_edges()
         for seq in sequences.values():
             if seq[0].endswith("Platform") and seq[-1].endswith("Vestibule"):
                 side = seq[-1].removesuffix("ExitVestibule")
-                if (len(seq)!=7 or not seq[1].endswith("Passage") or seq[2]!="DistributionConcourse"
-                        or seq[3:5]!=[side+"Stair",side+"TicketHall"] or seq[5] not in [side+"MainLane",side+"ReserveLane"]):
+                if (seq[-5:-2] != ["DistributionConcourse",side+"Stair",side+"TicketHall"]
+                        or seq[-2] not in [side+"MainLane",side+"ReserveLane"]
+                        or any(frozenset(edge) not in edges for edge in zip(seq,seq[1:]))):
                     raise ValueError(f"Unexplained path to street {seq}")
                 full_routes += 1
         if rows[-1]["completed"]==expected and full_routes!=expected-cfg["cutoff_s"]*cfg["precut_hall_arrivals_per_s"]:

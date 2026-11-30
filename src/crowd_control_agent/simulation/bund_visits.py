@@ -62,10 +62,11 @@ def remaining(bounds, age, quantile):
 
 
 def gate_access(cfg, control, t):
-    if not cfg["issue_s"] <= t < cfg["issue_s"] + cfg["control_s"] or control == "two_way":
+    start = cfg.get("control_at_s",cfg["issue_s"])
+    if not start <= t < start + cfg["control_s"] or control == "two_way":
         return True, True
     if control == "metered":
-        opened = (t - cfg["issue_s"]) % cfg["meter_cycle_s"] < cfg["meter_open_s"]
+        opened = (t - start) % cfg["meter_cycle_s"] < cfg["meter_open_s"]
         return opened, opened
     return control == "up_only", control == "down_only"
 

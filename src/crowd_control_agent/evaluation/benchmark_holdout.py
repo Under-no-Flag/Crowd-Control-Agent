@@ -15,7 +15,7 @@ def evaluate(args):
     if any(getattr(args, k) is not None for k in ("config", "assessment", "policy", "initializer")):
         raise ValueError("Physical qualification uses the frozen controls")
     root = args.workspace.resolve()
-    preset = read(root/"config/experiments/presets/paper_b_trc.json")
+    preset = read(root/"config/experiments/presets"/(args.preset+".json"))
     spec = read(root/"config/experiments/protocols/trc_sites.json")
     storage = (args.out or root/"artifacts/unified").resolve()/spec["id"]
     registration = read(storage/"registration.json")

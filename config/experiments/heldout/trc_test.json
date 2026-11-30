@@ -1,0 +1,11 @@
+{
+  "id": "trc_test_20261126_v1",
+  "histories_per_site": 12,
+  "first_history_seed": 63100000,
+  "first_order": 75100000,
+  "replicates": [
+    0,
+    1
+  ],
+  "development": "trc_conditional_20261126_v1"
+}

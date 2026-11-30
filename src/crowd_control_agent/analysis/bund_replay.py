@@ -77,7 +77,7 @@ def measure(job, out, mm):
         for row in csv.DictReader(stream):
             t, aid, ch, side = int(row["second"]), int(row["id"]), int(row["channel"]), row["side"]
             runtime_entries[aid,ch,side].append(t)
-            if cut <= t-1 < cut+cfg["control_s"] and ch == 7:
+            if cfg.get("control_at_s",cut) <= t-1 < cfg.get("control_at_s",cut)+cfg["control_s"] and ch == 7:
                 physical_entries[side] += 1
                 if not gate_access(cfg, job["control"], t-1)[side == "down"]:
                     counts["closed_entries"] += 1

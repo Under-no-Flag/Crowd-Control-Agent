@@ -1,0 +1,6 @@
+{
+  "benchmark": "trc_dwell_support",
+  "revision": "config/experiments/protocols/trc_confirmatory.json",
+  "id": "dwell_support_v1",
+  "history": 1
+}

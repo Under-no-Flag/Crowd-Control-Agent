@@ -1,0 +1,615 @@
+{
+  "verifier": "3ad7f7b05930b0d14d3b05f8027ff6e474cdafbcf3eee8c4b76fae0f0a29c73c",
+  "branches": 87,
+  "evidence": [
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h03/0e830a5b629af637c2b49ddf89cf3b59d9712235680cd04f02ddd66323eb3dfb/r0/t0/loop",
+      "database": "e6a6a5c2fd6b44e64b648599687d6a9c9c6350bdc162218f4db20d85c2e491b4",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 1
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h03/0e830a5b629af637c2b49ddf89cf3b59d9712235680cd04f02ddd66323eb3dfb/r0/t0/meter",
+      "database": "48bbe27734d58c17d1f9d84218d247542907295353676b77d42ed18ee75e63a0",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h03/0e830a5b629af637c2b49ddf89cf3b59d9712235680cd04f02ddd66323eb3dfb/r0/t0/two_way",
+      "database": "c7b3982d4a2107558fc392bfde4e4ea5cd382b16be4c42deacf2c368b693e79b",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h03/d1562dd134837ec3ea05df510fc69d19d66e35829376f21d2552363ee1c393f5/r0/t0/loop_meter",
+      "database": "1ba293deb24369f37bb4f914939d9484bd44cd58f1428b237f73fa4e42603f79",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h03/d1562dd134837ec3ea05df510fc69d19d66e35829376f21d2552363ee1c393f5/r0/t0/meter",
+      "database": "3f80cb929c97f2a88f194bd8de45e5b54dd476209a549937dde2364fbec09aa9",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h03/d1562dd134837ec3ea05df510fc69d19d66e35829376f21d2552363ee1c393f5/r0/t0/two_way",
+      "database": "815e420fe58f6cfb09567f77fe2d018377b197f019f3622dec4637355ef61b64",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 37
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h03/d1562dd134837ec3ea05df510fc69d19d66e35829376f21d2552363ee1c393f5/r0/t20/loop_meter",
+      "database": "49303aa26227b60080e6513750cee06214f45248b5502eb7a553ee009348f891",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h03/d1562dd134837ec3ea05df510fc69d19d66e35829376f21d2552363ee1c393f5/r1/t0/loop_meter",
+      "database": "da38f2057574b637fcabba0c6cd0b42aef01e7a33487e405014df563039e1438",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h03/d1562dd134837ec3ea05df510fc69d19d66e35829376f21d2552363ee1c393f5/r1/t0/two_way",
+      "database": "bf3b8453052c22e5c9549e2abfe38f15122e189e5982d7fc95ce30901549e11a",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/057d2dd039ee650385839436a07d1aef7cc93861089f8587d7286e7bc2cca2ce/r0/t0/loop",
+      "database": "12a1254ad827cd6fd4e006c5c47ddebf35e8becc8eabf28857fed366adb4185f",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/057d2dd039ee650385839436a07d1aef7cc93861089f8587d7286e7bc2cca2ce/r0/t0/loop_meter",
+      "database": "3cbc7f03652b1caed7b4b8e1978192b479f7a6262c893283a8b87ce0edf48665",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/057d2dd039ee650385839436a07d1aef7cc93861089f8587d7286e7bc2cca2ce/r0/t0/meter",
+      "database": "84fb1518465be7e81fd10e21db0dc6107a0286ccbe45c4ea13536b6c8e2061e4",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/057d2dd039ee650385839436a07d1aef7cc93861089f8587d7286e7bc2cca2ce/r0/t0/two_way",
+      "database": "54e279aebcd70faac97dc4dd9790f983f97394c178eeb75cf5b7d8a0f8a581be",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/2137139fc6c28fd8da07e84ef3d6b41e6cfcf3e3e34c46f1bd717b5e6bc445cc/r0/t0/loop",
+      "database": "e30155422dbda94abd6a36c44ae2e3e5de97f57023c883656d44317df36641d5",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 1
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/2137139fc6c28fd8da07e84ef3d6b41e6cfcf3e3e34c46f1bd717b5e6bc445cc/r0/t0/loop_meter",
+      "database": "3e747787d638337d6363e3466b6f671a27cad392252cd1d03d65aa73386d1abf",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/2137139fc6c28fd8da07e84ef3d6b41e6cfcf3e3e34c46f1bd717b5e6bc445cc/r0/t0/meter",
+      "database": "edbee08c36c8cf51fd2042cba906f87bd4d06452ca840cf2949b0094a8fa2ebe",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/2137139fc6c28fd8da07e84ef3d6b41e6cfcf3e3e34c46f1bd717b5e6bc445cc/r0/t0/two_way",
+      "database": "682fda1d76f9cc0ebbbe02c25bb1642a8296521c4385bae0bf8ae492b8d53d11",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 2
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/31b5fb1fe262ca076cbd32d99863359cf72215c149d3b524ca430c3d194e8f2f/r0/t0/loop",
+      "database": "d60e18a462389aa854fac01446b5f79b1084f19e97a765f39ebd07d42de0c4ae",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 1
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/31b5fb1fe262ca076cbd32d99863359cf72215c149d3b524ca430c3d194e8f2f/r0/t0/loop_meter",
+      "database": "d197d5ea788717a06197ab98254660ec8de3217d99fd34c66079528bae0f87d2",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/31b5fb1fe262ca076cbd32d99863359cf72215c149d3b524ca430c3d194e8f2f/r0/t0/meter",
+      "database": "e74e7d2b6ecad75f12e4ee2f00754c721c33dc4a85e1d8574d10cb9e6dc90b22",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/31b5fb1fe262ca076cbd32d99863359cf72215c149d3b524ca430c3d194e8f2f/r0/t0/two_way",
+      "database": "230f418e906ac81fa63cfdb4a53196b19d905151b08dd237ec58ce2ee8af0fed",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/416bb9c5d4d6a7852bdf691e420201b01339a454c4ccab826022fb9a29017924/r0/t0/loop",
+      "database": "f485a447c298ccb6d64e719a5bf42c404f6e19d6729f276c64ad9b51ff5b8b9a",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/416bb9c5d4d6a7852bdf691e420201b01339a454c4ccab826022fb9a29017924/r0/t0/loop_meter",
+      "database": "85c2bbbeb7faeb8bebd9781ae57f3a70b0e5a705073163238f12412e4c705920",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/416bb9c5d4d6a7852bdf691e420201b01339a454c4ccab826022fb9a29017924/r0/t0/meter",
+      "database": "d38691513866d66f22f3dc9896437d87df87f54275874642bf0a7900b9fe5e4e",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/416bb9c5d4d6a7852bdf691e420201b01339a454c4ccab826022fb9a29017924/r0/t0/two_way",
+      "database": "62d05e8e95b3f062a63589e8a8fe2ce220a4d706daa15d9e5988b1c8d14035a8",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/81d28c955c8a54e46268eb97f09c6c801d37e3ad2cf208d7a3b5564b0fb19a9f/r0/t0/loop",
+      "database": "784acabf5110f55000cfe4fb79990a848b4d8d0b11179fe122d2ab144107885d",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/81d28c955c8a54e46268eb97f09c6c801d37e3ad2cf208d7a3b5564b0fb19a9f/r0/t0/loop_meter",
+      "database": "4ced668744439ac0cdf6edf112e9d65747a31387de2ffd0052943fb8a7c50848",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/81d28c955c8a54e46268eb97f09c6c801d37e3ad2cf208d7a3b5564b0fb19a9f/r0/t0/meter",
+      "database": "f734983ff70d573b3705a4219f0e4236743476877308d1ee693eb8daa569547d",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/81d28c955c8a54e46268eb97f09c6c801d37e3ad2cf208d7a3b5564b0fb19a9f/r0/t0/two_way",
+      "database": "6b6c3339c29f2b07cfd840d51c6dd7006ea981b07688e3c30264e222da5e1721",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/88fef4d07bbe39a421a031aada644bfe807397a538643693772c67ee4eb5ff99/r0/t0/loop",
+      "database": "3a3e84b21db6e3bbae0454d728845e019f7194a1cb6e0f7226255bf6f6ee7574",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 1
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/88fef4d07bbe39a421a031aada644bfe807397a538643693772c67ee4eb5ff99/r0/t0/loop_meter",
+      "database": "c2a4be9846be0fa16742973308344c0557e1f376a50cdc2d5268f6837ca49777",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/88fef4d07bbe39a421a031aada644bfe807397a538643693772c67ee4eb5ff99/r0/t0/meter",
+      "database": "d74147628363b261901ccd7eb68dffff5c7fdc64a94bb1abb44cd97d2289cf9f",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/88fef4d07bbe39a421a031aada644bfe807397a538643693772c67ee4eb5ff99/r0/t0/two_way",
+      "database": "5db992406f5352a15e680529991878a4b0d537a2ce6c5a4c17c356a241cdfa71",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/a39ed8852e545c3c34ad1d244a80159831a6f7f9401a5f020248b6aa7f106584/r0/t0/loop",
+      "database": "5450046671014300cd432a241d8b83c403eaf666dd7114ef590b04cb0348ab2b",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 2
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/a39ed8852e545c3c34ad1d244a80159831a6f7f9401a5f020248b6aa7f106584/r0/t0/loop_meter",
+      "database": "fadf402bfce1cd7b1b5768ffcab0050d01a7f586362420c3d0b19650ef4c5b51",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/a39ed8852e545c3c34ad1d244a80159831a6f7f9401a5f020248b6aa7f106584/r0/t0/meter",
+      "database": "ced833b7c2e647da952c8181442c1838123bc74d9af5e431f7509cfaac4a942e",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/a39ed8852e545c3c34ad1d244a80159831a6f7f9401a5f020248b6aa7f106584/r0/t0/two_way",
+      "database": "23202cb7fb898ecc5afb1b5ba7c8736a4349531498aa4e110c3501c0e3d6cd46",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/bc29c04371ea387f410d9a817c56cd9407d18f472b1f27d3d0f36c6a77055ebb/r0/t0/loop",
+      "database": "7d27c8ed65a30a8cd571e3c4a0efcb61d24ff4906a5f18d96296f15bbf83e411",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/bc29c04371ea387f410d9a817c56cd9407d18f472b1f27d3d0f36c6a77055ebb/r0/t0/loop_meter",
+      "database": "f0eb4ed4c09cce06383c2612323caeb827de382aac281ec810ae3de47227d82a",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/bc29c04371ea387f410d9a817c56cd9407d18f472b1f27d3d0f36c6a77055ebb/r0/t0/meter",
+      "database": "d3b3edc90ef80d9bb00fffb63de9c490530efafbc458d3e6df87694f5b95b73d",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/development/gorge/h07/bc29c04371ea387f410d9a817c56cd9407d18f472b1f27d3d0f36c6a77055ebb/r0/t0/two_way",
+      "database": "82f39a74c3fed7852ddfad016e12c4ed201db75fe1d67069305dacfe6731f07f",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r0/t0/meter",
+      "database": "e87eeff1af96b332146827865e1ab0fa054ea050b755df03f7fc0bcab3ae0b78",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r0/t0/two_way",
+      "database": "22f713dca02509965ead8e967adeca58aa0cd6b411c519e4a3d69ac3c93ab1cc",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r1/t0/meter",
+      "database": "cc5772ab7e9368acbb5516934d37c5af061962497c30b02b2f0a7b900a79c935",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r1/t0/two_way",
+      "database": "c7eb4cc138ee452f396c30d44cfc0b976b4f6f707c0d8cc875b2fa04138cefb0",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/5653e5cd00ac5f0c8146c27e4862808b702a23be77f107fa3337148cbb43bf8f/r0/t0/meter",
+      "database": "5fdaaf2b0d3013b45cb31f2cb6b09b055607eabe72bd2e6887ac280ce533fb8c",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/5653e5cd00ac5f0c8146c27e4862808b702a23be77f107fa3337148cbb43bf8f/r0/t0/two_way",
+      "database": "bf561bc17f2a0269c2c276c6df45900314620bef0614c38a38f9dcd5f1d2b102",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/567d3272defacd819d9c89828a9e7beb4bd6c5ea88564782ebb7f17a0b0c3ac6/r0/t0/meter",
+      "database": "6568a02554cd14468c9f4079dcfd4f2dac9c55967bb4217844ca6ccc21ab8963",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/567d3272defacd819d9c89828a9e7beb4bd6c5ea88564782ebb7f17a0b0c3ac6/r0/t0/two_way",
+      "database": "f4576321d07b11ce3b246cc5547dfd8855f0a16029a84d9cbb74eacd76f1e41f",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/567d3272defacd819d9c89828a9e7beb4bd6c5ea88564782ebb7f17a0b0c3ac6/r1/t0/meter",
+      "database": "d9c384626e572db181453d9bb83909536afb882919d65905d821a8a4593980ea",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/567d3272defacd819d9c89828a9e7beb4bd6c5ea88564782ebb7f17a0b0c3ac6/r1/t0/two_way",
+      "database": "2a34e1e49a4204b37f0ee31f02d52399b048df8190978a3055fc605ae7f2a5fd",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/bffb29dbc7d42842433cd61356f7eac426c22a2dba9a472e4d4ae0ca9e34dad7/r0/t0/meter",
+      "database": "63133cec8e90951a6ab12e6dc4a5655aa9403bba1faec4005c050a9d2448f185",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261126_v1/probes/d/07cd3e22771c/gorge/h07/bffb29dbc7d42842433cd61356f7eac426c22a2dba9a472e4d4ae0ca9e34dad7/r0/t0/two_way",
+      "database": "1dc09400352f03e318f749998b23a7232edd6ffda99e392a7bbff9165cb4417c",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h01/a6390e5d2ea202221c2158ca1652fef428bb233e8eb4a2df52e724431c4465c0/r0/t0/loop",
+      "database": "bb4f67b0bf431d4904fcc18268aecfa58ca3658ffb9217cc2e0c5ae98fd1f6b5",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 1
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h01/a6390e5d2ea202221c2158ca1652fef428bb233e8eb4a2df52e724431c4465c0/r0/t0/meter",
+      "database": "bf5361ae3c7c6d3d4f1a57619e05f6d24352f21dea16386f073a1abc0cf47c28",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 5
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h01/a6390e5d2ea202221c2158ca1652fef428bb233e8eb4a2df52e724431c4465c0/r0/t0/two_way",
+      "database": "4f3875dcac23f6fb2f2cc94e7210925d9152b7b3c611e50573f84062fcef7a90",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 310
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h01/f5fb0bdb03ec2cadbb7090bc03ba6b924ea1d8231fe333200a521b79db117f94/r0/t0/loop",
+      "database": "7f63cf73c0c1d51caf2d482d5d0924c1be9f76f3d2ae10f86610e6a2a8bcddea",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 1
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h01/f5fb0bdb03ec2cadbb7090bc03ba6b924ea1d8231fe333200a521b79db117f94/r0/t0/loop_meter",
+      "database": "8884ea23529f275ebed3f47c54751c639b9c4676317f6d8c92845af0dac93791",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h01/f5fb0bdb03ec2cadbb7090bc03ba6b924ea1d8231fe333200a521b79db117f94/r0/t0/meter",
+      "database": "3066c50ca29aecb51b826285846d8a0f6110c7d003cf393333a90b9d4e0ae2a5",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 4
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h01/f5fb0bdb03ec2cadbb7090bc03ba6b924ea1d8231fe333200a521b79db117f94/r0/t0/two_way",
+      "database": "1f87e0fdef804e9efc47356300f1f38ace8ba5f822b4c5dd8f1bc88cea42dbf8",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 240
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h02/f5fb0bdb03ec2cadbb7090bc03ba6b924ea1d8231fe333200a521b79db117f94/r0/t0/two_way",
+      "database": "348679f4ab42d969eb3470ba88cd59e5cd0f6303a2b9e340c8cfcbe5d878955c",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 259
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h03/e9eeac2f6b9d233e4adf100dd4c8e6cbcc15eaf95ee48fe9df9eae28fb5f43f0/r0/t0/two_way",
+      "database": "0d34637067cc4b32daebfd85d5452204cc7aa5422342ffde5ffb16b2789cda25",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h04/e9eeac2f6b9d233e4adf100dd4c8e6cbcc15eaf95ee48fe9df9eae28fb5f43f0/r0/t0/two_way",
+      "database": "ed3bc94dddbd53769c5b1205476793249e2f2e71718229bcf8ccb77a6952bba5",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h05/e9eeac2f6b9d233e4adf100dd4c8e6cbcc15eaf95ee48fe9df9eae28fb5f43f0/r0/t0/two_way",
+      "database": "06a2c9e00bded8bc3146e66b2670af9481628c093c998d4dc74f2e2158b28ba9",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h06/e9eeac2f6b9d233e4adf100dd4c8e6cbcc15eaf95ee48fe9df9eae28fb5f43f0/r0/t0/two_way",
+      "database": "46337d16c11ed432dc3d3252dabe1e6fec71571fcea08ab05d540bf8c3c12337",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h07/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r0/t0/loop",
+      "database": "5a1ae8bfcdcfdfeb9ca2413d793ba44cc88cce5799af0662f3d6dfd8cf8c0235",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h07/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r0/t0/loop_meter",
+      "database": "01cb8d38bb0679f825587e1faf0f8b6d551310c48de7696723237250e071d592",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h07/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r0/t0/meter",
+      "database": "5c7c5bf4fe07bf5b8b4db8b3cd781ce6b499485603ae1ee6bf0517468ec2df0d",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h07/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r0/t0/two_way",
+      "database": "847ee2c5e1e4ac90e26321fa1efe5b1583970f3f81a52953b087ebaf46ce1d69",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h07/686f7efaebbcae8fdf79667b4acfbb954e549b08971d2ab938e01fd0437a5f54/r0/t0/loop",
+      "database": "7f79050a55ff66514ddbb42ec0c21f5b39f0160c5b930d165b247b09137127cc",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h07/686f7efaebbcae8fdf79667b4acfbb954e549b08971d2ab938e01fd0437a5f54/r0/t0/loop_meter",
+      "database": "815d619b26902433a545e3978c89b9e30fa4d6ba7f459415bfe307e2bf705372",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h07/686f7efaebbcae8fdf79667b4acfbb954e549b08971d2ab938e01fd0437a5f54/r0/t0/meter",
+      "database": "6f99181917e1931b77bac81b61bdf14e8b020032594f1f359945c8949f7b697c",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h07/686f7efaebbcae8fdf79667b4acfbb954e549b08971d2ab938e01fd0437a5f54/r0/t0/two_way",
+      "database": "7c5a179976010607d7cb098fa1072a17947b18ddf4db346950f590e81fc9af68",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h07/aec20669fdff8889e8fa5f528229a62c6be49ccd0c8ab938e2861a4e9880077c/r0/t0/loop",
+      "database": "68f2c7681dc6cecd6560a1d56d62d619b58026deeab49ef4a14e6505e2c8754c",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h07/aec20669fdff8889e8fa5f528229a62c6be49ccd0c8ab938e2861a4e9880077c/r0/t0/meter",
+      "database": "95784bfdc4a611b29458862cb27cf345ee39dc5823b2903ed457acec22188cbd",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h07/aec20669fdff8889e8fa5f528229a62c6be49ccd0c8ab938e2861a4e9880077c/r0/t0/two_way",
+      "database": "801c3e78ab0bef568bca42c1ccb78ab2db1dbc218174b378c95c88444a4539f3",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h08/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r0/t0/two_way",
+      "database": "5dd2b468d5596b96618d47c80e1c10bbbdbad82db697123f12fa72b5f5c6f11b",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h09/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r0/t0/two_way",
+      "database": "2d6be90ec66552a864021b34c196e117082972376dba9f9419ce6e2be432c446",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h10/e9eeac2f6b9d233e4adf100dd4c8e6cbcc15eaf95ee48fe9df9eae28fb5f43f0/r0/t0/two_way",
+      "database": "f5346f5fa230f1928753b27d351cac17e2546c7a140a8b166def5ee6d18cb605",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h11/f5fb0bdb03ec2cadbb7090bc03ba6b924ea1d8231fe333200a521b79db117f94/r0/t0/two_way",
+      "database": "85510f5cabdc40d6d9bbbbf95c419dd059ece7c619855ef6575c23ff84225e9f",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 125
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h12/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r0/t0/two_way",
+      "database": "4bf77337d0d61d996381c9d2f33025dfa8386fcef04a0fe0ea6c8d33e832534d",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h13/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r0/t0/two_way",
+      "database": "8962285b35245f1fc933861d349a097e712adfc4fdc82eba9ef0639665d62fee",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h14/f5fb0bdb03ec2cadbb7090bc03ba6b924ea1d8231fe333200a521b79db117f94/r0/t0/two_way",
+      "database": "a761451d3011145f353267bd16f7db0c82b97b16bc7074f00cb40758f0800872",
+      "turnbacks_to_deck": 2,
+      "turnbacks_to_west": 0,
+      "unfinished": 131
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h15/f5fb0bdb03ec2cadbb7090bc03ba6b924ea1d8231fe333200a521b79db117f94/r0/t0/two_way",
+      "database": "ddde9a242b30f63f920b2b5edbe4e05e45088fa0549a780457ae1bf6871c3858",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 257
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h16/f5fb0bdb03ec2cadbb7090bc03ba6b924ea1d8231fe333200a521b79db117f94/r0/t0/two_way",
+      "database": "2e5d3e3530231a2ad2f1b9ea6fe03f53751f1eb46379aaad5c5d2d6a8954ba64",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 168
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h17/e9eeac2f6b9d233e4adf100dd4c8e6cbcc15eaf95ee48fe9df9eae28fb5f43f0/r0/t0/two_way",
+      "database": "bbf911fc15c324d5fcce65b4f0c774fb824ce08c4a49d2e74dc80c2c3faf6969",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    },
+    {
+      "case": "trc_conditional_20261127_v2/development/gorge/h18/1ab7fdcffdfd5f0889ba769fbd0005e697069c68dbba4bf0eb7a355c2c352493/r0/t0/two_way",
+      "database": "c98f24292c4d6999bf9b10c72d0660c635954e738f5b37659980b742fb024902",
+      "turnbacks_to_deck": 0,
+      "turnbacks_to_west": 0,
+      "unfinished": 0
+    }
+  ]
+}

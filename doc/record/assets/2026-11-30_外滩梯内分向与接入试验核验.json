@@ -1,0 +1,634 @@
+{
+  "bund_access_90_20261130_v1": {
+    "release_sha256": "c6dac053044be383bb6afaa193df1da86c2e96669e87d9fd0836a71d66b6c936",
+    "design": "38e077664984877b0c81e5749885593c35a10ee4c0c3027ca9bd92af25165214",
+    "geometry": {
+      "original_width_m": [
+        6.59165122410832,
+        6.228757759619983
+      ],
+      "landing_intersection_m": [
+        6.59165122410832,
+        6.228757759619983
+      ],
+      "arrival_clearance_m": 5.325504881353458,
+      "lane_goal_width_m": [
+        [
+          3.170825585840562,
+          2.9893791482206162
+        ],
+        [
+          3.170825585840555,
+          2.989379148220609
+        ]
+      ]
+    },
+    "native_archives": 10,
+    "screens": {
+      "development/original/h11r0": {
+        "split": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 61,
+              "peak": 51,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": 29,
+              "cost_change": -3251,
+              "cohort_change": {
+                "base/lower/direct": -6,
+                "base/lower/view": 11,
+                "base/street/direct": -3,
+                "base/street/view": 2,
+                "base/upper/direct": 0,
+                "base/upper/view": 12,
+                "central/lower/direct": 10,
+                "central/lower/view": 3,
+                "central/upper/direct": 0,
+                "central/upper/view": 0
+              },
+              "lane_entries": null,
+              "database": "593e9e38b8e7f5ae229ef50163828d154a8ddc072df88e7effb2d1101ee893ae"
+            }
+          ]
+        },
+        "up_only": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 61,
+              "peak": 68,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": 13,
+              "cost_change": 1173,
+              "cohort_change": {
+                "base/lower/direct": 2,
+                "base/lower/view": 5,
+                "base/street/direct": 1,
+                "base/street/view": -3,
+                "base/upper/direct": 0,
+                "base/upper/view": 1,
+                "central/lower/direct": 7,
+                "central/lower/view": 0,
+                "central/upper/direct": 0,
+                "central/upper/view": 0
+              },
+              "lane_entries": null,
+              "database": "1ed6ec8c513c8d30e57380b7ca70041a3a40f3aa3c8571152aaad624c9882c5f"
+            }
+          ]
+        },
+        "down_only": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 61,
+              "peak": 101,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": -90,
+              "cost_change": 7848,
+              "cohort_change": {
+                "base/lower/direct": -7,
+                "base/lower/view": -8,
+                "base/street/direct": -3,
+                "base/street/view": -3,
+                "base/upper/direct": 0,
+                "base/upper/view": -7,
+                "central/lower/direct": -4,
+                "central/lower/view": -41,
+                "central/upper/direct": -5,
+                "central/upper/view": -12
+              },
+              "lane_entries": null,
+              "database": "529023193a2d37034d07e3e4f92b5261f827ea3242ef36698441cad29701eea0"
+            }
+          ]
+        },
+        "metered": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 61,
+              "peak": 145,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": -176,
+              "cost_change": 34933,
+              "cohort_change": {
+                "base/lower/direct": 3,
+                "base/lower/view": -10,
+                "base/street/direct": 5,
+                "base/street/view": -10,
+                "base/upper/direct": 0,
+                "base/upper/view": -20,
+                "central/lower/direct": -20,
+                "central/lower/view": -56,
+                "central/upper/direct": -25,
+                "central/upper/view": -43
+              },
+              "lane_entries": null,
+              "database": "1c2bb46e29126594b8191df8b2e1c79877c67118748a563c9d9156f4c237a084"
+            }
+          ]
+        }
+      },
+      "development/access/h11r0": {
+        "split": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 102,
+              "peak": 57,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": 161,
+              "cost_change": -22052,
+              "cohort_change": {
+                "base/lower/direct": -2,
+                "base/lower/view": 13,
+                "base/street/direct": -1,
+                "base/street/view": 13,
+                "base/upper/direct": 0,
+                "base/upper/view": 25,
+                "central/lower/direct": 26,
+                "central/lower/view": 38,
+                "central/upper/direct": 18,
+                "central/upper/view": 31
+              },
+              "lane_entries": null,
+              "database": "578c49f640ea609e405938f72e83ca3f7f0425fa149a383c48945ce415403f25"
+            }
+          ]
+        },
+        "up_only": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 102,
+              "peak": 117,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": -34,
+              "cost_change": 6185,
+              "cohort_change": {
+                "base/lower/direct": 0,
+                "base/lower/view": -1,
+                "base/street/direct": 0,
+                "base/street/view": 2,
+                "base/upper/direct": 0,
+                "base/upper/view": 4,
+                "central/lower/direct": -6,
+                "central/lower/view": -12,
+                "central/upper/direct": -8,
+                "central/upper/view": -13
+              },
+              "lane_entries": null,
+              "database": "0d708d45eeac5d4685b8b15f76fabf882619f950c5d02df4bccf4a342736ecb6"
+            }
+          ]
+        },
+        "down_only": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 102,
+              "peak": 134,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": 8,
+              "cost_change": 3492,
+              "cohort_change": {
+                "base/lower/direct": 2,
+                "base/lower/view": -2,
+                "base/street/direct": 0,
+                "base/street/view": 3,
+                "base/upper/direct": 0,
+                "base/upper/view": 6,
+                "central/lower/direct": -1,
+                "central/lower/view": -4,
+                "central/upper/direct": 4,
+                "central/upper/view": 0
+              },
+              "lane_entries": null,
+              "database": "85224204b403cb0259a1784375a9365763535bc6efe758e981ab617819475719"
+            }
+          ]
+        },
+        "metered": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 102,
+              "peak": 151,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": -17,
+              "cost_change": 15919,
+              "cohort_change": {
+                "base/lower/direct": 3,
+                "base/lower/view": -1,
+                "base/street/direct": 5,
+                "base/street/view": 0,
+                "base/upper/direct": 0,
+                "base/upper/view": -2,
+                "central/lower/direct": -1,
+                "central/lower/view": -10,
+                "central/upper/direct": -3,
+                "central/upper/view": -8
+              },
+              "lane_entries": null,
+              "database": "e53ea272cec3f0e84395d252923858b489382348771d71d85b2d74cb3343423e"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "bund_lane_access_20261130_v1": {
+    "release_sha256": "d6588096a8f02e91960a9fb088ea2da0d1404a4e8a2051b2dfa3cd4230cf9642",
+    "design": "8eada4e197b4f3fe444311757cb72f3d231fff8180556cb7bb5da627e8e7c160",
+    "geometry": {
+      "original_width_m": [
+        6.59165122410832,
+        6.228757759619983
+      ],
+      "landing_intersection_m": [
+        6.59165122410832,
+        6.228757759619983
+      ],
+      "arrival_clearance_m": 5.325504881353458,
+      "lane_goal_width_m": [
+        [
+          3.170825585840562,
+          2.9893791482206162
+        ],
+        [
+          3.170825585840555,
+          2.989379148220609
+        ]
+      ]
+    },
+    "native_archives": 11,
+    "screens": {
+      "development/original_lanes/h11r0": {
+        "lanes": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": true,
+              "spatial": false,
+              "base_peak": 45,
+              "peak": 56,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": 1,
+              "cost_change": -1085,
+              "cohort_change": {
+                "base/lower/direct": -8,
+                "base/lower/view": 4,
+                "base/street/direct": -1,
+                "base/street/view": 0,
+                "base/upper/direct": 0,
+                "base/upper/view": 0,
+                "central/lower/direct": 1,
+                "central/lower/view": 5,
+                "central/upper/direct": 0,
+                "central/upper/view": 0
+              },
+              "lane_entries": {
+                "Stair06UpLane/up": 200,
+                "Stair06/down": 364
+              },
+              "database": "c78db303b0d6ecbd055512444d9a5c8efec943b24c10fedcc487f60bd7fa3464"
+            }
+          ]
+        }
+      },
+      "development/access/h11r0": {
+        "split": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": true,
+              "baseline_spatial": false,
+              "spatial": true,
+              "base_peak": 102,
+              "peak": 28,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": 156,
+              "cost_change": -25535,
+              "cohort_change": {
+                "base/lower/direct": -9,
+                "base/lower/view": 25,
+                "base/street/direct": -10,
+                "base/street/view": 12,
+                "base/upper/direct": 0,
+                "base/upper/view": 26,
+                "central/lower/direct": 24,
+                "central/lower/view": 39,
+                "central/upper/direct": 18,
+                "central/upper/view": 31
+              },
+              "lane_entries": null,
+              "database": "1392cc79f597887d86328894951f8a5f563cd4eb8c3aae600041a57af223a411"
+            },
+            {
+              "world": 1,
+              "passes": false,
+              "baseline_spatial": true,
+              "spatial": true,
+              "base_peak": 28,
+              "peak": 15,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": -17,
+              "cost_change": -1141,
+              "cohort_change": {
+                "base/lower/direct": -1,
+                "base/lower/view": -2,
+                "base/street/direct": -4,
+                "base/street/view": -2,
+                "base/upper/direct": 0,
+                "base/upper/view": 0,
+                "central/lower/direct": 0,
+                "central/lower/view": -8,
+                "central/upper/direct": 0,
+                "central/upper/view": 0
+              },
+              "lane_entries": null,
+              "database": "d88a1bcb87f336c91a4de3028c85a13f6e635399c9e94255d76b266cc9b30e2d"
+            }
+          ]
+        },
+        "up_only": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 102,
+              "peak": 128,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": -28,
+              "cost_change": 5265,
+              "cohort_change": {
+                "base/lower/direct": 3,
+                "base/lower/view": -1,
+                "base/street/direct": 6,
+                "base/street/view": -1,
+                "base/upper/direct": 0,
+                "base/upper/view": -4,
+                "central/lower/direct": -3,
+                "central/lower/view": -17,
+                "central/upper/direct": 1,
+                "central/upper/view": -12
+              },
+              "lane_entries": null,
+              "database": "fb26897c2be242604311d9fc85e43b26f6dbaff652c857e0b746dc740fd44184"
+            }
+          ]
+        },
+        "down_only": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 102,
+              "peak": 119,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": -103,
+              "cost_change": 15940,
+              "cohort_change": {
+                "base/lower/direct": -29,
+                "base/lower/view": -12,
+                "base/street/direct": -20,
+                "base/street/view": 1,
+                "base/upper/direct": 0,
+                "base/upper/view": 0,
+                "central/lower/direct": -9,
+                "central/lower/view": -10,
+                "central/upper/direct": -4,
+                "central/upper/view": -20
+              },
+              "lane_entries": null,
+              "database": "48815ca4bc26607ca8795ac8ab3d0c0b4b2c7f1964ff990e70749ef0c959b574"
+            }
+          ]
+        },
+        "metered": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 102,
+              "peak": 151,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": -106,
+              "cost_change": 17899,
+              "cohort_change": {
+                "base/lower/direct": 3,
+                "base/lower/view": 1,
+                "base/street/direct": 4,
+                "base/street/view": 5,
+                "base/upper/direct": 0,
+                "base/upper/view": -1,
+                "central/lower/direct": -16,
+                "central/lower/view": -32,
+                "central/upper/direct": -27,
+                "central/upper/view": -43
+              },
+              "lane_entries": null,
+              "database": "5bb5fc6966f6f2708a60c8b21cbd99bcf40f9408d07f056107d7b7b588a0e5a5"
+            }
+          ]
+        }
+      },
+      "development/access_lanes/h11r0": {
+        "lanes": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": true,
+              "spatial": false,
+              "base_peak": 45,
+              "peak": 55,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": 14,
+              "cost_change": -3453,
+              "cohort_change": {
+                "base/lower/direct": 1,
+                "base/lower/view": 14,
+                "base/street/direct": 2,
+                "base/street/view": -1,
+                "base/upper/direct": 0,
+                "base/upper/view": 0,
+                "central/lower/direct": -1,
+                "central/lower/view": -1,
+                "central/upper/direct": 0,
+                "central/upper/view": 0
+              },
+              "lane_entries": {
+                "Stair06/down": 366,
+                "Stair06UpLane/up": 206
+              },
+              "database": "ac7d550a57c2c30c7e61cbe90ec23a8dec224f7656170c2d2fd5c008e78de91b"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "bund_lane_ratio_20261130_v1": {
+    "release_sha256": "b635344934abf2240e73a051b6184461076d33b583e98aa86600098d6519a209",
+    "design": "9ae80191343b26e0c9f36dc60a29d06406788c8d60c1ac37b433af34e39a483c",
+    "geometry": {
+      "original_width_m": [
+        6.59165122410832,
+        6.228757759619983
+      ],
+      "landing_intersection_m": [
+        6.59165122410832,
+        6.228757759619983
+      ],
+      "arrival_clearance_m": 5.325504881353458,
+      "lane_goal_width_m": [
+        [
+          4.2277674477874045,
+          3.985838864294137
+        ],
+        [
+          2.113883723893706,
+          1.9929194321470927
+        ]
+      ]
+    },
+    "native_archives": 4,
+    "screens": {
+      "development/original_lanes/h11r0": {
+        "lanes": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 62,
+              "peak": 47,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": 8,
+              "cost_change": -1951,
+              "cohort_change": {
+                "base/lower/direct": -3,
+                "base/lower/view": 3,
+                "base/street/direct": 3,
+                "base/street/view": -1,
+                "base/upper/direct": 0,
+                "base/upper/view": -1,
+                "central/lower/direct": -2,
+                "central/lower/view": 9,
+                "central/upper/direct": 0,
+                "central/upper/view": 0
+              },
+              "lane_entries": {
+                "Stair06/down": 361,
+                "Stair06UpLane/up": 196
+              },
+              "database": "5d0d5cf0012a3d581a0cc35456d70abb42cd74a88d8b7e7eea0c2b64e221ff90"
+            }
+          ]
+        }
+      },
+      "development/access_lanes/h11r0": {
+        "lanes": {
+          "common": false,
+          "measured": [
+            {
+              "world": 0,
+              "passes": false,
+              "baseline_spatial": false,
+              "spatial": false,
+              "base_peak": 54,
+              "peak": 61,
+              "base_streak": 0,
+              "streak": 0,
+              "completed_change": 5,
+              "cost_change": -1386,
+              "cohort_change": {
+                "base/lower/direct": -2,
+                "base/lower/view": 10,
+                "base/street/direct": -5,
+                "base/street/view": 1,
+                "base/upper/direct": 0,
+                "base/upper/view": 1,
+                "central/lower/direct": -2,
+                "central/lower/view": 2,
+                "central/upper/direct": 0,
+                "central/upper/view": 0
+              },
+              "lane_entries": {
+                "Stair06UpLane/up": 203,
+                "Stair06/down": 353
+              },
+              "database": "b4038d45cb5709e1529ddc430505dd3333ba938dd625e257f457c14a6851e51b"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

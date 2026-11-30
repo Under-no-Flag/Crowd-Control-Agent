@@ -66,7 +66,7 @@ def comparison(site, row, base):
         return {"passes": max(row["streak"]) < 10 and row["exit"] >= base["exit"],
                 "completed_change": row["exit"]-base["exit"], "max_streak_s": max(row["streak"])}
     delta = {w: cost-base["cost_by_terminal_weight"][w] for w,cost in row["cost_by_terminal_weight"].items()}
-    return {"passes": row["spatial_pass"], "service_cost_change_person_s": delta,
+    return {"passes": row["spatial_pass"] and delta["60"] <= 0 and row["exits"] >= base["exits"], "service_cost_change_person_s": delta,
             "completed_change": row["exits"]-base["exits"]}
 
 
