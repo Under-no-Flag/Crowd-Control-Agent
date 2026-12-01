@@ -21,6 +21,7 @@ def coach_selection(args, spec):
         raise ValueError("Registered coach calendars differ from the requested screen")
     registration=sha(design)
     candidates=[]
+    joint_levels={}
     passed=useful=closed=0
     receipts=[]
     for i,(profile,load) in enumerate(product(spec["profiles"],spec["loads"]),1):
@@ -36,17 +37,34 @@ def coach_selection(args, spec):
                 results=[read(folder/a/"result.json") for a in ("two_way","meter")]
                 if results[0]["demand"]!=results[1]["demand"]:
                     raise ValueError("The two controls used different visitors")
-                row["useful"] &= all(r["final"]==r["arrived"] for r in results)
+                row["cleared"]=all(r["final"]==r["arrived"] for r in results)
+                row["useful"] &= row["cleared"]
             rows.append(row)
         passed+=sum(r["passes"] for r in rows)
         closed+=sum(r["actual_closures"]>0 for r in rows)
         useful+=sum(r["useful"] and r["actual_closures"]>0 for r in rows)
+        family_key=digest([profile,load["viewers"],load["existing"]])
+        if all(r["passes"] and r.get("cleared",True) for r in rows):
+            joint_levels.setdefault(family_key,set()).add(load["warm"])
         if all(r["useful"] and r["actual_closures"] for r in rows):
             rank=[min(r["completed_change"] for r in rows),
                   min(r["baseline"]["seconds"]-r["controlled"]["seconds"] for r in rows),
                   min(r["baseline"]["peak"]-r["controlled"]["peak"] for r in rows)]
             candidates.append(dict(id=i,profile=profile,load=load,rank=rank))
-    candidates.sort(key=lambda c:(c["rank"],-c["id"]),reverse=True)
+    if levels:=spec.get("qualification_warm_arrivals"):
+        families={}
+        for item in candidates:
+            key=digest([item["profile"],item["load"]["viewers"],item["load"]["existing"]])
+            families.setdefault(key,[]).append(item)
+        candidates=[]
+        for key,family in families.items():
+            strict_levels=sorted(c["load"]["warm"] for c in family)
+            if (joint_levels.get(key,set())==set(levels) and
+                    len(strict_levels)>=spec.get("minimum_strict_warm_levels",len(levels))):
+                first=family[0]
+                rank=[min(c["rank"][i] for c in family) for i in range(3)]
+                candidates.append({**first,"rank":rank,"warm_confirmation":strict_levels})
+    candidates.sort(key=lambda c:(len(c.get("warm_confirmation",[])),c["rank"],-c["id"]),reverse=True)
     rules=root/"config/experiments/protocols/gorge_positive_selection.json"
     preregistered=directory/"registration/selection.json"
     if preregistered.is_file() and read(preregistered)!=read(rules):
@@ -208,11 +226,20 @@ def reopening_report(out, histories):
             pairs = read(out / path / "summary.json")["measured"]["early"]
             for pair in pairs:
                 past.add(read(Path(pair["baseline_folder"]) / "measurement.json")["physical_history"])
+            crossings=[r["passages_during_extra_opening"] for r in rows]
+            def both_directions(counts,channel):
+                return sum(counts.get(channel+"_"+direction,0) for direction in ("up","down"))
+            six=[both_directions(c["early"],"6") for c in crossings]
+            ramp_change=[both_directions(c["early"],"7")-both_directions(c["routine"],"7") for c in crossings]
+            if any(both_directions(c["routine"],"6") for c in crossings) or min(six)<=0:
+                raise ValueError("Early and routine stair passages disagree with the registered extra opening")
             orders[str(rep)] = dict(common=result["common"], useful=result["useful_common"],
                 pairs=len(rows), strict_exits=sum(r["completed_change"]>0 for r in rows),
                 reduced_cost=sum(r["cost_change"]<0 for r in rows),
                 recovered_space=sum(not r["baseline_spatial_pass"] and r["passes"] for r in rows),
                 extra_exits=[min(r["completed_change"] for r in rows),max(r["completed_change"] for r in rows)],
+                passages_on_early_stair=[min(six),max(six)],
+                ramp7_passage_change=[min(ramp_change),max(ramp_change)],
                 cost_change_person_s=[min(r["cost_change"] for r in rows),max(r["cost_change"] for r in rows)])
         if len(past)!=1 or prefixes & past:
             raise ValueError("Reopening histories or paired futures do not have distinct, fixed physical prefixes")

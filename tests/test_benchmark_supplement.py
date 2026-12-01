@@ -4,6 +4,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
+from crowd_control_agent.analysis.benchmark_supplement import coach_selection
 from crowd_control_agent.evaluation.inspection_oracle import inspect_case
 from crowd_control_agent.experiments.amended_benchmark import AmendedBenchmark
 from crowd_control_agent.experiments.bund_inspection_clock import build_models
@@ -166,3 +167,31 @@ def test_implicit_threads_can_reuse_their_own_native_receipt(tmp_path):
     assert run_native_job(tmp_path,job,[],None,"GORGE_JOB")["simulation_threads"]==16
     with pytest.raises(ValueError,match="Changed archived"):
         run_native_job(tmp_path,{"mode":"run","config":{"fps":1}},[],None,"GORGE_JOB")
+
+
+@pytest.mark.parametrize("last_passes",[True,False])
+def test_coach_family_qualifies_at_every_registered_warm_load(tmp_path,last_passes):
+    spec=dict(id="coaches",profiles=[{"post":96}],loads=[dict(viewers=44,warm=w,existing=[30,40]) for w in (23,30)],
+              development=[[11,21],[12,22]],qualification_warm_arrivals=[23,30],require_full_clearance=True)
+    store=tmp_path/spec["id"]
+    enrollment=store/"registration/design.json"
+    write(enrollment,{"spec":spec})
+    write(tmp_path/"config/experiments/protocols/gorge_positive_selection.json",{"score":"worst pair"})
+    for i in (1,2):
+        for h in (1,2):
+            folder=store/f"c{i:02}"/f"h{h:02}"
+            write(folder/"pair.json",dict(passes=True,useful=True,actual_closures=1,completed_change=0,
+                baseline={"seconds":24,"peak":20},controlled={"seconds":16,"peak":17}))
+            write(folder/"seal.json",dict(pair=sha(folder/"pair.json"),registration=sha(enrollment)))
+            for action in ("two_way","meter"):
+                final=99 if (i,h,action)==(2,2,"meter") and not last_passes else 100
+                write(folder/action/"result.json",dict(demand="roster",arrived=100,final=final))
+    args=SimpleNamespace(workspace=tmp_path,out=tmp_path,config=None,workers=None,
+                         policy=None,assessment=None,initializer=None,bank_dir=None)
+    ranking=coach_selection(args,spec)
+    assert ranking["pairs"]==4 and ranking["useful_pairs"]==(4 if last_passes else 3)
+    if last_passes:
+        assert ranking["selected"]["rank"]==[0,8,3]
+        assert ranking["selected"]["warm_confirmation"]==[23,30]
+    else:
+        assert ranking["selected"] is None

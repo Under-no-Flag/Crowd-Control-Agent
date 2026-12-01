@@ -4,7 +4,7 @@
   "bank": "config/experiments/protocols/trc_publication.json",
   "inspection": "config/experiments/presets/paper_b_trc_inspect20.json",
   "reopening": "config/experiments/presets/paper_b_bund_common4.json",
-  "gorge_screens": ["paper_b_gorge_arrival_pilot","paper_b_gorge_coaches","paper_b_gorge_staggered","paper_b_gorge_viewing_coaches"],
+  "gorge_screens": ["paper_b_gorge_arrival_pilot","paper_b_gorge_coaches","paper_b_gorge_staggered","paper_b_gorge_viewing_coaches","paper_b_gorge_departure_waves","paper_b_gorge_two_services"],
   "histories": {
     "development": {"station":16, "gorge":18, "bund_waterfront":12},
     "test": {"station":12, "gorge":12, "bund_waterfront":12}

@@ -1,0 +1,32 @@
+{
+  "benchmark":"gorge_timetables",
+  "id":"gorge_two_services16_1130",
+  "revision":"config/experiments/protocols/trc_confirmatory.json",
+  "development":[[37113801,47113800],[37113802,47113900]],
+  "profiles":[
+    {"post":144,"starts":[0,20,52,228,256,284],"duration":6},
+    {"post":192,"starts":[0,24,54,228,258,288],"duration":8},
+    {"post":144,"starts":[0,24,64,236,264,302],"duration":8},
+    {"post":192,"starts":[0,18,42,66,228,252,276,304],"duration":6},
+    {"post":144,"starts":[0,36,72,250,278,306],"duration":8}
+  ],
+  "loads":[
+    {"viewers":56,"warm":23,"existing":[20,74]},
+    {"viewers":56,"warm":27,"existing":[20,74]},
+    {"viewers":56,"warm":30,"existing":[20,74]},
+    {"viewers":48,"warm":23,"existing":[24,60]},
+    {"viewers":48,"warm":27,"existing":[24,60]},
+    {"viewers":48,"warm":30,"existing":[24,60]},
+    {"viewers":44,"warm":23,"existing":[30,46]},
+    {"viewers":44,"warm":27,"existing":[30,46]},
+    {"viewers":44,"warm":30,"existing":[30,46]}
+  ],
+  "new_dwell_s":[198,222],
+  "qualification_warm_arrivals":[23,27,30],
+  "minimum_strict_warm_levels":2,
+  "require_full_clearance":true,
+  "public_operating_condition":"接驳车分两轮送客，后一轮与首轮游客看完讲解后的返程重叠。入园团客预约约三分半钟观景，截点前游客继续原行程。",
+  "prior":{"new_dwell_s":[190,235]},
+  "spatial":{"density_people_per_cell":15,"reduction_s":5,"peak_reduction_people":2},
+  "selection":"Both development seeds must meet all original service and local density requirements and clear by 900 s for all three warm arrival counts. At least two of the three counts must also show actual closure and strict benefit in both seeds. Prefer more qualifying counts, then rank by the worst exit gain, high-load seconds and peak relief on those counts. Keep all independent cases."
+}

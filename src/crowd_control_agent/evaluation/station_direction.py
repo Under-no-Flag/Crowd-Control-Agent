@@ -1,8 +1,9 @@
 """Test the fixed east gate decision on the enrolled light station histories."""
+from crowd_control_agent.analysis.benchmark_supplement import pedestrian_prefix
 from crowd_control_agent.evaluation.benchmark import comparison
 from crowd_control_agent.orchestration.conditional_benchmark import prepare
 from crowd_control_agent.orchestration.native_capacity import THREADS, queued_worker
-from crowd_control_agent.provenance import exclusive, freeze, read, sha
+from crowd_control_agent.provenance import digest, exclusive, freeze, read, sha
 
 
 def diagnose(bank):
@@ -21,6 +22,8 @@ def diagnose(bank):
                 key=f"{split}/h{h:02}/r{rep}"
                 path=bank.store/"oracle"/split/"station"/f"h{h:02}"/f"r{rep}.json"
                 row=read(path)
+                if release["histories"][f"h{h:02}"][str(rep)]["certificate"]!=sha(path):
+                    raise ValueError("Fixed-east diagnosis encountered a changed history certificate")
                 fail=row["failures"]["open_east"]
                 item=dict(west_percent=side, common=row["common"], certificate=sha(path))
                 if fail:
@@ -32,11 +35,16 @@ def diagnose(bank):
                     extra=[]
                     with queued_worker(THREADS):
                         for i,state in enumerate(task["states"]):
-                            base,_=bank.branch(split,"station",h,state,"usual",rep)
+                            base,ref=bank.branch(split,"station",h,state,"usual",rep)
                             east,folder=bank.branch(split,"station",h,state,"open_east",rep)
+                            cut=bank.templates["station"]["cut"]
+                            past=pedestrian_prefix(ref,"station",cut)
+                            if (past!=pedestrian_prefix(folder,"station",cut) or base["demand"]!=east["demand"] or
+                                    digest(read(ref/"observations.json")["0"])!=row["clean_prefix"]):
+                                raise ValueError("Direction check changed the paired history or passenger demand")
                             pair=comparison("station",east,base)
                             ok=pair["passes"] and read(folder/"capacity.json")["passes"]
-                            extra.append(dict(world=i, passes=ok, baseline=base["database"],database=east["database"]))
+                            extra.append(dict(world=i, passes=ok, prefix=past, baseline=base["database"],database=east["database"]))
                             if not ok:
                                 break
                     item.update(east_passes_all=all(p["passes"] for p in extra),extra=extra)
