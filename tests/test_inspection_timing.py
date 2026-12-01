@@ -3,6 +3,7 @@ from itertools import product
 from crowd_control_agent.analysis.inspection_observations import attainable_supports, integer_bounds, packet
 from crowd_control_agent.evaluation.conditional_test import compatible
 from crowd_control_agent.evaluation.inspection_timing import score_packet
+from crowd_control_agent.orchestration.inspection_field import field_reading
 
 
 def test_joint_integer_supports_condition_on_previously_released_measurements():
@@ -39,3 +40,14 @@ def test_nontriggered_standby_and_service_failure_have_distinct_outcomes():
     assert exact["common"]==["meter"] and not exact["strict"] and not exact["realized_strict"]
     assert not noisy["common"] and not noisy["capacity_alert"] and not noisy["every_packet"]
     assert exact["any_packet"] and not exact["every_packet"]
+
+
+def test_field_query_withholds_the_future_packet_until_its_registered_clock():
+    prefix = [[27,30,"west_mouth",2]]
+    inspection = [[42,45,"plaza_gate",14]]
+    public = {"splits":{"test":{"gorge":[dict(history=1,cut_s=30,decision_s=45,
+              tracks={"0.15":dict(at_issue=prefix,at_inspection=inspection)})]}}}
+    request = dict(split="test",site="gorge",history=1)
+    assert field_reading(public,dict(request,as_of_s=44))["at_inspection"]==[]
+    actual = field_reading(public,dict(request,as_of_s=45))
+    assert actual["at_issue"]==prefix and actual["at_inspection"]==inspection and actual["ready"]

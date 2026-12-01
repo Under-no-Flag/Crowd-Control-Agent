@@ -355,6 +355,8 @@ def evaluate(args,store,spec,base,templates,draws,design):
                            selection=sha(store/"qualification/selection.json"),verification=read(store/"verification/receipt.json"),
                            original_17=dict(source=old["source"],counts=old["counts"],receipt=sha(store/"retrospective/cases.json")))
             if args.stage=="strata-report":
+                from crowd_control_agent.orchestration.inspection_field import publish
+                release["public_input"] = publish(root,store,spec,base,templates,draws,read(store/"qualification/selection.json"))
                 freeze(store/"publication/release.json",release)
                 write(root/spec["record"],release)
             return dict(clocks=release["clocks"],test={s:x["reversal_histories"] for s,x in test["sites"].items()},
