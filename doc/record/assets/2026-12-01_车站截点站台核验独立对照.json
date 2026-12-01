@@ -1,0 +1,487 @@
+{
+  "design": "9694adc81fdefe9ca2409d3787fc80eb1c2ea154f7155ce1309069d030157cba",
+  "scoring": "a506a7a2ae7cff6e697a53628be687ee1667eeaabff930aade979f038d3d015c",
+  "evidence": "5cff4db9dd7d3dab1cd36e896f1116d1762b8234e250cdb0ea812c9b38eed03b",
+  "counts": {
+    "development": {
+      "near_exit_majority/all/0": {
+        "histories": 2,
+        "halls": 2,
+        "any_packet": 2,
+        "every_packet": 2,
+        "recovered_some": 0,
+        "recovered_all": 0
+      },
+      "near_exit_majority/all/0.15": {
+        "histories": 2,
+        "halls": 2,
+        "any_packet": 2,
+        "every_packet": 2,
+        "recovered_some": 0,
+        "recovered_all": 0
+      },
+      "near_exit_majority/fixed_side/0": {
+        "histories": 2,
+        "halls": 0,
+        "any_packet": 2,
+        "every_packet": 2,
+        "recovered_some": 2,
+        "recovered_all": 2
+      },
+      "near_exit_majority/fixed_side/0.15": {
+        "histories": 2,
+        "halls": 0,
+        "any_packet": 2,
+        "every_packet": 2,
+        "recovered_some": 2,
+        "recovered_all": 2
+      },
+      "independent_direction/all/0": {
+        "histories": 2,
+        "halls": 1,
+        "any_packet": 2,
+        "every_packet": 1,
+        "recovered_some": 1,
+        "recovered_all": 0
+      },
+      "independent_direction/all/0.15": {
+        "histories": 2,
+        "halls": 1,
+        "any_packet": 2,
+        "every_packet": 1,
+        "recovered_some": 1,
+        "recovered_all": 0
+      },
+      "independent_direction/fixed_side/0": {
+        "histories": 2,
+        "halls": 0,
+        "any_packet": 0,
+        "every_packet": 0,
+        "recovered_some": 0,
+        "recovered_all": 0
+      },
+      "independent_direction/fixed_side/0.15": {
+        "histories": 2,
+        "halls": 0,
+        "any_packet": 0,
+        "every_packet": 0,
+        "recovered_some": 0,
+        "recovered_all": 0
+      }
+    },
+    "test": {
+      "near_exit_majority/all/0": {
+        "histories": 3,
+        "halls": 2,
+        "any_packet": 3,
+        "every_packet": 2,
+        "recovered_some": 1,
+        "recovered_all": 0
+      },
+      "near_exit_majority/all/0.15": {
+        "histories": 3,
+        "halls": 2,
+        "any_packet": 3,
+        "every_packet": 2,
+        "recovered_some": 1,
+        "recovered_all": 0
+      },
+      "near_exit_majority/fixed_side/0": {
+        "histories": 3,
+        "halls": 0,
+        "any_packet": 3,
+        "every_packet": 2,
+        "recovered_some": 3,
+        "recovered_all": 2
+      },
+      "near_exit_majority/fixed_side/0.15": {
+        "histories": 3,
+        "halls": 0,
+        "any_packet": 3,
+        "every_packet": 2,
+        "recovered_some": 3,
+        "recovered_all": 2
+      },
+      "independent_direction/all/0": {
+        "histories": 3,
+        "halls": 0,
+        "any_packet": 2,
+        "every_packet": 0,
+        "recovered_some": 2,
+        "recovered_all": 0
+      },
+      "independent_direction/all/0.15": {
+        "histories": 3,
+        "halls": 0,
+        "any_packet": 2,
+        "every_packet": 0,
+        "recovered_some": 2,
+        "recovered_all": 0
+      },
+      "independent_direction/fixed_side/0": {
+        "histories": 3,
+        "halls": 0,
+        "any_packet": 0,
+        "every_packet": 0,
+        "recovered_some": 0,
+        "recovered_all": 0
+      },
+      "independent_direction/fixed_side/0.15": {
+        "histories": 3,
+        "halls": 0,
+        "any_packet": 0,
+        "every_packet": 0,
+        "recovered_some": 0,
+        "recovered_all": 0
+      }
+    }
+  },
+  "development_example": {
+    "near_exit_majority/all/0": {
+      "halls_only": [
+        "field_dispatch",
+        "sustained_dispatch"
+      ],
+      "added_camera": [
+        {
+          "packets": [
+            [
+              8,
+              0
+            ]
+          ],
+          "compatible_world_orders": 4,
+          "common": [
+            "field_dispatch",
+            "open_west",
+            "sustained_dispatch"
+          ]
+        },
+        {
+          "packets": [
+            [
+              0,
+              8
+            ]
+          ],
+          "compatible_world_orders": 4,
+          "common": [
+            "field_dispatch",
+            "open_east",
+            "sustained_dispatch"
+          ]
+        }
+      ],
+      "any_packet": true,
+      "every_packet": true,
+      "recovered_some": false,
+      "recovered_all": false
+    },
+    "near_exit_majority/all/0.15": {
+      "halls_only": [
+        "field_dispatch",
+        "sustained_dispatch"
+      ],
+      "added_camera": [
+        {
+          "packets": [
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "compatible_world_orders": 4,
+          "common": [
+            "field_dispatch",
+            "open_west",
+            "sustained_dispatch"
+          ]
+        },
+        {
+          "packets": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "compatible_world_orders": 4,
+          "common": [
+            "field_dispatch",
+            "open_east",
+            "sustained_dispatch"
+          ]
+        }
+      ],
+      "any_packet": true,
+      "every_packet": true,
+      "recovered_some": false,
+      "recovered_all": false
+    },
+    "near_exit_majority/fixed_side/0": {
+      "halls_only": [],
+      "added_camera": [
+        {
+          "packets": [
+            [
+              8,
+              0
+            ]
+          ],
+          "compatible_world_orders": 4,
+          "common": [
+            "open_west"
+          ]
+        },
+        {
+          "packets": [
+            [
+              0,
+              8
+            ]
+          ],
+          "compatible_world_orders": 4,
+          "common": [
+            "open_east"
+          ]
+        }
+      ],
+      "any_packet": true,
+      "every_packet": true,
+      "recovered_some": true,
+      "recovered_all": true
+    },
+    "near_exit_majority/fixed_side/0.15": {
+      "halls_only": [],
+      "added_camera": [
+        {
+          "packets": [
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "compatible_world_orders": 4,
+          "common": [
+            "open_west"
+          ]
+        },
+        {
+          "packets": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "compatible_world_orders": 4,
+          "common": [
+            "open_east"
+          ]
+        }
+      ],
+      "any_packet": true,
+      "every_packet": true,
+      "recovered_some": true,
+      "recovered_all": true
+    },
+    "independent_direction/all/0": {
+      "halls_only": [
+        "field_dispatch",
+        "sustained_dispatch"
+      ],
+      "added_camera": [
+        {
+          "packets": [
+            [
+              8,
+              0
+            ]
+          ],
+          "compatible_world_orders": 8,
+          "common": [
+            "field_dispatch",
+            "sustained_dispatch"
+          ]
+        },
+        {
+          "packets": [
+            [
+              0,
+              8
+            ]
+          ],
+          "compatible_world_orders": 8,
+          "common": [
+            "field_dispatch",
+            "sustained_dispatch"
+          ]
+        }
+      ],
+      "any_packet": true,
+      "every_packet": true,
+      "recovered_some": false,
+      "recovered_all": false
+    },
+    "independent_direction/all/0.15": {
+      "halls_only": [
+        "field_dispatch",
+        "sustained_dispatch"
+      ],
+      "added_camera": [
+        {
+          "packets": [
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "compatible_world_orders": 8,
+          "common": [
+            "field_dispatch",
+            "sustained_dispatch"
+          ]
+        },
+        {
+          "packets": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "compatible_world_orders": 8,
+          "common": [
+            "field_dispatch",
+            "sustained_dispatch"
+          ]
+        }
+      ],
+      "any_packet": true,
+      "every_packet": true,
+      "recovered_some": false,
+      "recovered_all": false
+    },
+    "independent_direction/fixed_side/0": {
+      "halls_only": [],
+      "added_camera": [
+        {
+          "packets": [
+            [
+              8,
+              0
+            ]
+          ],
+          "compatible_world_orders": 8,
+          "common": []
+        },
+        {
+          "packets": [
+            [
+              0,
+              8
+            ]
+          ],
+          "compatible_world_orders": 8,
+          "common": []
+        }
+      ],
+      "any_packet": false,
+      "every_packet": false,
+      "recovered_some": false,
+      "recovered_all": false
+    },
+    "independent_direction/fixed_side/0.15": {
+      "halls_only": [],
+      "added_camera": [
+        {
+          "packets": [
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "compatible_world_orders": 8,
+          "common": []
+        },
+        {
+          "packets": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "compatible_world_orders": 8,
+          "common": []
+        }
+      ],
+      "any_packet": false,
+      "every_packet": false,
+      "recovered_some": false,
+      "recovered_all": false
+    }
+  },
+  "world_orders": 128,
+  "branches": 640
+}

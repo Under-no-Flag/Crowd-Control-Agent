@@ -29,4 +29,7 @@ config/experiments/heldout/bund_common_four.json text eol=lf
 config/experiments/protocols/gorge_positive_selection.json text eol=lf
 config/experiments/heldout/station_platform_inspection.json text eol=lf
 config/experiments/heldout/gorge_early_meter.json text eol=lf
-doc/record/assets/2026-12-01_*.json text eol=lf
+doc/record/assets/2026-12-01_车站截点站台核验独立对照*.json text eol=lf
+doc/record/assets/2026-12-01_景区提前触发限流独立对照*.json text eol=lf
+doc/record/assets/2026-12-01_三场景诊断样本与实际有效正例.json text eol=lf
+doc/record/assets/2026-12-01_*_development_playbacks.zip binary

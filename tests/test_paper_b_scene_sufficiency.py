@@ -1,4 +1,5 @@
 from pathlib import Path
+import sqlite3
 from types import SimpleNamespace
 
 import pytest
@@ -6,9 +7,10 @@ import pytest
 from crowd_control_agent.evaluation.gorge_metering import aggregate
 from crowd_control_agent.evaluation.platform_readings import information_value, near_majority, possible_packets
 from crowd_control_agent.evaluation.scene_sufficiency import rank_menu
+from crowd_control_agent.evaluation.supplement_archives import verified_branch
 from crowd_control_agent.experiments.gorge_early_meter import summary
 from crowd_control_agent.orchestration.dense_development import DenseDevelopment
-from crowd_control_agent.provenance import sha, write
+from crowd_control_agent.provenance import digest, sha, write
 
 
 def test_camera_only_resolves_exit_direction_under_registered_condition():
@@ -109,3 +111,27 @@ def test_dense_budgets_accept_only_enrolled_development_histories():
             bank.task(split, "station", history)
     with pytest.raises(ValueError, match="disjoint"):
         DenseDevelopment(source, {**config, "confirmation_replicates": [7, 15]}, diagnostic, release)
+
+
+def test_native_supplement_verification_checks_engine_receipt_and_sensor_product(tmp_path):
+    database = tmp_path/"station.mmdb"
+    with sqlite3.connect(database) as con:
+        con.execute("create table Frames (FrameNumber integer, FrameBlob blob)")
+        con.execute("insert into Frames values (0, ?)", (b"native positions",))
+    db_hash = sha(database)
+    packet = {"0": [[1, 1, "hall", 3]]}
+    write(tmp_path/"observations.json", packet)
+    write(tmp_path/"result.json", dict(database=db_hash, public=digest(packet)))
+    write(tmp_path/"run_job.json", {"config": {"fps": 1, "simulation_threads": 16}})
+    write(tmp_path/"run_receipt.json", dict(success=True, simulation_threads=16))
+    write(tmp_path/"sensors_native.json", [3])
+    write(tmp_path/"run_files.json", {"station.mmdb": db_hash, "run_receipt.json": sha(tmp_path/"run_receipt.json")})
+    write(tmp_path/"sensors_files.json", {"sensors_native.json": sha(tmp_path/"sensors_native.json")})
+    _, _, manifests = verified_branch(tmp_path, "station", db_hash, 1)
+    assert set(manifests) == {"run", "sensors"}
+    write(tmp_path/"run_job.json", {"config": {"fps": 1, "simulation_threads": 4}})
+    with pytest.raises(ValueError, match="thread receipt"):
+        verified_branch(tmp_path, "station", db_hash, 1)
+    write(tmp_path/"sensors_native.json", [4])
+    with pytest.raises(ValueError, match="sensors product"):
+        verified_branch(tmp_path, "station", db_hash, 1)

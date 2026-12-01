@@ -31,6 +31,14 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if args.stage=="bank" and preset.get("benchmark") in ("station_platform_inspection","gorge_early_meter"):
+            from .orchestration.supplement_playbacks import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
+        if args.stage=="verify" and preset.get("benchmark") in ("station_platform_inspection","gorge_early_meter"):
+            from .evaluation.supplement_archives import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
         if preset.get("benchmark") == "dense_development":
             from .orchestration.dense_development import command
             print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))

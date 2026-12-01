@@ -1,0 +1,380 @@
+{
+  "design": "4f0d274cdef4796fd809e62ed4612505f08681cc2cd20e7f52f5168f8207cfce",
+  "receipt": "96c07936cc4d6d5be3f4cecf6da2ea2b11fa37466f9c9abdad420675af426faf",
+  "release_code": "ef45baa1b203cdd7301ccc858390941c9836236078609d6fcabf5c964de19812",
+  "development": {
+    "histories": 3,
+    "stable": 2,
+    "all_clear_stable": 2,
+    "thresholds": {
+      "usual_meter": {
+        "world_orders": 12,
+        "triggered": 12,
+        "common_history_orders": 3,
+        "strict_world_orders": 4,
+        "fully_cleared_pairs": 12,
+        "stable_histories": 1,
+        "stable_all_clear_histories": 1,
+        "exits_change_people": [
+          0,
+          1
+        ],
+        "bridge_relief_s": [
+          -1,
+          9
+        ],
+        "entrance_peak_change_people": [
+          0,
+          19
+        ],
+        "entrance_occupancy_change_person_s": [
+          101,
+          1523
+        ],
+        "more_exits": 2,
+        "shorter_bridge_exposure": 2,
+        "lower_bridge_peak": 0,
+        "lower_service": 0,
+        "spatial_failures": 0,
+        "bridge_peak_reduction_people": [
+          0,
+          0
+        ]
+      },
+      "early_12": {
+        "world_orders": 12,
+        "triggered": 12,
+        "common_history_orders": 3,
+        "strict_world_orders": 6,
+        "fully_cleared_pairs": 12,
+        "stable_histories": 2,
+        "stable_all_clear_histories": 2,
+        "exits_change_people": [
+          0,
+          1
+        ],
+        "bridge_relief_s": [
+          2,
+          9
+        ],
+        "entrance_peak_change_people": [
+          16,
+          22
+        ],
+        "entrance_occupancy_change_person_s": [
+          1118,
+          1788
+        ],
+        "more_exits": 2,
+        "shorter_bridge_exposure": 4,
+        "lower_bridge_peak": 0,
+        "lower_service": 0,
+        "spatial_failures": 0,
+        "bridge_peak_reduction_people": [
+          0,
+          1
+        ]
+      },
+      "early_10": {
+        "world_orders": 12,
+        "triggered": 12,
+        "common_history_orders": 3,
+        "strict_world_orders": 6,
+        "fully_cleared_pairs": 12,
+        "stable_histories": 2,
+        "stable_all_clear_histories": 2,
+        "exits_change_people": [
+          0,
+          1
+        ],
+        "bridge_relief_s": [
+          2,
+          15
+        ],
+        "entrance_peak_change_people": [
+          16,
+          27
+        ],
+        "entrance_occupancy_change_person_s": [
+          1557,
+          2732
+        ],
+        "more_exits": 2,
+        "shorter_bridge_exposure": 6,
+        "lower_bridge_peak": 0,
+        "lower_service": 0,
+        "spatial_failures": 0,
+        "bridge_peak_reduction_people": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "test": {
+    "histories": 3,
+    "stable": 3,
+    "all_clear_stable": 3,
+    "thresholds": {
+      "usual_meter": {
+        "world_orders": 24,
+        "triggered": 24,
+        "common_history_orders": 6,
+        "strict_world_orders": 14,
+        "fully_cleared_pairs": 24,
+        "stable_histories": 3,
+        "stable_all_clear_histories": 3,
+        "exits_change_people": [
+          0,
+          0
+        ],
+        "bridge_relief_s": [
+          -4,
+          30
+        ],
+        "entrance_peak_change_people": [
+          0,
+          23
+        ],
+        "entrance_occupancy_change_person_s": [
+          0,
+          2392
+        ],
+        "more_exits": 0,
+        "shorter_bridge_exposure": 14,
+        "lower_bridge_peak": 0,
+        "lower_service": 0,
+        "spatial_failures": 0,
+        "bridge_peak_reduction_people": [
+          0,
+          0
+        ]
+      },
+      "early_12": {
+        "world_orders": 24,
+        "triggered": 24,
+        "common_history_orders": 6,
+        "strict_world_orders": 24,
+        "fully_cleared_pairs": 24,
+        "stable_histories": 3,
+        "stable_all_clear_histories": 3,
+        "exits_change_people": [
+          0,
+          0
+        ],
+        "bridge_relief_s": [
+          6,
+          30
+        ],
+        "entrance_peak_change_people": [
+          17,
+          24
+        ],
+        "entrance_occupancy_change_person_s": [
+          1327,
+          2563
+        ],
+        "more_exits": 0,
+        "shorter_bridge_exposure": 24,
+        "lower_bridge_peak": 0,
+        "lower_service": 0,
+        "spatial_failures": 0,
+        "bridge_peak_reduction_people": [
+          0,
+          1
+        ]
+      },
+      "early_10": {
+        "world_orders": 24,
+        "triggered": 24,
+        "common_history_orders": 5,
+        "strict_world_orders": 22,
+        "fully_cleared_pairs": 24,
+        "stable_histories": 2,
+        "stable_all_clear_histories": 2,
+        "exits_change_people": [
+          -1,
+          1
+        ],
+        "bridge_relief_s": [
+          6,
+          30
+        ],
+        "entrance_peak_change_people": [
+          19,
+          27
+        ],
+        "entrance_occupancy_change_person_s": [
+          1807,
+          2871
+        ],
+        "more_exits": 4,
+        "shorter_bridge_exposure": 22,
+        "lower_bridge_peak": 0,
+        "lower_service": 2,
+        "spatial_failures": 0,
+        "bridge_peak_reduction_people": [
+          -1,
+          1
+        ]
+      }
+    }
+  },
+  "development_example": {
+    "orders": {
+      "0": {
+        "usual_meter": {
+          "common": true,
+          "strict": 4,
+          "clear": 4,
+          "closures": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "extra_exits": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "bridge_relief_s": [
+            4,
+            4,
+            9,
+            9
+          ],
+          "plaza_peak": [
+            [
+              15,
+              34
+            ],
+            [
+              15,
+              34
+            ],
+            [
+              15,
+              32
+            ],
+            [
+              15,
+              32
+            ]
+          ],
+          "plaza_person_s_change": [
+            1520,
+            1523,
+            1391,
+            1400
+          ]
+        },
+        "early_12": {
+          "common": true,
+          "strict": 4,
+          "clear": 4,
+          "closures": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "extra_exits": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "bridge_relief_s": [
+            4,
+            4,
+            9,
+            9
+          ],
+          "plaza_peak": [
+            [
+              15,
+              34
+            ],
+            [
+              15,
+              34
+            ],
+            [
+              15,
+              37
+            ],
+            [
+              15,
+              37
+            ]
+          ],
+          "plaza_person_s_change": [
+            1520,
+            1523,
+            1671,
+            1669
+          ]
+        },
+        "early_10": {
+          "common": true,
+          "strict": 4,
+          "clear": 4,
+          "closures": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "extra_exits": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "bridge_relief_s": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "plaza_peak": [
+            [
+              15,
+              42
+            ],
+            [
+              15,
+              42
+            ],
+            [
+              15,
+              41
+            ],
+            [
+              15,
+              41
+            ]
+          ],
+          "plaza_person_s_change": [
+            2661,
+            2670,
+            2732,
+            2727
+          ]
+        }
+      }
+    },
+    "stable": [
+      "usual_meter",
+      "early_12",
+      "early_10"
+    ],
+    "stable_all_clear": [
+      "usual_meter",
+      "early_12",
+      "early_10"
+    ]
+  }
+}
