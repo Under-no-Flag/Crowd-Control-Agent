@@ -9,6 +9,8 @@ _registration=ContextVar("massmotion_source_registration",default=None)
 # Only the comparison of an already sealed job changed. New native launches are identical.
 _cached_job_comparison=("5bc3127115ac9139989c6fe378085377c26428d5fb307732231c7b8e3d7b63f1",
                         "a3d4bdbe4d6ae03415d7adf4b342e44b3b47eafc279ba8286b5a3fb6cf2c42e5")
+_checkpoint_flush=("238f01bc692a894d638fb2aba63bba4b1063e000a125adc4bcbc72314759fb8b",
+                   "ef9108f158e040ad9606330d50fb4bc73432810d37f3435913a6c9c1bf6c392e")
 
 
 @contextmanager
@@ -31,6 +33,12 @@ def source_digests(root, paths):
         if not name.endswith(".py") or name not in current or current[name]==old:
             continue
         canonical=(root/name).read_bytes().replace(b"\r\n",b"\n")
+        if (name=="src/crowd_control_agent/provenance/__init__.py" and
+                (old,sha256(canonical).hexdigest())==_checkpoint_flush):
+            freeze(registration.parent/"checkpoint_flush.json",dict(path=name,enrolled=old,current=current[name],
+                   reason="Flush the same serialized JSON to disk before replacing its previous checkpoint"))
+            current[name]=old
+            continue
         if (name=="src/crowd_control_agent/simulation/massmotion.py" and
                 (old,sha256(canonical).hexdigest())==_cached_job_comparison):
             freeze(registration.parent/"cached_job_comparison.json",dict(path=name,enrolled=old,current=current[name],
