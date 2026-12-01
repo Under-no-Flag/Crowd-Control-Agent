@@ -1,0 +1,43 @@
+{
+  "benchmark": "inspection_timing",
+  "id": "inspection_timing_20261201",
+  "base": "config/experiments/protocols/trc_sites.json",
+  "station_limits": "config/experiments/protocols/trc_development_strata.json",
+  "spatial_criteria": "config/experiments/protocols/trc_publication.json",
+  "reference": "config/experiments/heldout/inspection_timing.json",
+  "original_inspection": "trc_conditional_20261127_v2/inspection20_16_1130",
+  "original_release_sha256": "82940b3c825f128df649a0d44fa9d7236631e7f0f97a9cb821174b5256c4e932",
+  "delays_s": [0, 10, 15, 20],
+  "window_offsets_s": [-8, -6, -4, -2, 0],
+  "flow_window_s": 4,
+  "tracks": [0, 0.15],
+  "variants": ["issue", "original_single", "original_five", "upstream_single", "upstream_five"],
+  "threads": 16,
+  "development_orders": [0],
+  "selected_variant": "upstream_five",
+  "clock_selection": "On development, rank delays by histories with an incremental strict guarantee at the preset noisy packet versus issue-only at the same clock, then incremental joint passes, then strict guarantees, then joint passes, then shorter delay. At test assess cutoff, selected delay and the original 20 seconds.",
+  "strict": "One common alternative actually operates and achieves a strict service gain or registered spatial relief in every compatible world-order. Also report joint admissibility and the outcome on the realized order separately.",
+  "clock_camera": "Include only local counts with available_at <= issue + delay. Five upstream readings supplement one original reading. Directions use counts over the preceding four seconds. Apply the registered 15 percent bounds and integer rounding per channel per sample.",
+  "sites": {
+    "gorge": {
+      "development": [[40120201, 50120200], [40120202, 50120300]],
+      "level": 36, "overrides": {"warm_arrivals": 17},
+      "states": [{"arrival":"convoy","existing_residual_s":[50,90],"new_dwell_s":[50,90],"post_arrivals":96},{"arrival":"convoy","existing_residual_s":[50,90],"new_dwell_s":[50,90],"post_arrivals":288}],
+      "upstream": ["plaza_gate"]
+    },
+    "station": {
+      "development": [[40120101, 50120100], [40120102, 50120400]],
+      "level": 2, "overrides": {},
+      "states": [{"platform_stock":0,"west_percent":18,"pulse_duration_s":7},{"platform_stock":0,"west_percent":82,"pulse_duration_s":7}],
+      "upstream": ["west_stair", "east_stair", "west_stair_entries", "east_stair_entries"]
+    },
+    "bund_waterfront": {
+      "development": [[40120301, 50120500]],
+      "level": 0.525, "overrides": {},
+      "states": [{"lower_share":0.28,"dwell_max_s":48,"future_arrival_multiplier":1},{"lower_share":0.28,"dwell_max_s":100,"future_arrival_multiplier":1}],
+      "upstream": ["view_outward", "six_receiving"],
+      "camera": {"view_portal":"BC_P_238", "inner_radius_m":8, "visible_radius_m":12, "receiving_portal":"BC_Channel06High", "receiving_radius_m":12}
+    }
+  },
+  "record": "doc/record/assets/2026-12-01_三场景核验时机与上游断面独立结果.json"
+}

@@ -1,0 +1,6 @@
+{
+  "design": "inspection_timing_20261201",
+  "histories_per_site": 2,
+  "orders": [0, 1],
+  "assignment": "Independent history and future seeds committed at registration. Alternate the two reference conditions across the two histories after a private random permutation. Observed counts are generated under usual operation, order zero. Keep every enrolled history. Report the cutoff reversal subset separately."
+}

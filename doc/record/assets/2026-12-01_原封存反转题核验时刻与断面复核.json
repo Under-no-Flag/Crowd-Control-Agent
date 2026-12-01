@@ -1,0 +1,335 @@
+{
+  "scope": "Retrospective diagnosis of the prespecified usual reading on the original 17 histories; no new simulations.",
+  "archive": {
+    "path": "trc_conditional_20261127_v2/inspection20_16_1130",
+    "final_sha256": "82940b3c825f128df649a0d44fa9d7236631e7f0f97a9cb821174b5256c4e932",
+    "native_prefix_audit_sha256": "e3a8a6c187e683de198202926233b2048cf7721a550b96eec43e760683da7542",
+    "original_world_order_receipts": "trc_conditional_20261127_v2/oracle/test/{site}/hNN/r{order}.json",
+    "native_frame_files_verified": 74,
+    "paired_delayed_actions": 94,
+    "matched_prior_native_replays": 28
+  },
+  "original_protocol_by_site": {
+    "station": {
+      "histories": 4,
+      "solved_exact": 0,
+      "solved_15pct": 0,
+      "realized_no_passing_action": 3,
+      "realized_some_passing_action": 1,
+      "all_alternatives_fail_spatial": 3,
+      "some_spatial_pass_but_no_joint_pass": 0
+    },
+    "gorge": {
+      "histories": 6,
+      "solved_exact": 1,
+      "solved_15pct": 0,
+      "realized_no_passing_action": 3,
+      "realized_some_passing_action": 3,
+      "all_alternatives_fail_spatial": 1,
+      "some_spatial_pass_but_no_joint_pass": 2
+    },
+    "bund_waterfront": {
+      "histories": 7,
+      "solved_exact": 0,
+      "solved_15pct": 0,
+      "realized_no_passing_action": 4,
+      "realized_some_passing_action": 3,
+      "all_alternatives_fail_spatial": 0,
+      "some_spatial_pass_but_no_joint_pass": 4
+    }
+  },
+  "cutoff_receipts_for_delayed_reference_failures": {
+    "realized_order": 0,
+    "all_actions_failed": 3,
+    "some_actions_checked_all_failed": 1,
+    "no_alternatives_checked": 6,
+    "any_known_passing_action": 0
+  },
+  "existing_channels_last_five_samples": {
+    "sample_offsets_from_latest_s": [
+      -8,
+      -6,
+      -4,
+      -2,
+      0
+    ],
+    "world_order_rule": "All compatible states and future orders; only exhaustive positive evidence can confirm an action. One failure per action certifies a negative.",
+    "status_by_relative_error": {
+      "0": {
+        "solved": 1,
+        "all_actions_refuted": 15,
+        "undetermined": 1
+      },
+      "0.15": {
+        "solved": 0,
+        "all_actions_refuted": 16,
+        "undetermined": 1
+      }
+    },
+    "undetermined_case": "bund_waterfront/h05"
+  },
+  "examples": {
+    "station_h12_fixed_west_witness": {
+      "observed_at_s": 48,
+      "available_at_s": 50,
+      "counts": {
+        "west": [
+          0,
+          0
+        ],
+        "east": [
+          6,
+          6
+        ],
+        "west_stair": [
+          5,
+          4
+        ],
+        "east_stair": [
+          2,
+          3
+        ]
+      },
+      "first_different_observation_s": {
+        "west": 61,
+        "east": 66,
+        "west_stair": 41,
+        "east_stair": 45
+      },
+      "action": "open_west",
+      "reference": {
+        "passes": true,
+        "spatial_pass": true,
+        "approach_person_s_change": -1682,
+        "completed_change": 46
+      },
+      "witness": {
+        "passes": false,
+        "spatial_pass": true,
+        "approach_person_s_change": -215,
+        "completed_change": 9
+      },
+      "differences_in_registered_parameters": {
+        "west_percent": [
+          85,
+          15
+        ]
+      },
+      "approach_costs_reference_then_witness": [
+        {
+          "usual_approach_person_s": 5815,
+          "open_west_approach_person_s": 4133
+        },
+        {
+          "usual_approach_person_s": 5940,
+          "open_west_approach_person_s": 5725
+        }
+      ]
+    },
+    "gorge_h08_entrance_witness": {
+      "observed_at_s": 47,
+      "available_at_s": 50,
+      "counts": {
+        "west_mouth": [
+          2,
+          2
+        ],
+        "east_mouth": [
+          4,
+          4
+        ],
+        "plaza_gate": [
+          6,
+          22
+        ]
+      },
+      "first_different_observation_s": {
+        "west_mouth": 48,
+        "east_mouth": 84,
+        "plaza_gate": 35
+      },
+      "action": "meter",
+      "reference": {
+        "passes": true,
+        "spatial_pass": true,
+        "completed_change": 2,
+        "max_streak_s": 0
+      },
+      "witness": {
+        "passes": false,
+        "spatial_pass": false,
+        "completed_change": 4,
+        "max_streak_s": 168
+      },
+      "differences_in_registered_parameters": {
+        "post_arrivals": [
+          96,
+          288
+        ]
+      },
+      "earlier_plaza_counts": {
+        "observed_s": 42,
+        "available_s": 45,
+        "values": [
+          5,
+          14
+        ]
+      }
+    },
+    "bund_h11_split_witness": {
+      "observed_at_s": 138,
+      "available_at_s": 140,
+      "counts": {
+        "lower_landing": [
+          13,
+          13
+        ],
+        "upper_landing": [
+          10,
+          10
+        ]
+      },
+      "first_different_observation_s": {
+        "lower_landing": 186,
+        "upper_landing": 238
+      },
+      "action": "split",
+      "reference": {
+        "passes": true,
+        "spatial_pass": true,
+        "service_cost_change_person_s": {
+          "30": -7382,
+          "60": -7382,
+          "120": -7382
+        },
+        "completed_change": 20
+      },
+      "witness": {
+        "passes": false,
+        "spatial_pass": true,
+        "service_cost_change_person_s": {
+          "30": -4360,
+          "60": -4360,
+          "120": -4360
+        },
+        "completed_change": -3
+      },
+      "differences_in_registered_parameters": {
+        "dwell_max_s": [
+          48,
+          100
+        ]
+      }
+    },
+    "gorge_h09_15pct_same_deployment": {
+      "mouths_single": {
+        "compatible_world_orders": 16,
+        "gate_rule_refuted": true,
+        "gate_rule_certified": false,
+        "noise_witness": {
+          "observed_at_s": 47,
+          "available_at_s": 50,
+          "counts": {
+            "west_mouth": [
+              3,
+              4
+            ],
+            "east_mouth": [
+              2,
+              2
+            ]
+          },
+          "first_different_observation_s": {
+            "west_mouth": 46,
+            "east_mouth": 54
+          }
+        },
+        "paired_outcomes": {
+          "action": "meter",
+          "reference": {
+            "passes": true,
+            "spatial_pass": true,
+            "completed_change": 0,
+            "max_streak_s": 0
+          },
+          "witness": {
+            "passes": false,
+            "spatial_pass": true,
+            "completed_change": -3,
+            "max_streak_s": 0
+          },
+          "differences_in_registered_parameters": {
+            "existing_residual_s": [
+              [
+                22,
+                34
+              ],
+              [
+                26,
+                40
+              ]
+            ]
+          }
+        }
+      },
+      "mouths_plus_plaza_single": {
+        "compatible_world_orders": 8,
+        "gate_rule_refuted": true,
+        "gate_rule_certified": false,
+        "plaza_observed_at_s": [
+          47
+        ],
+        "plaza_available_at_s": [
+          50
+        ],
+        "plaza_readings": [
+          6
+        ]
+      },
+      "mouths_plus_plaza_five": {
+        "compatible_world_orders": 4,
+        "gate_rule_refuted": false,
+        "gate_rule_certified": true,
+        "plaza_observed_at_s": [
+          39,
+          41,
+          43,
+          45,
+          47
+        ],
+        "plaza_available_at_s": [
+          42,
+          44,
+          46,
+          48,
+          50
+        ],
+        "plaza_readings": [
+          5,
+          5,
+          3,
+          4,
+          6
+        ],
+        "actual_closure_events_distribution": {
+          "0": 4
+        },
+        "completed_change_distribution": {
+          "0": 4
+        },
+        "compatible_orders": {
+          "0": 4
+        }
+      }
+    },
+    "gorge_h09_original_exact": {
+      "compatible_world_orders": 12,
+      "passed": 12,
+      "activated": 3,
+      "strict_exit_gains": [
+        1,
+        5
+      ]
+    }
+  }
+}

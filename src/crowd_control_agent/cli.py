@@ -31,6 +31,10 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "inspection_timing":
+            from .experiments.inspection_timing import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
         if args.stage=="bank" and preset.get("benchmark") in ("station_platform_inspection","gorge_early_meter"):
             from .orchestration.supplement_playbacks import command
             print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
