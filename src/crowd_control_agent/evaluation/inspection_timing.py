@@ -1,16 +1,18 @@
 """Score the timing and camera interventions separately on the same recorded pedestrians."""
 from collections import Counter
 from functools import lru_cache
+from itertools import product
 from pathlib import Path
 import csv
 
+from crowd_control_agent.analysis.benchmark_supplement import pedestrian_prefix
 from crowd_control_agent.analysis.inspection_observations import attainable_supports, packet, series
 from crowd_control_agent.evaluation.benchmark import comparison
 from crowd_control_agent.evaluation.conditional_operations import gorge_gate
 from crowd_control_agent.evaluation.conditional_test import compatible
 from crowd_control_agent.experiments.gorge_arrivals import useful_pair
 from crowd_control_agent.experiments.inspection_timing import branch_folder, verify_branch
-from crowd_control_agent.provenance import exclusive, freeze, read, sha, write
+from crowd_control_agent.provenance import digest, exclusive, freeze, read, sha, write
 
 
 def rule_hashes(root):
@@ -92,7 +94,8 @@ def consequence(site, action, base, ordinary, row, folder, criteria, start):
                        six=row["stair6"],seven=row["ramp7"],deployed_at_s=start,
                        first_restriction_s=min(restricted),ramp_restricted_s=len(restricted))
     return dict(passes=passed,spatial=physical,active=active,strict=bool(passed and active and gain),
-                harmful=harmful,completed_change=pair["completed_change"],**details)
+                harmful=harmful,completed_change=pair["completed_change"],
+                default_database=base["database"],action_database=row["database"],**details)
 
 
 def common_actions(indices, cells, actions, field):
@@ -325,23 +328,38 @@ def evaluate(args,store,spec,base,templates,draws,design):
         clocks = selected_clocks(root,store,spec,design)
         checked = 0
         counts = {}
+        native_index = {}
         for split in ("development","test"):
             acquired = read(store/split/"acquired.json")
             counts[split] = Counter()
-            for loc in (store/"native"/split).rglob("seal.json"):
-                verify_branch(loc.parent,design,full=True)
-                log, = loc.parent.glob("*RunLog.txt")
-                if "maximum of 16 thread" not in log.read_text(errors="replace"):
-                    raise ValueError(f"Missing native engine thread attestation at {loc.parent}")
-                checked += 1
-                counts[split][loc.relative_to(store/"native"/split).parts[0]] += 1
+            for site,rows in draws[split].items():
+                controls = base["sites"][site]["controls"]
+                dbname = "waterfront" if site=="bund_waterfront" else site
+                groups = product(range(1,len(rows)+1), acquired["orders"],
+                                 range(len(spec["sites"][site]["states"])), acquired["clocks"][site])
+                for h,r,w,delay in groups:
+                    ordinary = branch_folder(store,split,site,h,r,w,0,controls[0])
+                    stop = templates[site]["cut"]+delay
+                    expected = pedestrian_prefix(ordinary,dbname,stop)
+                    for action in controls if delay==0 else controls[1:]:
+                        loc = branch_folder(store,split,site,h,r,w,delay,action)
+                        verify_branch(loc,design,full=True)
+                        log, = loc.glob("*RunLog.txt")
+                        if "maximum of 16 thread" not in log.read_text(errors="replace"):
+                            raise ValueError(f"Missing native engine thread attestation at {loc}")
+                        if read(loc/"seal.json")["prefix"]!=expected or pedestrian_prefix(loc,dbname,stop)!=expected:
+                            raise ValueError(f"Different ordinary and controlled native frames before deployment at {loc}")
+                        native_index[loc.relative_to(store).as_posix()] = sha(loc/"seal.json")
+                        checked += 1
+                        counts[split][site] += 1
             if acquired["registration"]!=design or split=="test" and acquired["clocks"]!=clocks:
                 raise ValueError("Inconsistent acquisition seal")
         receipt = dict(registration=design,selection=sha(store/"qualification/selection.json"),native_branches=checked,
-                       branches_by_split_site=counts,log_thread_limit=16)
+                       branches_by_split_site=counts,log_thread_limit=16,branch_index_digest=digest(native_index))
         if checked != sum(read(store/s/"acquired.json")["branches"] for s in ("development","test")):
             raise ValueError("Native branch count differs from completed acquisition")
         with exclusive(store/"verification"):
+            freeze(store/"verification/native_index.json",native_index)
             freeze(store/"verification/receipt.json",receipt)
         return receipt
     if args.stage in ("report","strata-report"):
