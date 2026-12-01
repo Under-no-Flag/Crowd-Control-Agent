@@ -19,6 +19,20 @@ from crowd_control_agent.simulation.massmotion import run_native_job
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_failed_disk_flush_preserves_previous_checkpoint(tmp_path, monkeypatch):
+    target = tmp_path / "checkpoint.json"
+    write(target, {"measured": 1})
+
+    def fail_flush(fd):
+        raise OSError("disk flush failed")
+
+    monkeypatch.setattr("crowd_control_agent.provenance.os.fsync", fail_flush)
+    with pytest.raises(OSError, match="disk flush failed"):
+        write(target, {"measured": 2})
+    assert read(target) == {"measured": 1}
+    assert list(tmp_path.iterdir()) == [target]
+
+
 def test_light_envelopes_keep_all_worlds_and_existing_history_assignments(tmp_path):
     bank = AmendedBenchmark(ROOT, tmp_path, read(ROOT / "config/experiments/protocols/trc_balanced.json"))
     bank.parent.assignment = {site: [dict(source=h, seed=1000+h, order=10000+100*h) for h in range(1, 13)]

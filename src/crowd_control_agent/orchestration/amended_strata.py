@@ -1,6 +1,5 @@
 """Carry signed unaffected classifications forward and acquire changed physical cases."""
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from crowd_control_agent.evaluation.bund_dwell_support import partition, read_cutoff
@@ -240,8 +239,9 @@ def command(bank,args,opts):
     def run_history(job):
         for r in ([opts["replicate"]] if "replicate" in opts else orders):
             finish(bank,split,*job,r)
-    with exclusive(bank.store/("classify_"+split)),ThreadPoolExecutor(args.workers or 1) as pool:
-        list(pool.map(run_history,sorted(jobs,key=priority)))
+    with exclusive(bank.store/("classify_"+split)):
+        for job in sorted(jobs,key=priority):
+            run_history(job)
     result=summary(bank,split)
     if all(s["complete"]==s["registered"] for s in result.values()):
         freeze(bank.store/"release"/(split+".json"),result)

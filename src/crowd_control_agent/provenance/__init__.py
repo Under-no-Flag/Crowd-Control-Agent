@@ -28,6 +28,8 @@ def write(path, data):
         temporary = Path(stream.name)
         try:
             stream.write(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False).encode("utf8"))
+            stream.flush()
+            os.fsync(stream.fileno())
         except BaseException:
             stream.close()
             temporary.unlink(missing_ok=True)
