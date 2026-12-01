@@ -1,7 +1,10 @@
 from itertools import product
 
+import pytest
+
 from crowd_control_agent.analysis.inspection_observations import attainable_supports, integer_bounds, packet
 from crowd_control_agent.evaluation.conditional_test import compatible
+from crowd_control_agent.evaluation.inspection_native_verification import engine_log
 from crowd_control_agent.evaluation.inspection_timing import fixed_side_menu, score_packet
 from crowd_control_agent.orchestration.inspection_field import field_reading
 
@@ -30,6 +33,25 @@ def test_window_uses_available_local_readings_and_same_noise_on_shared_timestamp
     assert richer[:1]==single
     assert [v[:2] for v in richer[1:]]==[[34,37],[36,39],[38,41],[40,43],[42,45]]
     assert richer[-1:]==packet(*args,"upstream_single",0.15)[-1:]
+
+
+@pytest.mark.parametrize(("site", "name"), [
+    ("gorge", "GorgeRunLog.txt"), ("station", "StationRunLog.txt"), ("bund_waterfront", "WaterfrontVisitsLog.txt")
+])
+def test_original_project_log_attests_final_engine_setting_and_database_completion(tmp_path, site, name):
+    log = tmp_path / name
+    initial = "[VERBOSE] Threading initialized using unlimited threads (likely 20).\n"
+    selected = "[VERBOSE] Threading initialized with a maximum of 16 thread.\n"
+    started = "[INFO] Simulation started (00:00:00 -> 00:10:01).\n"
+    recorded = "[INFO] Simulation data successfully recorded.\n"
+    log.write_text(initial + selected + started + recorded)
+    assert engine_log(tmp_path, site) == log
+    log.write_text(selected + initial + started + recorded)
+    with pytest.raises(ValueError, match="thread setting"):
+        engine_log(tmp_path, site)
+    log.write_text(initial + selected + started)
+    with pytest.raises(ValueError, match="database completion"):
+        engine_log(tmp_path, site)
 
 
 def test_nontriggered_standby_and_service_failure_have_distinct_outcomes():

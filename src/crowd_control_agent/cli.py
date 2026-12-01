@@ -34,6 +34,8 @@ def main(argv=None):
         if preset.get("benchmark") == "inspection_timing":
             if args.stage=="inspect":
                 from .orchestration.inspection_field import command
+            elif args.stage=="verify":
+                from .evaluation.inspection_native_verification import command
             else:
                 from .experiments.inspection_timing import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
