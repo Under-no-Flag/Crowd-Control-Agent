@@ -2,7 +2,7 @@ from itertools import product
 
 from crowd_control_agent.analysis.inspection_observations import attainable_supports, integer_bounds, packet
 from crowd_control_agent.evaluation.conditional_test import compatible
-from crowd_control_agent.evaluation.inspection_timing import score_packet
+from crowd_control_agent.evaluation.inspection_timing import fixed_side_menu, score_packet
 from crowd_control_agent.orchestration.inspection_field import field_reading
 
 
@@ -51,3 +51,17 @@ def test_field_query_withholds_the_future_packet_until_its_registered_clock():
     assert field_reading(public,dict(request,as_of_s=44))["at_inspection"]==[]
     actual = field_reading(public,dict(request,as_of_s=45))
     assert actual["at_issue"]==prefix and actual["at_inspection"]==inspection and actual["ready"]
+
+
+def test_fixed_gate_secondary_uses_the_same_attainable_packets_and_menu():
+    def counts(east,west):
+        return {"open_east":{"passes":east},"open_west":{"passes":west},"dispatch":{"passes":True}}
+    cells = [dict(order=0,arms=counts(True,False)),dict(order=0,arms=counts(False,True))]
+    ordinary = dict(common=["dispatch"],strict=[],common_sets_over_attainable_packets=[["dispatch"]])
+    new = dict(common=["open_west","dispatch"],strict=["open_west"],
+               common_sets_over_attainable_packets=[["open_east","dispatch"],["open_west","dispatch"]])
+    hist = {"clocks":{"0":{"cells":cells,"tracks":{"0.15":{"original_single":ordinary,"upstream_five":new}}}}}
+    result = fixed_side_menu([hist])
+    assert result["reversal_histories"]==1
+    a = result["clocks"]["0"]["0.15"]["upstream_five"]
+    assert a["every_packet"]==a["strict"]==a["gained_over_original"]==1

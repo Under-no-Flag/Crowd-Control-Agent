@@ -112,12 +112,13 @@ def score_packet(clean, actual, released, realized, cells, actions, err):
     choice = next(iter(strict or alternatives),None)
     truth = cells[realized]
     alert = all(cells[i]["all_overloaded"] for i in mask)
-    all_possible = [bool(common_actions(group,cells,actions,"passes")) for group in groups]
+    possible_sets = sorted({tuple(common_actions(group,cells,actions,"passes")) for group in groups})
     return dict(compatible=len(mask),common=alternatives,strict=strict,action=choice,
                 realized_strict=bool(choice and truth["arms"][choice]["strict"]),
                 realized_harm=bool(choice and truth["arms"][choice]["harmful"]),
                 capacity_alert=alert,realized_all_overloaded=truth["all_overloaded"],
-                any_packet=any(all_possible),every_packet=all(all_possible),support_patterns=len(groups))
+                any_packet=any(possible_sets),every_packet=all(possible_sets),support_patterns=len(groups),
+                common_sets_over_attainable_packets=possible_sets)
 
 
 def history(root, store, spec, base, template, split, site, h, draw, reps, clocks, design):
@@ -275,6 +276,34 @@ def paired_effects(cases):
     return effects
 
 
+def fixed_side_menu(cases):
+    """Secondary station contrast under a fixed-side operating rule at the primary clocks."""
+    sides = {"open_east","open_west"}
+    tables = {}
+    reversals = 0
+    for h in cases:
+        cutoff = h["clocks"]["0"]["cells"]
+        per_order = [[c for c in cutoff if c["order"]==r] for r in {c["order"] for c in cutoff}]
+        reversal = any(not any(all(c["arms"][a]["passes"] for c in group) for a in sides)
+                       and any(c["arms"][a]["passes"] for c in group for a in sides) for group in per_order)
+        reversals += reversal
+        for delay,row in h["clocks"].items():
+            for track,variants in row["tracks"].items():
+                table = tables.setdefault(delay,{}).setdefault(track,{})
+                for name,v in variants.items():
+                    counts = table.setdefault(name,Counter())
+                    solved = bool(sides.intersection(v["common"]))
+                    patterns = [bool(sides.intersection(p)) for p in v["common_sets_over_attainable_packets"]]
+                    counts["histories"] += 1
+                    counts["common"] += solved
+                    counts["strict"] += bool(sides.intersection(v["strict"]))
+                    counts["solved_reversals"] += reversal and solved
+                    counts["any_packet"] += any(patterns)
+                    counts["every_packet"] += all(patterns)
+                    counts["gained_over_original"] += solved and not sides.intersection(variants["original_single"]["common"])
+    return dict(controls=sorted(sides),reversal_histories=reversals,clocks=tables)
+
+
 def score_split(root,store,spec,base,templates,split,draws,design):
     completion = read(store/split/"acquired.json")
     if completion["registration"] != design:
@@ -287,6 +316,8 @@ def score_split(root,store,spec,base,templates,split,draws,design):
         results[site] = dict(histories=len(cases),reversal_histories=len(rev),all=summarize(cases),
                              reversals=summarize(rev),timing=timing_changes(cases),fixed_control=fixed_control(cases),
                              paired_effects=paired_effects(cases))
+        if site=="station":
+            results[site]["fixed_side_menu"] = fixed_side_menu(cases)
         freeze(store/split/(site+"_cases.json"),cases)
     payload = dict(design=design,rules=rule_hashes(root),native=completion,sites=results)
     freeze(store/split/"score.json",payload)
