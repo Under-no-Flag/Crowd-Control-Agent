@@ -1,0 +1,2011 @@
+{
+  "registration": "093365425249af1099e16eac64a313eeeef1ed7290e32c907e91d01ce5cd1b4d",
+  "stability": {
+    "station": {
+      "histories": 12,
+      "agree": 12,
+      "transitions": {
+        "all_controls_overloaded -> all_controls_overloaded": 4,
+        "common_admissible_alternative -> common_admissible_alternative": 4,
+        "no_common_alternative_with_reversal -> no_common_alternative_with_reversal": 4
+      }
+    },
+    "gorge": {
+      "histories": 15,
+      "agree": 14,
+      "transitions": {
+        "all_controls_overloaded -> all_controls_overloaded": 4,
+        "common_admissible_alternative -> common_admissible_alternative": 5,
+        "common_admissible_alternative -> no_common_alternative_with_reversal": 1,
+        "no_common_alternative_with_reversal -> no_common_alternative_with_reversal": 5
+      }
+    },
+    "bund_waterfront": {
+      "histories": 12,
+      "agree": 12,
+      "transitions": {
+        "all_controls_overloaded -> all_controls_overloaded": 4,
+        "no_common_alternative_with_reversal -> no_common_alternative_with_reversal": 8
+      }
+    }
+  },
+  "dense_development": {
+    "station": {
+      "h06": {
+        "worlds": 48,
+        "controls": 5,
+        "acquired": 92,
+        "full_cells": 240,
+        "certificate": "4757d59f8782b646c31d1b5359b903658a8896117dccf588081ab2b4c00d3660",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 2,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "open_west": {
+            "paired_worlds": 19,
+            "paired_width": 2057,
+            "unpaired_width": 6432,
+            "width_ratio": 0.3198072139303483
+          },
+          "open_east": {
+            "paired_worlds": 18,
+            "paired_width": 2026,
+            "unpaired_width": 8065,
+            "width_ratio": 0.25120892746435214
+          },
+          "field_dispatch": {
+            "paired_worlds": 18,
+            "paired_width": 925,
+            "unpaired_width": 7660,
+            "width_ratio": 0.12075718015665797
+          },
+          "sustained_dispatch": {
+            "paired_worlds": 18,
+            "paired_width": 768,
+            "unpaired_width": 7468,
+            "width_ratio": 0.10283877878950187
+          }
+        },
+        "stopped_fraction": 0.6166666666666667,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 12,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 18,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 24,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 36,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h07": {
+        "worlds": 48,
+        "controls": 5,
+        "acquired": 62,
+        "full_cells": 240,
+        "certificate": "447b1b3929da6da9930ece0e895578ad6aa4e9972aa857cd2a167cc463f5b1e9",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 2,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "open_west": {
+            "paired_worlds": 13,
+            "paired_width": 1668,
+            "unpaired_width": 6512,
+            "width_ratio": 0.25614250614250617
+          },
+          "open_east": {
+            "paired_worlds": 12,
+            "paired_width": 1712,
+            "unpaired_width": 7182,
+            "width_ratio": 0.23837371205792257
+          },
+          "field_dispatch": {
+            "paired_worlds": 12,
+            "paired_width": 1841,
+            "unpaired_width": 7227,
+            "width_ratio": 0.2547391725473917
+          },
+          "sustained_dispatch": {
+            "paired_worlds": 12,
+            "paired_width": 1841,
+            "unpaired_width": 7227,
+            "width_ratio": 0.2547391725473917
+          }
+        },
+        "stopped_fraction": 0.7416666666666667,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 12,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 18,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 24,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 36,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h09": {
+        "worlds": 48,
+        "controls": 5,
+        "acquired": 9,
+        "full_cells": 240,
+        "certificate": "21b4e2ecd325bd610b14c3d78f706516e80e7f6a8daff55b7f1450d36ddd0043",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 5,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "open_west": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "open_east": {
+            "paired_worlds": 2,
+            "paired_width": 1760,
+            "unpaired_width": 5196,
+            "width_ratio": 0.33872209391839875
+          },
+          "field_dispatch": {
+            "paired_worlds": 2,
+            "paired_width": 318,
+            "unpaired_width": 3118,
+            "width_ratio": 0.10198845413726748
+          },
+          "sustained_dispatch": {
+            "paired_worlds": 2,
+            "paired_width": 318,
+            "unpaired_width": 3118,
+            "width_ratio": 0.10198845413726748
+          }
+        },
+        "stopped_fraction": 0.9625,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 9,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 9,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 9,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 9,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h10": {
+        "worlds": 48,
+        "controls": 5,
+        "acquired": 8,
+        "full_cells": 240,
+        "certificate": "38a779eeffb0d65e692d9235b62698cf2708d90295da024a89efa983f0ad0983",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 3,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "open_west": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "open_east": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "field_dispatch": {
+            "paired_worlds": 2,
+            "paired_width": 278,
+            "unpaired_width": 4110,
+            "width_ratio": 0.06763990267639902
+          },
+          "sustained_dispatch": {
+            "paired_worlds": 2,
+            "paired_width": 278,
+            "unpaired_width": 4110,
+            "width_ratio": 0.06763990267639902
+          }
+        },
+        "stopped_fraction": 0.9666666666666667,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 8,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 8,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 8,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 8,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h15": {
+        "worlds": 48,
+        "controls": 5,
+        "acquired": 32,
+        "full_cells": 240,
+        "certificate": "a2b9fb8f16cec19b9f39314bf45080bdfc952cdb9cab4377ec6be944c3976cbe",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 2,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "open_west": {
+            "paired_worlds": 7,
+            "paired_width": 1806,
+            "unpaired_width": 5583,
+            "width_ratio": 0.323481998925309
+          },
+          "open_east": {
+            "paired_worlds": 6,
+            "paired_width": 1456,
+            "unpaired_width": 6239,
+            "width_ratio": 0.23337073248918097
+          },
+          "field_dispatch": {
+            "paired_worlds": 6,
+            "paired_width": 1877,
+            "unpaired_width": 5662,
+            "width_ratio": 0.3315083009537266
+          },
+          "sustained_dispatch": {
+            "paired_worlds": 6,
+            "paired_width": 1877,
+            "unpaired_width": 5662,
+            "width_ratio": 0.3315083009537266
+          }
+        },
+        "stopped_fraction": 0.8666666666666667,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 12,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 18,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 24,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 32,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      }
+    },
+    "gorge": {
+      "h03": {
+        "worlds": 16,
+        "controls": 4,
+        "acquired": 6,
+        "full_cells": 64,
+        "certificate": "eea010f0191782645d1f0036844edbc561a5cccfc240cfe5c1874f8fb7e9baa9",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 2,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "loop": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "meter": {
+            "paired_worlds": 2,
+            "paired_width": 14,
+            "unpaired_width": 206,
+            "width_ratio": 0.06796116504854369
+          },
+          "loop_meter": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          }
+        },
+        "stopped_fraction": 0.90625,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 6,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 6,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 6,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 6,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h04": {
+        "worlds": 16,
+        "controls": 4,
+        "acquired": 15,
+        "full_cells": 64,
+        "certificate": "7e407b46168183fa121d1a57236e8c2bbc56a2291c86391522fcf2c123dddeb6",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 2,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "loop": {
+            "paired_worlds": 4,
+            "paired_width": 60,
+            "unpaired_width": 66,
+            "width_ratio": 0.9090909090909091
+          },
+          "meter": {
+            "paired_worlds": 4,
+            "paired_width": 17,
+            "unpaired_width": 119,
+            "width_ratio": 0.14285714285714285
+          },
+          "loop_meter": {
+            "paired_worlds": 3,
+            "paired_width": 62,
+            "unpaired_width": 62,
+            "width_ratio": 1.0
+          }
+        },
+        "stopped_fraction": 0.765625,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 12,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 15,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 15,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 15,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h05": {
+        "worlds": 16,
+        "controls": 4,
+        "acquired": 6,
+        "full_cells": 64,
+        "certificate": "fe40fb3d56c858413a1c61056fa1d586e0d1afaa690f7f677027928a0d9049c3",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 2,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "loop": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "meter": {
+            "paired_worlds": 2,
+            "paired_width": 7,
+            "unpaired_width": 203,
+            "width_ratio": 0.034482758620689655
+          },
+          "loop_meter": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          }
+        },
+        "stopped_fraction": 0.90625,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 6,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 6,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 6,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 6,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h06": {
+        "worlds": 16,
+        "controls": 4,
+        "acquired": 43,
+        "full_cells": 64,
+        "certificate": "279a769a346251b5d6e299043b129f0c7da818ba9d3b14640f8348741359381e",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 2,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "loop": {
+            "paired_worlds": 11,
+            "paired_width": 123,
+            "unpaired_width": 129,
+            "width_ratio": 0.9534883720930233
+          },
+          "meter": {
+            "paired_worlds": 11,
+            "paired_width": 64,
+            "unpaired_width": 182,
+            "width_ratio": 0.3516483516483517
+          },
+          "loop_meter": {
+            "paired_worlds": 10,
+            "paired_width": 121,
+            "unpaired_width": 123,
+            "width_ratio": 0.983739837398374
+          }
+        },
+        "stopped_fraction": 0.328125,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 12,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 18,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 24,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 36,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h10": {
+        "worlds": 16,
+        "controls": 4,
+        "acquired": 47,
+        "full_cells": 64,
+        "certificate": "3707d053e578b5a78a77e45e2a1d0710a2fac81b5b7ee2df82ddf3b4c3d8723b",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 2,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "loop": {
+            "paired_worlds": 12,
+            "paired_width": 132,
+            "unpaired_width": 138,
+            "width_ratio": 0.9565217391304348
+          },
+          "meter": {
+            "paired_worlds": 12,
+            "paired_width": 87,
+            "unpaired_width": 231,
+            "width_ratio": 0.37662337662337664
+          },
+          "loop_meter": {
+            "paired_worlds": 11,
+            "paired_width": 128,
+            "unpaired_width": 133,
+            "width_ratio": 0.9624060150375939
+          }
+        },
+        "stopped_fraction": 0.265625,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 12,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 18,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 24,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 36,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h17": {
+        "worlds": 16,
+        "controls": 4,
+        "acquired": 43,
+        "full_cells": 64,
+        "certificate": "f1160da86e805d29c05f8b65eef447876cf1426a9898f788faa139f0bdb9f98f",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 2,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "loop": {
+            "paired_worlds": 11,
+            "paired_width": 108,
+            "unpaired_width": 110,
+            "width_ratio": 0.9818181818181818
+          },
+          "meter": {
+            "paired_worlds": 11,
+            "paired_width": 53,
+            "unpaired_width": 178,
+            "width_ratio": 0.29775280898876405
+          },
+          "loop_meter": {
+            "paired_worlds": 10,
+            "paired_width": 105,
+            "unpaired_width": 107,
+            "width_ratio": 0.9813084112149533
+          }
+        },
+        "stopped_fraction": 0.328125,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 12,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 18,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 24,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 36,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      }
+    },
+    "bund_waterfront": {
+      "h02": {
+        "worlds": 36,
+        "controls": 5,
+        "acquired": 8,
+        "full_cells": 180,
+        "certificate": "6c7f67ae0f3cdc3597b1fc63afa18c4c3c92842f3f6e6f6f84b4b6c3beac947e",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 5,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "metered": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "up_only": {
+            "paired_worlds": 2,
+            "paired_width": 30,
+            "unpaired_width": 6378,
+            "width_ratio": 0.004703668861712135
+          },
+          "down_only": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "split": {
+            "paired_worlds": 2,
+            "paired_width": 407,
+            "unpaired_width": 6001,
+            "width_ratio": 0.06782202966172304
+          }
+        },
+        "stopped_fraction": 0.9555555555555556,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 8,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 8,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 8,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 8,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h03": {
+        "worlds": 36,
+        "controls": 5,
+        "acquired": 7,
+        "full_cells": 180,
+        "certificate": "1be02b09778cb1316a92369f6a1560bc18606c09e1ce849f68b5c27852cf7070",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 7,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "metered": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "up_only": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "down_only": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "split": {
+            "paired_worlds": 2,
+            "paired_width": 56361,
+            "unpaired_width": 63523,
+            "width_ratio": 0.8872534357634243
+          }
+        },
+        "stopped_fraction": 0.9611111111111111,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": false,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 7,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 7,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 7,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 7,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h11": {
+        "worlds": 36,
+        "controls": 5,
+        "acquired": 12,
+        "full_cells": 180,
+        "certificate": "718748011f06d008742ec09fe57dc310565f742610f80f50768ea146fe6ca20f",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 5,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "metered": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "up_only": {
+            "paired_worlds": 2,
+            "paired_width": 920,
+            "unpaired_width": 10470,
+            "width_ratio": 0.08787010506208214
+          },
+          "down_only": {
+            "paired_worlds": 1,
+            "paired_width": 0,
+            "unpaired_width": 0,
+            "width_ratio": null
+          },
+          "split": {
+            "paired_worlds": 4,
+            "paired_width": 25442,
+            "unpaired_width": 29928,
+            "width_ratio": 0.8501069232825448
+          }
+        },
+        "stopped_fraction": 0.9333333333333333,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 12,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 12,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 12,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 12,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      },
+      "h12": {
+        "worlds": 36,
+        "controls": 5,
+        "acquired": 30,
+        "full_cells": 180,
+        "certificate": "c771be96035cdf3728a29d9c215dfbd2bd0409d23d6047d083f02c544355ddeb",
+        "category": "no_common_alternative_with_reversal",
+        "first_alternative_spatial_failure": 2,
+        "first_joint_failure": 2,
+        "paired_cost_widths": {
+          "metered": {
+            "paired_worlds": 6,
+            "paired_width": 54338,
+            "unpaired_width": 94379,
+            "width_ratio": 0.5757424850867248
+          },
+          "up_only": {
+            "paired_worlds": 6,
+            "paired_width": 29701,
+            "unpaired_width": 82953,
+            "width_ratio": 0.3580461225031042
+          },
+          "down_only": {
+            "paired_worlds": 6,
+            "paired_width": 57878,
+            "unpaired_width": 78163,
+            "width_ratio": 0.7404782313882528
+          },
+          "split": {
+            "paired_worlds": 6,
+            "paired_width": 38163,
+            "unpaired_width": 46043,
+            "width_ratio": 0.8288556349499381
+          }
+        },
+        "stopped_fraction": 0.8333333333333334,
+        "budgets": {
+          "6": {
+            "charged": 6,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "12": {
+            "charged": 12,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "18": {
+            "charged": 18,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "24": {
+            "charged": 24,
+            "host_certificate_reached": false,
+            "spatial_witness": true,
+            "joint_witness": true
+          },
+          "36": {
+            "charged": 30,
+            "host_certificate_reached": true,
+            "spatial_witness": true,
+            "joint_witness": true
+          }
+        }
+      }
+    }
+  },
+  "scenic": {
+    "development": {
+      "by_order": {
+        "0": {
+          "histories": 21,
+          "common": 2,
+          "zero_closures": 1,
+          "effective": 0,
+          "strict_world_orders": 0,
+          "common_world_orders": 12,
+          "requalified_among_common": {
+            "1.5": 1,
+            "2.0": 2,
+            "2.5": 2
+          }
+        }
+      },
+      "stable": 0,
+      "common_all_orders": 2,
+      "histories": 21
+    },
+    "test": {
+      "by_order": {
+        "0": {
+          "histories": 15,
+          "common": 6,
+          "zero_closures": 2,
+          "effective": 1,
+          "strict_world_orders": 4,
+          "common_world_orders": 36,
+          "requalified_among_common": {
+            "1.5": 3,
+            "2.0": 6,
+            "2.5": 6
+          }
+        },
+        "1": {
+          "histories": 15,
+          "common": 5,
+          "zero_closures": 2,
+          "effective": 0,
+          "strict_world_orders": 0,
+          "common_world_orders": 28,
+          "requalified_among_common": {
+            "1.5": 2,
+            "2.0": 5,
+            "2.5": 5
+          }
+        }
+      },
+      "stable": 0,
+      "common_all_orders": 5,
+      "histories": 15
+    }
+  },
+  "station": {
+    "development": {
+      "histories": 6,
+      "two_or_more_common": 6,
+      "two_or_more_alternatives": 6,
+      "joint_strict_rank_reversal": 5,
+      "joint_menu": {
+        "two_or_more_controls": 6,
+        "two_or_more_alternatives": 6,
+        "strict_rank_reversal": 5,
+        "disjoint_minimax_and_mean": 0
+      },
+      "nonworsening_menu": {
+        "two_or_more_controls": 6,
+        "two_or_more_alternatives": 6,
+        "strict_rank_reversal": 5,
+        "disjoint_minimax_and_mean": 0
+      },
+      "examples": {
+        "h02": {
+          "orders": {
+            "0": {
+              "common": [
+                "usual",
+                "open_east",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "alternatives": [
+                "open_east",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "rank_reversals": [],
+              "regrets": {
+                "usual": 1432,
+                "open_east": 0,
+                "field_dispatch": 218,
+                "sustained_dispatch": 218
+              },
+              "minimax": [
+                "open_east"
+              ],
+              "min_mean": [
+                "open_east"
+              ]
+            }
+          },
+          "joint": {
+            "common": [
+              "usual",
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [],
+            "regrets": {
+              "usual": 1432,
+              "open_east": 0,
+              "field_dispatch": 218,
+              "sustained_dispatch": 218
+            },
+            "minimax": [
+              "open_east"
+            ],
+            "min_mean": [
+              "open_east"
+            ]
+          },
+          "nonworsening": {
+            "common": [
+              "usual",
+              "open_west",
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_west",
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [],
+            "regrets": {
+              "usual": 1432,
+              "open_west": 1265,
+              "open_east": 0,
+              "field_dispatch": 218,
+              "sustained_dispatch": 218
+            },
+            "minimax": [
+              "open_east"
+            ],
+            "min_mean": [
+              "open_east"
+            ]
+          }
+        },
+        "h03": {
+          "orders": {
+            "0": {
+              "common": [
+                "usual",
+                "open_west",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "alternatives": [
+                "open_west",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "rank_reversals": [
+                {
+                  "actions": [
+                    "open_west",
+                    "field_dispatch"
+                  ],
+                  "low": -273,
+                  "high": 117,
+                  "witnesses": [
+                    6,
+                    1
+                  ]
+                },
+                {
+                  "actions": [
+                    "open_west",
+                    "sustained_dispatch"
+                  ],
+                  "low": -273,
+                  "high": 117,
+                  "witnesses": [
+                    6,
+                    1
+                  ]
+                }
+              ],
+              "regrets": {
+                "usual": 1538,
+                "open_west": 117,
+                "field_dispatch": 273,
+                "sustained_dispatch": 273
+              },
+              "minimax": [
+                "open_west"
+              ],
+              "min_mean": [
+                "open_west"
+              ]
+            }
+          },
+          "joint": {
+            "common": [
+              "usual",
+              "open_west",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_west",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [
+              {
+                "actions": [
+                  "open_west",
+                  "field_dispatch"
+                ],
+                "low": -273,
+                "high": 117,
+                "witnesses": [
+                  6,
+                  1
+                ]
+              },
+              {
+                "actions": [
+                  "open_west",
+                  "sustained_dispatch"
+                ],
+                "low": -273,
+                "high": 117,
+                "witnesses": [
+                  6,
+                  1
+                ]
+              }
+            ],
+            "regrets": {
+              "usual": 1538,
+              "open_west": 117,
+              "field_dispatch": 273,
+              "sustained_dispatch": 273
+            },
+            "minimax": [
+              "open_west"
+            ],
+            "min_mean": [
+              "open_west"
+            ]
+          },
+          "nonworsening": {
+            "common": [
+              "usual",
+              "open_west",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_west",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [
+              {
+                "actions": [
+                  "open_west",
+                  "field_dispatch"
+                ],
+                "low": -273,
+                "high": 117,
+                "witnesses": [
+                  6,
+                  1
+                ]
+              },
+              {
+                "actions": [
+                  "open_west",
+                  "sustained_dispatch"
+                ],
+                "low": -273,
+                "high": 117,
+                "witnesses": [
+                  6,
+                  1
+                ]
+              }
+            ],
+            "regrets": {
+              "usual": 1538,
+              "open_west": 117,
+              "field_dispatch": 273,
+              "sustained_dispatch": 273
+            },
+            "minimax": [
+              "open_west"
+            ],
+            "min_mean": [
+              "open_west"
+            ]
+          }
+        },
+        "h04": {
+          "orders": {
+            "0": {
+              "common": [
+                "usual",
+                "open_east",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "alternatives": [
+                "open_east",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "rank_reversals": [
+                {
+                  "actions": [
+                    "open_east",
+                    "field_dispatch"
+                  ],
+                  "low": -206,
+                  "high": 21,
+                  "witnesses": [
+                    2,
+                    6
+                  ]
+                },
+                {
+                  "actions": [
+                    "open_east",
+                    "sustained_dispatch"
+                  ],
+                  "low": -206,
+                  "high": 21,
+                  "witnesses": [
+                    2,
+                    6
+                  ]
+                }
+              ],
+              "regrets": {
+                "usual": 1844,
+                "open_east": 21,
+                "field_dispatch": 206,
+                "sustained_dispatch": 206
+              },
+              "minimax": [
+                "open_east"
+              ],
+              "min_mean": [
+                "open_east"
+              ]
+            }
+          },
+          "joint": {
+            "common": [
+              "usual",
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [
+              {
+                "actions": [
+                  "open_east",
+                  "field_dispatch"
+                ],
+                "low": -206,
+                "high": 21,
+                "witnesses": [
+                  2,
+                  6
+                ]
+              },
+              {
+                "actions": [
+                  "open_east",
+                  "sustained_dispatch"
+                ],
+                "low": -206,
+                "high": 21,
+                "witnesses": [
+                  2,
+                  6
+                ]
+              }
+            ],
+            "regrets": {
+              "usual": 1844,
+              "open_east": 21,
+              "field_dispatch": 206,
+              "sustained_dispatch": 206
+            },
+            "minimax": [
+              "open_east"
+            ],
+            "min_mean": [
+              "open_east"
+            ]
+          },
+          "nonworsening": {
+            "common": [
+              "usual",
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [
+              {
+                "actions": [
+                  "open_east",
+                  "field_dispatch"
+                ],
+                "low": -206,
+                "high": 21,
+                "witnesses": [
+                  2,
+                  6
+                ]
+              },
+              {
+                "actions": [
+                  "open_east",
+                  "sustained_dispatch"
+                ],
+                "low": -206,
+                "high": 21,
+                "witnesses": [
+                  2,
+                  6
+                ]
+              }
+            ],
+            "regrets": {
+              "usual": 1844,
+              "open_east": 21,
+              "field_dispatch": 206,
+              "sustained_dispatch": 206
+            },
+            "minimax": [
+              "open_east"
+            ],
+            "min_mean": [
+              "open_east"
+            ]
+          }
+        },
+        "h05": {
+          "orders": {
+            "0": {
+              "common": [
+                "usual",
+                "open_west",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "alternatives": [
+                "open_west",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "rank_reversals": [
+                {
+                  "actions": [
+                    "open_west",
+                    "field_dispatch"
+                  ],
+                  "low": -296,
+                  "high": 38,
+                  "witnesses": [
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "actions": [
+                    "open_west",
+                    "sustained_dispatch"
+                  ],
+                  "low": -296,
+                  "high": 38,
+                  "witnesses": [
+                    5,
+                    0
+                  ]
+                }
+              ],
+              "regrets": {
+                "usual": 1669,
+                "open_west": 38,
+                "field_dispatch": 296,
+                "sustained_dispatch": 296
+              },
+              "minimax": [
+                "open_west"
+              ],
+              "min_mean": [
+                "open_west"
+              ]
+            }
+          },
+          "joint": {
+            "common": [
+              "usual",
+              "open_west",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_west",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [
+              {
+                "actions": [
+                  "open_west",
+                  "field_dispatch"
+                ],
+                "low": -296,
+                "high": 38,
+                "witnesses": [
+                  5,
+                  0
+                ]
+              },
+              {
+                "actions": [
+                  "open_west",
+                  "sustained_dispatch"
+                ],
+                "low": -296,
+                "high": 38,
+                "witnesses": [
+                  5,
+                  0
+                ]
+              }
+            ],
+            "regrets": {
+              "usual": 1669,
+              "open_west": 38,
+              "field_dispatch": 296,
+              "sustained_dispatch": 296
+            },
+            "minimax": [
+              "open_west"
+            ],
+            "min_mean": [
+              "open_west"
+            ]
+          },
+          "nonworsening": {
+            "common": [
+              "usual",
+              "open_west",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_west",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [
+              {
+                "actions": [
+                  "open_west",
+                  "field_dispatch"
+                ],
+                "low": -296,
+                "high": 38,
+                "witnesses": [
+                  5,
+                  0
+                ]
+              },
+              {
+                "actions": [
+                  "open_west",
+                  "sustained_dispatch"
+                ],
+                "low": -296,
+                "high": 38,
+                "witnesses": [
+                  5,
+                  0
+                ]
+              }
+            ],
+            "regrets": {
+              "usual": 1669,
+              "open_west": 38,
+              "field_dispatch": 296,
+              "sustained_dispatch": 296
+            },
+            "minimax": [
+              "open_west"
+            ],
+            "min_mean": [
+              "open_west"
+            ]
+          }
+        },
+        "h13": {
+          "orders": {
+            "0": {
+              "common": [
+                "usual",
+                "open_east",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "alternatives": [
+                "open_east",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "rank_reversals": [
+                {
+                  "actions": [
+                    "open_east",
+                    "field_dispatch"
+                  ],
+                  "low": -239,
+                  "high": 145,
+                  "witnesses": [
+                    0,
+                    3
+                  ]
+                },
+                {
+                  "actions": [
+                    "open_east",
+                    "sustained_dispatch"
+                  ],
+                  "low": -239,
+                  "high": 145,
+                  "witnesses": [
+                    0,
+                    3
+                  ]
+                }
+              ],
+              "regrets": {
+                "usual": 1457,
+                "open_east": 145,
+                "field_dispatch": 239,
+                "sustained_dispatch": 239
+              },
+              "minimax": [
+                "open_east"
+              ],
+              "min_mean": [
+                "open_east"
+              ]
+            }
+          },
+          "joint": {
+            "common": [
+              "usual",
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [
+              {
+                "actions": [
+                  "open_east",
+                  "field_dispatch"
+                ],
+                "low": -239,
+                "high": 145,
+                "witnesses": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "actions": [
+                  "open_east",
+                  "sustained_dispatch"
+                ],
+                "low": -239,
+                "high": 145,
+                "witnesses": [
+                  0,
+                  3
+                ]
+              }
+            ],
+            "regrets": {
+              "usual": 1457,
+              "open_east": 145,
+              "field_dispatch": 239,
+              "sustained_dispatch": 239
+            },
+            "minimax": [
+              "open_east"
+            ],
+            "min_mean": [
+              "open_east"
+            ]
+          },
+          "nonworsening": {
+            "common": [
+              "usual",
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [
+              {
+                "actions": [
+                  "open_east",
+                  "field_dispatch"
+                ],
+                "low": -239,
+                "high": 145,
+                "witnesses": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "actions": [
+                  "open_east",
+                  "sustained_dispatch"
+                ],
+                "low": -239,
+                "high": 145,
+                "witnesses": [
+                  0,
+                  3
+                ]
+              }
+            ],
+            "regrets": {
+              "usual": 1457,
+              "open_east": 145,
+              "field_dispatch": 239,
+              "sustained_dispatch": 239
+            },
+            "minimax": [
+              "open_east"
+            ],
+            "min_mean": [
+              "open_east"
+            ]
+          }
+        },
+        "h16": {
+          "orders": {
+            "0": {
+              "common": [
+                "usual",
+                "open_west",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "alternatives": [
+                "open_west",
+                "field_dispatch",
+                "sustained_dispatch"
+              ],
+              "rank_reversals": [
+                {
+                  "actions": [
+                    "open_west",
+                    "field_dispatch"
+                  ],
+                  "low": -485,
+                  "high": 126,
+                  "witnesses": [
+                    1,
+                    7
+                  ]
+                },
+                {
+                  "actions": [
+                    "open_west",
+                    "sustained_dispatch"
+                  ],
+                  "low": -485,
+                  "high": 126,
+                  "witnesses": [
+                    1,
+                    7
+                  ]
+                }
+              ],
+              "regrets": {
+                "usual": 1725,
+                "open_west": 126,
+                "field_dispatch": 485,
+                "sustained_dispatch": 485
+              },
+              "minimax": [
+                "open_west"
+              ],
+              "min_mean": [
+                "open_west"
+              ]
+            }
+          },
+          "joint": {
+            "common": [
+              "usual",
+              "open_west",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_west",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [
+              {
+                "actions": [
+                  "open_west",
+                  "field_dispatch"
+                ],
+                "low": -485,
+                "high": 126,
+                "witnesses": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "actions": [
+                  "open_west",
+                  "sustained_dispatch"
+                ],
+                "low": -485,
+                "high": 126,
+                "witnesses": [
+                  1,
+                  7
+                ]
+              }
+            ],
+            "regrets": {
+              "usual": 1725,
+              "open_west": 126,
+              "field_dispatch": 485,
+              "sustained_dispatch": 485
+            },
+            "minimax": [
+              "open_west"
+            ],
+            "min_mean": [
+              "open_west"
+            ]
+          },
+          "nonworsening": {
+            "common": [
+              "usual",
+              "open_west",
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "alternatives": [
+              "open_west",
+              "open_east",
+              "field_dispatch",
+              "sustained_dispatch"
+            ],
+            "rank_reversals": [
+              {
+                "actions": [
+                  "open_west",
+                  "field_dispatch"
+                ],
+                "low": -485,
+                "high": 126,
+                "witnesses": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "actions": [
+                  "open_west",
+                  "sustained_dispatch"
+                ],
+                "low": -485,
+                "high": 126,
+                "witnesses": [
+                  1,
+                  7
+                ]
+              }
+            ],
+            "regrets": {
+              "usual": 1725,
+              "open_west": 126,
+              "open_east": 1483,
+              "field_dispatch": 485,
+              "sustained_dispatch": 485
+            },
+            "minimax": [
+              "open_west"
+            ],
+            "min_mean": [
+              "open_west"
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "histories": 4,
+      "two_or_more_common": 4,
+      "two_or_more_alternatives": 3,
+      "joint_strict_rank_reversal": 1,
+      "joint_menu": {
+        "two_or_more_controls": 4,
+        "two_or_more_alternatives": 3,
+        "strict_rank_reversal": 1,
+        "disjoint_minimax_and_mean": 0
+      },
+      "nonworsening_menu": {
+        "two_or_more_controls": 4,
+        "two_or_more_alternatives": 4,
+        "strict_rank_reversal": 1,
+        "disjoint_minimax_and_mean": 0
+      }
+    }
+  },
+  "receipts": {
+    "archived": "50c7d5685542899160399c6b6183fb142eddb23e814a4832e01318393107c835",
+    "station": "58b3c22fe733d6dff39f8eac871f9e105e03985c0de2b0cf3a22b8d0404a1aaa"
+  }
+}
