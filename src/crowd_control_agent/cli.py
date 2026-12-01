@@ -31,6 +31,10 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "gorge_selected_histories":
+            from .experiments.gorge_selected_histories import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
         if preset.get("benchmark") == "gorge_timetables":
             if args.stage=="strata-report":
                 from .analysis.benchmark_supplement import coach_selection as command

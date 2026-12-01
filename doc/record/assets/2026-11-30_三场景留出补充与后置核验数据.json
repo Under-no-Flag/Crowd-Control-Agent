@@ -1,0 +1,1007 @@
+{
+  "design": "trc_publication_20261130",
+  "releases": {
+    "development": "c661ffec604f8e23c9a2ce3a83eb9ade8a67f68239b7e2c0dfc3b9c2eed46910",
+    "test": "a9d17450ee2fde7e2775fc878e4820394fc3b0f99c6229ebb7051f04e46185d6"
+  },
+  "private_evidence_sha256": "300eb0c8810119ec05d34d6a0b2ed18d6df4ac76884272bf2da974e4436594f7",
+  "reopening": {
+    "histories": 4,
+    "completed_orders": 8,
+    "native_archives": 156,
+    "release": "d7a375a2e12348a1c07daa294e6fdf1d0680dbe175b17fca26a35731bbebefcb",
+    "cases": {
+      "h01": {
+        "0": {
+          "common": true,
+          "useful": true,
+          "pairs": 8,
+          "strict_exits": 8,
+          "reduced_cost": 8,
+          "recovered_space": 5,
+          "extra_exits": [
+            90,
+            203
+          ],
+          "passages_on_early_stair": [
+            219,
+            278
+          ],
+          "ramp7_passage_change": [
+            -89,
+            -65
+          ],
+          "cost_change_person_s": [
+            -5041,
+            -4233
+          ]
+        },
+        "1": {
+          "common": true,
+          "useful": true,
+          "pairs": 8,
+          "strict_exits": 8,
+          "reduced_cost": 8,
+          "recovered_space": 6,
+          "extra_exits": [
+            94,
+            202
+          ],
+          "passages_on_early_stair": [
+            221,
+            276
+          ],
+          "ramp7_passage_change": [
+            -96,
+            -58
+          ],
+          "cost_change_person_s": [
+            -4929,
+            -4366
+          ]
+        }
+      },
+      "h02": {
+        "0": {
+          "common": true,
+          "useful": true,
+          "pairs": 8,
+          "strict_exits": 8,
+          "reduced_cost": 8,
+          "recovered_space": 7,
+          "extra_exits": [
+            11,
+            177
+          ],
+          "passages_on_early_stair": [
+            197,
+            250
+          ],
+          "ramp7_passage_change": [
+            -97,
+            -48
+          ],
+          "cost_change_person_s": [
+            -5328,
+            -4733
+          ]
+        },
+        "1": {
+          "common": true,
+          "useful": true,
+          "pairs": 8,
+          "strict_exits": 8,
+          "reduced_cost": 8,
+          "recovered_space": 4,
+          "extra_exits": [
+            6,
+            95
+          ],
+          "passages_on_early_stair": [
+            187,
+            260
+          ],
+          "ramp7_passage_change": [
+            -80,
+            -45
+          ],
+          "cost_change_person_s": [
+            -5491,
+            -4658
+          ]
+        }
+      },
+      "h03": {
+        "0": {
+          "common": true,
+          "useful": true,
+          "pairs": 8,
+          "strict_exits": 8,
+          "reduced_cost": 8,
+          "recovered_space": 4,
+          "extra_exits": [
+            7,
+            159
+          ],
+          "passages_on_early_stair": [
+            183,
+            251
+          ],
+          "ramp7_passage_change": [
+            -92,
+            -63
+          ],
+          "cost_change_person_s": [
+            -4851,
+            -4553
+          ]
+        },
+        "1": {
+          "common": true,
+          "useful": true,
+          "pairs": 8,
+          "strict_exits": 8,
+          "reduced_cost": 8,
+          "recovered_space": 4,
+          "extra_exits": [
+            4,
+            156
+          ],
+          "passages_on_early_stair": [
+            188,
+            237
+          ],
+          "ramp7_passage_change": [
+            -75,
+            -47
+          ],
+          "cost_change_person_s": [
+            -5229,
+            -4407
+          ]
+        }
+      },
+      "h04": {
+        "0": {
+          "common": true,
+          "useful": true,
+          "pairs": 8,
+          "strict_exits": 8,
+          "reduced_cost": 8,
+          "recovered_space": 6,
+          "extra_exits": [
+            29,
+            198
+          ],
+          "passages_on_early_stair": [
+            206,
+            277
+          ],
+          "ramp7_passage_change": [
+            -100,
+            -65
+          ],
+          "cost_change_person_s": [
+            -4714,
+            -3812
+          ]
+        },
+        "1": {
+          "common": true,
+          "useful": true,
+          "pairs": 8,
+          "strict_exits": 8,
+          "reduced_cost": 8,
+          "recovered_space": 8,
+          "extra_exits": [
+            29,
+            210
+          ],
+          "passages_on_early_stair": [
+            214,
+            263
+          ],
+          "ramp7_passage_change": [
+            -86,
+            -63
+          ],
+          "cost_change_person_s": [
+            -5157,
+            -4360
+          ]
+        }
+      }
+    }
+  },
+  "cutoff_support": {
+    "clean_histories": 12,
+    "cases": {
+      "h01": {
+        "ongoing": 27,
+        "oldest_s": 45,
+        "minimum_s": 48,
+        "valid": 8,
+        "registered": 8,
+        "events": "8a8be2bcbcde30ce3bcbf8a0ea48563b951ec7333c1a400e76bc7a995a715032",
+        "source": "test/bund_waterfront/h01/9676df42a69db48021a18319feb4cee950d1397f8351b8096ea31a36b5bf6744/r0/t0/two_way"
+      },
+      "h02": {
+        "ongoing": 32,
+        "oldest_s": 36,
+        "minimum_s": 88,
+        "valid": 8,
+        "registered": 8,
+        "events": "d35ac468b4b9cf06adcadecd4fe38969fdf33a6781f9619a82a972bdba9309a2",
+        "source": "test/bund_waterfront/h02/0cf51f79dc8431cfa341d0597d45078af45b109af8dd256182ace0c197fad475/r0/t0/two_way"
+      },
+      "h03": {
+        "ongoing": 35,
+        "oldest_s": 40,
+        "minimum_s": 88,
+        "valid": 8,
+        "registered": 8,
+        "events": "b010d15f3e2de2e47ec08896557f710db9e871bf531689c0e0fdb2c0d9fa5051",
+        "source": "test/bund_waterfront/h03/0cf51f79dc8431cfa341d0597d45078af45b109af8dd256182ace0c197fad475/r0/t0/two_way"
+      },
+      "h04": {
+        "ongoing": 29,
+        "oldest_s": 40,
+        "minimum_s": 88,
+        "valid": 8,
+        "registered": 8,
+        "events": "3f54ab325cf6ae3e34e0836f1dd0989066ac476639c94da027bb5b099dde688a",
+        "source": "test/bund_waterfront/h04/0cf51f79dc8431cfa341d0597d45078af45b109af8dd256182ace0c197fad475/r0/t0/two_way"
+      },
+      "h05": {
+        "ongoing": 26,
+        "oldest_s": 38,
+        "minimum_s": 48,
+        "valid": 8,
+        "registered": 8,
+        "events": "f9c63357b0361b8a3490f96ac326d9f3b0fa151d512f0d5ae67230084c40baf2",
+        "source": "test/bund_waterfront/h05/02e7ccc54e1405bfd7affa6f60b4262dbe7339fbbaec725896752d690d58aad8/r0/t0/two_way"
+      },
+      "h06": {
+        "ongoing": 17,
+        "oldest_s": 46,
+        "minimum_s": 48,
+        "valid": 36,
+        "registered": 36,
+        "events": "34958c9a905bfb7c45e72f532231367d75bd3e35c1d13d1dfe9bed66acc897b8",
+        "source": "test/bund_waterfront/h06/98a07f5f99b63195d302b42b56ff8294517863c2b0443fd42226a84138408eec/r0/t0/two_way"
+      },
+      "h07": {
+        "ongoing": 28,
+        "oldest_s": 34,
+        "minimum_s": 48,
+        "valid": 8,
+        "registered": 8,
+        "events": "78ba358c03dc56360b8d9983e0f5fab24c6a0e1ccef51d60af2d2082fcce5b1e",
+        "source": "test/bund_waterfront/h07/02e7ccc54e1405bfd7affa6f60b4262dbe7339fbbaec725896752d690d58aad8/r0/t0/two_way"
+      },
+      "h08": {
+        "ongoing": 25,
+        "oldest_s": 34,
+        "minimum_s": 48,
+        "valid": 36,
+        "registered": 36,
+        "events": "c96dd47e82afc65e1825ceca3c0fb0eb4bdcd415821259bce0e9ca9c1898d600",
+        "source": "test/bund_waterfront/h08/00e3bae4c89793bc94815c928d1dc9d3fd42dad78a2bc2057ed0828474459076/r0/t0/two_way"
+      },
+      "h09": {
+        "ongoing": 26,
+        "oldest_s": 38,
+        "minimum_s": 48,
+        "valid": 36,
+        "registered": 36,
+        "events": "3507e095aec6b821b12a7f3cfc2315c94a13b9c5b3b57484c4bdbbbdc3067cb8",
+        "source": "test/bund_waterfront/h09/14275ce7fb6c167d7142a8604e6569524c46b7952823f2c2b619b8e59a6d4b39/r0/t0/two_way"
+      },
+      "h10": {
+        "ongoing": 20,
+        "oldest_s": 39,
+        "minimum_s": 48,
+        "valid": 8,
+        "registered": 8,
+        "events": "c28f7fb5e8214b95cb0b94e940257057a426a394cb03de2206463ff2122456c1",
+        "source": "test/bund_waterfront/h10/02e7ccc54e1405bfd7affa6f60b4262dbe7339fbbaec725896752d690d58aad8/r0/t0/two_way"
+      },
+      "h11": {
+        "ongoing": 22,
+        "oldest_s": 38,
+        "minimum_s": 48,
+        "valid": 36,
+        "registered": 36,
+        "events": "4d3d015a299cb6d7f75642a14dd1945779422c474c7fb3b1a19861308a614a8e",
+        "source": "test/bund_waterfront/h11/00e3bae4c89793bc94815c928d1dc9d3fd42dad78a2bc2057ed0828474459076/r0/t0/two_way"
+      },
+      "h12": {
+        "ongoing": 42,
+        "oldest_s": 35,
+        "minimum_s": 88,
+        "valid": 8,
+        "registered": 8,
+        "events": "03cce72f3f7a3af917b4cdf79136fde581f764a02f2640174d680d676c65a4d2",
+        "source": "test/bund_waterfront/h12/0cf51f79dc8431cfa341d0597d45078af45b109af8dd256182ace0c197fad475/r0/t0/two_way"
+      }
+    }
+  },
+  "station_fixed_east": {
+    "receipt": "1aa97777a9e18348c41d10414d189935c905a5dc6091f0b5528a4551b9ea4017",
+    "by_direction": {
+      "development": {
+        "r0": {
+          "east": {
+            "histories": 3,
+            "fixed_east_passes": 3
+          },
+          "west": {
+            "histories": 3,
+            "fixed_east_passes": 0
+          }
+        }
+      },
+      "test": {
+        "r0": {
+          "east": {
+            "histories": 2,
+            "fixed_east_passes": 2
+          },
+          "west": {
+            "histories": 2,
+            "fixed_east_passes": 0
+          }
+        },
+        "r1": {
+          "east": {
+            "histories": 2,
+            "fixed_east_passes": 2
+          },
+          "west": {
+            "histories": 2,
+            "fixed_east_passes": 0
+          }
+        }
+      }
+    }
+  },
+  "gorge_development_screens": {
+    "paper_b_gorge_arrival_pilot": {
+      "pairs": 12,
+      "passing_pairs": 2,
+      "pairs_with_closure": 10,
+      "useful_pairs": 0,
+      "receipts": "9ba3bdd2efeccbc1b24f100616954be77ce1be34e8c32ce0dbde2050188fcdb7"
+    },
+    "paper_b_gorge_coaches": {
+      "protocol": "fbeb842f9cd9d76e69ab851c46aa2a109d715f4ede124d4c65fe61729ab720e8",
+      "screen": "45fda7c217830be19229856500bf3ebf57d007a3cf05a5d75a961a4bbf1fa499",
+      "receipts": "832f5839cbd8db9dbc60f5bc7c5ae04d14c392e954cf4b4ce2cf031c8050de1a",
+      "pairs": 36,
+      "passing_pairs": 16,
+      "useful_pairs": 0,
+      "pairs_with_closure": 34,
+      "selected": null
+    },
+    "paper_b_gorge_staggered": {
+      "protocol": "fbeb842f9cd9d76e69ab851c46aa2a109d715f4ede124d4c65fe61729ab720e8",
+      "screen": "b4345712c606909fd3fc1b48c7f0846d75e4fae45103ee023c3789a2003df64b",
+      "receipts": "6ab247f605271cf5608bd80aa27da97293779b6f0bca6730347db10d59ea1b3a",
+      "pairs": 60,
+      "passing_pairs": 31,
+      "useful_pairs": 0,
+      "pairs_with_closure": 49,
+      "selected": null
+    },
+    "paper_b_gorge_viewing_coaches": {
+      "protocol": "fbeb842f9cd9d76e69ab851c46aa2a109d715f4ede124d4c65fe61729ab720e8",
+      "screen": "0495664b7d35abf7c11057bda93208375fb09fb2408510401b1a4be234835799",
+      "receipts": "cbaf198a0973604cb65e6e32ecf7f2d9e0a4a7086f9939d6878f574f880785b7",
+      "pairs": 60,
+      "passing_pairs": 59,
+      "useful_pairs": 9,
+      "pairs_with_closure": 39,
+      "selected": {
+        "id": 15,
+        "profile": {
+          "post": 96,
+          "starts": [
+            0,
+            24,
+            48
+          ],
+          "duration": 8
+        },
+        "load": {
+          "viewers": 44,
+          "warm": 26,
+          "existing": [
+            30,
+            40
+          ]
+        },
+        "rank": [
+          0,
+          7,
+          0
+        ]
+      }
+    },
+    "paper_b_gorge_departure_waves": {
+      "protocol": "fbeb842f9cd9d76e69ab851c46aa2a109d715f4ede124d4c65fe61729ab720e8",
+      "screen": "6ee9f3245a0e09fab73e54fe7f1b8509d2a829c19af7f0700980cc7c8eb87660",
+      "receipts": "35b66263b6d672f8910b04abd2768be764525eb22162bf841428e0cb680fa511",
+      "pairs": 120,
+      "passing_pairs": 40,
+      "useful_pairs": 19,
+      "pairs_with_closure": 118,
+      "selected": null
+    },
+    "paper_b_gorge_two_services": {
+      "protocol": "fbeb842f9cd9d76e69ab851c46aa2a109d715f4ede124d4c65fe61729ab720e8",
+      "screen": "71304acdd40062a659aff673eb735d08108f0c17a9deeb01d42f5aae1be26f2d",
+      "receipts": "71d53c2c14d7a1d5a2df1c96e070c9fa6a9ccc732c00af1550d8abf37a55dda8",
+      "pairs": 90,
+      "passing_pairs": 88,
+      "useful_pairs": 7,
+      "pairs_with_closure": 72,
+      "selected": null
+    }
+  },
+  "inspection": {
+    "registration": "447ff3999572e9c67681c16a5964d7d03fdda7cd2bbb1a1209d1f1679226709c",
+    "groups": {
+      "union": {
+        "registered": 17,
+        "completed": 17,
+        "solved": {
+          "0": 1,
+          "0.15": 0
+        },
+        "realized_world_without_passing_action": 10,
+        "below_quarter": {
+          "0": true,
+          "0.15": true
+        }
+      },
+      "both_orders": {
+        "registered": 16,
+        "completed": 16,
+        "solved": {
+          "0": 0,
+          "0.15": 0
+        },
+        "realized_world_without_passing_action": 10,
+        "below_quarter": {
+          "0": true,
+          "0.15": true
+        }
+      },
+      "order_0": {
+        "registered": 16,
+        "completed": 16,
+        "solved": {
+          "0": 0,
+          "0.15": 0
+        },
+        "realized_world_without_passing_action": 10,
+        "below_quarter": {
+          "0": true,
+          "0.15": true
+        }
+      },
+      "order_1": {
+        "registered": 17,
+        "completed": 17,
+        "solved": {
+          "0": 1,
+          "0.15": 0
+        },
+        "realized_world_without_passing_action": 10,
+        "below_quarter": {
+          "0": true,
+          "0.15": true
+        }
+      },
+      "station": {
+        "registered": 4,
+        "completed": 4,
+        "solved": {
+          "0": 0,
+          "0.15": 0
+        },
+        "realized_world_without_passing_action": 3,
+        "below_quarter": {
+          "0": true,
+          "0.15": true
+        }
+      },
+      "gorge": {
+        "registered": 6,
+        "completed": 6,
+        "solved": {
+          "0": 1,
+          "0.15": 0
+        },
+        "realized_world_without_passing_action": 3,
+        "below_quarter": {
+          "0": true,
+          "0.15": true
+        }
+      },
+      "bund_waterfront": {
+        "registered": 7,
+        "completed": 7,
+        "solved": {
+          "0": 0,
+          "0.15": 0
+        },
+        "realized_world_without_passing_action": 4,
+        "below_quarter": {
+          "0": true,
+          "0.15": true
+        }
+      }
+    },
+    "release": "82940b3c825f128df649a0d44fa9d7236631e7f0f97a9cb821174b5256c4e932",
+    "receipts": {
+      "station/h01": "aae7f278c1e6fec0aa11233280f846e7e9d4f7f178cf8258dbfc2ce14b4ff787",
+      "station/h03": "f98766b0788769aaf032fdb7985b7d10b9408035c725861a9205e75b08fb5a27",
+      "gorge/h03": "0cb84355fa9b5bf72d8b3fa0fd10da352205c2e290893b31ff3f81218d37473b",
+      "bund_waterfront/h05": "c37da4ce05cf8c92201d7f4c14b7a217b79f73496d8f2615b5d3bf22251ef077",
+      "station/h06": "31b8f8d1fe99d4359bdd6aedffbc56047e22badfa42f84477e5180ec29bd0e5b",
+      "gorge/h06": "604acb82bf8bdd958797c46c997b3a1d1114c6568eaecc122906a77fe607a081",
+      "bund_waterfront/h06": "135c8947874f3ee9dc1c3121e90b046f8de32ef1ec1009976986ffc02dcd4391",
+      "bund_waterfront/h07": "2d8846cf607458141a38f60561fea9d07e19f406f72d8bee6e195e64cf1a563b",
+      "gorge/h08": "72d6e2aca999c79a5e3ece7a8a3f779a5c3931cc3562ae6584473bddd2e2a82c",
+      "bund_waterfront/h08": "0af81386ef6c0aa4bdec741edcf479adaf2973511d4277c6b978fc0b2f4fd440",
+      "gorge/h09": "54c92f4121973b9a4d632ab3d58086cd11f846fc66ad1ad0f8eedc042524006c",
+      "bund_waterfront/h09": "a604f57b5333ecc0ed840e6c39c6a495b17df24ed8749ca0802f39cf87559c1c",
+      "gorge/h10": "494c9420eaf417799f6d792741dcef7a784f36523499ed942eef1517dd81adcd",
+      "bund_waterfront/h10": "723b111ab31b70bfc82103f66c2d90afa5f3d4493953ed3d216bfd5b69df3bf9",
+      "gorge/h11": "ca3db9fc8c298f11bd0800af53cb979826e95911eabf2cc020f5f6936342e1b4",
+      "bund_waterfront/h11": "77e529f18b72d84283b15df49a7af45c33c1b04a59df6de310b126bed3a93b83",
+      "station/h12": "f44b10375cc80af170c511e2ecee6a67f106917cb99d65b92522c487baccb03d"
+    },
+    "native_verified_pairs": 94,
+    "previous_execution_overlaps": 28,
+    "matching_previous_native_prefixes": 28
+  },
+  "strata": {
+    "development": {
+      "station": {
+        "registered": 16,
+        "completed": 16,
+        "by_order": {
+          "0": {
+            "all_controls_overloaded": 5,
+            "common_admissible_alternative": 6,
+            "no_common_alternative_with_reversal": 5
+          }
+        },
+        "certificates": {
+          "h01": {
+            "0": "afae67cc685ac9744b670a984a6b4ba294d5fe9c4cd7719d6f672c879665a6d1"
+          },
+          "h02": {
+            "0": "aa67f247c9c75fdf6dab001ff971e170208bbefa981be36be869966a3c6d2eab"
+          },
+          "h03": {
+            "0": "1ef2f129f9a9d9f2a3014336f3e3d646de7e070964265ebb016670bf74a6288a"
+          },
+          "h04": {
+            "0": "723dbd7e0e4c12a640b2ce551a1e3d90f9cbe215c3e9563a3e44831fccedf445"
+          },
+          "h05": {
+            "0": "6e10a806e46fd562d82bbbf7ed5b205ae862d65fb153dbf0453d95bd0cab16f3"
+          },
+          "h06": {
+            "0": "4757d59f8782b646c31d1b5359b903658a8896117dccf588081ab2b4c00d3660"
+          },
+          "h07": {
+            "0": "447b1b3929da6da9930ece0e895578ad6aa4e9972aa857cd2a167cc463f5b1e9"
+          },
+          "h08": {
+            "0": "6562f66feba2059501050ee267841190ccf979fd4fab68ae415fe0e43aa8ea4e"
+          },
+          "h09": {
+            "0": "21b4e2ecd325bd610b14c3d78f706516e80e7f6a8daff55b7f1450d36ddd0043"
+          },
+          "h10": {
+            "0": "38a779eeffb0d65e692d9235b62698cf2708d90295da024a89efa983f0ad0983"
+          },
+          "h11": {
+            "0": "96457facdde3a44884632e0d4ea0de2919f81fcba82c63cf3048fcddb8ee3382"
+          },
+          "h12": {
+            "0": "64d7bb3841844fcc01f9ec0db6e8b4818ed279cd84985712c79ce5c6fa922390"
+          },
+          "h13": {
+            "0": "7e5675e083b1ccf48b6bb2c8b50beae22039560c5cb5a7554fd29bd9b1384090"
+          },
+          "h14": {
+            "0": "5e2d7239db1ec9b4bbad9260b34120401251898a4adac8086192fd300e53b9dd"
+          },
+          "h15": {
+            "0": "a2b9fb8f16cec19b9f39314bf45080bdfc952cdb9cab4377ec6be944c3976cbe"
+          },
+          "h16": {
+            "0": "2f3f7ba32add6e7ed007d4cdd0b3955f3be01a99a8816e45206e204e3198aace"
+          }
+        }
+      },
+      "gorge": {
+        "registered": 21,
+        "completed": 21,
+        "by_order": {
+          "0": {
+            "all_controls_overloaded": 6,
+            "no_common_alternative_with_reversal": 12,
+            "other_no_common_alternative": 1,
+            "common_admissible_alternative": 2
+          }
+        },
+        "certificates": {
+          "h01": {
+            "0": "6658a06eb4171b214529fdff3e5735b162aba3441efae11ca6bc6911c7aeaaea"
+          },
+          "h02": {
+            "0": "bca83ffa9c45ae4a098dcd9c77c3ee1ab55455e256b68bb0c5d1bab0abc7205e"
+          },
+          "h03": {
+            "0": "eea010f0191782645d1f0036844edbc561a5cccfc240cfe5c1874f8fb7e9baa9"
+          },
+          "h04": {
+            "0": "7e407b46168183fa121d1a57236e8c2bbc56a2291c86391522fcf2c123dddeb6"
+          },
+          "h05": {
+            "0": "fe40fb3d56c858413a1c61056fa1d586e0d1afaa690f7f677027928a0d9049c3"
+          },
+          "h06": {
+            "0": "279a769a346251b5d6e299043b129f0c7da818ba9d3b14640f8348741359381e"
+          },
+          "h07": {
+            "0": "b97a8e6cfa3546f2abdb32c9ce3e4362a82964fc1f37ed8db89d55f5a9806c7f"
+          },
+          "h08": {
+            "0": "e9ec0151ed364e6a700b40f820b34d3d64a24cb6c8a275192bb90a4f9906c92d"
+          },
+          "h09": {
+            "0": "422077125da4fbed9933ea7914f8625a6c75d08627421561fb4c1a3a00042036"
+          },
+          "h10": {
+            "0": "3707d053e578b5a78a77e45e2a1d0710a2fac81b5b7ee2df82ddf3b4c3d8723b"
+          },
+          "h11": {
+            "0": "a774e0e7db521b8d956d0aacaa4be868591b3ee2b6546a3acad73078df4c5dad"
+          },
+          "h12": {
+            "0": "9d74f85a9de902d8da7989aa26c39e2dc64cd6a484f7f311b181ecbc8c6159c6"
+          },
+          "h13": {
+            "0": "4129d8f636ea0eb0dbf776197bbbfafaf238c24704ee19e8b0f5be641b9dd8ba"
+          },
+          "h14": {
+            "0": "8d3d224a689946ce926e4862bac54e08947c1f4078a99fd712731537d904d58b"
+          },
+          "h15": {
+            "0": "791a692d9b1389523faa5a0a6db10280593b241c69b74f29b8d9a0d4bcaebd19"
+          },
+          "h16": {
+            "0": "5e268b7a028da60f763a7e33fd64ec75beaf6e487a0e5caef991e0b444b9ceba"
+          },
+          "h17": {
+            "0": "f1160da86e805d29c05f8b65eef447876cf1426a9898f788faa139f0bdb9f98f"
+          },
+          "h18": {
+            "0": "a0f41ab50872fdeb670e3dc78f3d100f746b13790018447a5830dd50bdf00d86"
+          },
+          "h19": {
+            "0": "64fc8dc71643d6029d733ee2578a6c404f34145d3f238ec57d9b7c4b6e44edce"
+          },
+          "h20": {
+            "0": "25d8695714bbf134a1c4d1115ba8792a5580bc2067d180550caf23654b328f67"
+          },
+          "h21": {
+            "0": "d188a097d1a65c8fa8d9a06708eb6f1e92e70b3c79c9d6ccf66777c0e814e8dc"
+          }
+        },
+        "supplemental_histories": 3,
+        "stable_histories": 0,
+        "useful_worlds_by_order": {
+          "0": [
+            {},
+            {
+              "meter": 0
+            },
+            {}
+          ]
+        }
+      },
+      "bund_waterfront": {
+        "registered": 12,
+        "completed": 12,
+        "by_order": {
+          "0": {
+            "all_controls_overloaded": 4,
+            "no_common_alternative_with_reversal": 8
+          }
+        },
+        "certificates": {
+          "h01": {
+            "0": "4f83ef69a3cf2d47073dd26b447a400236968c4cab3e34706ab4232bf4c84c3e"
+          },
+          "h02": {
+            "0": "6c7f67ae0f3cdc3597b1fc63afa18c4c3c92842f3f6e6f6f84b4b6c3beac947e"
+          },
+          "h03": {
+            "0": "1be02b09778cb1316a92369f6a1560bc18606c09e1ce849f68b5c27852cf7070"
+          },
+          "h04": {
+            "0": "d3bf14f1ecfa86eb322ef0bd1e464876839f84c63136bd3aa4637706c9a72494"
+          },
+          "h05": {
+            "0": "67f507215d670661da2190b2065a372bddfd552c9cc24e3c4e23e2c2d804489a"
+          },
+          "h06": {
+            "0": "3bf46fa443deb5fec135365393d4617c607cbd39d17196427ff1e48e5e4f13b4"
+          },
+          "h07": {
+            "0": "f813761bea6a355b7dd2a42a348bc26df29b412505841c2bad9fab07e3eeedfe"
+          },
+          "h08": {
+            "0": "e31ea45968cc7e55f55c2874aec1643c78366a439f253378baf4e3857738e9c9"
+          },
+          "h09": {
+            "0": "6a252ca576864db2c28bb612173d5c326ca92d7fe3185ea48af326ffe475d697"
+          },
+          "h10": {
+            "0": "b91ed94e9ec50b3088d599f3cecd6aa59558433087d564d38b9339826b80941b"
+          },
+          "h11": {
+            "0": "718748011f06d008742ec09fe57dc310565f742610f80f50768ea146fe6ca20f"
+          },
+          "h12": {
+            "0": "c771be96035cdf3728a29d9c215dfbd2bd0409d23d6047d083f02c544355ddeb"
+          }
+        }
+      }
+    },
+    "test": {
+      "station": {
+        "registered": 12,
+        "completed": 12,
+        "by_order": {
+          "0": {
+            "no_common_alternative_with_reversal": 4,
+            "common_admissible_alternative": 4,
+            "all_controls_overloaded": 4
+          },
+          "1": {
+            "no_common_alternative_with_reversal": 4,
+            "common_admissible_alternative": 4,
+            "all_controls_overloaded": 4
+          }
+        },
+        "certificates": {
+          "h01": {
+            "0": "f14a4429bcc2b694109f7468670836d295333aff370deea1e250e6b0940074f8",
+            "1": "65dd5c94fc2b15e076dc9976404ae77e2b8d4998ffd18bab0bc0c2d5d56bf0b9"
+          },
+          "h02": {
+            "0": "2908a1cd6037560cc449377c70335bb4030f04dd760c6c3ce344e31280bf125b",
+            "1": "7c8e702813b811422465f454ee08d5e21f6761603df68fac62dffce67ad61768"
+          },
+          "h03": {
+            "0": "15c3ad1084dad29992e36e86bccef09b3bb00116ac7946f195bde679597f3d08",
+            "1": "0d945e2129d2a8ff13349f07320d6f032963e874bb31cd0953fe3171be7df007"
+          },
+          "h04": {
+            "0": "0128749caaee984ff4a0907d6d7f65b784d45c72c7d3e58a7aca92a76f4ab05d",
+            "1": "97d3f319a2026d593b8a6113b72b86f8c0ec1a9ff3fcf333d3ab660c43fb27e5"
+          },
+          "h05": {
+            "0": "68ed4818e5876cd7316ae7ce6ef12e9beefd207dc0499875a8154917bf007afc",
+            "1": "6edf4e4f04816eaab9024e1432b93e9c1e0ae974acdf850a78aa47a69e0ec144"
+          },
+          "h06": {
+            "0": "8c96f137ff5a819b56bcd1f8eeba5befcd6bdbc9b188369e1b4a161276d5d96c",
+            "1": "2f005da99258301a07571016738d2790e137f8d528796356bdea790fd007ddad"
+          },
+          "h07": {
+            "0": "4f1b2d74d6bad4a74db659ceae224bbb27b5703221fc1f545b0a5dc60e5d8b85",
+            "1": "6ee3293292edbea2a00ef830041ceeceef2980b727f506b5f3faae5d9ecaed6a"
+          },
+          "h08": {
+            "0": "9ae3f1414e7451b69dd3f9575de7d0f6f3104b1d3cf21d08cee449d80fb50934",
+            "1": "27fb5ed95e1d9477e971403d31296b5b3288cd1ccdd82e4e409ee2ab63e87107"
+          },
+          "h09": {
+            "0": "e661dc81209493c835fc0af62eee365ac3a0050c54b69c85b522f337523d1b32",
+            "1": "2f09a8c706693e98491e11bcc5b391db43fa2d2ffb90f7efa492996765d6910e"
+          },
+          "h10": {
+            "0": "e68a1484a850e151f5df019e40dc16e8799cfee9549dcda9353344e6ef11c2a4",
+            "1": "745469ac6dd5d9ba667c4780897d45f6234e29c8f9d5cbd4a9f08fd748fb32a2"
+          },
+          "h11": {
+            "0": "d791d0ef20ba3c49dae9f11ab15ca4673b41521e6331a44de1a16df9faa802da",
+            "1": "1cba085919aa71c1dae41e392d29b40de478601dd13e0e4f8d2b5dc8fce2448f"
+          },
+          "h12": {
+            "0": "fc1581342753c78d0ac1e8a775a72825cb83c029e2abd2bbccbae0ce6997a9c9",
+            "1": "bf93f356ba4e784d3e769091755ce88987f587b9a5f07e6f0f34bcacd8f516c7"
+          }
+        }
+      },
+      "gorge": {
+        "registered": 15,
+        "completed": 15,
+        "by_order": {
+          "0": {
+            "common_admissible_alternative": 6,
+            "all_controls_overloaded": 4,
+            "no_common_alternative_with_reversal": 5
+          },
+          "1": {
+            "common_admissible_alternative": 5,
+            "all_controls_overloaded": 4,
+            "no_common_alternative_with_reversal": 6
+          }
+        },
+        "certificates": {
+          "h01": {
+            "0": "4caa749294d724fdc7f5a0b6532490ab979f7793317db0e7dfeb53244a5a20e0",
+            "1": "4e2ccff17609a61208ee0a24e92e8e6b3f15a691258023c5ceea2873593eeb10"
+          },
+          "h02": {
+            "0": "262548682d5a77226b07503fb15e8b212130eae4a8086df25b3e331fe1584915",
+            "1": "c07f0ebfd9aa69810ac9151d669ec5f62180d01f53228bd0fc927ceb5637e57a"
+          },
+          "h03": {
+            "0": "59d55813fc07abe2324f654fe67c8c7be156660679ad7639ea72c867d27cc6ef",
+            "1": "d81a64b972c72b1b18e5d37823c44603c9701057dd339c912ec6ce3a8ec2cd3f"
+          },
+          "h04": {
+            "0": "a47c3215804448c30be1a953c9c1e75211fb877927434bb4075f358ffd1b6deb",
+            "1": "073d27d1753b9a7983164178e5a53a8e24958e37186b8fc8bd6dfecf4b1b555c"
+          },
+          "h05": {
+            "0": "cab0616902f1e47fb395e1a0d5e1c8ff758d3f1f39416f9ef8d2fe4186cd4d55",
+            "1": "d920cdcba1ee9ecb2563106ab00fb6fd04f2495f846e49649e7b69e38fad420e"
+          },
+          "h06": {
+            "0": "95288fc0b0a7907b76ec6faf3f234a1048d853120016b811cad28dad2c758c8d",
+            "1": "3a0a638aa4ccc1e82894c0ff3dd3e4629701f1bef52ce8fd5e2e76b84c214220"
+          },
+          "h07": {
+            "0": "31ff68790618c86ede2357a29d961b96236f833b11a80a27a2635dad19deac80",
+            "1": "3249bbd968cdaa8c1effda9385557df362468ff0b70f1b0bc094cb20321a75ad"
+          },
+          "h08": {
+            "0": "5a68918ca38e14375240f5e7ab1305e557813306831d0812e6a5ee40673d7f6c",
+            "1": "bfd56e3378c28149d723be9ee4b89d10ba9dfde5dc0bdb4f316462525581396e"
+          },
+          "h09": {
+            "0": "5520289c5298115cd4d878e9933dfab3447b6c5c0bfa3cf1b5feffebaddc8ce6",
+            "1": "dccf3e463fa02c7463d4ed75780f4769519aa23df29ea183affe1bcda9819a56"
+          },
+          "h10": {
+            "0": "f4eb983e37118dfbca3a794f04b72274e0cb076afaf83d914880f42d95843274",
+            "1": "56c54b81728624ff142e791ea288674a45e10b552e6305a4fb8261d2179a50a6"
+          },
+          "h11": {
+            "0": "b1eb8fea495c8788c5820729e6550269d564f2a262c35f8f8ced612b34c90a35",
+            "1": "540339c931ea57dbe5d8f25b648d00ffb70293f61d6340bc2d0b849c7c334309"
+          },
+          "h12": {
+            "0": "cd6dab0eb8d98ceba216f133537d6bfe92d5dacbcd82706f94e8a85b5888571b",
+            "1": "3e3495454feaf2065d086a3be45129330c6c1d740e8be6074270b9ad8d0f96b7"
+          },
+          "h13": {
+            "0": "59fbce13d9ae5ebda39e2f9dbf62cf9dc080d58b2fc695a57fc43fb69bc74b44",
+            "1": "e1d60e16548be6a39b75aa62f6b94c444b3b8f596cbe96ea1ab7d9aa02c2707a"
+          },
+          "h14": {
+            "0": "208d26cc72ce52426dfc27c56da311ec0df41907f3c73a478ee6afc893292694",
+            "1": "bca8991a206f065568afebe878e74335f83c04beb19c28015239be60d0c3b81e"
+          },
+          "h15": {
+            "0": "ab7d30f05e96720011f011f0d958dbcd8b399f45a960ab486c3e75de20cecaf4",
+            "1": "51fbe94b6da5ab30a370e9e0872df95d049056c8f52ca0af1f1a36ba97f06f84"
+          }
+        },
+        "supplemental_histories": 3,
+        "stable_histories": 0,
+        "useful_worlds_by_order": {
+          "0": [
+            {
+              "meter": 0
+            },
+            {
+              "meter": 4
+            },
+            {
+              "meter": 0
+            }
+          ],
+          "1": [
+            {
+              "meter": 0
+            },
+            {
+              "meter": 0
+            },
+            {
+              "meter": 0
+            }
+          ]
+        }
+      },
+      "bund_waterfront": {
+        "registered": 12,
+        "completed": 12,
+        "by_order": {
+          "0": {
+            "no_common_alternative_with_reversal": 8,
+            "all_controls_overloaded": 4
+          },
+          "1": {
+            "no_common_alternative_with_reversal": 8,
+            "all_controls_overloaded": 4
+          }
+        },
+        "certificates": {
+          "h01": {
+            "0": "cb47dac3a8d16b94eb61022de783e1c342605474aacf28f2cbe19918e4bae783",
+            "1": "29ac1df10769a326af84419b6af842309fa4dd53fba9911087084c8718e804f7"
+          },
+          "h02": {
+            "0": "dbc07ee3457bc53c59d5613062d3eb53ff8f1b956a7ba0814d60aac8e9ec0def",
+            "1": "cf8139b2966684db677123c36616833f4ded051ece198e0784da600546c321f1"
+          },
+          "h03": {
+            "0": "7ff8820f54ccdf48e1e128c67fe6c080a8fb9f1d863eb0f383356e1292011705",
+            "1": "85857b0c07265630e262a1eb08441bd502e2f48faaec88e7db9070f51ea0ea6f"
+          },
+          "h04": {
+            "0": "bed1887c66aa54f5ffca776503c588ed73a9f36e83d9c0394438d19f5eab6b35",
+            "1": "a5c21db75d7e5cecaf9f7e47457e2665407b9608c6874e5a56e73b7bc9f19ba9"
+          },
+          "h05": {
+            "0": "2d36108ab9df70a50160dad252cfc09dd06944470423e873a8154b153870a212",
+            "1": "8d382cc244a533953c3d80eec645af8f3cd68fda09e8d14363a85e8eebae4c54"
+          },
+          "h06": {
+            "0": "3a08870cd296622519e2cefd1a31e6ae503be244495ec68ea15ebbbd758a855e",
+            "1": "4b396ceb3b2544b792290465b589391df016b98028c1b7331bbd3c62115516ee"
+          },
+          "h07": {
+            "0": "7378376b895054611e0e52f9b4dd86d31429e7825fc4f7d64e6f1984ff87918b",
+            "1": "05745cd063bd770cb7b040f9b7e401fd41f65ffbd59c935e277cdc8b13ff067d"
+          },
+          "h08": {
+            "0": "a5e29569196e49250a33425d487e828c2a62a1d774aa8de918bd3020b2acb5eb",
+            "1": "bc6a727dd7e7ee76be64112366c550b29b75d42019eae8279631a378f5793050"
+          },
+          "h09": {
+            "0": "69633a7607b07fb7d044b90ead5d4ceff878c397f449ae06f6f7da59f7f12ef3",
+            "1": "23f0fbc5bdaad55aee5fe41d50d4787b561cba33abec87203078f5ff15c82b05"
+          },
+          "h10": {
+            "0": "c43d47c886a0c8bb6a3dd63efd05af4e9fc691cf6bff8243f972fef58d765851",
+            "1": "9b3741859a2a65fcb58a58b6b47dbc4b195b921f0c6317438277236fdb7f5a6f"
+          },
+          "h11": {
+            "0": "ce06d59dd4b2e5cb67faefad810845c83a8fbfc55fb781c840ea7fad068553b3",
+            "1": "c3ce7a878453128ac54e3472ca502bbe37dcb090cb4262a61e9945f104f63148"
+          },
+          "h12": {
+            "0": "4d256af2d65b7be197294cf8cec51a5b9373a104e2cee180d711d04b25062c1b",
+            "1": "cfc7880451dc9592edff06b6d713bc5af9885896b013c9649a74e9a7ec6ebef2"
+          }
+        }
+      }
+    }
+  }
+}

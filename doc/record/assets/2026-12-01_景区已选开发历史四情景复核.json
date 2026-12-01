@@ -1,0 +1,190 @@
+{
+  "registration": "9187891217fc9b8adc3641cd9b917f712414e9576b2d80fc157386ae318fcebe",
+  "selection": "ce638f1b9ce85f95cfb4695e8e3ace15205f7f04e7b40e7ff90f81bb1ae45263",
+  "development": {
+    "h01": {
+      "common": true,
+      "useful_worlds": 3,
+      "stable": true,
+      "pairs": [
+        {
+          "passes": true,
+          "completed_change": 0,
+          "max_streak_s": 9,
+          "baseline": {
+            "peak": 22,
+            "seconds": 52
+          },
+          "controlled": {
+            "peak": 22,
+            "seconds": 41
+          },
+          "actual_closures": 1,
+          "useful": true,
+          "baseline_database": "8a91d06c777114fb743968870c3c865ef7fecbb1359eab7f813be372487f3f33",
+          "controlled_database": "8348bb9c9748ae0e19fc4f4980d4c9baa769adf43a1ae88e402abc2caef3d32e",
+          "prefix": "169d237ee33b52381a53195a050c7d7d24561e1c5e3a1232e9b52d03de2e5735",
+          "cleared": true,
+          "demand": 166,
+          "strict": true
+        },
+        {
+          "passes": true,
+          "completed_change": 0,
+          "max_streak_s": 9,
+          "baseline": {
+            "peak": 22,
+            "seconds": 52
+          },
+          "controlled": {
+            "peak": 22,
+            "seconds": 41
+          },
+          "actual_closures": 1,
+          "useful": true,
+          "baseline_database": "533325a36fbc06a3fdda7f367720e714a2f2a21f6aa7a9ab5a97aba0d120e820",
+          "controlled_database": "4ff1c4116b67b75184aad3e76de84c0a21790e598a9de2b7aebaeb5e2106e7e2",
+          "prefix": "169d237ee33b52381a53195a050c7d7d24561e1c5e3a1232e9b52d03de2e5735",
+          "cleared": true,
+          "demand": 166,
+          "strict": true
+        },
+        {
+          "passes": true,
+          "completed_change": 0,
+          "max_streak_s": 1,
+          "baseline": {
+            "peak": 21,
+            "seconds": 50
+          },
+          "controlled": {
+            "peak": 21,
+            "seconds": 44
+          },
+          "actual_closures": 1,
+          "useful": true,
+          "baseline_database": "b2703e95f7a756c4a2efb006f08e63078a3c728051ae4c93d156f918b4c3bdda",
+          "controlled_database": "64c6877004a4612273f3c7d58c53fc114ce34897a81a36625b5f9026a077722e",
+          "prefix": "169d237ee33b52381a53195a050c7d7d24561e1c5e3a1232e9b52d03de2e5735",
+          "cleared": true,
+          "demand": 166,
+          "strict": true
+        },
+        {
+          "passes": true,
+          "completed_change": 0,
+          "max_streak_s": 1,
+          "baseline": {
+            "peak": 21,
+            "seconds": 50
+          },
+          "controlled": {
+            "peak": 21,
+            "seconds": 44
+          },
+          "actual_closures": 1,
+          "useful": true,
+          "baseline_database": "20d1823940c133dd0426ff5e622acfa318e0444767677d373f11b721e81de263",
+          "controlled_database": "76a488c3262eff28a388fd1a2fdcd0ac3f376f9d1c0bdb71290f79108298be3e",
+          "prefix": "169d237ee33b52381a53195a050c7d7d24561e1c5e3a1232e9b52d03de2e5735",
+          "cleared": false,
+          "demand": 166,
+          "strict": false
+        }
+      ]
+    },
+    "h02": {
+      "common": false,
+      "useful_worlds": 2,
+      "stable": false,
+      "pairs": [
+        {
+          "passes": true,
+          "completed_change": 0,
+          "max_streak_s": 9,
+          "baseline": {
+            "peak": 21,
+            "seconds": 49
+          },
+          "controlled": {
+            "peak": 21,
+            "seconds": 42
+          },
+          "actual_closures": 1,
+          "useful": true,
+          "baseline_database": "5f6cb7d555875048a04f2878ea1095c67fcb59f1eb4bf7cd87a2ac42110dbb17",
+          "controlled_database": "a3f3af850b1b83a86e80eaa78975c09b9f7ea1111461a9eed562216b5b5894bf",
+          "prefix": "4cb0fa1f1853d46d9ee227afab53108f0c338268a37912d54b5f90b1c3a1b051",
+          "cleared": true,
+          "demand": 166,
+          "strict": true
+        },
+        {
+          "passes": true,
+          "completed_change": 0,
+          "max_streak_s": 9,
+          "baseline": {
+            "peak": 21,
+            "seconds": 49
+          },
+          "controlled": {
+            "peak": 21,
+            "seconds": 42
+          },
+          "actual_closures": 1,
+          "useful": true,
+          "baseline_database": "9ea5229f959a97497fb706560d9e777be9dfb45c006fc65a0ad8871c2956ca58",
+          "controlled_database": "6975db85ffa40cf5d96ca4269c6b55616e9002b48b060be2848affb11f5780ce",
+          "prefix": "4cb0fa1f1853d46d9ee227afab53108f0c338268a37912d54b5f90b1c3a1b051",
+          "cleared": true,
+          "demand": 166,
+          "strict": true
+        },
+        {
+          "passes": false,
+          "completed_change": -1,
+          "max_streak_s": 5,
+          "baseline": {
+            "peak": 20,
+            "seconds": 49
+          },
+          "controlled": {
+            "peak": 20,
+            "seconds": 40
+          },
+          "actual_closures": 1,
+          "useful": false,
+          "baseline_database": "45f12773f312804d505f9d1e2126b5397715ecd663915aadd6226eae1bede92b",
+          "controlled_database": "d3c6a65646736d4b3c2c2932efafbfb3c73ae823eb566dc8f1ae4f2ac963cb31",
+          "prefix": "4cb0fa1f1853d46d9ee227afab53108f0c338268a37912d54b5f90b1c3a1b051",
+          "cleared": true,
+          "demand": 166,
+          "strict": false
+        },
+        {
+          "passes": false,
+          "completed_change": -1,
+          "max_streak_s": 5,
+          "baseline": {
+            "peak": 20,
+            "seconds": 49
+          },
+          "controlled": {
+            "peak": 20,
+            "seconds": 40
+          },
+          "actual_closures": 1,
+          "useful": false,
+          "baseline_database": "3766c1264edfa591af73b3b67cab055c63416340ac164200b699b06d3a4c93cf",
+          "controlled_database": "3f404e2d37963b378730732abab620392e414f681b253287e742945dcabf6207",
+          "prefix": "4cb0fa1f1853d46d9ee227afab53108f0c338268a37912d54b5f90b1c3a1b051",
+          "cleared": true,
+          "demand": 166,
+          "strict": false
+        }
+      ]
+    }
+  },
+  "histories": 2,
+  "stable_histories": 1
+}
