@@ -1,0 +1,6 @@
+{
+  "design":"gorge_early_meter_20261201",
+  "warm_arrivals":[23,25,27],
+  "orders":[0,1],
+  "assignment":"Freeze all three new history seeds and future-order blocks before development and retain every case."
+}

@@ -31,6 +31,25 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "dense_development":
+            from .orchestration.dense_development import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
+        if preset.get("benchmark") == "scene_sufficiency":
+            from .evaluation.scene_sufficiency import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
+        if preset.get("benchmark") == "gorge_early_meter":
+            if args.stage in ("report","strata-report"):
+                from .evaluation.gorge_metering import command
+            else:
+                from .experiments.gorge_early_meter import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
+        if preset.get("benchmark") == "station_platform_inspection":
+            from .experiments.station_platform_inspection import command
+            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
+            return
         if preset.get("benchmark") == "gorge_selected_histories":
             from .experiments.gorge_selected_histories import command
             print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))

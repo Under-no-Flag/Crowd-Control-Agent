@@ -1,0 +1,7 @@
+{
+  "benchmark":"dense_development",
+  "id":"dense_development_20261201",
+  "diagnostics":"config/experiments/presets/paper_b_scene_sufficiency.json",
+  "search_replicates":[0,7],
+  "confirmation_replicates":[8,15]
+}

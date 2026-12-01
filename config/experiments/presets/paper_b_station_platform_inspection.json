@@ -1,0 +1,19 @@
+{
+  "benchmark": "station_platform_inspection",
+  "id": "station_platform_inspection_20261201",
+  "source": "config/experiments/protocols/trc_publication.json",
+  "reference": "config/experiments/heldout/station_platform_inspection.json",
+  "development": [[39120101,49120100],[39120102,49120200]],
+  "development_orders": [0],
+  "precut_hall_arrivals_per_s": 1,
+  "platform_stock": 8,
+  "berths": {"west":[-24,-8],"east":[8,24]},
+  "door_offsets_x_m": [-3.8,-3.2,3.2,3.8],
+  "west_percent": [18,24,76,82],
+  "pulse_duration_s": [5,6],
+  "tracks": [0,0.15],
+  "platform_camera": {"cut_s":30,"lag_s":0,"x_edges_m":[-32,0,32],"abs_z_m":[8,15],"max_abs_y_m":0.5},
+  "service_conditions": ["near_exit_majority","independent_direction"],
+  "endpoint":"For each history require a common non-default action in every compatible world and every enrolled future order. Report every attainable integer packet, exact and bounded counts.",
+  "record": "doc/record/assets/2026-12-01_车站截点站台核验独立对照.json"
+}

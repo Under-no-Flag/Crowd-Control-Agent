@@ -1,0 +1,20 @@
+{
+  "benchmark":"gorge_early_meter",
+  "id":"gorge_early_meter_20261201",
+  "source":"config/experiments/protocols/trc_publication.json",
+  "reference":"config/experiments/heldout/gorge_early_meter.json",
+  "development":[[39120201,49220100,24],[39120202,49220200,26],[39120203,49220300,28]],
+  "initial_viewers":44,
+  "post_arrivals":96,
+  "timetable":{"convoy_starts_s_after_cutoff":[0,24,48],"convoy_duration_s":8},
+  "existing_residual_s":[[30,40],[32,42]],
+  "new_dwell_s":[[220,245],[235,260]],
+  "controls":{
+    "two_way":null,
+    "usual_meter":{"close_bridge_cell":16,"reopen_bridge_cell":10,"close_mouth_cell":32,"reopen_mouth_cell":20},
+    "early_12":{"close_bridge_cell":12,"reopen_bridge_cell":8,"close_mouth_cell":24,"reopen_mouth_cell":16},
+    "early_10":{"close_bridge_cell":10,"reopen_bridge_cell":6,"close_mouth_cell":18,"reopen_mouth_cell":12}
+  },
+  "endpoint":"A common action must pass the existing 300 s service and local safety criteria in all four worlds and both reference orders. In at least half the worlds per order require real closure, strict gain and full clearance of both branches at 900 s. Also report the stronger requirement that all worlds clear.",
+  "record":"doc/record/assets/2026-12-01_景区提前触发限流独立对照.json"
+}

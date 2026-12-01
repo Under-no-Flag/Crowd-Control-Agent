@@ -1,0 +1,6 @@
+{
+  "design":"station_platform_inspection_20261201",
+  "histories":3,
+  "orders":[0,1],
+  "assignment":"Draw distinct history and future-order seeds once on the curator host before acquiring any development outcomes. Retain all three histories."
+}

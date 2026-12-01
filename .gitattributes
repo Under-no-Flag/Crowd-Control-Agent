@@ -27,3 +27,6 @@ config/experiments/observations/bund_landings.csv text eol=lf
 # These new registrations record the exact bytes of the independent schedule and selection rules.
 config/experiments/heldout/bund_common_four.json text eol=lf
 config/experiments/protocols/gorge_positive_selection.json text eol=lf
+config/experiments/heldout/station_platform_inspection.json text eol=lf
+config/experiments/heldout/gorge_early_meter.json text eol=lf
+doc/record/assets/2026-12-01_*.json text eol=lf

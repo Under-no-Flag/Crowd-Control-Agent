@@ -1,0 +1,11 @@
+{
+  "benchmark":"scene_sufficiency",
+  "id":"scene_sufficiency_20261201_v2",
+  "source":"config/experiments/protocols/trc_publication.json",
+  "evidence":"doc/record/assets/2026-11-30_三场景留出补充与后置核验数据.json",
+  "dense_worlds":{"station":48,"gorge":16,"bund_waterfront":36},
+  "budgets":[6,12,18,24,36],
+  "gorge_density_people_m2":[1.5,2.0,2.5],
+  "station_positive_histories":{"development":6,"test":4},
+  "record":"doc/record/assets/2026-12-01_三场景诊断样本与实际有效正例.json"
+}
