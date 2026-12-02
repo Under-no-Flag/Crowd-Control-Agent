@@ -51,6 +51,10 @@ def record_tables(campaign,table,verified,manifest):
         "",f"[全部分场景、误差、预算与次序的评分表](assets/{STEM}分场景评分.csv) · "
         f"[逐题决策、购买顺序、原生回执摘要及独立评分](assets/{STEM}逐题证据.zip) · "
         f"[完整性核验摘要](assets/{STEM}评测结果.json)",""]
+    attempts=manifest["verification"]
+    lines.extend([f"参与方原生档案包含 {attempts['all_native_probe_runs']:,} 个完成审计的物理分支，独立评分另补 "
+                  f"{attempts['new_scoring_simulations']:,} 个分支。原生程序另有 {attempts['interrupted_native_runs']} 次运行和 "
+                  f"{attempts['interrupted_native_audits']} 次输出审计在取得完整回执前中断。中断尝试单列计算，每种方法仍按取得的有效查询逐笔扣费。",""])
     def harm(r):
         return f"{r['harmful']}/{r['issued']}" if r["issued"] else "NA（0 次推荐）"
     for site,label in LABELS.items():
@@ -229,9 +233,18 @@ def check_released_packets(campaign,queries,outcomes):
     new_references=sum(1 for _ in (campaign.store/"reference16").glob("*/*/*/*/r*/t0/*/branch.json"))
     if native_probes<len(queries) or new_references<len(fresh):
         raise ValueError("Incomplete native archive at export")
+    unfinished={"run":0,"audit":0}
+    for name,prefix in (("probes","*/*/*/*/*"),("reference16","*/*/*/*")):
+        for folder in (campaign.store/name).glob(prefix+"/r*/t0/*/interrupted_*"):
+            if folder.is_dir():
+                if (folder/"run_job.json").is_file():
+                    unfinished["run"]+=1
+                elif (folder/"audit_job.json").is_file() or (folder/"sensors_job.json").is_file():
+                    unfinished["audit"]+=1
     return dict(native_responses=len(queries),all_native_probe_runs=native_probes,
                 reference_branches_with_both_tracks=len(checked),new_scoring_simulations=new_references,
-                realized_reference_branches_from_new_runs=len(fresh))
+                realized_reference_branches_from_new_runs=len(fresh),interrupted_native_runs=unfinished["run"],
+                interrupted_native_audits=unfinished["audit"])
 
 
 def export(campaign,release):
