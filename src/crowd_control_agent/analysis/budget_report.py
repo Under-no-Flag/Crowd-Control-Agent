@@ -1,6 +1,8 @@
 """Publish the verified Paper B tables and a portable, pseudonymous purchase ledger."""
 import csv
 import json
+import math
+from runpy import run_path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from crowd_control_agent.provenance import digest, read, sha, write
@@ -9,6 +11,8 @@ from crowd_control_agent.provenance import digest, read, sha, write
 STEM="2026-12-02_八方法同预算"
 LABELS={"station":"双端车站","gorge":"窄桥景区","bund_waterfront":"常规外滩"}
 UNITS={"station":"闸前人秒","gorge":"负离园人数","bund_waterfront":"加权受阻人秒"}
+METHOD_TITLES={"rule":"Threshold rule","point":"Single scenario","mean":"Mean cost","unpaired":"Unpaired worst case",
+               "blackbox":"Neural surrogate","uniform":"Uniform sampling","ocba":"Fixed-pool OCBA","residual":"Residual search"}
 
 
 def json_line(obj):
@@ -19,6 +23,22 @@ def archive_entry(archive,name,content):
     info=ZipInfo(name,date_time=(2026,12,2,0,0,0))
     info.compress_type=ZIP_DEFLATED
     archive.writestr(info,content.encode("utf-8"))
+
+
+def dense_budget_totals(table):
+    """Pool history counts within one development order. Keep site-specific costs in their own units."""
+    totals={}
+    for r in table:
+        if r["split"]!="development":
+            continue
+        if r["replicate"]!=0:
+            raise ValueError("Expected one enrolled development reference order")
+        key=r["method"],r["error"],r["budget"]
+        cell=totals.setdefault(key,dict(histories=0,issued=0,harmful=0,found_spatial=0,calls=0))
+        for field in ("histories","issued","harmful","found_spatial"):
+            cell[field]+=r[field]
+        cell["calls"]+=round(r["mean_calls"]*r["histories"])
+    return totals
 
 
 def record_tables(campaign,table,verified,manifest):
@@ -59,6 +79,21 @@ def record_tables(campaign,table,verified,manifest):
                 a,b=[lookup["development",site,budget,e,m,0] for e in cfg["errors"]]
                 pairs.append(f"{a['found_spatial']}、{b['found_spatial']}")
             lines.append("| "+" | ".join((f"{label}（{a['histories']} 段）",m,*pairs))+" |")
+    totals=dense_budget_totals(table)
+    lines.extend(["","### 中档预算、推荐与有害建议","",
+        "图中每个点汇总同一预算和计数误差下的 15 段开发历史。覆盖率为发出非常规建议的段数除以 15，有害率为有害建议数除以实际推荐数。零次推荐的有害率为 NA，曲线在该预算留空。",
+        "",f"![八种方法的中档预算、推荐覆盖率和推荐中有害率](assets/{STEM}中档预算曲线.png)","",
+        f"[可编辑矢量图](assets/{STEM}中档预算曲线.svg)",""])
+    for error in cfg["errors"]:
+        lines.extend(["<details><summary>"+("±15% 计数误差" if error else "零计数误差")+"的中档预算明细</summary>","",
+            "| 方法 | 每段上限 | 推荐 / 历史 | 有害 / 推荐 | 实测到空间反例的历史数 | 实际扣费 / 总上限 |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |"])
+        for method in cfg["methods"]:
+            for budget in cfg["budgets"]["development"]:
+                r=totals[method,error,budget]
+                lines.append(f"| {method} | {budget} | {r['issued']}/{r['histories']} | {harm(r)} | "
+                             f"{r['found_spatial']}/{r['histories']} | {r['calls']}/{budget*r['histories']} |")
+        lines.extend(["","</details>",""])
     path=campaign.root/"doc/record/2026-12-02_论文B八方法同预算主库与中档评测.md"
     body=path.read_text(encoding="utf-8").split("\n## 已封存评测结果\n")[0]
     path.write_text(body.rstrip()+"\n\n"+"\n".join(lines)+"\n",encoding="utf-8")
@@ -101,6 +136,54 @@ def efficiency_figure(path,table,config):
     fig.suptitle("中档历史中，方法在预算内实测到非常规措施空间超限的段数",fontsize=13)
     fig.savefig(path,dpi=600,facecolor="white")
     plt.close(fig)
+
+
+def budget_frontier(campaign,table,png,svg):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    style=run_path(str(campaign.root/"Writing/figures/experiment_style.py"))
+    totals=dense_budget_totals(table)
+    budgets=campaign.cfg["budgets"]["development"]
+    colors={"issued":"#226b67","harmful":"#986224"}
+    tracks={0:("-","o"),.15:("--","s")}
+    with plt.style.context(style["STYLE_PATH"]),plt.rc_context({"svg.hashsalt":"paper-b-budget-frontier"}):
+        fig,axes=plt.subplots(2,4,figsize=style["figure_size"]("full",102),sharex=True,sharey=True)
+        for panel,method in zip(axes.flat,campaign.cfg["methods"],strict=True):
+            any_issued=False
+            for error in campaign.cfg["errors"]:
+                linestyle,marker=tracks[error]
+                rows=[totals[method,error,b] for b in budgets]
+                any_issued |= any(r["issued"] for r in rows)
+                for numerator,denominator in (("issued","histories"),("harmful","issued")):
+                    values=[100*r[numerator]/r[denominator] if r[denominator] else math.nan for r in rows]
+                    panel.plot(budgets,values,linestyle=linestyle,marker=marker,color=colors[numerator],
+                               markerfacecolor="none" if error else colors[numerator],markersize=3.8 if error else 2.6,
+                               markeredgewidth=style["MARKER"]["edge"])
+            if not any_issued:
+                panel.text(.5,.53,"Harm rate NA",transform=panel.transAxes,ha="center",va="center",
+                           color=style["INK"]["muted"],fontsize=style["FONT"]["note"])
+            panel.set_title(METHOD_TITLES[method])
+            panel.set_xticks(budgets,budgets)
+            panel.set_yticks([0,50,100])
+            panel.set_ylim(-7,107)
+            panel.grid(axis="y")
+        for panel in axes[:,0]:
+            panel.set_ylabel("Rate (%)")
+        for panel in axes[-1]:
+            panel.set_xlabel("Query budget")
+        legend=[Line2D([],[],color=colors[k],label=s) for k,s in (("issued","Coverage"),("harmful","Harm among issued"))]
+        for error,(linestyle,marker) in tracks.items():
+            legend.append(Line2D([],[],color=style["INK"]["muted"],linestyle=linestyle,marker=marker,
+                markerfacecolor="none" if error else style["INK"]["muted"],label="±15% error" if error else "Zero error"))
+        fig.legend(handles=legend,loc="lower center",ncol=4,bbox_to_anchor=(.5,.006))
+        fig.subplots_adjust(left=.1,right=.988,bottom=.22,top=.92,wspace=.2,hspace=.43)
+        fig.savefig(png,dpi=600)
+        fig.savefig(svg,metadata={"Date":None})
+        plt.close(fig)
+    svg.write_bytes(svg.read_bytes().replace(b"\r\n",b"\n"))
 
 
 def check_released_packets(campaign,queries,outcomes):
@@ -162,7 +245,7 @@ def export(campaign,release):
     table=read(score/"scores.json")
     csv_path=assets/(STEM+"分场景评分.csv")
     with csv_path.open("w",newline="",encoding="utf-8-sig") as f:
-        writer=csv.DictWriter(f,fieldnames=[*table[0],"cost_unit"])
+        writer=csv.DictWriter(f,fieldnames=[*table[0],"cost_unit"],lineterminator="\n")
         writer.writeheader()
         for r in table:
             writer.writerow({**{k:("NA" if v is None else v) for k,v in r.items()},"cost_unit":UNITS[r["site"]]})
@@ -199,7 +282,11 @@ def export(campaign,release):
             raise ValueError("The portable evidence archive failed its CRC check")
     fig=assets/(STEM+"中档反例发现.png")
     efficiency_figure(fig,table,cfg)
-    manifest=dict(**release,verification={**verified,**packets},public_files={p.name:sha(p) for p in (csv_path,zip_path,fig)})
+    frontier=assets/(STEM+"中档预算曲线.png")
+    vector=frontier.with_suffix(".svg")
+    budget_frontier(campaign,table,frontier,vector)
+    manifest=dict(**release,verification={**verified,**packets},
+                  public_files={p.name:sha(p) for p in (csv_path,zip_path,fig,frontier,vector)})
     write(assets/(STEM+"评测结果.json"),manifest)
     record_tables(campaign,table,verified,manifest)
     return manifest

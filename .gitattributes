@@ -49,3 +49,8 @@ config/experiments/protocols/trc_publication.json text eol=lf
 config/experiments/presets/paper_b_scene_sufficiency.json text eol=lf
 config/experiments/presets/paper_b_budget_methods.json text eol=lf
 doc/record/assets/2026-12-02_八方法同预算评测登记.json text eol=lf
+doc/record/assets/2026-12-02_八方法同预算*.csv text eol=lf
+doc/record/assets/2026-12-02_八方法同预算*.svg text eol=lf
+doc/record/assets/2026-12-02_八方法同预算评测结果.json text eol=lf
+doc/record/assets/2026-12-02_八方法同预算*.png binary
+doc/record/assets/2026-12-02_八方法同预算*.zip binary
