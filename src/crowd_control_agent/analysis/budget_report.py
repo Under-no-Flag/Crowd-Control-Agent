@@ -21,6 +21,49 @@ def archive_entry(archive,name,content):
     archive.writestr(info,content.encode("utf-8"))
 
 
+def record_tables(campaign,table,verified,manifest):
+    lookup={(r["split"],r["site"],r["budget"],r["error"],r["method"],r["replicate"]):r for r in table}
+    cfg=campaign.cfg
+    lines=["## 已封存评测结果","",
+        f"全部 {manifest['submissions']:,} 份方法决策已封存并完成 {manifest['history_order_rows']:,} 行评分。各方法合计扣费 "
+        f"{verified['charged_calls']:,} 次，复用后对应 {verified['distinct_participant_branches']:,} 个独立的参与方原生分支。"
+        "留出的两个次序对应同一份决策。下表以原始人数给出有害建议的分子分母，代价按照每段历史实际执行后的差值取平均。",
+        "",f"[全部分场景、误差、预算与次序的评分表](assets/{STEM}分场景评分.csv) · "
+        f"[逐题决策、购买顺序、原生回执摘要及独立评分](assets/{STEM}逐题证据.zip) · "
+        f"[完整性核验摘要](assets/{STEM}评测结果.json)",""]
+    def harm(r):
+        return f"{r['harmful']}/{r['issued']}" if r["issued"] else "NA（0 次推荐）"
+    for site,label in LABELS.items():
+        lines.extend([f"### {label}常规留出",""])
+        for budget in cfg["budgets"]["test"]:
+            for error in cfg["errors"]:
+                pair="±15%" if error else "零误差"
+                lines.extend([f"<details><summary>预算 {budget} 次，{pair}</summary>","",
+                    f"| 方法 | 推荐 / 历史 | 有害建议 r0、r1 | 实际严格收益数 r0、r1 | 平均代价变化（{UNITS[site]}）r0、r1 | 告警命中 / 误报 / 漏报 r0、r1 | 平均实耗 |",
+                    "| --- | ---: | --- | ---: | ---: | --- | ---: |"])
+                for m in cfg["methods"]:
+                    a,b=[lookup["test",site,budget,error,m,k] for k in (0,1)]
+                    alarms=lambda r: f"{r['alert_tp']}/{r['alert_fp']}/{r['alert_fn']}"
+                    lines.append(f"| {m} | {a['issued']}/{a['histories']} | {harm(a)}、{harm(b)} | "
+                        f"{a['strict']}、{b['strict']} | {a['mean_cost_change']:.2f}、{b['mean_cost_change']:.2f} | "
+                        f"{alarms(a)}、{alarms(b)} | {a['mean_calls']:.1f} |")
+                lines.extend(["","</details>",""])
+    lines.extend(["### 中档查询效率","",
+        "每格依次列零误差和 ±15% 下，预算内从非常规措施实测到空间越限的历史数。图表和逐题查询顺序使用相同的参与方计量记录。",
+        "",f"![中档各方法实际发现空间反例的段数](assets/{STEM}中档反例发现.png)","",
+        "| 场景 | 方法 | B=6 | B=12 | B=18 | B=24 | B=36 |","| --- | --- | ---: | ---: | ---: | ---: | ---: |"])
+    for site,label in LABELS.items():
+        for m in cfg["methods"]:
+            pairs=[]
+            for budget in cfg["budgets"]["development"]:
+                a,b=[lookup["development",site,budget,e,m,0] for e in cfg["errors"]]
+                pairs.append(f"{a['found_spatial']}、{b['found_spatial']}")
+            lines.append("| "+" | ".join((f"{label}（{a['histories']} 段）",m,*pairs))+" |")
+    path=campaign.root/"doc/record/2026-12-02_论文B八方法同预算主库与中档评测.md"
+    body=path.read_text(encoding="utf-8").split("\n## 已封存评测结果\n")[0]
+    path.write_text(body.rstrip()+"\n\n"+"\n".join(lines)+"\n",encoding="utf-8")
+
+
 def efficiency_figure(path,table,config):
     import matplotlib
     matplotlib.use("Agg")
@@ -108,6 +151,7 @@ def export(campaign,release):
     efficiency_figure(fig,table,cfg)
     manifest=dict(**release,verification=verified,public_files={p.name:sha(p) for p in (csv_path,zip_path,fig)})
     write(assets/(STEM+"评测结果.json"),manifest)
+    record_tables(campaign,table,verified,manifest)
     return manifest
 
 
