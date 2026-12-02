@@ -32,7 +32,10 @@ def main(argv=None):
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
         if preset.get("benchmark") == "budget_methods":
-            from .orchestration.budget_methods import command
+            if args.stage=="report":
+                from .analysis.budget_report import command
+            else:
+                from .orchestration.budget_methods import command
             print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
             return
         if preset.get("benchmark") == "inspection_timing":

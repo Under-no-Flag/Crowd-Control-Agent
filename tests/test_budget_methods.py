@@ -5,6 +5,7 @@ import pytest
 from crowd_control_agent.methods.assessment.budget_comparison import (
     confirmed_method, margins, sampled_method, sensor_rule)
 from crowd_control_agent.methods.assessment.budget_design import assumed_past, hypothesis_grid
+from crowd_control_agent.evaluation.budget_methods import summarize
 from crowd_control_agent.provenance import read
 
 
@@ -31,6 +32,19 @@ def test_absolute_redlines_and_registered_sensor_rule():
     row={"exit":50,"streak":[0]*6}
     assert margins(case,{**row,"streak":[0,10,0,0,0,0]},row)["spatial"]>0
     assert max(margins(case,{**row,"exit":49},row)["g"])>0
+
+
+def test_separate_order_denominators_and_missing_conditional_harm():
+    default=dict(split="test",site="bund_waterfront",error=.15,budget=12,method="rule",
+                 recommended=False,harmful=False,active=False,strict=False,common_pass=None,
+                 usual_cost=200,actual_cost=200,cost_change=0,completed_change=0,alarm=True,
+                 alarm_truth=True,native_calls=0,first_spatial_counterexample=None,status="capacity_alert")
+    issued={**default,"recommended":True,"harmful":True,"active":True,"alarm":False,
+            "common_pass":False,"actual_cost":240,"cost_change":40}
+    first,second=summarize([dict(default,replicate=0),dict(issued,replicate=0),dict(default,replicate=1)])
+    assert first["histories"]==2 and first["coverage"]==.5 and first["harm_rate"]==1
+    assert first["mean_cost_change"]==20 and first["alert_tp"]==first["alert_fn"]==1
+    assert second["histories"]==1 and second["harm_rate"] is None and second["mean_cost_change"]==0
 
 
 @pytest.mark.parametrize("name",["point","mean","unpaired","uniform","ocba","residual"])
