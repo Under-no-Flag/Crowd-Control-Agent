@@ -36,3 +36,16 @@ doc/record/assets/2026-12-01_*_development_playbacks.zip binary
 doc/record/assets/2026-12-01_三场景核验时机与上游断面独立结果.json text eol=lf
 doc/record/assets/2026-12-01_原封存反转题核验时刻与断面复核.json text eol=lf
 doc/record/assets/2026-12-01_三场景核验时机与上游断面独立结果_公开观测.json text eol=lf
+
+# Reproduce the registered absolute-budget assessment code and source protocol bytes.
+scripts/paper_b_residual_search.py text eol=lf
+scripts/paper_b_certify_actions.py text eol=lf
+config/experiments/five_site_queue.json text eol=lf
+config/experiments/protocols/five_sites.json text eol=lf
+config/experiments/protocols/trc_conditional.json text eol=crlf
+config/experiments/protocols/trc_confirmatory.json text eol=lf
+config/experiments/protocols/trc_balanced.json text eol=lf
+config/experiments/protocols/trc_publication.json text eol=lf
+config/experiments/presets/paper_b_scene_sufficiency.json text eol=lf
+config/experiments/presets/paper_b_budget_methods.json text eol=lf
+doc/record/assets/2026-12-02_八方法同预算评测登记.json text eol=lf

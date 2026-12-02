@@ -1,0 +1,19 @@
+{
+  "benchmark": "budget_methods",
+  "id": "budget_methods_20261202",
+  "source": "config/experiments/protocols/trc_publication.json",
+  "diagnostics": "config/experiments/presets/paper_b_scene_sufficiency.json",
+  "algorithms": "config/experiments/protocols/five_sites.json",
+  "queue": "config/experiments/five_site_queue.json",
+  "methods": ["rule", "point", "mean", "unpaired", "blackbox", "uniform", "ocba", "residual"],
+  "budgets": {"development": [6, 12, 18, 24, 36], "test": [12, 24]},
+  "histories": {"development": {"station": 5, "gorge": 6, "bund_waterfront": 4}, "test": {"station": 12, "gorge": 15, "bund_waterfront": 12}},
+  "orders": {"search": [0,1,2,3,4,5,6,7], "confirmation": [8,9], "reference": {"development": [0], "test": [0,1]}},
+  "errors": [0, 0.15],
+  "native_threads": 16,
+  "workers": 1,
+  "past_levels": {"station": [1,2,3], "gorge": [18,36,60], "bund_waterfront": [0.48,0.525,0.76]},
+  "gorge_coaches": {"arrival":["convoy"], "post_arrivals":[96], "existing_residual_s":[[30,40],[32,42]], "new_dwell_s":[[300,340],[302,342]]},
+  "reference": "config/experiments/heldout/trc_publication.json",
+  "random_design_seed": 20261202
+}

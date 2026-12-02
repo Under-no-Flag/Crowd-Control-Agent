@@ -70,6 +70,8 @@ def schedule(net,case,cfg,prior,w,a,latest):
         for side,p in (("w",west),("e",1-west)):
             net.birth(0,latest["west" if side=="w" else "east"],[side],0)
             net.birth(0,hidden/2,[side],prior["approach_s"]//2)
+            if case.get("conditional_physics"):
+                net.birth(0,cfg["platform_stock"]*p,[side+"s",side],prior["approach_s"])
             for start in cfg["pulse_starts_after_cut_s"]:
                 for t in range(start,start+cfg["pulse_duration_s"]):
                     net.birth(t,cfg["alighters_per_second"]*p,[side+"s",side],prior["approach_s"])
@@ -119,7 +121,7 @@ def schedule(net,case,cfg,prior,w,a,latest):
             lower=cfg["balanced_lower_fraction"] if direction=="balanced" else cfg["shifted_lower_fractions"][int(2*t>=n)]
             for edge,share in (("up",lower),("down",1-lower)):
                 for name,part in ((edge,prior["original_share"]),(edge+"_alt",1-prior["original_share"])):
-                    vol=rate*share*part
+                    vol=rate*share*part*cfg.get("forecast_future_multiplier",1)
                     net.birth(t,vol*(1-cfg["view_probability"]),[name],prior["approach_s"])
                     net.birth(t,vol*cfg["view_probability"],[name],prior["approach_s"]+wait)
                     if t<prior["approach_s"]:
@@ -179,12 +181,20 @@ def coarse_outcome(case,cfg,prior,w,a,packet):
             caps["north"]*=north
             caps["south"]*=south or canal
         elif scene=="bund_waterfront":
-            for e,opened in zip(("up","down"),gate_access(cfg,a,t+case["cut"])):
+            for e,opened in zip(("up","down"),gate_access(cfg,"up_only" if a=="split" else a,t+case["cut"])):
                 if not opened:
                     caps[e]=0
                     if a!="metered":
                         divert.append((e,e+"_alt",prior["diversion_s"]))
+            if a=="split" and case["cut"]<=t+case["cut"]<case["cut"]+cfg["control_s"]:
+                caps["up_alt"]=0
+                divert.append(("up_alt","up",prior["diversion_s"]))
         q=net.step(t,caps,divert)
+        if case.get("conditional_physics") and scene=="station":
+            for e in ("ws","es"):
+                series[e+"_flow"].append(net.admitted[e])
+        if case.get("conditional_physics") and scene=="bund_waterfront":
+            series["entrance_queue"].append(max(q.values()))
         occ={e:v+net.admitted[e]*min(6,net.delay[e]) for e,v in q.items()}
         for e in q:
             series[e].append(occ[e])
@@ -212,5 +222,16 @@ def coarse_outcome(case,cfg,prior,w,a,packet):
         groups=([["side"],["main"],["north","south"],["market"]] if scene=="quays" else
                 [["court"],["garden"],["main"],["low","high"],["court","main"]])
         ans=dict(cost=-exits,exit=exits,streak=[streak(group,20,prior["local_share"]) for group in groups])
+    if case.get("conditional_physics") and scene=="station":
+        sides={}
+        for name,edge in (("West","w"),("East","e")):
+            flow=series[edge+"s_flow"]
+            sides[name]=dict(sustained_s=streak([edge],105,strict=True),
+                             max_completed_per_window=max(sum(flow[i-60:i]) for i in range(60,len(flow)+1)))
+        ans["capacity"]=dict(hall_limit=105,stair_limit=170,sides=sides)
+    if case.get("conditional_physics") and scene=="bund_waterfront":
+        ans.update(exits=exits,local_streaks={"upper":ans["streak"][0]},
+                   entrance_peaks={"maximum":max(series["entrance_queue"])},
+                   cost_by_terminal_weight={"60":cost+60*sum(q.values())})
     return dict(**ans,entered=net.entered,exited=net.exited,in_transit=net.transit,
                 queued=sum(q.values()),diverted=net.diverted,max_conservation_error=net.max_error)

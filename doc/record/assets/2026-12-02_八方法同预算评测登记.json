@@ -1,0 +1,170 @@
+{
+  "id": "budget_methods_20261202",
+  "source_commit": "749dadee183fa9169ee58127ada8be9b18d5bfba",
+  "release": {
+    "development": "c661ffec604f8e23c9a2ce3a83eb9ade8a67f68239b7e2c0dfc3b9c2eed46910",
+    "test": "a9d17450ee2fde7e2775fc878e4820394fc3b0f99c6229ebb7051f04e46185d6"
+  },
+  "public_design": "596aa12fe61d73da83b7cb063f427d631502b4683514d78b9472d48e5668e747",
+  "method_design": "39ab3506a37bc76b3d43ed502713cd1dde0344132aff707d727e40987e955c2d",
+  "method_and_score_code": {
+    "config/experiments/protocols/five_sites.json": "4d9ecf05de75129b2f69bc37e191dcc03874de1791bcd7aaeaf2af152eff2d80",
+    "config/experiments/five_site_queue.json": "3582e81d7568ee42bb9ed54dd8ba881301b861471f2e157e5e099e7aaf59a524",
+    "config/experiments/protocols/trc_publication.json": "cda459d4b61627028ad0c1ecd8a4661aabfb157881e831709d55b81bb911e25c",
+    "config/experiments/presets/paper_b_scene_sufficiency.json": "6727cdeab7d10d0511344cd795533fb02bfc29145297d540fdd840be35a3d0c7",
+    "config/experiments/protocols/trc_conditional.json": "2c6fc6783f3082461fa9a1799f811bf130d0e58e4cd42d064ca0f2b159154fb7",
+    "config/experiments/protocols/trc_confirmatory.json": "5299dd7ad74f0830435ef029debb77719d0b60a372362fcb8e3ec9b8cd95a2dd",
+    "config/experiments/protocols/trc_balanced.json": "87b4623150dbafc65c4facc022a85a29dbd9132f22994252c663f535bc606f1f",
+    "scripts/paper_b_residual_search.py": "8cd035c2de5f6ed6bad189a268d85dcc6ff33b19b4accc7e56b9fecbffb200d2",
+    "scripts/paper_b_certify_actions.py": "a6ceab7ab7d33049a0dba3b62ae9c5688e150083ca4c05246a07189bfc6e6a7c",
+    "src/crowd_control_agent/methods/assessment/budget_design.py": "8412823490bf7b3fcdcb907ba666a32d2638d2f137de6ff65e16dbb0ce1f01ae",
+    "src/crowd_control_agent/methods/assessment/budget_comparison.py": "2e8d897b5aa082fcde93165edafdee8c4ef5e883374e2aaacac37515892ee0e3",
+    "src/crowd_control_agent/methods/assessment/flow_network.py": "63f6f2d0632442e12a71cd3a46c4daf839d79d185d2a166bf97e12148410479f",
+    "src/crowd_control_agent/methods/assessment/comparison.py": "62b8b6a7e5dbebbb07f9f2a9240dc2d1f4f45aeb8727d9b6712a65a899ebbc66",
+    "src/crowd_control_agent/methods/assessment/neural.py": "46fb9af0d1ff4d38fbe3dbce375d8aff68cf6c4f98967ac5a93857e5bf1e831f",
+    "src/crowd_control_agent/orchestration/budget_methods.py": "c79f1c24d00acac0cb1dfd6334715aee40ac3c6f487a9d6c418b0b6f2278c3f7",
+    "src/crowd_control_agent/orchestration/budget_trials.py": "582898c4516806f0f62b8ac28d411fd784c7258d2c2bcf32291cdebcfd54f309",
+    "src/crowd_control_agent/orchestration/conditional_queries.py": "657421ee6c48f986976abcdf9f4e8528862989180859618aa31217ce257bf4df",
+    "src/crowd_control_agent/evaluation/budget_methods.py": "3f742ddce43ddc6517a2f477ec9f6204d1fe573fcd0c888d5fcebe6941c0b8f8",
+    "src/crowd_control_agent/evaluation/inspection_timing.py": "f680f9570e952c69d4a085274fce73f89c60a1f835694fee7f4d2b5aa94f0485",
+    "src/crowd_control_agent/evaluation/conditional_test.py": "2b75a5dd38e2c7d517b9a8ba0536bfa5ffb497171cf479cd1e78dc4dbc7a7ac1",
+    "src/crowd_control_agent/evaluation/benchmark.py": "d38c19ad4571629826c267a481dae87da0ae1498869d9256cd44fb9eb3a70439",
+    "src/crowd_control_agent/evaluation/scene_sufficiency.py": "7fe595bde9859493eaec3a4e7be20dbecf29780013f789b3a87034b40a9ccafa"
+  },
+  "trial_schedule": "3fa54e9665a63f8be846a0acf91ffd64e6e3e7607110e9e4cc9f18fb74efabcd",
+  "roster": {
+    "development": {
+      "station": [
+        6,
+        7,
+        9,
+        10,
+        15
+      ],
+      "gorge": [
+        3,
+        4,
+        5,
+        6,
+        10,
+        17
+      ],
+      "bund_waterfront": [
+        2,
+        3,
+        11,
+        12
+      ]
+    },
+    "test": {
+      "station": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "gorge": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "bund_waterfront": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  "methods": [
+    "rule",
+    "point",
+    "mean",
+    "unpaired",
+    "blackbox",
+    "uniform",
+    "ocba",
+    "residual"
+  ],
+  "budgets": {
+    "development": [
+      6,
+      12,
+      18,
+      24,
+      36
+    ],
+    "test": [
+      12,
+      24
+    ]
+  },
+  "sensor_relative_error": [
+    0,
+    0.15
+  ],
+  "orders": {
+    "search": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "confirmation": [
+      8,
+      9
+    ],
+    "reference": {
+      "development": [
+        0
+      ],
+      "test": [
+        0,
+        1
+      ]
+    }
+  },
+  "microscopic_query_order_offset": 32,
+  "native_threads": 16,
+  "max_simultaneous_native": 1,
+  "submissions": {
+    "development": 1200,
+    "test": 1248
+  },
+  "evaluation_order_rows": {
+    "development": 1200,
+    "test": 2496
+  }
+}

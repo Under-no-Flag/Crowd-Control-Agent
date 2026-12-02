@@ -90,7 +90,8 @@ def _posterior_output(kernel, indices, observed, sample_se, trend, amplitude, be
 
 
 class _Search:
-    def __init__(self, features, coarse, actions, seeds, budget, query, initial_worlds, method, settings):
+    def __init__(self, features, coarse, actions, seeds, budget, query, initial_worlds, method, settings,
+                 partial_initial=False, early_veto=False):
         self.worlds = list(features)
         self.actions = list(actions)
         self.seeds = list(seeds)
@@ -99,6 +100,8 @@ class _Search:
         self.budget = budget
         self.query = query
         self.method = method
+        self.partial_initial = partial_initial
+        self.early_veto = early_veto
         if method not in ("residual", "blackbox", "ocba", "uniform"):
             raise ValueError("unknown search method")
         for name, values in (("worlds", self.worlds), ("actions", self.actions), ("seeds", self.seeds),
@@ -111,7 +114,7 @@ class _Search:
             raise ValueError("not enough paired seeds")
         if isinstance(budget, bool) or not isinstance(budget, Integral) or budget < 0:
             raise ValueError("budget must count nonnegative integer native runs")
-        if budget < len(self.initial)*len(self.actions)*settings.min_reps:
+        if budget < (settings.min_reps if partial_initial else len(self.initial)*len(self.actions)*settings.min_reps):
             raise ValueError("budget cannot fund the common initial design")
         self.base = self.actions[0]
         self.kernel = _length_scaled_kernel(features, self.worlds, settings.length_scale)
@@ -270,11 +273,16 @@ class _Search:
     def run(self):
         for w in self.initial:
             for a in self.actions:
-                self.take(w, a, self.seeds[:self.cfg.min_reps], "initial")
+                seeds=self.seeds[:self.cfg.min_reps]
+                if not self.partial_initial or self.cost(w,a,seeds)<=self.budget-len(self.trace):
+                    self.take(w, a, seeds, "initial")
         turn = 0
         while len(self.trace) < self.budget:
             cells = self.summarize()
-            selected = self.next_design(cells, self.rejected(cells), turn)
+            rejected=self.rejected(cells)
+            if self.early_veto and all(a in rejected for a in self.actions[1:]):
+                break
+            selected = self.next_design(cells, rejected, turn)
             if selected is None:
                 break
             self.take(*selected)
@@ -285,7 +293,8 @@ class _Search:
                     trace=self.trace, allocations=self.history)
 
 
-def run_search(features, coarse, actions, seeds, budget, query, *, initial_worlds, method="residual", settings=None):
+def run_search(features, coarse, actions, seeds, budget, query, *, initial_worlds, method="residual", settings=None,
+               partial_initial=False, early_veto=False):
     """Run B17–B21 on a finite public scenario pool, without evaluator access.
 
     features[world] is a vector. coarse[world][action] and the on-demand
@@ -301,4 +310,5 @@ def run_search(features, coarse, actions, seeds, budget, query, *, initial_world
     it does not access coarse, or use microscopic vetoes to guide selection.
     """
     cfg = settings if isinstance(settings, SearchSettings) else SearchSettings(**(settings or {}))
-    return _Search(features, coarse, actions, seeds, budget, query, initial_worlds, method, cfg).run()
+    return _Search(features, coarse, actions, seeds, budget, query, initial_worlds, method, cfg,
+                   partial_initial, early_veto).run()
