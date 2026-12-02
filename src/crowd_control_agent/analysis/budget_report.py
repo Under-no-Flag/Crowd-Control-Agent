@@ -121,6 +121,7 @@ def check_released_packets(campaign,queries,outcomes):
             raise ValueError("Exported participant response differs from the signed native measurements")
     histories={}
     checked=set()
+    fresh=set()
     for r in outcomes:
         key=r["split"],r["site"],r["history"]
         if key not in histories:
@@ -139,7 +140,15 @@ def check_released_packets(campaign,queries,outcomes):
             if source is None or read(source/"observations.json")!=public:
                 raise ValueError("A scored control failed to reproduce both enrolled sensor tracks")
             checked.add(tag)
-    return dict(native_responses=len(queries),reference_branches_with_both_tracks=len(checked))
+            if source.is_relative_to(campaign.store/"reference16"):
+                fresh.add(source)
+    native_probes=sum(1 for _ in (campaign.store/"probes").glob("*/*/*/*/*/r*/t0/*/branch.json"))
+    new_references=sum(1 for _ in (campaign.store/"reference16").glob("*/*/*/*/r*/t0/*/branch.json"))
+    if native_probes<len(queries) or new_references<len(fresh):
+        raise ValueError("Incomplete native archive at export")
+    return dict(native_responses=len(queries),all_native_probe_runs=native_probes,
+                reference_branches_with_both_tracks=len(checked),new_scoring_simulations=new_references,
+                realized_reference_branches_from_new_runs=len(fresh))
 
 
 def export(campaign,release):
