@@ -103,6 +103,45 @@ def efficiency_figure(path,table,config):
     plt.close(fig)
 
 
+def check_released_packets(campaign,queries,outcomes):
+    from crowd_control_agent.evaluation.budget_methods import Reference
+    fields={"station":["cost","peak","exit"],"gorge":["cost","streak","exit"],
+            "bund_waterfront":["blocked","terminal_blocked","entrance_peaks","local_streaks",
+                               "cost_by_terminal_weight","spatial_pass","exits"]}
+    for item in queries.values():
+        q,site=item["query"],item["site"]
+        cell=(campaign.store/"probes"/item["split"][0]/digest(q["past_load"])[:12]/site/
+              f"h{item['history']:02d}"/digest(q["state"])/f"r{q['replicate']}"/"t0"/q["control"])
+        row=read(cell/"result.json")
+        expected={k:row[k] for k in fields[site]}
+        if site=="station":
+            expected["capacity"]=read(cell/"capacity.json")
+        expected["simulated_at_issue"]=read(cell/"observations.json")["0"]
+        if expected!=item["response"] or row["database"]!=item["database"]:
+            raise ValueError("Exported participant response differs from the signed native measurements")
+    histories={}
+    checked=set()
+    for r in outcomes:
+        key=r["split"],r["site"],r["history"]
+        if key not in histories:
+            histories[key]=Reference(campaign,*key),read(campaign.anchor(*key)/"observations.json")
+        reference,public=histories[key]
+        arms=[(reference.base,r["usual_database"])]
+        if r["recommended"]:
+            arms.append((r["issued"],r["action_database"]))
+        for arm,database in arms:
+            tag=(*key,r["replicate"],arm,database)
+            if tag in checked:
+                continue
+            options=(folder for t,_,folder in reference.candidates(reference.actual,arm,r["replicate"])
+                     if t==r["reference_threads"])
+            source=next((folder for folder in options if read(folder/"branch.json")["database"]==database),None)
+            if source is None or read(source/"observations.json")!=public:
+                raise ValueError("A scored control failed to reproduce both enrolled sensor tracks")
+            checked.add(tag)
+    return dict(native_responses=len(queries),reference_branches_with_both_tracks=len(checked))
+
+
 def export(campaign,release):
     cfg=campaign.cfg
     score=campaign.store/"scores"
@@ -135,7 +174,9 @@ def export(campaign,release):
             queries.setdefault(key,public)
             references.append(key)
         decisions[name]={**method,"ordered_query_ids":references,"submission_sha256":seal}
-    physical=[{k:v for k,v in row.items() if k!="reference_world"} for row in read(score/"outcomes.json")]
+    outcomes=read(score/"outcomes.json")
+    packets=check_released_packets(campaign,queries,outcomes)
+    physical=[{k:v for k,v in row.items() if k!="reference_world"} for row in outcomes]
     if len(queries)!=verified["distinct_participant_branches"] or sum(len(r["ordered_query_ids"]) for r in
         decisions.values())!=verified["charged_calls"] or len(physical)!=release["history_order_rows"]:
         raise ValueError("Public evidence and independent verification disagree")
@@ -143,13 +184,13 @@ def export(campaign,release):
         archive_entry(z,"decisions.jsonl","".join(json_line(v) for v in decisions.values()))
         archive_entry(z,"purchases.jsonl","".join(json_line({"id":k,**v}) for k,v in sorted(queries.items())))
         archive_entry(z,"outcomes.jsonl","".join(map(json_line,physical)))
-        archive_entry(z,"verification.json",json.dumps(verified,ensure_ascii=False,indent=2))
+        archive_entry(z,"verification.json",json.dumps({**verified,**packets},ensure_ascii=False,indent=2))
     with ZipFile(zip_path) as z:
         if z.testzip() is not None:
             raise ValueError("The portable evidence archive failed its CRC check")
     fig=assets/(STEM+"中档反例发现.png")
     efficiency_figure(fig,table,cfg)
-    manifest=dict(**release,verification=verified,public_files={p.name:sha(p) for p in (csv_path,zip_path,fig)})
+    manifest=dict(**release,verification={**verified,**packets},public_files={p.name:sha(p) for p in (csv_path,zip_path,fig)})
     write(assets/(STEM+"评测结果.json"),manifest)
     record_tables(campaign,table,verified,manifest)
     return manifest
