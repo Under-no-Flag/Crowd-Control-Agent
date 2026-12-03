@@ -1,0 +1,80 @@
+{
+  "scenes": {
+    "station": {
+      "model": "D:\\PHDResearch\\Crowd-Control-Agent\\models\\anonymous_station\\station.mm",
+      "target": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "distance_m": 800.0,
+      "up": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "u_span": 148.0,
+      "v_span": 49.6,
+      "width_px": 2220,
+      "height_px": 744,
+      "eye": [
+        0.0,
+        802.5,
+        0.0
+      ],
+      "fov_deg": 3.551201053114546,
+      "image": "basemap_station.png"
+    },
+    "gorge": {
+      "model": "D:\\PHDResearch\\Crowd-Control-Agent\\models\\scenic_gorge\\gorge.mm",
+      "target": [
+        -7.5,
+        4.0,
+        8.75
+      ],
+      "distance_m": 800.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "u_span": 103.0,
+      "v_span": 51.5,
+      "width_px": 2200,
+      "height_px": 1100,
+      "eye": [
+        -7.5,
+        804.0,
+        8.75
+      ],
+      "fov_deg": 3.6871428212266313,
+      "image": "basemap_gorge.png"
+    },
+    "bund": {
+      "model": "D:\\PHDResearch\\Crowd-Control-Agent\\artifacts\\bund_behavior\\bund_behavior.mm",
+      "target": [
+        35.0,
+        1.5,
+        132.0
+      ],
+      "distance_m": 900.0,
+      "up": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "u_span": 308.0,
+      "v_span": 154.0,
+      "width_px": 2400,
+      "height_px": 1200,
+      "eye": [
+        35.0,
+        901.5,
+        132.0
+      ],
+      "fov_deg": 9.780128187321246,
+      "image": "basemap_bund.png"
+    }
+  },
+  "success": true
+}

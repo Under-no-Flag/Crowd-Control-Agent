@@ -1,0 +1,59 @@
+{
+  "out_dir": "D:\\PHDResearch\\Crowd-Control-Agent\\Writing\\figures\\2026-12-03_three_scenes_setup",
+  "scenes": {
+    "station": {
+      "model": "D:\\PHDResearch\\Crowd-Control-Agent\\models\\anonymous_station\\station.mm",
+      "target": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "distance_m": 800.0,
+      "up": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "u_span": 148.0,
+      "v_span": 49.6,
+      "width_px": 2220,
+      "height_px": 744
+    },
+    "gorge": {
+      "model": "D:\\PHDResearch\\Crowd-Control-Agent\\models\\scenic_gorge\\gorge.mm",
+      "target": [
+        -7.5,
+        4.0,
+        8.75
+      ],
+      "distance_m": 800.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "u_span": 103.0,
+      "v_span": 51.5,
+      "width_px": 2200,
+      "height_px": 1100
+    },
+    "bund": {
+      "model": "D:\\PHDResearch\\Crowd-Control-Agent\\artifacts\\bund_behavior\\bund_behavior.mm",
+      "target": [
+        35.0,
+        1.5,
+        132.0
+      ],
+      "distance_m": 900.0,
+      "up": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "u_span": 308.0,
+      "v_span": 154.0,
+      "width_px": 2400,
+      "height_px": 1200
+    }
+  }
+}
