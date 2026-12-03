@@ -1,0 +1,71 @@
+{
+  "station": {
+    "frame": 85,
+    "second": 85.0,
+    "population": 249,
+    "model_sha256": "3dac0208cb981e13de09f546d4b8c43ecb737976ed1387e7ada285ddf4907363",
+    "database_sha256": "500e8d9808c5b1a1f88e2cb558167d0ff513e8e682fe3a06ca016c1e7b325b66",
+    "surface_sha256": "37106fb9e8370acbd0a187ff42ef91dbf70aef54c8d1789d83d275293cdb706f",
+    "oblique_camera": {
+      "eye": [
+        10,
+        96,
+        103
+      ],
+      "target": [
+        0,
+        1,
+        0
+      ],
+      "vertical_fov_deg": 28,
+      "tilt_from_nadir_deg": 47.447643177768306,
+      "width_at_target_m": 129.88451743258022
+    }
+  },
+  "gorge": {
+    "frame": 500,
+    "second": 100.0,
+    "population": 164,
+    "model_sha256": "c131b20212d9b0b9e24a1fe616041ee2b1365eaeef78456b9434e3eefda7e521",
+    "database_sha256": "ba1ccdf88c8cfc5f95ec1bbc276627d170d625a99c56944541321699c5abaabc",
+    "surface_sha256": "6c1bf6a770c4492bd6b513fd98a082cd9e4581368a07252d94d537499a094a43",
+    "oblique_camera": {
+      "eye": [
+        -38,
+        66,
+        -90
+      ],
+      "target": [
+        -7,
+        3,
+        7
+      ],
+      "vertical_fov_deg": 33,
+      "tilt_from_nadir_deg": 58.25662978483512,
+      "width_at_target_m": 131.53551745446316
+    }
+  },
+  "bund": {
+    "frame": 170,
+    "second": 170.0,
+    "population": 658,
+    "model_sha256": "5ea6bb1d2e68df68f5b975ec6e205c77a8577290b3e606275ae5a57b41d8f494",
+    "database_sha256": "9e1b3fa02e89398dbbe964f0e4d029e37a76a62158e34f3a00ded5463d189d79",
+    "surface_sha256": "598f690439713ae4077a233ea28caf86f4a7444c992980876b1f241f4351e57d",
+    "oblique_camera": {
+      "eye": [
+        -149,
+        183,
+        131
+      ],
+      "target": [
+        49,
+        2,
+        131
+      ],
+      "vertical_fov_deg": 23,
+      "tilt_from_nadir_deg": 47.56827388851225,
+      "width_at_target_m": 202.39604997530273
+    }
+  }
+}

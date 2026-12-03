@@ -1,4 +1,5 @@
 """Host wrapper that acquires single_console() lock before capturing MassMotion top-down basemaps."""
+
 import json
 import os
 from pathlib import Path
@@ -11,7 +12,9 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 
 from crowd_control_agent.orchestration.native_capacity import single_console
 
-INSTALL = Path(os.environ.get("MASSMOTION_HOME", "C:/Program Files/Oasys/MassMotion 11.0"))
+INSTALL = Path(
+    os.environ.get("MASSMOTION_HOME", "C:/Program Files/Oasys/MassMotion 11.0")
+)
 CONSOLE = INSTALL / "MassMotionConsole.exe"
 
 
@@ -76,5 +79,32 @@ def main():
     print("Captured all three MassMotion top-down basemaps successfully.")
 
 
+def export_replays(job_path):
+    """Export saved frames and figure-specific models in separate SDK hosts."""
+    job_path = job_path.resolve()
+    job = json.loads(job_path.read_text())
+    for key in job["scenes"]:
+        result = subprocess.run(
+            [
+                str(CONSOLE),
+                "--project",
+                str(INSTALL / "Examples/Journey_Simple.mm"),
+                "--scriptfile",
+                str(THIS_DIR / "capture_worker_sdk.py"),
+            ],
+            env={
+                **os.environ,
+                "TOPDOWN_CAPTURE_JOB": str(job_path),
+                "FIGURE_SCENE": key,
+            },
+        )
+        frame_path = Path(job["out_dir"]) / f"{key}_frame.json"
+        if result.returncode or not frame_path.exists():
+            raise RuntimeError(f"{key} replay capture failed ({result.returncode})")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == "--export-replays":
+        export_replays(Path(sys.argv[2]))
+    else:
+        main()

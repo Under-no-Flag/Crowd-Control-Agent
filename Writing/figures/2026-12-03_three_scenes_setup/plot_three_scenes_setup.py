@@ -22,14 +22,14 @@ from experiment_style import FONT, INK, LINE, WIDTH_MM, apply_style
 
 # Academic cartographic palette: strictly zero red and zero purple
 PALETTE = {
-    "blind_fill": (0.31, 0.40, 0.49, 0.11),
-    "blind_hatch": "#6a7d8f",
+    "blind_fill": (0.89, 0.92, 0.98, 0.19),
+    "blind_hatch": "#435473",
     "blind_edge": "#4c6073",
-    "obs_fill": (0.045, 0.545, 0.475, 0.28),
-    "obs_edge": "#086b5e",
-    "ctrl_fill": (0.835, 0.530, 0.055, 0.28),
+    "obs_fill": (0.04, 0.80, 0.80, 0.43),
+    "obs_edge": "#006674",
+    "ctrl_fill": (1.0, 0.67, 0.10, 0.60),
     "ctrl_fill_light": (0.835, 0.530, 0.055, 0.14),
-    "ctrl_edge": "#965900",
+    "ctrl_edge": "#a35100",
     "route_primary": "#0c436b",
     "route_divert": "#1c6e3d",
     "node_origin": "#0c436b",
@@ -37,24 +37,6 @@ PALETTE = {
     "node_exit": "#26333f",
     "grid_line": "#2d5d7b",
 }
-
-
-def prepare_basemap(png_path, desat=0.58, white_blend=0.38, clamp_warm=True):
-    """Load MassMotion RGB basemap, remove any red/purple tint, softly desaturate,
-    and lift luminance so overlaid operational layers achieve clean figure-ground contrast.
-    """
-    img = plt.imread(str(png_path))[..., :3].astype(float)
-    if clamp_warm:
-        excess_r = np.maximum(0.0, img[..., 0] - (img[..., 1] * 1.04 + 0.015))
-        img[..., 0] = img[..., 0] - 0.80 * excess_r
-        img[..., 1] = np.clip(img[..., 1] + 0.14 * excess_r, 0.0, 1.0)
-        excess_rb = np.maximum(0.0, np.minimum(img[..., 0], img[..., 2]) - img[..., 1])
-        img[..., 0] = img[..., 0] - 0.70 * excess_rb
-    if desat > 0:
-        gray = 0.299 * img[..., 0] + 0.587 * img[..., 1] + 0.114 * img[..., 2]
-        img = (1.0 - desat) * img + desat * gray[..., None]
-    img = (1.0 - white_blend) * img + white_blend * 1.0
-    return np.clip(img, 0.0, 1.0)
 
 
 def make_projector(meta_scene, u_center, v_center):
@@ -117,7 +99,7 @@ def add_obs_poly(ax, pts, zorder=4.2):
             closed=True,
             facecolor=PALETTE["obs_fill"],
             edgecolor="white",
-            linewidth=0.9,
+            linewidth=1.7,
             zorder=zorder,
         )
     )
@@ -127,7 +109,7 @@ def add_obs_poly(ax, pts, zorder=4.2):
             closed=True,
             facecolor="none",
             edgecolor=PALETTE["obs_edge"],
-            linewidth=0.65,
+            linewidth=0.85,
             zorder=zorder + 0.1,
         )
     )
@@ -237,7 +219,13 @@ def label(ax, x, y, text, color=None, ha="center", target=None):
         va="center",
         color=color or INK["text"],
         fontsize=FONT["note"],
-        bbox=dict(boxstyle="square,pad=0.12", fc="white", ec="none", alpha=0.91),
+        bbox=dict(
+            boxstyle="round,pad=0.14,rounding_size=0.12",
+            fc="white",
+            ec="#84959f",
+            lw=0.35,
+            alpha=0.97,
+        ),
         arrowprops=leader,
         zorder=10,
     )
@@ -256,9 +244,9 @@ def marker(ax, xy, symbol, key):
     )
 
 
-def scale_bar(ax, length):
+def scale_bar(ax, length, right=0.965):
     width = length / abs(np.diff(ax.get_xlim())[0])
-    right, y = 0.965, 0.073
+    y = 0.073
     ax.plot(
         [right - width, right],
         [y, y],
@@ -322,9 +310,9 @@ def station(ax, meta, controlled):
             for door in (-3.5, 3.5):
                 marker(ax, proj(car + door, 14.8 * side, 0), "o", "node_origin")
 
-    label(ax, -60, -13, "West exit")
-    label(ax, 60, -13, "East exit")
-    label(ax, 0, 0, "Concourse")
+    label(ax, -57, -15, "West exit")
+    label(ax, 57, -15, "East exit")
+    label(ax, 0, -1, "Hall")
     if controlled:
         add_ctrl_poly(ax, rect_pts(-60.85, -56.15, 0.44, 1.46, proj, 5))
         route(
@@ -345,7 +333,7 @@ def station(ax, meta, controlled):
             target=proj(-58.5, 1.45, 5),
         )
     else:
-        label(ax, -51, 17, "Observed hall", PALETTE["obs_edge"], target=proj(-53, 6, 5))
+        label(ax, -49, 18, "Observed hall", PALETTE["obs_edge"], target=proj(-53, 6, 5))
     scale_bar(ax, 20)
 
 
@@ -407,9 +395,9 @@ def gorge(ax, meta, controlled):
         "Return via ridge trail" if controlled else "Elevated return trail",
         PALETTE["route_divert"] if controlled else None,
     )
-    label(ax, 28, -9, "Viewing deck")
-    label(ax, -43, -4.5, "Entrance plaza")
-    scale_bar(ax, 10)
+    label(ax, 26, -9, "Viewing deck")
+    label(ax, -42, -5.5, "Entry plaza")
+    scale_bar(ax, 10, right=0.62)
 
 
 def bund(ax, meta, controlled, layout):
@@ -499,9 +487,9 @@ def bund(ax, meta, controlled, layout):
         )
     else:
         route(ax, "ch7-descent", center[::-1], proj, arrows=(0.74,), radius=0)
-    label(ax, 13, 86, "Huangpu River")
+    label(ax, 20, 90, "Huangpu R.")
     label(ax, 144, 90, "Upper platform", target=proj(139, 67, 3.108))
-    label(ax, 147, 8, "Lower promenade", target=proj(120, 36, 0.13))
+    label(ax, 155, -5, "Lower promenade", target=proj(120, 36, 0.13))
     label(
         ax,
         179,
@@ -519,7 +507,7 @@ def bund(ax, meta, controlled, layout):
         target=proj(64, 45.55, 1.6),
     )
     if not controlled:
-        label(ax, 38, -17, "Nanjing E. Rd", target=proj(13, -21, -1.04))
+        label(ax, 27, -20, "Nanjing E. Rd", target=proj(13, -21, -1.04))
         for name, text_x, text_y in (("Stair05", 20, 66), ("Stair08", 250, 35)):
             ends = conns[name]["explicit_goal_lines"]
             midpoint = map_order(np.mean(ends, axis=(0, 1)))
@@ -528,7 +516,8 @@ def bund(ax, meta, controlled, layout):
 
 
 def main():
-    meta = json.loads((THIS_DIR / "basemaps_meta.json").read_text())["scenes"]
+    capture = json.loads((THIS_DIR / "capture_replay_job.json").read_text())
+    meta = capture["scenes"]
     layout = json.loads(
         (ROOT_DIR / "config/geometry/bund_behavior_layout.json").read_text()
     )
@@ -541,66 +530,71 @@ def main():
             "(a)  Double-ended rail transit hub",
             "Regular gates open",
             "West reserve gate open · u₁",
-            [-74, 74, 24.8, -24.8],
-            [-72, 72],
-            [25, -24],
         ),
         (
             "gorge",
             "(b)  Narrow-bridge scenic loop",
             "Two-way bridge",
-            "One-way bridge with elevated return · u₁",
-            [44, -59, -17, 34.5],
-            [42, -58],
-            [-14.5, 32],
+            "One-way loop · u₁",
         ),
         (
             "bund",
             "(c)  Shanghai Bund waterfront",
             "Two-way ramp at Ch. 7",
-            "Ch. 7 up only · Ch. 6 down only · u₅",
-            [-22, 286, -42, 112],
-            [-18, 282],
-            [-34, 100],
+            "Ch. 7 up / Ch. 6 down · u₅",
         ),
     ]
     width = WIDTH_MM["full"]
     margin, gutter = 3.0, 3.0
-    cell = (width - 2 * margin - gutter) / 2
-    heights = [
-        cell * abs((ylim[1] - ylim[0]) / (xlim[1] - xlim[0]))
-        for _, _, _, _, _, xlim, ylim in scenes
-    ]
+    view_w = cell = (width - 2 * margin - 2 * gutter) / 3
+    pixel_w, pixel_h = capture["panel_size_px"]
+    heights = [cell * pixel_h / pixel_w] * len(scenes)
     height = 9 + sum(heights) + 3 * 15 + 14
     fig = plt.figure(figsize=(width / 25.4, height / 25.4))
 
     def heading(x, y, text, **style):
         fig.text(x / width, 1 - y / height, text, va="center", **style)
 
-    for i, title in enumerate(
-        ("Baseline movement (u₀)", "Movement under the indicated control")
-    ):
-        x = margin + i * (cell + gutter)
-        heading(x, 4, title, fontsize=FONT["axis"], color=INK["text"])
+    columns = (
+        (margin, view_w, "MassMotion scene"),
+        (margin + view_w + gutter, cell, "Baseline (u₀)"),
+        (margin + view_w + 2 * gutter + cell, cell, "With control"),
+    )
+    for x, col_w, title in columns:
+        heading(x, 4, title, fontsize=FONT["axis"])
         fig.add_artist(
             Line2D(
-                [x / width, (x + cell) / width],
+                [x / width, (x + col_w) / width],
                 [1 - 7 / height] * 2,
                 transform=fig.transFigure,
                 color=INK["axis"],
                 lw=0.7,
             )
         )
+    frames = json.loads((THIS_DIR / "replay_frames.json").read_text())
     top = 9
-    for (key, name, left, right, extent, xlim, ylim), h in zip(scenes, heights):
-        img = prepare_basemap(THIS_DIR / meta[key]["image"], white_blend=0.69)
+    for (key, name, left, right), h in zip(scenes, heights):
+        img = plt.imread(THIS_DIR / f"{key}_plan.png")
+        extent = capture["scenes"][key]["extent"]
+        xlim, ylim = extent[:2], extent[2:]
         heading(margin, top + 2, name, fontsize=FONT["heading"], weight="bold")
+        heading(
+            margin,
+            top + 7,
+            f"Oblique view · {frames[key]['second']:g} s",
+            fontsize=FONT["panel"],
+        )
+        lower = 1 - (top + 10 + h) / height
+        perspective = fig.add_axes([margin / width, lower, view_w / width, h / height])
+        perspective.set_gid(key + "-oblique")
+        oblique = plt.imread(THIS_DIR / f"oblique_{key}.png")
+        perspective.imshow(oblique)
+        perspective.set_axis_off()
         for i, caption in enumerate((left, right)):
-            x = margin + i * (cell + gutter)
+            x = columns[i + 1][0]
             heading(x, top + 7, caption, fontsize=FONT["panel"])
-            ax = fig.add_axes(
-                [x / width, 1 - (top + 10 + h) / height, cell / width, h / height]
-            )
+            ax = fig.add_axes([x / width, lower, cell / width, h / height])
+            ax.set_facecolor(img[0, 0, :3])
             ax.set_gid(key + ("-control" if i else "-baseline"))
             ax.imshow(img, origin="upper", extent=extent, zorder=1)
             ax.set(xlim=xlim, ylim=ylim, aspect="equal", xticks=[], yticks=[])

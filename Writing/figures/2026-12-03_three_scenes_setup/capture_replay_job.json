@@ -1,0 +1,126 @@
+{
+  "out_dir": "C:/CCB/figure-20261203-nine",
+  "scenes": {
+    "station": {
+      "model": "C:/CCB/figure-20261203-nine/station.mm",
+      "target": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "distance_m": 800.0,
+      "up": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "u_span": 144,
+      "v_span": 77.66292134831461,
+      "width_px": 2225,
+      "height_px": 1200,
+      "database": "C:/CCB/figure-20261203-nine/station.mmdb",
+      "second": 85,
+      "extent": [
+        -72.0,
+        72.0,
+        38.831460674157306,
+        -38.831460674157306
+      ],
+      "oblique_camera": {
+        "eye": [
+          10,
+          96,
+          103
+        ],
+        "target": [
+          0,
+          1,
+          0
+        ],
+        "vertical_fov_deg": 28
+      }
+    },
+    "gorge": {
+      "model": "C:/CCB/figure-20261203-nine/gorge.mm",
+      "target": [
+        -7.5,
+        4.0,
+        8.75
+      ],
+      "distance_m": 800.0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "u_span": 100,
+      "v_span": 53.93258426966292,
+      "width_px": 2225,
+      "height_px": 1200,
+      "database": "C:/CCB/figure-20261203-nine/gorge.mmdb",
+      "second": 100,
+      "extent": [
+        42.5,
+        -57.5,
+        -18.21629213483146,
+        35.71629213483146
+      ],
+      "oblique_camera": {
+        "eye": [
+          -38,
+          66,
+          -90
+        ],
+        "target": [
+          -7,
+          3,
+          7
+        ],
+        "vertical_fov_deg": 33
+      }
+    },
+    "bund": {
+      "model": "C:/CCB/migrate-47ff86e/D/PHDResearch/Crowd-Control-Agent/artifacts/bund_behavior/bund_behavior.mm",
+      "target": [
+        35.0,
+        1.5,
+        132.0
+      ],
+      "distance_m": 900.0,
+      "up": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "u_span": 300,
+      "v_span": 161.79775280898878,
+      "width_px": 2225,
+      "height_px": 1200,
+      "database": "C:/CCB/migrate-47ff86e/D/CCB/b6/probes/t/ed5519c159d0/bund_waterfront/h09/98a07f5f99b63195d302b42b56ff8294517863c2b0443fd42226a84138408eec/r8/t0/two_way/waterfront.mmdb",
+      "second": 170,
+      "extent": [
+        -18.0,
+        282.0,
+        -45.89887640449439,
+        115.89887640449439
+      ],
+      "oblique_camera": {
+        "eye": [
+          -149,
+          183,
+          131
+        ],
+        "target": [
+          49,
+          2,
+          131
+        ],
+        "vertical_fov_deg": 23
+      }
+    }
+  },
+  "panel_size_px": [
+    2225,
+    1200
+  ]
+}
