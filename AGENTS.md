@@ -78,8 +78,8 @@
 
 ## 2. 研究方案与数学文档撰写规范
 1. **单向递进结构，禁止“补丁式堆砌”：** 按“现实问题与文献定位 → 系统与因果信息集定义 → 核心理论机制 → 方法与求解流程 → 机理算例 → 实验验证协议”组织全文。所有数学符号必须先定义后使用，不在问题提出节抢跑未定义符号，也不在文末追加割裂的补充说明节；同一文档内符号全局唯一、不重名混用。
-2. **去防御化表达：** 直接写明物理假设、适用前提与实验边界，删除反复自我辩解的免责式赘述（如“本文不追求……”“需要特别澄清的是……”“这并不意味着……”）。
-3. **论文正文屏蔽旧方案调整与非正式排除描述：** 正式论文写作（详见 [Writing/AGENTS.md](Writing/AGENTS.md)）仅以终态学术口径陈述当前方案与实验设定，不将历史原型修订过程、旧方案删改理由、非正式排除说明（如“且系统不读取列车预约台账或个人目的地标签”）或本机运行调度约束写入论文正文；相关迭代依据仅留存于 `doc/plans/` 与 `doc/record/`。
+2. **去防御化与去冗余定语表达：** 直接写明物理假设、适用前提与实验边界，删除反复自我辩解的免责式赘述（如“本文不追求……”“需要特别澄清的是……”“而非替代……”），不堆叠概念已隐含的长定语、默认工程状态修饰、自我背书式评价定语与同义反复（如“全覆盖互斥统计分区集合”“全任务分母恒定、物理意义直观、在……领域均被广泛认可的……评价体系”“经充分标定与公平预算适配的强基准方法”）；方法与指标的合理性由文献依据和精确定义体现，不靠修饰词堆砌自证。
+3. **论文正文屏蔽旧方案调整与非正式排除描述：** 正式论文写作（详见 [Writing/AGENTS.md](Writing/AGENTS.md)）仅以终态学术口径陈述当前方案与实验设定，不将历史原型修订过程、旧方案删改理由（如“摒弃易产生 `NA` 或跨场景拼分的做法”“为避免极小离散情景表”“杜绝简陋基线”）、非正式排除说明（如“且系统不读取列车预约台账或个人目的地标签”）或本机运行调度约束写入论文正文；相关迭代依据仅留存于 `doc/plans/` 与 `doc/record/`。同时严控五类表达失范：**避免项目内部工程黑话**（如“封存输出”）、**避免动作主语错位**（混淆方法动作与评测协议属性）、**严禁一词多义**（如“单点”不得兼指单一情景点估计与域内候选措施）、**避免语言硬压缩与语义残缺**（如“安全单点替代”省略中心语）及**严禁一物多称与抽象层级混用**（如全篇统一用“超载告警”及符号 $z_{\rm alert}$ 对应 $\mathrm{F1}_{\rm alert}$，不混用多套外围/远端联动别名）。
 4. **突出业务研究对象与明确交付内容：**
    - **标题与核心问题必须带研究对象词：** 明确出现**人群、客流、行人、视频观测、通道、排队回溢**等业务对象；总标题聚焦领域研究主线（如“局部视频观测下的人群管控措施效果评估与方案生成”），不用偏局部技术细节的词（如“风险转移与适用边界”）统领全局。
    - **决策输出必须具体可落地：** 方案生成与判别环节必须写清交付给现场指挥的具体内容（**管控点位、措施类型、限流强度与持续时长范围、上下游排队/密度安全余量、启用前现场核验阈值**），不能只写“直接推荐 / 优选 / 条件建议 / 弃权”等抽象分类名。
@@ -126,6 +126,53 @@ C:\Program Files\Oasys\MassMotion 11.0
 同一台机器同时最多运行 **1 个 MassMotion 仿真任务**，每个任务使用 **6 个仿真线程**。此规则适用于新开和断点续跑的任务，并跨终端、实验批次、开发集与留出集统一计数。启动前核对在跑进程、分支回执与封存结果，只补缺失的工作。
 
 生效配置与原生回执均记录线程数。已完整封存的历史按原配置保留。切换线程设置时，同一段历史内的措施对照和参与比较的重复次序须采用一致的设置。
+
+### Windows 云服务器使用指南
+
+#### 连接与文件传输
+
+- 主机为 `SER4396780907`，运行 Windows Server 2022 Datacenter，配置为 Xeon Gold 5218、16 vCPU 和 16 GB 内存。MassMotion 版本为 `11.0.12.0`，命令行程序为 `C:\Program Files\Oasys\MassMotion 11.0\MassMotionConsole.exe`。
+- Mac 已配置 SSH 别名 `massmotion-win`，对应 `Administrator@103.236.87.220` 的公网 TCP `64313`。使用现有 SSH 密钥和主机指纹校验。图形界面使用 Windows App 连接 `103.236.87.220:64312`。这两个公网端口分别转发到服务器的 `22` 和 `3389`。
+- 实验文件可用 `scp` 经 SSH 传输。传完核对 SHA-256，再接入实验目录。需要从百度网盘取文件时，可在服务器上使用 `C:\Users\Administrator\AppData\Local\bdpan\bdpan.exe`。若下载返回 `403/20013`，经授权后可用已登录的 Mac 官方客户端取文件，再用 `scp` 上传。
+- 登录密码、私钥内容和网盘授权令牌由各自的凭据存储管理，避免写入仓库或运行日志。
+
+```bash
+ssh -t massmotion-win powershell.exe -NoLogo -NoProfile
+scp massmotion-win:C:/CCB/logs-47ff86e/submission.log .
+```
+
+#### 论文 B 外滩续跑
+
+该批次使用 `paper_b_budget_methods_six` 预设及提交 `47ff86e` 的代码快照。原始封存回执用于识别已完成的工作，从外滩留出 h09 缺口接到 h12。后台任务 `CrowdControl-PaperB-Bund-Resume-47ff86e` 经统一入口 `python -m crowd_control_agent` 执行 `register` 和 `run`，使用 `--workers 1` 和预设登记的 6 个仿真线程。断开 Mac 的 SSH 或远程桌面后，后台任务继续运行。
+
+| 用途 | 服务器上的实际路径 |
+| --- | --- |
+| 代码快照 | `C:\CCB\migrate-47ff86e\D\PHDResearch\Crowd-Control-Agent` |
+| 仿真编排 Python 3.12 | `C:\CCB\migrate-47ff86e\C\Python312\python.exe` |
+| 神经网络对照 Alphapose | `C:\CCB\migrate-47ff86e\D\Anaconda\envs\Alphapose\python.exe` |
+| 续跑结果、分支数据库和回执 | `C:\CCB\migrate-47ff86e\D\CCB\b6` |
+| 原批次封存回执副本 | `C:\CCB\migrate-47ff86e\D\CCB\b26` |
+| 续跑使用的留出资料 | `C:\CCB\migrate-47ff86e\E\PHDResearch\Crowd-Control-Agent\trc_benchmark` |
+| 后台运行日志 | `C:\CCB\logs-47ff86e` |
+
+后台任务在自身会话中映射 `D:` 和 `E:`。通过 SSH 检查文件时用上表的 `C:` 路径。以下 PowerShell 命令用于核对任务、实际仿真进程和最新进度。
+
+```powershell
+$task = 'CrowdControl-PaperB-Bund-Resume-47ff86e'
+$logs = 'C:\CCB\logs-47ff86e'
+Get-ScheduledTask -TaskName $task | Select-Object TaskName, State
+Get-ScheduledTaskInfo -TaskName $task | Select-Object LastRunTime, LastTaskResult
+Get-Process -Name MassMotion, MassMotionConsole -ErrorAction SilentlyContinue
+Get-Content "$logs\submission.log" -Tail 20
+if (Test-Path "$logs\current.txt") {
+    $run = (Get-Content "$logs\current.txt" -Raw).Trim()
+    Get-Content "$run.campaign.stderr" -Tail 20
+}
+```
+
+- **断点恢复。** 先查调度日志和最近的原生分支日志，确认任务已停、当前没有其他仿真、该批次仍有缺失分支。处理失败原因后，用 `Start-ScheduledTask -TaskName $task` 从原输出目录继续。已有回执和中断记录保留在原目录。
+- **完成核验。** 以新分支的 `.mmdb`、`run_receipt.json`、`branch.json` 和方法目录下的 `method.seal` 确认原生运行及决策封存。完整历史数据库仍保存在台式机，正式 `evaluate` 和 `verify` 需要按原协议核对完整档案。该后台任务只调度决策阶段。[线程分组与复现入口](doc/record/2026-12-02_论文B八方法同预算主库与中档评测.md)
+- **提交新实验。** 在独立工作目录准备代码、模型和预设，按项目统一入口先执行 `crowd-control plan`，再用同一预设和新的输出目录执行 `crowd-control run`。沿用单任务、每任务 6 线程约定，并为新批次保留独立日志和结果目录。
 
 
 # 自建上海南京东路-外滩3D场景
