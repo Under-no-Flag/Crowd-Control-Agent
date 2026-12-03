@@ -29,6 +29,11 @@ def design_files(campaign):
               ("budget_design","budget_comparison","flow_network","comparison","neural")]
     files += [package/"orchestration"/(n+".py") for n in ("budget_methods","budget_trials","conditional_queries")]
     files += [package/"evaluation"/(n+".py") for n in ("budget_methods","inspection_timing","conditional_test","benchmark","scene_sufficiency")]
+    if campaign.amendment:
+        files += [root/cfg["inherits"], package/"orchestration/budget_amendment.py",
+                  package/"orchestration/native_capacity.py", package/"experiments/benchmark_threads.py",
+                  package/"experiments/conditional_sites.py", package/"experiments/conditional_test_split.py",
+                  package/"experiments/benchmark_sites.py", package/"experiments/bund_event_worker.py"]
     return {p.relative_to(root).as_posix():sha(p) for p in files}
 
 
@@ -70,9 +75,12 @@ def alternative_pasts(campaign, site, first, dense, timetable):
 
 def run_trial(campaign, split, site, h, error, budget, method):
     name = trial_name(split,site,h,error,budget,method)
-    directory = campaign.store/"participants"/name
+    store = campaign.history_store(split, site, h)
+    directory = store/"participants"/name
     if (directory/"method.seal").exists():
         return sealed_trial(directory)
+    if store != campaign.store:
+        raise ValueError(f"Missing original sealed submission {name}")
     bank, reg, packet, case, initial, states, features = campaign.inputs(split,site,h,budget,error,name)
     if (directory/"decision.json").exists():
         # Submission is written after draft.json. A restart can finish sealing without querying again.
@@ -157,6 +165,8 @@ def execute(args,campaign):
     commitment = dict(source=sha(campaign.store/"design/registration.json"),code=design_files(campaign),
                       entries=digest(list(schedule(campaign))))
     with exclusive(campaign.store/"methods_enrollment"):
+        if campaign.amendment:
+            commitment["cohorts"] = campaign.amendment.bind_trials(campaign, schedule(campaign))
         freeze(design,commitment)
     if args.stage=="register":
         return dict(registration=sha(design),trials=sum(1 for _ in schedule(campaign)))
@@ -185,7 +195,11 @@ def execute(args,campaign):
             if i%8==0 or r["method"]=="rule":
                 print(f"{i} {r['trial']} {r['status']} calls={r['native_calls']}",file=sys.stderr,flush=True)
         if not selection:
-            seals={trial_name(*j):read(campaign.store/"participants"/trial_name(*j)/"method.seal")
+            seals={trial_name(*j):read(campaign.history_store(*j[:3])/"participants"/trial_name(*j)/"method.seal")
                    for j in schedule(campaign)}
+            if campaign.amendment:
+                retained=read(campaign.store/"design/thread_cohorts.json")["retained"]
+                if any(seals[k]!=v for k,v in retained.items()):
+                    raise ValueError("A retained submission changed during the amended run")
             freeze(campaign.store/"decisions.json",dict(design=sha(design),count=len(seals),trials=seals))
     return dict(completed=counts,design=sha(design))

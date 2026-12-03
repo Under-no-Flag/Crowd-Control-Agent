@@ -1,0 +1,13 @@
+{
+  "benchmark": "budget_methods",
+  "id": "budget_methods_20261203_six",
+  "inherits": "config/experiments/presets/paper_b_budget_methods.json",
+  "native_threads": 6,
+  "thread_amendment": {
+    "parent_registration": "doc/record/assets/2026-12-02_八方法同预算评测登记.json",
+    "parent_rules": "d4caeb8cdb54b42392ab92843153d0993aef5dacee27c3cf84528a9e5b608675",
+    "retained_seals": "242e5fa391383f6f70a579b357c9d313f23dba9e3dda9933b93977cf6391292e",
+    "excluded_files": "d668a44b360d277d8ca7bee64d28a14c345b0b56ef79237f1cf4ff52d3ac4150",
+    "rerun": {"test": {"bund_waterfront": [7, 8, 9, 10, 11, 12]}}
+  }
+}

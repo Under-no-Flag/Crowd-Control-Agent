@@ -8,14 +8,14 @@ import subprocess
 
 from crowd_control_agent.provenance import exclusive
 
-THREADS = 16
+THREADS = 6
 BUSY = "Another benchmark run is using the requested MassMotion capacity"
 
 
 @contextmanager
 def reserve_workers(workers, threads_per_job, directory=None):
     if workers != 1 or threads_per_job != THREADS:
-        raise ValueError("Use one MassMotion worker with 16 simulation threads")
+        raise ValueError(f"Use one MassMotion worker with {THREADS} simulation threads")
     directory = directory or Path(gettempdir())/"crowd-control-agent-massmotion-capacity"
     with ExitStack() as held:
         try:

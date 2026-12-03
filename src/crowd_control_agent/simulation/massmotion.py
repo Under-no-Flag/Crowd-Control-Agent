@@ -21,15 +21,15 @@ def run_native_job(folder,job,products,worker,environment_key,before_launch=None
         archived = read(jobfile) if jobfile.is_file() else None
         if (mode=="run" and environment_key in ("BUND_WATERFRONT_JOB","STATION_JOB","GORGE_JOB") and
                 archived and "simulation_threads" not in job["config"] and
-                archived["config"].get("simulation_threads")==THREADS):
-            job={**job,"config":{**job["config"],"simulation_threads":THREADS}}
+                archived["config"].get("simulation_threads") in (16, THREADS)):
+            job={**job,"config":{**job["config"],"simulation_threads":archived["config"]["simulation_threads"]}}
         if (set(expected)!={*products,receipt.name} or archived!=job or not receipt.exists() or
                 any(not (folder/k).is_file() or sha(folder/k)!=v for k,v in expected.items())):
             raise ValueError(f"Changed archived {mode} outputs in {folder}")
         return read(receipt)
     if mode=="run" and environment_key in ("BUND_WATERFRONT_JOB","STATION_JOB","GORGE_JOB"):
         if job["config"].get("simulation_threads", THREADS) != THREADS:
-            raise ValueError("A new native branch needs a registered 16-thread pair")
+            raise ValueError(f"A new native branch needs a registered {THREADS}-thread pair")
         job={**job,"config":{**job["config"],"simulation_threads":THREADS}}
     # Retain any interrupted attempts before the engine writes a new DB.
     prior = [folder/k for k in [*products,jobfile.name,receipt.name,mode+".log"] if (folder/k).exists()]

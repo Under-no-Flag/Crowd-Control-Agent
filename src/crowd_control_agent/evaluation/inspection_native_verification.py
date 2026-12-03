@@ -17,14 +17,14 @@ ENGINE_LOGS = {
 }
 
 
-def engine_log(folder, site):
+def engine_log(folder, site, threads=16):
     path = folder / ENGINE_LOGS[site]
     before, started, after = path.read_text(errors="replace").partition("[INFO] Simulation started")
     settings = [line for line in before.splitlines() if "Threading initialized" in line]
     if not started or "Simulation data successfully recorded." not in after:
         raise ValueError(f"Missing native start or database completion at {path}")
-    if not settings or not re.search(rf"maximum of {THREADS} threads?\.", settings[-1]):
-        raise ValueError(f"Missing final {THREADS}-thread setting before simulation at {path}")
+    if not settings or not re.search(rf"maximum of {threads} threads?\.", settings[-1]):
+        raise ValueError(f"Missing final {threads}-thread setting before simulation at {path}")
     return path
 
 
@@ -32,10 +32,18 @@ def command(args, spec):
     root = args.workspace.resolve()
     store = (args.out or root / "artifacts/unified").resolve() / spec["id"]
     registration = read(store / "registration/design.json")
-    # Reuse enrollment's validation of the current code, models, reference and saved assignment.
-    check = copy(args)
-    check.stage = "register"
-    design = experiment(check, spec)["design"]
+    threads=registration["threads"]
+    if threads==THREADS:
+        check = copy(args)
+        check.stage = "register"
+        design = experiment(check, spec)["design"]
+    else:
+        design=sha(store/"registration/design.json")
+        if (read(root/spec["record"])["design"]!=design or registration["protocol"]!=spec or
+                registration["reference"]!=read(args.reference) or threads!=spec["threads"] or
+                sha(store/"curator/assignment.json")!=registration["assignment_sha256"] or
+                any(sha(store/path)!=value for path,value in registration["models"].items())):
+            raise ValueError("Historical inspection inputs differ from the published enrollment")
     test_clocks = selected_clocks(root, store, spec, design)
     branches, logs, counts = {}, {}, {}
     for split in ("development", "test"):
@@ -58,8 +66,8 @@ def command(args, spec):
                     expected = pedestrian_prefix(ordinary, database, stop)
                     for control in controls if delay == 0 else controls[1:]:
                         folder = branch_folder(store, split, site, history, order, world, delay, control)
-                        verify_branch(folder, design, full=True)
-                        log = engine_log(folder, site)
+                        verify_branch(folder, design, full=True, threads=threads)
+                        log = engine_log(folder, site, threads)
                         if read(folder/"seal.json")["prefix"] != expected or pedestrian_prefix(folder, database, stop) != expected:
                             raise ValueError(f"Different predeployment pedestrian frames at {folder}")
                         branches[folder.relative_to(store).as_posix()] = sha(folder/"seal.json")
@@ -69,7 +77,7 @@ def command(args, spec):
         if acquired["branches"] != sum(counts[split].values()):
             raise ValueError(f"Different branch count in the {split} acquisition")
     receipt = dict(registration=design, selection=sha(store/"qualification/selection.json"),
-                   native_branches=len(branches), branches_by_split_site=counts, log_thread_limit=THREADS,
+                   native_branches=len(branches), branches_by_split_site=counts, log_thread_limit=threads,
                    branch_index_digest=digest(branches), engine_log_index_digest=digest(logs))
     with exclusive(store/"verification"):
         freeze(store/"verification/native_index.json", branches)

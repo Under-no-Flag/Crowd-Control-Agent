@@ -54,7 +54,8 @@ def command(args, spec):
                     expected = row["pairs"]["early_12"]["baseline_database"]
                 else:
                     expected = row["pairs"][action]["controlled_database"]
-                result, prefix, _ = verified_branch(cell/action, site, expected, 30)
+                result, prefix, _ = verified_branch(cell/action, site, expected, 30,
+                                                     design["simulation_threads" if station else "threads"])
                 if prefix != row["prefix"]:
                     raise ValueError("Packaged replay belongs to a different physical history")
                 title = site.capitalize()

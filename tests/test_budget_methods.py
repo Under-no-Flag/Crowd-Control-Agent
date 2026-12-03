@@ -1,4 +1,5 @@
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -45,6 +46,33 @@ def test_separate_order_denominators_and_missing_conditional_harm():
     assert first["histories"]==2 and first["coverage"]==.5 and first["harm_rate"]==1
     assert first["mean_cost_change"]==20 and first["alert_tp"]==first["alert_fn"]==1
     assert second["histories"]==1 and second["harm_rate"] is None and second["mean_cost_change"]==0
+
+
+def test_whole_history_thread_change_preserves_development_and_excludes_old_bund_h07(tmp_path):
+    from crowd_control_agent.orchestration.budget_methods import Campaign
+    from crowd_control_agent.orchestration.budget_amendment import resolve_preset
+    from crowd_control_agent.orchestration.budget_trials import run_trial
+    campaign=Campaign.__new__(Campaign)
+    campaign.cfg=resolve_preset(ROOT,read(ROOT/"config/experiments/presets/paper_b_budget_methods_six.json"))
+    campaign.store=tmp_path/"new"
+    rerun=campaign.cfg["thread_amendment"]["rerun"]["test"]["bund_waterfront"]
+    campaign.amendment=SimpleNamespace(parent=tmp_path/"old",design={"native_threads":16},
+                                        restarted={("test","bund_waterfront",h) for h in rerun})
+    assert rerun==list(range(7,13))
+    assert campaign.participant_threads("development","bund_waterfront",11)==16
+    assert campaign.participant_threads("test","station",7)==16
+    assert campaign.history_store("test","bund_waterfront",6)==tmp_path/"old"
+    assert campaign.history_store("test","bund_waterfront",7)==tmp_path/"new"
+    assert campaign.participant_threads("test","bund_waterfront",7)==6
+    with pytest.raises(ValueError,match="Missing original sealed submission"):
+        run_trial(campaign,"test","bund_waterfront",6,0,12,"mean")
+
+
+def test_reference_threads_are_consistent_across_both_future_orders():
+    from crowd_control_agent.analysis.budget_report import thread_groups
+    row=dict(split="test",site="bund_waterfront",history=7,participant_threads=6,reference_threads=6)
+    with pytest.raises(ValueError,match="within a history"):
+        thread_groups([dict(row,replicate=0),dict(row,replicate=1,reference_threads=16)])
 
 
 @pytest.mark.parametrize("name",["point","mean","unpaired","uniform","ocba","residual"])

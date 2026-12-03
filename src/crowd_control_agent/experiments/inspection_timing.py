@@ -80,14 +80,15 @@ def branch_folder(store, split, site, history, rep, world, delay, action):
     return store / "native" / split / site / f"h{history:02}" / f"r{rep}" / f"w{world:02}" / f"t{delay}" / action
 
 
-def verify_branch(folder, registration, full=False):
+def verify_branch(folder, registration, full=False, threads=None):
     seal = read(folder/"seal.json")
     row = read(folder/"result.json")
+    recorded=read(folder/"run_job.json")["config"]["simulation_threads"]
     if (seal["registration"] != registration or seal["result"] != sha(folder/"result.json")
             or seal["observations"] != sha(folder/"observations.json")
             or seal["run_job"] != sha(folder/"run_job.json")
-            or read(folder/"run_job.json")["config"]["simulation_threads"] != THREADS
-            or read(folder/"run_receipt.json")["simulation_threads"] != THREADS
+            or threads is not None and recorded != threads
+            or read(folder/"run_receipt.json")["simulation_threads"] != recorded
             or any(sha(folder/name) != value for name,value in seal["manifests"].items())
             or (folder/"capacity.json").is_file() and seal.get("capacity") != sha(folder/"capacity.json")):
         raise ValueError(f"Changed inspection branch at {folder}")

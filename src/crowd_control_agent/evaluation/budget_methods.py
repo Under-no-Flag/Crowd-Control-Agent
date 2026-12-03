@@ -1,5 +1,5 @@
 """Isolated reference scoring and per-site budget curves for sealed cutoff submissions."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from copy import copy, deepcopy
 import csv
 from functools import lru_cache
@@ -56,7 +56,8 @@ class Reference:
         self.actual=self.task["states"].index(public_draw(self.bank,dict(site=site,history=h,split=split)))
         self.sufficiency=self.bank.store.parent/read(campaign.root/campaign.cfg["diagnostics"])["id"]
         core=self.bank.core.source
-        self.stores=[campaign.store/"reference16",self.sufficiency/"native16",self.bank.store,self.bank.core.store,
+        self.reference_store=campaign.store/f"reference{THREADS}"
+        self.stores=[self.reference_store,self.sufficiency/"native16",self.bank.store,self.bank.core.store,
                      core.store,core.parent.store,core.parent.parent.store]
         self.selected_threads=None
 
@@ -81,12 +82,14 @@ class Reference:
         return found
 
     def enroll_threads(self,arms):
+        if self.campaign.amendment and (self.split,self.site,self.h) in self.campaign.amendment.restarted:
+            self.selected_threads=THREADS
+            return
         options=[self.candidates(self.actual,arm,rep) for rep,arm in product(self.orders,arms)]
         shared=set.intersection(*[{t for t,_,_ in entries} for entries in options])
         signed={t for entries in options for t,signed,_ in entries if signed}
-        self.selected_threads=(next(iter(signed)) if len(signed)==1 and signed<=shared else THREADS)
-        if self.selected_threads not in shared and self.selected_threads!=THREADS:
-            raise ValueError("Incomplete historical pairing requires a full 16-thread pair")
+        self.selected_threads=(next(iter(signed)) if len(signed)==1 and signed<=shared
+                               else 16 if 16 in shared else THREADS)
 
     @lru_cache(maxsize=None)
     def cell(self,index,action,rep):
@@ -99,9 +102,10 @@ class Reference:
             context,_=self.bank.public_context(self.split,self.site,self.h)
             view=copy(context)
             view.design=deepcopy(context.design)
-            view.design["id"]="budget_reference16"
-            view.thread_policy=dict(design=view.design["id"],threads={"development":16,"test":16},single_thread_histories={})
-            view.store=self.campaign.store/"reference16"
+            view.design["id"]=f"budget_reference{THREADS}"
+            view.thread_policy=dict(design=view.design["id"],threads=dict.fromkeys(("development","test"),THREADS),
+                                    single_thread_histories={})
+            view.store=self.reference_store
             # Only the reference broker has access to the sealed seed and future assignment.
             view.task=self.bank.task
             if self.site=="bund_waterfront":
@@ -219,14 +223,24 @@ def audit_purchases(campaign,trials):
     from crowd_control_agent.orchestration.budget_methods import branch_identity
     unique={}
     paid=0
+    cohort_calls,cohort_branches,cohort_trials=Counter(),Counter(),Counter()
+    bindings={}
     for entries in trials.values():
         for r in entries:
-            folder=campaign.store/"participants"/r["trial"]
+            key=r["split"],r["site"],r["history"]
+            store=campaign.history_store(*key)
+            expected_threads=campaign.participant_threads(*key)
+            folder=store/"participants"/r["trial"]
+            if store not in bindings:
+                bindings[store]=sha(store/"design/registration.json"),sha(store/"evaluation_design/v2/registration.json")
             reg=read(folder/"registration.json")
             ledger=read(folder/"ledger.json") if (folder/"ledger.json").exists() else {}
             if len(ledger)>reg["budget"] or len(ledger)!=r["native_calls"] or (
-                    r["method"]=="rule" and ledger) or reg["public"]!=r["public"]:
+                    r["method"]=="rule" and ledger) or reg["public"]!=r["public"] or (
+                    (reg["design"],reg["rules"])!=bindings[store]):
                 raise ValueError("Incorrect public input or native charge")
+            cohort_calls[expected_threads]+=len(ledger)
+            cohort_trials[expected_threads]+=1
             base_order=campaign.source.task(r["split"],r["site"],r["history"])["order"]
             started_confirmation=False
             for key,entry in ledger.items():
@@ -237,18 +251,21 @@ def audit_purchases(campaign,trials):
                 if rep not in range(10) or entry["order"]!=base_order+32+rep or (started_confirmation and rep<8):
                     raise ValueError("Reference leakage or search after confirmation")
                 started_confirmation |= rep>=8
-                path=(campaign.store/"probes"/r["split"][0]/digest(q["past_load"])[:12]/r["site"]/
+                path=(store/"probes"/r["split"][0]/digest(q["past_load"])[:12]/r["site"]/
                       f"h{r['history']:02d}"/digest(q["state"])/f"r{rep}"/"t0"/q["control"])
                 if path not in unique:
                     raw,threads=native_row(path)
-                    if threads!=THREADS or raw["order"]!=entry["order"] or raw["database"]!=entry["database"]:
+                    if threads!=expected_threads or raw["order"]!=entry["order"] or raw["database"]!=entry["database"]:
                         raise ValueError("Wrong reference-independent native order or thread count")
-                    branch_identity(path,raw["database"],raw["order"])
+                    branch_identity(path,raw["database"],raw["order"],expected_threads)
+                    cohort_branches[expected_threads]+=1
                     unique[path]=(raw["database"],digest(entry["response"]))
                 if unique[path]!=(entry["database"],digest(entry["response"])):
                     raise ValueError("Two paid requests received different cached native evidence")
                 paid+=1
-    return dict(charged_calls=paid,distinct_participant_branches=len(unique),native_threads=THREADS)
+    return dict(charged_calls=paid,distinct_participant_branches=len(unique),
+                native_thread_groups={str(t):dict(submissions=cohort_trials[t],charged_calls=cohort_calls[t],
+                    distinct_branches=cohort_branches[t]) for t in sorted(cohort_trials)})
 
 
 def evaluate(args,campaign):
@@ -267,7 +284,7 @@ def evaluate(args,campaign):
     grouped=defaultdict(list)
     for job in jobs:
         name=trial_name(*job)
-        d=folder/"participants"/name
+        d=campaign.history_store(*job[:3])/"participants"/name
         if read(d/"method.seal")!=enrolled["trials"][name]:
             raise ValueError("Decision changed after the submissions were closed")
         r=sealed_trial(d)
@@ -300,7 +317,7 @@ def evaluate(args,campaign):
                     for rep in reference.orders:
                         history.append({**{k:r[k] for k in ("trial","split","site","history","error","budget","method",
                             "issued","status","native_calls","first_spatial_counterexample","first_joint_counterexample")},
-                            **truth[rep,r["issued"]]})
+                            "participant_threads":campaign.participant_threads(split,site,h), **truth[rep,r["issued"]]})
                 data=dict(decisions=binding,rows=history)
                 freeze(path,data)
                 freeze(path.with_suffix(".seal"),sha(path))

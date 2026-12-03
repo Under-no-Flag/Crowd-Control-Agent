@@ -26,9 +26,9 @@ def simulate(cfg, folder):
     exits = [project.get_portal(s+"StreetExit").get_id() for s in SIDES]
     profile = project.get_profile("Passengers").get_id()
     opts = mm.SimulationOptions()
-    threads = cfg.get("simulation_threads", 16)
-    if type(threads) is not int or threads != 16:
-        raise ValueError("New MassMotion simulations require 16 threads")
+    threads = cfg.get("simulation_threads", 6)
+    if type(threads) is not int or threads != 6:
+        raise ValueError("New MassMotion simulations require 6 threads")
     opts.set_thread_count(threads)
     opts.set_random_seed(cfg["native_seed"])
     opts.add_extra_goals(exits)
@@ -201,7 +201,7 @@ try:
         result = check_observations(folder,job["config"])
     else:
         result = simulate(job["config"], folder)
-        result["simulation_threads"] = job["config"].get("simulation_threads", 16)
+        result["simulation_threads"] = job["config"].get("simulation_threads", 6)
     result["success"] = True
 except Exception:
     result = {"success":False,"error":traceback.format_exc()}

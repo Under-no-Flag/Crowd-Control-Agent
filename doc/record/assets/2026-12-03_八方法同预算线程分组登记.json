@@ -1,0 +1,92 @@
+{
+  "study": "budget_methods_20261203_six",
+  "supersedes_execution_only": "doc/record/assets/2026-12-02_八方法同预算评测登记.json",
+  "parent": {
+    "registration": "596aa12fe61d73da83b7cb063f427d631502b4683514d78b9472d48e5668e747",
+    "methods": "39ab3506a37bc76b3d43ed502713cd1dde0344132aff707d727e40987e955c2d",
+    "rules": "d4caeb8cdb54b42392ab92843153d0993aef5dacee27c3cf84528a9e5b608675"
+  },
+  "original_releases": {
+    "development": "c661ffec604f8e23c9a2ce3a83eb9ade8a67f68239b7e2c0dfc3b9c2eed46910",
+    "test": "a9d17450ee2fde7e2775fc878e4820394fc3b0f99c6229ebb7051f04e46185d6"
+  },
+  "new_design": "9c3853cae1f681beeb6700099499958e726bf1a4eebc27b4e0c993fb035be2c3",
+  "new_methods": "023674ac22ea634fcdfebca904f73ca230ee6716ff7d1061ad6d666f9d38f3fc",
+  "thread_cohorts": "82b69dbb25241b7a8cbb7f39177246582ac76f9b08ad0c1d79c5aea7f88f8f4e",
+  "unchanged_schedule": "3fa54e9665a63f8be846a0acf91ffd64e6e3e7607110e9e4cc9f18fb74efabcd",
+  "new_native_engine": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "new_native_inputs": "61b991bec06b32e21ca439e4224819f42188ea7df5379ce791d278f30263fae3",
+  "code": {
+    "config/experiments/protocols/five_sites.json": "4d9ecf05de75129b2f69bc37e191dcc03874de1791bcd7aaeaf2af152eff2d80",
+    "config/experiments/five_site_queue.json": "3582e81d7568ee42bb9ed54dd8ba881301b861471f2e157e5e099e7aaf59a524",
+    "config/experiments/protocols/trc_publication.json": "cda459d4b61627028ad0c1ecd8a4661aabfb157881e831709d55b81bb911e25c",
+    "config/experiments/presets/paper_b_scene_sufficiency.json": "6727cdeab7d10d0511344cd795533fb02bfc29145297d540fdd840be35a3d0c7",
+    "config/experiments/protocols/trc_conditional.json": "2c6fc6783f3082461fa9a1799f811bf130d0e58e4cd42d064ca0f2b159154fb7",
+    "config/experiments/protocols/trc_confirmatory.json": "5299dd7ad74f0830435ef029debb77719d0b60a372362fcb8e3ec9b8cd95a2dd",
+    "config/experiments/protocols/trc_balanced.json": "87b4623150dbafc65c4facc022a85a29dbd9132f22994252c663f535bc606f1f",
+    "scripts/paper_b_residual_search.py": "8cd035c2de5f6ed6bad189a268d85dcc6ff33b19b4accc7e56b9fecbffb200d2",
+    "scripts/paper_b_certify_actions.py": "a6ceab7ab7d33049a0dba3b62ae9c5688e150083ca4c05246a07189bfc6e6a7c",
+    "src/crowd_control_agent/methods/assessment/budget_design.py": "8412823490bf7b3fcdcb907ba666a32d2638d2f137de6ff65e16dbb0ce1f01ae",
+    "src/crowd_control_agent/methods/assessment/budget_comparison.py": "2e8d897b5aa082fcde93165edafdee8c4ef5e883374e2aaacac37515892ee0e3",
+    "src/crowd_control_agent/methods/assessment/flow_network.py": "63f6f2d0632442e12a71cd3a46c4daf839d79d185d2a166bf97e12148410479f",
+    "src/crowd_control_agent/methods/assessment/comparison.py": "62b8b6a7e5dbebbb07f9f2a9240dc2d1f4f45aeb8727d9b6712a65a899ebbc66",
+    "src/crowd_control_agent/methods/assessment/neural.py": "46fb9af0d1ff4d38fbe3dbce375d8aff68cf6c4f98967ac5a93857e5bf1e831f",
+    "src/crowd_control_agent/orchestration/budget_methods.py": "3c377a8387cc974a689e3d02dcd4a4157bfd3b14ec86ec10803c90747f94018a",
+    "src/crowd_control_agent/orchestration/budget_trials.py": "eff258d81f4af79d829cf7f42191e32465c73bfb5ff60fca113cd136ff2ac480",
+    "src/crowd_control_agent/orchestration/conditional_queries.py": "657421ee6c48f986976abcdf9f4e8528862989180859618aa31217ce257bf4df",
+    "src/crowd_control_agent/evaluation/budget_methods.py": "8d2cadb97389a28d0d23e0eb092c5298155a81cd883cf5c70e92ce055289f792",
+    "src/crowd_control_agent/evaluation/inspection_timing.py": "f680f9570e952c69d4a085274fce73f89c60a1f835694fee7f4d2b5aa94f0485",
+    "src/crowd_control_agent/evaluation/conditional_test.py": "2b75a5dd38e2c7d517b9a8ba0536bfa5ffb497171cf479cd1e78dc4dbc7a7ac1",
+    "src/crowd_control_agent/evaluation/benchmark.py": "d38c19ad4571629826c267a481dae87da0ae1498869d9256cd44fb9eb3a70439",
+    "src/crowd_control_agent/evaluation/scene_sufficiency.py": "7fe595bde9859493eaec3a4e7be20dbecf29780013f789b3a87034b40a9ccafa",
+    "config/experiments/presets/paper_b_budget_methods.json": "346dc36d9c56f2c078bb6b21973ca2f7e4a21083d1aa2bcd8f2eb7e0cef6b9cb",
+    "src/crowd_control_agent/orchestration/budget_amendment.py": "5e8f4d684c06fd97d5b6e1aee99841eec2e9689e7c8d8a47bc867eba64693cb1",
+    "src/crowd_control_agent/orchestration/native_capacity.py": "7539b0d3c2e6391ab7f5df50fc79709a653d9ef6d3030f0b83583b637b2a1ca0",
+    "src/crowd_control_agent/experiments/benchmark_threads.py": "2b5b919726daea3e5330f04df4346abf917f7d715397df35316094d1ec502bc7",
+    "src/crowd_control_agent/experiments/conditional_sites.py": "568a93a085865478d60e0a9585db1581c675da57a6cf3cf43ea2a0071aada52e",
+    "src/crowd_control_agent/experiments/conditional_test_split.py": "263450e280e9241e109c30b7397126c7a6087a1915cbdf0f38274da25794e3c7",
+    "src/crowd_control_agent/experiments/benchmark_sites.py": "d8f856db8f9073b40d350695ecce9b93a35a08b2a8a72053ec7d3db007fe2862",
+    "src/crowd_control_agent/experiments/bund_event_worker.py": "d78d168801bb020b25a5d61ec2f8870040516023d9114bcb9f2a9fa942184b35"
+  },
+  "rerun": {
+    "test": {
+      "bund_waterfront": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  "retained": {
+    "threads": 16,
+    "development_histories": 15,
+    "holdout_histories": 33,
+    "submissions": 2256,
+    "seals": "242e5fa391383f6f70a579b357c9d313f23dba9e3dda9933b93977cf6391292e"
+  },
+  "restarted": {
+    "threads": 6,
+    "development_histories": 0,
+    "holdout_histories": 6,
+    "submissions": 192,
+    "simultaneous_native_jobs": 1
+  },
+  "excluded_original": {
+    "histories": [
+      "test/bund_waterfront/h07"
+    ],
+    "trials": {
+      "sealed": 13,
+      "partial": 1
+    },
+    "paid_queries": {
+      "sealed": 154,
+      "partial": 9
+    },
+    "files": "d668a44b360d277d8ca7bee64d28a14c345b0b56ef79237f1cf4ff52d3ac4150"
+  },
+  "reference": "Reproduce both issued count tracks. Use six threads for the restarted histories and one paired native setting per reference history. Preserve original signed class labels."
+}

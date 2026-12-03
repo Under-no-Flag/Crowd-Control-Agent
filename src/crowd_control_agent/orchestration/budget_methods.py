@@ -13,17 +13,18 @@ from crowd_control_agent.provenance import digest, exclusive, freeze, read, sha,
 from .conditional_benchmark import prepare
 from .conditional_queries import access
 from .native_capacity import THREADS, queued_worker
+from .budget_amendment import ThreadAmendment, resolve_preset
 
 
 class TrialBank:
     """Serve public packets from a signed archive. Hypothesis buys independent futures."""
-    def __init__(self, source, split, site, history, store, budgets, anchor):
+    def __init__(self, source, split, site, history, store, budgets, anchor, threads):
         context, self.timetable = source.public_context(split, site, history)
         self.__dict__.update(vars(context))
         self.source, self.anchor, self.store = source, anchor, store
         self.design = deepcopy(context.design)
         self.design.update(id=store.name, budgets=budgets)
-        self.thread_policy = dict(design=store.name, threads={"development": THREADS, "test": THREADS},
+        self.thread_policy = dict(design=store.name, threads={"development": threads, "test": threads},
                                   single_thread_histories={})
 
     def task(self, split, site, h):
@@ -41,13 +42,20 @@ class TrialBank:
 
 class Campaign:
     def __init__(self, root, out, cfg):
-        self.root, self.cfg = root, cfg
+        self.root, self.cfg = root, resolve_preset(root, cfg)
+        cfg = self.cfg
         sys.path.insert(0, str(root/"scripts"))
         self.source = PublicationBenchmark(root, out, read(root/cfg["source"]))
-        prepare(self.source)
         self.store = Path(os.environ.get("CROWD_BUDGET_STORAGE", self.source.store.parent/cfg["id"])).resolve()
         if self.store == self.source.store:
             raise ValueError("Participant and reference archives require distinct paths")
+        self.amendment = None
+        if "thread_amendment" in cfg:
+            if cfg["native_threads"] != THREADS:
+                raise ValueError("The amended protocol differs from the host thread limit")
+            self.amendment = ThreadAmendment(root, self.source, self.store, cfg)
+        else:
+            prepare(self.source)
         diag = read(root/cfg["diagnostics"])
         self.release = {}
         self.roster = {}
@@ -79,13 +87,32 @@ class Campaign:
                         copyfile(self.source.store/name, dst)
                 if sha(dst) != expected:
                     raise ValueError("Gate model differs from the signed publication model")
-            freeze(self.store/"design/registration.json", dict(config=cfg, releases=hashes, roster=self.roster,
+            registration = dict(config=cfg, releases=hashes, roster=self.roster,
                 public_axes=self.axes, calibration=self.calibration, gates=gates,
                 native_source=sha(self.source.store/"design/registration.json"), reference_order_offset=32,
-                native_threads=THREADS, concurrent_simulations=1))
+                native_threads=cfg["native_threads"], concurrent_simulations=1)
+            if self.amendment:
+                original = self.amendment.design
+                if any(registration[k] != original[k] for k in original if k not in ("config", "native_threads")):
+                    raise ValueError("The amendment changed an enrolled scientific input")
+                from .comparison import native_identity
+                registration["parent"] = self.amendment.parent_binding
+                registration["new_native"] = native_identity(root, {"tasks": list(self.source.templates[s]
+                    for s in self.source.design["sites"])})
+            freeze(self.store/"design/registration.json", registration)
             freeze(self.store/"evaluation_design/v2/registration.json", dict(
                 source=sha(self.source.store/"evaluation_design/v2/registration.json"),
                 meter=sha(Path(__file__).with_name("conditional_queries.py"))))
+
+    def history_store(self, split, site, h):
+        if self.amendment and (split, site, h) not in self.amendment.restarted:
+            return self.amendment.parent
+        return self.store
+
+    def participant_threads(self, split, site, h):
+        if self.history_store(split, site, h) != self.store:
+            return self.amendment.design["native_threads"]
+        return self.cfg["native_threads"]
 
     @lru_cache(maxsize=None)
     def anchor(self, split, site, h):
@@ -130,8 +157,10 @@ class Campaign:
         return rows
 
     def inputs(self, split, site, h, budget, error, trial):
+        if self.history_store(split, site, h) != self.store or self.cfg["native_threads"] != THREADS:
+            raise ValueError("This historical participant may only be read from its original seal")
         bank = TrialBank(self.source, split, site, h, self.store, self.cfg["budgets"][split],
-                         (split, site, h, self.anchor(split, site, h)))
+                         (split, site, h, self.anchor(split, site, h)), THREADS)
         req = dict(split=split, site=site, history=h, budget=budget, sensor_error=error, trial=trial)
         packet = access(bank, "register", req)
         past, band = assumed_past(site, packet["at_issue"], packet["issue_s"], self.calibration[site],
@@ -192,14 +221,14 @@ class Purchases:
 
 
 @lru_cache(maxsize=16384)
-def branch_identity(folder, database, order):
+def branch_identity(folder, database, order, threads=THREADS):
     receipt = read(folder/"branch.json")
     if receipt["database"]!=database or sha(folder/"result.json")!=receipt["result"]:
         raise ValueError("Changed physical branch behind the query meter")
     row = read(folder/"result.json")
     if (row["database"]!=database or row["order"]!=order
-            or read(folder/"run_receipt.json").get("simulation_threads")!=THREADS
-            or read(folder/"run_job.json")["config"].get("simulation_threads")!=THREADS):
+            or read(folder/"run_receipt.json").get("simulation_threads")!=threads
+            or read(folder/"run_job.json")["config"].get("simulation_threads")!=threads):
         raise ValueError("Native query had a different draw, database or thread count")
     return row["demand"], row["public"], order
 
@@ -208,6 +237,7 @@ def command(args, cfg):
     if args.workers not in (None, 1) or any((args.initializer, args.policy, args.assessment, args.bank_dir)):
         raise ValueError("The registered comparison uses one native worker and eight fixed methods")
     campaign = Campaign(args.workspace.resolve(), args.out, cfg)
+    cfg = campaign.cfg
     if args.stage == "plan":
         return {split: dict(histories=table, budgets=cfg["budgets"][split], decisions=sum(map(len,table.values()))*
             len(cfg["methods"])*len(cfg["errors"])*len(cfg["budgets"][split])) for split, table in campaign.roster.items()}
@@ -216,6 +246,8 @@ def command(args, cfg):
         # trial is still charged both its usual and alternative branches, including cache hits.
         for site, histories in campaign.roster["development"].items():
             for h in histories:
+                if campaign.history_store("development",site,h) != campaign.store:
+                    continue
                 name = f"warm-d-{site}-{h:02d}"
                 bank, req, packet, case, past, states, features = campaign.inputs("development",site,h,6,0,name)
                 meter = Purchases(bank,req,past,states)
