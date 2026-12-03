@@ -31,6 +31,18 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "decision_metrics":
+            from .analysis.decision_metrics import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "wes_replay":
+            from .analysis.wes_replay import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "ivr_replay":
+            from .analysis.ivr_replay import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
         if preset.get("benchmark") == "budget_methods":
             if args.stage=="report":
                 from .analysis.budget_report import command

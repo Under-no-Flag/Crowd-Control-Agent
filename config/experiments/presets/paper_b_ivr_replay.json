@@ -1,0 +1,19 @@
+{
+  "benchmark": "ivr_replay",
+  "id": "2026-12-03_三场景干预越限率",
+  "publication": "trc_publication_20261130",
+  "archives": [
+    "trc_publication_20261130",
+    "scene_sufficiency_20261201_v2/native16",
+    "trc_balanced16_1130",
+    "trc_balanced_20261130",
+    "trc_conditional_20261127_v2",
+    "trc_conditional_20261126_v1"
+  ],
+  "inspection": "inspection_timing_20261201",
+  "inspection_delays": {"station": 20, "gorge": 10, "bund_waterfront": 10},
+  "fixed_actions": {"station": "open_east", "gorge": "meter", "bund_waterfront": "split"},
+  "windows": {"station": [30, 300], "gorge": [60, 420], "bund_waterfront": [120, 600]},
+  "service_tolerances": {"station": [0, 60, 300], "gorge": [0, 1, 5], "bund_waterfront": [0, 60, 300]},
+  "reference": "Writing/PaperB/Chinese/06_实验设计与结果分析.md"
+}

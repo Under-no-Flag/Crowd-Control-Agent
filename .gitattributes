@@ -54,3 +54,10 @@ doc/record/assets/2026-12-02_八方法同预算*.svg text eol=lf
 doc/record/assets/2026-12-02_八方法同预算评测结果.json text eol=lf
 doc/record/assets/2026-12-02_八方法同预算*.png binary
 doc/record/assets/2026-12-02_八方法同预算*.zip binary
+
+# Preserve the input bytes recorded by the Paper B metric replays.
+config/experiments/presets/paper_b_ivr_replay.json text eol=lf
+config/experiments/presets/paper_b_wes_replay.json text eol=lf
+config/experiments/protocols/trc_development_strata.json text eol=lf
+config/experiments/protocols/trc_sites.json text eol=lf
+Writing/PaperB/Chinese/06_实验设计与结果分析.md text eol=crlf

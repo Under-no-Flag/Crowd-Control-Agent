@@ -1,0 +1,14 @@
+{
+  "benchmark": "wes_replay",
+  "id": "2026-12-03_三场景超限严重度",
+  "replay_protocol": "config/experiments/presets/paper_b_ivr_replay.json",
+  "repair_release": "bund_repair16_1130/release.json",
+  "repair_sha256": "d7a375a2e12348a1c07daa294e6fdf1d0680dbe175b17fca26a35731bbebefcb",
+  "bund_trace": {"history": "h01", "order": 0, "delay": 0, "actions": ["two_way", "split"]},
+  "bund_tail_trace": {
+    "directory": "trc_conditional_20261127_v2/test/bund_waterfront/h12/9f83cd020f47b793480693c28182bfc87397d20b5dd106369672e68f9c161b88/r1/t0",
+    "actions": ["two_way", "split", "down_only"]
+  },
+  "task_reduction": "mean_of_two_reference_order_scores",
+  "quantile": "linear_type_7"
+}

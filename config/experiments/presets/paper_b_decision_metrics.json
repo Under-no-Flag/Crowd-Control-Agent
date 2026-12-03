@@ -1,0 +1,18 @@
+{
+  "benchmark": "decision_metrics",
+  "id": "2026-12-03_三场景安全有效干预与通行改善",
+  "replay": "config/experiments/presets/paper_b_ivr_replay.json",
+  "wes": "config/experiments/presets/paper_b_wes_replay.json",
+  "wes_index_digest": "205334ddddec1137d0f6b620ef6b53589f7158615accb77941a9cc2adade2162",
+  "delta_person_s": [0, 60, 300],
+  "terminal_seconds": [0, 30, 60, 120],
+  "primary_delta_person_s": 60,
+  "primary_terminal_s": 60,
+  "bootstrap_samples": 10000,
+  "bootstrap_seed": 20261203,
+  "slow_mps": 0.35,
+  "sdk_sample_databases": 100,
+  "stair_approach_abs_x_m": [25, 32],
+  "safety_reduction": "both_orders_pass",
+  "cost_reduction": "mean_cost_then_ratio"
+}
