@@ -1,15 +1,22 @@
 """Isolated reference scoring and per-site budget curves for sealed cutoff submissions."""
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import nullcontext
 from copy import copy, deepcopy
 import csv
 from functools import lru_cache
 from itertools import product
+import os
 from pathlib import Path
+from shutil import copyfile
 from statistics import mean
+import sys
 
 from crowd_control_agent.experiments.conditional_test_split import Benchmark
 from crowd_control_agent.orchestration.conditional_queries import public_draw
-from crowd_control_agent.orchestration.native_capacity import THREADS, queued_worker
+from crowd_control_agent.orchestration.native_capacity import (
+    REFERENCE_THREADS, REFERENCE_WORKERS, THREADS, queued_worker, reference_scoring_capacity,
+)
 from crowd_control_agent.provenance import digest, exclusive, freeze, read, sha
 from .inspection_timing import consequence, spatial
 from .scene_sufficiency import certificate
@@ -41,8 +48,22 @@ def native_row(folder):
     return row,threads
 
 
+def prepare_gate_models(campaign, store):
+    for name in ("both.mm", "split.mm"):
+        src = campaign.store/"models/0"/name
+        dst = store/"models/0"/name
+        if not dst.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                os.link(src, dst)
+            except OSError:
+                copyfile(src, dst)
+        if sha(src) != sha(dst):
+            raise ValueError("Registered reference gate geometry changed")
+
+
 class Reference:
-    def __init__(self,campaign,split,site,h):
+    def __init__(self,campaign,split,site,h,native_workspace=None):
         self.campaign,self.bank=campaign,campaign.source
         self.split,self.site,self.h=split,site,h
         self.name=f"h{h:02d}"
@@ -56,9 +77,13 @@ class Reference:
         self.actual=self.task["states"].index(public_draw(self.bank,dict(site=site,history=h,split=split)))
         self.sufficiency=self.bank.store.parent/read(campaign.root/campaign.cfg["diagnostics"])["id"]
         core=self.bank.core.source
-        self.reference_store=campaign.store/f"reference{THREADS}"
+        self.native_workspace=native_workspace
+        self.threads=REFERENCE_THREADS if native_workspace is not None else THREADS
+        self.reference_store=campaign.store/f"reference{self.threads}"
         self.stores=[self.reference_store,self.sufficiency/"native16",self.bank.store,self.bank.core.store,
                      core.store,core.parent.store,core.parent.parent.store]
+        if native_workspace is not None:
+            self.stores=[self.reference_store]
         self.selected_threads=None
 
     @lru_cache(maxsize=None)
@@ -82,6 +107,9 @@ class Reference:
         return found
 
     def enroll_threads(self,arms):
+        if self.native_workspace is not None:
+            self.selected_threads=self.threads
+            return
         if self.campaign.amendment and (self.split,self.site,self.h) in self.campaign.amendment.restarted:
             self.selected_threads=THREADS
             return
@@ -97,32 +125,22 @@ class Reference:
         if options:
             folder=max(options,key=lambda pair: pair[0])[1]
         else:
-            if self.selected_threads!=THREADS:
+            if self.selected_threads!=self.threads:
                 raise ValueError("Cannot materialize a new reference at a historical thread setting")
             context,_=self.bank.public_context(self.split,self.site,self.h)
             view=copy(context)
             view.design=deepcopy(context.design)
-            view.design["id"]=f"budget_reference{THREADS}"
-            view.thread_policy=dict(design=view.design["id"],threads=dict.fromkeys(("development","test"),THREADS),
+            view.design["id"]=f"budget_reference{self.threads}"
+            view.thread_policy=dict(design=view.design["id"],threads=dict.fromkeys(("development","test"),self.threads),
                                     single_thread_histories={})
             view.store=self.reference_store
             # Only the reference broker has access to the sealed seed and future assignment.
             view.task=self.bank.task
-            if self.site=="bund_waterfront":
-                import os
-                from shutil import copyfile
-                for k in ("both","split"):
-                    src=self.campaign.store/"models/0"/(k+".mm")
-                    dst=view.store/"models/0"/(k+".mm")
-                    if not dst.exists():
-                        dst.parent.mkdir(parents=True,exist_ok=True)
-                        try:
-                            os.link(src,dst)
-                        except OSError:
-                            copyfile(src,dst)
-                    if sha(src)!=sha(dst):
-                        raise ValueError("Registered reference gate geometry changed")
-            with queued_worker(THREADS):
+            if self.site=="bund_waterfront" and self.native_workspace is None:
+                prepare_gate_models(self.campaign, view.store)
+            if self.native_workspace is not None:
+                view.root=self.native_workspace
+            with queued_worker(THREADS) if self.native_workspace is None else nullcontext():
                 _,folder=Benchmark.branch(view,self.split,self.site,self.h,self.task["states"][index],action,rep,0)
         row,t=native_row(folder)
         if t!=self.selected_threads or digest(read(folder/"observations.json")["0"])!=self.cert[rep]["clean_prefix"]:
@@ -162,7 +180,7 @@ class Reference:
             cert=self.cert[rep]
             if a not in cert["common"] and not cert["failures"].get(a) and not (
                 self.site=="station" and (self.sufficiency/"menus"/self.split/self.name/f"r{rep}.json").exists()):
-                self.selected_threads=THREADS
+                self.selected_threads=self.threads
         results={}
         for rep in self.orders:
             b,ordinary=self.cell(self.actual,self.base,rep)
@@ -268,7 +286,7 @@ def audit_purchases(campaign,trials):
                     distinct_branches=cohort_branches[t]) for t in sorted(cohort_trials)})
 
 
-def evaluate(args,campaign):
+def evaluate(args,campaign, *, native_workspace=None):
     from crowd_control_agent.orchestration.budget_trials import schedule, sealed_trial, trial_name
     if args.config:
         raise ValueError("The formal score covers the full registered comparison")
@@ -289,7 +307,7 @@ def evaluate(args,campaign):
             raise ValueError("Decision changed after the submissions were closed")
         r=sealed_trial(d)
         grouped[job[:3]].append(r)
-    out=folder/"scores"
+    out=folder/("scores" if native_workspace is None else "scores_reference8")
     seal=out/"release.json"
     if args.stage in ("report","verify") or seal.exists():
         snapshot=read(seal)
@@ -301,8 +319,8 @@ def evaluate(args,campaign):
             return dict(**snapshot,verification=audit)
         return snapshot
     with exclusive(out):
-        rows=[]
-        for (split,site,h),trials in grouped.items():
+        def score_history(item):
+            (split,site,h),trials = item
             path=out/split/site/f"h{h:02d}.json"
             binding=digest([r["decision"] for r in trials])
             if path.exists() and path.with_suffix(".seal").exists():
@@ -310,8 +328,9 @@ def evaluate(args,campaign):
                 if read(path.with_suffix(".seal"))!=sha(path) or data["decisions"]!=binding:
                     raise ValueError("Changed history score")
             else:
-                reference=Reference(campaign,split,site,h)
-                truth=reference.outcomes(sorted({r["issued"] for r in trials}))
+                reference=Reference(campaign,split,site,h,native_workspace)
+                with worker():
+                    truth=reference.outcomes(sorted({r["issued"] for r in trials}))
                 history=[]
                 for r in trials:
                     for rep in reference.orders:
@@ -321,7 +340,35 @@ def evaluate(args,campaign):
                 data=dict(decisions=binding,rows=history)
                 freeze(path,data)
                 freeze(path.with_suffix(".seal"),sha(path))
-            rows.extend(data["rows"])
+                if native_workspace is not None:
+                    print(f"Scored {split} {site} h{h:02d}: {len(history)} rows",file=sys.stderr,flush=True)
+            return data["rows"]
+
+        if native_workspace is None:
+            worker=nullcontext
+            histories=list(map(score_history,grouped.items()))
+        else:
+            from crowd_control_agent.orchestration.comparison import native_identity
+            execution=dict(workers=REFERENCE_WORKERS,reference_threads=REFERENCE_THREADS,
+                decisions=sha(folder/"decisions.json"), implementation=sha(Path(__file__)),
+                native=native_identity(native_workspace,{"tasks":list(campaign.source.templates.values())}))
+            freeze(out/"execution.json",execution)
+            for split,site,h in grouped:
+                Reference(campaign,split,site,h,native_workspace)
+            prepare_gate_models(campaign,folder/f"reference{REFERENCE_THREADS}")
+            with reference_scoring_capacity() as worker, ThreadPoolExecutor(max_workers=REFERENCE_WORKERS) as pool:
+                ordered=sorted(grouped.items(),key=lambda item:item[0][0]!="test")
+                futures={pool.submit(score_history,item):item[0] for item in ordered}
+                computed={}
+                try:
+                    for future in as_completed(futures):
+                        computed[futures[future]]=future.result()
+                except BaseException:
+                    for future in futures:
+                        future.cancel()
+                    raise
+            histories=[computed[k] for k in grouped]
+        rows=[r for history in histories for r in history]
         table=summarize(rows)
         freeze(out/"outcomes.json",rows)
         csv_rows(out/"scores.csv",table)
@@ -331,5 +378,7 @@ def evaluate(args,campaign):
             raise ValueError("Incomplete scoring denominator")
         release=dict(decisions=sha(folder/"decisions.json"),submissions=len(jobs),history_order_rows=expected,
             table_rows=len(table),files={k:sha(out/k) for k in ("outcomes.json","scores.csv","scores.json")})
+        if native_workspace is not None:
+            release["files"]["execution.json"]=sha(out/"execution.json")
         freeze(seal,release)
         return release

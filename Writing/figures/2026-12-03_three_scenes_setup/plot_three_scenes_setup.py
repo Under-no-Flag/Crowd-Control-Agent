@@ -8,7 +8,9 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import matplotlib.patheffects as pe
+from matplotlib.collections import PolyCollection
+from matplotlib.colors import to_rgb
+from matplotlib.legend_handler import HandlerBase
 from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, Patch, Polygon
 import numpy as np
@@ -170,41 +172,81 @@ def smooth_polyline(pts, corner_r=2.5, samples_per_corner=14):
     return np.asarray(out, dtype=float)
 
 
-def route(ax, name, points, proj, *, changed=False, arrows=(0.55,), radius=1.4):
-    """Use arc length for marker placement, and screen coordinates for arrow bearings."""
-    pts = smooth_polyline([proj(*p) for p in points], corner_r=radius)
-    color = PALETTE["route_divert" if changed else "route_primary"]
-    (line,) = ax.plot(
-        *pts.T,
-        color=color,
-        lw=LINE["data"],
-        ls=(0, (3.1, 1.7)) if changed else "-",
-        zorder=7,
-        solid_capstyle="round",
-        dash_capstyle="round",
+def route_shape(points, color, transform, *, phase=(0, 1), terminal=True, end_gap=0):
+    """Build a vector ribbon in typographic points, with an integrated terminal head."""
+    steps = np.diff(points, axis=0)
+    lengths = np.linalg.norm(steps, axis=1)
+    directions = steps / lengths[:, None]
+    tangents = np.vstack((directions[0], directions[:-1] + directions[1:], directions[-1]))
+    distance = np.r_[0, np.cumsum(lengths)]
+    end = distance[-1] - end_gap
+    neck = end - min(3.2, 0.32 * end) if terminal else end
+    samples = np.unique(np.r_[np.linspace(0, neck, 49), distance[distance < neck]])
+    centers = np.column_stack([np.interp(samples, distance, axis) for axis in points.T])
+    normals = np.column_stack(
+        [-np.interp(samples, distance, tangents[:, 1]),
+         np.interp(samples, distance, tangents[:, 0])]
     )
-    gid = ax.get_gid() + "-" + name
-    line.set_gid(gid)
-    line.set_path_effects([pe.Stroke(linewidth=1.65, foreground="white"), pe.Normal()])
-    distance = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
-    for i, fraction in enumerate(arrows):
-        d = distance[-1] * fraction
-        k = np.searchsorted(distance, d) - 1
-        tip = [np.interp(d, distance, coord) for coord in pts.T]
-        dx, dy = np.diff(ax.transData.transform(pts[k : k + 2]), axis=0)[0]
-        bearing = np.degrees(np.arctan2(dy, dx))
-        # Matplotlib triangle markers point north before rotation.
-        (arrow,) = ax.plot(
-            *tip,
-            marker=(3, 0, bearing - 90),
-            markersize=4.1,
-            ls="none",
-            color=color,
-            mec=color,
-            mew=0.25,
-            zorder=8,
-        )
-        arrow.set_gid(f"{gid}-direction-{i}")
+    normals /= np.linalg.norm(normals, axis=1)[:, None]
+    progress = phase[0] + (phase[1] - phase[0]) * (samples / end)
+    half_width = 0.42 + 0.2 * progress
+    left = centers + half_width[:, None] * normals
+    right = centers - half_width[:, None] * normals
+    outline = [*left, *right[::-1]]
+    # Overlap adjacent fills so PDF and SVG viewers cannot reveal hairline seams.
+    strip_ends = np.minimum(samples[1:] + 0.35, neck)
+    left_ends = np.column_stack([np.interp(strip_ends, samples, axis) for axis in left.T])
+    right_ends = np.column_stack([np.interp(strip_ends, samples, axis) for axis in right.T])
+    strips = np.stack((left[:-1], left_ends, right_ends, right[:-1]), axis=1).tolist()
+    strip_progress = ((progress[:-1] + progress[1:]) / 2).tolist()
+    if terminal:
+        tip = [np.interp(end, distance, axis) for axis in points.T]
+        wing = 1.34 * normals[-1]
+        head = [centers[-1] + wing, tip, centers[-1] - wing]
+        outline[len(left):len(left)] = head
+        tab = np.array([normals[-1, 1], -normals[-1, 0]]) * min(0.35, neck / 2)
+        strips.insert(0, [left[-1] - tab, *head, right[-1] - tab])
+        strip_progress.insert(0, phase[1])
+    dark = np.array(to_rgb(color))
+    tint = 0.43 * (1 - np.asarray(strip_progress)[:, None])
+    colors = dark + tint * (1 - dark)
+    halo = Polygon(
+        outline, facecolor="white", edgecolor="white", linewidth=0.65,
+        joinstyle="round", transform=transform, zorder=6.8,
+    )
+    ribbon = PolyCollection(
+        strips, facecolors=colors, edgecolors="none", antialiaseds=False,
+        transform=transform, zorder=7,
+    )
+    return halo, ribbon
+
+
+def route(ax, name, points, proj, *, changed=False, radius=1.4,
+          phase=(0, 1), terminal=True, end_gap=0):
+    pts = smooth_polyline([proj(*p) for p in points], corner_r=radius)
+    # Work in points so line width and arrowhead size are independent of map scale.
+    to_points = ax.transData + ax.figure.dpi_scale_trans.inverted()
+    pts = 72 * to_points.transform(pts)
+    pts = pts[np.r_[True, np.linalg.norm(np.diff(pts, axis=0), axis=1) > 1e-7]]
+    from_points = matplotlib.transforms.Affine2D().scale(1 / 72) + to_points.inverted()
+    color = PALETTE["route_divert" if changed else "route_primary"]
+    halo, ribbon = route_shape(
+        pts, color, from_points + ax.transData,
+        phase=phase, terminal=terminal, end_gap=end_gap,
+    )
+    gid = f"{ax.get_gid()}-{name}"
+    halo.set_gid(f"{gid}-outline")
+    ribbon.set_gid(gid)
+    ax.add_patch(halo)
+    ax.add_collection(ribbon, autolim=False)
+
+
+class RouteLegend(HandlerBase):
+    def create_artists(self, legend, handle, xdescent, ydescent, width, height,
+                       fontsize, transform):
+        y = height / 2 - ydescent
+        ends = np.array([[-xdescent, y], [width - xdescent, y]])
+        return route_shape(ends, handle.get_color(), transform)
 
 
 def label(ax, x, y, text, color=None, ha="center", target=None):
@@ -218,7 +260,7 @@ def label(ax, x, y, text, color=None, ha="center", target=None):
         ha=ha,
         va="center",
         color=color or INK["text"],
-        fontsize=FONT["note"],
+        fontsize=FONT["body"],
         bbox=dict(
             boxstyle="round,pad=0.14,rounding_size=0.12",
             fc="white",
@@ -244,8 +286,9 @@ def marker(ax, xy, symbol, key):
     )
 
 
-def scale_bar(ax, length, right=0.965):
+def scale_bar(ax, length):
     width = length / abs(np.diff(ax.get_xlim())[0])
+    right = 0.965
     y = 0.073
     ax.plot(
         [right - width, right],
@@ -283,27 +326,30 @@ def station(ax, meta, controlled):
         add_blind_poly(ax, rect_pts(44 * side, 50 * side, -7, 7, proj, 5))
         add_obs_poly(ax, rect_pts(50 * side, 56 * side, -7, 7, proj, 5))
         direction = "west" if side == -1 else "east"
-        # Both platforms feed a common stair and the permanent main lane.
+        # The two platform feeders meet the shared exit route at the same point.
+        join = (26 * side, -0.95, 0)
+        for platform in (-1, 1):
+            route(
+                ax,
+                f"{direction}-platform-{platform:+d}",
+                [(20.5 * side, 14.8 * platform, 0), (x, -0.95, 0), join],
+                proj,
+                phase=(0, 0.44),
+                terminal=False,
+            )
         route(
             ax,
             direction + "-exit",
             [
-                (x, -13.5, 0),
-                (x, -0.95, 0),
+                join,
                 (31.15 * side, -0.95, 0),
                 (44.85 * side, -0.95, 5),
                 (63 * side, -0.95, 5),
                 (67.6 * side, 0, 5),
             ],
             proj,
-            arrows=(0.50, 0.92),
-        )
-        route(
-            ax,
-            direction + "-platform",
-            [(x, 13.5, 0), (x, -0.95, 0), (25 * side, -0.95, 0)],
-            proj,
-            arrows=(),
+            phase=(0.44, 1),
+            end_gap=1.65,
         )
         marker(ax, proj(67.6 * side, 0, 5), "s", "node_exit")
         for car in (-24, -8, 8, 24):
@@ -318,10 +364,11 @@ def station(ax, meta, controlled):
         route(
             ax,
             "west-reserve-lane",
-            [(-50, -0.95, 5), (-54, 0.95, 5), (-62, 0.95, 5), (-67.6, 0, 5)],
+            [(-50, -0.95, 5), (-54, 0.95, 5), (-62, 0.95, 5), (-63.6, -0.83, 5)],
             proj,
             changed=True,
-            arrows=(0.55,),
+            phase=(0.7, 0.96),
+            terminal=False,
             radius=0.75,
         )
         label(
@@ -359,7 +406,8 @@ def gorge(ax, meta, controlled):
         "outbound",
         [(-48, 1, 4), (-34, 0.65, 4), (18, 0.65, 4), (26.5, 5, 4)],
         proj,
-        arrows=(0.59,),
+        phase=(0, 0.65),
+        end_gap=1.7,
     )
     if controlled:
         route(
@@ -378,7 +426,8 @@ def gorge(ax, meta, controlled):
             ],
             proj,
             changed=True,
-            arrows=(0.38, 0.85),
+            phase=(0.3, 1),
+            end_gap=1.65,
         )
     else:
         route(
@@ -386,7 +435,8 @@ def gorge(ax, meta, controlled):
             "bridge-return",
             [(26.5, 5, 4), (20, -0.65, 4), (-33, -0.65, 4), (-43, 3, 4), (-51, 6, 4)],
             proj,
-            arrows=(0.38,),
+            phase=(0.25, 1),
+            end_gap=1.65,
         )
     label(
         ax,
@@ -397,7 +447,7 @@ def gorge(ax, meta, controlled):
     )
     label(ax, 26, -9, "Viewing deck")
     label(ax, -42, -5.5, "Entry plaza")
-    scale_bar(ax, 10, right=0.62)
+    scale_bar(ax, 10)
 
 
 def bund(ax, meta, controlled, layout):
@@ -464,9 +514,8 @@ def bund(ax, meta, controlled, layout):
         c["explicit_goal_lines"][1] for c in ramp
     ]
     center = [map_order(np.mean(edge, axis=0)) for edge in ramp_edges]
-    # Use opposite arrowheads on one centerline: the narrowest ramp section is < 2 m.
-    route(ax, "ch7-ascent", center, proj, arrows=(0.73,), radius=0)
     if controlled:
+        route(ax, "ch7-ascent", center, proj, radius=0)
         high, low = portal("06High"), portal("06Low")
         route(
             ax,
@@ -482,11 +531,13 @@ def bund(ax, meta, controlled, layout):
             ],
             proj,
             changed=True,
-            arrows=(0.39, 0.93),
             radius=1.0,
         )
     else:
-        route(ax, "ch7-descent", center[::-1], proj, arrows=(0.74,), radius=0)
+        # A double-ended ribbon encodes both directions within the narrow ramp.
+        mid = tuple(np.mean(center[1:3], axis=0))
+        route(ax, "ch7-ascent", [mid, *center[2:]], proj, radius=0)
+        route(ax, "ch7-descent", [mid, *center[1::-1]], proj, radius=0)
     label(ax, 20, 90, "Huangpu R.")
     label(ax, 144, 90, "Upper platform", target=proj(139, 67, 3.108))
     label(ax, 155, -5, "Lower promenade", target=proj(120, 36, 0.13))
@@ -529,19 +580,19 @@ def main():
             "station",
             "(a)  Double-ended rail transit hub",
             "Regular gates open",
-            "West reserve gate open · u₁",
+            "West reserve gate open",
         ),
         (
             "gorge",
             "(b)  Narrow-bridge scenic loop",
             "Two-way bridge",
-            "One-way loop · u₁",
+            "One-way loop",
         ),
         (
             "bund",
             "(c)  Shanghai Bund waterfront",
             "Two-way ramp at Ch. 7",
-            "Ch. 7 up / Ch. 6 down · u₅",
+            "Ch. 7 up / Ch. 6 down",
         ),
     ]
     width = WIDTH_MM["full"]
@@ -556,8 +607,8 @@ def main():
         fig.text(x / width, 1 - y / height, text, va="center", **style)
 
     columns = (
-        (margin, view_w, "MassMotion scene"),
-        (margin + view_w + gutter, cell, "Baseline (u₀)"),
+        (margin, view_w, "MassMotion oblique view"),
+        (margin + view_w + gutter, cell, "Baseline"),
         (margin + view_w + 2 * gutter + cell, cell, "With control"),
     )
     for x, col_w, title in columns:
@@ -568,22 +619,15 @@ def main():
                 [1 - 7 / height] * 2,
                 transform=fig.transFigure,
                 color=INK["axis"],
-                lw=0.7,
+                lw=LINE["axis"],
             )
         )
-    frames = json.loads((THIS_DIR / "replay_frames.json").read_text())
     top = 9
     for (key, name, left, right), h in zip(scenes, heights):
         img = plt.imread(THIS_DIR / f"{key}_plan.png")
         extent = capture["scenes"][key]["extent"]
         xlim, ylim = extent[:2], extent[2:]
         heading(margin, top + 2, name, fontsize=FONT["heading"], weight="bold")
-        heading(
-            margin,
-            top + 7,
-            f"Oblique view · {frames[key]['second']:g} s",
-            fontsize=FONT["panel"],
-        )
         lower = 1 - (top + 10 + h) / height
         perspective = fig.add_axes([margin / width, lower, view_w / width, h / height])
         perspective.set_gid(key + "-oblique")
@@ -598,6 +642,7 @@ def main():
             ax.set_gid(key + ("-control" if i else "-baseline"))
             ax.imshow(img, origin="upper", extent=extent, zorder=1)
             ax.set(xlim=xlim, ylim=ylim, aspect="equal", xticks=[], yticks=[])
+            ax.apply_aspect()
             for spine in ax.spines.values():
                 spine.set_visible(True)
                 spine.set(color=INK["rule"], linewidth=0.5)
@@ -608,14 +653,12 @@ def main():
         top += h + 15
 
     handles = [
-        Line2D([], [], color=PALETTE["route_primary"], lw=1, label="Baseline movement"),
+        Line2D([], [], color=PALETTE["route_primary"], label="Baseline route"),
         Line2D(
             [],
             [],
             color=PALETTE["route_divert"],
-            lw=1,
-            ls=(0, (3.1, 1.7)),
-            label="Added or redirected movement",
+            label="Added or redirected route",
         ),
         Patch(
             facecolor=PALETTE["ctrl_fill"],
@@ -652,10 +695,11 @@ def main():
         handlelength=1.7,
         columnspacing=1.25,
         handletextpad=0.45,
-        fontsize=FONT["note"],
+        fontsize=FONT["body"],
+        handler_map={handle: RouteLegend() for handle in handles[:2]},
     )
     for ext in ("svg", "pdf", "png"):
-        fig.savefig(THIS_DIR / f"three_scenes_setup.{ext}", dpi=600, facecolor="white")
+        fig.savefig(THIS_DIR / f"three_scenes_setup.{ext}")
     plt.close(fig)
 
 

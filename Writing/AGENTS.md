@@ -122,7 +122,7 @@
 ### 5.2 实验图表绘制
 
 - 实验章节的统计图、曲线图、热力图与案例图统一使用 Python Matplotlib 绘制和修改，不使用 `scansci-svg` 技能；布局、配色、线条、标注与导出均在 Matplotlib 脚本中完成。
-- 新建或修订实验图表遵循 [实验图表统一标准](figures/实验图表标准.md)，加载 `figures/experiment.mplstyle`，公共字号、线宽与中性色引用 `figures/experiment_style.py`。英文及数字统一为 DejaVu Sans，按最终排版物理尺寸使用 `9 / 8 / 7.5 / 7 pt` 的规定层级；主曲线 `1.0 pt`，点标记 `2.6 pt`。
+- 新建或修订实验图表遵循 [实验图表统一标准](figures/实验图表标准.md)，加载 `figures/experiment.mplstyle`，公共字号、线宽与中性色引用 `figures/experiment_style.py`。
 - 绘图直接读取已核定的实验数据，保留可复现脚本，由同一脚本导出 PNG 预览和 SVG 或 PDF 矢量图；交付前核对数值、图例、单位、误差线含义与实际排版尺寸下的可读性。
 
 ### 5.3 实验结果的论文叙述方式

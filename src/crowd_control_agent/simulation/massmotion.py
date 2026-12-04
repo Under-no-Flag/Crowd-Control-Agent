@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 
 from crowd_control_agent.provenance import read, sha, write
-from crowd_control_agent.orchestration.native_capacity import THREADS, single_console
+from crowd_control_agent.orchestration.native_capacity import THREADS, native_thread_count, single_console
 
 INSTALL = Path(os.environ.get("MASSMOTION_HOME", "C:/Program Files/Oasys/MassMotion 11.0"))
 CONSOLE = INSTALL / "MassMotionConsole.exe"
@@ -28,9 +28,10 @@ def run_native_job(folder,job,products,worker,environment_key,before_launch=None
             raise ValueError(f"Changed archived {mode} outputs in {folder}")
         return read(receipt)
     if mode=="run" and environment_key in ("BUND_WATERFRONT_JOB","STATION_JOB","GORGE_JOB"):
-        if job["config"].get("simulation_threads", THREADS) != THREADS:
-            raise ValueError(f"A new native branch needs a registered {THREADS}-thread pair")
-        job={**job,"config":{**job["config"],"simulation_threads":THREADS}}
+        threads = native_thread_count()
+        if job["config"].get("simulation_threads", threads) != threads:
+            raise ValueError(f"A new native branch needs a registered {threads}-thread pair")
+        job={**job,"config":{**job["config"],"simulation_threads":threads}}
     # Retain any interrupted attempts before the engine writes a new DB.
     prior = [folder/k for k in [*products,jobfile.name,receipt.name,mode+".log"] if (folder/k).exists()]
     if mode=="run":

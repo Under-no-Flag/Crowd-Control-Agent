@@ -56,8 +56,8 @@ def run(cfg):
     opts = mm.SimulationOptions()
     opts.set_random_seed(JOB.get("engine_seed", JOB["seed"]))
     threads = cfg.get("simulation_threads", 6)
-    if type(threads) is not int or threads != 6:
-        raise ValueError("New MassMotion simulations require 6 threads")
+    if type(threads) is not int or threads not in (6, 8):
+        raise ValueError("Unsupported MassMotion thread count")
     opts.set_thread_count(threads)
     opts.add_extra_goals(list(ports.values()))
     database = OUT/"gorge.mmdb"

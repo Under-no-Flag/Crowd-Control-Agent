@@ -1,0 +1,52 @@
+{
+  "id": "itaewon_2022",
+  "version": 1,
+  "geographic_reference": {
+    "wgs84_lower_alley_approx_lon_lat": [126.993407, 37.534574],
+    "station_exit_1_lon_lat": [126.9936553, 37.5344990],
+    "grid": "Local tangent engineering coordinates, metres, +X roughly east, +Y up, +Z roughly north",
+    "height_datum": "Relative to the south alley mouth",
+    "note": "Approximate anchor from the west flank of the Hamilton Hotel footprint and the station entrance. Candidate street junctions are simplified, using published corridor dimensions.",
+    "osm_objects": ["way/192607204", "way/239289181", "way/184441591", "node/2384914026"]
+  },
+  "south_street_depth_m": 15,
+  "north_street_depth_m": 6,
+  "street_span_m": 104,
+  "alley_width_stations_m": [[0, 4.77], [10, 3.20], [26, 3.25], [40, 4.92]],
+  "nominal_slope_deg": 9,
+  "alternate_mean_rise_m": 4.6,
+  "seed": 20221029,
+  "fps": 5,
+  "duration_s": 240,
+  "candidate_arrival_start_s": 2,
+  "candidate_arrival_span_s": 60,
+  "portals": {
+    "SouthWest": [-48, -7.5, "south"],
+    "SouthEast": [48, -7.5, "south"],
+    "StationExit1": [22, -8.3, "south"],
+    "NorthWest": [-48, 43, "north"],
+    "NorthEast": [48, 43, "north"]
+  },
+  "journeys": [
+    ["Q1_South_West_to_East", "SouthWest", "SouthEast", 22],
+    ["Q2_South_East_to_West", "SouthEast", "SouthWest", 22],
+    ["Q3_StationExit1_Up_to_NorthWest", "StationExit1", "NorthWest", 18],
+    ["Q4_NorthWest_Down_to_SouthEast", "NorthWest", "SouthEast", 18],
+    ["Q5_North_West_to_East", "NorthWest", "NorthEast", 18],
+    ["Q6_North_East_to_West", "NorthEast", "NorthWest", 18]
+  ],
+  "cameras": [
+    {"name": "StreetNetwork", "eye": [-51, 63, -81], "target": [0, 3, 15], "vertical_fov_deg": 33},
+    {"name": "AlleySlope", "eye": [-15, 23, -31], "target": [0, 3.4, 18], "vertical_fov_deg": 31},
+    {"name": "PlanNorthUp", "eye": [0, 125, 15.5], "target": [0, 0, 15.5], "up": [0, 0, 1], "vertical_fov_deg": 30}
+  ],
+  "sources": {
+    "geometry_scan": "https://doi.org/10.1002/cav.70081",
+    "scan_figure_1_1": "https://graphics.ewha.ac.kr/people/theses/JUYIE.pdf#page=11",
+    "route_figure_3": "https://doi.org/10.1371/journal.pone.0306764.g003",
+    "alternate_slope": "https://www.sciencedirect.com/science/article/pii/S2666165926002103",
+    "station_entrance": "https://www.openstreetmap.org/node/2384914026",
+    "hotel_footprint": "https://www.openstreetmap.org/way/192607204",
+    "food_street": "https://www.openstreetmap.org/way/239289181"
+  }
+}

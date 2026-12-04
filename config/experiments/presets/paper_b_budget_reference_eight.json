@@ -1,0 +1,4 @@
+{
+  "benchmark": "budget_reference",
+  "decisions": "config/experiments/presets/paper_b_budget_methods_six.json"
+}

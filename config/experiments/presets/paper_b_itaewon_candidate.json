@@ -1,0 +1,5 @@
+{
+  "benchmark": "massmotion_scene_candidate",
+  "scene": "itaewon_2022",
+  "config": "config/experiments/scenes/itaewon_2022.json"
+}

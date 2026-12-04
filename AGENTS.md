@@ -174,6 +174,13 @@ if (Test-Path "$logs\current.txt") {
 - **完成核验。** 以新分支的 `.mmdb`、`run_receipt.json`、`branch.json` 和方法目录下的 `method.seal` 确认原生运行及决策封存。完整历史数据库仍保存在台式机，正式 `evaluate` 和 `verify` 需要按原协议核对完整档案。该后台任务只调度决策阶段。[线程分组与复现入口](doc/record/2026-12-02_论文B八方法同预算主库与中档评测.md)
 - **提交新实验。** 在独立工作目录准备代码、模型和预设，按项目统一入口先执行 `crowd-control plan`，再用同一预设和新的输出目录执行 `crowd-control run`。沿用单任务、每任务 6 线程约定，并为新批次保留独立日志和结果目录。
 
+#### 独立留出评分
+
+论文 B 八方法独立评分使用 `paper_b_budget_reference_eight` 预设。这项评分可在云服务器独占运行，每次最多并行 **2 个 MassMotion 任务，每个 8 线程**。同一历史的常规、措施对照和两个参考次序均使用 8 线程，保留已封存的 6 线程和 16 线程决策。评分入口通过 `--frozen-workspace` 校验原始决策代码快照。
+
+- Windows 后台任务为 `CrowdControl-PaperB-Reference-2x8`，日志位于 `C:\CCB\logs-reference8`。
+- 新原生分支和评分分别写入 `b6\reference8` 和 `b6\scores_reference8`。`execution.json` 记录评分配置和代码摘要，`release.json` 核验评分表和逐决策结果。上一节列有 `b6` 的实际路径。
+
 
 # 自建上海南京东路-外滩3D场景
 

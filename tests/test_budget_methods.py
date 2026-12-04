@@ -75,6 +75,35 @@ def test_reference_threads_are_consistent_across_both_future_orders():
         thread_groups([dict(row,replicate=0),dict(row,replicate=1,reference_threads=16)])
 
 
+def test_reference_workers_use_eight_threads_only_inside_the_two_slots(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier, Event
+
+    from crowd_control_agent.orchestration import native_capacity
+
+    monkeypatch.setattr(native_capacity, "gettempdir", lambda: str(tmp_path))
+    both_running = Barrier(3)
+    finish = Event()
+
+    def score(worker, wait):
+        with worker(), native_capacity.single_console():
+            if wait:
+                both_running.wait(timeout=5)
+                assert finish.wait(timeout=5)
+            return native_capacity.native_thread_count()
+
+    with native_capacity.reference_scoring_capacity() as worker, ThreadPoolExecutor(3) as pool:
+        pending = [pool.submit(score, worker, True) for _ in range(2)]
+        try:
+            both_running.wait(timeout=5)
+            third = pool.submit(score, worker, False)
+            assert not third.done()
+            assert native_capacity.native_thread_count() == 6
+        finally:
+            finish.set()
+        assert [job.result(timeout=5) for job in [*pending, third]] == [8, 8, 8]
+
+
 @pytest.mark.parametrize("name",["point","mean","unpaired","uniform","ocba","residual"])
 @pytest.mark.parametrize("budget",[6,12,18,24,36])
 def test_integer_budget_and_phase_isolation(name,budget,monkeypatch):

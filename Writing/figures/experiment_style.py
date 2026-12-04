@@ -8,7 +8,7 @@ LINE = {"data": 1.0, "interval": 1.2, "cap": .8, "zero": .9, "axis": .7, "grid":
 MARKER = {"size": 2.6, "edge": .6}
 INK = {"text": "#26333f", "muted": "#4d5862", "axis": "#7d8790",
        "zero": "#58636d", "grid": "#dfe4e8", "band": "#f0f3f5", "rule": "#cbd3da"}
-WIDTH_MM = {"single": 90, "full": 190}
+WIDTH_MM = {"single": 90, "medium": 140, "full": 190}
 
 
 def apply_style():

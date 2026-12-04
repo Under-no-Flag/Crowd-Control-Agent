@@ -13,13 +13,14 @@ from .provenance import read
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="crowd-control", description=__doc__)
-    parser.add_argument("stage", choices=["plan", "register", "collect", "run", "evaluate", "bank", "diagnose", "report", "query", "inspect", "submit", "score", "qualify", "verify", "stratify", "strata-report"])
+    parser.add_argument("stage", choices=["plan", "register", "collect", "build", "run", "evaluate", "bank", "diagnose", "report", "query", "inspect", "submit", "score", "qualify", "verify", "stratify", "strata-report"])
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
     parser.add_argument("--preset", default="paper_b_quays")
     parser.add_argument("--config", type=Path, help="JSON settings overlay")
     parser.add_argument("--out", type=Path, help="Experiment storage root")
     parser.add_argument("--bank-dir", type=Path, help="Destination for the versioned scene bank")
     parser.add_argument("--workers", type=int)
+    parser.add_argument("--frozen-workspace", type=Path, help="Code snapshot used to seal the source decisions")
     for role in ("initializer", "policy", "assessment"):
         parser.add_argument("--" + role)
     parser.add_argument("--reference", type=Path, help="Committed input for the offline evaluation stage")
@@ -31,6 +32,28 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "budget_reference":
+            from .evaluation.budget_methods import evaluate
+            from .orchestration.budget_methods import Campaign
+            from .orchestration.budget_trials import execute
+            from .orchestration.native_capacity import REFERENCE_WORKERS
+
+            if (args.stage not in ("evaluate", "report") or args.frozen_workspace is None
+                    or args.workers not in (None, REFERENCE_WORKERS) or args.out is None):
+                raise ValueError("Use evaluate or report with the frozen workspace and archive root, and two reference workers")
+            frozen=args.frozen_workspace.resolve()
+            campaign=Campaign(frozen,args.out,read(frozen/preset["decisions"]))
+            execute(argparse.Namespace(stage="register"),campaign)
+            print(json.dumps(evaluate(args,campaign,native_workspace=args.workspace.resolve()),ensure_ascii=False,indent=2))
+            return
+        if args.frozen_workspace is not None:
+            raise ValueError("The frozen workspace applies only to independent budget reference scoring")
+        if preset.get("benchmark") == "massmotion_scene_candidate":
+            from .simulation.candidate_scene import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if args.stage == "build":
+            raise ValueError("Build requires a candidate-scene preset")
         if preset.get("benchmark") == "decision_metrics":
             from .analysis.decision_metrics import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
