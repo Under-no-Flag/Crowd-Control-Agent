@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "label": "journey-simple-runtime-probe",
+  "cohort": "runtime-probe-windows-001",
+  "runtime_group": "mm11012-windows-8t",
+  "resources": {"threads": 8, "min_cpu_cores": 4, "memory_mb": 512, "disk_mb": 256, "timeout_s": 300},
+  "job_file": "runtime-probe.job.json",
+  "worker": "../../../src/crowd_control_agent/simulation/runtime_probe_sdk.py",
+  "files": [
+    {"source": "C:/Program Files/Oasys/MassMotion 11.0/Examples/Journey_Simple.mm", "target": "model/Journey_Simple.mm"}
+  ],
+  "input_paths": {"/model": "model/Journey_Simple.mm"},
+  "output_paths": {"/database": "people.mmdb", "/receipt": "native-receipt.json"},
+  "thread_pointer": "/threads",
+  "environment_key": "MASSMOTION_RUNTIME_PROBE_JOB",
+  "bootstrap_project": "model/Journey_Simple.mm",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "required_outputs": ["people.mmdb", "native-receipt.json"],
+  "receipt": {"path": "native-receipt.json", "success_pointer": "/success", "expected": true}
+}

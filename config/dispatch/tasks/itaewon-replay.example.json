@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "label": "itaewon-v02-426220064-u0-dispatch-replay",
+  "cohort": "itaewon-v02-426220064-wine-dispatch-001",
+  "runtime_group": "mm11012-wine11-8t",
+  "resources": {"threads": 8, "min_cpu_cores": 4, "memory_mb": 768, "disk_mb": 512, "timeout_s": 1200},
+  "job_file": "../../../artifacts/massmotion-wine/2026-12-05/itaewon/input/job.json",
+  "worker": "../../../artifacts/massmotion-wine/2026-12-05/itaewon/input/native/urban_gate1_sdk.py",
+  "files": [
+    {"source": "../../../artifacts/massmotion-wine/2026-12-05/itaewon/input/model.mm", "target": "model/controls.mm"},
+    {"source": "../../../artifacts/massmotion-wine/2026-12-05/itaewon/input/geometry.json", "target": "model/geometry.json"},
+    {"source": "../../../artifacts/massmotion-wine/2026-12-05/itaewon/input/native", "target": "code"}
+  ],
+  "input_paths": {"/model": "model/controls.mm", "/geometry": "model/geometry.json", "/source_dir": "code"},
+  "output_paths": {"/folder": "."},
+  "thread_pointer": "/simulation_threads",
+  "environment_key": "CROWD_CONTROL_URBAN_GATE1",
+  "bootstrap_project": "model/controls.mm",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "required_outputs": ["people.mmdb", "ledger.csv", "events.csv", "trajectories.csv.gz", "observations.json", "gate1_receipt.json"],
+  "receipt": {"path": "gate1_receipt.json", "success_pointer": "/success", "expected": true}
+}

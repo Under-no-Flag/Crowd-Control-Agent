@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-05T23:32:38.975880+08:00",
+  "checkpoint": "d1d5ff4",
+  "tests_passed": 73,
+  "tests_command": "C:/Python312/python.exe -m pytest tests/test_dispatch.py tests/test_budget_methods.py tests/test_paper_b_benchmark.py -q",
+  "runs": [
+    {
+      "task_id": "645d36330e68994975873bfbd9c8d89a0adad13f4dc25c716f2043bf3507fd03",
+      "label": "dispatch-wine11-end-to-end",
+      "node": "linux-01",
+      "state": "SUCCEEDED",
+      "acknowledged": true,
+      "input_sha256": "1ce178f95bf8b0ba27851bf791dcfb9b49e3878f2a91c54c5d66a13b0b84b167",
+      "result_sha256": "ff5f4fd3a33cc32cef0072168632eb1864b08bc8fbe6f7ec5ccd490862969124",
+      "requested_resources": {
+        "threads": 8,
+        "min_cpu_cores": 4,
+        "memory_mb": 512,
+        "disk_mb": 256,
+        "timeout_s": 300
+      },
+      "measured_before": {
+        "cores": 4,
+        "cpu_busy_fraction": 0.0,
+        "disk_free_mb": 6652.4296875,
+        "memory_available_mb": 2066.27734375,
+        "memory_total_mb": 3723.21875,
+        "native_processes": 0
+      },
+      "agent_sha256": "5bc8374dee660612d6a6cbf04e2dafee55554a636f997eb10950905d5634fe12",
+      "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+      "wall_seconds": 9.231744527816772,
+      "native": {
+        "success": true,
+        "steps": 4500,
+        "created": 100,
+        "deleted": 100,
+        "simulation_elapsed_s": 5.220000002533197,
+        "simulation_threads": 8,
+        "seed": 42
+      }
+    },
+    {
+      "task_id": "8e8dcb2e19ac51e4fe0ccd95bf5c608062c1f4ae110cf0bd6b26a48efc50b4c1",
+      "label": "journey-simple-runtime-probe",
+      "node": "local-windows",
+      "state": "SUCCEEDED",
+      "acknowledged": true,
+      "input_sha256": "37bfe63dce6de32e4e7af8f6de673e1745f2bca9e0e8a750077c53ae741dd78c",
+      "result_sha256": "9646ab83c9b56bf1c9698a607394b208cedb896102eb4a399f429e2ffe22d651",
+      "requested_resources": {
+        "threads": 8,
+        "min_cpu_cores": 4,
+        "memory_mb": 512,
+        "disk_mb": 256,
+        "timeout_s": 300
+      },
+      "measured_before": {
+        "cores": 20,
+        "cpu_busy_fraction": 0.37222222222222223,
+        "disk_free_mb": 166110.5390625,
+        "memory_available_mb": 38686.17578125,
+        "memory_total_mb": 65363.73046875,
+        "native_processes": 0
+      },
+      "agent_sha256": "5bcb7786f5726d8fba195ddd4311cea71d1770d0b6abf9f88eacbb5ed5f89637",
+      "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+      "wall_seconds": 5.331450939178467,
+      "native": {
+        "success": true,
+        "steps": 4500,
+        "created": 100,
+        "deleted": 100,
+        "simulation_elapsed_s": 0.375,
+        "simulation_threads": 8,
+        "seed": 42
+      }
+    },
+    {
+      "task_id": "831d907b921425dad295ba0e1a3f25482df7f5ed499d542199ec6c9b58c22765",
+      "label": "itaewon-v02-426220064-u0-dispatch-replay",
+      "node": "linux-01",
+      "state": "SUCCEEDED",
+      "acknowledged": true,
+      "input_sha256": "8c308a4ddc2e7c11b2e96453e1b19513955e9aa4c372864f796b4d4ae46a4d83",
+      "result_sha256": "25c0095f73c8eb7d2f0c4e2a4b0cd5939b966874d620600b686283f573510115",
+      "requested_resources": {
+        "threads": 8,
+        "min_cpu_cores": 4,
+        "memory_mb": 768,
+        "disk_mb": 512,
+        "timeout_s": 1200
+      },
+      "measured_before": {
+        "cores": 4,
+        "cpu_busy_fraction": 0.017241379310344862,
+        "disk_free_mb": 6648.83984375,
+        "memory_available_mb": 2012.0859375,
+        "memory_total_mb": 3723.21875,
+        "native_processes": 0
+      },
+      "agent_sha256": "66cb51dc77ffa05f52ee6db986b94c23a6f48c6d1c697b30ecd9e13bce890828",
+      "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+      "wall_seconds": 327.0151197910309,
+      "native": {
+        "success": true,
+        "desired_arrivals": 1568,
+        "born": 1568,
+        "departed": 1568,
+        "exit_errors": 0,
+        "pending_outside": 0,
+        "max_mass_residual": 0,
+        "simulation_threads": 8,
+        "seed": 426220064,
+        "roster_sha256": "8a3c635d904433eff81b2ebc2373698a6d960c59a1e455939c8d894103b30936"
+      }
+    },
+    {
+      "task_id": "47f6400de56072eafdf6c3e27ad05a2927cb3c7fc551d73eb57888d69b1d7833",
+      "label": "dispatch-final-agent-verification",
+      "node": "linux-01",
+      "state": "SUCCEEDED",
+      "acknowledged": true,
+      "input_sha256": "2215e54b019e3c21fd746d7db975bffb88807c4137deec7c8a2f658d9647355c",
+      "result_sha256": "0371f2284791d4bd7cfd5ff9810cc7b9c742c6a94cf6f38a53e3b52b6959b2a6",
+      "requested_resources": {
+        "threads": 8,
+        "min_cpu_cores": 4,
+        "memory_mb": 512,
+        "disk_mb": 256,
+        "timeout_s": 300
+      },
+      "measured_before": {
+        "cores": 4,
+        "cpu_busy_fraction": 0.03389830508474578,
+        "disk_free_mb": 6467.00390625,
+        "memory_available_mb": 2028.39453125,
+        "memory_total_mb": 3723.21875,
+        "native_processes": 0
+      },
+      "agent_sha256": "8be931a288ecfab87a9ff6eccc195407ca7a80e55c45078601d138371559afda",
+      "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+      "wall_seconds": 9.245506286621094,
+      "native": {
+        "success": true,
+        "steps": 4500,
+        "created": 100,
+        "deleted": 100,
+        "simulation_elapsed_s": 4.938000001013279,
+        "simulation_threads": 8,
+        "seed": 42
+      },
+      "wine_version": "wine-11.0"
+    }
+  ],
+  "remote_cleanup": {
+    "preview": {
+      "local-windows": {
+        "applied": false,
+        "candidates": []
+      },
+      "linux-01": {
+        "applied": false,
+        "candidates": [
+          {
+            "task_id": "645d36330e68994975873bfbd9c8d89a0adad13f4dc25c716f2043bf3507fd03",
+            "path": "/home/ubuntu/massmotion-dispatch-verification-20261205/jobs/645d36330e68994975873bfbd9c8d89a0adad13f4dc25c716f2043bf3507fd03",
+            "bytes": 2023266
+          }
+        ]
+      }
+    },
+    "applied": {
+      "local-windows": {
+        "applied": true,
+        "candidates": []
+      },
+      "linux-01": {
+        "applied": true,
+        "candidates": [
+          {
+            "task_id": "645d36330e68994975873bfbd9c8d89a0adad13f4dc25c716f2043bf3507fd03",
+            "path": "/home/ubuntu/massmotion-dispatch-verification-20261205/jobs/645d36330e68994975873bfbd9c8d89a0adad13f4dc25c716f2043bf3507fd03",
+            "bytes": 2023266
+          }
+        ]
+      }
+    }
+  },
+  "remote_resources_after": {
+    "cores": 4,
+    "memory_total_mb": 3723.21875,
+    "memory_available_mb": 2019.109375,
+    "disk_free_mb": 6466.91796875,
+    "cpu_busy_fraction": 0.0,
+    "native_processes": 0
+  },
+  "source_sha256": {
+    "agent.py": "8be931a288ecfab87a9ff6eccc195407ca7a80e55c45078601d138371559afda",
+    "bundle.py": "000fc2ef24e4766d0cde57707ff1881eeb92832e876ff82d6d3a018874914c7b",
+    "center.py": "df34eec745bf8488d8621b66177e83a867fb89159ab4423db81e5281b29ac3df",
+    "cli.py": "25c88c40d240ea6c91ec0414b847a2aea7cb51c8701226ac350cf53266386fa2",
+    "config.py": "d9bd62861a358f81fd48d4eead89a2849e9dbe72f432b33681c56a6a949bb03c",
+    "transport.py": "b097f43d1d63e281c81643f8d64630367ea5227d23e98b6ec1c3420e2bc04c1f",
+    "__init__.py": "36d301350e07616201715caec3d32216f08f9aa8ca1a2c1edbc3769d3661878f"
+  },
+  "limitations": [
+    "Remote Windows SSH service has not been tested; encoded PowerShell invocation was tested locally.",
+    "Runtime portability does not establish identical trajectories across platforms."
+  ]
+}

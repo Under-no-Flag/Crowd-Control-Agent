@@ -2,6 +2,7 @@
 import argparse
 from dataclasses import asdict
 import json
+import sys
 from pathlib import Path
 
 from .config.experiment import resolve
@@ -12,6 +13,10 @@ from .provenance import read
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "dispatch":
+        from .orchestration.dispatch.cli import main as dispatch_main
+        return dispatch_main(argv[1:])
     parser = argparse.ArgumentParser(prog="crowd-control", description=__doc__)
     parser.add_argument("stage", choices=["plan", "register", "collect", "build", "run", "evaluate", "bank", "diagnose", "report", "query", "inspect", "submit", "score", "qualify", "verify", "stratify", "strata-report"])
     parser.add_argument("--workspace", type=Path, default=Path.cwd())
