@@ -1,0 +1,5 @@
+{
+  "id": "paper_b_itaewon_prefix_projection",
+  "benchmark": "paper_b_urban_compatibility_projection",
+  "acceptance_preset": "config/experiments/presets/paper_b_itaewon_acceptance.json"
+}

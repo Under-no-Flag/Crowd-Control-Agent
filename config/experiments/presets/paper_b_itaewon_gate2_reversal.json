@@ -1,0 +1,29 @@
+{
+  "id": "paper_b_itaewon_gate2_reversal",
+  "benchmark": "paper_b_urban_gate2_reversal",
+  "native_preset": "config/experiments/presets/paper_b_itaewon_native_controls.json",
+  "native_archive": "artifacts/paper_b_itaewon_native_fifo_stabilized/paper_b_itaewon_native_controls",
+  "fifo_before_path_check_sha256": "cf6664c99ba94adedcc02132b2f5408115f2cffcfb121af9a083a4ced249535d",
+  "supplementary_contrast": {
+    "calibration_history": "itaewon-c07",
+    "comparison_seed": 526120007,
+    "pilots": [
+      {"id": "itaewon-r01", "prefix_group": "p-repaired", "north_blind_stock_people": 79,
+       "north_residual_dwell_s": 20, "station_pulse_people": 35,
+       "station_share_to_north_west": 0.55, "south_horizontal_rate_multiplier": 0.78},
+      {"id": "itaewon-r02", "prefix_group": "p-repaired", "north_blind_stock_people": 79,
+       "north_residual_dwell_s": 115, "station_pulse_people": 66,
+       "station_share_to_north_west": 0.70, "south_horizontal_rate_multiplier": 0.78}
+    ]
+  },
+  "scoring": {
+    "opposed_actions": ["u1a", "u1b"],
+    "flat_density_people_m2": 4.0,
+    "minimum_grid_support_m2": 0.5,
+    "walking_reference_m_s": 1.35,
+    "minimum_lock_walkers": 2,
+    "queue_confirmation_s": 2,
+    "south_approach_flows": ["Q3a", "Q3b"],
+    "transfer_links": ["route_station_buffer", "route_itaewon_road_approach"]
+  }
+}

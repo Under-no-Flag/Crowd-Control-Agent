@@ -1,0 +1,19 @@
+{
+  "id": "paper_b_itaewon_frontage_offset_distribution",
+  "benchmark": "paper_b_urban_frontage_panel",
+  "source_archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_west_bypass_load",
+  "source_worlds": ["west-mid-northbound", "west-mid-southbound"],
+  "scene": "config/experiments/scenes/itaewon_mode_b.json",
+  "protocol": "config/experiments/protocols/paper_b_itaewon_mode_b.json",
+  "calibration_archive": "artifacts/paper_b_itaewon_mode_b_20261204/paper_b_itaewon_mode_b",
+  "future_background": {"station_pulse_people": 32, "station_share_to_north_west": 0.38},
+  "frontages": {
+    "N_CORE": [[-5.15, 44.30], [-1.00, 44.30], [-1.00, 47.35], [-5.15, 47.35]],
+    "S_WEST_ALLEY": [[-52.00, -12.00], [-49.40, -12.00], [-49.40, -5.80], [-52.00, -5.80]]
+  },
+  "origin_changes": {"west_cross_street": "S_WEST_ALLEY"},
+  "activity_changes": {
+    "south_street_visitors": {"from": "N_CORE", "to": "ALLEY_NORTH", "alternate_exit": "N_EAST",
+      "alternate_share": 0.65, "mix_seed": 931314}
+  }
+}

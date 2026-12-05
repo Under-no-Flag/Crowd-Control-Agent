@@ -1,0 +1,146 @@
+{
+  "rows": 5400,
+  "first_different_frame": 276,
+  "counts": {
+    "desired": {
+      "windows_peak": 1568,
+      "wine_peak": 1568,
+      "mean_abs_difference_people": 0.0,
+      "max_abs_difference_people": 0,
+      "different_frames": 0,
+      "windows_person_seconds": 1301777.8,
+      "wine_person_seconds": 1301777.8
+    },
+    "born": {
+      "windows_peak": 1568,
+      "wine_peak": 1568,
+      "mean_abs_difference_people": 0.009074074074074075,
+      "max_abs_difference_people": 2,
+      "different_frames": 48,
+      "windows_person_seconds": 1301762.8,
+      "wine_person_seconds": 1301761.8
+    },
+    "departed": {
+      "windows_peak": 1568,
+      "wine_peak": 1568,
+      "mean_abs_difference_people": 1.7861111111111112,
+      "max_abs_difference_people": 12,
+      "different_frames": 2871,
+      "windows_person_seconds": 989245.8,
+      "wine_person_seconds": 989296.4
+    },
+    "outside": {
+      "windows_peak": 4,
+      "wine_peak": 3,
+      "mean_abs_difference_people": 0.009074074074074075,
+      "max_abs_difference_people": 2,
+      "different_frames": 48,
+      "windows_person_seconds": 15.0,
+      "wine_person_seconds": 16.0
+    },
+    "A": {
+      "windows_peak": 71,
+      "wine_peak": 72,
+      "mean_abs_difference_people": 1.367037037037037,
+      "max_abs_difference_people": 14,
+      "different_frames": 2678,
+      "windows_person_seconds": 22950.6,
+      "wine_person_seconds": 22618.6
+    },
+    "B": {
+      "windows_peak": 90,
+      "wine_peak": 90,
+      "mean_abs_difference_people": 1.5014814814814814,
+      "max_abs_difference_people": 14,
+      "different_frames": 2579,
+      "windows_person_seconds": 29785.4,
+      "wine_person_seconds": 29764.2
+    },
+    "C": {
+      "windows_peak": 522,
+      "wine_peak": 521,
+      "mean_abs_difference_people": 2.6837037037037037,
+      "max_abs_difference_people": 21,
+      "different_frames": 3301,
+      "windows_person_seconds": 259781.0,
+      "wine_person_seconds": 260082.6
+    },
+    "voluntary_dwell": {
+      "windows_peak": 93,
+      "wine_peak": 93,
+      "mean_abs_difference_people": 0.6107407407407407,
+      "max_abs_difference_people": 6,
+      "different_frames": 2163,
+      "windows_person_seconds": 24683.4,
+      "wine_person_seconds": 24683.4
+    },
+    "controlled_wait": {
+      "windows_peak": 0,
+      "wine_peak": 0,
+      "mean_abs_difference_people": 0.0,
+      "max_abs_difference_people": 0,
+      "different_frames": 0,
+      "windows_person_seconds": 0.0,
+      "wine_person_seconds": 0.0
+    },
+    "residual": {
+      "windows_peak": 0,
+      "wine_peak": 0,
+      "mean_abs_difference_people": 0.0,
+      "max_abs_difference_people": 0,
+      "different_frames": 0,
+      "windows_person_seconds": 0.0,
+      "wine_person_seconds": 0.0
+    }
+  },
+  "receipt_scalars": {
+    "desired_arrivals": {
+      "windows": 1568,
+      "wine": 1568
+    },
+    "born": {
+      "windows": 1568,
+      "wine": 1568
+    },
+    "departed": {
+      "windows": 1568,
+      "wine": 1568
+    },
+    "exit_errors": {
+      "windows": 0,
+      "wine": 0
+    },
+    "max_mass_residual": {
+      "windows": 0,
+      "wine": 0
+    },
+    "pending_at_initial_frame": {
+      "windows": 0,
+      "wine": 0
+    },
+    "pending_outside": {
+      "windows": 0,
+      "wine": 0
+    },
+    "max_pending_outside": {
+      "windows": 4,
+      "wine": 3
+    },
+    "outside_wait_person_seconds": {
+      "windows": 15.0,
+      "wine": 16.0
+    },
+    "main_counterflow_frames": {
+      "windows": 763,
+      "wine": 816
+    },
+    "voluntary_dwell_frames": {
+      "windows": 123417,
+      "wine": 123417
+    }
+  },
+  "notes": [
+    "A single paired run on different hardware and operating-system runtimes does not isolate Wine as the cause of differences.",
+    "The original worker records a final extra second in the native database; the evaluation ledger covers the original 1080-second window."
+  ]
+}

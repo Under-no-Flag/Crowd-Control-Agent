@@ -1,0 +1,7 @@
+{
+  "id": "paper_b_itaewon_mode_b",
+  "benchmark": "paper_b_urban_bank",
+  "scene": "config/experiments/scenes/itaewon_mode_b.json",
+  "protocol": "config/experiments/protocols/paper_b_itaewon_mode_b.json",
+  "holdout": "config/experiments/heldout/paper_b_itaewon_mode_b.json"
+}

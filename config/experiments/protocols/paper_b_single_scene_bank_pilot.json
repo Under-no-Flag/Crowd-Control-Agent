@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "scene": "abstract_bank_fixture_v1",
+  "scope": "abstract_no_geometry",
+  "traffic_rule": "immutable_reviewed_whole_history",
+  "draw_namespace": "paper-b-single-scene-bank-preflight-v1",
+  "candidate_budget": {"calibration": {"source_a": 1, "source_b": 1}, "validation": {"source_a": 4, "source_b": 4}},
+  "random_streams": {"search": 8, "label_certification": 5, "final_evaluation": 5},
+  "oracle_contract": {"world_count": 96, "action_count": 6, "require_stable_orders": true},
+  "stop_rule": "fixed_candidate_budget_no_reroll",
+  "quotas": {
+    "calibration": {"0": 1, "I": 1, "II": 0, "III": 0, "IV": 0},
+    "validation": {"0": 1, "I": 1, "II": 1, "III": 1, "IV": 1}
+  }
+}

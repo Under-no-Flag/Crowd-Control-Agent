@@ -98,7 +98,8 @@ def run():
     opts = mm.SimulationOptions()
     opts.add_extra_goals(list(ports.values()))
     opts.set_random_seed(JOB.get("engine_seed", JOB["seed"]))
-    opts.set_thread_count(1)
+    threads = JOB["config"].get("simulation_threads", 8)
+    opts.set_thread_count(threads)
     sim = mm.Simulation.create(p,"StreetRun",str(DATABASE),opts)
     issues = [i.get_summary()+" "+i.get_description() for i in sim.get_issues()]
     if not sim.is_valid() or issues:
@@ -167,7 +168,8 @@ def run():
     replay.connect(str(DATABASE))
     p.save(str(OUT/"playback.mm"))
     p.close()
-    return dict(created=created,completed=completed,events=events,issues=issues,public_sha256=history.hexdigest(),
+    return dict(created=created,completed=completed,events=events,issues=issues,simulation_threads=threads,
+                public_sha256=history.hexdigest(),
                 demand_sha256=hashlib.sha256(repr(schedule).encode("ascii")).hexdigest())
 
 

@@ -1,0 +1,6 @@
+{
+  "id": "paper_b_single_scene_bank_diagnostic",
+  "benchmark": "paper_b_single_scene_bank_preflight",
+  "kind": "archive_diagnostic",
+  "archive": "artifacts/itaewon_heldout_20261205/paper_b_itaewon_heldout_truth"
+}

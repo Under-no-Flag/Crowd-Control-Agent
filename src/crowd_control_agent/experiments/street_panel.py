@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 
 from crowd_control_agent.simulation.festival_streets import cells, validate
+from crowd_control_agent.orchestration.native_capacity import MAX_WORKERS
 from crowd_control_agent.provenance import exclusive, read, sha, write
 from crowd_control_agent.simulation.massmotion import CONSOLE
 from crowd_control_agent.simulation.streets import native_sources, run_stage
@@ -78,7 +79,7 @@ def main():
     cli.add_argument("--out",type=Path,required=True)
     cli.add_argument("--preset",type=Path,default=PRESET)
     cli.add_argument("--programme",type=Path,help="Named attendance variant of the shipped street model")
-    cli.add_argument("--workers",type=int,default=4)
+    cli.add_argument("--workers",type=int,default=MAX_WORKERS)
     args = cli.parse_args()
     cfg = read(args.preset)
     programme = read(args.programme) if args.programme else None
@@ -91,8 +92,8 @@ def main():
             cli.error("Invalid attendance programme for the shipped quay district")
         cfg["post_per_origin"] = len(cfg["batch_starts_after_open_s"])*programme["visitors_per_group_per_hall"]
     validate(cfg)
-    if args.workers<1:
-        cli.error("Worker count must be positive")
+    if not 1 <= args.workers <= MAX_WORKERS:
+        cli.error(f"Use up to {MAX_WORKERS} local MassMotion workers")
     root = args.out.resolve()
     root.mkdir(parents=True,exist_ok=True)
     with exclusive(root):

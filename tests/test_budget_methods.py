@@ -75,7 +75,7 @@ def test_reference_threads_are_consistent_across_both_future_orders():
         thread_groups([dict(row,replicate=0),dict(row,replicate=1,reference_threads=16)])
 
 
-def test_reference_workers_use_eight_threads_only_inside_the_two_slots(tmp_path, monkeypatch):
+def test_reference_workers_use_eight_threads_and_share_the_two_slots(tmp_path, monkeypatch):
     from concurrent.futures import ThreadPoolExecutor
     from threading import Barrier, Event
 
@@ -98,7 +98,7 @@ def test_reference_workers_use_eight_threads_only_inside_the_two_slots(tmp_path,
             both_running.wait(timeout=5)
             third = pool.submit(score, worker, False)
             assert not third.done()
-            assert native_capacity.native_thread_count() == 6
+            assert native_capacity.native_thread_count() == 8
         finally:
             finish.set()
         assert [job.result(timeout=5) for job in [*pending, third]] == [8, 8, 8]

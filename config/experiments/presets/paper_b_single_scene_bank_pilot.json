@@ -1,0 +1,7 @@
+{
+  "id": "paper_b_single_scene_bank_pilot",
+  "benchmark": "paper_b_single_scene_bank_preflight",
+  "kind": "abstract_preflight",
+  "protocol": "config/experiments/protocols/paper_b_single_scene_bank_pilot.json",
+  "reference_index": "config/experiments/heldout/paper_b_single_scene_bank_pilot_index.json"
+}

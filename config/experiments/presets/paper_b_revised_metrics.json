@@ -1,0 +1,20 @@
+{
+  "benchmark": "revised_metrics",
+  "id": "2026-12-03_三场景新版五指标复评",
+  "revision": "3ba8634d9d4bb350eb43b943448cdd9441e432da",
+  "inputs": {
+    "Writing/PaperB/Chinese/06_实验设计与结果分析.md": "40443f4a838ba65ce0a4f9f9f9530b1d67bc086ed0457311954e6d5085a8c5d7",
+    "doc/record/assets/2026-12-03_三场景安全有效干预与通行改善_任务.csv": "473e53ed68745e28c69a5290d8495a08e11e058e1cf9907e9957ba6c63681259",
+    "doc/record/assets/2026-12-03_三场景安全有效干预与通行改善_分支.csv": "4e55951c5d9e3c5c0a8a2f1231df499ee6eb7f406a21148bb99a2940945c18f6",
+    "doc/record/assets/2026-12-03_三场景超限严重度_逐项.csv": "e8eb695b3ce4c8c7d10aaff6d5560616e38a6b54bd7177f7e02b352a5c20950f"
+  },
+  "repair_release": "bund_repair16_1130/release.json",
+  "repair_sha256": "d7a375a2e12348a1c07daa294e6fdf1d0680dbe175b17fca26a35731bbebefcb",
+  "epsilon_loss": 0,
+  "delta": 60,
+  "switch_cost_per_assignment": 0,
+  "sensitivity_person_s": [0, 60, 300],
+  "bootstrap_seed": 20261203,
+  "bootstrap_samples": 10000,
+  "fixed_actions": {"station": "open_east", "gorge": "meter", "bund_waterfront": "split"}
+}

@@ -10,6 +10,7 @@ from crowd_control_agent.config.experiment import identifier, seeds
 from crowd_control_agent.provenance import digest, exclusive, freeze, read, sha
 from crowd_control_agent.simulation.comparison import ADAPTERS, acquire
 from crowd_control_agent.simulation.massmotion import CONSOLE
+from .native_capacity import MAX_WORKERS
 
 
 def config(root, preset):
@@ -121,9 +122,9 @@ def command(args):
     if args.config or any(getattr(args,x) for x in ("assessment","policy","initializer","bank_dir")):
         raise ValueError("This comparison fixes its methods and screens in the registered protocol")
     storage=(args.out or workspace/"artifacts/unified").resolve()/spec["id"]
-    workers=args.workers if args.workers is not None else 3
-    if workers<1:
-        raise ValueError("Positive worker count required")
+    workers=args.workers if args.workers is not None else MAX_WORKERS
+    if not 1 <= workers <= MAX_WORKERS:
+        raise ValueError(f"Use up to {MAX_WORKERS} local MassMotion workers")
     phases={"search":spec["search_orders"],"confirmation":spec["confirmation_orders"]}
     if args.stage=="plan":
         return {"protocol":spec,"storage":str(storage),"design_branches":sum(len(orders)*len(c["worlds"])*len(c["controls"])

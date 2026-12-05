@@ -50,10 +50,11 @@ class MeasuredFixture:
 def test_four_layer_config_and_protected_protocol():
     exp = resolve(WORKSPACE, "paper_b_quays", builtins(),
                   {"workers": 2, "modules": {"assessment": "first_world"}},
-                  {"workers": 4, "modules": {"assessment": "paired_all_worlds"}})
-    assert exp.workers == 4 and exp.modules["assessment"].name == "paired_all_worlds"
+                  {"workers": 1, "modules": {"assessment": "paired_all_worlds"}})
+    assert exp.workers == 1 and exp.modules["assessment"].name == "paired_all_worlds"
     assert exp.task.design_budget == 6 and exp.task.reference_budget == 12
-    for change in ({"min_exit_gain_people": -1}, {"workers": True}, {"workers": 0},
+    assert experiment().workers == 2
+    for change in ({"min_exit_gain_people": -1}, {"workers": True}, {"workers": 0}, {"workers": 3},
                    {"modules": {"policy": "absent"}}, {"modules": {"reference": "truth"}}):
         with pytest.raises(ValueError):
             experiment(**change)

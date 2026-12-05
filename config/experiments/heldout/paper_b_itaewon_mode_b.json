@@ -1,0 +1,514 @@
+{
+  "id": "paper_b_itaewon_mode_b",
+  "version": 1,
+  "visibility": "experiment_generation_only",
+  "status": "candidate_inputs",
+  "histories": [
+    {"id": "itaewon-c01", "split": "calibration", "target_regime": "I", "scarcity": null,
+      "history_seed": 126120032,
+      "search_seeds": [226120032, 226120033, 226120034, 226120035, 226120036, 226120037, 226120038, 226120039],
+      "certification_seeds": [326120032, 326120033, 326120034, 326120035],
+      "evaluation_seeds": [426120032, 426120033, 426120034, 426120035, 426120036],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":58,"Q2":48,"Q3a":23,"Q3b":13,"Q4a":12,"Q4b":12,"Q5":17,"Q6":15},"station_pulse_phase_s":66,"station_interval_s":140,"station_pulse_width_s":18,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":71,"range":[39,103]},"station_interarrival_s":170,"station_share_to_north_west":{"point":0.64,"range":[0.46,0.82]},"south_lateral_people_min":{"Q1":{"point":55,"range":[36,80]},"Q2":{"point":50,"range":[32,72]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-c02", "split": "calibration", "target_regime": "II", "scarcity": null,
+      "history_seed": 126120064,
+      "search_seeds": [226120064, 226120065, 226120066, 226120067, 226120068, 226120069, 226120070, 226120071],
+      "certification_seeds": [326120064, 326120065, 326120066, 326120067],
+      "evaluation_seeds": [426120064, 426120065, 426120066, 426120067, 426120068],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":80,"Q2":65,"Q3a":28,"Q3b":17,"Q4a":20,"Q4b":14,"Q5":25,"Q6":18},"station_pulse_phase_s":38,"station_interval_s":130,"station_pulse_width_s":20,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":103,"range":[57,149]},"station_interarrival_s":135,"station_share_to_north_west":{"point":0.62,"range":[0.44,0.8]},"south_lateral_people_min":{"Q1":{"point":83,"range":[54,120]},"Q2":{"point":67,"range":[44,97]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-c03", "split": "calibration", "target_regime": "0", "scarcity": null,
+      "history_seed": 126120096,
+      "search_seeds": [226120096, 226120097, 226120098, 226120099, 226120100, 226120101, 226120102, 226120103],
+      "certification_seeds": [326120096, 326120097, 326120098, 326120099],
+      "evaluation_seeds": [426120096, 426120097, 426120098, 426120099, 426120100],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":39,"Q2":33,"Q3a":13,"Q3b":12,"Q4a":11,"Q4b":9,"Q5":17,"Q6":14},"station_pulse_phase_s":51,"station_interval_s":165,"station_pulse_width_s":22,"south_short_peak_multiplier":1.17,"south_short_peak_interval_s":[72,84]},
+        "future_forecast": {"station_pulse_people":{"point":46,"range":[25,67]},"station_interarrival_s":160,"station_share_to_north_west":{"point":0.52,"range":[0.34,0.7]},"south_lateral_people_min":{"Q1":{"point":39,"range":[25,57]},"Q2":{"point":33,"range":[21,48]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-c04", "split": "calibration", "target_regime": "IV", "scarcity": null,
+      "history_seed": 126120128,
+      "search_seeds": [226120128, 226120129, 226120130, 226120131, 226120132, 226120133, 226120134, 226120135],
+      "certification_seeds": [326120128, 326120129, 326120130, 326120131],
+      "evaluation_seeds": [426120128, 426120129, 426120130, 426120131, 426120132],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":84,"Q2":83,"Q3a":32,"Q3b":18,"Q4a":18,"Q4b":10,"Q5":23,"Q6":21},"station_pulse_phase_s":36,"station_interval_s":180,"station_pulse_width_s":22,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":116,"range":[64,160]},"station_interarrival_s":165,"station_share_to_north_west":{"point":0.64,"range":[0.46,0.82]},"south_lateral_people_min":{"Q1":{"point":88,"range":[57,128]},"Q2":{"point":80,"range":[52,116]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-c05", "split": "calibration", "target_regime": "III", "scarcity": null,
+      "history_seed": 126120160,
+      "search_seeds": [226120160, 226120161, 226120162, 226120163, 226120164, 226120165, 226120166, 226120167],
+      "certification_seeds": [326120160, 326120161, 326120162, 326120163],
+      "evaluation_seeds": [426120160, 426120161, 426120162, 426120163, 426120164],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":57,"Q2":49,"Q3a":20,"Q3b":18,"Q4a":16,"Q4b":8,"Q5":20,"Q6":17},"station_pulse_phase_s":10,"station_interval_s":170,"station_pulse_width_s":26,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":73,"range":[40,106]},"station_interarrival_s":170,"station_share_to_north_west":{"point":0.53,"range":[0.35,0.71]},"south_lateral_people_min":{"Q1":{"point":60,"range":[39,87]},"Q2":{"point":54,"range":[35,78]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-c06", "split": "calibration", "target_regime": "I", "scarcity": null,
+      "history_seed": 126120192,
+      "search_seeds": [226120192, 226120193, 226120194, 226120195, 226120196, 226120197, 226120198, 226120199],
+      "certification_seeds": [326120192, 326120193, 326120194, 326120195],
+      "evaluation_seeds": [426120192, 426120193, 426120194, 426120195, 426120196],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":69,"Q2":58,"Q3a":22,"Q3b":13,"Q4a":16,"Q4b":9,"Q5":23,"Q6":19},"station_pulse_phase_s":72,"station_interval_s":140,"station_pulse_width_s":26,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":69,"range":[38,100]},"station_interarrival_s":145,"station_share_to_north_west":{"point":0.63,"range":[0.45,0.81]},"south_lateral_people_min":{"Q1":{"point":63,"range":[41,91]},"Q2":{"point":62,"range":[40,90]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-c07", "split": "calibration", "target_regime": "II", "scarcity": null,
+      "history_seed": 126120224,
+      "search_seeds": [226120224, 226120225, 226120226, 226120227, 226120228, 226120229, 226120230, 226120231],
+      "certification_seeds": [326120224, 326120225, 326120226, 326120227],
+      "evaluation_seeds": [426120224, 426120225, 426120226, 426120227, 426120228],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":46,"Q2":43,"Q3a":19,"Q3b":15,"Q4a":13,"Q4b":11,"Q5":14,"Q6":15},"station_pulse_phase_s":39,"station_interval_s":150,"station_pulse_width_s":24,"south_short_peak_multiplier":1.19,"south_short_peak_interval_s":[106,118]},
+        "future_forecast": {"station_pulse_people":{"point":58,"range":[32,84]},"station_interarrival_s":160,"station_share_to_north_west":{"point":0.56,"range":[0.38,0.74]},"south_lateral_people_min":{"Q1":{"point":43,"range":[28,62]},"Q2":{"point":45,"range":[29,65]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-c08", "split": "calibration", "target_regime": "IV", "scarcity": null,
+      "history_seed": 126120256,
+      "search_seeds": [226120256, 226120257, 226120258, 226120259, 226120260, 226120261, 226120262, 226120263],
+      "certification_seeds": [326120256, 326120257, 326120258, 326120259],
+      "evaluation_seeds": [426120256, 426120257, 426120258, 426120259, 426120260],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":73,"Q2":74,"Q3a":27,"Q3b":15,"Q4a":15,"Q4b":15,"Q5":26,"Q6":21},"station_pulse_phase_s":49,"station_interval_s":180,"station_pulse_width_s":28,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":100,"range":[55,145]},"station_interarrival_s":175,"station_share_to_north_west":{"point":0.64,"range":[0.46,0.82]},"south_lateral_people_min":{"Q1":{"point":66,"range":[43,96]},"Q2":{"point":68,"range":[44,99]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-c09", "split": "calibration", "target_regime": "II", "scarcity": null,
+      "history_seed": 126120288,
+      "search_seeds": [226120288, 226120289, 226120290, 226120291, 226120292, 226120293, 226120294, 226120295],
+      "certification_seeds": [326120288, 326120289, 326120290, 326120291],
+      "evaluation_seeds": [426120288, 426120289, 426120290, 426120291, 426120292],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":65,"Q2":59,"Q3a":18,"Q3b":16,"Q4a":17,"Q4b":11,"Q5":17,"Q6":20},"station_pulse_phase_s":56,"station_interval_s":135,"station_pulse_width_s":20,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":69,"range":[38,100]},"station_interarrival_s":140,"station_share_to_north_west":{"point":0.53,"range":[0.35,0.71]},"south_lateral_people_min":{"Q1":{"point":70,"range":[46,102]},"Q2":{"point":53,"range":[34,77]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-c10", "split": "calibration", "target_regime": "I", "scarcity": null,
+      "history_seed": 126120320,
+      "search_seeds": [226120320, 226120321, 226120322, 226120323, 226120324, 226120325, 226120326, 226120327],
+      "certification_seeds": [326120320, 326120321, 326120322, 326120323],
+      "evaluation_seeds": [426120320, 426120321, 426120322, 426120323, 426120324],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":47,"Q2":42,"Q3a":23,"Q3b":14,"Q4a":12,"Q4b":6,"Q5":18,"Q6":18},"station_pulse_phase_s":34,"station_interval_s":140,"station_pulse_width_s":26,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":86,"range":[47,125]},"station_interarrival_s":170,"station_share_to_north_west":{"point":0.62,"range":[0.44,0.8]},"south_lateral_people_min":{"Q1":{"point":46,"range":[30,67]},"Q2":{"point":44,"range":[29,64]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v01", "split": "validation", "target_regime": "II", "scarcity": "high",
+      "history_seed": 126220032,
+      "search_seeds": [226220032, 226220033, 226220034, 226220035, 226220036, 226220037, 226220038, 226220039],
+      "certification_seeds": [326220032, 326220033, 326220034, 326220035],
+      "evaluation_seeds": [426220032, 426220033, 426220034, 426220035, 426220036],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":73,"Q2":60,"Q3a":26,"Q3b":13,"Q4a":17,"Q4b":14,"Q5":18,"Q6":16},"station_pulse_phase_s":24,"station_interval_s":145,"station_pulse_width_s":26,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":80,"range":[44,116]},"station_interarrival_s":170,"station_share_to_north_west":{"point":0.67,"range":[0.49,0.85]},"south_lateral_people_min":{"Q1":{"point":71,"range":[46,103]},"Q2":{"point":57,"range":[37,83]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v02", "split": "validation", "target_regime": "I", "scarcity": null,
+      "history_seed": 126220064,
+      "search_seeds": [226220064, 226220065, 226220066, 226220067, 226220068, 226220069, 226220070, 226220071],
+      "certification_seeds": [326220064, 326220065, 326220066, 326220067],
+      "evaluation_seeds": [426220064, 426220065, 426220066, 426220067, 426220068],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":54,"Q2":57,"Q3a":24,"Q3b":17,"Q4a":15,"Q4b":9,"Q5":17,"Q6":14},"station_pulse_phase_s":34,"station_interval_s":150,"station_pulse_width_s":24,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":75,"range":[41,109]},"station_interarrival_s":135,"station_share_to_north_west":{"point":0.59,"range":[0.41,0.77]},"south_lateral_people_min":{"Q1":{"point":57,"range":[37,83]},"Q2":{"point":54,"range":[35,78]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v03", "split": "validation", "target_regime": "0", "scarcity": null,
+      "history_seed": 126220096,
+      "search_seeds": [226220096, 226220097, 226220098, 226220099, 226220100, 226220101, 226220102, 226220103],
+      "certification_seeds": [326220096, 326220097, 326220098, 326220099],
+      "evaluation_seeds": [426220096, 426220097, 426220098, 426220099, 426220100],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":50,"Q2":48,"Q3a":17,"Q3b":12,"Q4a":10,"Q4b":8,"Q5":18,"Q6":13},"station_pulse_phase_s":33,"station_interval_s":120,"station_pulse_width_s":18,"south_short_peak_multiplier":1.18,"south_short_peak_interval_s":[60,72]},
+        "future_forecast": {"station_pulse_people":{"point":56,"range":[31,81]},"station_interarrival_s":180,"station_share_to_north_west":{"point":0.59,"range":[0.41,0.77]},"south_lateral_people_min":{"Q1":{"point":54,"range":[35,78]},"Q2":{"point":49,"range":[32,71]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v04", "split": "validation", "target_regime": "IV", "scarcity": null,
+      "history_seed": 126220128,
+      "search_seeds": [226220128, 226220129, 226220130, 226220131, 226220132, 226220133, 226220134, 226220135],
+      "certification_seeds": [326220128, 326220129, 326220130, 326220131],
+      "evaluation_seeds": [426220128, 426220129, 426220130, 426220131, 426220132],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":92,"Q2":81,"Q3a":35,"Q3b":21,"Q4a":23,"Q4b":13,"Q5":29,"Q6":25},"station_pulse_phase_s":42,"station_interval_s":130,"station_pulse_width_s":24,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":111,"range":[61,160]},"station_interarrival_s":150,"station_share_to_north_west":{"point":0.62,"range":[0.44,0.8]},"south_lateral_people_min":{"Q1":{"point":94,"range":[61,136]},"Q2":{"point":74,"range":[48,107]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v05", "split": "validation", "target_regime": "III", "scarcity": null,
+      "history_seed": 126220160,
+      "search_seeds": [226220160, 226220161, 226220162, 226220163, 226220164, 226220165, 226220166, 226220167],
+      "certification_seeds": [326220160, 326220161, 326220162, 326220163],
+      "evaluation_seeds": [426220160, 426220161, 426220162, 426220163, 426220164],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":68,"Q2":59,"Q3a":29,"Q3b":18,"Q4a":13,"Q4b":14,"Q5":23,"Q6":17},"station_pulse_phase_s":6,"station_interval_s":165,"station_pulse_width_s":18,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":88,"range":[48,128]},"station_interarrival_s":120,"station_share_to_north_west":{"point":0.62,"range":[0.44,0.8]},"south_lateral_people_min":{"Q1":{"point":63,"range":[41,91]},"Q2":{"point":54,"range":[35,78]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v06", "split": "validation", "target_regime": "II", "scarcity": "medium",
+      "history_seed": 126220192,
+      "search_seeds": [226220192, 226220193, 226220194, 226220195, 226220196, 226220197, 226220198, 226220199],
+      "certification_seeds": [326220192, 326220193, 326220194, 326220195],
+      "evaluation_seeds": [426220192, 426220193, 426220194, 426220195, 426220196],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":57,"Q2":57,"Q3a":22,"Q3b":11,"Q4a":14,"Q4b":8,"Q5":23,"Q6":18},"station_pulse_phase_s":78,"station_interval_s":130,"station_pulse_width_s":22,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":73,"range":[40,106]},"station_interarrival_s":165,"station_share_to_north_west":{"point":0.67,"range":[0.49,0.85]},"south_lateral_people_min":{"Q1":{"point":52,"range":[34,75]},"Q2":{"point":59,"range":[38,86]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v07", "split": "validation", "target_regime": "I", "scarcity": null,
+      "history_seed": 126220224,
+      "search_seeds": [226220224, 226220225, 226220226, 226220227, 226220228, 226220229, 226220230, 226220231],
+      "certification_seeds": [326220224, 326220225, 326220226, 326220227],
+      "evaluation_seeds": [426220224, 426220225, 426220226, 426220227, 426220228],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":77,"Q2":69,"Q3a":26,"Q3b":15,"Q4a":21,"Q4b":12,"Q5":23,"Q6":18},"station_pulse_phase_s":30,"station_interval_s":175,"station_pulse_width_s":24,"south_short_peak_multiplier":1.14,"south_short_peak_interval_s":[118,130]},
+        "future_forecast": {"station_pulse_people":{"point":77,"range":[42,112]},"station_interarrival_s":120,"station_share_to_north_west":{"point":0.63,"range":[0.45,0.81]},"south_lateral_people_min":{"Q1":{"point":70,"range":[46,102]},"Q2":{"point":71,"range":[46,103]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v08", "split": "validation", "target_regime": "II", "scarcity": "dense",
+      "history_seed": 126220256,
+      "search_seeds": [226220256, 226220257, 226220258, 226220259, 226220260, 226220261, 226220262, 226220263],
+      "certification_seeds": [326220256, 326220257, 326220258, 326220259],
+      "evaluation_seeds": [426220256, 426220257, 426220258, 426220259, 426220260],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":68,"Q2":56,"Q3a":24,"Q3b":18,"Q4a":14,"Q4b":13,"Q5":18,"Q6":22},"station_pulse_phase_s":77,"station_interval_s":130,"station_pulse_width_s":20,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":97,"range":[53,141]},"station_interarrival_s":140,"station_share_to_north_west":{"point":0.57,"range":[0.39,0.75]},"south_lateral_people_min":{"Q1":{"point":74,"range":[48,107]},"Q2":{"point":57,"range":[37,83]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v09", "split": "validation", "target_regime": "IV", "scarcity": null,
+      "history_seed": 126220288,
+      "search_seeds": [226220288, 226220289, 226220290, 226220291, 226220292, 226220293, 226220294, 226220295],
+      "certification_seeds": [326220288, 326220289, 326220290, 326220291],
+      "evaluation_seeds": [426220288, 426220289, 426220290, 426220291, 426220292],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":79,"Q2":71,"Q3a":27,"Q3b":19,"Q4a":20,"Q4b":9,"Q5":23,"Q6":21},"station_pulse_phase_s":38,"station_interval_s":165,"station_pulse_width_s":26,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":78,"range":[43,113]},"station_interarrival_s":125,"station_share_to_north_west":{"point":0.59,"range":[0.41,0.77]},"south_lateral_people_min":{"Q1":{"point":72,"range":[47,104]},"Q2":{"point":71,"range":[46,103]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v10", "split": "validation", "target_regime": "I", "scarcity": null,
+      "history_seed": 126220320,
+      "search_seeds": [226220320, 226220321, 226220322, 226220323, 226220324, 226220325, 226220326, 226220327],
+      "certification_seeds": [326220320, 326220321, 326220322, 326220323],
+      "evaluation_seeds": [426220320, 426220321, 426220322, 426220323, 426220324],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":44,"Q2":52,"Q3a":19,"Q3b":11,"Q4a":11,"Q4b":8,"Q5":20,"Q6":16},"station_pulse_phase_s":21,"station_interval_s":150,"station_pulse_width_s":28,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":51,"range":[28,74]},"station_interarrival_s":125,"station_share_to_north_west":{"point":0.63,"range":[0.45,0.81]},"south_lateral_people_min":{"Q1":{"point":44,"range":[29,64]},"Q2":{"point":55,"range":[36,80]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v11", "split": "validation", "target_regime": "II", "scarcity": "high",
+      "history_seed": 126220352,
+      "search_seeds": [226220352, 226220353, 226220354, 226220355, 226220356, 226220357, 226220358, 226220359],
+      "certification_seeds": [326220352, 326220353, 326220354, 326220355],
+      "evaluation_seeds": [426220352, 426220353, 426220354, 426220355, 426220356],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":66,"Q2":59,"Q3a":26,"Q3b":14,"Q4a":14,"Q4b":14,"Q5":22,"Q6":23},"station_pulse_phase_s":74,"station_interval_s":165,"station_pulse_width_s":26,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":81,"range":[45,117]},"station_interarrival_s":140,"station_share_to_north_west":{"point":0.65,"range":[0.47,0.83]},"south_lateral_people_min":{"Q1":{"point":60,"range":[39,87]},"Q2":{"point":62,"range":[40,90]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v12", "split": "validation", "target_regime": "0", "scarcity": null,
+      "history_seed": 126220384,
+      "search_seeds": [226220384, 226220385, 226220386, 226220387, 226220388, 226220389, 226220390, 226220391],
+      "certification_seeds": [326220384, 326220385, 326220386, 326220387],
+      "evaluation_seeds": [426220384, 426220385, 426220386, 426220387, 426220388],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":38,"Q2":44,"Q3a":13,"Q3b":8,"Q4a":9,"Q4b":7,"Q5":19,"Q6":14},"station_pulse_phase_s":42,"station_interval_s":155,"station_pulse_width_s":20,"south_short_peak_multiplier":1.2,"south_short_peak_interval_s":[120,132]},
+        "future_forecast": {"station_pulse_people":{"point":46,"range":[25,67]},"station_interarrival_s":125,"station_share_to_north_west":{"point":0.62,"range":[0.44,0.8]},"south_lateral_people_min":{"Q1":{"point":36,"range":[23,52]},"Q2":{"point":45,"range":[29,65]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v13", "split": "validation", "target_regime": "III", "scarcity": null,
+      "history_seed": 126220416,
+      "search_seeds": [226220416, 226220417, 226220418, 226220419, 226220420, 226220421, 226220422, 226220423],
+      "certification_seeds": [326220416, 326220417, 326220418, 326220419],
+      "evaluation_seeds": [426220416, 426220417, 426220418, 426220419, 426220420],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":62,"Q2":58,"Q3a":24,"Q3b":15,"Q4a":15,"Q4b":12,"Q5":16,"Q6":16},"station_pulse_phase_s":30,"station_interval_s":120,"station_pulse_width_s":28,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":68,"range":[37,99]},"station_interarrival_s":125,"station_share_to_north_west":{"point":0.62,"range":[0.44,0.8]},"south_lateral_people_min":{"Q1":{"point":67,"range":[44,97]},"Q2":{"point":55,"range":[36,80]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v14", "split": "validation", "target_regime": "I", "scarcity": null,
+      "history_seed": 126220448,
+      "search_seeds": [226220448, 226220449, 226220450, 226220451, 226220452, 226220453, 226220454, 226220455],
+      "certification_seeds": [326220448, 326220449, 326220450, 326220451],
+      "evaluation_seeds": [426220448, 426220449, 426220450, 426220451, 426220452],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":73,"Q2":64,"Q3a":24,"Q3b":14,"Q4a":16,"Q4b":9,"Q5":25,"Q6":20},"station_pulse_phase_s":51,"station_interval_s":145,"station_pulse_width_s":24,"south_short_peak_multiplier":1.18,"south_short_peak_interval_s":[110,122]},
+        "future_forecast": {"station_pulse_people":{"point":80,"range":[44,116]},"station_interarrival_s":120,"station_share_to_north_west":{"point":0.63,"range":[0.45,0.81]},"south_lateral_people_min":{"Q1":{"point":73,"range":[47,106]},"Q2":{"point":62,"range":[40,90]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v15", "split": "validation", "target_regime": "II", "scarcity": "medium",
+      "history_seed": 126220480,
+      "search_seeds": [226220480, 226220481, 226220482, 226220483, 226220484, 226220485, 226220486, 226220487],
+      "certification_seeds": [326220480, 326220481, 326220482, 326220483],
+      "evaluation_seeds": [426220480, 426220481, 426220482, 426220483, 426220484],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":92,"Q2":81,"Q3a":34,"Q3b":16,"Q4a":22,"Q4b":16,"Q5":23,"Q6":26},"station_pulse_phase_s":35,"station_interval_s":165,"station_pulse_width_s":18,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":110,"range":[61,160]},"station_interarrival_s":165,"station_share_to_north_west":{"point":0.68,"range":[0.5,0.85]},"south_lateral_people_min":{"Q1":{"point":99,"range":[64,144]},"Q2":{"point":85,"range":[55,123]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v16", "split": "validation", "target_regime": "IV", "scarcity": null,
+      "history_seed": 126220512,
+      "search_seeds": [226220512, 226220513, 226220514, 226220515, 226220516, 226220517, 226220518, 226220519],
+      "certification_seeds": [326220512, 326220513, 326220514, 326220515],
+      "evaluation_seeds": [426220512, 426220513, 426220514, 426220515, 426220516],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":69,"Q2":57,"Q3a":21,"Q3b":17,"Q4a":14,"Q4b":11,"Q5":22,"Q6":17},"station_pulse_phase_s":47,"station_interval_s":150,"station_pulse_width_s":24,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":84,"range":[46,122]},"station_interarrival_s":180,"station_share_to_north_west":{"point":0.55,"range":[0.37,0.73]},"south_lateral_people_min":{"Q1":{"point":67,"range":[44,97]},"Q2":{"point":55,"range":[36,80]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v17", "split": "validation", "target_regime": "II", "scarcity": "dense",
+      "history_seed": 126220544,
+      "search_seeds": [226220544, 226220545, 226220546, 226220547, 226220548, 226220549, 226220550, 226220551],
+      "certification_seeds": [326220544, 326220545, 326220546, 326220547],
+      "evaluation_seeds": [426220544, 426220545, 426220546, 426220547, 426220548],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":44,"Q2":52,"Q3a":21,"Q3b":9,"Q4a":12,"Q4b":11,"Q5":20,"Q6":18},"station_pulse_phase_s":37,"station_interval_s":135,"station_pulse_width_s":26,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":54,"range":[30,78]},"station_interarrival_s":170,"station_share_to_north_west":{"point":0.7,"range":[0.52,0.85]},"south_lateral_people_min":{"Q1":{"point":42,"range":[27,61]},"Q2":{"point":57,"range":[37,83]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v18", "split": "validation", "target_regime": "I", "scarcity": null,
+      "history_seed": 126220576,
+      "search_seeds": [226220576, 226220577, 226220578, 226220579, 226220580, 226220581, 226220582, 226220583],
+      "certification_seeds": [326220576, 326220577, 326220578, 326220579],
+      "evaluation_seeds": [426220576, 426220577, 426220578, 426220579, 426220580],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":66,"Q2":58,"Q3a":21,"Q3b":14,"Q4a":11,"Q4b":11,"Q5":16,"Q6":19},"station_pulse_phase_s":29,"station_interval_s":130,"station_pulse_width_s":26,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":66,"range":[36,96]},"station_interarrival_s":155,"station_share_to_north_west":{"point":0.6,"range":[0.42,0.78]},"south_lateral_people_min":{"Q1":{"point":65,"range":[42,94]},"Q2":{"point":59,"range":[38,86]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v19", "split": "validation", "target_regime": "III", "scarcity": null,
+      "history_seed": 126220608,
+      "search_seeds": [226220608, 226220609, 226220610, 226220611, 226220612, 226220613, 226220614, 226220615],
+      "certification_seeds": [326220608, 326220609, 326220610, 326220611],
+      "evaluation_seeds": [426220608, 426220609, 426220610, 426220611, 426220612],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":74,"Q2":68,"Q3a":27,"Q3b":19,"Q4a":16,"Q4b":13,"Q5":23,"Q6":22},"station_pulse_phase_s":68,"station_interval_s":120,"station_pulse_width_s":28,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":105,"range":[58,152]},"station_interarrival_s":165,"station_share_to_north_west":{"point":0.59,"range":[0.41,0.77]},"south_lateral_people_min":{"Q1":{"point":71,"range":[46,103]},"Q2":{"point":75,"range":[49,109]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v20", "split": "validation", "target_regime": "II", "scarcity": "high",
+      "history_seed": 126220640,
+      "search_seeds": [226220640, 226220641, 226220642, 226220643, 226220644, 226220645, 226220646, 226220647],
+      "certification_seeds": [326220640, 326220641, 326220642, 326220643],
+      "evaluation_seeds": [426220640, 426220641, 426220642, 426220643, 426220644],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":57,"Q2":60,"Q3a":26,"Q3b":17,"Q4a":15,"Q4b":12,"Q5":17,"Q6":19},"station_pulse_phase_s":53,"station_interval_s":155,"station_pulse_width_s":20,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":73,"range":[40,106]},"station_interarrival_s":145,"station_share_to_north_west":{"point":0.6,"range":[0.42,0.78]},"south_lateral_people_min":{"Q1":{"point":58,"range":[38,84]},"Q2":{"point":66,"range":[43,96]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v21", "split": "validation", "target_regime": "0", "scarcity": null,
+      "history_seed": 126220672,
+      "search_seeds": [226220672, 226220673, 226220674, 226220675, 226220676, 226220677, 226220678, 226220679],
+      "certification_seeds": [326220672, 326220673, 326220674, 326220675],
+      "evaluation_seeds": [426220672, 426220673, 426220674, 426220675, 426220676],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":57,"Q2":42,"Q3a":22,"Q3b":12,"Q4a":12,"Q4b":5,"Q5":21,"Q6":18},"station_pulse_phase_s":27,"station_interval_s":155,"station_pulse_width_s":26,"south_short_peak_multiplier":1.15,"south_short_peak_interval_s":[62,74]},
+        "future_forecast": {"station_pulse_people":{"point":65,"range":[36,94]},"station_interarrival_s":125,"station_share_to_north_west":{"point":0.65,"range":[0.47,0.83]},"south_lateral_people_min":{"Q1":{"point":57,"range":[37,83]},"Q2":{"point":45,"range":[29,65]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v22", "split": "validation", "target_regime": "IV", "scarcity": null,
+      "history_seed": 126220704,
+      "search_seeds": [226220704, 226220705, 226220706, 226220707, 226220708, 226220709, 226220710, 226220711],
+      "certification_seeds": [326220704, 326220705, 326220706, 326220707],
+      "evaluation_seeds": [426220704, 426220705, 426220706, 426220707, 426220708],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":89,"Q2":84,"Q3a":35,"Q3b":17,"Q4a":20,"Q4b":9,"Q5":24,"Q6":26},"station_pulse_phase_s":48,"station_interval_s":175,"station_pulse_width_s":24,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":93,"range":[51,135]},"station_interarrival_s":120,"station_share_to_north_west":{"point":0.67,"range":[0.49,0.85]},"south_lateral_people_min":{"Q1":{"point":97,"range":[63,141]},"Q2":{"point":88,"range":[57,128]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v23", "split": "validation", "target_regime": "I", "scarcity": null,
+      "history_seed": 126220736,
+      "search_seeds": [226220736, 226220737, 226220738, 226220739, 226220740, 226220741, 226220742, 226220743],
+      "certification_seeds": [326220736, 326220737, 326220738, 326220739],
+      "evaluation_seeds": [426220736, 426220737, 426220738, 426220739, 426220740],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":82,"Q2":65,"Q3a":29,"Q3b":15,"Q4a":17,"Q4b":10,"Q5":24,"Q6":23},"station_pulse_phase_s":20,"station_interval_s":145,"station_pulse_width_s":28,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":100,"range":[55,145]},"station_interarrival_s":170,"station_share_to_north_west":{"point":0.66,"range":[0.48,0.84]},"south_lateral_people_min":{"Q1":{"point":81,"range":[53,117]},"Q2":{"point":58,"range":[38,84]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-v24", "split": "validation", "target_regime": "II", "scarcity": "medium",
+      "history_seed": 126220768,
+      "search_seeds": [226220768, 226220769, 226220770, 226220771, 226220772, 226220773, 226220774, 226220775],
+      "certification_seeds": [326220768, 326220769, 326220770, 326220771],
+      "evaluation_seeds": [426220768, 426220769, 426220770, 426220771, 426220772],
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {"route_rates_people_min":{"Q1":74,"Q2":62,"Q3a":27,"Q3b":13,"Q4a":14,"Q4b":14,"Q5":22,"Q6":16},"station_pulse_phase_s":54,"station_interval_s":180,"station_pulse_width_s":26,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":92,"range":[51,133]},"station_interarrival_s":145,"station_share_to_north_west":{"point":0.68,"range":[0.5,0.85]},"south_lateral_people_min":{"Q1":{"point":72,"range":[47,104]},"Q2":{"point":63,"range":[41,91]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o01", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320032,
+      "search_seeds": [226320032, 226320033, 226320034, 226320035, 226320036, 226320037, 226320038, 226320039],
+      "certification_seeds": [326320032, 326320033, 326320034, 326320035],
+      "evaluation_seeds": [426320032, 426320033, 426320034, 426320035, 426320036],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":50,"Q2":47,"Q3a":21,"Q3b":12,"Q4a":15,"Q4b":8,"Q5":20,"Q6":15},"station_pulse_phase_s":5,"station_interval_s":120,"station_pulse_width_s":20,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":77,"range":[42,112]},"station_interarrival_s":130,"station_share_to_north_west":{"point":0.64,"range":[0.46,0.82]},"south_lateral_people_min":{"Q1":{"point":50,"range":[32,72]},"Q2":{"point":52,"range":[34,75]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o02", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320064,
+      "search_seeds": [226320064, 226320065, 226320066, 226320067, 226320068, 226320069, 226320070, 226320071],
+      "certification_seeds": [326320064, 326320065, 326320066, 326320067],
+      "evaluation_seeds": [426320064, 426320065, 426320066, 426320067, 426320068],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":64,"Q2":64,"Q3a":22,"Q3b":17,"Q4a":19,"Q4b":9,"Q5":22,"Q6":23},"station_pulse_phase_s":66,"station_interval_s":125,"station_pulse_width_s":24,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":83,"range":[46,120]},"station_interarrival_s":175,"station_share_to_north_west":{"point":0.56,"range":[0.38,0.74]},"south_lateral_people_min":{"Q1":{"point":61,"range":[40,88]},"Q2":{"point":62,"range":[40,90]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o03", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320096,
+      "search_seeds": [226320096, 226320097, 226320098, 226320099, 226320100, 226320101, 226320102, 226320103],
+      "certification_seeds": [326320096, 326320097, 326320098, 326320099],
+      "evaluation_seeds": [426320096, 426320097, 426320098, 426320099, 426320100],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":56,"Q2":61,"Q3a":26,"Q3b":18,"Q4a":17,"Q4b":6,"Q5":20,"Q6":21},"station_pulse_phase_s":56,"station_interval_s":150,"station_pulse_width_s":20,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":105,"range":[58,152]},"station_interarrival_s":150,"station_share_to_north_west":{"point":0.59,"range":[0.41,0.77]},"south_lateral_people_min":{"Q1":{"point":61,"range":[40,88]},"Q2":{"point":57,"range":[37,83]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o04", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320128,
+      "search_seeds": [226320128, 226320129, 226320130, 226320131, 226320132, 226320133, 226320134, 226320135],
+      "certification_seeds": [326320128, 326320129, 326320130, 326320131],
+      "evaluation_seeds": [426320128, 426320129, 426320130, 426320131, 426320132],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":58,"Q2":56,"Q3a":21,"Q3b":18,"Q4a":15,"Q4b":6,"Q5":22,"Q6":15},"station_pulse_phase_s":13,"station_interval_s":160,"station_pulse_width_s":20,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":81,"range":[45,117]},"station_interarrival_s":130,"station_share_to_north_west":{"point":0.54,"range":[0.36,0.72]},"south_lateral_people_min":{"Q1":{"point":59,"range":[38,86]},"Q2":{"point":54,"range":[35,78]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o05", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320160,
+      "search_seeds": [226320160, 226320161, 226320162, 226320163, 226320164, 226320165, 226320166, 226320167],
+      "certification_seeds": [326320160, 326320161, 326320162, 326320163],
+      "evaluation_seeds": [426320160, 426320161, 426320162, 426320163, 426320164],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":56,"Q2":40,"Q3a":18,"Q3b":9,"Q4a":10,"Q4b":5,"Q5":19,"Q6":16},"station_pulse_phase_s":37,"station_interval_s":120,"station_pulse_width_s":24,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":46,"range":[25,67]},"station_interarrival_s":150,"station_share_to_north_west":{"point":0.67,"range":[0.49,0.85]},"south_lateral_people_min":{"Q1":{"point":61,"range":[40,88]},"Q2":{"point":43,"range":[28,62]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o06", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320192,
+      "search_seeds": [226320192, 226320193, 226320194, 226320195, 226320196, 226320197, 226320198, 226320199],
+      "certification_seeds": [326320192, 326320193, 326320194, 326320195],
+      "evaluation_seeds": [426320192, 426320193, 426320194, 426320195, 426320196],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":70,"Q2":61,"Q3a":27,"Q3b":13,"Q4a":14,"Q4b":7,"Q5":23,"Q6":16},"station_pulse_phase_s":7,"station_interval_s":160,"station_pulse_width_s":24,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":84,"range":[46,122]},"station_interarrival_s":135,"station_share_to_north_west":{"point":0.68,"range":[0.5,0.85]},"south_lateral_people_min":{"Q1":{"point":68,"range":[44,99]},"Q2":{"point":60,"range":[39,87]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o07", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320224,
+      "search_seeds": [226320224, 226320225, 226320226, 226320227, 226320228, 226320229, 226320230, 226320231],
+      "certification_seeds": [326320224, 326320225, 326320226, 326320227],
+      "evaluation_seeds": [426320224, 426320225, 426320226, 426320227, 426320228],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":71,"Q2":73,"Q3a":24,"Q3b":19,"Q4a":19,"Q4b":10,"Q5":20,"Q6":24},"station_pulse_phase_s":32,"station_interval_s":180,"station_pulse_width_s":24,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":100,"range":[55,145]},"station_interarrival_s":135,"station_share_to_north_west":{"point":0.56,"range":[0.38,0.74]},"south_lateral_people_min":{"Q1":{"point":67,"range":[44,97]},"Q2":{"point":75,"range":[49,109]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o08", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320256,
+      "search_seeds": [226320256, 226320257, 226320258, 226320259, 226320260, 226320261, 226320262, 226320263],
+      "certification_seeds": [326320256, 326320257, 326320258, 326320259],
+      "evaluation_seeds": [426320256, 426320257, 426320258, 426320259, 426320260],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":74,"Q2":56,"Q3a":24,"Q3b":20,"Q4a":13,"Q4b":12,"Q5":22,"Q6":17},"station_pulse_phase_s":60,"station_interval_s":175,"station_pulse_width_s":28,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":96,"range":[53,139]},"station_interarrival_s":160,"station_share_to_north_west":{"point":0.55,"range":[0.37,0.73]},"south_lateral_people_min":{"Q1":{"point":72,"range":[47,104]},"Q2":{"point":59,"range":[38,86]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o09", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320288,
+      "search_seeds": [226320288, 226320289, 226320290, 226320291, 226320292, 226320293, 226320294, 226320295],
+      "certification_seeds": [326320288, 326320289, 326320290, 326320291],
+      "evaluation_seeds": [426320288, 426320289, 426320290, 426320291, 426320292],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":56,"Q2":45,"Q3a":22,"Q3b":14,"Q4a":11,"Q4b":6,"Q5":21,"Q6":12},"station_pulse_phase_s":16,"station_interval_s":160,"station_pulse_width_s":20,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":63,"range":[35,91]},"station_interarrival_s":165,"station_share_to_north_west":{"point":0.61,"range":[0.43,0.79]},"south_lateral_people_min":{"Q1":{"point":60,"range":[39,87]},"Q2":{"point":50,"range":[32,72]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o10", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320320,
+      "search_seeds": [226320320, 226320321, 226320322, 226320323, 226320324, 226320325, 226320326, 226320327],
+      "certification_seeds": [326320320, 326320321, 326320322, 326320323],
+      "evaluation_seeds": [426320320, 426320321, 426320322, 426320323, 426320324],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":80,"Q2":64,"Q3a":32,"Q3b":17,"Q4a":15,"Q4b":10,"Q5":24,"Q6":22},"station_pulse_phase_s":48,"station_interval_s":180,"station_pulse_width_s":28,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":85,"range":[47,123]},"station_interarrival_s":180,"station_share_to_north_west":{"point":0.65,"range":[0.47,0.83]},"south_lateral_people_min":{"Q1":{"point":88,"range":[57,128]},"Q2":{"point":67,"range":[44,97]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o11", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320352,
+      "search_seeds": [226320352, 226320353, 226320354, 226320355, 226320356, 226320357, 226320358, 226320359],
+      "certification_seeds": [326320352, 326320353, 326320354, 326320355],
+      "evaluation_seeds": [426320352, 426320353, 426320354, 426320355, 426320356],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":71,"Q2":76,"Q3a":30,"Q3b":22,"Q4a":15,"Q4b":15,"Q5":25,"Q6":25},"station_pulse_phase_s":55,"station_interval_s":175,"station_pulse_width_s":24,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":95,"range":[52,138]},"station_interarrival_s":165,"station_share_to_north_west":{"point":0.58,"range":[0.4,0.76]},"south_lateral_people_min":{"Q1":{"point":68,"range":[44,99]},"Q2":{"point":77,"range":[50,112]}},"horizon_s":360}
+      }
+    },
+    {"id": "itaewon-o12", "split": "ood", "target_regime": null, "scarcity": null,
+      "history_seed": 126320384,
+      "search_seeds": [226320384, 226320385, 226320386, 226320387, 226320388, 226320389, 226320390, 226320391],
+      "certification_seeds": [326320384, 326320385, 326320386, 326320387],
+      "evaluation_seeds": [426320384, 426320385, 426320386, 426320387, 426320388],
+      "demand": {
+        "network_variant": "western_bypass_closed_at_issue",
+        "preissue": {"route_rates_people_min":{"Q1":61,"Q2":60,"Q3a":24,"Q3b":12,"Q4a":14,"Q4b":12,"Q5":21,"Q6":17},"station_pulse_phase_s":70,"station_interval_s":125,"station_pulse_width_s":24,"south_short_peak_multiplier":1.0,"south_short_peak_interval_s":null},
+        "future_forecast": {"station_pulse_people":{"point":67,"range":[37,97]},"station_interarrival_s":145,"station_share_to_north_west":{"point":0.67,"range":[0.49,0.85]},"south_lateral_people_min":{"Q1":{"point":62,"range":[40,90]},"Q2":{"point":57,"range":[37,83]}},"horizon_s":360}
+      }
+    }
+  ]
+}

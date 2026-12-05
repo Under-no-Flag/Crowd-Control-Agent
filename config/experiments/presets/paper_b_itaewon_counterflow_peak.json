@@ -1,0 +1,40 @@
+{
+  "id": "paper_b_itaewon_counterflow_peak",
+  "benchmark": "paper_b_urban_admission_panel",
+  "reversal_preset": "config/experiments/presets/paper_b_itaewon_gate2_reversal.json",
+  "seed": 526120007,
+  "actions": ["u0", "u1a", "u1b"],
+  "south_approach_flows": ["south_station_visit", "south_frontage_visit"],
+  "cohorts": {
+    "station-frontage": {
+      "id": "south_station_visit", "origin": "S_STATION", "people": 96,
+      "start_after_issue_s": 8, "arrival_window_s": 38,
+      "destinations": [{"visit": "N_CORE", "exit": "N_WEST"}, {"exit": "S_EAST"}],
+      "first_share": {"mixed": 0.88, "northbound": 0.96, "southbound": 0.08}
+    },
+    "south-frontage": {
+      "id": "south_frontage_visit", "origin": "S_CORE", "people": 44,
+      "start_after_issue_s": 30, "arrival_window_s": 32,
+      "destinations": [{"visit": "N_CORE", "exit": "N_EAST"}, {"exit": "S_EAST"}],
+      "first_share": {"mixed": 0.75, "northbound": 0.96, "southbound": 0.08}
+    },
+    "north-central": {
+      "id": "north_central_departures", "origin": "N_CORE", "people": 64,
+      "start_after_issue_s": 36, "arrival_window_s": 48,
+      "destinations": [{"exit": "S_STATION"}, {"exit": "N_WEST"}],
+      "first_share": {"mixed": 0.85, "northbound": 0.08, "southbound": 0.96}
+    },
+    "north-east": {
+      "id": "north_east_departures", "origin": "N_EAST_ALLEY", "people": 62,
+      "start_after_issue_s": 8, "arrival_window_s": 49,
+      "destinations": [{"exit": "S_WEST"}, {"exit": "N_EAST"}],
+      "first_share": {"mixed": 0.85, "northbound": 0.08, "southbound": 0.96}
+    }
+  },
+  "groups": [
+    {"id": "aligned-departures", "history": "itaewon-c07", "alternatives": ["mixed", "northbound", "southbound"],
+     "cohorts": ["station-frontage", "south-frontage", "north-central", "north-east"],
+     "background": {"north_blind_stock_people": 79, "north_residual_dwell_s": 20,
+      "station_pulse_people": 32, "station_share_to_north_west": 0.38, "south_horizontal_rate_multiplier": 0.78}}
+  ]
+}

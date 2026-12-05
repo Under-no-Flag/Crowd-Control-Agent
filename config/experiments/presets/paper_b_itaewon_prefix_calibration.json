@@ -1,0 +1,8 @@
+{
+  "id": "paper_b_itaewon_prefix_calibration",
+  "benchmark": "paper_b_urban_prefix_calibration",
+  "acceptance_preset": "config/experiments/presets/paper_b_itaewon_acceptance.json",
+  "native_archive": "artifacts/paper_b_itaewon_native_fifo_stabilized/paper_b_itaewon_native_controls",
+  "stock_levels_people": [30, 90],
+  "remaining_dwell_s": 75
+}

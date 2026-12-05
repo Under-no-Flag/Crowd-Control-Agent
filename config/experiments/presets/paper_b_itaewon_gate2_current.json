@@ -1,0 +1,35 @@
+{
+  "id": "paper_b_itaewon_gate2_current",
+  "benchmark": "paper_b_urban_gate2_signoff",
+  "scene": "config/experiments/scenes/itaewon_mode_b.json",
+  "capacity_profile": "config/experiments/scenes/itaewon_gate3_capacity.json",
+  "gate3_light_replay": "artifacts/itaewon_gate3_20261205/paper_b_itaewon_acceptance/gate3_metric_audit.json",
+  "historical_signoff": {
+    "preset": "config/experiments/presets/paper_b_itaewon_gate2_signoff.json",
+    "archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_gate2_signoff"
+  },
+  "prototype_panels": [
+    {
+      "archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_west_bypass_load",
+      "worlds": ["west-mid-northbound", "west-high-northbound"]
+    },
+    {
+      "archive": "artifacts/itaewon_gate2_20261205/paper_b_itaewon_gate2_west_tail_72",
+      "worlds": ["west-mid-northbound", "west-mid-southbound"]
+    },
+    {
+      "archive": "artifacts/itaewon_route_construction_20261204/paper_b_itaewon_route_construction_offset",
+      "worlds": ["offset-northbound", "offset-southbound"]
+    },
+    {
+      "archive": "artifacts/itaewon_route_construction_20261204/paper_b_itaewon_route_construction_offset_confirmation",
+      "worlds": ["offset-northbound", "offset-southbound"],
+      "seed_confirmation": true
+    },
+    {
+      "archive": "artifacts/itaewon_gate2_20261205/paper_b_itaewon_gate2_west_tail_confirmation",
+      "worlds": ["west-mid-northbound", "west-mid-southbound"],
+      "seed_confirmation": true
+    }
+  ]
+}

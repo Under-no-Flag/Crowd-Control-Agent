@@ -1,0 +1,10 @@
+{
+  "id": "paper_b_itaewon_heldout_truth",
+  "benchmark": "paper_b_urban_heldout_truth",
+  "candidate_preset": "config/experiments/presets/paper_b_itaewon_mode_b.json",
+  "candidate_archive": "artifacts/paper_b_itaewon_mode_b_20261204/paper_b_itaewon_mode_b",
+  "acceptance_archive": "artifacts/itaewon_gate2_20261205/paper_b_itaewon_acceptance",
+  "capacity_profile": "config/experiments/scenes/itaewon_gate3_capacity.json",
+  "native_controls": "config/experiments/presets/paper_b_itaewon_gate2_reversal.json",
+  "truth_draw_namespace": "paper-b-itaewon-mode-b-validation-truth-v1"
+}

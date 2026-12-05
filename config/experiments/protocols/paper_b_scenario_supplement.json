@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "parent_protocol": "config/experiments/protocols/trc_sites.json",
+  "pool_size": 96,
+  "evaluation_orders": 5,
+  "sensor_bias": [-0.15, 0, 0.15],
+  "sample_period_s": 2,
+  "grid": {"sites": ["gorge","bund_waterfront"], "rate_people_min": [15,20,25,30,36,45,60], "duration_s": [60,120,180,240,300]},
+  "sites": {
+    "station": {
+      "issue_s": 30, "lag_s": 2, "end_s": 300,
+      "visible": ["west","east"],
+      "history_load": "precut_hall_arrivals_per_s", "forecast_unit":"alighters_per_train",
+      "cases": [
+        ["s01","calibration","0",1,36],["s02","calibration","0",2,44],
+        ["s03","test","III",2,110],["s04","test","0",1,40],["s05","test","0",2,46],
+        ["s06","test","III",2,180],["s07","test","III",3,170],["s08","test","0",1,34],
+        ["s09","test","III",3,190],["s10","test","0",2,110]
+      ],
+      "features": {"platform_stock_people":[0,80],"west_fraction":[0.15,0.85],"arrival_multiplier":[0.8,1.25],"pulse_s":[8,30]},
+      "integer_features":["platform_stock_people","pulse_s"],
+      "crossing_axis":"west_fraction","target_pair":["u3","u5"],"additional_pairs":[["u3","u4"],["u1","u2"]],
+      "lower_load_forecast":60,"upper_load_forecast":160,"lower_load_bounds":{"platform_stock_people":[0,18]},
+      "actions":[
+        {"id":"u0","type":"usual","main_lanes_per_side":1},
+        {"id":"u1","type":"open_reserve","sides":["west"],"staff_walk_s":8},
+        {"id":"u2","type":"open_reserve","sides":["east"],"staff_walk_s":8},
+        {"id":"u3","type":"open_reserve","sides":["west","east"],"staff_walk_s":8},
+        {"id":"u4","type":"meter","facility":"both_stair_approaches","rate_per_side_people_min":130,"duration_s":120},
+        {"id":"u5","type":"dispatch","facility":"reserve_lanes","review_s":5,"lag_s":2,"difference_people":6,"min_queue_people":12,"staff_walk_s":8,"max_open_reserves":1,"during_staff_walk":"finish_pending_switch","below_threshold":"retain_current_gates"}
+      ]
+    },
+    "gorge": {
+      "issue_s":60,"lag_s":3,"end_s":420,"clearance_s":900,
+      "prefix_cohort":"gorge_earlier_arrivals","background_warm_arrivals":12,
+      "visible":["cell0","cell1","cell2","cell3","cell4","west_mouth","east_mouth"],
+      "history_load":"warm_arrivals","forecast_unit":"post_issue_arrivals",
+      "cases":[
+        ["g01","calibration","0",18,54],["g02","calibration","0",22,72],
+        ["g03","test","0",18,60],["g04","test","III",32,168],["g05","test","III",36,180],
+        ["g06","test","0",20,66],["g07","test","III",30,156],["g08","test","0",24,78],
+        ["g09","test","0",22,126],["g10","test","III",34,126],["g11","diagnostic","grid",38,200]
+      ],
+      "features":{"remaining_dwell_mean_s":[25,180],"return_stock_people":[10,90],"arrival_multiplier":[0.8,1.25],"burst_fraction":[0.15,0.75],"new_dwell_mean_s":[90,300]},
+      "integer_features":["return_stock_people"],"crossing_axis":"remaining_dwell_mean_s","target_pair":["u1","u2"],
+      "lower_load_forecast":78,"upper_load_forecast":180,"lower_load_bounds":{"return_stock_people":[10,28],"burst_fraction":[0.15,0.35]},
+      "actions":[
+        {"id":"u0","type":"two_way"},{"id":"u1","type":"clockwise_loop"},
+        {"id":"u2","type":"meter","facility":"EntryGate","rate_people_min":36,"duration_s":120},
+        {"id":"u3","type":"meter","facility":"EntryGate","rate_people_min":20,"duration_s":120},
+        {"id":"u4","type":"meter","facility":"EntryGate","rate_people_min":20,"duration_s":240},
+        {"id":"u5","type":"clockwise_loop_and_meter","facility":"EntryGate","rate_people_min":36,"duration_s":120}
+      ]
+    },
+    "bund_waterfront":{
+      "issue_s":120,"lag_s":2,"end_s":600,"visible":["lower_landing","upper_landing"],
+      "history_load":"arrival_probability","forecast_unit":"post_issue_arrivals",
+      "cases":[
+        ["b01","calibration","0",0.22,140],["b02","calibration","0",0.26,155],
+        ["b03","test","III",0.40,290],["b04","test","0",0.23,145],["b05","test","III",0.44,310],
+        ["b06","test","0",0.25,150],["b07","test","0",0.29,160],["b08","test","III",0.46,320],
+        ["b09","test","III",0.42,215],["b10","test","0",0.27,215],["b11","diagnostic","grid",0.48,350]
+      ],
+      "features":{"blind_stock_people":[12,90],"north_stock_fraction":[0.2,0.8],"remaining_dwell_upper_s":[45,120],"lower_up_fraction":[0.25,0.75],"queue56_people":[0,32],"arrival_multiplier":[0.75,1.35]},
+      "integer_features":["blind_stock_people","remaining_dwell_upper_s","queue56_people"],
+      "crossing_axis":"remaining_dwell_upper_s","target_pair":["u1","u5"],
+      "lower_load_forecast":160,"upper_load_forecast":300,"lower_load_bounds":{"blind_stock_people":[12,38],"queue56_people":[0,10]},
+      "actions":[
+        {"id":"u0","type":"two_way"},
+        {"id":"u1","type":"wave_meter","facility":"ramp7","cycle_s":12,"open_s":6,"duration_s":90},
+        {"id":"u2","type":"wave_meter","facility":"ramp7","cycle_s":12,"open_s":3,"duration_s":150},
+        {"id":"u3","type":"up_only","facility":"ramp7"},{"id":"u4","type":"down_only","facility":"ramp7"},
+        {"id":"u5","type":"split","ramp7":"up_only","stair6":"down_only"}
+      ]
+    }
+  }
+}

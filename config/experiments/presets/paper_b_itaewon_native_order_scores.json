@@ -1,0 +1,7 @@
+{
+  "id": "paper_b_itaewon_native_order_scores",
+  "benchmark": "frozen_native_order_scores",
+  "cohort_preset": "config/experiments/presets/paper_b_itaewon_blind_order_review.json",
+  "intake_preset": "config/experiments/presets/paper_b_itaewon_gate4_intake.json",
+  "scoring_preset": "config/experiments/presets/paper_b_itaewon_heldout_truth.json"
+}

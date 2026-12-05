@@ -1,0 +1,10 @@
+{
+  "id":"paper_b_scenarios_20261203_v1",
+  "history_seed_base":126030000,"pool_seed_base":126031000,
+  "calibration_order_base":126032000,"evaluation_order_base":126034000,"hidden_draw_seed_base":126036000,
+  "repair_parent":"config/experiments/heldout/bund_common_four.json",
+  "repair_release":"bund_repair16_1130/release.json",
+  "repair_release_sha256":"d7a375a2e12348a1c07daa294e6fdf1d0680dbe175b17fca26a35731bbebefcb",
+  "new_repair_histories":[[126038001,126039010],[126038002,126039020],[126038003,126039030],[126038004,126039040],[126038005,126039050],[126038006,126039060],[126038007,126039070],[126038008,126039080]],
+  "station_outages":[["west",2.4,126038011,126039110],["east",2.4,126038012,126039120],["west",3.2,126038013,126039130],["east",3.2,126038014,126039140]]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "paper_b_itaewon_native_order_scores_residents",
+  "benchmark": "frozen_native_order_scores",
+  "cohort_preset": "config/experiments/presets/paper_b_itaewon_blind_order_review.json",
+  "intake_preset": "config/experiments/presets/paper_b_itaewon_gate4_intake.json",
+  "scoring_preset": "config/experiments/presets/paper_b_itaewon_heldout_truth.json",
+  "initial_resident_method": "native_profile_resident_slots",
+  "previous_score_archive": "artifacts/itaewon_native_scores_20261205/paper_b_itaewon_native_order_scores",
+  "previous_registration_sha256": "67dff6690d0270029fc2c8abb0e1ca1c20acb30296e00c3c229bae6583b63aca",
+  "original_initialization_evidence": "artifacts/itaewon_resident_scores_20261205/paper_b_itaewon_native_order_scores_residents",
+  "original_initialization_qualification_sha256": "96763a240f6daab0f8011641f66f92c9c3c21102aec2d4e10ed7b836466a14da"
+}

@@ -2,7 +2,7 @@
 from crowd_control_agent.experiments.benchmark_history_extension import collect_extra, extension
 from crowd_control_agent.experiments.benchmark_sites import command as acquire
 from crowd_control_agent.provenance import read
-from .native_capacity import reserve_workers
+from .native_capacity import MAX_WORKERS, THREADS, reserve_workers
 
 
 def command(args):
@@ -24,9 +24,8 @@ def command(args):
         result = acquire(args)
         result["sites"][extra["site"]]["additional_histories"] = len(extra["warm_arrivals"])
         return result
-    workers = args.workers if args.workers is not None else (1 if args.stage == "query" else 2)
-    # All three installed native adapters explicitly set one simulation thread.
-    with reserve_workers(workers, 1):
+    workers = args.workers if args.workers is not None else (1 if args.stage == "query" else MAX_WORKERS)
+    with reserve_workers(workers, THREADS):
         if args.stage == "stratify":
             from .development_strata import stratify
             return stratify(args, workers)

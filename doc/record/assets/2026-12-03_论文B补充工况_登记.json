@@ -1,0 +1,96 @@
+{
+  "id": "paper_b_scenarios_20261203_v1",
+  "histories": {
+    "station": {
+      "calibration/0": 2,
+      "test/III": 4,
+      "test/0": 4
+    },
+    "gorge": {
+      "calibration/0": 2,
+      "test/0": 4,
+      "test/III": 4,
+      "diagnostic/grid": 1
+    },
+    "bund_waterfront": {
+      "calibration/0": 2,
+      "test/III": 4,
+      "test/0": 4,
+      "diagnostic/grid": 1
+    }
+  },
+  "candidates": 96,
+  "grid_per_site": 35,
+  "repair_tasks": 12,
+  "station_outages": 4,
+  "physical_histories": 48,
+  "candidate_rows": 4608,
+  "public_sha256": "6acdb43b31a1108d9e53ba4208fb316e26a3688ede3252931d04bd91354b6f81",
+  "reference_sha256": "8457188c45fd6f708f059bc9709f75d9566908413f6fae9ccb0f2ba6e3f4ab27",
+  "case_index_sha256": "7aa20330b96004438f73d47080ff2165e5710cc05fde5a16ab3f9b06347457a4",
+  "model_sha256": {
+    "station_west_2.4": "279f02f54e1078803492229b4b994c6364fab4865a3c59fabd4a872b0a74f238",
+    "station_east_2.4": "8c65c93c8f36111faf7ae9414ebcc5ad268c0d5e38c945e552f8e3791989c1b1",
+    "station_west_3.2": "7d90dff812daa0f508bfe06fedcb81260d6f187580b931b8ecc877af18062832",
+    "station_east_3.2": "dff57903d802d205aff9aac1fbe0036dc44811500d32f724a748719e892ac251",
+    "bund_routine": "f03120d137fec072a52c6bacbdc544ab5bdece7bbeefe13dce92edd28e7c8ee4",
+    "bund_early": "9fbd4e1d1ba29e1c1c3249b58fa7fe9b9e7ee60055897c6b7be7fe0d7f24ed45",
+    "bund_early_directional": "8c57fc69dfafa5b9e98d9dcb236b0b1fc01098b280b0995f6b79a10cd4bcadbb"
+  },
+  "network_changes": {
+    "br05": "bund_routine",
+    "br06": "bund_routine",
+    "br07": "bund_routine",
+    "br08": "bund_routine",
+    "br09": "bund_routine",
+    "br10": "bund_routine",
+    "br11": "bund_routine",
+    "br12": "bund_routine",
+    "so01": "station_west_2.4",
+    "so02": "station_east_2.4",
+    "so03": "station_west_3.2",
+    "so04": "station_east_3.2",
+    "br01": "bund_routine",
+    "br02": "bund_routine",
+    "br03": "bund_routine",
+    "br04": "bund_routine"
+  },
+  "distinct_count_prefixes": {
+    "station": {
+      "calibration": 2,
+      "test": 8,
+      "shared": 0
+    },
+    "gorge": {
+      "calibration": 2,
+      "test": 8,
+      "shared": 0
+    },
+    "bund_waterfront": {
+      "calibration": 2,
+      "test": 8,
+      "shared": 0
+    }
+  },
+  "input_checks": {
+    "demand_and_initialization_inputs": 4656,
+    "grid_treatments": 70
+  },
+  "inputs": {
+    "config/experiments/protocols/paper_b_scenario_supplement.json": "e953ad2087401b29d2b9e8f906d1891a9b4296cf2fccc9b45e0a1004f283db5d",
+    "config/experiments/heldout/paper_b_scenario_supplement.json": "01a5325b60db299e65750250d5c794bd1f832afede2b45c8f802a31eca6ff4eb",
+    "config/experiments/heldout/bund_common_four.json": "1c5d7714410e5b4327dcb8865e6d2318539663bf856b7342001220320e3fbba4",
+    "config/experiments/protocols/trc_sites.json": "442b7970907d1652a91f1dd845045d97616370679dd19ab1d5c978610deb3fa1"
+  },
+  "input_digest": "SHA-256 of canonical JSON",
+  "paper_revision": "3ba8634",
+  "source_sha256": {
+    "experiments/scenario_supplement.py": "dd9e965aabd1d32004d8243d6e4b933beb635ea553a71462be63663f8f1b3310",
+    "experiments/scenario_pool.py": "9a73b80bc8d55731a784999b3ee18a1ff22b250df6bf3ca974a40e6acb0aaed4",
+    "experiments/scenario_cell.py": "9452262dee12dcbc80f4d73db77b399788b8e276e4321a1cef2c4dd1829bcbcd",
+    "simulation/scenario_outages.py": "580ddc1ef430e983debaffa94cc0f7ea590ca5519ff6192d8f1bfdae9519c8bc",
+    "simulation/scenario_prefix.py": "d7c3b9bcf901b1c644f40d181983ef9f11c744070b5335617484891e67eabb83",
+    "observations/scenario_flows.py": "820b021ee0740876a2e8f5135849c99d47f1f9b6dbe939839e23fa0befafb56c"
+  },
+  "results": "input_registration_only"
+}

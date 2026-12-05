@@ -1,0 +1,28 @@
+{
+  "id": "paper_b_itaewon_route_construction",
+  "benchmark": "paper_b_urban_route_construction",
+  "reversal_preset": "config/experiments/presets/paper_b_itaewon_gate2_reversal.json",
+  "calibration_history": "itaewon-c07",
+  "comparison_seed": 526120007,
+  "background": {
+    "north_blind_stock_people": 79,
+    "north_residual_dwell_s": 20,
+    "station_pulse_people": 35,
+    "station_share_to_north_west": 0.55,
+    "south_horizontal_rate_multiplier": 0.78
+  },
+  "street_journeys": {
+    "start_after_issue_s": 18,
+    "northbound_origin": "S_STATION",
+    "northbound_activity": "N_CORE",
+    "northbound_exit": "N_WEST",
+    "south_local_exit": "S_EAST",
+    "southbound_origin": "N_WEST_HOLD",
+    "southbound_exit": "S_STATION",
+    "north_local_exit": "N_WEST"
+  },
+  "contrasts": [
+    {"id": "light", "arrivals_per_origin": 42, "arrival_window_s": 86, "cross_slope_shares": [0.14, 0.86]},
+    {"id": "stress", "arrivals_per_origin": 120, "arrival_window_s": 55, "cross_slope_shares": [0.10, 0.90]}
+  ]
+}

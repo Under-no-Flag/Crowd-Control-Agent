@@ -1,0 +1,6 @@
+{
+  "id": "paper_b_itaewon_native_controls",
+  "benchmark": "paper_b_urban_native_controls",
+  "parent": "config/experiments/presets/paper_b_itaewon_acceptance.json",
+  "layout": "config/experiments/scenes/itaewon_gate2_layout.json"
+}

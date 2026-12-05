@@ -1,0 +1,19 @@
+{
+  "id": "paper_b_itaewon_gate2_west_offset_112",
+  "benchmark": "paper_b_urban_frontage_panel",
+  "source_archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_frontage_offset_distribution",
+  "source_worlds": [
+    "west-mid-northbound",
+    "west-mid-southbound"
+  ],
+  "scene": "config/experiments/scenes/itaewon_mode_b.json",
+  "protocol": "config/experiments/protocols/paper_b_itaewon_mode_b.json",
+  "frontages": {},
+  "origin_changes": {},
+  "future_arrival_schedules": {
+    "west_cross_street": {
+      "start_after_issue_s": 6,
+      "arrival_window_s": 112
+    }
+  }
+}

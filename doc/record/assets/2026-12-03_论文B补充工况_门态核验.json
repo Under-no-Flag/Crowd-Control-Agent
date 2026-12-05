@@ -1,0 +1,16 @@
+{
+  "history_seed": 126038100,
+  "database_sha256": "81988e67f0fddd3627931a1dc1985cd0884c45d8853b2d37cce78006469dc916",
+  "tested_seconds": 212,
+  "window_s": [
+    120,
+    210
+  ],
+  "simulation_threads": 6,
+  "passages": {
+    "6_up": 0,
+    "6_down": 85,
+    "7_up": 116,
+    "7_down": 0
+  }
+}

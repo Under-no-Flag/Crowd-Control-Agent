@@ -5,10 +5,11 @@ import re
 
 from crowd_control_agent.config.registry import SceneAdapter
 from crowd_control_agent.contracts import SceneSpec, TaskSpec
+from crowd_control_agent.orchestration.native_capacity import MAX_WORKERS
 from crowd_control_agent.provenance import read
 
 
-DEFAULTS = {"workers": 3, "modules": {"initializer": "visible_counts", "policy": "fixed_panel",
+DEFAULTS = {"workers": MAX_WORKERS, "modules": {"initializer": "visible_counts", "policy": "fixed_panel",
                                      "assessment": "paired_all_worlds"}}
 
 
@@ -86,6 +87,8 @@ def resolve(workspace, preset, registry, user=None, cli=None):
         if layer is not None:
             settings = overlay(settings, layer)
     workers = positive(settings["workers"], "workers")
+    if workers > MAX_WORKERS:
+        raise ValueError(f"At most {MAX_WORKERS} local MassMotion workers may be selected")
     protocol = read(base / "protocols" / (identifier(definition["protocol"]) + ".json"))
     fields = ("experiment_id task_id scene cutoff_s issue_s visible scenarios controls baseline design_seeds "
               "design_budget reference_budget sustained_s min_exit_gain_people scene_options counts_input "

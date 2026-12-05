@@ -174,13 +174,13 @@ def test_enrolled_source_accepts_only_line_ending_equivalence(tmp_path):
 
 
 def test_implicit_threads_can_reuse_their_own_native_receipt(tmp_path):
-    job={"mode":"run","config":{"fps":5}}
-    write(tmp_path/"run_job.json",{"mode":"run","config":{"fps":5,"simulation_threads":16}})
+    job={"mode":"run","config":{"fps":5},"geometry":[(0,1,2)]}
+    write(tmp_path/"run_job.json",{**job,"config":{"fps":5,"simulation_threads":16}})
     write(tmp_path/"run_receipt.json",{"success":True,"simulation_threads":16})
     write(tmp_path/"run_files.json",{"run_receipt.json":sha(tmp_path/"run_receipt.json")})
     assert run_native_job(tmp_path,job,[],None,"GORGE_JOB")["simulation_threads"]==16
     with pytest.raises(ValueError,match="Changed archived"):
-        run_native_job(tmp_path,{"mode":"run","config":{"fps":1}},[],None,"GORGE_JOB")
+        run_native_job(tmp_path,{**job,"config":{"fps":1}},[],None,"GORGE_JOB")
 
 
 @pytest.mark.parametrize("last_passes",[True,False])

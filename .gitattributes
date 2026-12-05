@@ -61,3 +61,17 @@ config/experiments/presets/paper_b_wes_replay.json text eol=lf
 config/experiments/protocols/trc_development_strata.json text eol=lf
 config/experiments/protocols/trc_sites.json text eol=lf
 Writing/PaperB/Chinese/06_实验设计与结果分析.md text eol=crlf
+
+# Preserve the registered scenario packages and the checksum of their row index.
+doc/record/assets/2026-12-03_论文B补充工况_*.zip binary
+doc/record/assets/2026-12-03_论文B补充工况_索引.csv text eol=crlf
+
+# Preserve the frozen Itaewon geometry and Mode B protocol bytes across checkouts.
+models/itaewon/itaewon_2022_walkable_v3.mm -text
+models/itaewon/geometry_walkable_v3.json text eol=lf
+config/experiments/**/paper_b_itaewon_mode_b.json text eol=lf
+config/experiments/scenes/itaewon_mode_b.json text eol=lf
+config/experiments/presets/paper_b_itaewon_acceptance.json text eol=lf
+config/experiments/scenes/itaewon_gate2_layout.json text eol=lf
+config/experiments/presets/paper_b_itaewon_native_controls.json text eol=lf
+doc/specs/2026-12-04_论文B开放场景构建与实验准入验收规范.md text eol=crlf

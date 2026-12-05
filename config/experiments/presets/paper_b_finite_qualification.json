@@ -1,0 +1,21 @@
+{
+  "benchmark":"finite_qualification_report",
+  "id":"2026-12-04_三场景有限候选工况核验",
+  "delta":60, "epsilon_loss":0, "incremental_deployment_cost":0, "terminal_weight_s":60,
+  "stores":{
+    "station":"paper_b_scenario_qualification_20261204_v1",
+    "gorge":"paper_b_gorge_qualification_20261204_v2",
+    "bund_waterfront":"paper_b_anchored_bund_20261204_v1"
+  },
+  "comparisons":[
+    {"id":"station_III_original","task":"test/station/s03","design":"III","scale":1,"indices":[90,91],"actions":["u0","u3","u5"],"orders":[126040001]},
+    {"id":"station_III_adjusted_screen","task":"test/station/s03","design":"III","scale":0.75,"indices":[90,91],"actions":["u0","u3","u5"],"orders":[126040001]},
+    {"id":"station_III_adjusted_check","task":"test/station/s03","design":"III","scale":0.75,"indices":[90,91],"actions":["u0","u3","u5"],"orders":[126040101,126040102,126040103,126040104,126040105]},
+    {"id":"station_0_check","task":"calibration/station/s01","design":"0","scale":0.25,"indices":[90],"actions":["u0","u1","u2","u3","u4","u5"],"orders":[126040101,126040102,126040103,126040104,126040105],"use_nonbinding_stair_cap":true},
+    {"id":"gorge_0_screen","task":"calibration/gorge/g01","design":"0","scale":1,"indices":[86],"actions":["u0","u1","u2","u3","u4","u5"],"orders":[126040001]},
+    {"id":"gorge_III_screen","task":"test/gorge/g04","design":"III","scale":1,"indices":[86,87],"actions":["u0","u1","u2"],"orders":[126040001]},
+    {"id":"bund_0_screen","task":"calibration/bund_waterfront/b01","design":"0","scale":1,"indices":[88],"actions":["u0","u1","u2","u3","u4","u5"],"orders":[126040001]},
+    {"id":"bund_III_screen","task":"test/bund_waterfront/b03","design":"III","scale":1,"indices":[88,89],"actions":["u0","u1","u5"],"orders":[126040001]},
+    {"id":"bund_repair_III_screen","task":"ood/bund_waterfront/br05","design":"III","scale":0.5,"indices":[90,91],"actions":["u0","first_up","first_down"],"orders":[126040001]}
+  ]
+}

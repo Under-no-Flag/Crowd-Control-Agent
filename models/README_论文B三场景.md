@@ -16,6 +16,8 @@ v3 在 MassMotion 11.0.12.0 复跑全部 11 项端到端路线测试，封闭通
 
 复现 v3 时使用对应场景的 geometry_walkable_v3.json，将输出目录设为 artifacts/paper_b_urban_walkable_v3 下的场景目录。下文原生及 Blender 构建命令沿用。
 
+梨泰院模式 B 的标定、验证和西巷封闭候选基于 v3 冻结工程登记。统一命令、配额与原生低载回执见[梨泰院情景库候选登记与准入核验](../doc/record/2026-12-04_梨泰院情景库候选登记与准入核验.md)。
+
 ## 公共步行面扩展版
 
 扩展版将核对后与原街面同层相连的公共铺地纳入 MassMotion 步行面。面积取新旧可行走面叠加差值，定位详见[步行面扩展对比图](../artifacts/paper_b_urban_walkable_v2/步行面扩展对比.png)。

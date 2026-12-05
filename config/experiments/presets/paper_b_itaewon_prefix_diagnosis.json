@@ -1,0 +1,7 @@
+{
+  "id": "paper_b_itaewon_prefix_diagnosis",
+  "benchmark": "paper_b_urban_compatibility_projection",
+  "acceptance_preset": "config/experiments/presets/paper_b_itaewon_acceptance.json",
+  "archived_projection": "artifacts/itaewon_admission_20261205/paper_b_itaewon_prefix_projection/compatibility_projection.json",
+  "projection_sha256": "8dace649739dffa36adc7eb6fa854b25eb51c08d5da04824aaad16b8a8b47ce9"
+}

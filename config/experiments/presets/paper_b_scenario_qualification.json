@@ -1,0 +1,7 @@
+{
+  "id": "paper_b_scenario_qualification_20261204_v1",
+  "benchmark": "scenario_qualification",
+  "archive_prefix": "doc/record/assets/2026-12-03_论文B补充工况_",
+  "development_seed_range": [126040000,126040999],
+  "screen": {"task":"test/station/s03","indices":[90,91],"actions":["u0","u3","u5","u1","u2"],"orders":[126040001],"forecast_scale":1}
+}

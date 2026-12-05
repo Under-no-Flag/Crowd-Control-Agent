@@ -18,14 +18,18 @@ PROTOCOL = read(ROOT/"config/experiments/protocols/trc_sites.json")
 
 
 def test_host_capacity_limits_jobs_and_total_threads_across_batches(tmp_path):
-    for jobs, threads in [(3, 1), (2, 6), (0, 6), (1, 4), (1, 16), (1, 17)]:
+    for jobs, threads in [(3, 8), (2, 6), (0, 8), (1, 4), (1, 16), (1, 17)]:
         with pytest.raises(ValueError), reserve_workers(jobs, threads, tmp_path):
             pass
-    with reserve_workers(1, 6, tmp_path):
-        with pytest.raises(RuntimeError), reserve_workers(1, 6, tmp_path):
+    with reserve_workers(1, 8, tmp_path):
+        with pytest.raises(RuntimeError), reserve_workers(2, 8, tmp_path):
             pass
-    with reserve_workers(1, 6, tmp_path):
-        pass
+        with reserve_workers(1, 8, tmp_path):
+            with pytest.raises(RuntimeError), reserve_workers(1, 8, tmp_path):
+                pass
+    with reserve_workers(2, 8, tmp_path):
+        with pytest.raises(RuntimeError), reserve_workers(1, 8, tmp_path):
+            pass
 
 
 def test_budget_prices_matched_queries_and_replays_only_once():

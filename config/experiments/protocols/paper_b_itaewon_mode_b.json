@@ -1,0 +1,125 @@
+{
+  "id": "paper_b_itaewon_mode_b",
+  "version": 1,
+  "status": "candidate_registration",
+  "issue_s": 180,
+  "sample_period_s": 2,
+  "pool_size": 96,
+  "replicas": {"search":8,"certification":4,"evaluation":5},
+  "calibration_quotas": {"0":1,"I":3,"II":3,"III":1,"IV":2},
+  "validation_quotas": {"0":3,"I":6,"II":8,"III":3,"IV":4},
+  "scarcity_quotas": {"high":3,"medium":3,"dense":2},
+  "scarcity_ranges": {
+    "high": {"minimum_inclusive":0.05,"maximum_inclusive":0.15},
+    "medium": {"minimum_exclusive":0.15,"maximum_inclusive":0.35},
+    "dense": {"minimum_exclusive":0.35,"maximum_inclusive":1.0}
+  },
+  "condition_verification_coverage": [0.25,0.85],
+  "registration_targets": {
+    "status": "targets pending oracle evaluation",
+    "regime_0": "Require a safe current state and no eligible improvement. Include a brief physical peak or +15% positive observation perturbation.",
+    "regime_I": "Require at least one effective, uniformly safe intervention, with gain beyond its activation hurdle.",
+    "regime_II": "Require a safe and effective central intervention with high-risk compatible counterexamples and admissible verification coverage.",
+    "regime_III": "Require at least two uniformly safe nonbaseline actions and a cross-scenario cost ranking reversal. At least one validation history separates minimax regret from mean-cost choice.",
+    "regime_IV": "Require every local action, including current operation, to violate the physical safety standard."
+  },
+  "feature_bounds": {
+    "north_blind_stock_people": [12,180],
+    "north_residual_dwell_s": [15,150],
+    "station_pulse_people": [20,160],
+    "station_share_to_north_west": [0.30,0.85],
+    "south_horizontal_rate_multiplier": [0.65,1.45]
+  },
+  "feature_units": {
+    "north_blind_stock_people":"people, round at native placement",
+    "north_residual_dwell_s":"seconds",
+    "station_pulse_people":"people per pulse, round at arrival allocation",
+    "station_share_to_north_west":"proportion of pulse",
+    "south_horizontal_rate_multiplier":"ratio relative to the issue-time forecast"
+  },
+  "pool_construction": {
+    "status": "requires common native prefix collection and calibration",
+    "design": "Latin hypercube interior plus matched boundary supports",
+    "physical_constraints": [
+      "Each Q3a/Q3b allocation sums to the station pulse.",
+      "Each Q4a/Q4b release ledger sums to its initial blind-zone stock across the full clearance window.",
+      "Q1/Q2 realized arrivals remain nonnegative, and waiting arrivals or diverted agents remain in the headcount ledger.",
+      "Every candidate shares its history's issue time and is screened against the same causally available observation."
+    ],
+    "compatibility_test": "B2 Mahalanobis residual test with minimum relaxation lambda_star",
+    "covariance_components": ["observation","model_discrepancy","microscopic_variance"],
+    "audit_disjoint": ["history_seed","arrival_roster","search_seed","certification_seed","evaluation_seed","public_prefix_fingerprint"]
+  },
+  "pilot": [
+    {"id":"itaewon-p01","prefix_group":"p-stable","design":"light balanced demand","north_blind_stock_people":20,"north_residual_dwell_s":105,"station_pulse_people":30,"station_share_to_north_west":0.55,"south_horizontal_rate_multiplier":0.80},
+    {"id":"itaewon-p02","prefix_group":"p-cross","design":"early north return release, small station pulse","north_blind_stock_people":140,"north_residual_dwell_s":32,"station_pulse_people":38,"station_share_to_north_west":0.66,"south_horizontal_rate_multiplier":0.90},
+    {"id":"itaewon-p03","prefix_group":"p-cross","design":"small north release, large westbound station pulse","north_blind_stock_people":34,"north_residual_dwell_s":95,"station_pulse_people":146,"station_share_to_north_west":0.80,"south_horizontal_rate_multiplier":0.90},
+    {"id":"itaewon-p04","prefix_group":"p-margin","design":"mixed directional loads, open receiving flow","north_blind_stock_people":79,"north_residual_dwell_s":57,"station_pulse_people":84,"station_share_to_north_west":0.56,"south_horizontal_rate_multiplier":0.78},
+    {"id":"itaewon-p05","prefix_group":"p-margin","design":"mixed directional loads, constrained south receiving flow","north_blind_stock_people":79,"north_residual_dwell_s":57,"station_pulse_people":84,"station_share_to_north_west":0.56,"south_horizontal_rate_multiplier":1.38},
+    {"id":"itaewon-p06","prefix_group":"p-overload","design":"combined north return surge and large station pulse","north_blind_stock_people":175,"north_residual_dwell_s":27,"station_pulse_people":154,"station_share_to_north_west":0.76,"south_horizontal_rate_multiplier":1.44}
+  ],
+  "pilot_contract": {
+    "status": "unrun candidate pairs",
+    "randomization": "reuse each branch's realized roster and microscopic seed across the six actions",
+    "check": ["non_dominance","two_positive_cases","safety_reversal","ranking_reversal","risk_transfer"],
+    "prefix_groups": "paired hidden alternatives use one causally recorded prefix; coincidence must be verified from observations",
+    "prefix_recipes": {
+      "p-stable":{"calibration_history":"itaewon-c03","comparison_seed":526120001},
+      "p-cross":{"calibration_history":"itaewon-c02","comparison_seed":526120002},
+      "p-margin":{"calibration_history":"itaewon-c07","comparison_seed":526120003},
+      "p-overload":{"calibration_history":"itaewon-c04","comparison_seed":526120004}
+    }
+  },
+  "special": {
+    "phase_diagram": {
+      "status":"planned",
+      "axes":{
+        "north_blind_stock_people":[12,26,40,54,68,82,96,110,124,138,152,166,180],
+        "station_pulse_people":[20,30,40,50,60,70,80,90,100,110,120,130,140,150,160]
+      },
+      "fixed_prefix_group":"p-cross",
+      "fixed_features":{"north_residual_dwell_s":60,"station_share_to_north_west":0.65,"south_horizontal_rate_multiplier":1.0},
+      "action_pair":["u1a","u1b"]
+    },
+    "ood": {
+      "count":12,
+      "status":"registered inputs pending native verification",
+      "change":"temporary_complete_closure",
+      "closed_link":"western_bypass",
+      "remaining_alternate_link":"eastern_bypass",
+      "apply_at_issue":true,
+      "training_overlap_allowed":false
+    },
+    "condition_verification": {
+      "split":"validation",
+      "target_regime":"II",
+      "sensors":["north_blind_approach","station_upstream"],
+      "wait_s":[0,10,20,40],
+      "observation_variants":["clean","correlated_15pct_noise","late","missing"],
+      "candidate_late_extra_s":4,
+      "compare_against":"public_downstream_only"
+    },
+    "main_comparison": {
+      "online_budget":32,
+      "observation_noise_fraction":[0,0.15],
+      "noise_design":"zero-mean correlated Gaussian-Poisson mixture, one realization shared by all methods",
+      "ucb_beta_range":[0.5,3.5]
+    },
+    "b5_training_runs":1200,
+    "b5_training_split":"calibration",
+    "critical_margin_fraction":0.15,
+    "budget_scan":[12,16,24,32,48,64,96],
+    "sensitivity": {
+      "redline_relative_change":[-0.15,0,0.15],
+      "unserved_weights_s":[0,30,60,120],
+      "windows":["short","long"],
+      "count_noise_fraction":[0,0.10,0.15,0.25],
+      "single_public_sensor_dropout":true
+    },
+    "shared_scope": {
+      "rate_duration_envelope":"cross-scene experiment 1C; Itaewon allocation is optional",
+      "cross_scene_metric_audit":"Gate 3 requires at least three distinct open scenes",
+      "bund_case_study":"experiment 5 assigned to Bund"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "paper_b_itaewon_west_bypass_load",
+  "benchmark": "paper_b_urban_admission_panel",
+  "reversal_preset": "config/experiments/presets/paper_b_itaewon_gate2_reversal.json",
+  "seed": 526120007,
+  "actions": ["u0", "u1a", "u1b"],
+  "south_approach_flows": ["south_street_visitors"],
+  "cohorts": {
+    "south": {
+      "id": "south_street_visitors", "origin": "S_STATION", "people": 104,
+      "start_after_issue_s": 18, "arrival_window_s": 30,
+      "destinations": [{"visit": "N_CORE", "exit": "N_WEST"}, {"exit": "S_EAST"}],
+      "first_share": {"northbound": 0.90, "southbound": 0.10}
+    },
+    "north": {
+      "id": "north_street_departures", "origin": "N_CORE", "people": 104,
+      "start_after_issue_s": 18, "arrival_window_s": 30,
+      "destinations": [{"exit": "S_STATION"}, {"exit": "N_WEST"}],
+      "first_share": {"northbound": 0.10, "southbound": 0.90}
+    },
+    "west-mid": {
+      "id": "west_cross_street", "origin": "S_WEST", "people": 220,
+      "start_after_issue_s": 6, "arrival_window_s": 100,
+      "destinations": [{"exit": "N_WEST"}],
+      "first_share": {"northbound": 1, "southbound": 1}
+    },
+    "west-high": {
+      "id": "west_cross_street", "origin": "S_WEST", "people": 290,
+      "start_after_issue_s": 6, "arrival_window_s": 100,
+      "destinations": [{"exit": "N_WEST"}],
+      "first_share": {"northbound": 1, "southbound": 1}
+    }
+  },
+  "groups": [
+    {"id": "west-mid", "history": "itaewon-c07", "alternatives": ["northbound", "southbound"],
+     "cohorts": ["south", "north", "west-mid"],
+     "background": {"north_blind_stock_people": 79, "north_residual_dwell_s": 20,
+      "station_pulse_people": 35, "station_share_to_north_west": 0.55, "south_horizontal_rate_multiplier": 0.78}},
+    {"id": "west-high", "history": "itaewon-c07", "alternatives": ["northbound", "southbound"],
+     "cohorts": ["south", "north", "west-high"],
+     "background": {"north_blind_stock_people": 79, "north_residual_dwell_s": 20,
+      "station_pulse_people": 35, "station_share_to_north_west": 0.55, "south_horizontal_rate_multiplier": 0.78}}
+  ]
+}

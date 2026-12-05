@@ -1,0 +1,6 @@
+{
+  "benchmark": "scenario_supplement",
+  "id": "paper_b_scenarios_20261203_v1",
+  "protocol": "config/experiments/protocols/paper_b_scenario_supplement.json",
+  "holdout": "config/experiments/heldout/paper_b_scenario_supplement.json"
+}

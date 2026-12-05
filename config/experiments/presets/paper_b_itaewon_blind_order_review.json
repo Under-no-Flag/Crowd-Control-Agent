@@ -1,0 +1,9 @@
+{
+  "id": "paper_b_itaewon_blind_order_review",
+  "benchmark": "single_scene_blind_order_review",
+  "intake_dir": "artifacts/itaewon_gate4_intake_20261205/paper_b_itaewon_gate4_intake",
+  "registration_sha256": "24802622dc68c5d431313fb6f28e52879a6a5086ca038ca034a902ffb4256877",
+  "intake_sha256": "20535bc812ead64d30e7a8c66a0c9dc78a1e4311b612cd1357dae432ab1b2574",
+  "policy_menu": "config/experiments/scenes/itaewon_mode_b.json",
+  "policy_menu_sha256": "ae928191c69f4ba92096ebc429c9380a35f381ad3620877fd5361cc2a2a59f8f"
+}

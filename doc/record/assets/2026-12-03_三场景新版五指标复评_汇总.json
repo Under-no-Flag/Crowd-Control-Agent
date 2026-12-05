@@ -1,0 +1,10181 @@
+{
+  "preset": {
+    "benchmark": "revised_metrics",
+    "id": "2026-12-03_三场景新版五指标复评",
+    "revision": "3ba8634d9d4bb350eb43b943448cdd9441e432da",
+    "inputs": {
+      "Writing/PaperB/Chinese/06_实验设计与结果分析.md": "40443f4a838ba65ce0a4f9f9f9530b1d67bc086ed0457311954e6d5085a8c5d7",
+      "doc/record/assets/2026-12-03_三场景安全有效干预与通行改善_任务.csv": "473e53ed68745e28c69a5290d8495a08e11e058e1cf9907e9957ba6c63681259",
+      "doc/record/assets/2026-12-03_三场景安全有效干预与通行改善_分支.csv": "4e55951c5d9e3c5c0a8a2f1231df499ee6eb7f406a21148bb99a2940945c18f6",
+      "doc/record/assets/2026-12-03_三场景超限严重度_逐项.csv": "e8eb695b3ce4c8c7d10aaff6d5560616e38a6b54bd7177f7e02b352a5c20950f"
+    },
+    "repair_release": "bund_repair16_1130/release.json",
+    "repair_sha256": "d7a375a2e12348a1c07daa294e6fdf1d0680dbe175b17fca26a35731bbebefcb",
+    "epsilon_loss": 0,
+    "delta": 60,
+    "switch_cost_per_assignment": 0,
+    "sensitivity_person_s": [
+      0,
+      60,
+      300
+    ],
+    "bootstrap_seed": 20261203,
+    "bootstrap_samples": 10000,
+    "fixed_actions": {
+      "station": "open_east",
+      "gorge": "meter",
+      "bund_waterfront": "split"
+    }
+  },
+  "groups": {
+    "常规/station/usual": {
+      "n": 12,
+      "histories": 12,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        7,
+        9
+      ],
+      "opportunity": [
+        4,
+        7
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 12,
+        "exact": 5,
+        "mean": [
+          47.38095238095238,
+          null
+        ],
+        "p95": [
+          122.14285714285714,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 9,
+        "exact": 5,
+        "mean": [
+          57.24867724867725,
+          74.04761904761904
+        ],
+        "p95": [
+          122.85714285714285,
+          179.7142857142857
+        ]
+      },
+      "paired": 9,
+      "gain": 0.0,
+      "total_base": 287832.0,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 9,
+      "failed": 7,
+      "spatial_failed": 7,
+      "empty": 5,
+      "unknown_oracle": 3,
+      "scored": 3,
+      "regret": 5244.833333333333,
+      "npr": 75.05523065561522,
+      "alert": {
+        "known": 9,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/station/no_common_alternative_with_reversal/usual": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        2,
+        4
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 1,
+        "mean": [
+          21.19047619047619,
+          null
+        ],
+        "p95": [
+          50.047619047619044,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 1,
+        "exact": 1,
+        "mean": [
+          31.428571428571427,
+          31.428571428571427
+        ],
+        "p95": [
+          31.428571428571427,
+          31.428571428571427
+        ]
+      },
+      "paired": 1,
+      "gain": 0.0,
+      "total_base": 19359.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 1,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 1,
+      "unknown_oracle": 3,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "常规/station/open_west": {
+      "n": 12,
+      "histories": 12,
+      "assigned": 12,
+      "activated": [
+        9,
+        12
+      ],
+      "active_spatial": [
+        6,
+        9
+      ],
+      "pure_loss": [
+        0,
+        3
+      ],
+      "aiar": [
+        6,
+        9
+      ],
+      "spatial_fail": [
+        6,
+        9
+      ],
+      "opportunity": [
+        4,
+        7
+      ],
+      "hit": [
+        3,
+        6
+      ],
+      "chr_pct": [
+        50.0,
+        75.0
+      ],
+      "sear": {
+        "low": 42.857142857142854,
+        "high": 85.71428571428571,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 12,
+        "exact": 4,
+        "mean": [
+          34.285714285714285,
+          null
+        ],
+        "p95": [
+          89.85714285714286,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 8,
+        "exact": 4,
+        "mean": [
+          44.76190476190476,
+          79.375
+        ],
+        "p95": [
+          90.42857142857143,
+          179.92857142857142
+        ]
+      },
+      "paired": 8,
+      "gain": 4489.0625,
+      "total_base": 268472.5,
+      "total_gain": 35912.5,
+      "rdr": 13.376602817793255,
+      "median_rdr": 11.147618466253938,
+      "better": 8,
+      "worse": 0,
+      "ties": 0,
+      "failed": 6,
+      "spatial_failed": 6,
+      "empty": 5,
+      "unknown_oracle": 3,
+      "scored": 3,
+      "regret": 2242.6666666666665,
+      "npr": 24.467233980653138,
+      "alert": {
+        "known": 9,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/station/no_common_alternative_with_reversal/open_west": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        1,
+        4
+      ],
+      "active_spatial": [
+        1,
+        4
+      ],
+      "pure_loss": [
+        0,
+        3
+      ],
+      "aiar": [
+        1,
+        4
+      ],
+      "spatial_fail": [
+        1,
+        4
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        3
+      ],
+      "chr_pct": [
+        25.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          13.333333333333334,
+          null
+        ],
+        "p95": [
+          45.333333333333314,
+          null
+        ]
+      },
+      "paired_wes": null,
+      "paired": 0,
+      "gain": null,
+      "total_base": 0,
+      "total_gain": 0,
+      "rdr": null,
+      "median_rdr": null,
+      "better": 0,
+      "worse": 0,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 3,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "常规/station/open_east": {
+      "n": 12,
+      "histories": 12,
+      "assigned": 12,
+      "activated": [
+        9,
+        12
+      ],
+      "active_spatial": [
+        5,
+        8
+      ],
+      "pure_loss": [
+        0,
+        3
+      ],
+      "aiar": [
+        5,
+        8
+      ],
+      "spatial_fail": [
+        5,
+        8
+      ],
+      "opportunity": [
+        4,
+        7
+      ],
+      "hit": [
+        3,
+        6
+      ],
+      "chr_pct": [
+        41.666666666666664,
+        66.66666666666667
+      ],
+      "sear": {
+        "low": 42.857142857142854,
+        "high": 85.71428571428571,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 12,
+        "exact": 4,
+        "mean": [
+          41.066760037348274,
+          null
+        ],
+        "p95": [
+          122.14285714285714,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 8,
+        "exact": 4,
+        "mean": [
+          59.76190476190476,
+          78.66071428571428
+        ],
+        "p95": [
+          123.09523809523809,
+          179.92857142857142
+        ]
+      },
+      "paired": 8,
+      "gain": 2057.375,
+      "total_base": 268472.5,
+      "total_gain": 16459.0,
+      "rdr": 6.130609280280103,
+      "median_rdr": 0.6939431846954902,
+      "better": 8,
+      "worse": 0,
+      "ties": 0,
+      "failed": 5,
+      "spatial_failed": 5,
+      "empty": 5,
+      "unknown_oracle": 3,
+      "scored": 4,
+      "regret": 2191.0,
+      "npr": 37.087262260692604,
+      "alert": {
+        "known": 9,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/station/no_common_alternative_with_reversal/open_east": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        1,
+        4
+      ],
+      "active_spatial": [
+        1,
+        4
+      ],
+      "pure_loss": [
+        0,
+        3
+      ],
+      "aiar": [
+        1,
+        4
+      ],
+      "spatial_fail": [
+        1,
+        4
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        3
+      ],
+      "chr_pct": [
+        25.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          3.676470588235294,
+          null
+        ],
+        "p95": [
+          12.499999999999995,
+          null
+        ]
+      },
+      "paired_wes": null,
+      "paired": 0,
+      "gain": null,
+      "total_base": 0,
+      "total_gain": 0,
+      "rdr": null,
+      "median_rdr": null,
+      "better": 0,
+      "worse": 0,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 3,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "常规/station/field_dispatch": {
+      "n": 12,
+      "histories": 12,
+      "assigned": 12,
+      "activated": [
+        9,
+        12
+      ],
+      "active_spatial": [
+        5,
+        8
+      ],
+      "pure_loss": [
+        0,
+        3
+      ],
+      "aiar": [
+        5,
+        8
+      ],
+      "spatial_fail": [
+        5,
+        8
+      ],
+      "opportunity": [
+        4,
+        7
+      ],
+      "hit": [
+        4,
+        7
+      ],
+      "chr_pct": [
+        41.666666666666664,
+        66.66666666666667
+      ],
+      "sear": {
+        "low": 57.142857142857146,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 12,
+        "exact": 4,
+        "mean": [
+          33.288982259570496,
+          null
+        ],
+        "p95": [
+          103.09523809523807,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 8,
+        "exact": 4,
+        "mean": [
+          48.095238095238095,
+          78.66071428571428
+        ],
+        "p95": [
+          107.85714285714285,
+          179.92857142857142
+        ]
+      },
+      "paired": 8,
+      "gain": 5346.4375,
+      "total_base": 268472.5,
+      "total_gain": 42771.5,
+      "rdr": 15.9314268686737,
+      "median_rdr": 41.788689531376654,
+      "better": 8,
+      "worse": 0,
+      "ties": 0,
+      "failed": 5,
+      "spatial_failed": 5,
+      "empty": 5,
+      "unknown_oracle": 3,
+      "scored": 4,
+      "regret": 128.0,
+      "npr": 1.5302796942649257,
+      "alert": {
+        "known": 9,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/station/no_common_alternative_with_reversal/field_dispatch": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        1,
+        4
+      ],
+      "active_spatial": [
+        1,
+        4
+      ],
+      "pure_loss": [
+        0,
+        3
+      ],
+      "aiar": [
+        1,
+        4
+      ],
+      "spatial_fail": [
+        1,
+        4
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        3
+      ],
+      "chr_pct": [
+        25.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          3.676470588235294,
+          null
+        ],
+        "p95": [
+          12.499999999999995,
+          null
+        ]
+      },
+      "paired_wes": null,
+      "paired": 0,
+      "gain": null,
+      "total_base": 0,
+      "total_gain": 0,
+      "rdr": null,
+      "median_rdr": null,
+      "better": 0,
+      "worse": 0,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 3,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "常规/station/sustained_dispatch": {
+      "n": 12,
+      "histories": 12,
+      "assigned": 12,
+      "activated": [
+        9,
+        12
+      ],
+      "active_spatial": [
+        5,
+        8
+      ],
+      "pure_loss": [
+        0,
+        3
+      ],
+      "aiar": [
+        5,
+        8
+      ],
+      "spatial_fail": [
+        5,
+        8
+      ],
+      "opportunity": [
+        4,
+        7
+      ],
+      "hit": [
+        4,
+        7
+      ],
+      "chr_pct": [
+        41.666666666666664,
+        66.66666666666667
+      ],
+      "sear": {
+        "low": 57.142857142857146,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 12,
+        "exact": 4,
+        "mean": [
+          33.447712418300654,
+          null
+        ],
+        "p95": [
+          104.14285714285712,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 8,
+        "exact": 4,
+        "mean": [
+          48.333333333333336,
+          78.66071428571428
+        ],
+        "p95": [
+          108.52380952380952,
+          179.92857142857142
+        ]
+      },
+      "paired": 8,
+      "gain": 5514.8125,
+      "total_base": 268472.5,
+      "total_gain": 44118.5,
+      "rdr": 16.43315423367384,
+      "median_rdr": 42.20249157026515,
+      "better": 8,
+      "worse": 0,
+      "ties": 0,
+      "failed": 5,
+      "spatial_failed": 5,
+      "empty": 5,
+      "unknown_oracle": 3,
+      "scored": 4,
+      "regret": 128.0,
+      "npr": 1.5302796942649257,
+      "alert": {
+        "known": 9,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/station/no_common_alternative_with_reversal/sustained_dispatch": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        1,
+        4
+      ],
+      "active_spatial": [
+        1,
+        4
+      ],
+      "pure_loss": [
+        0,
+        3
+      ],
+      "aiar": [
+        1,
+        4
+      ],
+      "spatial_fail": [
+        1,
+        4
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        3
+      ],
+      "chr_pct": [
+        25.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          3.676470588235294,
+          null
+        ],
+        "p95": [
+          12.499999999999995,
+          null
+        ]
+      },
+      "paired_wes": null,
+      "paired": 0,
+      "gain": null,
+      "total_base": 0,
+      "total_gain": 0,
+      "rdr": null,
+      "median_rdr": null,
+      "better": 0,
+      "worse": 0,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 3,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/station/common_admissible_alternative/usual": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        1,
+        1
+      ],
+      "opportunity": [
+        4,
+        4
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          1.4285714285714286,
+          1.4285714285714286
+        ],
+        "p95": [
+          4.857142857142855,
+          4.857142857142855
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          1.4285714285714286,
+          1.4285714285714286
+        ],
+        "p95": [
+          4.857142857142855,
+          4.857142857142855
+        ]
+      },
+      "paired": 4,
+      "gain": 0.0,
+      "total_base": 32400.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 4,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 0,
+      "unknown_oracle": 0,
+      "scored": 3,
+      "regret": 5244.833333333333,
+      "npr": 75.05523065561522,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "原登记分层/station/common_admissible_alternative/open_west": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        1,
+        1
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        1,
+        1
+      ],
+      "spatial_fail": [
+        1,
+        1
+      ],
+      "opportunity": [
+        4,
+        4
+      ],
+      "hit": [
+        3,
+        3
+      ],
+      "chr_pct": [
+        25.0,
+        25.0
+      ],
+      "sear": {
+        "low": 75.0,
+        "high": 75.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          1.4285714285714286,
+          1.4285714285714286
+        ],
+        "p95": [
+          4.857142857142855,
+          4.857142857142855
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          1.4285714285714286,
+          1.4285714285714286
+        ],
+        "p95": [
+          4.857142857142855,
+          4.857142857142855
+        ]
+      },
+      "paired": 4,
+      "gain": 2274.5,
+      "total_base": 32400.5,
+      "total_gain": 9098.0,
+      "rdr": 28.079813583123716,
+      "median_rdr": 37.05411339250542,
+      "better": 4,
+      "worse": 0,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 0,
+      "unknown_oracle": 0,
+      "scored": 3,
+      "regret": 2242.6666666666665,
+      "npr": 24.467233980653138,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "原登记分层/station/common_admissible_alternative/open_east": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        0,
+        0
+      ],
+      "opportunity": [
+        4,
+        4
+      ],
+      "hit": [
+        3,
+        3
+      ],
+      "chr_pct": [
+        0.0,
+        0.0
+      ],
+      "sear": {
+        "low": 75.0,
+        "high": 75.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired": 4,
+      "gain": 3942.625,
+      "total_base": 32400.5,
+      "total_gain": 15770.5,
+      "rdr": 48.67363157975957,
+      "median_rdr": 37.94225136509503,
+      "better": 4,
+      "worse": 0,
+      "ties": 0,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 0,
+      "scored": 4,
+      "regret": 2191.0,
+      "npr": 37.087262260692604,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "原登记分层/station/common_admissible_alternative/field_dispatch": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        0,
+        0
+      ],
+      "opportunity": [
+        4,
+        4
+      ],
+      "hit": [
+        4,
+        4
+      ],
+      "chr_pct": [
+        0.0,
+        0.0
+      ],
+      "sear": {
+        "low": 100.0,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired": 4,
+      "gain": 6005.625,
+      "total_base": 32400.5,
+      "total_gain": 24022.5,
+      "rdr": 74.1423743460749,
+      "median_rdr": 74.06838764144614,
+      "better": 4,
+      "worse": 0,
+      "ties": 0,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 0,
+      "scored": 4,
+      "regret": 128.0,
+      "npr": 1.5302796942649257,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "原登记分层/station/common_admissible_alternative/sustained_dispatch": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        0,
+        0
+      ],
+      "opportunity": [
+        4,
+        4
+      ],
+      "hit": [
+        4,
+        4
+      ],
+      "chr_pct": [
+        0.0,
+        0.0
+      ],
+      "sear": {
+        "low": 100.0,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired": 4,
+      "gain": 6005.625,
+      "total_base": 32400.5,
+      "total_gain": 24022.5,
+      "rdr": 74.1423743460749,
+      "median_rdr": 74.06838764144614,
+      "better": 4,
+      "worse": 0,
+      "ties": 0,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 0,
+      "scored": 4,
+      "regret": 128.0,
+      "npr": 1.5302796942649257,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "原登记分层/station/all_controls_overloaded/usual": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          119.52380952380952,
+          157.32142857142856
+        ],
+        "p95": [
+          124.04761904761904,
+          180.78571428571428
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          119.52380952380952,
+          157.32142857142856
+        ],
+        "p95": [
+          124.04761904761904,
+          180.78571428571428
+        ]
+      },
+      "paired": 4,
+      "gain": 0.0,
+      "total_base": 236072.0,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 4,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/station/all_controls_overloaded/open_west": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        4,
+        4
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        4,
+        4
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          88.0952380952381,
+          157.32142857142856
+        ],
+        "p95": [
+          91.0,
+          180.78571428571428
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          88.0952380952381,
+          157.32142857142856
+        ],
+        "p95": [
+          91.0,
+          180.78571428571428
+        ]
+      },
+      "paired": 4,
+      "gain": 6703.625,
+      "total_base": 236072.0,
+      "total_gain": 26814.5,
+      "rdr": 11.358610932257955,
+      "median_rdr": 11.147618466253938,
+      "better": 4,
+      "worse": 0,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/station/all_controls_overloaded/open_east": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        4,
+        4
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        4,
+        4
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          119.52380952380952,
+          157.32142857142856
+        ],
+        "p95": [
+          124.04761904761904,
+          180.78571428571428
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          119.52380952380952,
+          157.32142857142856
+        ],
+        "p95": [
+          124.04761904761904,
+          180.78571428571428
+        ]
+      },
+      "paired": 4,
+      "gain": 172.125,
+      "total_base": 236072.0,
+      "total_gain": 688.5,
+      "rdr": 0.2916483106848758,
+      "median_rdr": 0.29635565664043073,
+      "better": 4,
+      "worse": 0,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/station/all_controls_overloaded/field_dispatch": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        4,
+        4
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        4,
+        4
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          96.19047619047619,
+          157.32142857142856
+        ],
+        "p95": [
+          112.6190476190476,
+          180.78571428571428
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          96.19047619047619,
+          157.32142857142856
+        ],
+        "p95": [
+          112.6190476190476,
+          180.78571428571428
+        ]
+      },
+      "paired": 4,
+      "gain": 4687.25,
+      "total_base": 236072.0,
+      "total_gain": 18749.0,
+      "rdr": 7.942068521468027,
+      "median_rdr": 9.68543233158422,
+      "better": 4,
+      "worse": 0,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/station/all_controls_overloaded/sustained_dispatch": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        4,
+        4
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        4,
+        4
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          96.66666666666667,
+          157.32142857142856
+        ],
+        "p95": [
+          112.9047619047619,
+          180.78571428571428
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 0,
+        "mean": [
+          96.66666666666667,
+          157.32142857142856
+        ],
+        "p95": [
+          112.9047619047619,
+          180.78571428571428
+        ]
+      },
+      "paired": 4,
+      "gain": 5024.0,
+      "total_base": 236072.0,
+      "total_gain": 20096.0,
+      "rdr": 8.512657155444101,
+      "median_rdr": 10.382703854932668,
+      "better": 4,
+      "worse": 0,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "常规/gorge/two_way": {
+      "n": 15,
+      "histories": 15,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        5,
+        9
+      ],
+      "opportunity": [
+        0,
+        7
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 15,
+        "exact": 11,
+        "mean": [
+          75.28070175438596,
+          null
+        ],
+        "p95": [
+          257.2631578947368,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 11,
+        "exact": 11,
+        "mean": [
+          102.6555023923445,
+          102.6555023923445
+        ],
+        "p95": [
+          258.9473684210526,
+          258.9473684210526
+        ]
+      },
+      "paired": 11,
+      "gain": 0.0,
+      "total_base": 413533.0,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 11,
+      "failed": 7,
+      "spatial_failed": 5,
+      "empty": 5,
+      "unknown_oracle": 9,
+      "scored": 1,
+      "regret": 0.0,
+      "npr": 0.0,
+      "alert": {
+        "known": 11,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/common_admissible_alternative/two_way": {
+      "n": 5,
+      "histories": 5,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        0,
+        0
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 5,
+        "exact": 5,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_wes": {
+        "n": 5,
+        "exact": 5,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired": 5,
+      "gain": 0.0,
+      "total_base": 17405.0,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 5,
+      "failed": 2,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 5,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 5,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "常规/gorge/loop": {
+      "n": 15,
+      "histories": 15,
+      "assigned": 15,
+      "activated": [
+        8,
+        15
+      ],
+      "active_spatial": [
+        8,
+        15
+      ],
+      "pure_loss": [
+        0,
+        7
+      ],
+      "aiar": [
+        8,
+        15
+      ],
+      "spatial_fail": [
+        8,
+        15
+      ],
+      "opportunity": [
+        0,
+        7
+      ],
+      "hit": [
+        0,
+        5
+      ],
+      "chr_pct": [
+        53.333333333333336,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 15,
+        "exact": 7,
+        "mean": [
+          75.53508771929825,
+          null
+        ],
+        "p95": [
+          261.15789473684214,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 7,
+        "exact": 7,
+        "mean": [
+          158.28947368421052,
+          158.28947368421052
+        ],
+        "p95": [
+          264.10526315789474,
+          264.10526315789474
+        ]
+      },
+      "paired": 7,
+      "gain": 5681.5,
+      "total_base": 401923.5,
+      "total_gain": 39770.5,
+      "rdr": 9.895042215745036,
+      "median_rdr": 9.248529732084513,
+      "better": 4,
+      "worse": 3,
+      "ties": 0,
+      "failed": 8,
+      "spatial_failed": 8,
+      "empty": 5,
+      "unknown_oracle": 9,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 11,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/common_admissible_alternative/loop": {
+      "n": 5,
+      "histories": 5,
+      "assigned": 5,
+      "activated": [
+        1,
+        5
+      ],
+      "active_spatial": [
+        1,
+        5
+      ],
+      "pure_loss": [
+        0,
+        4
+      ],
+      "aiar": [
+        1,
+        5
+      ],
+      "spatial_fail": [
+        1,
+        5
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        2
+      ],
+      "chr_pct": [
+        20.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 5,
+        "exact": 1,
+        "mean": [
+          5.0,
+          null
+        ],
+        "p95": [
+          19.999999999999996,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 1,
+        "exact": 1,
+        "mean": [
+          25.0,
+          25.0
+        ],
+        "p95": [
+          25.0,
+          25.0
+        ]
+      },
+      "paired": 1,
+      "gain": -4110.0,
+      "total_base": 5795.5,
+      "total_gain": -4110.0,
+      "rdr": -70.9170908463463,
+      "median_rdr": -70.9170908463463,
+      "better": 0,
+      "worse": 1,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 0,
+      "unknown_oracle": 5,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 5,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "常规/gorge/meter": {
+      "n": 15,
+      "histories": 15,
+      "assigned": 15,
+      "activated": [
+        11,
+        13
+      ],
+      "active_spatial": [
+        5,
+        9
+      ],
+      "pure_loss": [
+        4,
+        8
+      ],
+      "aiar": [
+        9,
+        13
+      ],
+      "spatial_fail": [
+        5,
+        9
+      ],
+      "opportunity": [
+        0,
+        7
+      ],
+      "hit": [
+        0,
+        4
+      ],
+      "chr_pct": [
+        60.0,
+        86.66666666666667
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 15,
+        "exact": 11,
+        "mean": [
+          140.21929824561403,
+          null
+        ],
+        "p95": [
+          540.6315789473684,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 11,
+        "exact": 11,
+        "mean": [
+          191.20813397129186,
+          191.20813397129186
+        ],
+        "p95": [
+          543.1578947368421,
+          543.1578947368421
+        ]
+      },
+      "paired": 11,
+      "gain": -44723.86363636364,
+      "total_base": 413533.0,
+      "total_gain": -491962.5,
+      "rdr": -118.96571736717505,
+      "median_rdr": -18.965073371663948,
+      "better": 0,
+      "worse": 9,
+      "ties": 2,
+      "failed": 7,
+      "spatial_failed": 5,
+      "empty": 5,
+      "unknown_oracle": 9,
+      "scored": 1,
+      "regret": 459.5,
+      "npr": 4.848324980216302,
+      "alert": {
+        "known": 11,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/common_admissible_alternative/meter": {
+      "n": 5,
+      "histories": 5,
+      "assigned": 5,
+      "activated": [
+        3,
+        3
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        3,
+        3
+      ],
+      "aiar": [
+        3,
+        3
+      ],
+      "spatial_fail": [
+        0,
+        0
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        60.0,
+        60.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 5,
+        "exact": 5,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_wes": {
+        "n": 5,
+        "exact": 5,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired": 5,
+      "gain": -460.3,
+      "total_base": 17405.0,
+      "total_gain": -2301.5,
+      "rdr": -13.223211720769894,
+      "median_rdr": -8.868950047450609,
+      "better": 0,
+      "worse": 3,
+      "ties": 2,
+      "failed": 2,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 5,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 5,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "常规/gorge/loop_meter": {
+      "n": 15,
+      "histories": 15,
+      "assigned": 15,
+      "activated": [
+        7,
+        15
+      ],
+      "active_spatial": [
+        7,
+        15
+      ],
+      "pure_loss": [
+        0,
+        8
+      ],
+      "aiar": [
+        7,
+        15
+      ],
+      "spatial_fail": [
+        7,
+        15
+      ],
+      "opportunity": [
+        0,
+        7
+      ],
+      "hit": [
+        0,
+        6
+      ],
+      "chr_pct": [
+        46.666666666666664,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 15,
+        "exact": 5,
+        "mean": [
+          146.50877192982455,
+          null
+        ],
+        "p95": [
+          543.8947368421053,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 5,
+        "exact": 5,
+        "mean": [
+          419.7894736842105,
+          419.7894736842105
+        ],
+        "p95": [
+          548.6315789473684,
+          548.6315789473684
+        ]
+      },
+      "paired": 5,
+      "gain": -117787.4,
+      "total_base": 386650.5,
+      "total_gain": -588937.0,
+      "rdr": -152.31766155740132,
+      "median_rdr": -157.6911348290133,
+      "better": 0,
+      "worse": 5,
+      "ties": 0,
+      "failed": 7,
+      "spatial_failed": 7,
+      "empty": 5,
+      "unknown_oracle": 9,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 11,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/common_admissible_alternative/loop_meter": {
+      "n": 5,
+      "histories": 5,
+      "assigned": 5,
+      "activated": [
+        0,
+        5
+      ],
+      "active_spatial": [
+        0,
+        5
+      ],
+      "pure_loss": [
+        0,
+        5
+      ],
+      "aiar": [
+        0,
+        5
+      ],
+      "spatial_fail": [
+        0,
+        5
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        3
+      ],
+      "chr_pct": [
+        0.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 5,
+        "exact": 0,
+        "mean": [
+          0.0,
+          null
+        ],
+        "p95": [
+          0.0,
+          null
+        ]
+      },
+      "paired_wes": null,
+      "paired": 0,
+      "gain": null,
+      "total_base": 0,
+      "total_gain": 0,
+      "rdr": null,
+      "median_rdr": null,
+      "better": 0,
+      "worse": 0,
+      "ties": 0,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 5,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 5,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "原登记分层/gorge/all_controls_overloaded/two_way": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          238.55263157894737,
+          238.55263157894737
+        ],
+        "p95": [
+          261.89473684210526,
+          261.89473684210526
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          238.55263157894737,
+          238.55263157894737
+        ],
+        "p95": [
+          261.89473684210526,
+          261.89473684210526
+        ]
+      },
+      "paired": 4,
+      "gain": 0.0,
+      "total_base": 373075.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 4,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/all_controls_overloaded/loop": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        4,
+        4
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        4,
+        4
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          234.50657894736844,
+          234.50657894736844
+        ],
+        "p95": [
+          265.2105263157895,
+          265.2105263157895
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          234.50657894736844,
+          234.50657894736844
+        ],
+        "p95": [
+          265.2105263157895,
+          265.2105263157895
+        ]
+      },
+      "paired": 4,
+      "gain": 14411.875,
+      "total_base": 373075.5,
+      "total_gain": 57647.5,
+      "rdr": 15.45196615698431,
+      "median_rdr": 14.13949224939756,
+      "better": 4,
+      "worse": 0,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/all_controls_overloaded/meter": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        4,
+        4
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        4,
+        4
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          508.94736842105266,
+          508.94736842105266
+        ],
+        "p95": [
+          547.578947368421,
+          547.578947368421
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          508.94736842105266,
+          508.94736842105266
+        ],
+        "p95": [
+          547.578947368421,
+          547.578947368421
+        ]
+      },
+      "paired": 4,
+      "gain": -119128.5,
+      "total_base": 373075.5,
+      "total_gain": -476514.0,
+      "rdr": -127.72588926370132,
+      "median_rdr": -125.58425799184022,
+      "better": 0,
+      "worse": 4,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/all_controls_overloaded/loop_meter": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        4,
+        4
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        4,
+        4
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          512.1052631578947,
+          512.1052631578947
+        ],
+        "p95": [
+          549.1052631578947,
+          549.1052631578947
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          512.1052631578947,
+          512.1052631578947
+        ],
+        "p95": [
+          549.1052631578947,
+          549.1052631578947
+        ]
+      },
+      "paired": 4,
+      "gain": -136846.875,
+      "total_base": 373075.5,
+      "total_gain": -547387.5,
+      "rdr": -146.7229823453966,
+      "median_rdr": -143.0137949123912,
+      "better": 0,
+      "worse": 4,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/no_common_alternative_with_reversal/two_way": {
+      "n": 5,
+      "histories": 5,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        1,
+        4
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 5,
+        "exact": 2,
+        "mean": [
+          35.0,
+          null
+        ],
+        "p95": [
+          139.99999999999997,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          87.5,
+          87.5
+        ],
+        "p95": [
+          166.25,
+          166.25
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 23052.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 3,
+      "scored": 1,
+      "regret": 0.0,
+      "npr": 0.0,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/no_common_alternative_with_reversal/loop": {
+      "n": 5,
+      "histories": 5,
+      "assigned": 5,
+      "activated": [
+        3,
+        5
+      ],
+      "active_spatial": [
+        3,
+        5
+      ],
+      "pure_loss": [
+        0,
+        2
+      ],
+      "aiar": [
+        3,
+        5
+      ],
+      "spatial_fail": [
+        3,
+        5
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        2
+      ],
+      "chr_pct": [
+        60.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 5,
+        "exact": 2,
+        "mean": [
+          34.0,
+          null
+        ],
+        "p95": [
+          72.5,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          72.5,
+          72.5
+        ],
+        "p95": [
+          72.5,
+          72.5
+        ]
+      },
+      "paired": 2,
+      "gain": -6883.5,
+      "total_base": 23052.5,
+      "total_gain": -13767.0,
+      "rdr": -59.72020388244225,
+      "median_rdr": -66.29052233335422,
+      "better": 0,
+      "worse": 2,
+      "ties": 0,
+      "failed": 3,
+      "spatial_failed": 3,
+      "empty": 1,
+      "unknown_oracle": 3,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/no_common_alternative_with_reversal/meter": {
+      "n": 5,
+      "histories": 5,
+      "assigned": 5,
+      "activated": [
+        4,
+        5
+      ],
+      "active_spatial": [
+        1,
+        4
+      ],
+      "pure_loss": [
+        1,
+        4
+      ],
+      "aiar": [
+        2,
+        5
+      ],
+      "spatial_fail": [
+        1,
+        4
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        3
+      ],
+      "chr_pct": [
+        40.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 5,
+        "exact": 2,
+        "mean": [
+          13.5,
+          null
+        ],
+        "p95": [
+          53.999999999999986,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          33.75,
+          33.75
+        ],
+        "p95": [
+          64.125,
+          64.125
+        ]
+      },
+      "paired": 2,
+      "gain": -6573.5,
+      "total_base": 23052.5,
+      "total_gain": -13147.0,
+      "rdr": -57.030690814445286,
+      "median_rdr": -49.1552858786901,
+      "better": 0,
+      "worse": 2,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 3,
+      "scored": 1,
+      "regret": 459.5,
+      "npr": 4.848324980216302,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/no_common_alternative_with_reversal/loop_meter": {
+      "n": 5,
+      "histories": 5,
+      "assigned": 5,
+      "activated": [
+        3,
+        5
+      ],
+      "active_spatial": [
+        3,
+        5
+      ],
+      "pure_loss": [
+        0,
+        2
+      ],
+      "aiar": [
+        3,
+        5
+      ],
+      "spatial_fail": [
+        3,
+        5
+      ],
+      "opportunity": [
+        0,
+        3
+      ],
+      "hit": [
+        0,
+        2
+      ],
+      "chr_pct": [
+        60.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 5,
+        "exact": 1,
+        "mean": [
+          29.842105263157897,
+          null
+        ],
+        "p95": [
+          85.05263157894737,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 1,
+        "exact": 1,
+        "mean": [
+          50.526315789473685,
+          50.526315789473685
+        ],
+        "p95": [
+          50.526315789473685,
+          50.526315789473685
+        ]
+      },
+      "paired": 1,
+      "gain": -41549.5,
+      "total_base": 13575.0,
+      "total_gain": -41549.5,
+      "rdr": -306.073664825046,
+      "median_rdr": -306.073664825046,
+      "better": 0,
+      "worse": 1,
+      "ties": 0,
+      "failed": 3,
+      "spatial_failed": 3,
+      "empty": 1,
+      "unknown_oracle": 3,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/gorge/common_admissible_alternative|no_common_alternative_with_reversal/two_way": {
+      "n": 1,
+      "histories": 1,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        0,
+        1
+      ],
+      "opportunity": [
+        0,
+        1
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 1,
+        "exact": 0,
+        "mean": [
+          0.0,
+          null
+        ],
+        "p95": [
+          0.0,
+          null
+        ]
+      },
+      "paired_wes": null,
+      "paired": 0,
+      "gain": null,
+      "total_base": 0,
+      "total_gain": 0,
+      "rdr": null,
+      "median_rdr": null,
+      "better": 0,
+      "worse": 0,
+      "ties": 0,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 1,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "原登记分层/gorge/common_admissible_alternative|no_common_alternative_with_reversal/loop": {
+      "n": 1,
+      "histories": 1,
+      "assigned": 1,
+      "activated": [
+        0,
+        1
+      ],
+      "active_spatial": [
+        0,
+        1
+      ],
+      "pure_loss": [
+        0,
+        1
+      ],
+      "aiar": [
+        0,
+        1
+      ],
+      "spatial_fail": [
+        0,
+        1
+      ],
+      "opportunity": [
+        0,
+        1
+      ],
+      "hit": [
+        0,
+        1
+      ],
+      "chr_pct": [
+        0.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 1,
+        "exact": 0,
+        "mean": [
+          0.0,
+          null
+        ],
+        "p95": [
+          0.0,
+          null
+        ]
+      },
+      "paired_wes": null,
+      "paired": 0,
+      "gain": null,
+      "total_base": 0,
+      "total_gain": 0,
+      "rdr": null,
+      "median_rdr": null,
+      "better": 0,
+      "worse": 0,
+      "ties": 0,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 1,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "原登记分层/gorge/common_admissible_alternative|no_common_alternative_with_reversal/meter": {
+      "n": 1,
+      "histories": 1,
+      "assigned": 1,
+      "activated": [
+        0,
+        1
+      ],
+      "active_spatial": [
+        0,
+        1
+      ],
+      "pure_loss": [
+        0,
+        1
+      ],
+      "aiar": [
+        0,
+        1
+      ],
+      "spatial_fail": [
+        0,
+        1
+      ],
+      "opportunity": [
+        0,
+        1
+      ],
+      "hit": [
+        0,
+        1
+      ],
+      "chr_pct": [
+        0.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 1,
+        "exact": 0,
+        "mean": [
+          0.0,
+          null
+        ],
+        "p95": [
+          0.0,
+          null
+        ]
+      },
+      "paired_wes": null,
+      "paired": 0,
+      "gain": null,
+      "total_base": 0,
+      "total_gain": 0,
+      "rdr": null,
+      "median_rdr": null,
+      "better": 0,
+      "worse": 0,
+      "ties": 0,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 1,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "原登记分层/gorge/common_admissible_alternative|no_common_alternative_with_reversal/loop_meter": {
+      "n": 1,
+      "histories": 1,
+      "assigned": 1,
+      "activated": [
+        0,
+        1
+      ],
+      "active_spatial": [
+        0,
+        1
+      ],
+      "pure_loss": [
+        0,
+        1
+      ],
+      "aiar": [
+        0,
+        1
+      ],
+      "spatial_fail": [
+        0,
+        1
+      ],
+      "opportunity": [
+        0,
+        1
+      ],
+      "hit": [
+        0,
+        1
+      ],
+      "chr_pct": [
+        0.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 1,
+        "exact": 0,
+        "mean": [
+          0.0,
+          null
+        ],
+        "p95": [
+          0.0,
+          null
+        ]
+      },
+      "paired_wes": null,
+      "paired": 0,
+      "gain": null,
+      "total_base": 0,
+      "total_gain": 0,
+      "rdr": null,
+      "median_rdr": null,
+      "better": 0,
+      "worse": 0,
+      "ties": 0,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 1,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "常规/bund_waterfront/two_way": {
+      "n": 12,
+      "histories": 12,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        7,
+        10
+      ],
+      "opportunity": [
+        1,
+        7
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 12,
+        "exact": 7,
+        "mean": [
+          195.37037037037035,
+          null
+        ],
+        "p95": [
+          565.0,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 7,
+        "exact": 7,
+        "mean": [
+          314.9206349206349,
+          314.9206349206349
+        ],
+        "p95": [
+          567.7777777777777,
+          567.7777777777777
+        ]
+      },
+      "paired": 7,
+      "gain": 0.0,
+      "total_base": 361192.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 7,
+      "failed": 7,
+      "spatial_failed": 7,
+      "empty": 4,
+      "unknown_oracle": 7,
+      "scored": 1,
+      "regret": 0.0,
+      "npr": 0.0,
+      "alert": {
+        "known": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/bund_waterfront/no_common_alternative_with_reversal/two_way": {
+      "n": 8,
+      "histories": 8,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        3,
+        6
+      ],
+      "opportunity": [
+        1,
+        7
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 8,
+        "exact": 3,
+        "mean": [
+          29.444444444444446,
+          null
+        ],
+        "p95": [
+          90.88888888888889,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 3,
+        "exact": 3,
+        "mean": [
+          31.85185185185185,
+          31.85185185185185
+        ],
+        "p95": [
+          86.0,
+          86.0
+        ]
+      },
+      "paired": 3,
+      "gain": 0.0,
+      "total_base": 11393.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 3,
+      "failed": 3,
+      "spatial_failed": 3,
+      "empty": 0,
+      "unknown_oracle": 7,
+      "scored": 1,
+      "regret": 0.0,
+      "npr": 0.0,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "常规/bund_waterfront/metered": {
+      "n": 12,
+      "histories": 12,
+      "assigned": 12,
+      "activated": [
+        7,
+        12
+      ],
+      "active_spatial": [
+        5,
+        11
+      ],
+      "pure_loss": [
+        1,
+        7
+      ],
+      "aiar": [
+        6,
+        12
+      ],
+      "spatial_fail": [
+        5,
+        11
+      ],
+      "opportunity": [
+        1,
+        7
+      ],
+      "hit": [
+        0,
+        6
+      ],
+      "chr_pct": [
+        50.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 12,
+        "exact": 5,
+        "mean": [
+          165.1851851851852,
+          null
+        ],
+        "p95": [
+          529.2222222222222,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 5,
+        "exact": 5,
+        "mean": [
+          377.3333333333333,
+          377.3333333333333
+        ],
+        "p95": [
+          534.6666666666667,
+          534.6666666666667
+        ]
+      },
+      "paired": 5,
+      "gain": 6538.8,
+      "total_base": 351606.0,
+      "total_gain": 32694.0,
+      "rdr": 9.298476135219536,
+      "median_rdr": 3.194612329476774,
+      "better": 3,
+      "worse": 2,
+      "ties": 0,
+      "failed": 5,
+      "spatial_failed": 5,
+      "empty": 4,
+      "unknown_oracle": 7,
+      "scored": 1,
+      "regret": 435.0,
+      "npr": 24.073049252905367,
+      "alert": {
+        "known": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/bund_waterfront/no_common_alternative_with_reversal/metered": {
+      "n": 8,
+      "histories": 8,
+      "assigned": 8,
+      "activated": [
+        3,
+        8
+      ],
+      "active_spatial": [
+        1,
+        7
+      ],
+      "pure_loss": [
+        1,
+        7
+      ],
+      "aiar": [
+        2,
+        8
+      ],
+      "spatial_fail": [
+        1,
+        7
+      ],
+      "opportunity": [
+        1,
+        7
+      ],
+      "hit": [
+        0,
+        6
+      ],
+      "chr_pct": [
+        25.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 8,
+        "exact": 1,
+        "mean": [
+          11.944444444444445,
+          null
+        ],
+        "p95": [
+          62.111111111111065,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 1,
+        "exact": 1,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired": 1,
+      "gain": -435.0,
+      "total_base": 1807.0,
+      "total_gain": -435.0,
+      "rdr": -24.073049252905367,
+      "median_rdr": -24.073049252905367,
+      "better": 0,
+      "worse": 1,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 0,
+      "unknown_oracle": 7,
+      "scored": 1,
+      "regret": 435.0,
+      "npr": 24.073049252905367,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "常规/bund_waterfront/up_only": {
+      "n": 12,
+      "histories": 12,
+      "assigned": 12,
+      "activated": [
+        8,
+        12
+      ],
+      "active_spatial": [
+        5,
+        10
+      ],
+      "pure_loss": [
+        1,
+        6
+      ],
+      "aiar": [
+        6,
+        11
+      ],
+      "spatial_fail": [
+        5,
+        10
+      ],
+      "opportunity": [
+        1,
+        7
+      ],
+      "hit": [
+        1,
+        6
+      ],
+      "chr_pct": [
+        50.0,
+        91.66666666666667
+      ],
+      "sear": {
+        "low": 14.285714285714286,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 12,
+        "exact": 7,
+        "mean": [
+          154.62962962962962,
+          null
+        ],
+        "p95": [
+          462.66666666666663,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 7,
+        "exact": 7,
+        "mean": [
+          265.07936507936506,
+          265.07936507936506
+        ],
+        "p95": [
+          471.55555555555554,
+          471.55555555555554
+        ]
+      },
+      "paired": 7,
+      "gain": 4481.642857142857,
+      "total_base": 361192.5,
+      "total_gain": 31371.5,
+      "rdr": 8.685534721789628,
+      "median_rdr": 8.557007590578293,
+      "better": 6,
+      "worse": 1,
+      "ties": 0,
+      "failed": 5,
+      "spatial_failed": 5,
+      "empty": 4,
+      "unknown_oracle": 7,
+      "scored": 1,
+      "regret": 262.0,
+      "npr": 14.499169894853349,
+      "alert": {
+        "known": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/bund_waterfront/no_common_alternative_with_reversal/up_only": {
+      "n": 8,
+      "histories": 8,
+      "assigned": 8,
+      "activated": [
+        4,
+        8
+      ],
+      "active_spatial": [
+        1,
+        6
+      ],
+      "pure_loss": [
+        1,
+        6
+      ],
+      "aiar": [
+        2,
+        7
+      ],
+      "spatial_fail": [
+        1,
+        6
+      ],
+      "opportunity": [
+        1,
+        7
+      ],
+      "hit": [
+        1,
+        6
+      ],
+      "chr_pct": [
+        25.0,
+        87.5
+      ],
+      "sear": {
+        "low": 14.285714285714286,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 8,
+        "exact": 3,
+        "mean": [
+          12.222222222222221,
+          null
+        ],
+        "p95": [
+          63.5555555555555,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 3,
+        "exact": 3,
+        "mean": [
+          32.59259259259259,
+          32.59259259259259
+        ],
+        "p95": [
+          87.99999999999999,
+          87.99999999999999
+        ]
+      },
+      "paired": 3,
+      "gain": 238.16666666666666,
+      "total_base": 11393.5,
+      "total_gain": 714.5,
+      "rdr": 6.271119497959363,
+      "median_rdr": 6.278713629402756,
+      "better": 2,
+      "worse": 1,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 0,
+      "unknown_oracle": 7,
+      "scored": 1,
+      "regret": 262.0,
+      "npr": 14.499169894853349,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "常规/bund_waterfront/down_only": {
+      "n": 12,
+      "histories": 12,
+      "assigned": 12,
+      "activated": [
+        6,
+        12
+      ],
+      "active_spatial": [
+        4,
+        11
+      ],
+      "pure_loss": [
+        1,
+        8
+      ],
+      "aiar": [
+        5,
+        12
+      ],
+      "spatial_fail": [
+        4,
+        11
+      ],
+      "opportunity": [
+        1,
+        7
+      ],
+      "hit": [
+        0,
+        7
+      ],
+      "chr_pct": [
+        41.666666666666664,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 12,
+        "exact": 5,
+        "mean": [
+          167.03703703703704,
+          null
+        ],
+        "p95": [
+          584.2222222222222,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 5,
+        "exact": 5,
+        "mean": [
+          400.88888888888886,
+          400.88888888888886
+        ],
+        "p95": [
+          601.3333333333333,
+          601.3333333333333
+        ]
+      },
+      "paired": 5,
+      "gain": 2149.8,
+      "total_base": 351606.0,
+      "total_gain": 10749.0,
+      "rdr": 3.057115066295797,
+      "median_rdr": -1.7709719070349792,
+      "better": 2,
+      "worse": 3,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 7,
+      "scored": 1,
+      "regret": 2039.0,
+      "npr": 112.83895960154953,
+      "alert": {
+        "known": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/bund_waterfront/no_common_alternative_with_reversal/down_only": {
+      "n": 8,
+      "histories": 8,
+      "assigned": 8,
+      "activated": [
+        2,
+        8
+      ],
+      "active_spatial": [
+        0,
+        7
+      ],
+      "pure_loss": [
+        1,
+        8
+      ],
+      "aiar": [
+        1,
+        8
+      ],
+      "spatial_fail": [
+        0,
+        7
+      ],
+      "opportunity": [
+        1,
+        7
+      ],
+      "hit": [
+        0,
+        7
+      ],
+      "chr_pct": [
+        12.5,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 8,
+        "exact": 1,
+        "mean": [
+          0.0,
+          null
+        ],
+        "p95": [
+          0.0,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 1,
+        "exact": 1,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired": 1,
+      "gain": -2039.0,
+      "total_base": 1807.0,
+      "total_gain": -2039.0,
+      "rdr": -112.83895960154953,
+      "median_rdr": -112.83895960154953,
+      "better": 0,
+      "worse": 1,
+      "ties": 0,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 7,
+      "scored": 1,
+      "regret": 2039.0,
+      "npr": 112.83895960154953,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "常规/bund_waterfront/split": {
+      "n": 12,
+      "histories": 12,
+      "assigned": 12,
+      "activated": [
+        9,
+        12
+      ],
+      "active_spatial": [
+        5,
+        11
+      ],
+      "pure_loss": [
+        1,
+        7
+      ],
+      "aiar": [
+        6,
+        12
+      ],
+      "spatial_fail": [
+        5,
+        11
+      ],
+      "opportunity": [
+        1,
+        7
+      ],
+      "hit": [
+        0,
+        6
+      ],
+      "chr_pct": [
+        50.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 12,
+        "exact": 6,
+        "mean": [
+          122.22222222222223,
+          null
+        ],
+        "p95": [
+          367.77777777777777,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 6,
+        "exact": 6,
+        "mean": [
+          244.44444444444446,
+          244.44444444444446
+        ],
+        "p95": [
+          374.44444444444446,
+          374.44444444444446
+        ]
+      },
+      "paired": 6,
+      "gain": 20242.416666666668,
+      "total_base": 359233.5,
+      "total_gain": 121454.5,
+      "rdr": 33.80934684543619,
+      "median_rdr": 28.298570307195227,
+      "better": 5,
+      "worse": 1,
+      "ties": 0,
+      "failed": 5,
+      "spatial_failed": 5,
+      "empty": 4,
+      "unknown_oracle": 7,
+      "scored": 1,
+      "regret": 80.5,
+      "npr": 4.454897620365246,
+      "alert": {
+        "known": 6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/bund_waterfront/no_common_alternative_with_reversal/split": {
+      "n": 8,
+      "histories": 8,
+      "assigned": 8,
+      "activated": [
+        5,
+        8
+      ],
+      "active_spatial": [
+        1,
+        7
+      ],
+      "pure_loss": [
+        1,
+        7
+      ],
+      "aiar": [
+        2,
+        8
+      ],
+      "spatial_fail": [
+        1,
+        7
+      ],
+      "opportunity": [
+        1,
+        7
+      ],
+      "hit": [
+        0,
+        6
+      ],
+      "chr_pct": [
+        25.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 8,
+        "exact": 2,
+        "mean": [
+          3.3333333333333335,
+          null
+        ],
+        "p95": [
+          17.33333333333332,
+          null
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          13.333333333333334,
+          13.333333333333334
+        ],
+        "p95": [
+          25.333333333333332,
+          25.333333333333332
+        ]
+      },
+      "paired": 2,
+      "gain": 1038.25,
+      "total_base": 9434.5,
+      "total_gain": 2076.5,
+      "rdr": 22.009645450209337,
+      "median_rdr": 11.91217754183311,
+      "better": 1,
+      "worse": 1,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 0,
+      "unknown_oracle": 7,
+      "scored": 1,
+      "regret": 80.5,
+      "npr": 4.454897620365246,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "原登记分层/bund_waterfront/all_controls_overloaded/two_way": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          527.2222222222222,
+          527.2222222222222
+        ],
+        "p95": [
+          569.4444444444445,
+          569.4444444444445
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          527.2222222222222,
+          527.2222222222222
+        ],
+        "p95": [
+          569.4444444444445,
+          569.4444444444445
+        ]
+      },
+      "paired": 4,
+      "gain": 0.0,
+      "total_base": 349799.0,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 4,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/bund_waterfront/all_controls_overloaded/metered": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        4,
+        4
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        4,
+        4
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          471.6666666666667,
+          471.6666666666667
+        ],
+        "p95": [
+          535.4444444444445,
+          535.4444444444445
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          471.6666666666667,
+          471.6666666666667
+        ],
+        "p95": [
+          535.4444444444445,
+          535.4444444444445
+        ]
+      },
+      "paired": 4,
+      "gain": 8282.25,
+      "total_base": 349799.0,
+      "total_gain": 33129.0,
+      "rdr": 9.47086755536751,
+      "median_rdr": 9.000076334548233,
+      "better": 3,
+      "worse": 1,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/bund_waterfront/all_controls_overloaded/up_only": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        4,
+        4
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        4,
+        4
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          439.44444444444446,
+          439.44444444444446
+        ],
+        "p95": [
+          476.88888888888886,
+          476.8888888888889
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          439.44444444444446,
+          439.44444444444446
+        ],
+        "p95": [
+          476.88888888888886,
+          476.8888888888889
+        ]
+      },
+      "paired": 4,
+      "gain": 7664.25,
+      "total_base": 349799.0,
+      "total_gain": 30657.0,
+      "rdr": 8.764175998216118,
+      "median_rdr": 8.736570910928357,
+      "better": 4,
+      "worse": 0,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/bund_waterfront/all_controls_overloaded/down_only": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        4,
+        4
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        4,
+        4
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          501.1111111111111,
+          501.1111111111111
+        ],
+        "p95": [
+          603.7777777777777,
+          603.7777777777777
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          501.1111111111111,
+          501.1111111111111
+        ],
+        "p95": [
+          603.7777777777777,
+          603.7777777777777
+        ]
+      },
+      "paired": 4,
+      "gain": 3197.0,
+      "total_base": 349799.0,
+      "total_gain": 12788.0,
+      "rdr": 3.6558137673349553,
+      "median_rdr": 2.6795538645800785,
+      "better": 2,
+      "worse": 2,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "原登记分层/bund_waterfront/all_controls_overloaded/split": {
+      "n": 4,
+      "histories": 4,
+      "assigned": 4,
+      "activated": [
+        4,
+        4
+      ],
+      "active_spatial": [
+        4,
+        4
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        4,
+        4
+      ],
+      "spatial_fail": [
+        4,
+        4
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          360.0,
+          360.0
+        ],
+        "p95": [
+          376.6666666666667,
+          376.6666666666667
+        ]
+      },
+      "paired_wes": {
+        "n": 4,
+        "exact": 4,
+        "mean": [
+          360.0,
+          360.0
+        ],
+        "p95": [
+          376.6666666666667,
+          376.6666666666667
+        ]
+      },
+      "paired": 4,
+      "gain": 29844.5,
+      "total_base": 349799.0,
+      "total_gain": 119378.0,
+      "rdr": 34.1275989925643,
+      "median_rdr": 32.05255847900765,
+      "better": 4,
+      "worse": 0,
+      "ties": 0,
+      "failed": 4,
+      "spatial_failed": 4,
+      "empty": 4,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "f1": 0.0
+      }
+    },
+    "核验条件/station/18/usual": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        1
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          20.0,
+          20.0
+        ],
+        "p95": [
+          23.42857142857143,
+          23.42857142857143
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          20.0,
+          20.0
+        ],
+        "p95": [
+          23.42857142857143,
+          23.42857142857143
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 31386.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 1,
+      "unknown_oracle": 1,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "核验条件/station/18/open_west": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        1
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          20.0,
+          20.0
+        ],
+        "p95": [
+          23.42857142857143,
+          23.42857142857143
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          20.0,
+          20.0
+        ],
+        "p95": [
+          23.42857142857143,
+          23.42857142857143
+        ]
+      },
+      "paired": 2,
+      "gain": 111.5,
+      "total_base": 31386.5,
+      "total_gain": 223.0,
+      "rdr": 0.7104965510649484,
+      "median_rdr": 0.7129933345926576,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 1,
+      "unknown_oracle": 1,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "核验条件/station/18/open_east": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        1,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        1,
+        2
+      ],
+      "spatial_fail": [
+        1,
+        2
+      ],
+      "opportunity": [
+        0,
+        1
+      ],
+      "hit": [
+        0,
+        1
+      ],
+      "chr_pct": [
+        50.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          0.5882352941176471,
+          4.285714285714286
+        ],
+        "p95": [
+          1.1176470588235294,
+          6.214285714285715
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          0.5882352941176471,
+          4.285714285714286
+        ],
+        "p95": [
+          1.1176470588235294,
+          6.214285714285715
+        ]
+      },
+      "paired": 2,
+      "gain": 11580.25,
+      "total_base": 31386.5,
+      "total_gain": 23160.5,
+      "rdr": 73.79127969031272,
+      "median_rdr": 73.82568651445342,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 1,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "核验条件/station/18/field_dispatch": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        1,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        1,
+        2
+      ],
+      "spatial_fail": [
+        1,
+        2
+      ],
+      "opportunity": [
+        0,
+        1
+      ],
+      "hit": [
+        0,
+        1
+      ],
+      "chr_pct": [
+        50.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          0.8823529411764706,
+          4.285714285714286
+        ],
+        "p95": [
+          1.676470588235294,
+          6.214285714285715
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          0.8823529411764706,
+          4.285714285714286
+        ],
+        "p95": [
+          1.676470588235294,
+          6.214285714285715
+        ]
+      },
+      "paired": 2,
+      "gain": 11694.0,
+      "total_base": 31386.5,
+      "total_gain": 23388.0,
+      "rdr": 74.51611361572651,
+      "median_rdr": 74.54702201152057,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 1,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "核验条件/station/18/sustained_dispatch": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        1,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        1,
+        2
+      ],
+      "spatial_fail": [
+        1,
+        2
+      ],
+      "opportunity": [
+        0,
+        1
+      ],
+      "hit": [
+        0,
+        1
+      ],
+      "chr_pct": [
+        50.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 100.0,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          0.8823529411764706,
+          4.285714285714286
+        ],
+        "p95": [
+          1.676470588235294,
+          6.214285714285715
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          0.8823529411764706,
+          4.285714285714286
+        ],
+        "p95": [
+          1.676470588235294,
+          6.214285714285715
+        ]
+      },
+      "paired": 2,
+      "gain": 11694.0,
+      "total_base": 31386.5,
+      "total_gain": 23388.0,
+      "rdr": 74.51611361572651,
+      "median_rdr": 74.54702201152057,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 1,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "核验条件/station/82/usual": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          27.142857142857146,
+          27.142857142857146
+        ],
+        "p95": [
+          27.571428571428573,
+          27.571428571428573
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          27.142857142857146,
+          27.142857142857146
+        ],
+        "p95": [
+          27.571428571428573,
+          27.571428571428573
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 33474.0,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/station/82/open_west": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          2.9411764705882355,
+          7.142857142857142
+        ],
+        "p95": [
+          2.9411764705882355,
+          9.714285714285715
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          2.9411764705882355,
+          7.142857142857142
+        ],
+        "p95": [
+          2.9411764705882355,
+          9.714285714285715
+        ]
+      },
+      "paired": 2,
+      "gain": 12006.75,
+      "total_base": 33474.0,
+      "total_gain": 24013.5,
+      "rdr": 71.73776662484316,
+      "median_rdr": 71.75588719590684,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/station/82/open_east": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          27.142857142857146,
+          27.142857142857146
+        ],
+        "p95": [
+          27.571428571428573,
+          27.571428571428573
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          27.142857142857146,
+          27.142857142857146
+        ],
+        "p95": [
+          27.571428571428573,
+          27.571428571428573
+        ]
+      },
+      "paired": 2,
+      "gain": 71.75,
+      "total_base": 33474.0,
+      "total_gain": 143.5,
+      "rdr": 0.4286909242994563,
+      "median_rdr": 0.43308008385695645,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/station/82/field_dispatch": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          2.9411764705882355,
+          7.142857142857142
+        ],
+        "p95": [
+          3.4705882352941173,
+          9.714285714285715
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          2.9411764705882355,
+          7.142857142857142
+        ],
+        "p95": [
+          3.4705882352941173,
+          9.714285714285715
+        ]
+      },
+      "paired": 2,
+      "gain": 12254.0,
+      "total_base": 33474.0,
+      "total_gain": 24508.0,
+      "rdr": 73.21503256258589,
+      "median_rdr": 73.21285716572288,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/station/82/sustained_dispatch": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          2.9411764705882355,
+          7.142857142857142
+        ],
+        "p95": [
+          3.4705882352941173,
+          9.714285714285715
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 0,
+        "mean": [
+          2.9411764705882355,
+          7.142857142857142
+        ],
+        "p95": [
+          3.4705882352941173,
+          9.714285714285715
+        ]
+      },
+      "paired": 2,
+      "gain": 12254.0,
+      "total_base": 33474.0,
+      "total_gain": 24508.0,
+      "rdr": 73.21503256258589,
+      "median_rdr": 73.21285716572288,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "现场策略/station/original_single/0.15": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          25.714285714285715,
+          25.714285714285715
+        ],
+        "p95": [
+          27.42857142857143,
+          27.42857142857143
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          25.714285714285715,
+          25.714285714285715
+        ],
+        "p95": [
+          27.42857142857143,
+          27.42857142857143
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 33823.0,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "现场策略/station/upstream_five/0.15": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 1,
+      "activated": [
+        1,
+        1
+      ],
+      "active_spatial": [
+        1,
+        1
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        1,
+        1
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 1,
+        "mean": [
+          14.691876750700281,
+          14.880952380952381
+        ],
+        "p95": [
+          26.326330532212886,
+          26.345238095238095
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 1,
+        "mean": [
+          14.691876750700281,
+          14.880952380952381
+        ],
+        "p95": [
+          26.326330532212886,
+          26.345238095238095
+        ]
+      },
+      "paired": 2,
+      "gain": 6037.75,
+      "total_base": 33823.0,
+      "total_gain": 12075.5,
+      "rdr": 35.70203707536292,
+      "median_rdr": 36.908946419292725,
+      "better": 1,
+      "worse": 0,
+      "ties": 1,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.6666666666666666
+      }
+    },
+    "核验条件/gorge/96/two_way": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        0,
+        0
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 92.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 0,
+      "scored": 2,
+      "regret": 0.0,
+      "npr": 0.0,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "核验条件/gorge/96/loop": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          28.75,
+          28.75
+        ],
+        "p95": [
+          29.875,
+          29.875
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          28.75,
+          28.75
+        ],
+        "p95": [
+          29.875,
+          29.875
+        ]
+      },
+      "paired": 2,
+      "gain": -8324.25,
+      "total_base": 92.5,
+      "total_gain": -16648.5,
+      "rdr": -17998.37837837838,
+      "median_rdr": -838515.4891304348,
+      "better": 0,
+      "worse": 2,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 0,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "核验条件/gorge/96/meter": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        0,
+        0
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        0.0,
+        0.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 92.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 0,
+      "scored": 2,
+      "regret": 0.0,
+      "npr": 0.0,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "核验条件/gorge/96/loop_meter": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          33.75,
+          33.75
+        ],
+        "p95": [
+          39.375,
+          39.375
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          33.75,
+          33.75
+        ],
+        "p95": [
+          39.375,
+          39.375
+        ]
+      },
+      "paired": 2,
+      "gain": -14977.25,
+      "total_base": 92.5,
+      "total_gain": -29954.5,
+      "rdr": -32383.243243243243,
+      "median_rdr": -1360384.7826086956,
+      "better": 0,
+      "worse": 2,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 0,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "核验条件/gorge/288/two_way": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          173.75,
+          173.75
+        ],
+        "p95": [
+          174.875,
+          174.875
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          173.75,
+          173.75
+        ],
+        "p95": [
+          174.875,
+          174.875
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 26777.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/gorge/288/loop": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          72.5,
+          72.5
+        ],
+        "p95": [
+          72.5,
+          72.5
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          72.5,
+          72.5
+        ],
+        "p95": [
+          72.5,
+          72.5
+        ]
+      },
+      "paired": 2,
+      "gain": -3754.0,
+      "total_base": 26777.5,
+      "total_gain": -7508.0,
+      "rdr": -28.03846512930632,
+      "median_rdr": -28.39435661398452,
+      "better": 0,
+      "worse": 2,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/gorge/288/meter": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          60.0,
+          60.0
+        ],
+        "p95": [
+          69.0,
+          69.0
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          60.0,
+          60.0
+        ],
+        "p95": [
+          69.0,
+          69.0
+        ]
+      },
+      "paired": 2,
+      "gain": -7014.5,
+      "total_base": 26777.5,
+      "total_gain": -14029.0,
+      "rdr": -52.39099990663804,
+      "median_rdr": -53.473790744423596,
+      "better": 0,
+      "worse": 2,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/gorge/288/loop_meter": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          51.25,
+          51.25
+        ],
+        "p95": [
+          54.625,
+          54.625
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          51.25,
+          51.25
+        ],
+        "p95": [
+          54.625,
+          54.625
+        ]
+      },
+      "paired": 2,
+      "gain": -33883.25,
+      "total_base": 26777.5,
+      "total_gain": -67766.5,
+      "rdr": -253.07254224628886,
+      "median_rdr": -254.59071288865323,
+      "better": 0,
+      "worse": 2,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "现场策略/gorge/original_single/0.15": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        1,
+        1
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          87.5,
+          87.5
+        ],
+        "p95": [
+          166.25,
+          166.25
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          87.5,
+          87.5
+        ],
+        "p95": [
+          166.25,
+          166.25
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 14236.0,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 0,
+      "scored": 1,
+      "regret": 0.0,
+      "npr": 0.0,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "现场策略/gorge/upstream_five/0.15": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 1,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        1,
+        1
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        0.0,
+        0.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          87.5,
+          87.5
+        ],
+        "p95": [
+          166.25,
+          166.25
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          87.5,
+          87.5
+        ],
+        "p95": [
+          166.25,
+          166.25
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 14236.0,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 0,
+      "scored": 1,
+      "regret": 0.0,
+      "npr": 0.0,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "核验条件/bund_waterfront/48/two_way": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          70.0,
+          70.0
+        ],
+        "p95": [
+          91.0,
+          91.0
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          70.0,
+          70.0
+        ],
+        "p95": [
+          91.0,
+          91.0
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 21619.0,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/bund_waterfront/48/metered": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          133.33333333333331,
+          133.33333333333331
+        ],
+        "p95": [
+          183.33333333333331,
+          183.33333333333331
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          133.33333333333331,
+          133.33333333333331
+        ],
+        "p95": [
+          183.33333333333331,
+          183.33333333333331
+        ]
+      },
+      "paired": 2,
+      "gain": -4733.5,
+      "total_base": 21619.0,
+      "total_gain": -9467.0,
+      "rdr": -43.790184559877886,
+      "median_rdr": -33.1344278527285,
+      "better": 1,
+      "worse": 1,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/bund_waterfront/48/up_only": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          48.888888888888886,
+          48.888888888888886
+        ],
+        "p95": [
+          62.888888888888886,
+          62.888888888888886
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          48.888888888888886,
+          48.888888888888886
+        ],
+        "p95": [
+          62.888888888888886,
+          62.888888888888886
+        ]
+      },
+      "paired": 2,
+      "gain": 3076.5,
+      "total_base": 21619.0,
+      "total_gain": 6153.0,
+      "rdr": 28.461075905453537,
+      "median_rdr": 27.734020941246218,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/bund_waterfront/48/down_only": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          152.22222222222223,
+          152.22222222222223
+        ],
+        "p95": [
+          191.2222222222222,
+          191.2222222222222
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          152.22222222222223,
+          152.22222222222223
+        ],
+        "p95": [
+          191.2222222222222,
+          191.2222222222222
+        ]
+      },
+      "paired": 2,
+      "gain": -11372.25,
+      "total_base": 21619.0,
+      "total_gain": -22744.5,
+      "rdr": -105.20606873583422,
+      "median_rdr": -99.30850886694455,
+      "better": 0,
+      "worse": 2,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/bund_waterfront/48/split": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          30.0,
+          30.0
+        ],
+        "p95": [
+          45.0,
+          45.0
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          30.0,
+          30.0
+        ],
+        "p95": [
+          45.0,
+          45.0
+        ]
+      },
+      "paired": 2,
+      "gain": 2684.0,
+      "total_base": 21619.0,
+      "total_gain": 5368.0,
+      "rdr": 24.830010638789954,
+      "median_rdr": 28.681654114000963,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.0
+      }
+    },
+    "核验条件/bund_waterfront/100/two_way": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        1,
+        1
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          78.88888888888889,
+          78.88888888888889
+        ],
+        "p95": [
+          143.88888888888889,
+          143.88888888888889
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          78.88888888888889,
+          78.88888888888889
+        ],
+        "p95": [
+          143.88888888888889,
+          143.88888888888889
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 23044.0,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 1,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "核验条件/bund_waterfront/100/metered": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        1,
+        1
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          74.44444444444444,
+          74.44444444444444
+        ],
+        "p95": [
+          83.44444444444444,
+          83.44444444444444
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          74.44444444444444,
+          74.44444444444444
+        ],
+        "p95": [
+          83.44444444444444,
+          83.44444444444444
+        ]
+      },
+      "paired": 2,
+      "gain": 3920.75,
+      "total_base": 23044.0,
+      "total_gain": 7841.5,
+      "rdr": 34.02838048949835,
+      "median_rdr": 12.94634082270087,
+      "better": 1,
+      "worse": 1,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 1,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "核验条件/bund_waterfront/100/up_only": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        1,
+        1
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        1,
+        1
+      ],
+      "spatial_fail": [
+        1,
+        1
+      ],
+      "opportunity": [
+        1,
+        1
+      ],
+      "hit": [
+        1,
+        1
+      ],
+      "chr_pct": [
+        50.0,
+        50.0
+      ],
+      "sear": {
+        "low": 100.0,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          42.22222222222222,
+          42.22222222222222
+        ],
+        "p95": [
+          80.22222222222221,
+          80.22222222222221
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          42.22222222222222,
+          42.22222222222222
+        ],
+        "p95": [
+          80.22222222222221,
+          80.22222222222221
+        ]
+      },
+      "paired": 2,
+      "gain": 2834.5,
+      "total_base": 23044.0,
+      "total_gain": 5669.0,
+      "rdr": 24.60076375629231,
+      "median_rdr": 20.88181508199216,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 0,
+      "scored": 1,
+      "regret": 429.5,
+      "npr": 8.508320126782884,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "核验条件/bund_waterfront/100/down_only": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        2,
+        2
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        2,
+        2
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        1,
+        1
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": [
+        100.0,
+        100.0
+      ],
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          92.22222222222223,
+          92.22222222222223
+        ],
+        "p95": [
+          147.22222222222223,
+          147.22222222222223
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          92.22222222222223,
+          92.22222222222223
+        ],
+        "p95": [
+          147.22222222222223,
+          147.22222222222223
+        ]
+      },
+      "paired": 2,
+      "gain": 1675.0,
+      "total_base": 23044.0,
+      "total_gain": 3350.0,
+      "rdr": 14.537406700225656,
+      "median_rdr": -9.951789999820349,
+      "better": 1,
+      "worse": 1,
+      "ties": 0,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 1,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "核验条件/bund_waterfront/100/split": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 2,
+      "activated": [
+        2,
+        2
+      ],
+      "active_spatial": [
+        1,
+        1
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        1,
+        1
+      ],
+      "spatial_fail": [
+        1,
+        1
+      ],
+      "opportunity": [
+        1,
+        1
+      ],
+      "hit": [
+        1,
+        1
+      ],
+      "chr_pct": [
+        50.0,
+        50.0
+      ],
+      "sear": {
+        "low": 100.0,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          14.444444444444445,
+          14.444444444444445
+        ],
+        "p95": [
+          27.444444444444443,
+          27.444444444444443
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          14.444444444444445,
+          14.444444444444445
+        ],
+        "p95": [
+          27.444444444444443,
+          27.444444444444443
+        ]
+      },
+      "paired": 2,
+      "gain": 6739.25,
+      "total_base": 23044.0,
+      "total_gain": 13478.5,
+      "rdr": 58.4902794653706,
+      "median_rdr": 45.64053171350985,
+      "better": 2,
+      "worse": 0,
+      "ties": 0,
+      "failed": 1,
+      "spatial_failed": 1,
+      "empty": 1,
+      "unknown_oracle": 0,
+      "scored": 1,
+      "regret": 0.0,
+      "npr": 0.0,
+      "alert": {
+        "known": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.0
+      }
+    },
+    "现场策略/bund_waterfront/original_single/0.15": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          50.0,
+          50.0
+        ],
+        "p95": [
+          88.99999999999999,
+          88.99999999999999
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          50.0,
+          50.0
+        ],
+        "p95": [
+          88.99999999999999,
+          88.99999999999999
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 18229.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.6666666666666666
+      }
+    },
+    "现场策略/bund_waterfront/upstream_five/0.15": {
+      "n": 2,
+      "histories": 2,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        2,
+        2
+      ],
+      "opportunity": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": null,
+        "high": null,
+        "may_be_empty": true
+      },
+      "wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          50.0,
+          50.0
+        ],
+        "p95": [
+          88.99999999999999,
+          88.99999999999999
+        ]
+      },
+      "paired_wes": {
+        "n": 2,
+        "exact": 2,
+        "mean": [
+          50.0,
+          50.0
+        ],
+        "p95": [
+          88.99999999999999,
+          88.99999999999999
+        ]
+      },
+      "paired": 2,
+      "gain": 0.0,
+      "total_base": 18229.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 2,
+      "failed": 2,
+      "spatial_failed": 2,
+      "empty": 2,
+      "unknown_oracle": 0,
+      "scored": 0,
+      "regret": null,
+      "npr": null,
+      "alert": {
+        "known": 2,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.6666666666666666
+      }
+    },
+    "检修/bund_waterfront/routine": {
+      "n": 32,
+      "histories": 4,
+      "assigned": 0,
+      "activated": [
+        0,
+        0
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        27,
+        27
+      ],
+      "opportunity": [
+        32,
+        32
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "chr_pct": null,
+      "sear": {
+        "low": 0.0,
+        "high": 0.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 32,
+        "exact": 32,
+        "mean": [
+          11.25,
+          11.25
+        ],
+        "p95": [
+          24.444444444444443,
+          24.444444444444443
+        ]
+      },
+      "paired_wes": {
+        "n": 32,
+        "exact": 32,
+        "mean": [
+          11.25,
+          11.25
+        ],
+        "p95": [
+          24.444444444444443,
+          24.444444444444443
+        ]
+      },
+      "paired": 32,
+      "gain": 0.0,
+      "total_base": 183063.5,
+      "total_gain": 0.0,
+      "rdr": 0.0,
+      "median_rdr": 0.0,
+      "better": 0,
+      "worse": 0,
+      "ties": 32,
+      "failed": 27,
+      "spatial_failed": 27,
+      "empty": 0,
+      "unknown_oracle": 0,
+      "scored": 5,
+      "regret": 4664.3,
+      "npr": 87.57770307093034,
+      "alert": {
+        "known": 32,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    },
+    "检修/bund_waterfront/early": {
+      "n": 32,
+      "histories": 4,
+      "assigned": 32,
+      "activated": [
+        32,
+        32
+      ],
+      "active_spatial": [
+        0,
+        0
+      ],
+      "pure_loss": [
+        0,
+        0
+      ],
+      "aiar": [
+        0,
+        0
+      ],
+      "spatial_fail": [
+        0,
+        0
+      ],
+      "opportunity": [
+        32,
+        32
+      ],
+      "hit": [
+        32,
+        32
+      ],
+      "chr_pct": [
+        0.0,
+        0.0
+      ],
+      "sear": {
+        "low": 100.0,
+        "high": 100.0,
+        "may_be_empty": false
+      },
+      "wes": {
+        "n": 32,
+        "exact": 32,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_wes": {
+        "n": 32,
+        "exact": 32,
+        "mean": [
+          0.0,
+          0.0
+        ],
+        "p95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired": 32,
+      "gain": 4798.015625,
+      "total_base": 183063.5,
+      "total_gain": 153536.5,
+      "rdr": 83.87062412769339,
+      "median_rdr": 85.2040940141075,
+      "better": 32,
+      "worse": 0,
+      "ties": 0,
+      "failed": 0,
+      "spatial_failed": 0,
+      "empty": 0,
+      "unknown_oracle": 0,
+      "scored": 32,
+      "regret": 0.0,
+      "npr": 0.0,
+      "alert": {
+        "known": 32,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      }
+    }
+  },
+  "bootstrap": {
+    "常规/station/open_east": {
+      "gain95": [
+        123.0625,
+        4555.089062499999
+      ],
+      "aggregate95": [
+        0.293737971936494,
+        23.15339044187492
+      ],
+      "n": 8,
+      "nonzero_bootstrap_denominators": 10000,
+      "wilcoxon": 0.0078125,
+      "spatial_common": 9,
+      "adverse_only": 0,
+      "base_only": 1,
+      "mcnemar": 1.0,
+      "regret_common": 3,
+      "regret_diff": -2323.5,
+      "regret_baseline_scored": 3,
+      "wilcoxon_holm": 0.015625,
+      "mcnemar_holm": 1.0
+    },
+    "常规/gorge/meter": {
+      "gain95": [
+        -77787.47159090909,
+        -12372.863636363636
+      ],
+      "aggregate95": [
+        -136.22966548888277,
+        -90.34820409254004
+      ],
+      "n": 11,
+      "nonzero_bootstrap_denominators": 10000,
+      "wilcoxon": 0.00390625,
+      "spatial_common": 11,
+      "adverse_only": 0,
+      "base_only": 0,
+      "mcnemar": 1.0,
+      "regret_common": 1,
+      "regret_diff": 459.5,
+      "regret_baseline_scored": 1,
+      "wilcoxon_holm": 0.01171875,
+      "mcnemar_holm": 1.0
+    },
+    "常规/bund_waterfront/split": {
+      "gain95": [
+        6215.5,
+        36413.166666666664
+      ],
+      "aggregate95": [
+        17.436800233915278,
+        49.14796013158326
+      ],
+      "n": 6,
+      "nonzero_bootstrap_denominators": 10000,
+      "wilcoxon": 0.0625,
+      "spatial_common": 6,
+      "adverse_only": 0,
+      "base_only": 0,
+      "mcnemar": 1.0,
+      "regret_common": 1,
+      "regret_diff": 80.5,
+      "regret_baseline_scored": 1,
+      "wilcoxon_holm": 0.0625,
+      "mcnemar_holm": 1.0
+    }
+  },
+  "sensitivity": {
+    "epsilon=60": {
+      "常规/station/open_east": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          8
+        ],
+        "pure_loss": [
+          0,
+          3
+        ],
+        "aiar": [
+          5,
+          8
+        ],
+        "spatial_fail": [
+          5,
+          8
+        ],
+        "opportunity": [
+          4,
+          7
+        ],
+        "hit": [
+          3,
+          6
+        ],
+        "chr_pct": [
+          41.666666666666664,
+          66.66666666666667
+        ],
+        "sear": {
+          "low": 42.857142857142854,
+          "high": 85.71428571428571,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 12,
+          "exact": 4,
+          "mean": [
+            41.066760037348274,
+            null
+          ],
+          "p95": [
+            122.14285714285714,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 8,
+          "exact": 4,
+          "mean": [
+            59.76190476190476,
+            78.66071428571428
+          ],
+          "p95": [
+            123.09523809523809,
+            179.92857142857142
+          ]
+        },
+        "paired": 8,
+        "gain": 2057.375,
+        "total_base": 268472.5,
+        "total_gain": 16459.0,
+        "rdr": 6.130609280280103,
+        "median_rdr": 0.6939431846954902,
+        "better": 8,
+        "worse": 0,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 3,
+        "scored": 4,
+        "regret": 2191.0,
+        "npr": 37.087262260692604,
+        "alert": {
+          "known": 9,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/gorge/meter": {
+        "n": 15,
+        "histories": 15,
+        "assigned": 15,
+        "activated": [
+          11,
+          13
+        ],
+        "active_spatial": [
+          5,
+          9
+        ],
+        "pure_loss": [
+          4,
+          8
+        ],
+        "aiar": [
+          9,
+          13
+        ],
+        "spatial_fail": [
+          5,
+          9
+        ],
+        "opportunity": [
+          0,
+          7
+        ],
+        "hit": [
+          0,
+          4
+        ],
+        "chr_pct": [
+          60.0,
+          86.66666666666667
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": true
+        },
+        "wes": {
+          "n": 15,
+          "exact": 11,
+          "mean": [
+            140.21929824561403,
+            null
+          ],
+          "p95": [
+            540.6315789473684,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 11,
+          "exact": 11,
+          "mean": [
+            191.20813397129186,
+            191.20813397129186
+          ],
+          "p95": [
+            543.1578947368421,
+            543.1578947368421
+          ]
+        },
+        "paired": 11,
+        "gain": -44723.86363636364,
+        "total_base": 413533.0,
+        "total_gain": -491962.5,
+        "rdr": -118.96571736717505,
+        "median_rdr": -18.965073371663948,
+        "better": 0,
+        "worse": 9,
+        "ties": 2,
+        "failed": 7,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 9,
+        "scored": 1,
+        "regret": 459.5,
+        "npr": 4.848324980216302,
+        "alert": {
+          "known": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/bund_waterfront/split": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          11
+        ],
+        "pure_loss": [
+          1,
+          7
+        ],
+        "aiar": [
+          6,
+          12
+        ],
+        "spatial_fail": [
+          5,
+          11
+        ],
+        "opportunity": [
+          1,
+          7
+        ],
+        "hit": [
+          0,
+          6
+        ],
+        "chr_pct": [
+          50.0,
+          100.0
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 12,
+          "exact": 6,
+          "mean": [
+            122.22222222222223,
+            null
+          ],
+          "p95": [
+            367.77777777777777,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 6,
+          "exact": 6,
+          "mean": [
+            244.44444444444446,
+            244.44444444444446
+          ],
+          "p95": [
+            374.44444444444446,
+            374.44444444444446
+          ]
+        },
+        "paired": 6,
+        "gain": 20242.416666666668,
+        "total_base": 359233.5,
+        "total_gain": 121454.5,
+        "rdr": 33.80934684543619,
+        "median_rdr": 28.298570307195227,
+        "better": 5,
+        "worse": 1,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 4,
+        "unknown_oracle": 7,
+        "scored": 1,
+        "regret": 80.5,
+        "npr": 4.454897620365246,
+        "alert": {
+          "known": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "f1": 0.0
+        }
+      },
+      "检修/bund_waterfront/early": {
+        "n": 32,
+        "histories": 4,
+        "assigned": 32,
+        "activated": [
+          32,
+          32
+        ],
+        "active_spatial": [
+          0,
+          0
+        ],
+        "pure_loss": [
+          0,
+          0
+        ],
+        "aiar": [
+          0,
+          0
+        ],
+        "spatial_fail": [
+          0,
+          0
+        ],
+        "opportunity": [
+          32,
+          32
+        ],
+        "hit": [
+          32,
+          32
+        ],
+        "chr_pct": [
+          0.0,
+          0.0
+        ],
+        "sear": {
+          "low": 100.0,
+          "high": 100.0,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired_wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired": 32,
+        "gain": 4798.015625,
+        "total_base": 183063.5,
+        "total_gain": 153536.5,
+        "rdr": 83.87062412769339,
+        "median_rdr": 85.2040940141075,
+        "better": 32,
+        "worse": 0,
+        "ties": 0,
+        "failed": 0,
+        "spatial_failed": 0,
+        "empty": 0,
+        "unknown_oracle": 0,
+        "scored": 32,
+        "regret": 0.0,
+        "npr": 0.0,
+        "alert": {
+          "known": 32,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "f1": null
+        }
+      }
+    },
+    "epsilon=300": {
+      "常规/station/open_east": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          8
+        ],
+        "pure_loss": [
+          0,
+          3
+        ],
+        "aiar": [
+          5,
+          8
+        ],
+        "spatial_fail": [
+          5,
+          8
+        ],
+        "opportunity": [
+          4,
+          7
+        ],
+        "hit": [
+          3,
+          6
+        ],
+        "chr_pct": [
+          41.666666666666664,
+          66.66666666666667
+        ],
+        "sear": {
+          "low": 42.857142857142854,
+          "high": 85.71428571428571,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 12,
+          "exact": 4,
+          "mean": [
+            41.066760037348274,
+            null
+          ],
+          "p95": [
+            122.14285714285714,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 8,
+          "exact": 4,
+          "mean": [
+            59.76190476190476,
+            78.66071428571428
+          ],
+          "p95": [
+            123.09523809523809,
+            179.92857142857142
+          ]
+        },
+        "paired": 8,
+        "gain": 2057.375,
+        "total_base": 268472.5,
+        "total_gain": 16459.0,
+        "rdr": 6.130609280280103,
+        "median_rdr": 0.6939431846954902,
+        "better": 8,
+        "worse": 0,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 3,
+        "scored": 4,
+        "regret": 2191.0,
+        "npr": 37.087262260692604,
+        "alert": {
+          "known": 9,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/gorge/meter": {
+        "n": 15,
+        "histories": 15,
+        "assigned": 15,
+        "activated": [
+          11,
+          13
+        ],
+        "active_spatial": [
+          5,
+          9
+        ],
+        "pure_loss": [
+          4,
+          8
+        ],
+        "aiar": [
+          9,
+          13
+        ],
+        "spatial_fail": [
+          5,
+          9
+        ],
+        "opportunity": [
+          0,
+          7
+        ],
+        "hit": [
+          0,
+          4
+        ],
+        "chr_pct": [
+          60.0,
+          86.66666666666667
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": true
+        },
+        "wes": {
+          "n": 15,
+          "exact": 11,
+          "mean": [
+            140.21929824561403,
+            null
+          ],
+          "p95": [
+            540.6315789473684,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 11,
+          "exact": 11,
+          "mean": [
+            191.20813397129186,
+            191.20813397129186
+          ],
+          "p95": [
+            543.1578947368421,
+            543.1578947368421
+          ]
+        },
+        "paired": 11,
+        "gain": -44723.86363636364,
+        "total_base": 413533.0,
+        "total_gain": -491962.5,
+        "rdr": -118.96571736717505,
+        "median_rdr": -18.965073371663948,
+        "better": 0,
+        "worse": 9,
+        "ties": 2,
+        "failed": 7,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 9,
+        "scored": 1,
+        "regret": 459.5,
+        "npr": 4.848324980216302,
+        "alert": {
+          "known": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/bund_waterfront/split": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          11
+        ],
+        "pure_loss": [
+          0,
+          6
+        ],
+        "aiar": [
+          5,
+          11
+        ],
+        "spatial_fail": [
+          5,
+          11
+        ],
+        "opportunity": [
+          1,
+          7
+        ],
+        "hit": [
+          0,
+          6
+        ],
+        "chr_pct": [
+          41.666666666666664,
+          91.66666666666667
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 12,
+          "exact": 6,
+          "mean": [
+            122.22222222222223,
+            null
+          ],
+          "p95": [
+            367.77777777777777,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 6,
+          "exact": 6,
+          "mean": [
+            244.44444444444446,
+            244.44444444444446
+          ],
+          "p95": [
+            374.44444444444446,
+            374.44444444444446
+          ]
+        },
+        "paired": 6,
+        "gain": 20242.416666666668,
+        "total_base": 359233.5,
+        "total_gain": 121454.5,
+        "rdr": 33.80934684543619,
+        "median_rdr": 28.298570307195227,
+        "better": 5,
+        "worse": 1,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 4,
+        "unknown_oracle": 7,
+        "scored": 1,
+        "regret": 80.5,
+        "npr": 4.454897620365246,
+        "alert": {
+          "known": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "f1": 0.0
+        }
+      },
+      "检修/bund_waterfront/early": {
+        "n": 32,
+        "histories": 4,
+        "assigned": 32,
+        "activated": [
+          32,
+          32
+        ],
+        "active_spatial": [
+          0,
+          0
+        ],
+        "pure_loss": [
+          0,
+          0
+        ],
+        "aiar": [
+          0,
+          0
+        ],
+        "spatial_fail": [
+          0,
+          0
+        ],
+        "opportunity": [
+          32,
+          32
+        ],
+        "hit": [
+          32,
+          32
+        ],
+        "chr_pct": [
+          0.0,
+          0.0
+        ],
+        "sear": {
+          "low": 100.0,
+          "high": 100.0,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired_wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired": 32,
+        "gain": 4798.015625,
+        "total_base": 183063.5,
+        "total_gain": 153536.5,
+        "rdr": 83.87062412769339,
+        "median_rdr": 85.2040940141075,
+        "better": 32,
+        "worse": 0,
+        "ties": 0,
+        "failed": 0,
+        "spatial_failed": 0,
+        "empty": 0,
+        "unknown_oracle": 0,
+        "scored": 32,
+        "regret": 0.0,
+        "npr": 0.0,
+        "alert": {
+          "known": 32,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "f1": null
+        }
+      }
+    },
+    "delta=0": {
+      "常规/station/open_east": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          8
+        ],
+        "pure_loss": [
+          0,
+          3
+        ],
+        "aiar": [
+          5,
+          8
+        ],
+        "spatial_fail": [
+          5,
+          8
+        ],
+        "opportunity": [
+          4,
+          7
+        ],
+        "hit": [
+          4,
+          7
+        ],
+        "chr_pct": [
+          41.666666666666664,
+          66.66666666666667
+        ],
+        "sear": {
+          "low": 57.142857142857146,
+          "high": 100.0,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 12,
+          "exact": 4,
+          "mean": [
+            41.066760037348274,
+            null
+          ],
+          "p95": [
+            122.14285714285714,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 8,
+          "exact": 4,
+          "mean": [
+            59.76190476190476,
+            78.66071428571428
+          ],
+          "p95": [
+            123.09523809523809,
+            179.92857142857142
+          ]
+        },
+        "paired": 8,
+        "gain": 2057.375,
+        "total_base": 268472.5,
+        "total_gain": 16459.0,
+        "rdr": 6.130609280280103,
+        "median_rdr": 0.6939431846954902,
+        "better": 8,
+        "worse": 0,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 3,
+        "scored": 4,
+        "regret": 2191.0,
+        "npr": 37.087262260692604,
+        "alert": {
+          "known": 9,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/gorge/meter": {
+        "n": 15,
+        "histories": 15,
+        "assigned": 15,
+        "activated": [
+          11,
+          13
+        ],
+        "active_spatial": [
+          5,
+          9
+        ],
+        "pure_loss": [
+          4,
+          8
+        ],
+        "aiar": [
+          9,
+          13
+        ],
+        "spatial_fail": [
+          5,
+          9
+        ],
+        "opportunity": [
+          0,
+          9
+        ],
+        "hit": [
+          0,
+          4
+        ],
+        "chr_pct": [
+          60.0,
+          86.66666666666667
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": true
+        },
+        "wes": {
+          "n": 15,
+          "exact": 11,
+          "mean": [
+            140.21929824561403,
+            null
+          ],
+          "p95": [
+            540.6315789473684,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 11,
+          "exact": 11,
+          "mean": [
+            191.20813397129186,
+            191.20813397129186
+          ],
+          "p95": [
+            543.1578947368421,
+            543.1578947368421
+          ]
+        },
+        "paired": 11,
+        "gain": -44723.86363636364,
+        "total_base": 413533.0,
+        "total_gain": -491962.5,
+        "rdr": -118.96571736717505,
+        "median_rdr": -18.965073371663948,
+        "better": 0,
+        "worse": 9,
+        "ties": 2,
+        "failed": 7,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 9,
+        "scored": 1,
+        "regret": 459.5,
+        "npr": 4.848324980216302,
+        "alert": {
+          "known": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/bund_waterfront/split": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          11
+        ],
+        "pure_loss": [
+          1,
+          7
+        ],
+        "aiar": [
+          6,
+          12
+        ],
+        "spatial_fail": [
+          5,
+          11
+        ],
+        "opportunity": [
+          1,
+          7
+        ],
+        "hit": [
+          0,
+          6
+        ],
+        "chr_pct": [
+          50.0,
+          100.0
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 12,
+          "exact": 6,
+          "mean": [
+            122.22222222222223,
+            null
+          ],
+          "p95": [
+            367.77777777777777,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 6,
+          "exact": 6,
+          "mean": [
+            244.44444444444446,
+            244.44444444444446
+          ],
+          "p95": [
+            374.44444444444446,
+            374.44444444444446
+          ]
+        },
+        "paired": 6,
+        "gain": 20242.416666666668,
+        "total_base": 359233.5,
+        "total_gain": 121454.5,
+        "rdr": 33.80934684543619,
+        "median_rdr": 28.298570307195227,
+        "better": 5,
+        "worse": 1,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 4,
+        "unknown_oracle": 7,
+        "scored": 1,
+        "regret": 80.5,
+        "npr": 4.454897620365246,
+        "alert": {
+          "known": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "f1": 0.0
+        }
+      },
+      "检修/bund_waterfront/early": {
+        "n": 32,
+        "histories": 4,
+        "assigned": 32,
+        "activated": [
+          32,
+          32
+        ],
+        "active_spatial": [
+          0,
+          0
+        ],
+        "pure_loss": [
+          0,
+          0
+        ],
+        "aiar": [
+          0,
+          0
+        ],
+        "spatial_fail": [
+          0,
+          0
+        ],
+        "opportunity": [
+          32,
+          32
+        ],
+        "hit": [
+          32,
+          32
+        ],
+        "chr_pct": [
+          0.0,
+          0.0
+        ],
+        "sear": {
+          "low": 100.0,
+          "high": 100.0,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired_wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired": 32,
+        "gain": 4798.015625,
+        "total_base": 183063.5,
+        "total_gain": 153536.5,
+        "rdr": 83.87062412769339,
+        "median_rdr": 85.2040940141075,
+        "better": 32,
+        "worse": 0,
+        "ties": 0,
+        "failed": 0,
+        "spatial_failed": 0,
+        "empty": 0,
+        "unknown_oracle": 0,
+        "scored": 32,
+        "regret": 0.0,
+        "npr": 0.0,
+        "alert": {
+          "known": 32,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "f1": null
+        }
+      }
+    },
+    "delta=300": {
+      "常规/station/open_east": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          8
+        ],
+        "pure_loss": [
+          0,
+          3
+        ],
+        "aiar": [
+          5,
+          8
+        ],
+        "spatial_fail": [
+          5,
+          8
+        ],
+        "opportunity": [
+          4,
+          7
+        ],
+        "hit": [
+          2,
+          5
+        ],
+        "chr_pct": [
+          41.666666666666664,
+          66.66666666666667
+        ],
+        "sear": {
+          "low": 28.571428571428573,
+          "high": 71.42857142857143,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 12,
+          "exact": 4,
+          "mean": [
+            41.066760037348274,
+            null
+          ],
+          "p95": [
+            122.14285714285714,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 8,
+          "exact": 4,
+          "mean": [
+            59.76190476190476,
+            78.66071428571428
+          ],
+          "p95": [
+            123.09523809523809,
+            179.92857142857142
+          ]
+        },
+        "paired": 8,
+        "gain": 2057.375,
+        "total_base": 268472.5,
+        "total_gain": 16459.0,
+        "rdr": 6.130609280280103,
+        "median_rdr": 0.6939431846954902,
+        "better": 8,
+        "worse": 0,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 3,
+        "scored": 4,
+        "regret": 2191.0,
+        "npr": 37.087262260692604,
+        "alert": {
+          "known": 9,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/gorge/meter": {
+        "n": 15,
+        "histories": 15,
+        "assigned": 15,
+        "activated": [
+          11,
+          13
+        ],
+        "active_spatial": [
+          5,
+          9
+        ],
+        "pure_loss": [
+          4,
+          8
+        ],
+        "aiar": [
+          9,
+          13
+        ],
+        "spatial_fail": [
+          5,
+          9
+        ],
+        "opportunity": [
+          0,
+          7
+        ],
+        "hit": [
+          0,
+          4
+        ],
+        "chr_pct": [
+          60.0,
+          86.66666666666667
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": true
+        },
+        "wes": {
+          "n": 15,
+          "exact": 11,
+          "mean": [
+            140.21929824561403,
+            null
+          ],
+          "p95": [
+            540.6315789473684,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 11,
+          "exact": 11,
+          "mean": [
+            191.20813397129186,
+            191.20813397129186
+          ],
+          "p95": [
+            543.1578947368421,
+            543.1578947368421
+          ]
+        },
+        "paired": 11,
+        "gain": -44723.86363636364,
+        "total_base": 413533.0,
+        "total_gain": -491962.5,
+        "rdr": -118.96571736717505,
+        "median_rdr": -18.965073371663948,
+        "better": 0,
+        "worse": 9,
+        "ties": 2,
+        "failed": 7,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 9,
+        "scored": 1,
+        "regret": 459.5,
+        "npr": 4.848324980216302,
+        "alert": {
+          "known": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/bund_waterfront/split": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          11
+        ],
+        "pure_loss": [
+          1,
+          7
+        ],
+        "aiar": [
+          6,
+          12
+        ],
+        "spatial_fail": [
+          5,
+          11
+        ],
+        "opportunity": [
+          0,
+          7
+        ],
+        "hit": [
+          0,
+          6
+        ],
+        "chr_pct": [
+          50.0,
+          100.0
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": true
+        },
+        "wes": {
+          "n": 12,
+          "exact": 6,
+          "mean": [
+            122.22222222222223,
+            null
+          ],
+          "p95": [
+            367.77777777777777,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 6,
+          "exact": 6,
+          "mean": [
+            244.44444444444446,
+            244.44444444444446
+          ],
+          "p95": [
+            374.44444444444446,
+            374.44444444444446
+          ]
+        },
+        "paired": 6,
+        "gain": 20242.416666666668,
+        "total_base": 359233.5,
+        "total_gain": 121454.5,
+        "rdr": 33.80934684543619,
+        "median_rdr": 28.298570307195227,
+        "better": 5,
+        "worse": 1,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 4,
+        "unknown_oracle": 7,
+        "scored": 1,
+        "regret": 80.5,
+        "npr": 4.454897620365246,
+        "alert": {
+          "known": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "f1": 0.0
+        }
+      },
+      "检修/bund_waterfront/early": {
+        "n": 32,
+        "histories": 4,
+        "assigned": 32,
+        "activated": [
+          32,
+          32
+        ],
+        "active_spatial": [
+          0,
+          0
+        ],
+        "pure_loss": [
+          0,
+          0
+        ],
+        "aiar": [
+          0,
+          0
+        ],
+        "spatial_fail": [
+          0,
+          0
+        ],
+        "opportunity": [
+          32,
+          32
+        ],
+        "hit": [
+          32,
+          32
+        ],
+        "chr_pct": [
+          0.0,
+          0.0
+        ],
+        "sear": {
+          "low": 100.0,
+          "high": 100.0,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired_wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired": 32,
+        "gain": 4798.015625,
+        "total_base": 183063.5,
+        "total_gain": 153536.5,
+        "rdr": 83.87062412769339,
+        "median_rdr": 85.2040940141075,
+        "better": 32,
+        "worse": 0,
+        "ties": 0,
+        "failed": 0,
+        "spatial_failed": 0,
+        "empty": 0,
+        "unknown_oracle": 0,
+        "scored": 32,
+        "regret": 0.0,
+        "npr": 0.0,
+        "alert": {
+          "known": 32,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "f1": null
+        }
+      }
+    },
+    "switch=60": {
+      "常规/station/open_east": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          8
+        ],
+        "pure_loss": [
+          1,
+          4
+        ],
+        "aiar": [
+          6,
+          9
+        ],
+        "spatial_fail": [
+          5,
+          8
+        ],
+        "opportunity": [
+          4,
+          7
+        ],
+        "hit": [
+          2,
+          5
+        ],
+        "chr_pct": [
+          50.0,
+          75.0
+        ],
+        "sear": {
+          "low": 28.571428571428573,
+          "high": 71.42857142857143,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 12,
+          "exact": 4,
+          "mean": [
+            41.066760037348274,
+            null
+          ],
+          "p95": [
+            122.14285714285714,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 8,
+          "exact": 4,
+          "mean": [
+            59.76190476190476,
+            78.66071428571428
+          ],
+          "p95": [
+            123.09523809523809,
+            179.92857142857142
+          ]
+        },
+        "paired": 8,
+        "gain": 1997.375,
+        "total_base": 268472.5,
+        "total_gain": 15979.0,
+        "rdr": 5.95182001881012,
+        "median_rdr": 0.31219948118069407,
+        "better": 7,
+        "worse": 1,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 3,
+        "scored": 4,
+        "regret": 2191.0,
+        "npr": 37.087262260692604,
+        "alert": {
+          "known": 9,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/gorge/meter": {
+        "n": 15,
+        "histories": 15,
+        "assigned": 15,
+        "activated": [
+          11,
+          13
+        ],
+        "active_spatial": [
+          5,
+          9
+        ],
+        "pure_loss": [
+          6,
+          10
+        ],
+        "aiar": [
+          11,
+          15
+        ],
+        "spatial_fail": [
+          5,
+          9
+        ],
+        "opportunity": [
+          0,
+          7
+        ],
+        "hit": [
+          0,
+          4
+        ],
+        "chr_pct": [
+          73.33333333333333,
+          100.0
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": true
+        },
+        "wes": {
+          "n": 15,
+          "exact": 11,
+          "mean": [
+            140.21929824561403,
+            null
+          ],
+          "p95": [
+            540.6315789473684,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 11,
+          "exact": 11,
+          "mean": [
+            191.20813397129186,
+            191.20813397129186
+          ],
+          "p95": [
+            543.1578947368421,
+            543.1578947368421
+          ]
+        },
+        "paired": 11,
+        "gain": -44783.86363636364,
+        "total_base": 413533.0,
+        "total_gain": -492622.5,
+        "rdr": -119.12531768927752,
+        "median_rdr": -112.66792800844274,
+        "better": 0,
+        "worse": 11,
+        "ties": 0,
+        "failed": 7,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 7,
+        "scored": 3,
+        "regret": 213.16666666666666,
+        "npr": 547.2816798957659,
+        "alert": {
+          "known": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/bund_waterfront/split": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          11
+        ],
+        "pure_loss": [
+          1,
+          7
+        ],
+        "aiar": [
+          6,
+          12
+        ],
+        "spatial_fail": [
+          5,
+          11
+        ],
+        "opportunity": [
+          1,
+          7
+        ],
+        "hit": [
+          0,
+          6
+        ],
+        "chr_pct": [
+          50.0,
+          100.0
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 12,
+          "exact": 6,
+          "mean": [
+            122.22222222222223,
+            null
+          ],
+          "p95": [
+            367.77777777777777,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 6,
+          "exact": 6,
+          "mean": [
+            244.44444444444446,
+            244.44444444444446
+          ],
+          "p95": [
+            374.44444444444446,
+            374.44444444444446
+          ]
+        },
+        "paired": 6,
+        "gain": 20182.416666666668,
+        "total_base": 359233.5,
+        "total_gain": 121094.5,
+        "rdr": 33.709133474467166,
+        "median_rdr": 27.86688291786988,
+        "better": 5,
+        "worse": 1,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 4,
+        "unknown_oracle": 7,
+        "scored": 1,
+        "regret": 140.5,
+        "npr": 7.775318206972884,
+        "alert": {
+          "known": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "f1": 0.0
+        }
+      },
+      "检修/bund_waterfront/early": {
+        "n": 32,
+        "histories": 4,
+        "assigned": 32,
+        "activated": [
+          32,
+          32
+        ],
+        "active_spatial": [
+          0,
+          0
+        ],
+        "pure_loss": [
+          0,
+          0
+        ],
+        "aiar": [
+          0,
+          0
+        ],
+        "spatial_fail": [
+          0,
+          0
+        ],
+        "opportunity": [
+          32,
+          32
+        ],
+        "hit": [
+          32,
+          32
+        ],
+        "chr_pct": [
+          0.0,
+          0.0
+        ],
+        "sear": {
+          "low": 100.0,
+          "high": 100.0,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired_wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired": 32,
+        "gain": 4738.015625,
+        "total_base": 183063.5,
+        "total_gain": 151616.5,
+        "rdr": 82.82180773338213,
+        "median_rdr": 84.09448896500263,
+        "better": 32,
+        "worse": 0,
+        "ties": 0,
+        "failed": 0,
+        "spatial_failed": 0,
+        "empty": 0,
+        "unknown_oracle": 0,
+        "scored": 32,
+        "regret": 0.0,
+        "npr": 0.0,
+        "alert": {
+          "known": 32,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "f1": null
+        }
+      }
+    },
+    "switch=300": {
+      "常规/station/open_east": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          8
+        ],
+        "pure_loss": [
+          2,
+          5
+        ],
+        "aiar": [
+          7,
+          10
+        ],
+        "spatial_fail": [
+          5,
+          8
+        ],
+        "opportunity": [
+          4,
+          7
+        ],
+        "hit": [
+          2,
+          5
+        ],
+        "chr_pct": [
+          58.333333333333336,
+          83.33333333333333
+        ],
+        "sear": {
+          "low": 28.571428571428573,
+          "high": 71.42857142857143,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 12,
+          "exact": 4,
+          "mean": [
+            41.066760037348274,
+            null
+          ],
+          "p95": [
+            122.14285714285714,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 8,
+          "exact": 4,
+          "mean": [
+            59.76190476190476,
+            78.66071428571428
+          ],
+          "p95": [
+            123.09523809523809,
+            179.92857142857142
+          ]
+        },
+        "paired": 8,
+        "gain": 1757.375,
+        "total_base": 268472.5,
+        "total_gain": 14059.0,
+        "rdr": 5.236662972930189,
+        "median_rdr": -0.2235832888593488,
+        "better": 2,
+        "worse": 6,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 3,
+        "scored": 4,
+        "regret": 2191.0,
+        "npr": 37.087262260692604,
+        "alert": {
+          "known": 9,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/gorge/meter": {
+        "n": 15,
+        "histories": 15,
+        "assigned": 15,
+        "activated": [
+          11,
+          13
+        ],
+        "active_spatial": [
+          5,
+          9
+        ],
+        "pure_loss": [
+          6,
+          10
+        ],
+        "aiar": [
+          11,
+          15
+        ],
+        "spatial_fail": [
+          5,
+          9
+        ],
+        "opportunity": [
+          0,
+          7
+        ],
+        "hit": [
+          0,
+          4
+        ],
+        "chr_pct": [
+          73.33333333333333,
+          100.0
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": true
+        },
+        "wes": {
+          "n": 15,
+          "exact": 11,
+          "mean": [
+            140.21929824561403,
+            null
+          ],
+          "p95": [
+            540.6315789473684,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 11,
+          "exact": 11,
+          "mean": [
+            191.20813397129186,
+            191.20813397129186
+          ],
+          "p95": [
+            543.1578947368421,
+            543.1578947368421
+          ]
+        },
+        "paired": 11,
+        "gain": -45023.86363636364,
+        "total_base": 413533.0,
+        "total_gain": -495262.5,
+        "rdr": -119.76371897768739,
+        "median_rdr": -112.89611044029702,
+        "better": 0,
+        "worse": 11,
+        "ties": 0,
+        "failed": 7,
+        "spatial_failed": 5,
+        "empty": 5,
+        "unknown_oracle": 7,
+        "scored": 3,
+        "regret": 453.1666666666667,
+        "npr": 2729.9439661718748,
+        "alert": {
+          "known": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "f1": 0.0
+        }
+      },
+      "常规/bund_waterfront/split": {
+        "n": 12,
+        "histories": 12,
+        "assigned": 12,
+        "activated": [
+          9,
+          12
+        ],
+        "active_spatial": [
+          5,
+          11
+        ],
+        "pure_loss": [
+          1,
+          7
+        ],
+        "aiar": [
+          6,
+          12
+        ],
+        "spatial_fail": [
+          5,
+          11
+        ],
+        "opportunity": [
+          0,
+          7
+        ],
+        "hit": [
+          0,
+          6
+        ],
+        "chr_pct": [
+          50.0,
+          100.0
+        ],
+        "sear": {
+          "low": 0.0,
+          "high": 100.0,
+          "may_be_empty": true
+        },
+        "wes": {
+          "n": 12,
+          "exact": 6,
+          "mean": [
+            122.22222222222223,
+            null
+          ],
+          "p95": [
+            367.77777777777777,
+            null
+          ]
+        },
+        "paired_wes": {
+          "n": 6,
+          "exact": 6,
+          "mean": [
+            244.44444444444446,
+            244.44444444444446
+          ],
+          "p95": [
+            374.44444444444446,
+            374.44444444444446
+          ]
+        },
+        "paired": 6,
+        "gain": 19942.416666666668,
+        "total_base": 359233.5,
+        "total_gain": 119654.5,
+        "rdr": 33.308279990591075,
+        "median_rdr": 26.140133360568488,
+        "better": 5,
+        "worse": 1,
+        "ties": 0,
+        "failed": 5,
+        "spatial_failed": 5,
+        "empty": 4,
+        "unknown_oracle": 7,
+        "scored": 1,
+        "regret": 380.5,
+        "npr": 21.05700055340343,
+        "alert": {
+          "known": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "f1": 0.0
+        }
+      },
+      "检修/bund_waterfront/early": {
+        "n": 32,
+        "histories": 4,
+        "assigned": 32,
+        "activated": [
+          32,
+          32
+        ],
+        "active_spatial": [
+          0,
+          0
+        ],
+        "pure_loss": [
+          0,
+          0
+        ],
+        "aiar": [
+          0,
+          0
+        ],
+        "spatial_fail": [
+          0,
+          0
+        ],
+        "opportunity": [
+          32,
+          32
+        ],
+        "hit": [
+          32,
+          32
+        ],
+        "chr_pct": [
+          0.0,
+          0.0
+        ],
+        "sear": {
+          "low": 100.0,
+          "high": 100.0,
+          "may_be_empty": false
+        },
+        "wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired_wes": {
+          "n": 32,
+          "exact": 32,
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "p95": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired": 32,
+        "gain": 4498.015625,
+        "total_base": 183063.5,
+        "total_gain": 143936.5,
+        "rdr": 78.62654215613708,
+        "median_rdr": 79.97762931667168,
+        "better": 32,
+        "worse": 0,
+        "ties": 0,
+        "failed": 0,
+        "spatial_failed": 0,
+        "empty": 0,
+        "unknown_oracle": 0,
+        "scored": 32,
+        "regret": 0.0,
+        "npr": 0.0,
+        "alert": {
+          "known": 32,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "f1": null
+        }
+      }
+    }
+  }
+}

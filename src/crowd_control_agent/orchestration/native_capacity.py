@@ -1,92 +1,130 @@
-"""Reserve host-local capacity for TR-C jobs, including concurrent CLI invocations."""
+"""Limit local MassMotion processes across CLI invocations and experiment batches."""
+
 from contextlib import ExitStack, contextmanager
-from contextvars import ContextVar
 from pathlib import Path
 from tempfile import gettempdir
-from time import sleep
+from threading import BoundedSemaphore
+from time import sleep, time_ns
+import csv
 import os
 import subprocess
 
 from crowd_control_agent.provenance import exclusive
 
-THREADS = 6
-REFERENCE_THREADS = 8
-REFERENCE_WORKERS = 2
+
+THREADS = 8
+MAX_WORKERS = 2
+REFERENCE_THREADS = THREADS
+REFERENCE_WORKERS = MAX_WORKERS
 BUSY = "Another benchmark run is using the requested MassMotion capacity"
-_reference_worker = ContextVar("reference_worker", default=None)
+
+
+def capacity_directory():
+    return Path(gettempdir()) / "crowd-control-agent-massmotion-capacity"
+
+
+@contextmanager
+def _slots(count, directory, prefix):
+    with ExitStack() as held:
+        selected = []
+        for index in range(MAX_WORKERS):
+            try:
+                held.enter_context(exclusive(directory / f"{prefix}-{index}"))
+            except RuntimeError:
+                continue
+            selected.append(index)
+            if len(selected) == count:
+                break
+        if len(selected) != count:
+            raise RuntimeError(BUSY)
+        yield selected
+
+
+@contextmanager
+def _await_lock(lock):
+    with ExitStack() as held:
+        while True:
+            try:
+                acquired = held.enter_context(lock())
+                break
+            except RuntimeError:
+                sleep(0.25)
+        yield acquired
 
 
 @contextmanager
 def reserve_workers(workers, threads_per_job, directory=None):
-    if workers != 1 or threads_per_job != THREADS:
-        raise ValueError(f"Use one MassMotion worker with {THREADS} simulation threads")
-    directory = directory or Path(gettempdir())/"crowd-control-agent-massmotion-capacity"
-    with ExitStack() as held:
-        try:
-            held.enter_context(exclusive(directory/"job-0"))
-        except RuntimeError as exc:
-            raise RuntimeError(BUSY) from exc
+    if type(workers) is not int or not 1 <= workers <= MAX_WORKERS or threads_per_job != THREADS:
+        raise ValueError(f"Register one or two local MassMotion workers with {THREADS} threads each")
+    directory = Path(directory) if directory is not None else capacity_directory()
+    with _slots(workers, directory, "job"):
         yield
+
+
+def running_console_ids():
+    if os.name != "nt":
+        return []
+    raw = subprocess.check_output(["tasklist", "/FI", "IMAGENAME eq MassMotionConsole.exe", "/FO", "CSV", "/NH"],
+                                  creationflags=subprocess.CREATE_NO_WINDOW)
+    return [int(row[1]) for row in csv.reader(raw.decode("ascii", errors="replace").splitlines())
+            if len(row) >= 2 and row[0].casefold() == "massmotionconsole.exe" and row[1].isdigit()]
 
 
 @contextmanager
 def single_console():
-    """Serialize native launches, including callers outside the benchmark scheduler."""
-    if _reference_worker.get() is not None:
-        yield
-        return
-    directory = Path(gettempdir())/"crowd-control-agent-massmotion-capacity"/"console"
-    with ExitStack() as held:
+    """Acquire one of the two host console slots."""
+    with _await_lock(lambda: _slots(1, capacity_directory(), "native-console")) as selected:
+        yield selected[0]
+
+
+def launch_console(args, *, before_launch=None, on_exit=None, **options):
+    """Serialize the capacity check and process start, then release the start lock."""
+    with single_console() as slot:
         while True:
-            try:
-                held.enter_context(exclusive(directory))
-                break
-            except RuntimeError:
-                sleep(1)
-        if os.name=="nt":
-            while True:
-                rows=subprocess.check_output(["tasklist","/FI","IMAGENAME eq MassMotionConsole.exe","/FO","CSV","/NH"],
-                    creationflags=subprocess.CREATE_NO_WINDOW)
-                if b'"massmotionconsole.exe"' not in rows.lower():
+            # The old single-console launcher also uses this lock. This lets a
+            # frozen launcher and current CLI jobs share the same Windows host.
+            with _await_lock(lambda: exclusive(capacity_directory() / "console")):
+                live = running_console_ids()
+                if len(live) < MAX_WORKERS:
+                    if before_launch is not None:
+                        before_launch()
+                    process = subprocess.Popen(args, **options)
+                    started = time_ns()
                     break
-                sleep(2)
-        yield
+            sleep(0.25)
+        try:
+            code = process.wait()
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                process.wait()
+        if on_exit is not None:
+            on_exit({"pid": process.pid, "slot": slot, "other_console_pids_at_start": live,
+                     "started_unix_ns": started, "finished_unix_ns": time_ns(), "exit_code": code})
+        return code
 
 
 def native_thread_count():
-    return REFERENCE_THREADS if _reference_worker.get() is not None else THREADS
+    return THREADS
 
 
 @contextmanager
 def reference_scoring_capacity():
-    """Hold the host console lock while the reference jobs run in two private slots."""
-    from threading import BoundedSemaphore
-
+    """Limit one campaign's submissions while the host slots govern native launches."""
     slots = BoundedSemaphore(REFERENCE_WORKERS)
 
     @contextmanager
     def worker():
         with slots:
-            token = _reference_worker.set(slots)
-            try:
-                yield
-            finally:
-                _reference_worker.reset(token)
+            yield
 
-    with single_console():
-        yield worker
+    yield worker
 
 
 @contextmanager
 def queued_worker(threads_per_job):
-    """Wait for one host slot when independent single-history evaluations share the machine."""
-    with ExitStack() as held:
-        while True:
-            try:
-                held.enter_context(reserve_workers(1, threads_per_job))
-                break
-            except RuntimeError as exc:
-                if str(exc) != "Another benchmark run is using the requested MassMotion capacity":
-                    raise
-                sleep(0.5)
+    """Wait for one host reservation when independent histories share the machine."""
+    if threads_per_job != THREADS:
+        raise ValueError(f"A new local MassMotion branch requires {THREADS} registered threads")
+    with _await_lock(lambda: reserve_workers(1, threads_per_job)):
         yield

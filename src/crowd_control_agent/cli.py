@@ -32,6 +32,10 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "native_archive_replay":
+            from .experiments.native_archive_replay import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
         if preset.get("benchmark") == "budget_reference":
             from .evaluation.budget_methods import evaluate
             from .orchestration.budget_methods import Campaign
@@ -52,8 +56,132 @@ def main(argv=None):
             from .simulation.candidate_scene import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
             return
+        if preset.get("benchmark") == "paper_b_urban_native_controls":
+            from .experiments.urban_native_controls import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_gate2_reversal":
+            from .experiments.urban_gate2_reversal import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_route_construction":
+            from .experiments.urban_route_construction import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_prefix_calibration":
+            from .experiments.urban_prefix_calibration import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_admission_panel":
+            from .experiments.urban_admission_panel import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "frozen_native_order_scores":
+            from .experiments.frozen_native_panel import command
+            from .orchestration import native_score_logs
+            archive = (args.out or args.workspace/"artifacts/unified").resolve()/identifier(preset["id"])
+            if args.stage in ("inspect", "score") and any(getattr(args, option) is not None for option in
+                    ("workers", "config", "initializer", "assessment", "policy", "bank_dir")):
+                parser.error("Inspect and score use the enrolled native options")
+            if args.stage == "inspect":
+                result = native_score_logs.attach(archive)
+            elif args.stage == "score":
+                result = native_score_logs.audit_snapshot(archive, args.reference)
+            elif args.stage in ("run", "collect"):
+                with native_score_logs.retaining(archive):
+                    result = command(args, preset)
+            elif args.stage == "verify":
+                result = {**command(args, preset), **native_score_logs.verify(archive, args.reference)}
+            else:
+                result = command(args, preset)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "single_scene_blind_order_review":
+            from .experiments.blind_order_review import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "single_scene_reference_intake":
+            from .experiments.single_scene_reference_intake import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_prefix_noise_calibration":
+            from .experiments.prefix_noise_calibration import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_compatibility_projection":
+            from .experiments.urban_compatibility_projection import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_repeated_panel":
+            from .experiments.urban_repeated_panel import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_frontage_panel":
+            from .experiments.urban_frontage_panel import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_flow_audit":
+            from .experiments.urban_flow_audit import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_inspection_replay":
+            from .experiments.urban_inspection_replay import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_gate2_signoff":
+            from .experiments.urban_gate2_signoff import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_heldout_truth":
+            from .experiments.urban_heldout_truth import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
         if args.stage == "build":
             raise ValueError("Build requires a candidate-scene preset")
+        if preset.get("benchmark") == "paper_b_urban_bank":
+            from .experiments.urban_bank import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_single_scene_bank_preflight":
+            from .experiments.single_scene_bank import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_single_scene_gate4_audit":
+            from .experiments.single_scene_gate4_audit import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_acceptance":
+            from .experiments.urban_acceptance import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_urban_acceptance":
+            from .experiments.urban_acceptance import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "finite_qualification_report":
+            from .evaluation.qualification_report import command
+            print(json.dumps(command(args,preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "gorge_qualification":
+            from .evaluation.qualification_gorge import command
+            print(json.dumps(command(args,preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "bund_qualification":
+            from .evaluation.qualification_bund import command
+            print(json.dumps(command(args,preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "scenario_qualification":
+            from .evaluation.scenario_qualification import command
+            print(json.dumps(command(args,preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "scenario_supplement":
+            from .experiments.scenario_supplement import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "revised_metrics":
+            from .analysis.revised_metrics import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
         if preset.get("benchmark") == "decision_metrics":
             from .analysis.decision_metrics import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))

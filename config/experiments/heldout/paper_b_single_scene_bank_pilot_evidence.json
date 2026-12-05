@@ -1,0 +1,639 @@
+{
+  "schema": 1,
+  "scope": "abstract_no_geometry",
+  "reference_digest": "6a4f269a2f5bb8ed897a3ba40aba6732612d0a7762d7d7fbd48df2815ae5bcc2",
+  "rows": [
+    {
+      "id": "f01",
+      "source_record_digest": "e7888ec59daff526d26b2531f739e709f306599b65be340c55f5303cd10b854b",
+      "quality": {
+        "initialization_complete": true,
+        "accounting_valid": true,
+        "prefix_compatible": true,
+        "paired_inputs": true
+      },
+      "blocks": [
+        {
+          "count": 96,
+          "scores": [
+            [
+              0,
+              10,
+              false
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ]
+          ]
+        }
+      ],
+      "centre": 0,
+      "verification": {},
+      "order_changes": []
+    },
+    {
+      "id": "f02",
+      "source_record_digest": "199a78602495dc62a23d6df35af864173713ff9120a4cc3f2b1f567551edaa33",
+      "quality": {
+        "initialization_complete": true,
+        "accounting_valid": true,
+        "prefix_compatible": true,
+        "paired_inputs": true
+      },
+      "blocks": [
+        {
+          "count": 96,
+          "scores": [
+            [
+              0,
+              10,
+              false
+            ],
+            [
+              0,
+              2,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ]
+          ]
+        }
+      ],
+      "centre": 0,
+      "verification": {},
+      "order_changes": []
+    },
+    {
+      "id": "f03",
+      "source_record_digest": "8ac4daeef71869b4bb6fc4b017b3374ac872bfb5c8ad6a0e821127c4305abd5b",
+      "quality": {
+        "initialization_complete": true,
+        "accounting_valid": true,
+        "prefix_compatible": true,
+        "paired_inputs": true
+      },
+      "blocks": [
+        {
+          "count": 96,
+          "scores": [
+            [
+              0,
+              10,
+              false
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ]
+          ]
+        }
+      ],
+      "centre": 0,
+      "verification": {},
+      "order_changes": []
+    },
+    {
+      "id": "f04",
+      "source_record_digest": "73f323f725e0c3e07fd9faebb7a6872c1a6fcaad984020cde1f23359681b8792",
+      "quality": {
+        "initialization_complete": true,
+        "accounting_valid": true,
+        "prefix_compatible": true,
+        "paired_inputs": true
+      },
+      "blocks": [
+        {
+          "count": 96,
+          "scores": [
+            [
+              0,
+              10,
+              false
+            ],
+            [
+              0,
+              2,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ]
+          ]
+        }
+      ],
+      "centre": 0,
+      "verification": {},
+      "order_changes": []
+    },
+    {
+      "id": "f05",
+      "source_record_digest": "bd45c431f6f7372b09166612e8731bad612ac241ad73adaa74aeab5245d04065",
+      "quality": {
+        "initialization_complete": true,
+        "accounting_valid": true,
+        "prefix_compatible": true,
+        "paired_inputs": true
+      },
+      "blocks": [
+        {
+          "count": 48,
+          "scores": [
+            [
+              0,
+              10,
+              false
+            ],
+            [
+              0,
+              2,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ]
+          ]
+        },
+        {
+          "count": 48,
+          "scores": [
+            [
+              0,
+              10,
+              false
+            ],
+            [
+              1,
+              10,
+              false
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ]
+          ]
+        }
+      ],
+      "centre": 0,
+      "verification": {
+        "a1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      },
+      "order_changes": []
+    },
+    {
+      "id": "f06",
+      "source_record_digest": "515582ed9bf85b93d2591eb46a7a50b1803b3d9b89d59147325e0c9e3e9db6c6",
+      "quality": {
+        "initialization_complete": true,
+        "accounting_valid": true,
+        "prefix_compatible": true,
+        "paired_inputs": true
+      },
+      "blocks": [
+        {
+          "count": 48,
+          "scores": [
+            [
+              0,
+              10,
+              false
+            ],
+            [
+              0,
+              2,
+              true
+            ],
+            [
+              0,
+              4,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ]
+          ]
+        },
+        {
+          "count": 48,
+          "scores": [
+            [
+              0,
+              10,
+              false
+            ],
+            [
+              0,
+              4,
+              true
+            ],
+            [
+              0,
+              2,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ]
+          ]
+        }
+      ],
+      "centre": 0,
+      "verification": {},
+      "order_changes": []
+    },
+    {
+      "id": "f07",
+      "source_record_digest": "0c0ec8a0675cf0c4a22b805b7495fa776855b131c5a6691d9c8a47abff84eda5",
+      "quality": {
+        "initialization_complete": true,
+        "accounting_valid": true,
+        "prefix_compatible": true,
+        "paired_inputs": true
+      },
+      "blocks": [
+        {
+          "count": 96,
+          "scores": [
+            [
+              1,
+              10,
+              false
+            ],
+            [
+              1,
+              10,
+              false
+            ],
+            [
+              1,
+              10,
+              false
+            ],
+            [
+              1,
+              10,
+              false
+            ],
+            [
+              1,
+              10,
+              false
+            ],
+            [
+              1,
+              10,
+              false
+            ]
+          ]
+        }
+      ],
+      "centre": 0,
+      "verification": {},
+      "order_changes": []
+    },
+    {
+      "id": "f08",
+      "source_record_digest": "25f882331487c5d15832f9394e2f9880e13825393dd0af8817133bae4cb2b448",
+      "quality": {
+        "initialization_complete": false,
+        "accounting_valid": true,
+        "prefix_compatible": true,
+        "paired_inputs": true
+      },
+      "blocks": [
+        {
+          "count": 96,
+          "scores": [
+            [
+              0,
+              10,
+              false
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ]
+          ]
+        }
+      ],
+      "centre": 0,
+      "verification": {},
+      "order_changes": []
+    },
+    {
+      "id": "f09",
+      "source_record_digest": "357c0ebb239946a12f8094ab97da14d8ec7d32c4d3b065829c2e05b974f2df01",
+      "quality": {
+        "initialization_complete": true,
+        "accounting_valid": true,
+        "prefix_compatible": true,
+        "paired_inputs": true
+      },
+      "blocks": [
+        {
+          "count": 95,
+          "scores": [
+            [
+              0,
+              10,
+              false
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ]
+          ]
+        }
+      ],
+      "centre": 0,
+      "verification": {},
+      "order_changes": []
+    },
+    {
+      "id": "f10",
+      "source_record_digest": "8568650108cb2f2ef7834d2fe76d1d3a620d574130308096032b6b610148f9bf",
+      "quality": {
+        "initialization_complete": true,
+        "accounting_valid": true,
+        "prefix_compatible": true,
+        "paired_inputs": true
+      },
+      "blocks": [
+        {
+          "count": 96,
+          "scores": [
+            [
+              0,
+              10,
+              false
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ],
+            [
+              0,
+              10,
+              true
+            ]
+          ]
+        }
+      ],
+      "centre": 0,
+      "verification": {},
+      "order_changes": [
+        {
+          "world": 0,
+          "arm": "a1",
+          "order": 0,
+          "scores": [
+            0,
+            2,
+            true
+          ]
+        }
+      ]
+    }
+  ]
+}

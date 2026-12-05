@@ -122,7 +122,7 @@ def route_test(project, data, workspace, check, index, street_mesh):
         database.unlink()
     options = mm.SimulationOptions()
     options.set_random_seed(SEED)
-    options.set_thread_count(1)
+    options.set_thread_count(8)
     sim = mm.Simulation.create(project, f"Smoke{index}", str(database), options)
     issues = [issue.get_summary() + " " + issue.get_description() for issue in sim.get_issues()]
     if not sim.is_valid():

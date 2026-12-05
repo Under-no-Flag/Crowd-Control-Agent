@@ -1,0 +1,12 @@
+{
+  "id": "paper_b_itaewon_inspection_replay",
+  "benchmark": "paper_b_urban_inspection_replay",
+  "wait_s": [0, 10, 20, 40],
+  "sensors": {
+    "north_blind_approach": ["floor_N_CORE", "route_food_street_inner_west", "route_food_street_north_mouth"],
+    "station_upstream": ["floor_STATION_QUEUE_SOURCE", "route_station_exit_1_release"],
+    "south_street": ["route_station_buffer"],
+    "south_slope_mouth": ["route_main_south_landing"]
+  },
+  "lag_s": {"north_blind_approach": 3, "station_upstream": 2, "south_street": 2, "south_slope_mouth": 3}
+}

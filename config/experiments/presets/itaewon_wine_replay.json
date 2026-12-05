@@ -1,0 +1,5 @@
+{
+  "id": "itaewon_wine_replay",
+  "benchmark": "native_archive_replay",
+  "input_root": "artifacts/massmotion-wine/2026-12-05/itaewon/input"
+}

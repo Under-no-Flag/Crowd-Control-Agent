@@ -61,7 +61,7 @@ def probe(job):
 
 
 def command(args,spec):
-    from crowd_control_agent.orchestration.native_capacity import queued_worker
+    from crowd_control_agent.orchestration.native_capacity import THREADS, queued_worker
     from crowd_control_agent.provenance import freeze,read,sha
     from crowd_control_agent.simulation.massmotion import run_native_job
     out=(args.out or args.workspace/"artifacts/unified").resolve()/spec["id"]
@@ -73,7 +73,7 @@ def command(args,spec):
         job=dict(mode="probe",branch=str(folder),start_frame=540,end_frame_exclusive=600,
                  database_sha256=sha(folder/"waterfront.mmdb"))
         dest=out/"ramp_diagnosis"/label
-        with queued_worker(1):
+        with queued_worker(THREADS):
             run_native_job(dest,job,["movement.json"],Path(__file__),"BUND_RAMP_PROBE")
         return read(dest/"movement.json")
     for case,screen in release["screens"].items():

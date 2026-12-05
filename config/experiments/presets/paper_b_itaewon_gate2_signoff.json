@@ -1,0 +1,16 @@
+{
+  "id": "paper_b_itaewon_gate2_signoff",
+  "benchmark": "paper_b_urban_gate2_signoff",
+  "scene": "config/experiments/scenes/itaewon_mode_b.json",
+  "native_probe": "artifacts/paper_b_itaewon_native_fifo_stabilized/paper_b_itaewon_native_controls/itaewon-p01",
+  "reference_extremes": "artifacts/itaewon_gate2_extremes_20261204_final/paper_b_itaewon_gate2_reversal",
+  "light_panel": "artifacts/itaewon_admission_20261205/paper_b_itaewon_development_five_orders",
+  "safety_reversal": ["artifacts/itaewon_admission_20261205/paper_b_itaewon_frontage_offset_distribution",
+    "artifacts/itaewon_admission_20261205/paper_b_itaewon_frontage_local_distribution"],
+  "safe_ranking_reversal": ["artifacts/itaewon_route_construction_20261204/paper_b_itaewon_route_construction_offset",
+    "artifacts/itaewon_route_construction_20261204/paper_b_itaewon_route_construction_offset_confirmation"],
+  "positive_candidates": ["artifacts/itaewon_admission_20261205/paper_b_itaewon_frontage_offset_distribution",
+    "artifacts/itaewon_admission_20261205/paper_b_itaewon_frontage_local_distribution",
+    "artifacts/itaewon_admission_20261205/paper_b_itaewon_frontage_high_northbound"],
+  "seed_confirmation": ["artifacts/itaewon_admission_20261205/paper_b_itaewon_frontage_offset_confirmation"]
+}

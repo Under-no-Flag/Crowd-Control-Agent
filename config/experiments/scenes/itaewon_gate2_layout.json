@@ -1,0 +1,44 @@
+{
+  "id": "itaewon_gate2_synthetic_v4",
+  "coordinate_system": "v3 local east/north metres, height 0 m",
+  "provenance": "synthetic development design derived from the frozen v3 walkable network",
+  "new_floors": {
+    "STATION_QUEUE_SOURCE": [[22.16, -30.00], [29.60, -30.00], [29.60, -17.98], [22.16, -17.98]],
+    "BORROWED_LANE": [[1.05, -21.60], [22.10, -21.60], [22.10, -18.10], [1.05, -18.10]]
+  },
+  "station_departure_portal": [[24.10, -29.25], [28.10, -29.25], [28.10, -27.15], [24.10, -27.15]],
+  "links": {
+    "station_exit_1_release": {
+      "south_floor": "STATION_QUEUE_SOURCE", "north_floor": "S_STATION",
+      "x_m": [22.40, 23.12], "south_y_m": -18.35, "north_y_m": -15.78
+    },
+    "borrowed_west": {
+      "south_floor": "BORROWED_LANE", "north_floor": "S_CORE",
+      "x_m": [1.70, 2.70], "south_y_m": -18.80, "north_y_m": -16.35
+    },
+    "borrowed_east": {
+      "south_floor": "BORROWED_LANE", "north_floor": "S_STATION",
+      "x_m": [21.07, 21.86], "south_y_m": -18.45, "north_y_m": -15.78
+    }
+  },
+  "borrowed_lane_width_m": 3.5,
+  "borrowed_transfer": {
+    "approach_route": "station_buffer",
+    "minimum_remaining_s": 10,
+    "waypoints": [
+      ["borrow_transfer_in", "BORROWED_LANE", 21.46, -19.05],
+      ["borrow_transfer_out", "BORROWED_LANE", 2.20, -19.40],
+      ["borrow_transfer_west_landing", "S_CORE", 2.20, -15.75]
+    ]
+  },
+  "queue_areas": {
+    "main_south_landing": {
+      "floor": "S_CORE", "polygon": [[-4.40, -6.50], [3.60, -6.50], [3.60, -1.00], [-4.40, -1.00]],
+      "spillback_line": [[-4.40, -6.50], [3.60, -6.50]]
+    },
+    "station_exit_1_release": {
+      "floor": "STATION_QUEUE_SOURCE", "polygon": [[22.16, -26.80], [29.60, -26.80], [29.60, -17.98], [22.16, -17.98]],
+      "spillback_line": [[22.16, -26.80], [29.60, -26.80]]
+    }
+  }
+}

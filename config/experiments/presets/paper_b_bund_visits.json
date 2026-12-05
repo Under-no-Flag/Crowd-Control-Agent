@@ -1,4 +1,4 @@
 {
   "protocol": "bund_visits",
-  "settings": {"workers": 4, "modules": {"assessment": "bund_wait_and_service"}}
+  "settings": {"modules": {"assessment": "bund_wait_and_service"}}
 }

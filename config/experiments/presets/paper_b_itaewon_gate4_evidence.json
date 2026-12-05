@@ -1,0 +1,26 @@
+{
+  "id": "paper_b_itaewon_gate4_evidence",
+  "benchmark": "paper_b_single_scene_gate4_audit",
+  "scene": "itaewon",
+  "candidate_archive": "artifacts/paper_b_itaewon_mode_b_20261204/paper_b_itaewon_mode_b",
+  "acceptance_archive": "artifacts/itaewon_gate2_20261205/paper_b_itaewon_acceptance",
+  "development_prefix_archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_prefix_calibration",
+  "development_projection_archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_prefix_projection",
+  "point_truth_archive": "artifacts/itaewon_heldout_20261205/paper_b_itaewon_heldout_truth",
+  "reference_intake": "artifacts/itaewon_gate4_intake_20261205/paper_b_itaewon_gate4_intake",
+  "intake_sha256": "20535bc812ead64d30e7a8c66a0c9dc78a1e4311b612cd1357dae432ab1b2574",
+  "native_evidence_roots": [
+    "artifacts/itaewon_gate4_intake_20261205",
+    "artifacts/itaewon_heldout_20261205",
+    "artifacts/itaewon_admission_20261205",
+    "artifacts/itaewon_gate2_20261205",
+    "artifacts/itaewon_route_construction_20261204",
+    "artifacts/paper_b_itaewon_native_fifo_stabilized",
+    "artifacts/itaewon_observation_calibration",
+    "artifacts/paper_b_itaewon_acceptance_20261204_v2",
+    "artifacts/paper_b_itaewon_native_v4",
+    "artifacts/itaewon_gate2_extremes_20261204_final",
+    "artifacts/paper_b_itaewon_native_v3",
+    "artifacts/unified/paper_b_itaewon_acceptance"
+  ]
+}

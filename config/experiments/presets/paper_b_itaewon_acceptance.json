@@ -1,0 +1,36 @@
+{
+  "id": "paper_b_itaewon_acceptance",
+  "benchmark": "paper_b_urban_acceptance",
+  "candidate_preset": "config/experiments/presets/paper_b_itaewon_mode_b.json",
+  "candidate_archive": "artifacts/paper_b_itaewon_mode_b_20261204/paper_b_itaewon_mode_b",
+  "specification": "doc/specs/2026-12-04_论文B开放场景构建与实验准入验收规范.md",
+  "candidate_specification_sha256": "f388f430ac9a68db5d2507f7651e93594efd6e62b673b2c6ed77116bfb1cf64a",
+  "archived_specifications": [
+    "c7598d3b62f7645c02bb845a1195a349a74128d253a1323d7a8229afbba53360",
+    "f388f430ac9a68db5d2507f7651e93594efd6e62b673b2c6ed77116bfb1cf64a"
+  ],
+  "gate1_archive": "artifacts/paper_b_itaewon_acceptance_20261204_v2/paper_b_itaewon_acceptance",
+  "gate2_signoff": {
+    "preset": "config/experiments/presets/paper_b_itaewon_gate2_current.json",
+    "archive": "artifacts/itaewon_gate2_20261205/paper_b_itaewon_gate2_current",
+    "previous": {
+      "preset": "config/experiments/presets/paper_b_itaewon_gate2_signoff.json",
+      "archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_gate2_signoff"
+    }
+  },
+  "gate3": {
+    "capacity_profile": "config/experiments/scenes/itaewon_gate3_capacity.json",
+    "five_order_archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_development_five_orders",
+    "clearance_archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_frontage_clearance",
+    "clearance_comparison": "artifacts/itaewon_admission_20261205/paper_b_itaewon_frontage_offset_distribution",
+    "epsilon_loss_person_s": 0,
+    "challenges": [
+      {"archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_counterflow_peak",
+       "worlds": ["aligned-departures-mixed"]},
+      {"archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_frontage_reception_high",
+       "worlds": ["west-high-northbound"]},
+      {"archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_frontage_offset_distribution",
+       "worlds": ["west-mid-northbound", "west-mid-southbound"]}
+    ]
+  }
+}

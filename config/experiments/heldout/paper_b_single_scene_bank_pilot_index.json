@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "scene": "abstract_bank_fixture_v1",
+  "scope": "abstract_no_geometry",
+  "records": [
+    {
+      "id": "f01",
+      "split": "calibration",
+      "family": "fixture01",
+      "history_ref": "fixture-h01",
+      "roster_ref": "fixture-r01",
+      "prefix_ref": "fixture-p01",
+      "reviewed": true,
+      "source_stratum": "source_a"
+    },
+    {
+      "id": "f02",
+      "split": "calibration",
+      "family": "fixture02",
+      "history_ref": "fixture-h02",
+      "roster_ref": "fixture-r02",
+      "prefix_ref": "fixture-p02",
+      "reviewed": true,
+      "source_stratum": "source_b"
+    },
+    {
+      "id": "f03",
+      "split": "validation",
+      "family": "fixture03",
+      "history_ref": "fixture-h03",
+      "roster_ref": "fixture-r03",
+      "prefix_ref": "fixture-p03",
+      "reviewed": true,
+      "source_stratum": "source_a"
+    },
+    {
+      "id": "f04",
+      "split": "validation",
+      "family": "fixture04",
+      "history_ref": "fixture-h04",
+      "roster_ref": "fixture-r04",
+      "prefix_ref": "fixture-p04",
+      "reviewed": true,
+      "source_stratum": "source_b"
+    },
+    {
+      "id": "f05",
+      "split": "validation",
+      "family": "fixture05",
+      "history_ref": "fixture-h05",
+      "roster_ref": "fixture-r05",
+      "prefix_ref": "fixture-p05",
+      "reviewed": true,
+      "source_stratum": "source_a"
+    },
+    {
+      "id": "f06",
+      "split": "validation",
+      "family": "fixture06",
+      "history_ref": "fixture-h06",
+      "roster_ref": "fixture-r06",
+      "prefix_ref": "fixture-p06",
+      "reviewed": true,
+      "source_stratum": "source_b"
+    },
+    {
+      "id": "f07",
+      "split": "validation",
+      "family": "fixture07",
+      "history_ref": "fixture-h07",
+      "roster_ref": "fixture-r07",
+      "prefix_ref": "fixture-p07",
+      "reviewed": true,
+      "source_stratum": "source_a"
+    },
+    {
+      "id": "f08",
+      "split": "validation",
+      "family": "fixture08",
+      "history_ref": "fixture-h08",
+      "roster_ref": "fixture-r08",
+      "prefix_ref": "fixture-p08",
+      "reviewed": true,
+      "source_stratum": "source_b"
+    },
+    {
+      "id": "f09",
+      "split": "validation",
+      "family": "fixture09",
+      "history_ref": "fixture-h09",
+      "roster_ref": "fixture-r09",
+      "prefix_ref": "fixture-p09",
+      "reviewed": true,
+      "source_stratum": "source_a"
+    },
+    {
+      "id": "f10",
+      "split": "validation",
+      "family": "fixture10",
+      "history_ref": "fixture-h10",
+      "roster_ref": "fixture-r10",
+      "prefix_ref": "fixture-p10",
+      "reviewed": true,
+      "source_stratum": "source_b"
+    }
+  ]
+}

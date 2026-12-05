@@ -1,0 +1,16 @@
+{
+  "id": "paper_b_itaewon_gate4_intake",
+  "benchmark": "single_scene_reference_intake",
+  "acceptance_preset": "config/experiments/presets/paper_b_itaewon_acceptance.json",
+  "development_archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_prefix_calibration",
+  "development_fit_sha256": "85c572858298802eb8cbbc835ca8e669ca776d6353e79123de1158b1e8af5d50",
+  "noise_calibration_release": "artifacts/itaewon_observation_calibration/paper_b_itaewon_prefix_noise_calibration/release.json",
+  "native_archive": "artifacts/paper_b_itaewon_native_fifo_stabilized/paper_b_itaewon_native_controls",
+  "source_population": "all_frozen_calibration_and_validation_recipes_once",
+  "family_definition": "canonical_preissue_recipe",
+  "seed_base": 1812000000,
+  "reference_stock_people": 30,
+  "reference_remaining_dwell_s": 75,
+  "pool_noise_fraction": 0.15,
+  "size": 96
+}

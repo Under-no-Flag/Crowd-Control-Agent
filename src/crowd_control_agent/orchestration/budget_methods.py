@@ -51,8 +51,6 @@ class Campaign:
             raise ValueError("Participant and reference archives require distinct paths")
         self.amendment = None
         if "thread_amendment" in cfg:
-            if cfg["native_threads"] != THREADS:
-                raise ValueError("The amended protocol differs from the host thread limit")
             self.amendment = ThreadAmendment(root, self.source, self.store, cfg)
         else:
             prepare(self.source)

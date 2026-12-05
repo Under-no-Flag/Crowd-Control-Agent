@@ -1,0 +1,13 @@
+{
+  "id": "paper_b_itaewon_prefix_noise_calibration",
+  "benchmark": "paper_b_prefix_noise_calibration",
+  "acceptance_preset": "config/experiments/presets/paper_b_itaewon_acceptance.json",
+  "calibration_release": "artifacts/itaewon_admission_20261205/paper_b_itaewon_prefix_calibration/release.json",
+  "native_archive": "artifacts/paper_b_itaewon_native_fifo_stabilized/paper_b_itaewon_native_controls",
+  "training_noise_levels": [0, 0.15, 0.25],
+  "perturbation_repeats": 32,
+  "measurement_seed": 1478201,
+  "fresh_history_seed_base": 1934200000,
+  "decision_noise_information": "unknown_equal_mixture",
+  "assessment": {"size": 96, "alpha": 0.05, "gamma": 1.1, "lambda_max": 1.5}
+}
