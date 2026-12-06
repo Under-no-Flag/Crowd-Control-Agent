@@ -1,0 +1,803 @@
+{
+  "track_a": {
+    "schema": 2,
+    "scope": "abstract_no_geometry",
+    "registry_digest": "051d6700fbbbab0792ff5b071e6fc1822543c662f61f9973ba6f937d447da33d",
+    "track": "natural_stratified_main",
+    "rows": [
+      {
+        "id": "main-01",
+        "source_record_digest": "c79cadc05e8f51a6e1e2574bed5c33b456821fa8e554aeb43536665b5bd8ec23",
+        "label_seeds": [
+          146893899524742127,
+          387771560434228170,
+          990827245741617341,
+          542699270426084819,
+          126951366555648973
+        ],
+        "quality": {
+          "initialization_complete": true,
+          "accounting_valid": true,
+          "prefix_compatible": true,
+          "paired_inputs": true
+        },
+        "blocks": [
+          {
+            "count": 10,
+            "scores": [
+              [
+                -1,
+                100,
+                false
+              ],
+              [
+                1,
+                10,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          }
+        ],
+        "centre": 0,
+        "verification": {},
+        "order_changes": []
+      },
+      {
+        "id": "main-02",
+        "source_record_digest": "94c7c3d98864a092b81572374e46e6926146bc7a141119a577bb35d15039336d",
+        "label_seeds": [
+          978720598877139379,
+          4716696486826072,
+          671983370478319931,
+          129232435184996779,
+          1096835435675465656
+        ],
+        "quality": {
+          "initialization_complete": true,
+          "accounting_valid": true,
+          "prefix_compatible": true,
+          "paired_inputs": true
+        },
+        "blocks": [
+          {
+            "count": 10,
+            "scores": [
+              [
+                1,
+                100,
+                false
+              ],
+              [
+                -1,
+                120,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          }
+        ],
+        "centre": 0,
+        "verification": {},
+        "order_changes": []
+      },
+      {
+        "id": "main-03",
+        "source_record_digest": "1662d082f0dade57fecd14b1fc5ec0f4ffb206b9f3dfdee4102e00ff1f810dbd",
+        "label_seeds": [
+          852938641457734618,
+          959075538174453781,
+          918737459930724322,
+          308491594657357926,
+          635772722002995063
+        ],
+        "quality": {
+          "initialization_complete": true,
+          "accounting_valid": true,
+          "prefix_compatible": true,
+          "paired_inputs": true
+        },
+        "blocks": [
+          {
+            "count": 2,
+            "scores": [
+              [
+                1,
+                100,
+                false
+              ],
+              [
+                -1,
+                120,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          },
+          {
+            "count": 8,
+            "scores": [
+              [
+                1,
+                100,
+                false
+              ],
+              [
+                1,
+                10,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          }
+        ],
+        "centre": 0,
+        "verification": {},
+        "order_changes": []
+      },
+      {
+        "id": "main-04",
+        "source_record_digest": "0e86ab4396a8e417cf8f19e6be82c5dabee5b1a9ede23e6bb35b0cac6e7171a0",
+        "label_seeds": [
+          1041862797246111556,
+          98060079246205885,
+          155290073085002211,
+          124467281162965308,
+          898774155199459539
+        ],
+        "quality": {
+          "initialization_complete": true,
+          "accounting_valid": true,
+          "prefix_compatible": true,
+          "paired_inputs": true
+        },
+        "blocks": [
+          {
+            "count": 5,
+            "scores": [
+              [
+                -1,
+                100,
+                false
+              ],
+              [
+                -1,
+                10,
+                true
+              ],
+              [
+                -1,
+                20,
+                true
+              ]
+            ]
+          },
+          {
+            "count": 5,
+            "scores": [
+              [
+                -1,
+                100,
+                false
+              ],
+              [
+                -1,
+                20,
+                true
+              ],
+              [
+                -1,
+                10,
+                true
+              ]
+            ]
+          }
+        ],
+        "centre": 0,
+        "verification": {},
+        "order_changes": []
+      },
+      {
+        "id": "main-05",
+        "source_record_digest": "804802b08753f7ebf913728b73e38b73f0afab621317f3cd18facf9ef50cd928",
+        "label_seeds": [
+          290896230379502480,
+          626340905728940536,
+          764620249000544570,
+          370232032219675451,
+          771988610737009225
+        ],
+        "quality": {
+          "initialization_complete": true,
+          "accounting_valid": true,
+          "prefix_compatible": true,
+          "paired_inputs": true
+        },
+        "blocks": [
+          {
+            "count": 10,
+            "scores": [
+              [
+                1,
+                100,
+                false
+              ],
+              [
+                1,
+                10,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          }
+        ],
+        "centre": 0,
+        "verification": {},
+        "order_changes": []
+      },
+      {
+        "id": "main-06",
+        "source_record_digest": "091c58ebe3a617fa14b2c112dd636f17973e8a55392d441a5202cd2a1327ae02",
+        "label_seeds": [
+          151379475579144140,
+          652502515068421869,
+          804710505637604626,
+          1101801902357181970,
+          1030365032813753286
+        ],
+        "quality": {
+          "initialization_complete": true,
+          "accounting_valid": true,
+          "prefix_compatible": true,
+          "paired_inputs": true
+        },
+        "blocks": [
+          {
+            "count": 1,
+            "scores": [
+              [
+                -1,
+                100,
+                false
+              ],
+              [
+                1,
+                10,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          },
+          {
+            "count": 1,
+            "scores": [
+              [
+                1,
+                100,
+                false
+              ],
+              [
+                -1,
+                120,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          },
+          {
+            "count": 8,
+            "scores": [
+              [
+                1,
+                100,
+                false
+              ],
+              [
+                1,
+                10,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          }
+        ],
+        "centre": 0,
+        "verification": {},
+        "order_changes": []
+      },
+      {
+        "id": "main-07",
+        "source_record_digest": "e0132adf9f21b40f8ede4c86d9836ae7a5bd5897c7799a91e05cfc0548b52f45",
+        "label_seeds": [
+          710330025091402644,
+          498676963997845645,
+          473574943610423262,
+          300118050117077762,
+          728516173343873401
+        ],
+        "quality": {
+          "initialization_complete": true,
+          "accounting_valid": true,
+          "prefix_compatible": true,
+          "paired_inputs": true
+        },
+        "blocks": [
+          {
+            "count": 1,
+            "scores": [
+              [
+                -1,
+                100,
+                false
+              ],
+              [
+                1,
+                10,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          },
+          {
+            "count": 1,
+            "scores": [
+              [
+                1,
+                100,
+                false
+              ],
+              [
+                -1,
+                120,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          },
+          {
+            "count": 8,
+            "scores": [
+              [
+                1,
+                100,
+                false
+              ],
+              [
+                1,
+                10,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          }
+        ],
+        "centre": 0,
+        "verification": {},
+        "order_changes": [
+          {
+            "world": 0,
+            "arm": "a1",
+            "order": 0,
+            "scores": [
+              -1,
+              10,
+              true
+            ]
+          },
+          {
+            "world": 1,
+            "arm": "a1",
+            "order": 0,
+            "scores": [
+              -1,
+              10,
+              true
+            ]
+          },
+          {
+            "world": 2,
+            "arm": "a1",
+            "order": 0,
+            "scores": [
+              -1,
+              10,
+              true
+            ]
+          },
+          {
+            "world": 3,
+            "arm": "a1",
+            "order": 0,
+            "scores": [
+              -1,
+              10,
+              true
+            ]
+          },
+          {
+            "world": 4,
+            "arm": "a1",
+            "order": 0,
+            "scores": [
+              -1,
+              10,
+              true
+            ]
+          },
+          {
+            "world": 5,
+            "arm": "a1",
+            "order": 0,
+            "scores": [
+              -1,
+              10,
+              true
+            ]
+          },
+          {
+            "world": 6,
+            "arm": "a1",
+            "order": 0,
+            "scores": [
+              -1,
+              10,
+              true
+            ]
+          },
+          {
+            "world": 7,
+            "arm": "a1",
+            "order": 0,
+            "scores": [
+              -1,
+              10,
+              true
+            ]
+          },
+          {
+            "world": 8,
+            "arm": "a1",
+            "order": 0,
+            "scores": [
+              -1,
+              10,
+              true
+            ]
+          },
+          {
+            "world": 9,
+            "arm": "a1",
+            "order": 0,
+            "scores": [
+              -1,
+              10,
+              true
+            ]
+          }
+        ]
+      },
+      {
+        "id": "main-08",
+        "source_record_digest": "60d79d37df9c79814865bbb261985a34fdba1947a16241d65fc7607c72c1e994",
+        "label_seeds": [
+          107352254679652982,
+          261791982359696270,
+          416933441165965273,
+          91972403011811086,
+          406565878556133618
+        ],
+        "quality": {
+          "initialization_complete": true,
+          "accounting_valid": false,
+          "prefix_compatible": true,
+          "paired_inputs": true
+        },
+        "blocks": [],
+        "centre": 0,
+        "verification": {},
+        "order_changes": []
+      }
+    ]
+  },
+  "track_b": {
+    "schema": 2,
+    "scope": "abstract_no_geometry",
+    "registry_digest": "051d6700fbbbab0792ff5b071e6fc1822543c662f61f9973ba6f937d447da33d",
+    "track": "macro_prescreened_stress",
+    "rows": [
+      {
+        "id": "stress-01",
+        "source_record_digest": "7bc46cb83ed5a1165a88540f687ddab232df62fd8499b0e121facc68ef51be35",
+        "label_seeds": [
+          650662675757813976,
+          137697696429983642,
+          1090450114207654730,
+          212544738872585363,
+          940763462383841218
+        ],
+        "quality": {
+          "initialization_complete": true,
+          "accounting_valid": true,
+          "prefix_compatible": true,
+          "paired_inputs": true
+        },
+        "blocks": [
+          {
+            "count": 10,
+            "scores": [
+              [
+                1,
+                100,
+                false
+              ],
+              [
+                1,
+                10,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          }
+        ],
+        "centre": 0,
+        "verification": {},
+        "order_changes": []
+      },
+      {
+        "id": "stress-02",
+        "source_record_digest": "645c4be92ae94edaf8bfd2afc7c3731989ca5ab61564018d89ff9ef5113c74e0",
+        "label_seeds": [
+          1019736571371379051,
+          236475424755900743,
+          1082936696626075383,
+          545679136963644317,
+          331511970315830767
+        ],
+        "quality": {
+          "initialization_complete": true,
+          "accounting_valid": true,
+          "prefix_compatible": true,
+          "paired_inputs": true
+        },
+        "blocks": [
+          {
+            "count": 1,
+            "scores": [
+              [
+                -1,
+                100,
+                false
+              ],
+              [
+                1,
+                10,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          },
+          {
+            "count": 1,
+            "scores": [
+              [
+                1,
+                100,
+                false
+              ],
+              [
+                -1,
+                120,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          },
+          {
+            "count": 8,
+            "scores": [
+              [
+                1,
+                100,
+                false
+              ],
+              [
+                1,
+                10,
+                true
+              ],
+              [
+                1,
+                20,
+                true
+              ]
+            ]
+          }
+        ],
+        "centre": 0,
+        "verification": {},
+        "order_changes": []
+      },
+      {
+        "id": "stress-03",
+        "source_record_digest": "96189a204f6b00ac335856a4b4cb390904500ff25c668b034549cd8729ff96e0",
+        "label_seeds": [
+          413048758540396086,
+          864194849367573533,
+          514685067954831982,
+          35437239368150250,
+          685194113294800583
+        ],
+        "quality": {
+          "initialization_complete": true,
+          "accounting_valid": false,
+          "prefix_compatible": true,
+          "paired_inputs": true
+        },
+        "blocks": [],
+        "centre": 0,
+        "verification": {},
+        "order_changes": []
+      }
+    ]
+  },
+  "prescreen_log": {
+    "schema": 2,
+    "scope": "abstract_no_geometry",
+    "registry_digest": "051d6700fbbbab0792ff5b071e6fc1822543c662f61f9973ba6f937d447da33d",
+    "rows": [
+      {
+        "id": "stress-01",
+        "source_record_digest": "7bc46cb83ed5a1165a88540f687ddab232df62fd8499b0e121facc68ef51be35",
+        "prescreened": true,
+        "search_seeds": [
+          596518360006506233,
+          68728674492500896,
+          367640470169784880,
+          267685404677851857,
+          747633928895288977,
+          127241259011975250,
+          487655881132114047,
+          1096028271173217416
+        ]
+      },
+      {
+        "id": "stress-02",
+        "source_record_digest": "645c4be92ae94edaf8bfd2afc7c3731989ca5ab61564018d89ff9ef5113c74e0",
+        "prescreened": true,
+        "search_seeds": [
+          37249001082476925,
+          103190348446015849,
+          589200698132478289,
+          1144330906833034443,
+          898632439503815473,
+          952698163868172409,
+          179773189266770030,
+          332241198638751547
+        ]
+      },
+      {
+        "id": "stress-03",
+        "source_record_digest": "96189a204f6b00ac335856a4b4cb390904500ff25c668b034549cd8729ff96e0",
+        "prescreened": true,
+        "search_seeds": [
+          736300695722462576,
+          808320442970266579,
+          104705623140429516,
+          245812932181879471,
+          89297723624412277,
+          1124739950257478227,
+          521040956908346136,
+          591056598720910437
+        ]
+      },
+      {
+        "id": "stress-04",
+        "source_record_digest": "9660d2445feb55c297d0bb90880d919832f3a4b3b4600c17211fcb95c59667b3",
+        "prescreened": false,
+        "search_seeds": [
+          660893843906771900,
+          1116820850402540952,
+          914233326133411526,
+          918831543894075706,
+          164701819207154846,
+          238589790949172510,
+          793459987045610095,
+          315942709397559744
+        ]
+      }
+    ]
+  },
+  "identifiability": {
+    "J_obs": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "latent_names": [
+      "latent_a",
+      "latent_b"
+    ],
+    "obs_trace": 2,
+    "disc_trace": 1,
+    "sim_trace": 1,
+    "min_rank": 2,
+    "max_zero_dims": 0,
+    "max_disc_share": 0.4,
+    "min_safe_rate": 0.5,
+    "action_summaries": {
+      "a1": {
+        "safe_rate": 0.8,
+        "rescue_rate": 0.1
+      },
+      "a2": {
+        "safe_rate": 0.7,
+        "rescue_rate": 0
+      }
+    }
+  }
+}

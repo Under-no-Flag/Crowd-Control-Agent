@@ -1,4 +1,5 @@
 """Durable one-job-per-node queue with cohort pinning and verified collection."""
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import shutil
 import time
@@ -109,18 +110,24 @@ class Center:
         with exclusive(self.root / "scheduler"):
             state = self.tasks()
             diagnostics = {}
-            # Always reconcile assigned jobs first, even on disabled nodes. Disabled means no NEW work.
-            for r in state:
-                if "node" not in r or r.get("acknowledged"):
-                    continue
+            # 1. Fast status check across all assigned unacknowledged tasks (defer bulky downloads to Step 3).
+            assigned = [r for r in state if "node" in r and not r.get("acknowledged")]
+            to_collect = []
+
+            def _check_status(r):
                 try:
                     node = self.nodes[r["node"]]
                     self.bind(node)
                     transport = self.transport(node)
                     remote = transport.rpc("status", task_id=r["task_id"])
                     if remote["state"] in TERMINAL:
-                        self.collect(r, remote, transport)
-                    elif remote["state"] == "ABSENT":
+                        r.update(state=remote["state"], remote=remote)
+                        if remote.get("error"):
+                            r["error"] = remote["error"]
+                        r.pop("last_error", None)
+                        self.save(r)
+                        return (r, remote, transport)
+                    if remote["state"] == "ABSENT":
                         # Assignment was saved before upload/start. Restart only on SAME node, SAME identity.
                         if sha(r["archive"]) != r["archive_sha256"]:
                             raise ValueError("Central input archive changed")
@@ -138,14 +145,51 @@ class Center:
                 except Exception as exc:
                     r.update(last_error=str(exc), last_error_at=time.time())
                     self.save(r)
-            busy = {r["node"] for r in state if "node" in r and not r.get("acknowledged")}
-            for node in self.nodes.values():
-                if not node["enabled"] or node["id"] in busy:
-                    continue
+                return None
+
+            if assigned:
+                with ThreadPoolExecutor(max_workers=len(assigned)) as pool:
+                    for item in pool.map(_check_status, assigned):
+                        if item is not None:
+                            to_collect.append(item)
+
+            # 2. Dispatch next task to every compute-idle node BEFORE downloading finished results
+            # so each node starts its next simulation while its previous result.zip transfers.
+            compute_busy = {
+                r["node"] for r in state
+                if "node" in r and not r.get("acknowledged")
+                and (r["state"] not in TERMINAL or r["state"] == "FAILED")
+            }
+            unacked_succeeded = {}
+            for r in state:
+                if "node" in r and r["state"] == "SUCCEEDED" and not r.get("acknowledged"):
+                    unacked_succeeded[r["node"]] = unacked_succeeded.get(r["node"], 0) + 1
+            idle_nodes = [
+                node for node in self.nodes.values()
+                if node["enabled"] and node["id"] not in compute_busy and unacked_succeeded.get(node["id"], 0) < 2
+            ]
+
+            def _probe_node(node):
                 try:
                     self.bind(node, create=False)
+                    return node["id"], self.transport(node).rpc("probe"), None
+                except Exception as exc:
+                    return node["id"], None, str(exc)
+
+            probed = {}
+            if idle_nodes:
+                with ThreadPoolExecutor(max_workers=len(idle_nodes)) as pool:
+                    for nid, info, err in pool.map(_probe_node, idle_nodes):
+                        probed[nid] = (info, err)
+
+            claimed = []
+            for node in idle_nodes:
+                probe, err = probed[node["id"]]
+                if err is not None:
+                    diagnostics[node["id"]] = {"error": err}
+                    continue
+                try:
                     transport = self.transport(node)
-                    probe = transport.rpc("probe")
                     if any(r["state"] not in TERMINAL for r in probe["records"]):
                         diagnostics[node["id"]] = "Node has active/unresolved work"
                         continue
@@ -176,16 +220,44 @@ class Center:
                             freeze(pin, {"node": node["id"]})
                             r.update(state="ASSIGNED", node=node["id"], assigned=time.time())
                             self.save(r)
-                        # Network failure after this point retains assignment; never opportunistically reroute.
-                        if sha(r["archive"]) != r["archive_sha256"]:
-                            raise ValueError("Central input archive changed")
-                        transport.upload(r["archive"], r["task_id"], r["archive_sha256"])
-                        remote = transport.rpc("start", task_id=r["task_id"], archive_sha256=r["archive_sha256"])
-                        r.update(state="ASSIGNED" if remote["state"] == "DEFERRED" else remote["state"], remote=remote)
-                        self.save(r)
+                        claimed.append((node, r))
                         break
                 except Exception as exc:
                     diagnostics[node["id"]] = {"error": str(exc)}
+
+            def _launch_claimed(pair):
+                node, r = pair
+                try:
+                    # Network failure after this point retains assignment; never opportunistically reroute.
+                    if sha(r["archive"]) != r["archive_sha256"]:
+                        raise ValueError("Central input archive changed")
+                    transport = self.transport(node)
+                    transport.upload(r["archive"], r["task_id"], r["archive_sha256"])
+                    remote = transport.rpc("start", task_id=r["task_id"], archive_sha256=r["archive_sha256"])
+                    r.update(state="ASSIGNED" if remote["state"] == "DEFERRED" else remote["state"], remote=remote)
+                    self.save(r)
+                except Exception as exc:
+                    diagnostics[node["id"]] = {"error": str(exc)}
+
+            if claimed:
+                with ThreadPoolExecutor(max_workers=len(claimed)) as pool:
+                    list(pool.map(_launch_claimed, claimed))
+
+            # 3. Download, verify and acknowledge finished results concurrently while Step 2 jobs run.
+            def _collect_one(item):
+                r, remote, transport = item
+                try:
+                    self.collect(r, remote, transport)
+                    r.pop("last_error", None)
+                    self.save(r)
+                except Exception as exc:
+                    r.update(last_error=str(exc), last_error_at=time.time())
+                    self.save(r)
+
+            if to_collect:
+                with ThreadPoolExecutor(max_workers=len(to_collect)) as pool:
+                    list(pool.map(_collect_one, to_collect))
+
             write(self.root / "last-tick.json", {"time": time.time(), "nodes": diagnostics})
             return self.status()
 

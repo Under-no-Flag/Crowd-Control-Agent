@@ -5,7 +5,6 @@ import gzip
 from pathlib import Path
 
 import numpy as np
-from shapely import intersects_xy
 
 from ..experiments.urban_bank import require
 from ..experiments.urban_gate2_reversal import compare_worlds, cost_row, public_packet
@@ -16,47 +15,48 @@ from . import urban_gate2_replay as replay
 
 
 def grid_upper_bounds(folder, job, grids, zone, settings):
-    """Allow every unmapped A walker to be in any measured A cell at zero speed."""
+    """Allow each unmapped sample to be in any cell of its grid at zero speed."""
+    boundary_snap_m = replay.validate_boundary_snap_m(settings.get("grid_boundary_snap_m", 0.10))
     fps, cut, end = (job[name] for name in ("fps", "issue_frame", "duration_frames"))
     horizon = end - cut
     tallies = {g.name: (np.zeros((len(g.area), horizon), dtype=int), np.zeros((len(g.area), horizon), dtype=int),
                         np.zeros((len(g.area), horizon))) for g in grids}
-    unknown = np.zeros(horizon, dtype=int)
+    unknown_by_grid = {}
     labels = {surface for g in grids for surface in (*g.surfaces, *g.neighbors)}
     with gzip.open(folder/"trajectories.csv.gz", "rt", newline="", encoding="utf-8") as stream:
         # Read only trajectories near an A facility for the edge-coverage audit.
         eligible = [(int(row["frame"]) - cut - 1, row["object"], float(row["x_m"]), float(row["y_m"]),
                      float(row["speed_m_s"]), row["activity"] != "voluntary_dwell")
                     for row in csv.DictReader(stream) if row["object"] in labels and int(row["frame"]) > cut]
-    values = np.array(eligible, dtype=[("ticks", int), ("surface", "U48"), ("x", float), ("y", float),
+    values = np.array(eligible, dtype=[("ticks", int), ("surface", object), ("x", float), ("y", float),
                                        ("speed", float), ("mobile", bool)])
     for grid in grids:
         own = np.isin(values["surface"], grid.surfaces)
-        local = values[own | np.isin(values["surface"], grid.neighbors)]
-        here = intersects_xy(grid.footprint, local["x"], local["y"])
-        leaves = local[~here & np.isin(local["surface"], grid.surfaces)]
-        off = ~intersects_xy(grid.neighboring_footprint, leaves["x"], leaves["y"])
-        unknown += np.bincount(leaves["ticks"][off], minlength=horizon)
-        on = local[here]
-        cell = grid.lookup(on["x"], on["y"])
-        unknown += np.bincount(on["ticks"][cell < 0], minlength=horizon)
+        near = own | np.isin(values["surface"], grid.neighbors)
+        local = values[near]
+        cell, _, unmapped = grid.map_points(local["x"], local["y"], own[near],
+                                            boundary_snap_m=boundary_snap_m)
+        unknown_by_grid[grid.name] = np.bincount(local["ticks"][unmapped], minlength=horizon)
         count, walking, speed = tallies[grid.name]
         known = cell >= 0
-        keys = cell[known] * horizon + on["ticks"][known]
-        mobile = on["mobile"][known]
+        keys = cell[known] * horizon + local["ticks"][known]
+        mobile = local["mobile"][known]
         count[:] = np.bincount(keys, minlength=count.size).reshape(count.shape)
         walking[:] = np.bincount(keys[mobile], minlength=count.size).reshape(count.shape)
-        speed[:] = np.bincount(keys[mobile], weights=on["speed"][known][mobile], minlength=count.size).reshape(count.shape)
+        speed[:] = np.bincount(keys[mobile], weights=local["speed"][known][mobile], minlength=count.size).reshape(count.shape)
     result = {}
     for grid in grids:
         count, walking, speed = tallies[grid.name]
+        unknown = unknown_by_grid[grid.name]
         upper_density = (count + unknown) / grid.area[:, None]
         max_walkers = walking + unknown
         slow = (max_walkers >= settings["minimum_lock_walkers"]) & (speed < zone["low_speed_m_s"] * max_walkers)
         result[grid.name] = {"density_event_possible": bool(replay.persistent(upper_density > grid.limit,
                                                                               zone["density_duration_s"] * fps).any()),
                              "low_speed_event_possible": bool(replay.persistent(slow, zone["low_speed_duration_s"] * fps).any())}
-    return {"unknown_person_frames": int(unknown.sum()), "simultaneous_unmapped_peak": int(unknown.max()),
+    total_unknown = sum(unknown_by_grid.values(), np.zeros(horizon, dtype=int))
+    return {"unknown_person_frames": int(sum(u.sum() for u in unknown_by_grid.values())),
+            "simultaneous_unmapped_peak": int(total_unknown.max(initial=0)),
             "possible_events": result, "safe_under_worst_case_assignment": not any(any(r.values()) for r in result.values())}
 
 

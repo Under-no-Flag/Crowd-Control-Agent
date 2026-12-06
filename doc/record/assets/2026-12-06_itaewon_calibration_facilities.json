@@ -1,0 +1,2289 @@
+{
+  "scope": "calibration ref-itaewon-c01 w000 only; preserved native measurements and read-only 60s flow replay",
+  "source_sha256": {
+    "src/crowd_control_agent/analysis/urban_capacity.py": "850a4f7900fc671d39956c4b2cf09c955200d9c4c473d1f697220ee0f103934e",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/evaluation/measurements/ref-itaewon-c01/1812000014/u0.json": "e2e41c32e9ad6b6d87579813b86ad38b30610e9ac2dbfff2c28617623ffbc6cd",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u0/gate1_job.json": "a45db9302372079c78b9e22e4ef2fb05b34589bbd92d318db208103635a9e979",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u0/gate1_receipt.json": "a16ab2fbbde77e81ee16eb76abf636ad6a411c39606455318432a06e2a8bfd1f",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u0/gate1_launch.json": "ff0004c4313f6a41fd5df0618d975b23779537216309b114e57e03644fca9a34",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u0/gate1_files.json": "b44bd667ac3c9b2e0d49d043d3995797ff71994113423d3ede469d04cfe4bf67",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u0/trajectories.csv.gz": "e0bc981dab2db5cb48ba8c522880452823dfccd3bf4e298ba0eb16b4ae66b6d0",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u0/events.csv": "2c823e1bdc14b429bd463eec2bfcdb31060aac7b2b3a54f9f2ee33288bbc582c",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u0/ledger.csv": "5e10797ef228f7a1bcb8d43e5c6be2611446a695c9fad28613d23c00812897ac",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/evaluation/measurements/ref-itaewon-c01/1812000014/u1a.json": "a2e2c0e4725bb4e453e1d06a2b9bf0b0ac9a0dc44832740bad39dcabccabaff0",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1a/gate1_job.json": "0639163a8fecef2a9c72520f63dc9bd57e1e0f5f773f9ddbaeffcbb2030df81c",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1a/gate1_receipt.json": "3e3fb680e4879ca4c7afe0bece971bf93dc16a5fd876245c45984556695480c5",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1a/gate1_launch.json": "a7330bf8f3ec1391b0bd4bfd9319780a4b2b932f85265797a296e8c4cfae1664",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1a/gate1_files.json": "737cc11f984c48dd9d8edfc36519c08d869509e9de8898a96dd1943cf3629872",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1a/trajectories.csv.gz": "f5ff43cc6d141e3c96277d1c8932086dc9d0eb54e84e5650e6ffbb73502334bf",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1a/events.csv": "27dd5be5aaa53fa2ab75800e0b33d769503fbd81cbed8d673ac39f05ca473283",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1a/ledger.csv": "b93e8987ce983ca037dab04c8e549c37b4d91c9d989f4a45bd2edb785e21a8de",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/evaluation/measurements/ref-itaewon-c01/1812000014/u1b.json": "dcdb9b3f6386a3e3e81c8a038a654a9114b029c0c90d693fe29ee2c8c4cde5f7",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1b/gate1_job.json": "6ad8b0df38891bcaf7a44414343701fdf318027009d682ba7923912d4928681c",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1b/gate1_receipt.json": "8cc222cde50a05ec2440d6347f066178863a2da206a718fd47ee0b5d46b292c3",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1b/gate1_launch.json": "9b83bbb883f1a31383e42310b153e64e2ad1cdf22cd55b5247afb06f802125d3",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1b/gate1_files.json": "5be3b454d1cf9e301abcd0727d5c80021d776b8d6d357e8bd402808836aaf759",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1b/trajectories.csv.gz": "0c1feecf969695d60fdec1629b31a33cd1508db2a90b5bed28838f048dd1f3ca",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1b/events.csv": "45de78f9d4366a3ba35a06f1b1a1ddd6755b94a73845f891e3c05f6b974f1211",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u1b/ledger.csv": "4205eca1430b9e8e311ef8c8e798b6145d848bddee91ba87a2ca4150e68877e1",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/evaluation/measurements/ref-itaewon-c01/1812000014/u2.json": "79dedec4ee303254040158a45cae9e913950d42a7b19e48af4f928265390fb4e",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u2/gate1_job.json": "1358edce9c55f14a62492d37204f0e800d304b0f7e01aa1be32924c829885ecc",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u2/gate1_receipt.json": "cfed5175f24da99675e546a65783fde92a883f1270008231327283331bd11ee8",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u2/gate1_launch.json": "f01ab43ffdc9ddacdfc3528b8878ac80725aede80e5a752751d788ab82378e6b",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u2/gate1_files.json": "e15f368ddb39b0f10c6088a9e5d8e2d47dac6851e324307c6f163c5bce419b6e",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u2/trajectories.csv.gz": "de145f79d68b97c830cdf0e0e435326a855f43ea7a0cfc733fc93d60f8a919c1",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u2/events.csv": "cdbc8810dc32c8514e73ce2d56bc555ba8f189bbf44c26cf3307e56ff5ea39ec",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u2/ledger.csv": "c8eee06df65cc66781d386ab6ee0eef4926603be7f6727ea8e81c1405ab7d54b",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/evaluation/measurements/ref-itaewon-c01/1812000014/u3.json": "30135130bcc132da5367744b272f32dd63358715c55f4edd3da4bbffdc97adaf",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u3/gate1_job.json": "81e1ee1cb15ca09defabd899407ab0b0f919239309782ac0eaa28f2b5e097a7e",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u3/gate1_receipt.json": "f948763223d455cf80b75379311042ecf5c460235b645faf889157cbbb767c61",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u3/gate1_launch.json": "4a5969f50bb7436c2f8524326f6af0072bae5183546afda1d6c719cefd846c98",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u3/gate1_files.json": "c9e81d5e934a34d3064ab2b08995606d404e910cea5c94ff43efb93d96998461",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u3/trajectories.csv.gz": "aa2f9b34be3d894a5e74d393ff63004c3b611cc4675b47fd779610e5ef6c2eb8",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u3/events.csv": "61945461341f165039c4046aa3ce8db29772614ec16cba7cd634f10492f01388",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u3/ledger.csv": "bccdf040854e6700224163c7da64fd48d16da7f5afcc459332a40f40df3b1576",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/evaluation/measurements/ref-itaewon-c01/1812000014/u4.json": "da638b3fd3da4bda19f4fc72a7170ceeacbf261225f3615f40c59646370d40d6",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u4/gate1_job.json": "1d0411dd291fd492ecf3e8a772a49fd87df1ca687fa4c0216918e58554fb34ad",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u4/gate1_receipt.json": "91401dc067c413011547f40ae0b9fdf183c6cb985ddc31232a9e61a183311b6e",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u4/gate1_launch.json": "da4349887cadd2b0e90bf8724b737d34cad312f58d3e4c12e477f53a74b7e1eb",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u4/gate1_files.json": "899ebf65e18340d536701404b2b0c9cd879cec076f616337db9e56259c935d0b",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u4/trajectories.csv.gz": "f4ef76353cb9a2d78f270a2176d4da2de07eb6a0bb3759493ef2e9e84b9e1df6",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u4/events.csv": "b9f46057802a90353b48d50e50ebeda8f106e0b746d983d92e09902cdc7cc0ff",
+    "artifacts/itaewon_resident_rerun_20261205/paper_b_itaewon_native_order_scores_residents/pilot/native/ref-itaewon-c01/1812000014/u4/ledger.csv": "0be848712292792f2d3fcc774c7517bba50216fe1fb9d9016476216d2f5a5d3b",
+    "artifacts/itaewon_gate2_20261205/paper_b_itaewon_gate2_current/gate2_review.json": "d4d158287b99e6a1dc7f9323be6ba3cc61a815047bc68b701b33f7c8afda4c2b"
+  },
+  "world": {
+    "state": {
+      "north_blind_stock_people": 12.0,
+      "north_residual_dwell_s": 15.0,
+      "south_horizontal_rate_multiplier": 0.6545454545454545,
+      "station_pulse_people": 39.0,
+      "station_share_to_north_west": 0.46
+    },
+    "distance": 0.6554125824032221,
+    "support": "north_blind_stock_people/lower"
+  },
+  "actions": {
+    "u0": {
+      "A": {
+        "main_slope": {
+          "cells": 139,
+          "area_m2": 141.639896,
+          "minimum_support_m2": 0.523899,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 3.2386511738586026,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "western_bypass": {
+          "cells": 157,
+          "area_m2": 157.630135,
+          "minimum_support_m2": 0.545409,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 1.7962264633335963,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "eastern_bypass": {
+          "cells": 197,
+          "area_m2": 194.820033,
+          "minimum_support_m2": 0.521716,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 2.069592175938058,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "north_t_junction": {
+          "cells": 158,
+          "area_m2": 151.059374,
+          "minimum_support_m2": 0.512733,
+          "density_limit_people_m2": 4.0,
+          "peak_people_m2": 3.102065529557636,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        }
+      },
+      "B": {
+        "station_upstream_outside_domain": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        },
+        "station_queue_beyond_boundary": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        },
+        "south_queue_beyond_boundary": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        }
+      },
+      "grid_coverage_bound": {
+        "unknown_person_frames": 28,
+        "simultaneous_unmapped_peak": 1,
+        "possible_events": {
+          "main_slope": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "western_bypass": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "eastern_bypass": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "north_t_junction": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          }
+        },
+        "safe_under_worst_case_assignment": true
+      },
+      "A_exceeded": false,
+      "B_exceeded": false,
+      "density_B_safe": true,
+      "flows": {
+        "main_slope": {
+          "link": "main_slope",
+          "center_xy": [
+            -0.6764999999999999,
+            9.97709
+          ],
+          "axis_xy": [
+            -0.06765000773980401,
+            0.9977091141474075
+          ],
+          "width_m": 3.2,
+          "slope_degrees": 9.000001553628472,
+          "grade_factor": 0.8,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 180.0,
+            "through_s": 240.0,
+            "people_min": 21.0,
+            "south_to_north": 18,
+            "north_to_south": 3,
+            "nominal_people_min": 120.68571428571431
+          },
+          "crossings_after_issue": [
+            54,
+            7
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 180.0,
+            "through_s": 210.0,
+            "people_min": 28.0,
+            "south_to_north": 14,
+            "north_to_south": 0,
+            "nominal_people_min": 128.00000000000003
+          }
+        },
+        "western_bypass": {
+          "link": "western_bypass",
+          "center_xy": [
+            -56.0775,
+            16.006
+          ],
+          "axis_xy": [
+            -0.2252619966321133,
+            0.9742982258391493
+          ],
+          "width_m": 3.7,
+          "slope_degrees": 6.660607045075952,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 182.8,
+            "through_s": 242.8,
+            "people_min": 4.0,
+            "south_to_north": 0,
+            "north_to_south": 4,
+            "nominal_people_min": 166.5
+          },
+          "crossings_after_issue": [
+            0,
+            4
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 212.8,
+            "through_s": 242.8,
+            "people_min": 8.0,
+            "south_to_north": 0,
+            "north_to_south": 4,
+            "nominal_people_min": 166.5
+          }
+        },
+        "eastern_bypass": {
+          "link": "eastern_bypass",
+          "center_xy": [
+            93.448,
+            20.346999999999998
+          ],
+          "axis_xy": [
+            -0.06279977387477279,
+            0.9980261461511304
+          ],
+          "width_m": 4.8,
+          "slope_degrees": 7.026432845788367,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 322.4,
+            "through_s": 382.4,
+            "people_min": 21.0,
+            "south_to_north": 21,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          },
+          "crossings_after_issue": [
+            61,
+            1
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 344.6,
+            "through_s": 374.6,
+            "people_min": 34.0,
+            "south_to_north": 17,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          }
+        }
+      },
+      "initial_residents_unplaced_at_issue": 0,
+      "issue_s": 180.0,
+      "end_s": 1080.0,
+      "B_wait_person_s": 494.2,
+      "congestion_slowdown_person_s": 21668.729377777785,
+      "people": 1188,
+      "fps": 5,
+      "J_recomputed_person_s": 22162.929377777786,
+      "detour_recomputed_person_s": 0.0
+    },
+    "u1a": {
+      "A": {
+        "main_slope": {
+          "cells": 139,
+          "area_m2": 141.639896,
+          "minimum_support_m2": 0.523899,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 3.2386511738586026,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "western_bypass": {
+          "cells": 157,
+          "area_m2": 157.630135,
+          "minimum_support_m2": 0.545409,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 2.0,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "eastern_bypass": {
+          "cells": 197,
+          "area_m2": 194.820033,
+          "minimum_support_m2": 0.521716,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 2.069592175938058,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "north_t_junction": {
+          "cells": 158,
+          "area_m2": 151.059374,
+          "minimum_support_m2": 0.512733,
+          "density_limit_people_m2": 4.0,
+          "peak_people_m2": 3.102065529557636,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        }
+      },
+      "B": {
+        "station_upstream_outside_domain": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        },
+        "station_queue_beyond_boundary": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        },
+        "south_queue_beyond_boundary": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        }
+      },
+      "grid_coverage_bound": {
+        "unknown_person_frames": 18,
+        "simultaneous_unmapped_peak": 1,
+        "possible_events": {
+          "main_slope": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "western_bypass": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "eastern_bypass": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "north_t_junction": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          }
+        },
+        "safe_under_worst_case_assignment": true
+      },
+      "A_exceeded": false,
+      "B_exceeded": false,
+      "density_B_safe": true,
+      "flows": {
+        "main_slope": {
+          "link": "main_slope",
+          "center_xy": [
+            -0.6764999999999999,
+            9.97709
+          ],
+          "axis_xy": [
+            -0.06765000773980401,
+            0.9977091141474075
+          ],
+          "width_m": 3.2,
+          "slope_degrees": 9.000001553628472,
+          "grade_factor": 0.8,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 463.0,
+            "through_s": 523.0,
+            "people_min": 18.0,
+            "south_to_north": 18,
+            "north_to_south": 0,
+            "nominal_people_min": 128.00000000000003
+          },
+          "crossings_after_issue": [
+            27,
+            7
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 467.2,
+            "through_s": 497.2,
+            "people_min": 20.0,
+            "south_to_north": 10,
+            "north_to_south": 0,
+            "nominal_people_min": 128.00000000000003
+          }
+        },
+        "western_bypass": {
+          "link": "western_bypass",
+          "center_xy": [
+            -56.0775,
+            16.006
+          ],
+          "axis_xy": [
+            -0.2252619966321133,
+            0.9742982258391493
+          ],
+          "width_m": 3.7,
+          "slope_degrees": 6.660607045075952,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 354.4,
+            "through_s": 414.4,
+            "people_min": 17.0,
+            "south_to_north": 17,
+            "north_to_south": 0,
+            "nominal_people_min": 166.5
+          },
+          "crossings_after_issue": [
+            27,
+            4
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 362.2,
+            "through_s": 392.2,
+            "people_min": 24.0,
+            "south_to_north": 12,
+            "north_to_south": 0,
+            "nominal_people_min": 166.5
+          }
+        },
+        "eastern_bypass": {
+          "link": "eastern_bypass",
+          "center_xy": [
+            93.448,
+            20.346999999999998
+          ],
+          "axis_xy": [
+            -0.06279977387477279,
+            0.9980261461511304
+          ],
+          "width_m": 4.8,
+          "slope_degrees": 7.026432845788367,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 325.4,
+            "through_s": 385.4,
+            "people_min": 21.0,
+            "south_to_north": 21,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          },
+          "crossings_after_issue": [
+            61,
+            1
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 342.4,
+            "through_s": 372.4,
+            "people_min": 36.0,
+            "south_to_north": 18,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          }
+        }
+      },
+      "initial_residents_unplaced_at_issue": 0,
+      "issue_s": 180.0,
+      "end_s": 1080.0,
+      "B_wait_person_s": 520.8,
+      "congestion_slowdown_person_s": 21929.8861925926,
+      "people": 1188,
+      "fps": 5,
+      "J_recomputed_person_s": 24748.508614244445,
+      "detour_recomputed_person_s": 2297.8224216518474
+    },
+    "u1b": {
+      "A": {
+        "main_slope": {
+          "cells": 139,
+          "area_m2": 141.639896,
+          "minimum_support_m2": 0.523899,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 3.014332317471443,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "western_bypass": {
+          "cells": 157,
+          "area_m2": 157.630135,
+          "minimum_support_m2": 0.545409,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 1.7962264633335963,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "eastern_bypass": {
+          "cells": 197,
+          "area_m2": 194.820033,
+          "minimum_support_m2": 0.521716,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 2.8229216857667865,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "north_t_junction": {
+          "cells": 158,
+          "area_m2": 151.059374,
+          "minimum_support_m2": 0.512733,
+          "density_limit_people_m2": 4.0,
+          "peak_people_m2": 3.02829729207838,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        }
+      },
+      "B": {
+        "station_upstream_outside_domain": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        },
+        "station_queue_beyond_boundary": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        },
+        "south_queue_beyond_boundary": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        }
+      },
+      "grid_coverage_bound": {
+        "unknown_person_frames": 15,
+        "simultaneous_unmapped_peak": 1,
+        "possible_events": {
+          "main_slope": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "western_bypass": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "eastern_bypass": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "north_t_junction": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          }
+        },
+        "safe_under_worst_case_assignment": true
+      },
+      "A_exceeded": false,
+      "B_exceeded": false,
+      "density_B_safe": true,
+      "flows": {
+        "main_slope": {
+          "link": "main_slope",
+          "center_xy": [
+            -0.6764999999999999,
+            9.97709
+          ],
+          "axis_xy": [
+            -0.06765000773980401,
+            0.9977091141474075
+          ],
+          "width_m": 3.2,
+          "slope_degrees": 9.000001553628472,
+          "grade_factor": 0.8,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 180.0,
+            "through_s": 240.0,
+            "people_min": 18.0,
+            "south_to_north": 18,
+            "north_to_south": 0,
+            "nominal_people_min": 128.00000000000003
+          },
+          "crossings_after_issue": [
+            54,
+            0
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 180.0,
+            "through_s": 210.0,
+            "people_min": 28.0,
+            "south_to_north": 14,
+            "north_to_south": 0,
+            "nominal_people_min": 128.00000000000003
+          }
+        },
+        "western_bypass": {
+          "link": "western_bypass",
+          "center_xy": [
+            -56.0775,
+            16.006
+          ],
+          "axis_xy": [
+            -0.2252619966321133,
+            0.9742982258391493
+          ],
+          "width_m": 3.7,
+          "slope_degrees": 6.660607045075952,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 202.2,
+            "through_s": 262.2,
+            "people_min": 5.0,
+            "south_to_north": 0,
+            "north_to_south": 5,
+            "nominal_people_min": 166.5
+          },
+          "crossings_after_issue": [
+            0,
+            11
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 212.8,
+            "through_s": 242.8,
+            "people_min": 8.0,
+            "south_to_north": 0,
+            "north_to_south": 4,
+            "nominal_people_min": 166.5
+          }
+        },
+        "eastern_bypass": {
+          "link": "eastern_bypass",
+          "center_xy": [
+            93.448,
+            20.346999999999998
+          ],
+          "axis_xy": [
+            -0.06279977387477279,
+            0.9980261461511304
+          ],
+          "width_m": 4.8,
+          "slope_degrees": 7.026432845788367,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 324.0,
+            "through_s": 384.0,
+            "people_min": 21.0,
+            "south_to_north": 21,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          },
+          "crossings_after_issue": [
+            61,
+            1
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 340.0,
+            "through_s": 370.0,
+            "people_min": 34.0,
+            "south_to_north": 17,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          }
+        }
+      },
+      "initial_residents_unplaced_at_issue": 0,
+      "issue_s": 180.0,
+      "end_s": 1080.0,
+      "B_wait_person_s": 444.6,
+      "congestion_slowdown_person_s": 22011.071422222227,
+      "people": 1188,
+      "fps": 5,
+      "J_recomputed_person_s": 23219.54290863217,
+      "detour_recomputed_person_s": 763.8714864099474
+    },
+    "u2": {
+      "A": {
+        "main_slope": {
+          "cells": 139,
+          "area_m2": 141.639896,
+          "minimum_support_m2": 0.523899,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 3.368050259930105,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "western_bypass": {
+          "cells": 157,
+          "area_m2": 157.630135,
+          "minimum_support_m2": 0.545409,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 1.7962264633335963,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "eastern_bypass": {
+          "cells": 197,
+          "area_m2": 194.820033,
+          "minimum_support_m2": 0.521716,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 2.069592175938058,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "north_t_junction": {
+          "cells": 158,
+          "area_m2": 151.059374,
+          "minimum_support_m2": 0.512733,
+          "density_limit_people_m2": 4.0,
+          "peak_people_m2": 3.0,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        }
+      },
+      "B": {
+        "station_upstream_outside_domain": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        },
+        "station_queue_beyond_boundary": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        },
+        "south_queue_beyond_boundary": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        }
+      },
+      "grid_coverage_bound": {
+        "unknown_person_frames": 32,
+        "simultaneous_unmapped_peak": 1,
+        "possible_events": {
+          "main_slope": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "western_bypass": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "eastern_bypass": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          },
+          "north_t_junction": {
+            "density_event_possible": false,
+            "low_speed_event_possible": false
+          }
+        },
+        "safe_under_worst_case_assignment": true
+      },
+      "A_exceeded": false,
+      "B_exceeded": false,
+      "density_B_safe": true,
+      "flows": {
+        "main_slope": {
+          "link": "main_slope",
+          "center_xy": [
+            -0.6764999999999999,
+            9.97709
+          ],
+          "axis_xy": [
+            -0.06765000773980401,
+            0.9977091141474075
+          ],
+          "width_m": 3.2,
+          "slope_degrees": 9.000001553628472,
+          "grade_factor": 0.8,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 180.0,
+            "through_s": 240.0,
+            "people_min": 21.0,
+            "south_to_north": 18,
+            "north_to_south": 3,
+            "nominal_people_min": 120.68571428571431
+          },
+          "crossings_after_issue": [
+            54,
+            7
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 180.0,
+            "through_s": 210.0,
+            "people_min": 28.0,
+            "south_to_north": 14,
+            "north_to_south": 0,
+            "nominal_people_min": 128.00000000000003
+          }
+        },
+        "western_bypass": {
+          "link": "western_bypass",
+          "center_xy": [
+            -56.0775,
+            16.006
+          ],
+          "axis_xy": [
+            -0.2252619966321133,
+            0.9742982258391493
+          ],
+          "width_m": 3.7,
+          "slope_degrees": 6.660607045075952,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 182.8,
+            "through_s": 242.8,
+            "people_min": 4.0,
+            "south_to_north": 0,
+            "north_to_south": 4,
+            "nominal_people_min": 166.5
+          },
+          "crossings_after_issue": [
+            0,
+            4
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 212.8,
+            "through_s": 242.8,
+            "people_min": 8.0,
+            "south_to_north": 0,
+            "north_to_south": 4,
+            "nominal_people_min": 166.5
+          }
+        },
+        "eastern_bypass": {
+          "link": "eastern_bypass",
+          "center_xy": [
+            93.448,
+            20.346999999999998
+          ],
+          "axis_xy": [
+            -0.06279977387477279,
+            0.9980261461511304
+          ],
+          "width_m": 4.8,
+          "slope_degrees": 7.026432845788367,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 324.8,
+            "through_s": 384.8,
+            "people_min": 21.0,
+            "south_to_north": 21,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          },
+          "crossings_after_issue": [
+            61,
+            1
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 341.2,
+            "through_s": 371.2,
+            "people_min": 32.0,
+            "south_to_north": 16,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          }
+        }
+      },
+      "initial_residents_unplaced_at_issue": 0,
+      "issue_s": 180.0,
+      "end_s": 1080.0,
+      "B_wait_person_s": 891.2,
+      "congestion_slowdown_person_s": 21623.046222222227,
+      "people": 1188,
+      "fps": 5,
+      "J_recomputed_person_s": 23000.7213600287,
+      "detour_recomputed_person_s": 486.47513780647137
+    },
+    "u3": {
+      "A": {
+        "main_slope": {
+          "cells": 139,
+          "area_m2": 141.639896,
+          "minimum_support_m2": 0.523899,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 3.2386511738586026,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "western_bypass": {
+          "cells": 157,
+          "area_m2": 157.630135,
+          "minimum_support_m2": 0.545409,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 1.8272519338819984,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "eastern_bypass": {
+          "cells": 197,
+          "area_m2": 194.820033,
+          "minimum_support_m2": 0.521716,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 2.2137363036054705,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "north_t_junction": {
+          "cells": 158,
+          "area_m2": 151.059374,
+          "minimum_support_m2": 0.512733,
+          "density_limit_people_m2": 4.0,
+          "peak_people_m2": 3.102065529557636,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        }
+      },
+      "B": {
+        "station_upstream_outside_domain": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        },
+        "station_queue_beyond_boundary": {
+          "peak_people": 1,
+          "duration_s": 4.6,
+          "person_s": 4.6,
+          "first_s": 266.8
+        },
+        "south_queue_beyond_boundary": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        }
+      },
+      "grid_coverage_bound": null,
+      "A_exceeded": false,
+      "B_exceeded": true,
+      "density_B_safe": false,
+      "flows": {
+        "main_slope": {
+          "link": "main_slope",
+          "center_xy": [
+            -0.6764999999999999,
+            9.97709
+          ],
+          "axis_xy": [
+            -0.06765000773980401,
+            0.9977091141474075
+          ],
+          "width_m": 3.2,
+          "slope_degrees": 9.000001553628472,
+          "grade_factor": 0.8,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 463.0,
+            "through_s": 523.0,
+            "people_min": 18.0,
+            "south_to_north": 18,
+            "north_to_south": 0,
+            "nominal_people_min": 128.00000000000003
+          },
+          "crossings_after_issue": [
+            34,
+            7
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 463.8,
+            "through_s": 493.8,
+            "people_min": 22.0,
+            "south_to_north": 11,
+            "north_to_south": 0,
+            "nominal_people_min": 128.00000000000003
+          }
+        },
+        "western_bypass": {
+          "link": "western_bypass",
+          "center_xy": [
+            -56.0775,
+            16.006
+          ],
+          "axis_xy": [
+            -0.2252619966321133,
+            0.9742982258391493
+          ],
+          "width_m": 3.7,
+          "slope_degrees": 6.660607045075952,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 368.6,
+            "through_s": 428.6,
+            "people_min": 10.0,
+            "south_to_north": 10,
+            "north_to_south": 0,
+            "nominal_people_min": 166.5
+          },
+          "crossings_after_issue": [
+            20,
+            4
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 368.0,
+            "through_s": 398.0,
+            "people_min": 14.0,
+            "south_to_north": 7,
+            "north_to_south": 0,
+            "nominal_people_min": 166.5
+          }
+        },
+        "eastern_bypass": {
+          "link": "eastern_bypass",
+          "center_xy": [
+            93.448,
+            20.346999999999998
+          ],
+          "axis_xy": [
+            -0.06279977387477279,
+            0.9980261461511304
+          ],
+          "width_m": 4.8,
+          "slope_degrees": 7.026432845788367,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 497.6,
+            "through_s": 557.6,
+            "people_min": 18.0,
+            "south_to_north": 18,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          },
+          "crossings_after_issue": [
+            61,
+            1
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 497.79999999999995,
+            "through_s": 527.8,
+            "people_min": 28.0,
+            "south_to_north": 14,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          }
+        }
+      },
+      "initial_residents_unplaced_at_issue": 0,
+      "issue_s": 180.0,
+      "end_s": 1080.0,
+      "B_wait_person_s": 1956.2,
+      "congestion_slowdown_person_s": 21667.73194074075,
+      "people": 1188,
+      "fps": 5,
+      "J_recomputed_person_s": 25562.68172133805,
+      "detour_recomputed_person_s": 1938.7497805973014
+    },
+    "u4": {
+      "A": {
+        "main_slope": {
+          "cells": 139,
+          "area_m2": 141.639896,
+          "minimum_support_m2": 0.523899,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 3.014332317471443,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "western_bypass": {
+          "cells": 157,
+          "area_m2": 157.630135,
+          "minimum_support_m2": 0.545409,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 1.7962264633335963,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "eastern_bypass": {
+          "cells": 197,
+          "area_m2": 194.820033,
+          "minimum_support_m2": 0.521716,
+          "density_limit_people_m2": 3.0,
+          "peak_people_m2": 2.2137363036054705,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        },
+        "north_t_junction": {
+          "cells": 158,
+          "area_m2": 151.059374,
+          "minimum_support_m2": 0.512733,
+          "density_limit_people_m2": 4.0,
+          "peak_people_m2": 3.5266681809892657,
+          "density_event": null,
+          "density_exposed_person_s": 0.0,
+          "mobile_exposed_person_s": 0.0,
+          "low_speed_lock_event": null,
+          "low_speed_lock_cell_s": 0.0,
+          "low_speed_lock_person_s": 0.0
+        }
+      },
+      "B": {
+        "station_upstream_outside_domain": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        },
+        "station_queue_beyond_boundary": {
+          "peak_people": 1,
+          "duration_s": 4.6,
+          "person_s": 4.6,
+          "first_s": 266.8
+        },
+        "south_queue_beyond_boundary": {
+          "peak_people": 0,
+          "duration_s": 0.0,
+          "person_s": 0.0,
+          "first_s": null
+        }
+      },
+      "grid_coverage_bound": null,
+      "A_exceeded": false,
+      "B_exceeded": true,
+      "density_B_safe": false,
+      "flows": {
+        "main_slope": {
+          "link": "main_slope",
+          "center_xy": [
+            -0.6764999999999999,
+            9.97709
+          ],
+          "axis_xy": [
+            -0.06765000773980401,
+            0.9977091141474075
+          ],
+          "width_m": 3.2,
+          "slope_degrees": 9.000001553628472,
+          "grade_factor": 0.8,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 180.0,
+            "through_s": 240.0,
+            "people_min": 18.0,
+            "south_to_north": 18,
+            "north_to_south": 0,
+            "nominal_people_min": 128.00000000000003
+          },
+          "crossings_after_issue": [
+            54,
+            0
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 180.0,
+            "through_s": 210.0,
+            "people_min": 28.0,
+            "south_to_north": 14,
+            "north_to_south": 0,
+            "nominal_people_min": 128.00000000000003
+          }
+        },
+        "western_bypass": {
+          "link": "western_bypass",
+          "center_xy": [
+            -56.0775,
+            16.006
+          ],
+          "axis_xy": [
+            -0.2252619966321133,
+            0.9742982258391493
+          ],
+          "width_m": 3.7,
+          "slope_degrees": 6.660607045075952,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 202.2,
+            "through_s": 262.2,
+            "people_min": 5.0,
+            "south_to_north": 0,
+            "north_to_south": 5,
+            "nominal_people_min": 166.5
+          },
+          "crossings_after_issue": [
+            0,
+            11
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 212.8,
+            "through_s": 242.8,
+            "people_min": 8.0,
+            "south_to_north": 0,
+            "north_to_south": 4,
+            "nominal_people_min": 166.5
+          }
+        },
+        "eastern_bypass": {
+          "link": "eastern_bypass",
+          "center_xy": [
+            93.448,
+            20.346999999999998
+          ],
+          "axis_xy": [
+            -0.06279977387477279,
+            0.9980261461511304
+          ],
+          "width_m": 4.8,
+          "slope_degrees": 7.026432845788367,
+          "grade_factor": 0.9,
+          "window_s": 60,
+          "peak_window": {
+            "from_s": 493.6,
+            "through_s": 553.6,
+            "people_min": 18.0,
+            "south_to_north": 18,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          },
+          "crossings_after_issue": [
+            61,
+            1
+          ],
+          "thresholds": {
+            "0.85": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.0": {
+              "exceeds": false,
+              "worst_event": null
+            },
+            "1.15": {
+              "exceeds": false,
+              "worst_event": null
+            }
+          },
+          "diagnostic_peak_window": {
+            "from_s": 511.79999999999995,
+            "through_s": 541.8,
+            "people_min": 28.0,
+            "south_to_north": 14,
+            "north_to_south": 0,
+            "nominal_people_min": 216.0
+          }
+        }
+      },
+      "initial_residents_unplaced_at_issue": 0,
+      "issue_s": 180.0,
+      "end_s": 1080.0,
+      "B_wait_person_s": 1994.0,
+      "congestion_slowdown_person_s": 21501.67860740741,
+      "people": 1188,
+      "fps": 5,
+      "J_recomputed_person_s": 24290.181299472995,
+      "detour_recomputed_person_s": 794.5026920655854
+    }
+  },
+  "engineering_development_context": {
+    "scope": "separate Gate2/Gate3 native engineering prototypes; not c000/c001 score worlds",
+    "gate2": {
+      "paper_b_itaewon_west_bypass_load": {
+        "west-mid-northbound": {
+          "u0": {
+            "space_safe": true,
+            "J_person_s": 105961.4962814815,
+            "peak_people_min": {
+              "main_slope": 111.0,
+              "western_bypass": 95.0,
+              "eastern_bypass": 22.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 120.15855855855858,
+              "western_bypass": 150.3757894736842,
+              "eastern_bypass": 188.50909090909093
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1a": {
+            "space_safe": false,
+            "J_person_s": 78836.99890979931,
+            "peak_people_min": {
+              "main_slope": 34.0,
+              "western_bypass": 121.0,
+              "eastern_bypass": 22.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 166.5,
+              "eastern_bypass": 188.50909090909093
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": {
+              "location": "south_queue_beyond_boundary",
+              "unit": "people",
+              "extra": 2,
+              "pct": 3.9215686274509802,
+              "start_s": 266.0,
+              "duration_s": 3.0
+            }
+          },
+          "u1b": {
+            "space_safe": true,
+            "J_person_s": 83850.10188202765,
+            "peak_people_min": {
+              "main_slope": 100.0,
+              "western_bypass": 98.0,
+              "eastern_bypass": 22.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 159.02448979591836,
+              "eastern_bypass": 188.50909090909093
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          }
+        },
+        "west-high-northbound": {
+          "u0": {
+            "space_safe": false,
+            "J_person_s": 129205.68331851854,
+            "peak_people_min": {
+              "main_slope": 120.0,
+              "western_bypass": 100.0,
+              "eastern_bypass": 23.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 119.89333333333336,
+              "western_bypass": 166.5,
+              "eastern_bypass": 185.94782608695652
+            },
+            "capacity_exceeded": {
+              "main_slope": true,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": {
+              "location": "main_slope",
+              "unit": "people/min",
+              "extra": 0.10666666666664071,
+              "pct": 0.08896797153022744,
+              "start_s": 298.8,
+              "duration_s": 0.2
+            }
+          },
+          "u1a": {
+            "space_safe": false,
+            "J_person_s": 118885.96985076489,
+            "peak_people_min": {
+              "main_slope": 33.0,
+              "western_bypass": 130.0,
+              "eastern_bypass": 23.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 166.5,
+              "eastern_bypass": 185.94782608695652
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": {
+              "location": "south_queue_beyond_boundary",
+              "unit": "people",
+              "extra": 4,
+              "pct": 7.8431372549019605,
+              "start_s": 262.0,
+              "duration_s": 8.2
+            }
+          },
+          "u1b": {
+            "space_safe": true,
+            "J_person_s": 113910.59424048646,
+            "peak_people_min": {
+              "main_slope": 103.0,
+              "western_bypass": 108.0,
+              "eastern_bypass": 23.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 160.33333333333331,
+              "eastern_bypass": 185.94782608695652
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          }
+        }
+      },
+      "paper_b_itaewon_gate2_west_tail_72": {
+        "west-mid-northbound": {
+          "u0": {
+            "space_safe": false,
+            "J_person_s": 74501.38733333335,
+            "peak_people_min": {
+              "main_slope": 120.0,
+              "western_bypass": 151.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 118.61333333333336,
+              "western_bypass": 155.03245033112583,
+              "eastern_bypass": 172.8
+            },
+            "capacity_exceeded": {
+              "main_slope": true,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": {
+              "location": "south_queue_beyond_boundary",
+              "unit": "people",
+              "extra": 1,
+              "pct": 1.9607843137254901,
+              "start_s": 265.4,
+              "duration_s": 1.2
+            }
+          },
+          "u1a": {
+            "space_safe": false,
+            "J_person_s": 78473.77786233577,
+            "peak_people_min": {
+              "main_slope": 25.0,
+              "western_bypass": 151.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 155.03245033112583,
+              "eastern_bypass": 172.8
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": {
+              "location": "south_queue_beyond_boundary",
+              "unit": "people",
+              "extra": 1,
+              "pct": 1.9607843137254901,
+              "start_s": 256.8,
+              "duration_s": 2.6
+            }
+          },
+          "u1b": {
+            "space_safe": true,
+            "J_person_s": 85385.81751433565,
+            "peak_people_min": {
+              "main_slope": 98.0,
+              "western_bypass": 152.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 154.66973684210527,
+              "eastern_bypass": 172.8
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          }
+        },
+        "west-mid-southbound": {
+          "u0": {
+            "space_safe": true,
+            "J_person_s": 62711.96014814816,
+            "peak_people_min": {
+              "main_slope": 118.0,
+              "western_bypass": 151.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 122.35932203389832,
+              "western_bypass": 155.03245033112583,
+              "eastern_bypass": 172.8
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1a": {
+            "space_safe": true,
+            "J_person_s": 41036.703294837396,
+            "peak_people_min": {
+              "main_slope": 105.0,
+              "western_bypass": 152.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 155.10789473684213,
+              "eastern_bypass": 172.8
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1b": {
+            "space_safe": false,
+            "J_person_s": 71471.04286182595,
+            "peak_people_min": {
+              "main_slope": 18.0,
+              "western_bypass": 153.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 155.18235294117648,
+              "eastern_bypass": 172.8
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": {
+              "location": "north_t_junction",
+              "unit": "people/m2",
+              "extra": 4.735347130514656,
+              "pct": 118.3836782628664,
+              "start_s": 244.8,
+              "duration_s": 68.0
+            }
+          }
+        }
+      },
+      "paper_b_itaewon_route_construction_offset": {
+        "offset-northbound": {
+          "u0": {
+            "space_safe": false,
+            "J_person_s": 25448.15487407408,
+            "peak_people_min": {
+              "main_slope": 42.0,
+              "western_bypass": 32.0,
+              "eastern_bypass": 25.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 102.40000000000002,
+              "western_bypass": 166.5,
+              "eastern_bypass": 177.98400000000004
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": {
+              "location": "south_queue_beyond_boundary",
+              "unit": "people",
+              "extra": 1,
+              "pct": 1.9607843137254901,
+              "start_s": 307.0,
+              "duration_s": 2.4
+            }
+          },
+          "u1a": {
+            "space_safe": true,
+            "J_person_s": 27783.61932831408,
+            "peak_people_min": {
+              "main_slope": 24.0,
+              "western_bypass": 32.0,
+              "eastern_bypass": 25.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 166.5,
+              "eastern_bypass": 177.98400000000004
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1b": {
+            "space_safe": true,
+            "J_person_s": 27119.95989178193,
+            "peak_people_min": {
+              "main_slope": 23.0,
+              "western_bypass": 32.0,
+              "eastern_bypass": 25.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 166.5,
+              "eastern_bypass": 177.98400000000004
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          }
+        },
+        "offset-southbound": {
+          "u0": {
+            "space_safe": true,
+            "J_person_s": 25941.348770370372,
+            "peak_people_min": {
+              "main_slope": 33.0,
+              "western_bypass": 32.0,
+              "eastern_bypass": 25.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 112.4848484848485,
+              "western_bypass": 166.5,
+              "eastern_bypass": 177.98400000000004
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1a": {
+            "space_safe": true,
+            "J_person_s": 25995.159589809053,
+            "peak_people_min": {
+              "main_slope": 24.0,
+              "western_bypass": 32.0,
+              "eastern_bypass": 25.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 166.5,
+              "eastern_bypass": 177.98400000000004
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1b": {
+            "space_safe": true,
+            "J_person_s": 26405.477982001168,
+            "peak_people_min": {
+              "main_slope": 18.0,
+              "western_bypass": 32.0,
+              "eastern_bypass": 25.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 116.62222222222225,
+              "western_bypass": 166.5,
+              "eastern_bypass": 177.98400000000004
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          }
+        }
+      },
+      "paper_b_itaewon_route_construction_offset_confirmation": {
+        "offset-northbound": {
+          "u0": {
+            "space_safe": true,
+            "J_person_s": 24971.8248888889,
+            "peak_people_min": {
+              "main_slope": 43.0,
+              "western_bypass": 39.0,
+              "eastern_bypass": 26.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 105.37674418604652,
+              "western_bypass": 166.5,
+              "eastern_bypass": 182.76923076923077
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1a": {
+            "space_safe": true,
+            "J_person_s": 27485.50288649306,
+            "peak_people_min": {
+              "main_slope": 24.0,
+              "western_bypass": 39.0,
+              "eastern_bypass": 26.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 166.5,
+              "eastern_bypass": 182.76923076923077
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1b": {
+            "space_safe": true,
+            "J_person_s": 25188.78666075505,
+            "peak_people_min": {
+              "main_slope": 20.0,
+              "western_bypass": 39.0,
+              "eastern_bypass": 26.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 166.5,
+              "eastern_bypass": 182.76923076923077
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          }
+        },
+        "offset-southbound": {
+          "u0": {
+            "space_safe": true,
+            "J_person_s": 25052.491481481487,
+            "peak_people_min": {
+              "main_slope": 38.0,
+              "western_bypass": 39.0,
+              "eastern_bypass": 26.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 110.4842105263158,
+              "western_bypass": 166.5,
+              "eastern_bypass": 182.76923076923077
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1a": {
+            "space_safe": true,
+            "J_person_s": 25317.032411338736,
+            "peak_people_min": {
+              "main_slope": 25.0,
+              "western_bypass": 39.0,
+              "eastern_bypass": 26.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 166.5,
+              "eastern_bypass": 182.76923076923077
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1b": {
+            "space_safe": true,
+            "J_person_s": 26965.53790468225,
+            "peak_people_min": {
+              "main_slope": 12.0,
+              "western_bypass": 39.0,
+              "eastern_bypass": 26.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 166.5,
+              "eastern_bypass": 182.76923076923077
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          }
+        }
+      },
+      "paper_b_itaewon_gate2_west_tail_confirmation": {
+        "west-mid-northbound": {
+          "u0": {
+            "space_safe": false,
+            "J_person_s": 69295.21417777779,
+            "peak_people_min": {
+              "main_slope": 120.0,
+              "western_bypass": 145.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 119.89333333333336,
+              "western_bypass": 155.93586206896552,
+              "eastern_bypass": 178.9714285714286
+            },
+            "capacity_exceeded": {
+              "main_slope": true,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": {
+              "location": "south_queue_beyond_boundary",
+              "unit": "people",
+              "extra": 1,
+              "pct": 1.9607843137254901,
+              "start_s": 254.6,
+              "duration_s": 2.0
+            }
+          },
+          "u1a": {
+            "space_safe": false,
+            "J_person_s": 74970.38232438164,
+            "peak_people_min": {
+              "main_slope": 28.0,
+              "western_bypass": 145.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 155.93586206896552,
+              "eastern_bypass": 178.9714285714286
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": {
+              "location": "south_queue_beyond_boundary",
+              "unit": "people",
+              "extra": 1,
+              "pct": 1.9607843137254901,
+              "start_s": 241.4,
+              "duration_s": 0.6
+            }
+          },
+          "u1b": {
+            "space_safe": true,
+            "J_person_s": 109064.85085387064,
+            "peak_people_min": {
+              "main_slope": 99.0,
+              "western_bypass": 146.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 156.0082191780822,
+              "eastern_bypass": 178.9714285714286
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          }
+        },
+        "west-mid-southbound": {
+          "u0": {
+            "space_safe": true,
+            "J_person_s": 34729.020518518526,
+            "peak_people_min": {
+              "main_slope": 116.0,
+              "western_bypass": 147.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 122.70344827586209,
+              "western_bypass": 156.0795918367347,
+              "eastern_bypass": 178.9714285714286
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1a": {
+            "space_safe": true,
+            "J_person_s": 39611.86765627457,
+            "peak_people_min": {
+              "main_slope": 104.0,
+              "western_bypass": 147.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 128.00000000000003,
+              "western_bypass": 156.0795918367347,
+              "eastern_bypass": 178.9714285714286
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": null
+          },
+          "u1b": {
+            "space_safe": false,
+            "J_person_s": 66748.04520411008,
+            "peak_people_min": {
+              "main_slope": 20.0,
+              "western_bypass": 147.0,
+              "eastern_bypass": 28.0
+            },
+            "capacity_at_peak_people_min": {
+              "main_slope": 107.52000000000002,
+              "western_bypass": 156.0795918367347,
+              "eastern_bypass": 178.9714285714286
+            },
+            "capacity_exceeded": {
+              "main_slope": false,
+              "western_bypass": false,
+              "eastern_bypass": false
+            },
+            "worst_safety_event": {
+              "location": "north_t_junction",
+              "unit": "people/m2",
+              "extra": 5.1214397768051665,
+              "pct": 128.03599442012916,
+              "start_s": 247.8,
+              "duration_s": 31.6
+            }
+          }
+        }
+      }
+    }
+  }
+}

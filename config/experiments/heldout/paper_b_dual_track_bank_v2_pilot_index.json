@@ -1,0 +1,139 @@
+{
+  "schema": 2,
+  "scope": "abstract_no_geometry",
+  "records": [
+    {
+      "id": "main-01",
+      "track": "natural_stratified_main",
+      "split": "calibration",
+      "source_stratum": "input_a",
+      "family": "main-01-family",
+      "history_ref": "e0203c5ea83f1bc36f1ea627b93eadb960f7b005ae32f6546cd9cee8eefcb1e4",
+      "roster_ref": "b0d5dd604d7962d9a352278ec3c90dc3428c91da1838a3d6e6c4df2a7360490b",
+      "prefix_ref": "64ee6e9ffa3866d48020e85070641c1d6f146a29666093ec6a6848315ca3debf",
+      "reviewed": true
+    },
+    {
+      "id": "main-02",
+      "track": "natural_stratified_main",
+      "split": "calibration",
+      "source_stratum": "input_b",
+      "family": "main-02-family",
+      "history_ref": "5f1334843b622aed1dc0d1741a9617c7931e8e6cd8051c645786fc45edeb486e",
+      "roster_ref": "1a0b4824ae3ea401d7799d65253ba33d69c0b3093c9a1076e2872b5d90038eb6",
+      "prefix_ref": "39272b5f07a6db81bd2d8e302bf414088bca613ec43f5ddb3677f471082be40f",
+      "reviewed": true
+    },
+    {
+      "id": "main-03",
+      "track": "natural_stratified_main",
+      "split": "validation",
+      "source_stratum": "input_a",
+      "family": "main-03-family",
+      "history_ref": "3e70b812f12cd9daeb791669b0a9fcdd054188faff982e4cc36637f969b344ca",
+      "roster_ref": "4f9b5ba6853f8458fa5222103385c88120c94b113b1f8d7f538ed6c854ea2da1",
+      "prefix_ref": "b76336d278cc07783584a00394c2bad0746403e681547758999b8c7faf8bf441",
+      "reviewed": true
+    },
+    {
+      "id": "main-04",
+      "track": "natural_stratified_main",
+      "split": "validation",
+      "source_stratum": "input_a",
+      "family": "main-04-family",
+      "history_ref": "a79ceec0664409867855e7ca77df0e25ca277fdf7ebaff5979e6e489d024f9cf",
+      "roster_ref": "8654c7db4c8d3688ecb83167c0193059cec47c962200ebb79a62c591b3cc174a",
+      "prefix_ref": "6438585959b2f6d7768736e959e2ccdb34fe8e2e5f68673f02c016cbfcd72ac5",
+      "reviewed": true
+    },
+    {
+      "id": "main-05",
+      "track": "natural_stratified_main",
+      "split": "validation",
+      "source_stratum": "input_a",
+      "family": "main-05-family",
+      "history_ref": "78531ef499c01a965b1623d906e7121895fe7a5ceec1045133ba1d2ab205185a",
+      "roster_ref": "7a2532eb831b3b791c0677ecbb7483311a17314fd4ca6eaa1a6393983468033b",
+      "prefix_ref": "60f1f74f04c97d1156119239a3f0b6875fbf6b02ce72c27041d31c57b8b17fe9",
+      "reviewed": true
+    },
+    {
+      "id": "main-06",
+      "track": "natural_stratified_main",
+      "split": "validation",
+      "source_stratum": "input_b",
+      "family": "main-06-family",
+      "history_ref": "3f1f042f0e207db40edf4575cea8214b1439b78f8f75bf90fe4f70190931ff36",
+      "roster_ref": "0a9686dfc9224943f2fe204ea8b4d462258d4e139d8230fdcc8bf4d7fa7f9dab",
+      "prefix_ref": "1f00d1939c429b3cb26702f7c9964d2f7e8f6c1cf73806fc6671da5c7f073abe",
+      "reviewed": true
+    },
+    {
+      "id": "main-07",
+      "track": "natural_stratified_main",
+      "split": "validation",
+      "source_stratum": "input_b",
+      "family": "main-07-family",
+      "history_ref": "e778188073d9d0eb23980b3fd3657ffc78718ef79d985a402f1b85350c3bb7d8",
+      "roster_ref": "521b1a73b96b6ca92c3dd2a9f003daf8d5287942a043df6156b2dd0f8864d24d",
+      "prefix_ref": "f9f44de596f4e9592b883fc6084ee5a8a257a964e9d4dca71562aae40186b079",
+      "reviewed": true
+    },
+    {
+      "id": "main-08",
+      "track": "natural_stratified_main",
+      "split": "validation",
+      "source_stratum": "input_b",
+      "family": "main-08-family",
+      "history_ref": "048c235cfdd276505a39a8542a6f102a8966674e3b887dc4eaa4073c0b160e4c",
+      "roster_ref": "2c917cf4e0ed8a52ef2a5e1282656f6a7d9caf4316a7c24247003a6cfa93e7d7",
+      "prefix_ref": "75170228afc68cb3989688eececba7362fb69f3216b64dcb45a5031dd0689075",
+      "reviewed": true
+    },
+    {
+      "id": "stress-01",
+      "track": "macro_prescreened_stress",
+      "split": "calibration",
+      "source_stratum": "input_a",
+      "family": "stress-01-family",
+      "history_ref": "00da82ba2b19ce9e6e06fe076cff50ab3808419344cb241fec663dc44960b0c6",
+      "roster_ref": "a8b7de17db100ba8210d3595a9c527d30235376ff6452e5ebea756884251ecce",
+      "prefix_ref": "f1c571fa76721baecc38476066bb78a8e96000a752b9e3b2a60b279e2e27ee37",
+      "reviewed": true
+    },
+    {
+      "id": "stress-02",
+      "track": "macro_prescreened_stress",
+      "split": "calibration",
+      "source_stratum": "input_a",
+      "family": "stress-02-family",
+      "history_ref": "7408d1bb93591dcabe421890bbd504335ebf601a398fc6cd355168aa920c2ecf",
+      "roster_ref": "7fd0cda4dec042c63dde8c1465fdfb006eb40e0c9fe2a089259a7bbd70b8360a",
+      "prefix_ref": "2a82dce649cc2b4744d0388ead144c55410352d20baaf789e6485e7492548184",
+      "reviewed": true
+    },
+    {
+      "id": "stress-03",
+      "track": "macro_prescreened_stress",
+      "split": "validation",
+      "source_stratum": "input_b",
+      "family": "stress-03-family",
+      "history_ref": "bcb087366cac46439e30696e13fc584dbf1e218bc835fdef1a7f8fe9804ea68a",
+      "roster_ref": "27cf4fdecaf432ddf94e5408c09a007ca7d94c58522039312c8c9b3777df77de",
+      "prefix_ref": "0bfc90b65206f89f25ae99a10d191c86c4478c4f9ca20a14d0498d18e928fb4c",
+      "reviewed": true
+    },
+    {
+      "id": "stress-04",
+      "track": "macro_prescreened_stress",
+      "split": "validation",
+      "source_stratum": "input_b",
+      "family": "stress-04-family",
+      "history_ref": "9ef85767433a14cc693f79e5aed4c46748d9d3aec294d8f0291d67483fe09bb2",
+      "roster_ref": "d6a862c27002d4aabdd8474ce52a424fd8ee95545c3c3d2d7f1bf0c71ff79351",
+      "prefix_ref": "43a326b95a4c52bdc38035391d10368d999745d0a6e54ce17ae993e84ae0aafd",
+      "reviewed": true
+    }
+  ],
+  "formal_benchmark_allowed": false
+}

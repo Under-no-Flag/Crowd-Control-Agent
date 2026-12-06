@@ -2,15 +2,22 @@
 
 import csv
 from dataclasses import asdict, dataclass
+from functools import cached_property
 from math import ceil, floor
 
 import numpy as np
-from shapely import intersects_xy, prepare, union_all
+from shapely import STRtree, distance, intersects_xy, points, prepare, union_all
 from shapely.geometry import box
 
 from ..provenance import read
 from ..simulation.urban_control_geometry import STATION_SOURCE, footprint
 from .open_scene_metrics import Redline, sustained
+
+
+def validate_boundary_snap_m(boundary_snap_m):
+    if not 0.0 <= boundary_snap_m <= 0.25:
+        raise ValueError("grid_boundary_snap_m must be between 0 and 0.25 m")
+    return boundary_snap_m
 
 
 @dataclass
@@ -25,6 +32,11 @@ class Grid:
     footprint: object
     neighbors: tuple[str, ...]
     neighboring_footprint: object
+    cell_geometries: tuple
+
+    @cached_property
+    def _cell_tree(self):
+        return STRtree(self.cell_geometries)
 
     def lookup(self, x, y):
         # Measure recorded centre positions. The sub-millimetre tolerance accounts for CSV rounding at edges.
@@ -38,6 +50,37 @@ class Grid:
                      & (y >= yy + dy - .001) & (y <= yy + dy + 1.001))
             ids[valid] = self.cells[i[valid], j[valid]]
         return ids
+
+    def map_points(self, x, y, own, *, boundary_snap_m=0.10):
+        """Map local samples to cells, returning cell IDs, transition and missing masks."""
+        boundary_snap_m = validate_boundary_snap_m(boundary_snap_m)
+        inside = intersects_xy(self.footprint, x, y)
+        cell = np.full(x.size, -1, dtype=int)
+        cell[inside] = self.lookup(x[inside], y[inside])
+        leaves = own & ~inside
+        transition = np.zeros(x.size, dtype=bool)
+        transition[leaves] = intersects_xy(self.neighboring_footprint, x[leaves], y[leaves])
+        missing = (inside & (cell < 0)) | (leaves & ~transition)
+
+        # Only exceptional samples need exact geometry distances; preserve the
+        # regular lookup and the precedence of adjacent-surface transitions.
+        candidates = np.flatnonzero(missing)
+        if candidates.size and self.cell_geometries:
+            locations = points(x[candidates], y[candidates])
+            close = inside[candidates] | (distance(locations, self.footprint) <= boundary_snap_m)
+            candidates, locations = candidates[close], locations[close]
+            if candidates.size:
+                (sample, nearest), distances = self._cell_tree.query_nearest(
+                    locations, all_matches=True, return_distance=True)
+                # Inside-footprint lookup failures additionally require a cell
+                # within tolerance. Outside samples already passed the footprint test.
+                keep = ~inside[candidates[sample]] | (distances <= boundary_snap_m)
+                best = np.full(candidates.size, len(self.area), dtype=int)
+                np.minimum.at(best, sample[keep], nearest[keep])
+                snapped = best < len(self.area)
+                cell[candidates[snapped]] = best[snapped]
+                missing[candidates[snapped]] = False
+        return cell, transition, missing
 
 
 def analysis_grid(name, surfaces, area, limit, minimum_support, neighbors, neighboring_area):
@@ -83,7 +126,8 @@ def analysis_grid(name, surfaces, area, limit, minimum_support, neighbors, neigh
     prepare(support)
     prepare(adjacent)
     return Grid(name, surfaces, np.array([areas[key] for key in anchors]), anchors, (lo_x, lo_y), cells, limit,
-                support, neighbors, adjacent)
+                support, neighbors, adjacent,
+                tuple(union_all([sections[section] for section in groups[key]]) for key in anchors))
 
 
 def registered_grids(job, scene, settings):
@@ -207,7 +251,7 @@ def _peak(values, fps, cut):
             "first_s": float((nonzero[0] + cut) / fps) if nonzero.size else None}
 
 
-def _grid_result(grid, count, mobile, speed_sum, fps, cut, zone, settings):
+def _grid_result(grid, count, mobile, speed_sum, fps, cut, zone, settings, *, facility_context=None):
     density = count / grid.area[:, None]
     exposed = persistent(density > grid.limit, zone["density_duration_s"] * fps)
     slow = ((mobile >= settings["minimum_lock_walkers"]) & (speed_sum < zone["low_speed_m_s"] * mobile))
@@ -226,19 +270,30 @@ def _grid_result(grid, count, mobile, speed_sum, fps, cut, zone, settings):
         lock_event = asdict(sustained(Redline(grid.name, "m/s", zone["low_speed_m_s"], zone["low_speed_duration_s"],
                                              below=True), values, fps).worst)
         lock_event.update(cell_lower_left=list(grid.centers[cell]), start_s=lock_event["start_s"] + cut / fps)
-    return {"cells": len(grid.area), "area_m2": round(float(grid.area.sum()), 6),
+    result = {"cells": len(grid.area), "area_m2": round(float(grid.area.sum()), 6),
             "minimum_support_m2": round(float(grid.area.min()), 6), "density_limit_people_m2": grid.limit,
             "peak_people_m2": float(density.max()), "density_event": event,
             "density_exposed_person_s": float(count[exposed].sum() / fps),
             "mobile_exposed_person_s": float(mobile[exposed].sum() / fps),
             "low_speed_lock_event": lock_event, "low_speed_lock_cell_s": float(locked.sum() / fps),
             "low_speed_lock_person_s": float(mobile[locked].sum() / fps)}
+    if facility_context is not None:
+        from ..analysis.facility_exceedance import facility_record
+
+        speed = np.divide(speed_sum, mobile, out=np.full_like(speed_sum, zone["low_speed_m_s"]),
+                          where=mobile >= settings["minimum_lock_walkers"])
+        result["facility_summary"] = [
+            facility_record(grid.name, "density_people_m2", density, grid.limit, exposed, **facility_context),
+            facility_record(grid.name, "low_speed_m_s", speed, zone["low_speed_m_s"], locked,
+                            below=True, **facility_context)]
+    return result
 
 
 def replay_branch(folder, job, receipt, scene, settings, grids):
     # Chunked reads keep the native runs and the offline replay within local memory limits.
     import pandas as pd
 
+    boundary_snap_m = validate_boundary_snap_m(settings.get("grid_boundary_snap_m", 0.10))
     fps, cut, end = (job[k] for k in ("fps", "issue_frame", "duration_frames"))
     horizon = end - cut
     roster_size = len(job["roster"])
@@ -262,7 +317,9 @@ def replay_branch(folder, job, receipt, scene, settings, grids):
     speed_reference = settings["walking_reference_m_s"]
     queue_threshold = zone_a["low_speed_m_s"]
 
-    for chunk in pd.read_csv(folder/"trajectories.csv.gz", usecols=names, dtype=dtypes, chunksize=250_000):
+    # Match the recount's float() parsing at the exact snapping-distance cutoff.
+    for chunk in pd.read_csv(folder/"trajectories.csv.gz", usecols=names, dtype=dtypes,
+                             float_precision="round_trip", chunksize=250_000):
         chunk = chunk[chunk["frame"] >= cut]
         if chunk.empty:
             continue
@@ -296,25 +353,27 @@ def replay_branch(folder, job, receipt, scene, settings, grids):
         for g, (count, walking, speed_sum) in zip(grids, grid_counts, strict=True):
             own = np.isin(surface, g.surfaces)
             local = np.flatnonzero(own | np.isin(surface, g.neighbors))
-            belongs = intersects_xy(g.footprint, x[local], y[local])
-            leaves = local[own[local] & ~belongs]
-            on_landing = intersects_xy(g.neighboring_footprint, x[leaves], y[leaves])
-            transitions[g.name] += int(on_landing.sum())
-            missing[g.name] += int((~on_landing).sum())
-            here = local[belongs]
-            cell = g.lookup(x[here], y[here])
+            cell, transition, unmapped = g.map_points(x[local], y[local], own[local],
+                                                     boundary_snap_m=boundary_snap_m)
+            transitions[g.name] += int(transition.sum())
+            missing[g.name] += int(unmapped.sum())
             present = cell >= 0
-            missing[g.name] += int((~present).sum())
-            idx = cell[present] * horizon + frame[here][present]
-            selected_mobile = mobile[here][present]
+            here = local[present]
+            idx = cell[present] * horizon + frame[here]
+            selected_mobile = mobile[here]
             count += np.bincount(idx, minlength=count.size).reshape(count.shape)
             walking += np.bincount(idx[selected_mobile], minlength=count.size).reshape(count.shape)
-            speed_sum += np.bincount(idx[selected_mobile], weights=speed[here][present][selected_mobile],
+            speed_sum += np.bincount(idx[selected_mobile], weights=speed[here][selected_mobile],
                                      minlength=count.size).reshape(count.shape)
 
     if not np.array_equal(occupancy, domain):
         raise ValueError("Native trajectory rows do not reconcile with the in-domain ledger")
-    risks = {g.name: _grid_result(g, *counts, fps, cut, zone_a, settings)
+    risks = {g.name: _grid_result(g, *counts, fps, cut, zone_a, settings,
+                                 facility_context=({"first_sample_s": (cut+1)/fps, "fps": fps,
+                                                    "control_start_s": cut/fps,
+                                                    "control_duration_s": job["control_duration_s"],
+                                                    "grid_complete": missing[g.name] == 0}
+                                                   if settings.get("facility_exceedance_summary") else None))
              for g, counts in zip(grids, grid_counts, strict=True)}
     queues = (persistent(queue_state > 0, settings["queue_confirmation_s"] * fps) | controlled)
     spill = {"station_upstream_outside_domain": _peak(outside[0], fps, cut),

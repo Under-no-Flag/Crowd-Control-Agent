@@ -3,7 +3,8 @@
 import csv
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
-from math import floor, isclose
+from math import ceil, floor, isclose, isfinite
+from numbers import Real
 from pathlib import Path
 from statistics import mean
 
@@ -55,6 +56,7 @@ def _regions(job, scene, geometry, profile):
                 for name, spec in flows["sections"].items()}
     layout = job["control_layout"]
     storage = profile["queue_storage"]
+    _spillback_thresholds(storage)
     require(layout["id"] == profile["control_layout_id"] and storage["physical_spillback_only"] is True
             and set(storage["areas"]) == set(layout["queue_areas"])
             and storage["people_m2"] == scene["zones"]["B"]["candidate_queue_density_people_m2"] > 0,
@@ -73,7 +75,20 @@ def _event(data):
     return metrics.Exceedance(*(data[k] for k in ("location", "unit", "extra", "pct", "start_s", "duration_s")))
 
 
-def _queue_findings(eligible, state, station_outside, cut, fps, buffers, archived):
+def _spillback_thresholds(storage):
+    duration = storage.get("spillback_min_duration_s", 0.0)
+    people = storage.get("spillback_min_people", 1)
+    require(isinstance(duration, Real) and not isinstance(duration, bool)
+            and isfinite(duration) and duration >= 0 and type(people) is int and people >= 1,
+            "Spillback thresholds require a nonnegative finite duration and a positive integer count")
+    return float(duration), people
+
+
+def _queue_findings(eligible, state, station_outside, cut, fps, buffers, archived, *,
+                    min_duration_s=0.0, min_people=1, facility_records=None, facility_context=None):
+    min_duration_s, min_people = _spillback_thresholds({
+        "spillback_min_duration_s": min_duration_s, "spillback_min_people": min_people})
+    sustained = min_duration_s > 0 or min_people > 1
     loads = {"south_queue_beyond_boundary": np.sum(eligible & (state == 4), axis=0),
              "station_queue_beyond_boundary": np.sum(eligible & (state == 2), axis=0),
              "station_upstream_outside_domain": station_outside}
@@ -83,10 +98,29 @@ def _queue_findings(eligible, state, station_outside, cut, fps, buffers, archive
         expected = archived[name]
         require(peak == expected["peak_people"] and np.count_nonzero(values) / fps == expected["duration_s"]
                 and values.sum() / fps == expected["person_s"], f"Changed native spillback measure for {name}")
-        if peak:
+        if facility_records is not None:
+            from ..analysis.facility_exceedance import facility_record
+            from .urban_gate2_replay import persistent
+
+            qualifies = persistent((values >= min_people)[None, :], max(1, ceil(min_duration_s*fps)))[0]
+            facility_records.append(facility_record(
+                name, "spillback_people", values, min_people, qualifies,
+                first_sample_s=(cut+1)/fps, fps=fps, **facility_context))
+        if sustained:
+            edges = np.flatnonzero(np.diff(np.r_[False, values >= min_people, False]))
+            runs = [(int(values[start:stop].max()), start, stop)
+                    for start, stop in zip(edges[::2], edges[1::2], strict=True)
+                    if stop - start >= max(1, ceil(min_duration_s * fps))]
+            if not runs:
+                continue
+            peak, start, stop = max(runs, key=lambda run: run[0])
+        elif peak:
             index = int(values.argmax())
             start = index - next((i for i, v in enumerate(values[:index][::-1]) if not v), index)
             stop = index + next((i for i, v in enumerate(values[index:]) if not v), len(values) - index)
+        else:
+            continue
+        if peak:
             capacity = buffers["main_south_landing" if name.startswith("south_") else "station_exit_1_release"]
             events.append(metrics.Exceedance(name, "people", peak, 100 * peak / capacity["nominal_people"],
                                              (cut + start + 1) / fps, (stop - start) / fps))
@@ -95,13 +129,19 @@ def _queue_findings(eligible, state, station_outside, cut, fps, buffers, archive
     return events, inside
 
 
-def _physical_replay(folder, job, receipt, scene, settings, sections, buffers, flow, measured):
+def _physical_replay(folder, job, receipt, scene, settings, sections, buffers, flow, measured, *,
+                     queue_storage=None):
     cut, fps = job["issue_frame"], job["fps"]
+    min_duration_s, min_people = _spillback_thresholds(queue_storage or {})
     a_rule = scene["zones"]["A"]
     frames, queues, state, outside = urban_capacity.native_loads(folder, job, receipt, sections, a_rule, settings)
     limits = (flow["one_way_people_min_m"], flow["balanced_people_min_m"])
+    detailed = settings.get("facility_exceedance_summary", False)
+    context = ({"control_start_s": cut/fps, "control_duration_s": job["control_duration_s"]}
+               if detailed else None)
     rolling = {name: urban_capacity.flow_redline(frames[name], section, cut, fps, flow["window_s"],
-                                                 *limits, flow["sensitivity_factors"])
+                                                 *limits, flow["sensitivity_factors"],
+                                                 facility_context=context)
                for name, section in sections.items()}
     for name, section in sections.items():
         rolling[name]["diagnostic_peak_window"] = urban_capacity.flow_redline(
@@ -118,19 +158,45 @@ def _physical_replay(folder, job, receipt, scene, settings, sections, buffers, f
                 require(event["duration_s"] >= minimum and event["extra"] > 0
                         and event["pct"] > 0 and event["location"] == name, f"Invalid sustained event at {folder}")
                 a_events.append(event)
-    b_events, queue_peaks = _queue_findings(queues, state, outside, cut, fps, buffers, measured["B"])
-    require(bool(a_events) == measured["A_exceeded"] and bool(b_events) == measured["B_exceeded"],
+    facility_records = [] if detailed else None
+    b_events, queue_peaks = _queue_findings(queues, state, outside, cut, fps, buffers, measured["B"],
+                                          min_duration_s=min_duration_s, min_people=min_people,
+                                          facility_records=facility_records, facility_context=context)
+    require(bool(a_events) == measured["A_exceeded"] and
+            (min_duration_s > 0 or min_people > 1 or bool(b_events) == measured["B_exceeded"]),
             f"Native event flags disagree with recorded A/B rules: {folder}")
+    bound = measured.get("grid_coverage_bound", {})
     clear_grid = (not any(measured["A_unmapped_person_frames"].values()) or
-                  measured.get("grid_coverage_bound", {}).get("safe_under_worst_case_assignment") is True)
+                  bound.get("safe_under_worst_case_assignment") is True)
     flow_events = [row["thresholds"]["1.0"]["worst_event"] for row in rolling.values()
                    if row["thresholds"]["1.0"]["exceeds"]]
+    sustained = min_duration_s > 0 or min_people > 1
+    if (sustained and not clear_grid and not a_events and not flow_events and not b_events
+            and "grid_coverage_bound" not in measured):
+        from . import urban_gate2_replay, urban_route_construction
+
+        # Legacy replay skips the grid bound when instantaneous spillback fails.
+        grids = urban_gate2_replay.registered_grids(job, scene, settings)
+        bound = urban_route_construction.grid_upper_bounds(folder, job, grids, a_rule, settings)
+        require(bound["unknown_person_frames"] == sum(measured["A_unmapped_person_frames"].values()),
+                "The independent edge-coverage recount disagrees with the native replay")
+        clear_grid = bool(bound["safe_under_worst_case_assignment"])
     observed = [*(_event(row) for row in a_events + flow_events), *b_events]
     safety = metrics.Safety(clear_grid, max(observed, key=lambda event: event.pct, default=None))
-    return {"A_events": a_events, "B_events": [asdict(event) for event in b_events], "queue_peaks_people": queue_peaks,
+    result = {"A_events": a_events, "B_events": [asdict(event) for event in b_events], "queue_peaks_people": queue_peaks,
             "sections": rolling, "grid_exact_or_bounded": clear_grid, "safety": asdict(safety),
             "space_safe": None if safety.violated is None else not safety.violated,
             "wes_pct": safety.wes_pct, "observed_wes_lower_bound_pct": safety.worst.pct if safety.worst else 0.0}
+    if detailed:
+        # A safe worst-case bound completes the hazard verdict, not the raw grid samples.
+        # Copy the output records so the legacy measurement remains unchanged.
+        bounded_grid = sustained and bound.get("safe_under_worst_case_assignment") is True
+        result["facility_summary"] = [
+            *({**record, "grid_complete": True} if bounded_grid else record
+              for row in measured["A"].values() for record in row["facility_summary"]),
+            *facility_records,
+            *(row["thresholds"]["1.0"]["facility_summary"] for row in rolling.values())]
+    return result
 
 
 def _measurement(folder, world, arm, enrollment, seal, context):
@@ -150,7 +216,8 @@ def _measurement(folder, world, arm, enrollment, seal, context):
         replay = archived["replay"]
     else:
         replay = _physical_replay(path, job, receipt, scene, enrollment["scoring"], sections, buffers,
-                                  profile["rolling_flow"], frozen["measurement"])
+                                  profile["rolling_flow"], frozen["measurement"],
+                                  queue_storage=profile["queue_storage"])
         freeze(cache, {"source": binding, "replay": replay})
     clock = read(path / "gate1_process.json")
     require(clock["threads"] == receipt["simulation_threads"] and clock["exit_code"] == 0

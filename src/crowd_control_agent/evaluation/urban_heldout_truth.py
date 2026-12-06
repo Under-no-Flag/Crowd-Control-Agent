@@ -76,7 +76,8 @@ def _score_group(out, inputs, history, seed, source):
                                                             scene, settings, grids, False)
         branch_measures[arm] = measured
         scored = capacity_replay._physical_replay(branch, job, receipt, scene, settings, sections, buffers,
-                                                 profile["rolling_flow"], measured)
+                                                 profile["rolling_flow"], measured,
+                                                 queue_storage=profile["queue_storage"])
         require(receipt["departed"] + measured["unserved_at_end"] == len(roster),
                 f"Terminal count disagrees with the native roster at {branch}")
         actuated = native["actions"][arm]

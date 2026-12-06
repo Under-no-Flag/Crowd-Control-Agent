@@ -491,3 +491,54 @@ def test_cleanup_rejects_link_to_external_files(config, tmp_path):
     with pytest.raises(ValueError, match="Links"):
         agent.cleanup(request(config, apply=True), root)
     assert (outside / "model.mm").read_text() == "protected"
+
+
+def test_tick_starts_next_task_before_downloading_succeeded_result(config, task_path, tmp_path, monkeypatch):
+    center = Center(config)
+    first = center.submit(task_path)
+    spec = read(task_path)
+    spec.update(label="next-in-cohort")
+    write(task_path, spec)
+    second = center.submit(task_path)
+    first.update(state="RUNNING", node="local-windows")
+    center.save(first)
+
+    # Build a valid result archive for `first`.
+    out_dir = tmp_path / "fake_out"
+    out_dir.mkdir()
+    write(out_dir / "dispatch-receipt.json", {"task_id": first["task_id"], "state": "SUCCEEDED"})
+    manifest = agent.files_in(out_dir)
+    archive = tmp_path / "first-result.zip"
+    with zipfile.ZipFile(archive, "w") as z:
+        z.writestr("manifest.json", json.dumps(manifest, sort_keys=True))
+        for name in manifest:
+            z.write(out_dir / name, "output/" + name)
+    result_sha, result_bytes = sha(archive), archive.stat().st_size
+
+    events = []
+    class Fake:
+        def rpc(self, action, **kwargs):
+            events.append((action, kwargs.get("task_id")))
+            if action == "status":
+                return {"state": "SUCCEEDED", "result_sha256": result_sha, "result_bytes": result_bytes}
+            if action == "probe":
+                return {"records": [{"task_id": first["task_id"], "state": "SUCCEEDED", "acknowledged": False}],
+                        "resources": measured(), "workdir_mb": 100}
+            if action == "start":
+                return {"state": "STARTING"}
+            if action == "ack":
+                return {"acknowledged": True}
+            raise AssertionError(action)
+        def upload(self, source, task_id, archive_sha256):
+            events.append(("upload", task_id))
+        def download(self, task_id, destination):
+            events.append(("download", task_id))
+            shutil.copyfile(archive, destination)
+
+    monkeypatch.setattr(center, "transport", lambda _: Fake())
+    center.tick()
+    actions = [a for a, _ in events]
+    assert actions == ["status", "probe", "upload", "start", "download", "ack"]
+    by_id = {r["task_id"]: r for r in center.tasks()}
+    assert by_id[first["task_id"]]["state"] == "SUCCEEDED" and by_id[first["task_id"]]["acknowledged"] is True
+    assert by_id[second["task_id"]]["state"] == "STARTING" and by_id[second["task_id"]]["node"] == "local-windows"

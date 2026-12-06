@@ -1,0 +1,8 @@
+{
+  "id": "paper_b_dual_track_bank_v2_pilot",
+  "benchmark": "paper_b_dual_track_bank_v2",
+  "kind": "abstract_preflight",
+  "formal_benchmark_allowed": false,
+  "protocol": "config/experiments/protocols/paper_b_dual_track_bank_v2_pilot.json",
+  "reference_index": "config/experiments/heldout/paper_b_dual_track_bank_v2_pilot_index.json"
+}

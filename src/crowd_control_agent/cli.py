@@ -29,14 +29,25 @@ def main(argv=None):
     for role in ("initializer", "policy", "assessment"):
         parser.add_argument("--" + role)
     parser.add_argument("--reference", type=Path, help="Committed input for the offline evaluation stage")
+    parser.add_argument("--dispatch-config", type=Path, help="MassMotion dispatch center config JSON for distributed native runs")
     args = parser.parse_args(argv)
-    if (args.stage in ("evaluate", "bank", "score", "verify")) != (args.reference is not None):
+    if args.reference is not None and args.stage not in ("evaluate", "bank", "score", "verify"):
         parser.error("--reference is required for evaluate, verify, score and bank, and only applies to those stages")
     if args.bank_dir is not None and args.stage != "bank":
         parser.error("--bank-dir applies to the bank stage")
+    if args.dispatch_config is not None and args.stage != "run":
+        parser.error("--dispatch-config applies only to the run stage")
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "paper_b_native_dual_track_bank_v2":
+            from .experiments.native_dual_track_bank import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if args.dispatch_config is not None:
+            raise ValueError("--dispatch-config is supported only by paper_b_native_dual_track_bank_v2")
+        if args.stage in ("evaluate", "bank", "score", "verify") and args.reference is None:
+            parser.error("--reference is required for evaluate, verify, score and bank, and only applies to those stages")
         if preset.get("benchmark") == "native_archive_replay":
             from .experiments.native_archive_replay import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
@@ -71,6 +82,10 @@ def main(argv=None):
             return
         if preset.get("benchmark") == "paper_b_urban_route_construction":
             from .experiments.urban_route_construction import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_calibration_v2_probe":
+            from .experiments.calibration_v2_probe import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
             return
         if preset.get("benchmark") == "paper_b_urban_prefix_calibration":
@@ -149,6 +164,10 @@ def main(argv=None):
             return
         if preset.get("benchmark") == "paper_b_single_scene_bank_preflight":
             from .experiments.single_scene_bank import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_dual_track_bank_v2":
+            from .experiments.dual_track_bank import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
             return
         if preset.get("benchmark") == "paper_b_single_scene_gate4_audit":

@@ -1,0 +1,31 @@
+{
+  "id": "itaewon_gate3_capacity_v2",
+  "scene_id": "itaewon_2022_v2_cal",
+  "control_layout_id": "itaewon_gate2_synthetic_v4",
+  "rolling_flow": {
+    "window_s": 60,
+    "diagnostic_window_s": 30,
+    "one_way_people_min_m": 50,
+    "balanced_people_min_m": 40,
+    "sensitivity_factors": [0.85, 1.0, 1.15],
+    "sections": {
+      "main_slope": {"chainage_fraction": 0.25, "slope_factor": 0.80},
+      "western_bypass": {"chainage_fraction": 0.50, "slope_factor": 0.90},
+      "eastern_bypass": {"chainage_fraction": 0.50, "slope_factor": 0.90}
+    }
+  },
+  "queue_storage": {
+    "people_m2": 2.0,
+    "physical_spillback_only": true,
+    "spillback_min_duration_s": 30.0,
+    "spillback_min_people": 10,
+    "areas": ["main_south_landing", "station_exit_1_release"]
+  },
+  "sources": {
+    "flat_passage_rates": "https://foi.tfl.gov.uk/FOI-0402-1920/S1371%20Station%20capacity%20Planning%20%28new%29.pdf",
+    "slope_flow": "https://doi.org/10.1016/j.ssci.2024.106429",
+    "directional_mixing": "https://doi.org/10.1088/1742-5468/2012/02/P02002",
+    "t_junction": "https://doi.org/10.1088/1742-5468/2011/06/P06004",
+    "storage_reference": "https://www.bradford.gov.uk/emergencies/emergency-management/general-guidance-event-planning/"
+  }
+}

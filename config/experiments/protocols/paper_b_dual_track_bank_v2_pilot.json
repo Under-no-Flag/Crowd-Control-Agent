@@ -1,0 +1,46 @@
+{
+  "schema": 2,
+  "scope": "abstract_no_geometry",
+  "formal_benchmark_allowed": false,
+  "draw_namespace": "paper_b_dual_track_bank_v2_pilot",
+  "candidate_budget": {
+    "natural_stratified_main": {
+      "calibration": {
+        "input_a": 1,
+        "input_b": 1
+      },
+      "validation": {
+        "input_a": 3,
+        "input_b": 3
+      }
+    },
+    "macro_prescreened_stress": {
+      "calibration": {
+        "input_a": 2
+      },
+      "validation": {
+        "input_b": 2
+      }
+    }
+  },
+  "random_streams": {
+    "search": 8,
+    "label_certification": 5,
+    "final_evaluation": 5
+  },
+  "oracle_contract": {
+    "actions": [
+      "a0",
+      "a1",
+      "a2"
+    ],
+    "hurdles": {
+      "a0": 0,
+      "a1": 5,
+      "a2": 5
+    },
+    "world_count": 10,
+    "tau_cond": 0.2
+  },
+  "stop_rule": "fixed_input_strata_no_reroll"
+}

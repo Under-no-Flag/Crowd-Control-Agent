@@ -1,0 +1,27 @@
+{
+  "id": "paper_b_itaewon_dual_track_v2",
+  "benchmark": "paper_b_native_dual_track_bank_v2",
+  "scene_config": "config/experiments/scenes/itaewon_mode_b_v2.json",
+  "capacity_config": "config/experiments/scenes/itaewon_gate3_capacity_v2.json",
+  "protocol": "config/experiments/protocols/paper_b_itaewon_dual_track_v2.json",
+  "acceptance_preset": "config/experiments/presets/paper_b_itaewon_acceptance.json",
+  "native_archive": "artifacts/paper_b_itaewon_native_fifo_stabilized/paper_b_itaewon_native_controls",
+  "prefix_archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_prefix_calibration",
+  "disc_shrinkage": 0.25,
+  "feature_scales_rule": {
+    "south_horizontal_rate_multiplier": "sum_south_lateral_point"
+  },
+  "identifiability_thresholds": {
+    "min_rank": 3,
+    "max_zero_dims": 1,
+    "max_disc_share": 0.80
+  },
+  "action_band_thresholds": {
+    "min_safe_rate": 0.30
+  },
+  "active_splits": ["calibration", "validation"],
+  "active_tracks": ["natural_stratified_main"],
+  "certification_orders": 5,
+  "initial_resident_method": "native_profile_resident_slots",
+  "formal_benchmark_allowed": false
+}

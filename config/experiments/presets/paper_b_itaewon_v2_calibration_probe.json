@@ -1,0 +1,60 @@
+{
+  "id": "paper_b_itaewon_v2_calibration_probe",
+  "benchmark": "paper_b_calibration_v2_probe",
+  "scene_config": "config/experiments/scenes/itaewon_mode_b_v2.json",
+  "capacity_config": "config/experiments/scenes/itaewon_gate3_capacity_v2.json",
+  "protocol": "config/experiments/protocols/paper_b_itaewon_mode_b.json",
+  "acceptance_preset": "config/experiments/presets/paper_b_itaewon_acceptance.json",
+  "native_archive": "artifacts/paper_b_itaewon_native_fifo_stabilized/paper_b_itaewon_native_controls",
+  "prefix_archive": "artifacts/itaewon_admission_20261205/paper_b_itaewon_prefix_calibration",
+  "disc_shrinkage": 0.25,
+  "feature_scales_rule": {
+    "south_horizontal_rate_multiplier": "sum_south_lateral_point"
+  },
+  "identifiability_thresholds": {
+    "min_rank": 3,
+    "max_zero_dims": 1,
+    "max_disc_share": 0.80
+  },
+  "action_band_thresholds": {
+    "min_safe_rate": 0.30
+  },
+  "probe_cases": [
+    {
+      "history_id": "itaewon-c01",
+      "order_index": 0,
+      "states": [
+        {
+          "id": "w000_low",
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 15.0,
+            "south_horizontal_rate_multiplier": 0.6545454545454545,
+            "station_pulse_people": 39.0,
+            "station_share_to_north_west": 0.46
+          }
+        },
+        {
+          "id": "w052_rescue",
+          "state": {
+            "north_blind_stock_people": 147.02261118093247,
+            "north_residual_dwell_s": 122.06235915175893,
+            "south_horizontal_rate_multiplier": 1.0881810909285914,
+            "station_pulse_people": 68.27348746140643,
+            "station_share_to_north_west": 0.5296024340495649
+          }
+        },
+        {
+          "id": "w063_centre",
+          "state": {
+            "north_blind_stock_people": 84.800692,
+            "north_residual_dwell_s": 70.631797,
+            "south_horizontal_rate_multiplier": 0.956681,
+            "station_pulse_people": 54.090763,
+            "station_share_to_north_west": 0.502742
+          }
+        }
+      ]
+    }
+  ]
+}

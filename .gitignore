@@ -1,4 +1,6 @@
 artifacts/
+calibration_probes/
+native_banks/
 tmp/
 __pycache__/
 *.pyc

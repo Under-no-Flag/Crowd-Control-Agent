@@ -4,6 +4,15 @@ from itertools import combinations
 from math import isfinite
 from statistics import mean
 
+from .urban_oracle_v2 import (
+    build_facility_exceedance_summary,
+    classify_history_v2,
+    classify_panel_v2,
+    score_decision_dual,
+    summarize_dual_evaluation,
+    validate_facility_exceedance_summary,
+)
+
 
 def _classify(worlds, actions, hurdles, centre, verification):
     base = actions[0]

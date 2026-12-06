@@ -1,0 +1,2412 @@
+{
+  "scope": "calibration only; c000 w000..w095 and c001 w000..w064, order 0 only",
+  "registration": "5216b458bbdbc9d6137aaac33b90137d4d9e9ec5182526745871489dfe528577",
+  "actions": [
+    "u0",
+    "u1a",
+    "u1b",
+    "u2",
+    "u3",
+    "u4"
+  ],
+  "hurdles": {
+    "u0": 0,
+    "u1a": 240,
+    "u1b": 360,
+    "u2": 180,
+    "u3": 720,
+    "u4": 540
+  },
+  "cases": {
+    "ref-itaewon-c01": {
+      "split": "calibration",
+      "case_index": 0,
+      "source_id": "itaewon-c01",
+      "commitment": "b655d02ef69526c6d0ed704144d72d016290212db052fc3a3318ffb4d5e3ab3f",
+      "pool_size": 96,
+      "seed": 1812000014,
+      "issue_s": 180,
+      "centre_index": 63,
+      "centre_state": {
+        "state": {
+          "north_blind_stock_people": 84.8006923801852,
+          "north_residual_dwell_s": 70.63179742970527,
+          "south_horizontal_rate_multiplier": 0.9566807458243956,
+          "station_pulse_people": 54.09076277331938,
+          "station_share_to_north_west": 0.5027424477922127
+        },
+        "distance": 0.6138695906877735,
+        "support": "latin_hypercube"
+      },
+      "reference_state": {
+        "north_blind_stock_people": 30,
+        "north_residual_dwell_s": 75,
+        "station_pulse_people": 71,
+        "station_share_to_north_west": 0.64,
+        "south_horizontal_rate_multiplier": 1.0
+      },
+      "reference_distance": 0.6377112342800925,
+      "reference_covered": true,
+      "reference_percentiles": {
+        "north_blind_stock_people": 0.16666666666666666,
+        "north_residual_dwell_s": 0.4791666666666667,
+        "south_horizontal_rate_multiplier": 0.4583333333333333,
+        "station_pulse_people": 0.5104166666666666,
+        "station_share_to_north_west": 0.5
+      },
+      "pool": {
+        "status": "nominal",
+        "lambda_star": 1.0,
+        "minimum_squared": 0.3768356708783779,
+        "lower_bound_squared": 0.3768356708783779,
+        "visible_dimension": 6,
+        "threshold": 3.54846265920102,
+        "radius": 3.54846265920102,
+        "sample_shortfall": 0
+      },
+      "bounds": {
+        "north_blind_stock_people": [
+          12,
+          180
+        ],
+        "north_residual_dwell_s": [
+          15,
+          150
+        ],
+        "south_horizontal_rate_multiplier": [
+          0.6545454545454545,
+          1.44
+        ],
+        "station_pulse_people": [
+          39,
+          103
+        ],
+        "station_share_to_north_west": [
+          0.46,
+          0.82
+        ]
+      },
+      "feature_stats": {
+        "north_blind_stock_people": {
+          "min": 12.0,
+          "q25": 47.31739346711721,
+          "median": 90.35561630616982,
+          "q75": 134.25322929539087,
+          "max": 180.0,
+          "mean": 91.22016620014922
+        },
+        "north_residual_dwell_s": {
+          "min": 15.0,
+          "q25": 43.529027741322466,
+          "median": 79.67285982431613,
+          "q75": 117.61376575847,
+          "max": 150.0,
+          "mean": 79.91445427266729
+        },
+        "south_horizontal_rate_multiplier": {
+          "min": 0.6545454545454545,
+          "q25": 0.8208912291123116,
+          "median": 1.0309692157304482,
+          "q75": 1.2344080888588351,
+          "max": 1.44,
+          "mean": 1.029528311261909
+        },
+        "station_pulse_people": {
+          "min": 39.0,
+          "q25": 53.96222415935709,
+          "median": 70.52377286664364,
+          "q75": 86.06394393201322,
+          "max": 103.0,
+          "mean": 70.07530855213749
+        },
+        "station_share_to_north_west": {
+          "min": 0.46,
+          "q25": 0.5401863981938231,
+          "median": 0.6402479957192521,
+          "q75": 0.7295696351949599,
+          "max": 0.82,
+          "mean": 0.6366155119308082
+        }
+      },
+      "distance_stats": {
+        "min": 0.6138695906877735,
+        "q25": 0.6180146437261327,
+        "median": 0.6290971675507157,
+        "q75": 0.648876018354813,
+        "max": 0.6838349933101694,
+        "mean": 0.6346230310416747
+      },
+      "worlds": [
+        {
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 15.0,
+            "south_horizontal_rate_multiplier": 0.6545454545454545,
+            "station_pulse_people": 39.0,
+            "station_share_to_north_west": 0.46
+          },
+          "distance": 0.6554125824032221,
+          "support": "north_blind_stock_people/lower"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 180.0,
+            "north_residual_dwell_s": 15.0,
+            "south_horizontal_rate_multiplier": 0.6545454545454545,
+            "station_pulse_people": 39.0,
+            "station_share_to_north_west": 0.46
+          },
+          "distance": 0.6838349933101694,
+          "support": "north_blind_stock_people/upper"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 150.0,
+            "south_horizontal_rate_multiplier": 0.6545454545454545,
+            "station_pulse_people": 39.0,
+            "station_share_to_north_west": 0.46
+          },
+          "distance": 0.6554125824032221,
+          "support": "north_residual_dwell_s/upper"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 15.0,
+            "south_horizontal_rate_multiplier": 1.44,
+            "station_pulse_people": 39.0,
+            "station_share_to_north_west": 0.46
+          },
+          "distance": 0.6554125824032221,
+          "support": "south_horizontal_rate_multiplier/upper"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 15.0,
+            "south_horizontal_rate_multiplier": 0.6545454545454545,
+            "station_pulse_people": 103.0,
+            "station_share_to_north_west": 0.46
+          },
+          "distance": 0.6554125824032221,
+          "support": "station_pulse_people/upper"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 15.0,
+            "south_horizontal_rate_multiplier": 0.6545454545454545,
+            "station_pulse_people": 39.0,
+            "station_share_to_north_west": 0.82
+          },
+          "distance": 0.6554125824032221,
+          "support": "station_share_to_north_west/upper"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 28.003736591004994,
+            "north_residual_dwell_s": 74.69325935505597,
+            "south_horizontal_rate_multiplier": 1.2013165957261962,
+            "station_pulse_people": 102.93588574414278,
+            "station_share_to_north_west": 0.6255855347968607
+          },
+          "distance": 0.6394490606119322,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 21.997992753519853,
+            "north_residual_dwell_s": 111.79155758884784,
+            "south_horizontal_rate_multiplier": 1.2552724762376448,
+            "station_pulse_people": 64.6006035684638,
+            "station_share_to_north_west": 0.5350084931819363
+          },
+          "distance": 0.6450212525526867,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 104.10886376049028,
+            "north_residual_dwell_s": 86.29383698457339,
+            "south_horizontal_rate_multiplier": 0.6999510312799126,
+            "station_pulse_people": 41.123692501855224,
+            "station_share_to_north_west": 0.7300286485586365
+          },
+          "distance": 0.6169397206079176,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 138.75192330654107,
+            "north_residual_dwell_s": 128.21859121761383,
+            "south_horizontal_rate_multiplier": 0.9260960482950221,
+            "station_pulse_people": 48.68567889466805,
+            "station_share_to_north_west": 0.5055991023167508
+          },
+          "distance": 0.6372307146755315,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 163.54907762974494,
+            "north_residual_dwell_s": 55.55347047596161,
+            "south_horizontal_rate_multiplier": 1.3369760207097983,
+            "station_pulse_people": 73.93059127860198,
+            "station_share_to_north_west": 0.4852181842490095
+          },
+          "distance": 0.6625714249364026,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 109.75397235855597,
+            "north_residual_dwell_s": 42.72830671961576,
+            "south_horizontal_rate_multiplier": 1.3252361906592787,
+            "station_pulse_people": 63.90547428480937,
+            "station_share_to_north_west": 0.5980050441554414
+          },
+          "distance": 0.6189720484587723,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 159.28745962190996,
+            "north_residual_dwell_s": 27.26119774067405,
+            "south_horizontal_rate_multiplier": 0.7609282288203788,
+            "station_pulse_people": 77.55852302966971,
+            "station_share_to_north_west": 0.5835155860747029
+          },
+          "distance": 0.6576215403280117,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 42.22274499773479,
+            "north_residual_dwell_s": 81.98680318486925,
+            "south_horizontal_rate_multiplier": 0.7545674402970765,
+            "station_pulse_people": 86.77836736277999,
+            "station_share_to_north_west": 0.5864570561595094
+          },
+          "distance": 0.6283486782897145,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 73.58189639815953,
+            "north_residual_dwell_s": 65.3312939889529,
+            "south_horizontal_rate_multiplier": 1.1589768084956895,
+            "station_pulse_people": 81.16156060539512,
+            "station_share_to_north_west": 0.6525529500796476
+          },
+          "distance": 0.614866673346542,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 93.43019507187259,
+            "north_residual_dwell_s": 131.02602102508934,
+            "south_horizontal_rate_multiplier": 0.8389428094000495,
+            "station_pulse_people": 40.91502882029476,
+            "station_share_to_north_west": 0.8076794157543531
+          },
+          "distance": 0.6144951516556579,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 22.90032460714984,
+            "north_residual_dwell_s": 126.06003532449903,
+            "south_horizontal_rate_multiplier": 1.1042157589487278,
+            "station_pulse_people": 67.29622171316704,
+            "station_share_to_north_west": 0.6468214276107406
+          },
+          "distance": 0.6441514348195018,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 114.09229556026558,
+            "north_residual_dwell_s": 121.6863444634638,
+            "south_horizontal_rate_multiplier": 0.7937047766132941,
+            "station_pulse_people": 68.80981903868779,
+            "station_share_to_north_west": 0.6139590202326433
+          },
+          "distance": 0.6208778704674758,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 106.23498130870084,
+            "north_residual_dwell_s": 104.19082744403845,
+            "south_horizontal_rate_multiplier": 0.9652385619775166,
+            "station_pulse_people": 48.05127956250938,
+            "station_share_to_north_west": 0.6347877553102215
+          },
+          "distance": 0.6176454481472387,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 25.992602162786085,
+            "north_residual_dwell_s": 16.203285605541055,
+            "south_horizontal_rate_multiplier": 1.2877738400132164,
+            "station_pulse_people": 53.576608317470225,
+            "station_share_to_north_west": 0.533165880690849
+          },
+          "distance": 0.6412578401746098,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 51.27849206173938,
+            "north_residual_dwell_s": 128.98743633139816,
+            "south_horizontal_rate_multiplier": 1.0484386723849743,
+            "station_pulse_people": 51.969273860878275,
+            "station_share_to_north_west": 0.600202488621719
+          },
+          "distance": 0.6228679746721579,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 119.9098734282089,
+            "north_residual_dwell_s": 56.19017857001258,
+            "south_horizontal_rate_multiplier": 1.2678020154384613,
+            "station_pulse_people": 94.36454404397847,
+            "station_share_to_north_west": 0.5186371616279405
+          },
+          "distance": 0.6238975055545702,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 106.6194745291697,
+            "north_residual_dwell_s": 143.8463568733566,
+            "south_horizontal_rate_multiplier": 0.9952422578632532,
+            "station_pulse_people": 71.81361923419524,
+            "station_share_to_north_west": 0.6184611420333151
+          },
+          "distance": 0.6177807915145965,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 165.06821712205485,
+            "north_residual_dwell_s": 63.35734706860864,
+            "south_horizontal_rate_multiplier": 0.9392544972511692,
+            "station_pulse_people": 89.68692411493794,
+            "station_share_to_north_west": 0.7018475393015782
+          },
+          "distance": 0.6643930087428679,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 14.177647333708464,
+            "north_residual_dwell_s": 48.10763318468023,
+            "south_horizontal_rate_multiplier": 1.3480104679071592,
+            "station_pulse_people": 74.9274590801347,
+            "station_share_to_north_west": 0.4812654675918783
+          },
+          "distance": 0.6530331199708441,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 121.44494269885782,
+            "north_residual_dwell_s": 92.93070760926066,
+            "south_horizontal_rate_multiplier": 0.834365103828309,
+            "station_pulse_people": 58.81448948485525,
+            "station_share_to_north_west": 0.4981496472068376
+          },
+          "distance": 0.6247820818371709,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 116.57356291038339,
+            "north_residual_dwell_s": 85.25886997379759,
+            "south_horizontal_rate_multiplier": 1.3853627507183783,
+            "station_pulse_people": 89.47536980890845,
+            "station_share_to_north_west": 0.6035038235987555
+          },
+          "distance": 0.62210112035455,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 71.11109638724682,
+            "north_residual_dwell_s": 99.87318652673135,
+            "south_horizontal_rate_multiplier": 1.1139095859748034,
+            "station_pulse_people": 70.31153609946018,
+            "station_share_to_north_west": 0.7555222707318086
+          },
+          "distance": 0.6153606234640783,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 135.79653491919436,
+            "north_residual_dwell_s": 96.92485635473908,
+            "south_horizontal_rate_multiplier": 1.3812382164369397,
+            "station_pulse_people": 61.27477286473389,
+            "station_share_to_north_west": 0.8029873974616396
+          },
+          "distance": 0.6347886218783192,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 68.11730869236746,
+            "north_residual_dwell_s": 33.56073127658404,
+            "south_horizontal_rate_multiplier": 1.2331821836585337,
+            "station_pulse_people": 80.24798416318711,
+            "station_share_to_north_west": 0.7996589711395572
+          },
+          "distance": 0.6160912258264697,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 45.181008576158966,
+            "north_residual_dwell_s": 95.07356684743445,
+            "south_horizontal_rate_multiplier": 0.8771564627904234,
+            "station_pulse_people": 51.523913638893255,
+            "station_share_to_north_west": 0.46026340242118646
+          },
+          "distance": 0.6264197640485046,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 130.34645840999391,
+            "north_residual_dwell_s": 138.86631274160902,
+            "south_horizontal_rate_multiplier": 1.301845688862389,
+            "station_pulse_people": 98.87031014808142,
+            "station_share_to_north_west": 0.559502490465185
+          },
+          "distance": 0.6306232019999976,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 67.18670668795299,
+            "north_residual_dwell_s": 37.222326197950025,
+            "south_horizontal_rate_multiplier": 0.7264719058580913,
+            "station_pulse_people": 45.92882561983395,
+            "station_share_to_north_west": 0.5519175093877211
+          },
+          "distance": 0.6163477455186246,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 65.85648156917776,
+            "north_residual_dwell_s": 39.74150290162102,
+            "south_horizontal_rate_multiplier": 0.9739840883680979,
+            "station_pulse_people": 62.51564801235587,
+            "station_share_to_north_west": 0.7294166307404011
+          },
+          "distance": 0.6167385892255737,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 126.8386921496429,
+            "north_residual_dwell_s": 58.766841214460214,
+            "south_horizontal_rate_multiplier": 1.0756666022700465,
+            "station_pulse_people": 100.4322805963973,
+            "station_share_to_north_west": 0.46892427469926773
+          },
+          "distance": 0.628177510010071,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 19.121505347917974,
+            "north_residual_dwell_s": 17.694526330067553,
+            "south_horizontal_rate_multiplier": 1.023714704753044,
+            "station_pulse_people": 63.66301223462733,
+            "station_share_to_north_west": 0.5758434481875202
+          },
+          "distance": 0.6478700894761419,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 13.064940275635024,
+            "north_residual_dwell_s": 76.96858759590401,
+            "south_horizontal_rate_multiplier": 0.8964345096362699,
+            "station_pulse_people": 78.08721184509093,
+            "station_share_to_north_west": 0.7714706023873366
+          },
+          "distance": 0.6542409838370178,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 154.63519796292715,
+            "north_residual_dwell_s": 118.32404923808507,
+            "south_horizontal_rate_multiplier": 1.438797029422196,
+            "station_pulse_people": 97.55550972916373,
+            "station_share_to_north_west": 0.6795582748798359
+          },
+          "distance": 0.6524925153013752,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 174.199534153652,
+            "north_residual_dwell_s": 146.38977301618075,
+            "south_horizontal_rate_multiplier": 1.3162713154430055,
+            "station_pulse_people": 85.82580278842428,
+            "station_share_to_north_west": 0.570746828921379
+          },
+          "distance": 0.6759576482500924,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 26.316456841513045,
+            "north_residual_dwell_s": 45.26852584357047,
+            "south_horizontal_rate_multiplier": 1.3524186932585889,
+            "station_pulse_people": 92.4547188615592,
+            "station_share_to_north_west": 0.6624620118004393
+          },
+          "distance": 0.640962658070966,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 132.27026381237494,
+            "north_residual_dwell_s": 33.24920758633567,
+            "south_horizontal_rate_multiplier": 1.089588553331318,
+            "station_pulse_people": 66.8761933659445,
+            "station_share_to_north_west": 0.5479311644364298
+          },
+          "distance": 0.6320430740379439,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 45.789451731462066,
+            "north_residual_dwell_s": 78.59163032131819,
+            "south_horizontal_rate_multiplier": 0.7492430539991966,
+            "station_pulse_people": 81.98600007140521,
+            "station_share_to_north_west": 0.6636371678033611
+          },
+          "distance": 0.6260396084216657,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 77.11119754050624,
+            "north_residual_dwell_s": 49.63827772712583,
+            "south_horizontal_rate_multiplier": 1.2111315187062761,
+            "station_pulse_people": 55.132836984739725,
+            "station_share_to_north_west": 0.7385834848172321
+          },
+          "distance": 0.6143325972236876,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 178.56869482219588,
+            "north_residual_dwell_s": 123.66163532706197,
+            "south_horizontal_rate_multiplier": 1.1686796143313734,
+            "station_pulse_people": 71.36475831326572,
+            "station_share_to_north_west": 0.6707079388357259
+          },
+          "distance": 0.681853858659963,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 16.31601357395482,
+            "north_residual_dwell_s": 98.26846976799665,
+            "south_horizontal_rate_multiplier": 1.1749840807024405,
+            "station_pulse_people": 99.25372260299318,
+            "station_share_to_north_west": 0.7252337573823033
+          },
+          "distance": 0.6507589438194156,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 72.09592767632662,
+            "north_residual_dwell_s": 31.106981005722446,
+            "south_horizontal_rate_multiplier": 1.284092983400094,
+            "station_pulse_people": 76.5754943617676,
+            "station_share_to_north_west": 0.6667413196600376
+          },
+          "distance": 0.6151519075879973,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 150.9907578739369,
+            "north_residual_dwell_s": 140.49640986307207,
+            "south_horizontal_rate_multiplier": 0.7854749079256302,
+            "station_pulse_people": 83.86955151595782,
+            "station_share_to_north_west": 0.7707805579205826
+          },
+          "distance": 0.6486790892083185,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 61.8349809488229,
+            "north_residual_dwell_s": 117.3770045985983,
+            "south_horizontal_rate_multiplier": 0.8106915812052606,
+            "station_pulse_people": 66.21439848298027,
+            "station_share_to_north_west": 0.6971049035949792
+          },
+          "distance": 0.6180925944633114,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 87.84099082552008,
+            "north_residual_dwell_s": 108.91946483123976,
+            "south_horizontal_rate_multiplier": 1.136118072560472,
+            "station_pulse_people": 75.45256902455415,
+            "station_share_to_north_west": 0.5228799784080368
+          },
+          "distance": 0.6139518460328601,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 174.85854183332867,
+            "north_residual_dwell_s": 43.79593474855804,
+            "south_horizontal_rate_multiplier": 0.8088879961034638,
+            "station_pulse_people": 84.33694062374619,
+            "station_share_to_north_west": 0.6830248848539338
+          },
+          "distance": 0.6768322318657816,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 101.23865516896916,
+            "north_residual_dwell_s": 20.86212476656817,
+            "south_horizontal_rate_multiplier": 1.2215537650060153,
+            "station_pulse_people": 99.72539405149539,
+            "station_share_to_north_west": 0.8187868284375286
+          },
+          "distance": 0.6161019781395771,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 158.28242098355582,
+            "north_residual_dwell_s": 60.618308731227074,
+            "south_horizontal_rate_multiplier": 1.110443780634553,
+            "station_pulse_people": 91.72938041887986,
+            "station_share_to_north_west": 0.5438849211433906
+          },
+          "distance": 0.6564890136995084,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 147.02261118093247,
+            "north_residual_dwell_s": 122.06235915175893,
+            "south_horizontal_rate_multiplier": 1.0881810909285914,
+            "station_pulse_people": 68.27348746140643,
+            "station_share_to_north_west": 0.5296024340495649
+          },
+          "distance": 0.6447353224123307,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 172.28198313443784,
+            "north_residual_dwell_s": 144.5028447894999,
+            "south_horizontal_rate_multiplier": 1.143837096292878,
+            "station_pulse_people": 54.95003404294799,
+            "station_share_to_north_west": 0.720176743525291
+          },
+          "distance": 0.6734430033508634,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 89.1349826918184,
+            "north_residual_dwell_s": 25.8898666242835,
+            "south_horizontal_rate_multiplier": 1.017031923335109,
+            "station_pulse_people": 57.005271585294835,
+            "station_share_to_north_west": 0.6564849471606498
+          },
+          "distance": 0.6140324696017733,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 49.69674226127689,
+            "north_residual_dwell_s": 109.48191151986111,
+            "south_horizontal_rate_multiplier": 0.7155012245763931,
+            "station_pulse_people": 59.89752205387349,
+            "station_share_to_north_west": 0.6300974389715721
+          },
+          "distance": 0.623734099521334,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 112.58332539025794,
+            "north_residual_dwell_s": 92.27402264787594,
+            "south_horizontal_rate_multiplier": 0.6614743297592258,
+            "station_pulse_people": 42.885469104566546,
+            "station_share_to_north_west": 0.7153045451204403
+          },
+          "distance": 0.6201812658657684,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 141.16042892581794,
+            "north_residual_dwell_s": 136.04404262202678,
+            "south_horizontal_rate_multiplier": 0.6940310455360958,
+            "station_pulse_people": 57.87063450138931,
+            "station_share_to_north_west": 0.8111002254389587
+          },
+          "distance": 0.6393149353417275,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 149.6573339748191,
+            "north_residual_dwell_s": 57.65808498651893,
+            "south_horizontal_rate_multiplier": 1.367999903144029,
+            "station_pulse_people": 56.624956769888456,
+            "station_share_to_north_west": 0.6877177054090637
+          },
+          "distance": 0.6473294342095675,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 34.437778695649975,
+            "north_residual_dwell_s": 38.57267959028307,
+            "south_horizontal_rate_multiplier": 0.6832456886279641,
+            "station_pulse_people": 87.79719401179943,
+            "station_share_to_north_west": 0.5902295734795618
+          },
+          "distance": 0.6340558395699268,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 53.11418073218573,
+            "north_residual_dwell_s": 51.946507914510285,
+            "south_horizontal_rate_multiplier": 1.0011504021638444,
+            "station_pulse_people": 96.12505054172317,
+            "station_share_to_north_west": 0.7642758915093832
+          },
+          "distance": 0.6219116661926072,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 110.35428177893311,
+            "north_residual_dwell_s": 72.09001198212079,
+            "south_horizontal_rate_multiplier": 0.8552906060660044,
+            "station_pulse_people": 101.17262069302285,
+            "station_share_to_north_west": 0.7145875969357081
+          },
+          "distance": 0.6192180157176255,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 32.150820516428865,
+            "north_residual_dwell_s": 82.99421588265025,
+            "south_horizontal_rate_multiplier": 1.392724981194215,
+            "station_pulse_people": 62.027751580384546,
+            "station_share_to_north_west": 0.7868926589715023
+          },
+          "distance": 0.6359035995924476,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 84.8006923801852,
+            "north_residual_dwell_s": 70.63179742970527,
+            "south_horizontal_rate_multiplier": 0.9566807458243956,
+            "station_pulse_people": 54.09076277331938,
+            "station_share_to_north_west": 0.5027424477922127
+          },
+          "distance": 0.6138695906877735,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 136.25193440979058,
+            "north_residual_dwell_s": 142.62515656543297,
+            "south_horizontal_rate_multiplier": 0.9709518916338189,
+            "station_pulse_people": 87.18721168309648,
+            "station_share_to_north_west": 0.7636728657060836
+          },
+          "distance": 0.6351565871989258,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 125.15160499689887,
+            "north_residual_dwell_s": 101.73554712463655,
+            "south_horizontal_rate_multiplier": 1.1849203195429312,
+            "station_pulse_people": 72.53752542043338,
+            "station_share_to_north_west": 0.4948413758488377
+          },
+          "distance": 0.6270676424199169,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 128.2312230268229,
+            "north_residual_dwell_s": 148.5959628583838,
+            "south_horizontal_rate_multiplier": 0.7116068059953388,
+            "station_pulse_people": 46.41740316331473,
+            "station_share_to_north_west": 0.6755270097227449
+          },
+          "distance": 0.6291261693379441,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 155.87210199167848,
+            "north_residual_dwell_s": 134.29803824701082,
+            "south_horizontal_rate_multiplier": 0.9160814234130059,
+            "station_pulse_people": 101.96310261734553,
+            "station_share_to_north_west": 0.579717670319661
+          },
+          "distance": 0.6538278365418946,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 29.500456964981822,
+            "north_residual_dwell_s": 126.73055978311126,
+            "south_horizontal_rate_multiplier": 1.3004178609441805,
+            "station_pulse_people": 79.22072312813731,
+            "station_share_to_north_west": 0.6120707151683591
+          },
+          "distance": 0.6381406988716452,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 146.59025333205295,
+            "north_residual_dwell_s": 132.94273029786032,
+            "south_horizontal_rate_multiplier": 1.3302649222517007,
+            "station_pulse_people": 73.62277166464241,
+            "station_share_to_north_west": 0.747884707419967
+          },
+          "distance": 0.6443189097987789,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 80.37958230860526,
+            "north_residual_dwell_s": 138.20154166089105,
+            "south_horizontal_rate_multiplier": 1.1218778424366302,
+            "station_pulse_people": 69.55170613211985,
+            "station_share_to_north_west": 0.6075713019244304
+          },
+          "distance": 0.6140183234683844,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 170.84563437760568,
+            "north_residual_dwell_s": 119.91881929873128,
+            "south_horizontal_rate_multiplier": 0.7387922975675884,
+            "station_pulse_people": 75.76889471264752,
+            "station_share_to_north_west": 0.8140664746537214
+          },
+          "distance": 0.671589055435641,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 17.557903387547867,
+            "north_residual_dwell_s": 67.85852104712947,
+            "south_horizontal_rate_multiplier": 1.1892873110320805,
+            "station_pulse_people": 90.50214394238935,
+            "station_share_to_north_west": 0.5239899305490264
+          },
+          "distance": 0.6494668057942966,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 38.20501573475359,
+            "north_residual_dwell_s": 80.75408932731408,
+            "south_horizontal_rate_multiplier": 0.9860287574163351,
+            "station_pulse_people": 82.58158158839069,
+            "station_share_to_north_west": 0.5118249102085896
+          },
+          "distance": 0.6311807711196544,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 38.30731582367004,
+            "north_residual_dwell_s": 35.34532562872454,
+            "south_horizontal_rate_multiplier": 1.411895470362193,
+            "station_pulse_people": 60.87954362199589,
+            "station_share_to_north_west": 0.6483610669062746
+          },
+          "distance": 0.6311056479157592,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 98.85063989893663,
+            "north_residual_dwell_s": 65.71650531351688,
+            "south_horizontal_rate_multiplier": 1.0071384865025532,
+            "station_pulse_people": 70.7360096338271,
+            "station_share_to_north_west": 0.48827481115646215
+          },
+          "distance": 0.6155059990175781,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 141.5911557173871,
+            "north_residual_dwell_s": 89.14869375188215,
+            "south_horizontal_rate_multiplier": 0.8862959164443006,
+            "station_pulse_people": 98.0954616902547,
+            "station_share_to_north_west": 0.7910858386485892
+          },
+          "distance": 0.6396965001782532,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 62.838205794840334,
+            "north_residual_dwell_s": 102.97472196001897,
+            "south_horizontal_rate_multiplier": 1.0392055816362307,
+            "station_pulse_people": 95.4861034061893,
+            "station_share_to_north_west": 0.7092532751624137
+          },
+          "distance": 0.6177306150113647,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 118.30304747347739,
+            "north_residual_dwell_s": 24.404368451320813,
+            "south_horizontal_rate_multiplier": 0.8610360555717892,
+            "station_pulse_people": 93.65383317578423,
+            "station_share_to_north_west": 0.47301918569490364
+          },
+          "distance": 0.62301070501691,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 96.22735918046871,
+            "north_residual_dwell_s": 147.91616326419356,
+            "south_horizontal_rate_multiplier": 1.4065363947263942,
+            "station_pulse_people": 47.30680517271888,
+            "station_share_to_north_west": 0.7846069359309062
+          },
+          "distance": 0.6149574085026488,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 85.93345498236823,
+            "north_residual_dwell_s": 62.469856469487425,
+            "south_horizontal_rate_multiplier": 0.8469383049395163,
+            "station_pulse_people": 80.54932375728995,
+            "station_share_to_north_west": 0.6219082496615961
+          },
+          "distance": 0.6138826604160781,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 79.16288457257643,
+            "north_residual_dwell_s": 73.40587783590165,
+            "south_horizontal_rate_multiplier": 1.248170319994933,
+            "station_pulse_people": 96.80040895565045,
+            "station_share_to_north_west": 0.7824459183186266
+          },
+          "distance": 0.6141150345566211,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 153.28740438134955,
+            "north_residual_dwell_s": 134.8379963221151,
+            "south_horizontal_rate_multiplier": 1.4282078698439098,
+            "station_pulse_people": 83.6126425922356,
+            "station_share_to_north_west": 0.7449734649322635
+          },
+          "distance": 0.6510610859370254,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 133.73879408745637,
+            "north_residual_dwell_s": 18.343744618468254,
+            "south_horizontal_rate_multiplier": 0.8242911117479952,
+            "station_pulse_people": 44.29086007580264,
+            "station_share_to_north_west": 0.7053428056249497
+          },
+          "distance": 0.6331640806871774,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 47.82670737900226,
+            "north_residual_dwell_s": 47.05536154447733,
+            "south_horizontal_rate_multiplier": 1.0679163738312183,
+            "station_pulse_people": 50.218508734667004,
+            "station_share_to_north_west": 0.6911803584864511
+          },
+          "distance": 0.624808129970737,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 91.57624992052126,
+            "north_residual_dwell_s": 106.2437475163475,
+            "south_horizontal_rate_multiplier": 1.0382237267078525,
+            "station_pulse_people": 39.4683097346519,
+            "station_share_to_north_west": 0.6373246813576009
+          },
+          "distance": 0.6142586899410462,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 56.024066561551784,
+            "north_residual_dwell_s": 28.362396664750918,
+            "south_horizontal_rate_multiplier": 0.7763574507111388,
+            "station_pulse_people": 45.61638929635759,
+            "station_share_to_north_west": 0.693545070406756
+          },
+          "distance": 0.6205038833127412,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 55.534800826276715,
+            "north_residual_dwell_s": 87.97835213593632,
+            "south_horizontal_rate_multiplier": 1.15109094645078,
+            "station_pulse_people": 44.75850713143476,
+            "station_share_to_north_west": 0.7572223423471174
+          },
+          "distance": 0.6207312814865191,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 123.83279791115817,
+            "north_residual_dwell_s": 22.564270989250375,
+            "south_horizontal_rate_multiplier": 1.268225929185531,
+            "station_pulse_people": 56.147822298236875,
+            "station_share_to_north_west": 0.4923976050281327
+          },
+          "distance": 0.6262302967733456,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 60.92724733495139,
+            "north_residual_dwell_s": 50.30835356851488,
+            "south_horizontal_rate_multiplier": 0.8717988787308766,
+            "station_pulse_people": 59.07163528716239,
+            "station_share_to_north_west": 0.5419123665311187
+          },
+          "distance": 0.6184339447826455,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 82.97672843129223,
+            "north_residual_dwell_s": 40.36965268555448,
+            "south_horizontal_rate_multiplier": 0.6686386187760374,
+            "station_pulse_people": 42.14349984265967,
+            "station_share_to_north_west": 0.5678348664242384
+          },
+          "distance": 0.613892419819585,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 168.3336747368556,
+            "north_residual_dwell_s": 106.82767633890064,
+            "south_horizontal_rate_multiplier": 1.2380858044597391,
+            "station_pulse_people": 40.18814129638292,
+            "station_share_to_north_west": 0.6431713100809032
+          },
+          "distance": 0.6684085240213024,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 58.30751288037143,
+            "north_residual_dwell_s": 54.14971225432437,
+            "south_horizontal_rate_multiplier": 0.782393896591601,
+            "station_pulse_people": 85.34836786940062,
+            "station_share_to_north_west": 0.7776704822555642
+          },
+          "distance": 0.6194925353278184,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 161.5795263330671,
+            "north_residual_dwell_s": 19.23250435111466,
+            "south_horizontal_rate_multiplier": 0.9010982964721155,
+            "station_pulse_people": 52.37606247465611,
+            "station_share_to_north_west": 0.7519664997325191
+          },
+          "distance": 0.6602542503786633,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 41.16861549721288,
+            "north_residual_dwell_s": 112.42423189231025,
+            "south_horizontal_rate_multiplier": 1.2085128283571482,
+            "station_pulse_people": 93.83065602715442,
+            "station_share_to_north_west": 0.5161150865926623
+          },
+          "distance": 0.6290681657634872,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 101.87679831916023,
+            "north_residual_dwell_s": 115.93518917768061,
+            "south_horizontal_rate_multiplier": 0.6729006291857326,
+            "station_pulse_people": 78.9871289886116,
+            "station_share_to_north_west": 0.7370753645220691
+          },
+          "distance": 0.6162767920203458,
+          "support": "latin_hypercube"
+        }
+      ],
+      "issued_features_sha256": "552ccd2e2e63546f6f6d247a503c05586465c1970b0df393548ea69aad05a3f5",
+      "pool_members_sha256": "c51fd5207e1f47fa9abb0ea950252d60eca0b1449113f0328cfd580b2a76a8f4"
+    },
+    "ref-itaewon-c02": {
+      "split": "calibration",
+      "case_index": 1,
+      "source_id": "itaewon-c02",
+      "commitment": "c1d2687f66a00fddaa4ca5e542f242170b441c8fe8c9e31eff46571a37bb0976",
+      "pool_size": 96,
+      "seed": 1812000046,
+      "issue_s": 180,
+      "centre_index": 79,
+      "centre_state": {
+        "state": {
+          "north_blind_stock_people": 160.32619882454998,
+          "north_residual_dwell_s": 123.75915321996422,
+          "south_horizontal_rate_multiplier": 1.15571797820723,
+          "station_pulse_people": 113.5386458155978,
+          "station_share_to_north_west": 0.5956389598744051
+        },
+        "distance": 2.4443594975712775,
+        "support": "latin_hypercube"
+      },
+      "reference_state": {
+        "north_blind_stock_people": 30,
+        "north_residual_dwell_s": 75,
+        "station_pulse_people": 103,
+        "station_share_to_north_west": 0.62,
+        "south_horizontal_rate_multiplier": 1.0
+      },
+      "reference_distance": 2.4787477913437472,
+      "reference_covered": true,
+      "reference_percentiles": {
+        "north_blind_stock_people": 0.15625,
+        "north_residual_dwell_s": 0.4791666666666667,
+        "south_horizontal_rate_multiplier": 0.46875,
+        "station_pulse_people": 0.53125,
+        "station_share_to_north_west": 0.5104166666666666
+      },
+      "pool": {
+        "status": "nominal",
+        "lambda_star": 1.0,
+        "minimum_squared": 5.974893169668098,
+        "lower_bound_squared": 5.974893169668098,
+        "visible_dimension": 6,
+        "threshold": 3.54846265920102,
+        "radius": 3.54846265920102,
+        "sample_shortfall": 0
+      },
+      "bounds": {
+        "north_blind_stock_people": [
+          12,
+          180
+        ],
+        "north_residual_dwell_s": [
+          15,
+          150
+        ],
+        "south_horizontal_rate_multiplier": [
+          0.6567164179104478,
+          1.4457831325301205
+        ],
+        "station_pulse_people": [
+          57,
+          149
+        ],
+        "station_share_to_north_west": [
+          0.44,
+          0.8
+        ]
+      },
+      "feature_stats": {
+        "north_blind_stock_people": {
+          "min": 12.0,
+          "q25": 47.3366994216213,
+          "median": 90.10464231360562,
+          "q75": 134.62349361870616,
+          "max": 180.0,
+          "mean": 91.83614932451185
+        },
+        "north_residual_dwell_s": {
+          "min": 15.0,
+          "q25": 43.87249443444216,
+          "median": 77.50341805458567,
+          "q75": 117.45862080962131,
+          "max": 150.0,
+          "mean": 79.4559983898741
+        },
+        "south_horizontal_rate_multiplier": {
+          "min": 0.6567164179104478,
+          "q25": 0.82082406875546,
+          "median": 1.0249838280256514,
+          "q75": 1.2274727040116984,
+          "max": 1.4457831325301205,
+          "mean": 1.0308230207402465
+        },
+        "station_pulse_people": {
+          "min": 57.0,
+          "q25": 76.54304494634437,
+          "median": 100.19087585614686,
+          "q75": 124.45442068099672,
+          "max": 149.0,
+          "mean": 100.75912049602148
+        },
+        "station_share_to_north_west": {
+          "min": 0.44,
+          "q25": 0.5241643840506947,
+          "median": 0.6168059739538296,
+          "q75": 0.7057395500318682,
+          "max": 0.8,
+          "mean": 0.6155181209776245
+        }
+      },
+      "distance_stats": {
+        "min": 2.4443594975712775,
+        "q25": 2.4456975332194855,
+        "median": 2.4543771957008826,
+        "q75": 2.4702439124909064,
+        "max": 2.48882312719482,
+        "mean": 2.4591874189020446
+      },
+      "worlds": [
+        {
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 15.0,
+            "south_horizontal_rate_multiplier": 0.6567164179104478,
+            "station_pulse_people": 57.0,
+            "station_share_to_north_west": 0.44
+          },
+          "distance": 2.48882312719482,
+          "support": "north_blind_stock_people/lower"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 180.0,
+            "north_residual_dwell_s": 15.0,
+            "south_horizontal_rate_multiplier": 0.6567164179104478,
+            "station_pulse_people": 57.0,
+            "station_share_to_north_west": 0.44
+          },
+          "distance": 2.4451610795915504,
+          "support": "north_blind_stock_people/upper"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 150.0,
+            "south_horizontal_rate_multiplier": 0.6567164179104478,
+            "station_pulse_people": 57.0,
+            "station_share_to_north_west": 0.44
+          },
+          "distance": 2.48882312719482,
+          "support": "north_residual_dwell_s/upper"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 15.0,
+            "south_horizontal_rate_multiplier": 1.4457831325301205,
+            "station_pulse_people": 57.0,
+            "station_share_to_north_west": 0.44
+          },
+          "distance": 2.48882312719482,
+          "support": "south_horizontal_rate_multiplier/upper"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 15.0,
+            "south_horizontal_rate_multiplier": 0.6567164179104478,
+            "station_pulse_people": 149.0,
+            "station_share_to_north_west": 0.44
+          },
+          "distance": 2.48882312719482,
+          "support": "station_pulse_people/upper"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 15.0,
+            "south_horizontal_rate_multiplier": 0.6567164179104478,
+            "station_pulse_people": 57.0,
+            "station_share_to_north_west": 0.8
+          },
+          "distance": 2.48882312719482,
+          "support": "station_share_to_north_west/upper"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 91.1757014497417,
+            "north_residual_dwell_s": 42.980282766309344,
+            "south_horizontal_rate_multiplier": 1.225066037213991,
+            "station_pulse_people": 72.61564251951958,
+            "station_share_to_north_west": 0.7980429187913418
+          },
+          "distance": 2.454071707595132,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 138.40819850480509,
+            "north_residual_dwell_s": 103.05999642452188,
+            "south_horizontal_rate_multiplier": 1.2574609189307102,
+            "station_pulse_people": 103.15118147438082,
+            "station_share_to_north_west": 0.6771719935622442
+          },
+          "distance": 2.44532867686411,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 101.94874047801598,
+            "north_residual_dwell_s": 46.4926728042786,
+            "south_horizontal_rate_multiplier": 0.8855163804566994,
+            "station_pulse_people": 132.44205585409202,
+            "station_share_to_north_west": 0.6861217877970425
+          },
+          "distance": 2.4512801919865734,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 167.5562562179013,
+            "north_residual_dwell_s": 31.212167028535315,
+            "south_horizontal_rate_multiplier": 1.4193120658689506,
+            "station_pulse_people": 111.07375592122136,
+            "station_share_to_north_west": 0.7399705935890744
+          },
+          "distance": 2.444470303723776,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 157.90294552553843,
+            "north_residual_dwell_s": 40.50468396849453,
+            "south_horizontal_rate_multiplier": 0.9941256574472542,
+            "station_pulse_people": 67.44247921353235,
+            "station_share_to_north_west": 0.6090793867606079
+          },
+          "distance": 2.4443701522665613,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 43.96027445253013,
+            "north_residual_dwell_s": 119.59071679228114,
+            "south_horizontal_rate_multiplier": 0.6590048713559106,
+            "station_pulse_people": 114.78596697868034,
+            "station_share_to_north_west": 0.7752251071541572
+          },
+          "distance": 2.4718070020140335,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 179.15656862452144,
+            "north_residual_dwell_s": 149.8822154219698,
+            "south_horizontal_rate_multiplier": 1.0474653101969436,
+            "station_pulse_people": 63.11236847955446,
+            "station_share_to_north_west": 0.6717390146792567
+          },
+          "distance": 2.4450942812374854,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 172.47977459771042,
+            "north_residual_dwell_s": 22.866872090068263,
+            "south_horizontal_rate_multiplier": 1.3306730278316943,
+            "station_pulse_people": 108.40296652087773,
+            "station_share_to_north_west": 0.7073773090676758
+          },
+          "distance": 2.4446680027422087,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 140.89985983488305,
+            "north_residual_dwell_s": 33.96208077548064,
+            "south_horizontal_rate_multiplier": 0.709021090227658,
+            "station_pulse_people": 107.03004186330445,
+            "station_share_to_north_west": 0.5538237200088112
+          },
+          "distance": 2.445119656225801,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 118.29176620969595,
+            "north_residual_dwell_s": 52.25487370205485,
+            "south_horizontal_rate_multiplier": 0.8756279469454196,
+            "station_pulse_people": 93.62624616777575,
+            "station_share_to_north_west": 0.7732135459136127
+          },
+          "distance": 2.4479435708745356,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 153.92145157658817,
+            "north_residual_dwell_s": 33.18764482453933,
+            "south_horizontal_rate_multiplier": 1.2128275271658628,
+            "station_pulse_people": 116.3098790582129,
+            "station_share_to_north_west": 0.6365217668476019
+          },
+          "distance": 2.4444397578457284,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 79.13000154001682,
+            "north_residual_dwell_s": 76.85549921817022,
+            "south_horizontal_rate_multiplier": 0.7341172446530616,
+            "station_pulse_people": 96.1781743787914,
+            "station_share_to_north_west": 0.7410182493727967
+          },
+          "distance": 2.4577478352515656,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 29.45198400184185,
+            "north_residual_dwell_s": 87.22663855195307,
+            "south_horizontal_rate_multiplier": 0.6793750813275738,
+            "station_pulse_people": 68.06516975939023,
+            "station_share_to_north_west": 0.5297649758177884
+          },
+          "distance": 2.479035875630398,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 66.58125476886593,
+            "north_residual_dwell_s": 122.85571869556519,
+            "south_horizontal_rate_multiplier": 0.8193855908478819,
+            "station_pulse_people": 68.53209446680243,
+            "station_share_to_north_west": 0.5305501026789086
+          },
+          "distance": 2.4621977266147996,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 68.6555318598824,
+            "north_residual_dwell_s": 50.51700431409352,
+            "south_horizontal_rate_multiplier": 0.8213035613913194,
+            "station_pulse_people": 101.11279392719086,
+            "station_share_to_north_west": 0.7170218849030847
+          },
+          "distance": 2.461418642497511,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 116.58949176472565,
+            "north_residual_dwell_s": 105.18252811889195,
+            "south_horizontal_rate_multiplier": 0.7265408187915141,
+            "station_pulse_people": 87.64854669917757,
+            "station_share_to_north_west": 0.5456247071464136
+          },
+          "distance": 2.448240483558693,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 136.68583124652764,
+            "north_residual_dwell_s": 35.798391665612485,
+            "south_horizontal_rate_multiplier": 1.128351156893412,
+            "station_pulse_people": 134.27771008283545,
+            "station_share_to_north_west": 0.5158950240807931
+          },
+          "distance": 2.445487974930751,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 14.45682018810379,
+            "north_residual_dwell_s": 68.81950408831635,
+            "south_horizontal_rate_multiplier": 1.192706905698055,
+            "station_pulse_people": 130.7730413140988,
+            "station_share_to_north_west": 0.5257777334227285
+          },
+          "distance": 2.487373679202065,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 132.2707388842815,
+            "north_residual_dwell_s": 40.061051816226595,
+            "south_horizontal_rate_multiplier": 1.1365715525787898,
+            "station_pulse_people": 128.7487288968962,
+            "station_share_to_north_west": 0.6334372646152606
+          },
+          "distance": 2.4459515982299593,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 17.628458161883884,
+            "north_residual_dwell_s": 139.046773844256,
+            "south_horizontal_rate_multiplier": 1.286443572503253,
+            "station_pulse_people": 118.89955428866239,
+            "station_share_to_north_west": 0.5740772681486699
+          },
+          "distance": 2.4855371296970077,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 112.83194105941558,
+            "north_residual_dwell_s": 44.169898323819766,
+            "south_horizontal_rate_multiplier": 1.015279987437672,
+            "station_pulse_people": 91.24609161705389,
+            "station_share_to_north_west": 0.7780941235650431
+          },
+          "distance": 2.4489375904722746,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 175.43587683260674,
+            "north_residual_dwell_s": 70.22732629493413,
+            "south_horizontal_rate_multiplier": 0.909791727047955,
+            "station_pulse_people": 99.32117244880672,
+            "station_share_to_north_west": 0.7646565807410218
+          },
+          "distance": 2.444834276221357,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 30.741822353258783,
+            "north_residual_dwell_s": 23.634300417861887,
+            "south_horizontal_rate_multiplier": 1.0756955879316306,
+            "station_pulse_people": 137.40972570719924,
+            "station_share_to_north_west": 0.6420032270927889
+          },
+          "distance": 2.47835970055478,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 144.14704986158193,
+            "north_residual_dwell_s": 53.241280218724604,
+            "south_horizontal_rate_multiplier": 0.911664820779289,
+            "station_pulse_people": 64.91120046519889,
+            "station_share_to_north_west": 0.6827569340506108
+          },
+          "distance": 2.4448852950692466,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 20.690350747769855,
+            "north_residual_dwell_s": 134.8866291695041,
+            "south_horizontal_rate_multiplier": 0.9627709560434261,
+            "station_pulse_people": 121.09338518612238,
+            "station_share_to_north_west": 0.6596890655103288
+          },
+          "distance": 2.48380121744852,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 50.188937473687076,
+            "north_residual_dwell_s": 97.00694951649055,
+            "south_horizontal_rate_multiplier": 0.8688425779569602,
+            "station_pulse_people": 64.36671674525749,
+            "station_share_to_north_west": 0.5750832210975214
+          },
+          "distance": 2.4689583079473496,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 115.16164316719006,
+            "north_residual_dwell_s": 24.92087068572289,
+            "south_horizontal_rate_multiplier": 1.1221870040412059,
+            "station_pulse_people": 91.93025044061142,
+            "station_share_to_north_west": 0.7186796180208229
+          },
+          "distance": 2.4484986188325335,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 51.59257536404445,
+            "north_residual_dwell_s": 82.61213900904481,
+            "south_horizontal_rate_multiplier": 0.9017446931912141,
+            "station_pulse_people": 75.57159399684801,
+            "station_share_to_north_west": 0.6727730147044091
+          },
+          "distance": 2.4683375723502827,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 53.12210020463445,
+            "north_residual_dwell_s": 57.28140630654394,
+            "south_horizontal_rate_multiplier": 1.2789406401510477,
+            "station_pulse_people": 74.54694668913665,
+            "station_share_to_north_west": 0.6057608653604478
+          },
+          "distance": 2.46767006717622,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 26.79183830155648,
+            "north_residual_dwell_s": 96.23540030065828,
+            "south_horizontal_rate_multiplier": 1.0526388764803043,
+            "station_pulse_people": 58.80865923058414,
+            "station_share_to_north_west": 0.6188598817201336
+          },
+          "distance": 2.480450984130456,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 33.96692217438081,
+            "north_residual_dwell_s": 108.41467878005326,
+            "south_horizontal_rate_multiplier": 0.7729828075370924,
+            "station_pulse_people": 130.96496531711858,
+            "station_share_to_north_west": 0.583077571589755
+          },
+          "distance": 2.47669755281922,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 61.287707013036396,
+            "north_residual_dwell_s": 117.19956100068046,
+            "south_horizontal_rate_multiplier": 0.6889940506164717,
+            "station_pulse_people": 133.33489555170405,
+            "station_share_to_north_west": 0.6997414391771362
+          },
+          "distance": 2.464263873792583,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 94.6714057048754,
+            "north_residual_dwell_s": 90.81873595461236,
+            "south_horizontal_rate_multiplier": 1.3121004877193192,
+            "station_pulse_people": 123.93639436697563,
+            "station_share_to_north_west": 0.6147520661875258
+          },
+          "distance": 2.453114456989147,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 125.77141348036974,
+            "north_residual_dwell_s": 75.07851843235147,
+            "south_horizontal_rate_multiplier": 0.8573727045845243,
+            "station_pulse_people": 147.15042924298734,
+            "station_share_to_north_west": 0.5992368349690943
+          },
+          "distance": 2.446778717600994,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 125.50979152871629,
+            "north_residual_dwell_s": 128.36189220170013,
+            "south_horizontal_rate_multiplier": 1.0082108532417513,
+            "station_pulse_people": 98.91034771830243,
+            "station_share_to_north_west": 0.6878140131512016
+          },
+          "distance": 2.446815616659072,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 169.30730399871663,
+            "north_residual_dwell_s": 124.6885080185681,
+            "south_horizontal_rate_multiplier": 0.9781619085684317,
+            "station_pulse_people": 145.3455439270434,
+            "station_share_to_north_west": 0.5377783398197921
+          },
+          "distance": 2.444529268071502,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 71.04643786910563,
+            "north_residual_dwell_s": 131.50481291458146,
+            "south_horizontal_rate_multiplier": 1.037019725119431,
+            "station_pulse_people": 105.61682454663925,
+            "station_share_to_north_west": 0.5129790377846261
+          },
+          "distance": 2.4605419974740568,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 96.79399960485487,
+            "north_residual_dwell_s": 18.48607906231593,
+            "south_horizontal_rate_multiplier": 0.739035384698968,
+            "station_pulse_people": 112.25886926424744,
+            "station_share_to_north_west": 0.5864005463472469
+          },
+          "distance": 2.4525573152487095,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 94.00896401718225,
+            "north_residual_dwell_s": 145.52962520585535,
+            "south_horizontal_rate_multiplier": 1.4125745634396756,
+            "station_pulse_people": 61.29336512770692,
+            "station_share_to_north_west": 0.7924532359577926
+          },
+          "distance": 2.453292065504043,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 23.652407800361885,
+            "north_residual_dwell_s": 120.95708627140807,
+            "south_horizontal_rate_multiplier": 1.1820484305550427,
+            "station_pulse_people": 104.73941405675501,
+            "station_share_to_north_west": 0.4773208891054237
+          },
+          "distance": 2.482156652026042,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 104.431020445576,
+            "north_residual_dwell_s": 101.42207797341823,
+            "south_horizontal_rate_multiplier": 1.321427988551294,
+            "station_pulse_people": 73.65059954598888,
+            "station_share_to_north_west": 0.5666850575809327
+          },
+          "distance": 2.450703584397568,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 21.979672057960556,
+            "north_residual_dwell_s": 143.97015625399484,
+            "south_horizontal_rate_multiplier": 1.3626882293612312,
+            "station_pulse_people": 109.08738282471907,
+            "station_share_to_north_west": 0.4543176028510635
+          },
+          "distance": 2.483081168792714,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 122.44058809913506,
+            "north_residual_dwell_s": 127.28919330605511,
+            "south_horizontal_rate_multiplier": 0.7538025447529465,
+            "station_pulse_people": 81.54249676673005,
+            "station_share_to_north_west": 0.4488904462445281
+          },
+          "distance": 2.447269316507442,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 85.5537030514862,
+            "north_residual_dwell_s": 146.05001108972547,
+            "south_horizontal_rate_multiplier": 0.810569385603997,
+            "station_pulse_people": 97.36860944075529,
+            "station_share_to_north_west": 0.5072035197415309
+          },
+          "distance": 2.4557146802360124,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 47.51496276780193,
+            "north_residual_dwell_s": 132.92214391870817,
+            "south_horizontal_rate_multiplier": 1.088973299071712,
+            "station_pulse_people": 122.63895484977587,
+            "station_share_to_north_west": 0.747203303274344
+          },
+          "distance": 2.4701624418516643,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 16.232856592549723,
+            "north_residual_dwell_s": 148.38102422344434,
+            "south_horizontal_rate_multiplier": 1.234692704404821,
+            "station_pulse_people": 80.21246504802811,
+            "station_share_to_north_west": 0.5347512234011527
+          },
+          "distance": 2.4863404467619086,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 89.03358317746955,
+            "north_residual_dwell_s": 30.396600193804666,
+            "south_horizontal_rate_multiplier": 1.2222053084390048,
+            "station_pulse_people": 134.65808541947698,
+            "station_share_to_north_west": 0.6296487978806634
+          },
+          "distance": 2.454682683806633,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 151.4784187245523,
+            "north_residual_dwell_s": 59.3319794731621,
+            "south_horizontal_rate_multiplier": 1.4400570283648315,
+            "station_pulse_people": 136.33151025484142,
+            "station_share_to_north_west": 0.6449212147106241
+          },
+          "distance": 2.444514532430127,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 83.38671205327888,
+            "north_residual_dwell_s": 61.262411282611616,
+            "south_horizontal_rate_multiplier": 0.9905180873617884,
+            "station_pulse_people": 57.22660381369254,
+            "station_share_to_north_west": 0.5579830365644116
+          },
+          "distance": 2.456381984979937,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 72.63350926655384,
+            "north_residual_dwell_s": 112.25400991711763,
+            "south_horizontal_rate_multiplier": 1.340647462679637,
+            "station_pulse_people": 144.21529081546217,
+            "station_share_to_north_west": 0.4807309466510372
+          },
+          "distance": 2.459972729530412,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 145.55444175487023,
+            "north_residual_dwell_s": 48.13418407275493,
+            "south_horizontal_rate_multiplier": 1.4297249858979213,
+            "station_pulse_people": 65.69761483213878,
+            "station_share_to_north_west": 0.7333414023571286
+          },
+          "distance": 2.44479709347885,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 56.44711459702505,
+            "north_residual_dwell_s": 49.90727585503705,
+            "south_horizontal_rate_multiplier": 0.8502717739513039,
+            "station_pulse_people": 117.87544078401167,
+            "station_share_to_north_west": 0.6476118695107634
+          },
+          "distance": 2.4662510494857544,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 60.90884148076498,
+            "north_residual_dwell_s": 20.055665991289573,
+            "south_horizontal_rate_multiplier": 0.6714926275204454,
+            "station_pulse_people": 146.35214770157665,
+            "station_share_to_north_west": 0.4998234232670578
+          },
+          "distance": 2.4644160391110717,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 78.43336268637158,
+            "north_residual_dwell_s": 92.7790149380905,
+            "south_horizontal_rate_multiplier": 1.1035999272737826,
+            "station_pulse_people": 101.060579263487,
+            "station_share_to_north_west": 0.4703892239451741
+          },
+          "distance": 2.457978304589829,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 160.8311159176261,
+            "north_residual_dwell_s": 17.68806001358052,
+            "south_horizontal_rate_multiplier": 1.365366135031343,
+            "station_pulse_people": 92.52178940866645,
+            "station_share_to_north_west": 0.7268151552441398
+          },
+          "distance": 2.4443602982534327,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 107.57341365551201,
+            "north_residual_dwell_s": 65.6302940552342,
+            "south_horizontal_rate_multiplier": 0.9265043189169673,
+            "station_pulse_people": 141.1200815705265,
+            "station_share_to_north_west": 0.48841670441438845
+          },
+          "distance": 2.4500094739825844,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 152.695957733987,
+            "north_residual_dwell_s": 38.25728572035787,
+            "south_horizontal_rate_multiplier": 1.0641860464427146,
+            "station_pulse_people": 89.27880809397097,
+            "station_share_to_north_west": 0.6261474405900342
+          },
+          "distance": 2.44447421877866,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 130.71522394800564,
+            "north_residual_dwell_s": 142.2495618024866,
+            "south_horizontal_rate_multiplier": 1.2044920722581396,
+            "station_pulse_people": 69.99460820923566,
+            "station_share_to_north_west": 0.6643236673511621
+          },
+          "distance": 2.446133881583539,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 32.723917561094254,
+            "north_residual_dwell_s": 99.99966524532255,
+            "south_horizontal_rate_multiplier": 1.3789544256833959,
+            "station_pulse_people": 148.92838718829415,
+            "station_share_to_north_west": 0.7559903205004084
+          },
+          "distance": 2.47733333622831,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 88.70728340703965,
+            "north_residual_dwell_s": 89.52838008408258,
+            "south_horizontal_rate_multiplier": 1.1149312426598648,
+            "station_pulse_people": 129.8175970094531,
+            "station_share_to_north_west": 0.7237675866423883
+          },
+          "distance": 2.4547773765141736,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 165.97268730195242,
+            "north_residual_dwell_s": 94.78223425360373,
+            "south_horizontal_rate_multiplier": 1.3998783917471405,
+            "station_pulse_people": 85.98532725648232,
+            "station_share_to_north_west": 0.7950593008789721
+          },
+          "distance": 2.4444277664625393,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 104.79662489967927,
+            "north_residual_dwell_s": 118.23580023644384,
+            "south_horizontal_rate_multiplier": 0.9719485031262528,
+            "station_pulse_people": 76.86686192950982,
+            "station_share_to_north_west": 0.7536386000440234
+          },
+          "distance": 2.4506207687285353,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 110.04996804181424,
+            "north_residual_dwell_s": 78.91680461120643,
+            "south_horizontal_rate_multiplier": 1.144717801378893,
+            "station_pulse_people": 78.81759471195977,
+            "station_share_to_north_west": 0.46664815250265784
+          },
+          "distance": 2.4494906714542073,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 109.29829442487802,
+            "north_residual_dwell_s": 91.7079470471927,
+            "south_horizontal_rate_multiplier": 0.7697895280084461,
+            "station_pulse_people": 88.36889094367504,
+            "station_share_to_north_west": 0.5193243359345934
+          },
+          "distance": 2.4496455045823278,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 62.84924192223892,
+            "north_residual_dwell_s": 45.88892944830282,
+            "south_horizontal_rate_multiplier": 1.2677912357326278,
+            "station_pulse_people": 60.31669205819265,
+            "station_share_to_north_west": 0.443955162012176
+          },
+          "distance": 2.463642751166979,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 65.10214684696243,
+            "north_residual_dwell_s": 36.51871555689739,
+            "south_horizontal_rate_multiplier": 1.3358616086278963,
+            "station_pulse_people": 109.85015254495154,
+            "station_share_to_north_west": 0.7621389583541146
+          },
+          "distance": 2.462763776924342,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 173.19650002145355,
+            "north_residual_dwell_s": 16.18298455008796,
+            "south_horizontal_rate_multiplier": 1.028832953888312,
+            "station_pulse_people": 121.51666621953744,
+            "station_share_to_north_west": 0.5519017704008443
+          },
+          "distance": 2.444705039026165,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 142.1666082717031,
+            "north_residual_dwell_s": 28.043448271134267,
+            "south_horizontal_rate_multiplier": 0.8424033405997456,
+            "station_pulse_people": 127.06890054864155,
+            "station_share_to_north_west": 0.5625120446298988
+          },
+          "distance": 2.4450231089465966,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 119.14278546577937,
+            "north_residual_dwell_s": 56.02584191633309,
+            "south_horizontal_rate_multiplier": 0.9377013489429957,
+            "station_pulse_people": 70.98140013327743,
+            "station_share_to_north_west": 0.49593868673096553
+          },
+          "distance": 2.447799554893318,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 39.72353037169242,
+            "north_residual_dwell_s": 65.34430520148183,
+            "south_horizontal_rate_multiplier": 1.079707926274273,
+            "station_pulse_people": 82.80899632472241,
+            "station_share_to_north_west": 0.784065771784642
+          },
+          "distance": 2.4738323257847306,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 40.47833689504294,
+            "north_residual_dwell_s": 72.14957718264913,
+            "south_horizontal_rate_multiplier": 0.9606043349473877,
+            "station_pulse_people": 113.69218180871493,
+            "station_share_to_north_west": 0.69673708835157
+          },
+          "distance": 2.4734663146110805,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 46.80190938307939,
+            "north_residual_dwell_s": 86.52601633949033,
+            "south_horizontal_rate_multiplier": 1.2927293360696974,
+            "station_pulse_people": 84.38113107634989,
+            "station_share_to_north_west": 0.7308860887172006
+          },
+          "distance": 2.4704883244086324,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 42.77692750676616,
+            "north_residual_dwell_s": 62.79860566564242,
+            "south_horizontal_rate_multiplier": 0.9338384643162039,
+            "station_pulse_people": 96.88141436714503,
+            "station_share_to_north_west": 0.788375688841254
+          },
+          "distance": 2.4723655548922756,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 160.32619882454998,
+            "north_residual_dwell_s": 123.75915321996422,
+            "south_horizontal_rate_multiplier": 1.15571797820723,
+            "station_pulse_people": 113.5386458155978,
+            "station_share_to_north_west": 0.5956389598744051
+          },
+          "distance": 2.4443594975712775,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 98.75220751348421,
+            "north_residual_dwell_s": 129.17734660215535,
+            "south_horizontal_rate_multiplier": 1.0989215707782778,
+            "station_pulse_people": 79.55439686941484,
+            "station_share_to_north_west": 0.6679029536039625
+          },
+          "distance": 2.4520594850956603,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 156.94378038976987,
+            "north_residual_dwell_s": 20.95996687653048,
+            "south_horizontal_rate_multiplier": 1.4251061843423667,
+            "station_pulse_people": 61.953449358188614,
+            "station_share_to_north_west": 0.6556415717442455
+          },
+          "distance": 2.4443809980401014,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 128.48645323362314,
+            "north_residual_dwell_s": 78.15133689100111,
+            "south_horizontal_rate_multiplier": 0.6967110591888088,
+            "station_pulse_people": 143.20260931745685,
+            "station_share_to_north_west": 0.5093632365565502
+          },
+          "distance": 2.4464122548782896,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 148.79264157184778,
+            "north_residual_dwell_s": 137.28710152610918,
+            "south_horizontal_rate_multiplier": 1.3018289013730975,
+            "station_pulse_people": 142.02476525623712,
+            "station_share_to_north_west": 0.45860240045218104
+          },
+          "distance": 2.4446248750258217,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 25.06687159382153,
+            "north_residual_dwell_s": 140.52545002827068,
+            "south_horizontal_rate_multiplier": 0.7156768486143155,
+            "station_pulse_people": 119.90947641177382,
+            "station_share_to_north_west": 0.5803904756964362
+          },
+          "distance": 2.481383401418421,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 36.11930617558119,
+            "north_residual_dwell_s": 110.65894876608971,
+            "south_horizontal_rate_multiplier": 0.8337946108957814,
+            "station_pulse_people": 143.6789748381609,
+            "station_share_to_north_west": 0.6928848115487002
+          },
+          "distance": 2.475610988648813,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 84.3607167673886,
+            "north_residual_dwell_s": 133.54610371392903,
+            "south_horizontal_rate_multiplier": 1.1907746124180416,
+            "station_pulse_people": 126.63514445811386,
+            "station_share_to_north_west": 0.7051936303532657
+          },
+          "distance": 2.456079708973934,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 75.78363618681718,
+            "north_residual_dwell_s": 138.24250482694723,
+            "south_horizontal_rate_multiplier": 1.165606817149201,
+            "station_pulse_people": 84.86033005997922,
+            "station_share_to_north_west": 0.542914725873221
+          },
+          "distance": 2.458872726910516,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 169.79519486935737,
+            "north_residual_dwell_s": 67.9207478489866,
+            "south_horizontal_rate_multiplier": 0.9461167315579555,
+            "station_pulse_people": 83.63485371050875,
+            "station_share_to_north_west": 0.48938243225814265
+          },
+          "distance": 2.4445479285927876,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 133.93604774276565,
+            "north_residual_dwell_s": 63.726082358607115,
+            "south_horizontal_rate_multiplier": 1.3946949018820798,
+            "station_pulse_people": 138.67344560737757,
+            "station_share_to_north_west": 0.46133109566024505
+          },
+          "distance": 2.4457673859823967,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 54.463132957853034,
+            "north_residual_dwell_s": 104.69256925916798,
+            "south_horizontal_rate_multiplier": 0.7906992748071439,
+            "station_pulse_people": 102.82784562727574,
+            "station_share_to_north_west": 0.6037985298780091
+          },
+          "distance": 2.467092466486216,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 177.0133592125717,
+            "north_residual_dwell_s": 55.67515897738348,
+            "south_horizontal_rate_multiplier": 0.7572543041259787,
+            "station_pulse_people": 124.11319201756748,
+            "station_share_to_north_west": 0.6208124354841578
+          },
+          "distance": 2.444937609442559,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 13.136960429773467,
+            "north_residual_dwell_s": 73.1575796261934,
+            "south_horizontal_rate_multiplier": 1.3811588327734554,
+            "station_pulse_people": 89.72100784272642,
+            "station_share_to_north_west": 0.7492764590007528
+          },
+          "distance": 2.488149448615967,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 122.13480342697474,
+            "north_residual_dwell_s": 82.39665974519382,
+            "south_horizontal_rate_multiplier": 0.7018142955557235,
+            "station_pulse_people": 125.4781066712844,
+            "station_share_to_north_west": 0.6530931507676438
+          },
+          "distance": 2.4473166200105023,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 81.94660148417238,
+            "north_residual_dwell_s": 115.47792761217256,
+            "south_horizontal_rate_multiplier": 0.7827686697944749,
+            "station_pulse_people": 59.86805241264308,
+            "station_share_to_north_west": 0.5918536155607422
+          },
+          "distance": 2.4568359128237764,
+          "support": "latin_hypercube"
+        },
+        {
+          "state": {
+            "north_blind_stock_people": 73.70902399567566,
+            "north_residual_dwell_s": 99.17798686141569,
+            "south_horizontal_rate_multiplier": 1.0211347021629908,
+            "station_pulse_people": 95.10081906846793,
+            "station_share_to_north_west": 0.5001506773228521
+          },
+          "distance": 2.459592691954153,
+          "support": "latin_hypercube"
+        }
+      ],
+      "issued_features_sha256": "1ba08710ae6dbd19fd5b4190fa053027ae641e9422fb78183023031d5a9bc498",
+      "pool_members_sha256": "b110e1216a4434ce5e20f1435099a11f06a648d5993d662ef3276daa9104890b"
+    }
+  },
+  "source_sha256": {
+    "artifacts/itaewon_admission_20261205/paper_b_itaewon_prefix_calibration/release.json": "c5b5462757436b1a2d13856fc0f1ac8c9a5921d2e2c4c5ef50c830ac308f512b",
+    "artifacts/itaewon_admission_20261205/paper_b_itaewon_prefix_calibration/development_compatibility.json": "85c572858298802eb8cbbc835ca8e669ca776d6353e79123de1158b1e8af5d50",
+    "src/crowd_control_agent/evaluation/frozen_native_scores.py": "19f7ead28b3e5814fc06471b1d76011061a7b0fdfe5492589a20089f118ab7f2",
+    "src/crowd_control_agent/observations/urban_compatibility.py": "9091957736cc2b792b2b7bc8be3fc88e2d7f6050c8502a1843e1358997490563",
+    "artifacts/itaewon_gate4_intake_20261205/paper_b_itaewon_gate4_intake/native/calibration/ref-itaewon-c01/gate1_job.json": "53c5f66661a16f6d27629e820755e0dcc6e30611f711fe6a9de353678e3cfc66",
+    "artifacts/itaewon_gate4_intake_20261205/paper_b_itaewon_gate4_intake/native/calibration/ref-itaewon-c01/observations.json": "e92e6b865213f1ef8a79df642d0adf8def7d69924f459242f60783459302caf1",
+    "artifacts/itaewon_gate4_intake_20261205/paper_b_itaewon_gate4_intake/native/calibration/ref-itaewon-c02/gate1_job.json": "f170bab8d94aa93c7201b669ab04b15e0610a23ea92c47077a690b5cfc63d5da",
+    "artifacts/itaewon_gate4_intake_20261205/paper_b_itaewon_gate4_intake/native/calibration/ref-itaewon-c02/observations.json": "ad5fed413d784f4e19cf0fcdc4f3a1270893971cbe2d126647239d00b8659b62"
+  },
+  "operator": {
+    "features": [
+      "north_blind_stock_people",
+      "north_residual_dwell_s",
+      "south_horizontal_rate_multiplier",
+      "station_pulse_people",
+      "station_share_to_north_west"
+    ],
+    "response_norm_by_feature": [
+      0.012875153748596213,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "response_rank": 1,
+    "covariance_trace": {
+      "observation": 42.04392927247934,
+      "discrepancy": 1994.6711637774738,
+      "simulation": 25.73219559955814
+    }
+  }
+}

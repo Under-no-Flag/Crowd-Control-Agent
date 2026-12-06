@@ -2,7 +2,7 @@
 
 import numpy as np
 from scipy.linalg import solve_triangular
-from scipy.optimize import LinearConstraint, linprog, minimize
+from scipy.optimize import LinearConstraint, linprog, lsq_linear, minimize
 from scipy.stats import chi2, qmc
 
 
@@ -25,23 +25,57 @@ def available_values(rows, issue):
 
 def _projection(A, b, G, upper, ranges):
     args = dict(A_ub=G if len(G) else None, b_ub=upper if len(G) else None, bounds=ranges, method="highs")
-    witness = linprog(np.zeros(A.shape[1]), **args)
+    bounds = np.asarray(ranges, dtype=float)
+    lo, span = bounds[:, 0], bounds[:, 1] - bounds[:, 0]
+    A_z, b_z = A * span, b - A @ lo
+    G_z, upper_z = G * span, upper - G @ lo
+    normalized = [(0.0, 1.0)] * A.shape[1]
+    normalized_args = dict(A_ub=G_z if len(G) else None, b_ub=upper_z if len(G) else None,
+                           bounds=normalized, method="highs")
+    witness = linprog(np.zeros(A.shape[1]), **normalized_args)
     if not witness.success:
         raise ValueError("The registered physical domain has no feasible state")
 
-    def squared_error(x):
-        error = A @ x - b
-        return 0.5 * (error @ error), A.T @ error
+    def squared_error(z):
+        error = A_z @ z - b_z
+        return 0.5 * (error @ error), A_z.T @ error
 
-    constraints = [LinearConstraint(G, -np.inf, upper)] if len(G) else []
-    fit = minimize(squared_error, witness.x, jac=True, bounds=ranges, constraints=constraints,
-                   method="SLSQP", options={"ftol": 1e-12, "maxiter": 500})
-    x = fit.x
-    value, gradient = squared_error(x)
-    lower = linprog(gradient, **args)
-    if not lower.success or np.any(G @ x > upper + 1e-7):
+    def certificate(z):
+        x = lo + span * z
+        value, gradient = squared_error(z)
+        if not np.all(np.isfinite(z)) or not np.isfinite(value):
+            return x, value, np.inf
+        lower = linprog(gradient, **normalized_args)
+        feasible = (lower.success
+                    and np.all(z >= -1e-9) and np.all(z <= 1 + 1e-9)
+                    and np.all(G @ x <= upper + 1e-7))
+        gap = max(0.0, float(gradient @ z - lower.fun)) if feasible else np.inf
+        return x, value, gap
+
+    if not len(G):
+        fit = lsq_linear(A_z, b_z, bounds=(0.0, 1.0), method="trf",
+                         lsmr_tol="auto", tol=1e-13)
+    else:
+        constraints = [LinearConstraint(G_z, -np.inf, upper_z)]
+        scale = 1.0 / max(1.0, float(np.linalg.norm(A_z, "fro") ** 2))
+
+        def scaled_error(z):
+            value, gradient = squared_error(z)
+            return scale * value, scale * gradient
+
+        fit = minimize(scaled_error, witness.x, jac=True, bounds=normalized, constraints=constraints,
+                       method="SLSQP", options={"ftol": 1e-16, "maxiter": 500})
+
+    x, value, gap = certificate(fit.x)
+    if len(G) and gap > 1e-6 * max(1.0, value):
+        fit = minimize(squared_error, fit.x, jac=True, hess=lambda z: A_z.T @ A_z,
+                       bounds=normalized, constraints=constraints, method="trust-constr",
+                       options={"gtol": 1e-12, "xtol": 1e-13, "barrier_tol": 1e-13,
+                                "initial_barrier_parameter": 1e-4, "initial_barrier_tolerance": 1e-4,
+                                "maxiter": 1000})
+        x, value, gap = certificate(fit.x)
+    if not np.isfinite(gap):
         raise ArithmeticError("Missing feasible minimum-relaxation witnesses")
-    gap = float(gradient @ x - lower.fun)
     if gap > 1e-6 * max(1.0, value):
         raise ArithmeticError("Minimum relaxation was unresolved")
     return x, 2 * value, max(0.0, 2 * (value - gap)), args

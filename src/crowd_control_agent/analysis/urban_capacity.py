@@ -75,7 +75,7 @@ def crossing_counts(samples, section, cut, end):
     return counts
 
 
-def flow_redline(counts, section, cut, fps, seconds, one_way, balanced, scales=(1.0,)):
+def flow_redline(counts, section, cut, fps, seconds, one_way, balanced, scales=(1.0,), *, facility_context=None):
     """Evaluate full rolling windows (right minus window, right], with no pre-issue load."""
     ticks = seconds * fps
     if (type(seconds) is not int or type(fps) is not int or ticks < 1
@@ -113,6 +113,12 @@ def flow_redline(counts, section, cut, fps, seconds, one_way, balanced, scales=(
                      "duration_s": (int(stop) - int(start)) / fps}
             worst.update(window=at(i), limit_people_min=float(cap[i]))
         findings[str(scale)] = {"exceeds": bool(exceeds.any()), "worst_event": worst}
+        if facility_context is not None and scale == 1.0:
+            from .facility_exceedance import facility_record
+
+            findings[str(scale)]["facility_summary"] = facility_record(
+                section.link, "rolling_flow_people_min", rate, cap, exceeds,
+                first_sample_s=(cut+ticks)/fps, fps=fps, **facility_context)
     return {**asdict(section), "window_s": seconds, "peak_window": at(int(rate.argmax())),
             "crossings_after_issue": [int(value) for value in counts.sum(axis=1)], "thresholds": findings}
 
