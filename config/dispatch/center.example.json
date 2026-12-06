@@ -59,6 +59,28 @@
       "max_cpu_busy_fraction": 0.85,
       "max_threads_per_core": 2,
       "cleanup": {"enabled": true, "min_age_hours": 24, "keep_last": 2, "max_workdir_mb": 10240}
+    },
+    {
+      "id": "linux-password-01",
+      "enabled": false,
+      "transport": "ssh",
+      "host": "YOUR_PASSWORD_HOST",
+      "user": "ubuntu",
+      "port": 22,
+      "auth_method": "password",
+      "password_env": "MASSMOTION_LINUX_PASSWORD",
+      "platform": "linux_wine",
+      "python": "/usr/bin/python3",
+      "work_root": "/home/ubuntu/massmotion-dispatch",
+      "runtime_group": "mm11012-wine11-8t",
+      "engine": "/home/ubuntu/massmotion/MassMotionConsole.exe",
+      "wine": "/opt/wine-stable/bin/wine",
+      "wineprefix": "/home/ubuntu/massmotion-prefix",
+      "min_free_memory_mb": 1024,
+      "min_free_disk_mb": 2048,
+      "max_cpu_busy_fraction": 0.75,
+      "max_threads_per_core": 2,
+      "cleanup": {"enabled": true, "min_age_hours": 24, "keep_last": 2, "max_workdir_mb": 8192}
     }
   ]
 }

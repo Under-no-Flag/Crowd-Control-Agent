@@ -78,6 +78,75 @@ def test_unknown_settings_rejected(tmp_path):
         load_config(tmp_path / "bad.json")
 
 
+def test_password_node_and_host_port_normalization(tmp_path):
+    cfg = read(EXAMPLE)
+    n = cfg["nodes"][2]
+    n.update(identity_file="", password_env="DISPATCH_TEST_PASSWORD", host="server.example:64313")
+    write(tmp_path / "config.json", cfg)
+    result = load_config(tmp_path / "config.json")["nodes"][2]
+    assert result["host"] == "server.example" and result["port"] == 64313
+    n["password"] = "another-source"
+    write(tmp_path / "config.json", cfg)
+    with pytest.raises(ValueError, match="one string password source"):
+        load_config(tmp_path / "config.json")
+
+
+def test_password_never_enters_remote_request_or_command(config, monkeypatch):
+    node = dict(config["nodes"][0], transport="ssh", host="example", user="u", port=22,
+                password="synthetic-secret-do-not-persist", identity_file="private-key-file")
+    t = Transport(config, node)
+    def remote(command, data, **kwargs):
+        envelope = json.loads(data)
+        assert "synthetic-secret-do-not-persist" not in data.decode() + command
+        assert not {"password", "password_file", "password_env", "identity_file", "known_hosts_file"} & set(envelope["request"]["node"])
+        return subprocess.CompletedProcess([], 0, b'{"ok":true,"value":{"test":true}}', b"")
+    monkeypatch.setattr(t, "run_remote", remote)
+    assert t.rpc("probe") == {"test": True}
+
+
+def test_password_sources_are_resolved_only_when_connecting(config, tmp_path, monkeypatch):
+    node = dict(config["nodes"][0], password_env="DISPATCH_TEST_PASSWORD")
+    t = Transport(config, node)
+    with pytest.raises(ValueError, match="unavailable"):
+        t.password()
+    monkeypatch.setenv("DISPATCH_TEST_PASSWORD", "keep whitespace ")
+    assert t.password() == "keep whitespace "
+    file = tmp_path / "password.txt"
+    file.write_text("file secret \n", encoding="utf8")
+    node.pop("password_env")
+    node["password_file"] = str(file)
+    assert t.password() == "file secret "
+
+
+def test_password_file_transfer_uses_sftp(config, tmp_path, monkeypatch):
+    from contextlib import contextmanager
+    node = dict(config["nodes"][0], transport="ssh", password="synthetic")
+    t = Transport(config, node)
+    calls = []
+    class Sftp:
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        def get_channel(self): return self
+        def settimeout(self, value): assert value == 900
+        def put(self, source, target): calls.append(("put", source, target))
+        def get(self, source, target): calls.append(("get", source, target))
+    class Client:
+        def open_sftp(self): return Sftp()
+    @contextmanager
+    def client(): yield Client()
+    monkeypatch.setattr(t, "password_client", client)
+    monkeypatch.setattr(t, "rpc", lambda action, **kw: {"installed": action == "install"})
+    t.upload(tmp_path / "bundle.zip", "a" * 64, "b" * 64)
+    t.download("a" * 64, tmp_path / "result.zip")
+    assert [c[0] for c in calls] == ["put", "get"]
+    assert calls[0][2].endswith(".zip.part")
+
+
+def test_explicit_key_auth_overrides_saved_password(config):
+    node = dict(config["nodes"][0], auth_method="key", identity_file="some-key", password="saved-password")
+    assert not Transport(config, node).uses_password()
+
+
 @pytest.mark.parametrize("metrics,reason", [
     ({"native_processes": 2}, "capacity"), ({"cores": 2}, "CPU"),
     ({"memory_available_mb": 2050}, "RAM"), ({"disk_free_mb": 4200}, "disk"),
@@ -151,6 +220,41 @@ def test_start_is_idempotent_and_checks_hash(config, task_path, monkeypatch):
     assert agent.start(req, root)["state"] == "STARTING"
     assert agent.start(req, root)["state"] == "STARTING"
     assert len(starts) == 1
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows scheduled task launcher")
+def test_remote_windows_launcher_uses_passwordless_scheduled_task(config, task_path, monkeypatch):
+    root, tid, payload, req = install(config, task_path)
+    monkeypatch.setattr(agent, "resources", lambda _: measured())
+    monkeypatch.setattr(agent.subprocess, "Popen", lambda *args, **kw: None)
+    record = agent.start(req, root)
+    req["node"]["transport"] = "ssh"
+    scripts = []
+    monkeypatch.setattr(agent, "powershell", lambda script: scripts.append(script))
+    agent.launch_supervisor(req, root / "jobs" / tid, record)
+    assert record["launcher"] == "scheduled_task"
+    assert "-LogonType S4U" in scripts[0] and "Start-ScheduledTask" in scripts[0]
+    assert "Set-ScheduledTask" in scripts[0] and "-Password" not in scripts[0]
+    assert read(agent.record_path(root, tid))["scheduled_task"].startswith("CCDispatch-")
+
+
+def test_resume_start_releases_worker_lock_and_rejects_running(config, task_path, monkeypatch):
+    root, tid, payload, req = install(config, task_path)
+    monkeypatch.setattr(agent, "resources", lambda _: measured())
+    monkeypatch.setattr(agent.subprocess, "Popen", lambda *args, **kw: None)
+    agent.start(req, root)
+    calls = []
+    def launch(*args):
+        with agent.lock(root / "locks/worker.lock"):
+            calls.append(True)
+    monkeypatch.setattr(agent, "launch_supervisor", launch)
+    assert agent.rpc(dict(req, action="resume-start"))["state"] == "STARTING"
+    record = read(agent.record_path(root, tid))
+    record["state"] = "RUNNING"
+    write(agent.record_path(root, tid), record)
+    with pytest.raises(ValueError, match="not entered RUNNING"):
+        agent.rpc(dict(req, action="resume-start"))
+    assert calls == [True]
 
 
 def test_uncertain_start_stays_assigned_to_same_node(config, task_path, monkeypatch):

@@ -4,6 +4,7 @@ Only this file is needed on a node. RPC runs as the configured account, never as
 a service administrator. All simulation paths belong to one marked work root.
 """
 from contextlib import contextmanager, ExitStack
+import base64
 import copy
 import csv
 import hashlib
@@ -290,6 +291,45 @@ def files_in(directory):
     return result
 
 
+def powershell(script):
+    encoded = base64.b64encode(("$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; " + script).encode("utf-16le")).decode()
+    result = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
+                            capture_output=True, timeout=60, creationflags=subprocess.CREATE_NO_WINDOW)
+    if result.returncode:
+        raise RuntimeError("Windows task launcher failed: " + result.stderr.decode("utf8", errors="replace")[-2000:])
+    return result.stdout
+
+
+def launch_supervisor(request, folder, record):
+    args = [sys.executable, str(Path(__file__).resolve()), "execute", str(folder / "request.json")]
+    if os.name == "nt" and request["node"]["transport"] == "ssh":
+        # OpenSSH's Windows job object kills detached children on disconnect.
+        # S4U runs as the same user without persisting an account password.
+        name = "CCDispatch-" + digest([request["center_id"], request["node"]["id"], request["task_id"]])[:32]
+        record.update(launcher="scheduled_task", scheduled_task=name)
+        write(record_path(folder.parent.parent, request["task_id"]), record)
+        quote = lambda s: "'" + str(s).replace("'", "''") + "'"
+        seconds = read(folder / "task.json")["resources"]["timeout_s"] + 600
+        script = (
+            "$name=" + quote(name) + "; $task=Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue; "
+            "$action=New-ScheduledTaskAction -Execute " + quote(args[0]) +
+            " -Argument " + quote(subprocess.list2cmdline(args[1:])) + " -WorkingDirectory " + quote(folder) + "; "
+            "if (-not $task) { "
+            "$principal=New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value) -LogonType S4U -RunLevel Highest; "
+            "$settings=New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Seconds " + str(seconds) +
+            ") -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries; "
+            "Register-ScheduledTask -TaskName $name -Action $action -Principal $principal -Settings $settings | Out-Null; "
+            "Start-ScheduledTask -TaskName $name; } else { "
+            "if ($task.State -ne 'Running') { Set-ScheduledTask -TaskName $name -Action $action | Out-Null; Start-ScheduledTask -TaskName $name }; }"
+        )
+        powershell(script)
+        return
+    with (folder / "supervisor.log").open("ab") as log:
+        options = {"start_new_session": True} if os.name != "nt" else {
+            "creationflags": subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW}
+        subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, close_fds=True, **options)
+
+
 def execute(request):
     root = owned_root(request)
     task_id, node = request["task_id"], request["node"]
@@ -427,14 +467,7 @@ def start(request, root):
         record = {"task_id": task_id, "state": "STARTING", "started": time.time(), "heartbeat": time.time(),
                   "archive_sha256": request["archive_sha256"], "acknowledged": False}
         write(rp, record)
-        log = (folder / "supervisor.log").open("ab")
-        options = {"start_new_session": True} if os.name != "nt" else {
-            "creationflags": subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW}
-        try:
-            subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "execute", str(request_file)],
-                             stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, close_fds=True, **options)
-        finally:
-            log.close()
+        launch_supervisor(request, folder, record)
         archive.unlink()  # Installed input is now immutable in the task directory.
         return record
 
@@ -457,6 +490,13 @@ def cleanup(request, root):
             removed.append({"task_id": r["task_id"], "path": str(folder),
                             "bytes": sum(p.stat().st_size for p in folder.rglob("*") if p.is_file())})
             if request.get("apply") and cfg["enabled"]:
+                if os.name == "nt" and r.get("scheduled_task"):
+                    expected = "CCDispatch-" + digest([request["center_id"], request["node"]["id"], r["task_id"]])[:32]
+                    if r["scheduled_task"] != expected:
+                        raise ValueError("Unexpected scheduled task identity")
+                    powershell("$t=Get-ScheduledTask -TaskName '" + expected + "' -ErrorAction SilentlyContinue; "
+                               "if ($t) { if ($t.State -eq 'Running') { throw 'Supervisor is still running' }; "
+                               "Unregister-ScheduledTask -TaskName '" + expected + "' -Confirm:$false }")
                 shutil.rmtree(folder)
                 r.update(cleaned=True, cleaned_at=time.time())
                 write(record_path(root, r["task_id"]), r)
@@ -473,6 +513,19 @@ def rpc(request):
                 "workdir_mb": sum(p.stat().st_size for p in root.rglob("*") if p.is_file()) / 1048576}
     if action == "start":
         return start(request, root)
+    if action == "resume-start":
+        # Only the pre-execution state can be relaunched. execute() serializes
+        # entry with worker.lock and rechecks STARTING before doing any work.
+        with lock(root / "locks/control.lock"):
+            with lock(root / "locks/worker.lock"):
+                p = record_path(root, request["task_id"])
+                r = read(p)
+                if r["state"] != "STARTING":
+                    raise ValueError("Only a task which has not entered RUNNING can resume its launcher")
+                folder = safe(root, "jobs/" + request["task_id"])
+                original = read(folder / "request.json")
+            launch_supervisor(original, folder, r)
+            return r
     if action == "install":
         task_id = request["task_id"]
         record_path(root, task_id)
@@ -503,10 +556,20 @@ def rpc(request):
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8")
-    sys.stderr.reconfigure(encoding="utf-8")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8")
     if len(sys.argv) > 1 and sys.argv[1] == "execute":
-        execute(read(sys.argv[2]))
+        from contextlib import redirect_stdout, redirect_stderr
+        import traceback
+        with (Path(sys.argv[2]).parent / "supervisor.log").open("a", encoding="utf8", buffering=1) as log:
+            with redirect_stdout(log), redirect_stderr(log):
+                try:
+                    execute(read(sys.argv[2]))
+                except BaseException:
+                    traceback.print_exc()
+                    raise
     else:
         try:
             print(json.dumps({"ok": True, "value": rpc(json.load(sys.stdin.buffer))}, ensure_ascii=False))

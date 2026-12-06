@@ -202,6 +202,18 @@ class Center:
             self.save(record)
             return {"task_id": task_id, "state": "CANCELLED"}
 
+    def resume_start(self, task_id):
+        with exclusive(self.root / "scheduler"):
+            record = next((r for r in self.tasks() if r["task_id"] == task_id), None)
+            if record is None or "node" not in record:
+                raise ValueError("Task has no assigned node")
+            node = self.nodes[record["node"]]
+            self.bind(node)
+            remote = self.transport(node).rpc("resume-start", task_id=task_id)
+            record.update(state=remote["state"], remote=remote)
+            self.save(record)
+            return {"task_id": task_id, "state": record["state"]}
+
     def cleanup(self, apply=False):
         with exclusive(self.root / "scheduler"):
             results = {}

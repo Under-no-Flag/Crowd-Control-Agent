@@ -1,4 +1,4 @@
-"""Strict, credential-free node and task configuration."""
+"""Strict node configuration; authentication secrets stay on the coordinator."""
 
 import math
 from pathlib import Path, PureWindowsPath, PurePosixPath
@@ -33,6 +33,7 @@ def load_config(path):
     names = set()
     for node in cfg["nodes"]:
         fields(node, {"id", "enabled", "transport", "host", "user", "port", "identity_file", "known_hosts_file",
+                      "password", "password_env", "password_file", "auth_method",
                       "platform", "python", "work_root", "runtime_group", "engine", "wine", "wineprefix",
                       "min_free_memory_mb", "min_free_disk_mb", "max_cpu_busy_fraction",
                       "max_threads_per_core", "cleanup"},
@@ -47,12 +48,24 @@ def load_config(path):
         if node["transport"] not in ("local", "ssh") or not node["runtime_group"]:
             raise ValueError("Invalid transport/runtime_group")
         if node["transport"] == "ssh":
+            host = node.get("host", "")
+            if host.count(":") == 1 and host.rsplit(":", 1)[1].isdigit():
+                host, supplied_port = host.rsplit(":", 1)
+                if node.get("port", 22) not in (22, int(supplied_port)):
+                    raise ValueError("Conflicting SSH ports")
+                node.update(host=host, port=int(supplied_port))
             if not re.fullmatch(r"[a-zA-Z0-9_.:-]+", node.get("host", "")) or not re.fullmatch(r"[a-zA-Z0-9_.-]+", node.get("user", "")):
                 raise ValueError("Invalid SSH host/user")
             number(node.get("port"), "port", 1, 65535)
-            if type(node["port"]) is not int or not node.get("identity_file"):
-                raise ValueError("SSH requires an integer port and identity_file")
-        for key in ("identity_file", "known_hosts_file"):
+            passwords = [k for k in ("password", "password_env", "password_file") if node.get(k)]
+            if len(passwords) > 1 or any(not isinstance(node[k], str) for k in passwords):
+                raise ValueError("Use only one string password source")
+            if type(node["port"]) is not int or not (node.get("identity_file") or passwords):
+                raise ValueError("SSH requires a key or password source and an integer port")
+            method = node.get("auth_method", "password" if passwords else "key")
+            if method not in ("key", "password") or (method == "key" and not node.get("identity_file")) or (method == "password" and not passwords):
+                raise ValueError("SSH auth_method requires its corresponding credential source")
+        for key in ("identity_file", "known_hosts_file", "password_file"):
             if node.get(key):
                 node[key] = str((path.parent / Path(node[key]).expanduser()).resolve())
         for key in ("python", "work_root", "engine"):

@@ -22,6 +22,8 @@ def main(argv=None):
     cleanup.add_argument("--apply", action="store_true", help="Delete only acknowledged, expired node artifacts")
     cancel = sub.add_parser("cancel", help="Cancel a task that has not been assigned")
     cancel.add_argument("task_id")
+    resume = sub.add_parser("resume-start", help="Recover a launcher only if the node still records STARTING")
+    resume.add_argument("task_id")
     args = parser.parse_args(argv)
     try:
         config = load_config(args.config)
@@ -35,6 +37,8 @@ def main(argv=None):
             emit(center.cleanup(args.apply))
         elif args.action == "cancel":
             emit(center.cancel(args.task_id))
+        elif args.action == "resume-start":
+            emit(center.resume_start(args.task_id))
         elif args.action == "run":
             while True:
                 emit(center.tick())

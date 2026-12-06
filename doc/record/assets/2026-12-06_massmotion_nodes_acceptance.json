@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-06T11:23:27.459939+08:00",
+  "tests_passed": 80,
+  "runs": [
+    {
+      "task_id": "918a42a257af1d862b88194082291316bb2cc5c581c7bb88ecde9a457cc69def",
+      "node": "linux-01",
+      "state": "SUCCEEDED",
+      "acknowledged": true,
+      "result_sha256": "fb2e4d52ab38e898629a509b53fb0e93be6d6b474aa35ccf59e877e07b5457ab",
+      "native": {
+        "success": true,
+        "steps": 4500,
+        "created": 100,
+        "deleted": 100,
+        "simulation_threads": 8,
+        "seed": 42,
+        "simulation_elapsed_s": 4.995000001043081
+      },
+      "launcher": "detached_process",
+      "agent_sha256": "8be931a288ecfab87a9ff6eccc195407ca7a80e55c45078601d138371559afda",
+      "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef"
+    },
+    {
+      "task_id": "76331a682ec22876a5effc6865ab8c844f5a721018428ee69b2f685f40421340",
+      "node": "windows-01",
+      "state": "SUCCEEDED",
+      "acknowledged": true,
+      "result_sha256": "9daf1c8bb875ff45e0357fd94c0cec45ae6952df06e85e47ceed77ed209b9403",
+      "native": {
+        "success": true,
+        "steps": 4500,
+        "created": 100,
+        "deleted": 100,
+        "simulation_threads": 8,
+        "seed": 42,
+        "simulation_elapsed_s": 2.5309999999881256
+      },
+      "launcher": "scheduled_task",
+      "agent_sha256": "e5d2a926f330b42aa88e2f0c4aac53c85f3981d4b214960c9c22f898fc264faa",
+      "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef"
+    },
+    {
+      "task_id": "e3694ba03aa7709a34f2856ed5cbc251efd74e05092890c2547551a4fbf2def1",
+      "node": "linux-02",
+      "state": "SUCCEEDED",
+      "acknowledged": true,
+      "result_sha256": "f0857968d35921b30280ce3012d20ab1de47413e29aaae8e5851d16ed9a99bf9",
+      "native": {
+        "success": true,
+        "steps": 4500,
+        "created": 100,
+        "deleted": 100,
+        "simulation_threads": 8,
+        "seed": 42,
+        "simulation_elapsed_s": 4.226000003516674
+      },
+      "launcher": "detached_process",
+      "agent_sha256": "8be931a288ecfab87a9ff6eccc195407ca7a80e55c45078601d138371559afda",
+      "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef"
+    },
+    {
+      "task_id": "05740961f70cb3be38f5ff5a04e45e7db22b990ebfb523490068508607e7aba6",
+      "node": "linux-03",
+      "state": "SUCCEEDED",
+      "acknowledged": true,
+      "result_sha256": "0a4147e38e7e6db838fb712d69448bf79a8baf2b96f34dc2df05f1912931156e",
+      "native": {
+        "success": true,
+        "steps": 4500,
+        "created": 100,
+        "deleted": 100,
+        "simulation_threads": 8,
+        "seed": 42,
+        "simulation_elapsed_s": 4.324000000953674
+      },
+      "launcher": "detached_process",
+      "agent_sha256": "56e58f39396fe1bc1883aad525e63c81df5ef630471c8141d3edaf69c8b67a82",
+      "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef"
+    },
+    {
+      "task_id": "c76ed0f5ead19dc7e661c60482a113bdc68b9520da1479e11babb6c3bc72e154",
+      "node": "windows-01",
+      "state": "SUCCEEDED",
+      "acknowledged": true,
+      "result_sha256": "4b90f6aa1fb4569afd5625c66299ace21514d6a4026ff850015ff4c7b1759007",
+      "native": {
+        "success": true,
+        "steps": 4500,
+        "created": 100,
+        "deleted": 100,
+        "simulation_threads": 8,
+        "seed": 42,
+        "simulation_elapsed_s": 2.375
+      },
+      "launcher": "scheduled_task",
+      "agent_sha256": "885fab103e72222a40f7154e329400d441d313f84948f0fc264a361e6630895d",
+      "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "local-windows",
+      "enabled": true,
+      "transport": "local",
+      "platform": "windows",
+      "python": "C:/Python312/python.exe",
+      "work_root": "D:/CCDispatch/local",
+      "engine": "C:/Program Files/Oasys/MassMotion 11.0/MassMotionConsole.exe",
+      "wine": null,
+      "wineprefix": null,
+      "min_free_memory_mb": 2048,
+      "min_free_disk_mb": 4096,
+      "max_threads_per_core": 1,
+      "max_cpu_busy_fraction": 0.85,
+      "cleanup": {
+        "enabled": true,
+        "min_age_hours": 24,
+        "keep_last": 5,
+        "max_workdir_mb": 20480
+      }
+    },
+    {
+      "id": "linux-01",
+      "enabled": true,
+      "transport": "ssh",
+      "platform": "linux_wine",
+      "python": "/usr/bin/python3",
+      "work_root": "/home/ubuntu/massmotion-dispatch",
+      "engine": "/home/ubuntu/massmotion-wine-test-20261205/MassMotion/MassMotionConsole.exe",
+      "wine": "/home/ubuntu/massmotion-wine-test-20261205/winehq/opt/wine-stable/bin/wine",
+      "wineprefix": "/home/ubuntu/massmotion-wine-test-20261205/prefix11",
+      "min_free_memory_mb": 512,
+      "min_free_disk_mb": 2048,
+      "max_threads_per_core": 2,
+      "max_cpu_busy_fraction": 0.85,
+      "cleanup": {
+        "enabled": true,
+        "min_age_hours": 0,
+        "keep_last": 1,
+        "max_workdir_mb": 3072
+      }
+    },
+    {
+      "id": "linux-02",
+      "enabled": true,
+      "transport": "ssh",
+      "platform": "linux_wine",
+      "python": "/usr/bin/python3",
+      "work_root": "/root/massmotion-dispatch",
+      "engine": "/opt/massmotion-runtime/11.0.12/MassMotion/MassMotionConsole.exe",
+      "wine": "/opt/massmotion-runtime/11.0.12/winehq/opt/wine-stable/bin/wine",
+      "wineprefix": "/opt/massmotion-runtime/11.0.12/prefix11",
+      "min_free_memory_mb": 1024,
+      "min_free_disk_mb": 2048,
+      "max_threads_per_core": 4,
+      "max_cpu_busy_fraction": 0.75,
+      "cleanup": {
+        "enabled": true,
+        "min_age_hours": 0,
+        "keep_last": 2,
+        "max_workdir_mb": 8192
+      }
+    },
+    {
+      "id": "linux-03",
+      "enabled": true,
+      "transport": "ssh",
+      "platform": "linux_wine",
+      "python": "/usr/bin/python3",
+      "work_root": "/home/ubuntu/massmotion-dispatch",
+      "engine": "/home/ubuntu/massmotion-runtime-11.0.12/MassMotion/MassMotionConsole.exe",
+      "wine": "/home/ubuntu/massmotion-runtime-11.0.12/winehq/opt/wine-stable/bin/wine",
+      "wineprefix": "/home/ubuntu/massmotion-runtime-11.0.12/prefix11",
+      "min_free_memory_mb": 768,
+      "min_free_disk_mb": 1024,
+      "max_threads_per_core": 2,
+      "max_cpu_busy_fraction": 0.85,
+      "cleanup": {
+        "enabled": true,
+        "min_age_hours": 0,
+        "keep_last": 0,
+        "max_workdir_mb": 1536
+      }
+    },
+    {
+      "id": "windows-01",
+      "enabled": true,
+      "transport": "ssh",
+      "platform": "windows",
+      "python": "C:/CCB/migrate-47ff86e/C/Python312/python.exe",
+      "work_root": "C:/CCDispatch/node01",
+      "engine": "C:/Program Files/Oasys/MassMotion 11.0/MassMotionConsole.exe",
+      "wine": null,
+      "wineprefix": null,
+      "min_free_memory_mb": 2048,
+      "min_free_disk_mb": 4096,
+      "max_threads_per_core": 1,
+      "max_cpu_busy_fraction": 0.85,
+      "cleanup": {
+        "enabled": true,
+        "min_age_hours": 0,
+        "keep_last": 2,
+        "max_workdir_mb": 10240
+      }
+    }
+  ],
+  "resources": {
+    "local-windows": {
+      "cores": 20,
+      "memory_total_mb": 65363.73046875,
+      "memory_available_mb": 34018.15234375,
+      "disk_free_mb": 165264.859375,
+      "cpu_busy_fraction": 1.0,
+      "native_processes": 2
+    },
+    "linux-01": {
+      "cores": 4,
+      "memory_total_mb": 3723.21875,
+      "memory_available_mb": 1926.6171875,
+      "disk_free_mb": 6448.16796875,
+      "cpu_busy_fraction": 0.0,
+      "native_processes": 0
+    },
+    "linux-02": {
+      "cores": 2,
+      "memory_total_mb": 3899.99609375,
+      "memory_available_mb": 2287.52734375,
+      "disk_free_mb": 45502.39453125,
+      "cpu_busy_fraction": 0.0,
+      "native_processes": 0
+    },
+    "linux-03": {
+      "cores": 4,
+      "memory_total_mb": 3723.21875,
+      "memory_available_mb": 2088.65625,
+      "disk_free_mb": 6616.67578125,
+      "cpu_busy_fraction": 0.0,
+      "native_processes": 0
+    },
+    "windows-01": {
+      "cores": 16,
+      "memory_total_mb": 16383.46875,
+      "memory_available_mb": 13350.56640625,
+      "disk_free_mb": 17823.45703125,
+      "cpu_busy_fraction": 0.0,
+      "native_processes": 0
+    }
+  },
+  "remote_request_credential_audit": {
+    "linux-01": [
+      {
+        "task_id": "918a42a257af1d862b88194082291316bb2cc5c581c7bb88ecde9a457cc69def",
+        "private_fields": []
+      }
+    ],
+    "linux-02": [
+      {
+        "task_id": "e3694ba03aa7709a34f2856ed5cbc251efd74e05092890c2547551a4fbf2def1",
+        "private_fields": []
+      }
+    ],
+    "linux-03": [
+      {
+        "task_id": "05740961f70cb3be38f5ff5a04e45e7db22b990ebfb523490068508607e7aba6",
+        "private_fields": []
+      }
+    ],
+    "windows-01": [
+      {
+        "task_id": "76331a682ec22876a5effc6865ab8c844f5a721018428ee69b2f685f40421340",
+        "private_fields": []
+      },
+      {
+        "task_id": "c76ed0f5ead19dc7e661c60482a113bdc68b9520da1479e11babb6c3bc72e154",
+        "private_fields": []
+      }
+    ]
+  },
+  "source_sha256": {
+    "agent.py": "525e7b226b204e4a3c328fb82b52cb54a3f9b8f1b0195db4f8a5ab43ed6358c9",
+    "bundle.py": "000fc2ef24e4766d0cde57707ff1881eeb92832e876ff82d6d3a018874914c7b",
+    "center.py": "d5a09cef6e4a64b44fd72a4127bd3777022ba71cd6d6244467f12477c9f5bc71",
+    "cli.py": "48d77dd0f8a0d4ae94b1c4db03623b6822841a015609161e6336dd5d11573009",
+    "config.py": "58cccddcdaed0daaf166490696107677901fc09d87f4633568cadfee70b35409",
+    "transport.py": "49b6b46ce77eeb7f54ac59809d9622ad707e6e3b84bdb41d36114a9b371559f4",
+    "__init__.py": "36d301350e07616201715caec3d32216f08f9aa8ca1a2c1edbc3769d3661878f"
+  }
+}

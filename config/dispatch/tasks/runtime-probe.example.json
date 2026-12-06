@@ -3,7 +3,7 @@
   "label": "journey-simple-runtime-probe",
   "cohort": "runtime-probe-windows-001",
   "runtime_group": "mm11012-windows-8t",
-  "resources": {"threads": 8, "min_cpu_cores": 4, "memory_mb": 512, "disk_mb": 256, "timeout_s": 300},
+  "resources": {"threads": 8, "min_cpu_cores": 2, "memory_mb": 512, "disk_mb": 256, "timeout_s": 300},
   "job_file": "runtime-probe.job.json",
   "worker": "../../../src/crowd_control_agent/simulation/runtime_probe_sdk.py",
   "files": [

@@ -3,7 +3,7 @@
   "label": "itaewon-v02-426220064-u0-dispatch-replay",
   "cohort": "itaewon-v02-426220064-wine-dispatch-001",
   "runtime_group": "mm11012-wine11-8t",
-  "resources": {"threads": 8, "min_cpu_cores": 4, "memory_mb": 768, "disk_mb": 512, "timeout_s": 1200},
+  "resources": {"threads": 8, "min_cpu_cores": 2, "memory_mb": 768, "disk_mb": 512, "timeout_s": 1200},
   "job_file": "../../../artifacts/massmotion-wine/2026-12-05/itaewon/input/job.json",
   "worker": "../../../artifacts/massmotion-wine/2026-12-05/itaewon/input/native/urban_gate1_sdk.py",
   "files": [

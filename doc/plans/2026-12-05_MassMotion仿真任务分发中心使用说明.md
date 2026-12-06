@@ -1,6 +1,6 @@
 # MassMotion 仿真任务分发中心
 
-创建：2026-12-05。入口：`crowd-control dispatch`。开发前工作区快照：`d1d5ff4`。
+创建：2026-12-05；更新：2026-12-06（密码认证、Windows SSH 后台执行与四台服务器接入）。入口：`crowd-control dispatch`。开发前工作区快照：`d1d5ff4`。
 
 ## 用途与组成
 
@@ -18,7 +18,7 @@
 Copy-Item config/dispatch/center.example.json config/dispatch/center.local.json
 ```
 
-`*.local.json` 已加入 Git 忽略。配置不保存密码或私钥内容，仅引用私钥路径。默认本机节点开启，Linux 和 Windows Server 节点关闭；按模板增加节点并设置 `enabled: true`。
+`*.local.json` 已加入 Git 忽略。模板不包含实际密码或私钥内容；支持私钥路径，以及 `password_env`、`password_file` 或本地配置中的 `password`。密码只在中心用于认证，不进入命令参数、远端请求、任务归档和日志。默认本机节点开启，远端节点关闭；按模板增加节点，验收后设置 `enabled: true`。
 
 | 配置 | 含义 |
 | --- | --- |
@@ -27,6 +27,8 @@ Copy-Item config/dispatch/center.example.json config/dispatch/center.local.json
 | `transport` | `local` 不需要 SSH；`ssh` 使用配置的服务器 |
 | `platform` | `windows` 或 `linux_wine` |
 | `host/user/port/identity_file` | SSH 地址、账户、端口、密钥文件；支持可选 `known_hosts_file` |
+| `auth_method` | 可选 `key` 或 `password`。未指定时，有密码来源则使用密码，否则使用密钥；保留密码但改用密钥时显式填写 `key` |
+| `password_env/password_file/password` | 三选一。分别引用中心进程环境变量、中心本地 UTF-8 文本文件、私有本地配置中的字符串。使用密码认证时不要求 `identity_file` |
 | `python` | 节点上 Python 3.11 或更高版本的绝对路径，与 MassMotion 内嵌解释器分开 |
 | `engine` | 原版 `MassMotionConsole.exe` 绝对路径 |
 | `work_root` | 节点专用工作目录，首次必须为空或不存在；不可填写安装目录、用户主目录或已有实验目录 |
@@ -44,6 +46,10 @@ Copy-Item config/dispatch/center.example.json config/dispatch/center.local.json
 第一次分配任务后，节点 ID 与地址、工作目录、解释器及运行环境绑定。要迁往另一台机器或更换环境，请使用新节点 ID；原节点信息保留到结果回收完成。资源阈值、密钥路径和启用状态可以调整。`probe` 在没有已分配任务时不会固定一个尚未配好的连接地址。
 
 节点前提：Windows 已安装可运行的 MassMotion 与 Python；远端 Windows 配好 OpenSSH/SFTP。Linux 已准备可工作的 MassMotion 文件、Wine、`xvfb-run` 和 `xauth`。本中心不自动安装引擎或变更许可证。当前 Linux 实机验证使用 Wine 11，原版 11.0.12.0；环境准备见[兼容性记录](../record/2026-12-05_MassMotion原版EXE与SDK在Linux_Wine下的兼容性验证.md)。SSH 使用 `StrictHostKeyChecking=yes`，首次应先通过日常 SSH 流程核对并记录服务器指纹。
+
+密码节点需要在中心解释器安装可选依赖 `python -m pip install -e ".[dispatch]"`，远端不需要 Paramiko。密码连接使用 Paramiko 的加密 SSH/SFTP，仍严格校验已有 `known_hosts`，不自动接受未知或变化的主机密钥。若节点同时填了密码和密钥，应明确 `auth_method`。支持将 `host` 写为 `地址:端口`，配置解析时拆开；若与显式非默认端口冲突则报错。
+
+Windows SSH 节点通过同一账户的 S4U 计划任务运行 supervisor，账户必须有创建相应计划任务的权限。计划任务不保存账户密码、不需要保持远程桌面登录。任务名为 `CCDispatch-<身份摘要>`，没有周期触发器；只在派发时启动。任务目录达到清理条件时，一并删除相应已停止的计划任务定义。本机 `transport=local` 继续使用本机进程与既有容量锁。
 
 ## 2. 检查配置与资源
 
@@ -129,6 +135,8 @@ crowd-control dispatch --config config/dispatch/center.local.json cancel <task_i
 
 `UNKNOWN` 需要检查节点的进程、`records/<task_id>.json`、`jobs/<task_id>/supervisor.log` 和 `output/console.log`。节点恢复并继续写心跳时，中心自行恢复显示；如果 supervisor 已崩溃且无法恢复，先保留原始记录并人工确认遗留进程，当前版本不自动判定死亡或清除该阻塞记录。明确重试应建立新的任务身份和经过核实的运行节点，不能直接把状态改回 `QUEUED`。
 
+若节点记录仍是 `STARTING`，即尚未进入原生执行，可使用 `crowd-control dispatch --config <配置> resume-start <task_id>` 修复启动器。它验证节点状态和执行锁，保留原任务 ID、输入及请求；不会恢复已经进入 `RUNNING` 的任务。Windows 首次接入时发现 SSH 会结束普通 detached 子进程，因此改用计划任务，并通过这一入口恢复了尚未执行的原任务。
+
 中心目录布局：
 
 ```text
@@ -165,3 +173,5 @@ C:/Python312/python.exe -m pytest tests/test_dispatch.py tests/test_budget_metho
 ```
 
 涵盖资源准入、同机容量共享、未知配置拒绝、输入变化、任务防重、断线恢复、不同节点派发、Windows PowerShell 调用、损坏回传保护、引擎摘要不匹配与安全清理。实机结果见对应的[分发中心验证记录](../record/2026-12-05_MassMotion任务分发中心验证.md)。
+
+密码认证和四台节点的实际配置、容量及验收见[2026-12-06 接入记录](../record/2026-12-06_MassMotion四台服务器环境配置与密码认证验收.md)。
