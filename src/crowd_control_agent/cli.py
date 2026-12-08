@@ -44,8 +44,13 @@ def main(argv=None):
             from .experiments.native_dual_track_bank import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
             return
-        if args.dispatch_config is not None:
-            raise ValueError("--dispatch-config is supported only by paper_b_native_dual_track_bank_v2")
+        if args.dispatch_config is not None and preset.get("benchmark") not in (
+                "paper_b_native_dual_track_bank_v2", "paper_b_track_b_regime_probe"):
+            raise ValueError("--dispatch-config is supported only by paper_b_native_dual_track_bank_v2 and paper_b_track_b_regime_probe")
+        if preset.get("benchmark") == "paper_b_track_b_regime_probe":
+            from .experiments.track_b_regime_probe import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
         if args.stage in ("evaluate", "bank", "score", "verify") and args.reference is None:
             parser.error("--reference is required for evaluate, verify, score and bank, and only applies to those stages")
         if preset.get("benchmark") == "native_archive_replay":

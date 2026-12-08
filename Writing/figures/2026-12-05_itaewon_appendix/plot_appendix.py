@@ -14,7 +14,8 @@ import matplotlib.pyplot as plt
 from matplotlib.collections import PolyCollection
 from matplotlib import font_manager
 from matplotlib.lines import Line2D
-from matplotlib.patches import Patch, Rectangle
+from matplotlib.patches import Circle, FancyArrowPatch, Patch, Rectangle
+import matplotlib.patheffects as pe
 import numpy as np
 from PIL import Image
 from shapely import union_all
@@ -255,17 +256,187 @@ def render_model_zones(geometry, compiled):
     save_figure(fig, "itaewon_model_zones")
 
 
+def _draw_flow_arrow(ax, p0, p1, color="#15803d", dashed=False, lw=1.6, ms=7.0, zorder=4):
+    ls = (0, (4.5, 3.2)) if dashed else "-"
+    arr = FancyArrowPatch(
+        p0, p1,
+        arrowstyle="-|>,head_length=3.4,head_width=2.1",
+        color=color, linewidth=lw, linestyle=ls,
+        mutation_scale=ms / 2.6, shrinkA=0, shrinkB=0, zorder=zorder,
+    )
+    if not dashed:
+        arr.set_path_effects([pe.withStroke(linewidth=lw + 1.4, foreground="white")])
+    ax.add_patch(arr)
+    return arr
+
+
+def _draw_forbidden_arrow(ax, p0, p1, color="#dc2626", lw=1.6, ms=7.0, zorder=4):
+    _draw_flow_arrow(ax, p0, p1, color=color, dashed=False, lw=lw, ms=ms, zorder=zorder)
+    mx, my = (p0[0] + p1[0]) * 0.5, (p0[1] + p1[1]) * 0.5
+    badge = Circle((mx, my), radius=10.5, facecolor=color, edgecolor="white", linewidth=1.2, zorder=zorder + 4)
+    ax.add_patch(badge)
+    ax.plot([mx - 5.8, mx + 5.8], [my, my], color="white", lw=2.0, solid_capstyle="butt", zorder=zorder + 5)
+
+
+def _draw_gate_bar(ax, p0, p1, color="#b45309", lw=2.6, zorder=5):
+    ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color="white", lw=lw + 2.0, solid_capstyle="butt", zorder=zorder)
+    ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color=color, lw=lw, solid_capstyle="butt", zorder=zorder + 1)
+
+
+def _draw_note(ax, xy, text, color="#26333f", ha="center", va="center", zorder=6):
+    ax.text(
+        xy[0], xy[1], text, ha=ha, va=va, color=color, fontsize=FONT["note"] - 0.3,
+        bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=color, lw=0.6, alpha=0.94),
+        zorder=zorder,
+    )
+
+
+def render_measures():
+    with Image.open(HERE / "itaewon_street_map.png") as im:
+        rgb = np.array(im.convert("RGB"))
+    height = 1000 * rgb.shape[0] / rgb.shape[1]
+
+    # Street geometry in normalized 1000-wide image coordinates
+    # Main slope alley: north ~(414, 202), south ~(430, 381)
+    # West alley: north ~(218, 214), south ~(255, 385)
+    # East street: north ~(731, 180), south ~(744, 355)
+    # Metro Exit 1: ~(502, 376)
+    def offset_pts(p0, p1, dx):
+        return (p0[0] + dx, p0[1]), (p1[0] + dx, p1[1])
+
+    main_n, main_s = (416, 214), (428, 368)
+    west_n, west_s = (221, 224), (252, 374)
+    east_n, east_s = (732, 192), (743, 344)
+
+    measures = [
+        ("(a) $u_0$ 常规双向", "u0"),
+        ("(b) $u_{1a}$ 主巷只下", "u1a"),
+        ("(c) $u_{1b}$ 主巷只上", "u1b"),
+        ("(d) $u_2$ 南口分批上坡", "u2"),
+        ("(e) $u_3$ 主巷只下 + 南街借道 + 站口波次", "u3"),
+        ("(f) $u_4$ 主巷只上 + 站口波次", "u4"),
+    ]
+
+    fig, axes = plt.subplots(3, 2, figsize=figure_size("full", height_mm=138))
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.95, bottom=0.085, hspace=0.22, wspace=0.05)
+
+    for ax, (title, code) in zip(axes.flat, measures, strict=True):
+        ax.imshow(rgb, extent=(0, 1000, height, 0), interpolation="bilinear", origin="upper", alpha=0.86)
+        ax.set(xlim=(130, 860), ylim=(445, 145), aspect="equal")
+        ax.set_axis_off()
+        ax.set_title(title, loc="left", fontsize=FONT["axis"], pad=3)
+
+        if code == "u0":
+            # All three north-south corridors bidirectional green
+            for p_n, p_s in ((main_n, main_s), (west_n, west_s), (east_n, east_s)):
+                u0, u1 = offset_pts(p_s, p_n, -7)
+                d0, d1 = offset_pts(p_n, p_s, +7)
+                _draw_flow_arrow(ax, u0, u1)
+                _draw_flow_arrow(ax, d0, d1)
+            # Subtle minimal landmarks in panel (a) only
+            for xy, lbl in [
+                ((360, 290), "主坡巷"),
+                ((180, 300), "西辅巷"),
+                ((805, 270), "东辅街"),
+                ((505, 415), "1号口"),
+            ]:
+                ax.text(xy[0], xy[1], lbl, ha="center", va="center", fontsize=FONT["note"] - 0.5,
+                        color=INK["text"], bbox=dict(boxstyle="square,pad=0.14", fc="white", ec="#94a3b8", lw=0.45, alpha=0.9),
+                        zorder=6)
+
+        elif code == "u1a":
+            # Main alley: down allowed (green), up forbidden (red + badge)
+            u0, u1 = offset_pts(main_s, main_n, -8)
+            d0, d1 = offset_pts(main_n, main_s, +8)
+            _draw_forbidden_arrow(ax, u0, u1)
+            _draw_flow_arrow(ax, d0, d1)
+            # Side alleys: up allowed (detour)
+            _draw_flow_arrow(ax, west_s, west_n)
+            _draw_flow_arrow(ax, east_s, east_n)
+
+        elif code == "u1b":
+            # Main alley: up allowed (green), down forbidden (red + badge)
+            u0, u1 = offset_pts(main_s, main_n, -8)
+            d0, d1 = offset_pts(main_n, main_s, +8)
+            _draw_flow_arrow(ax, u0, u1)
+            _draw_forbidden_arrow(ax, d0, d1)
+            # Side alleys: down allowed (detour)
+            _draw_flow_arrow(ax, west_n, west_s)
+            _draw_flow_arrow(ax, east_n, east_s)
+
+        elif code == "u2":
+            # Main alley bidirectional; south landing batched release
+            u0, u1 = offset_pts(main_s, main_n, -7)
+            d0, d1 = offset_pts(main_n, main_s, +7)
+            _draw_flow_arrow(ax, u0, u1, dashed=True)
+            _draw_flow_arrow(ax, d0, d1)
+            _draw_gate_bar(ax, (411, 372), (446, 370))
+            _draw_note(ax, (345, 412), "南口分批 15/30 s", color="#b45309")
+            # Side alleys bidirectional
+            for p_n, p_s in ((west_n, west_s), (east_n, east_s)):
+                _draw_flow_arrow(ax, *offset_pts(p_s, p_n, -6))
+                _draw_flow_arrow(ax, *offset_pts(p_n, p_s, +6))
+
+        elif code == "u3":
+            # Main alley down-only; station exit wave release; south street borrowed lane; side alleys up
+            u0, u1 = offset_pts(main_s, main_n, -8)
+            d0, d1 = offset_pts(main_n, main_s, +8)
+            _draw_forbidden_arrow(ax, u0, u1)
+            _draw_flow_arrow(ax, d0, d1)
+            _draw_flow_arrow(ax, west_s, west_n)
+            _draw_flow_arrow(ax, east_s, east_n)
+            # Station exit 1 wave gate + pulsed arrow
+            _draw_gate_bar(ax, (488, 374), (518, 372))
+            _draw_flow_arrow(ax, (504, 405), (502, 355), dashed=True)
+            _draw_note(ax, (602, 412), "站口波次 24/30 s", color="#b45309")
+            # Borrowed lane strip (westbound from station exit to main alley south)
+            lane = Rectangle((432, 378), 64, 15, angle=-4.0, fc="#dcfce7", ec="#15803d", ls="--", lw=1.1, alpha=0.82, zorder=3)
+            ax.add_patch(lane)
+            _draw_flow_arrow(ax, (494, 382), (436, 387), lw=1.5, ms=6.5)
+            _draw_note(ax, (354, 412), "南街借道 3.5 m", color="#15803d")
+
+        elif code == "u4":
+            # Main alley up-only; station exit wave release; side alleys down
+            u0, u1 = offset_pts(main_s, main_n, -8)
+            d0, d1 = offset_pts(main_n, main_s, +8)
+            _draw_flow_arrow(ax, u0, u1)
+            _draw_forbidden_arrow(ax, d0, d1)
+            _draw_flow_arrow(ax, west_n, west_s)
+            _draw_flow_arrow(ax, east_n, east_s)
+            # Station exit 1 wave gate + pulsed arrow
+            _draw_gate_bar(ax, (488, 374), (518, 372))
+            _draw_flow_arrow(ax, (504, 405), (502, 355), dashed=True)
+            _draw_note(ax, (602, 412), "站口波次 24/30 s", color="#b45309")
+
+    legend_handles = [
+        Line2D([], [], color="#15803d", lw=1.8, marker=">", markersize=5.5, label="允许通行"),
+        Line2D([], [], color="#dc2626", lw=1.8, marker="o", markerfacecolor="#dc2626", markeredgecolor="white", markersize=6.5, label="禁止通行（含禁行标识）"),
+        Line2D([], [], color="#b45309", lw=2.2, ls="-", label="分批 / 波次放行断面"),
+        Line2D([], [], color="#15803d", lw=1.6, ls="--", label="脉冲波次放行流向"),
+        Patch(facecolor="#dcfce7", edgecolor="#15803d", linestyle="--", lw=1.0, label="南街临时借道 (3.5 m)"),
+    ]
+    fig.legend(handles=legend_handles, loc="lower center", bbox_to_anchor=(0.5, 0.015),
+               ncol=5, handlelength=1.8, columnspacing=1.5, fontsize=FONT["note"], borderaxespad=0)
+    save_figure(fig, "itaewon_measures")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extract", action="store_true", help="Refresh route_samples.csv from the archived trajectories")
-    if parser.parse_args().extract:
+    parser.add_argument("--measures-only", action="store_true", help="Render only the 6-measure schematic figure")
+    args = parser.parse_args()
+    if args.extract:
         extract_samples()
     apply_style()
     families = font_manager.FontProperties(family=["Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC"])
     cjk_font = font_manager.findfont(families, fallback_to_default=False)
     plt.rcParams["font.family"] = font_manager.FontProperties(fname=cjk_font).get_name()
+    if args.measures_only:
+        render_measures()
+        raise SystemExit(0)
     geometry = json.loads(MODEL.read_text(encoding="utf-8"))
     compiled, _ = compile_scene(geometry)
     render_routes(geometry, compiled)
     render_context()
     render_model_zones(geometry, compiled)
+    render_measures()

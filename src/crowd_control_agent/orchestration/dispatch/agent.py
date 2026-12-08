@@ -27,7 +27,16 @@ TERMINAL = {"SUCCEEDED", "FAILED"}
 
 
 def read(path):
-    return json.loads(Path(path).read_bytes())
+    path = Path(path)
+    for attempt in range(10):
+        try:
+            data = path.read_bytes()
+            break
+        except PermissionError:
+            if attempt == 9:
+                raise
+            time.sleep(0.02)
+    return json.loads(data)
 
 
 def write(path, value):
@@ -39,7 +48,15 @@ def write(path, value):
         f.flush()
         os.fsync(f.fileno())
     try:
-        temp.replace(path)
+        # Windows readers or antivirus may briefly deny atomic replacement.
+        for attempt in range(20):
+            try:
+                temp.replace(path)
+                break
+            except PermissionError:
+                if attempt == 19:
+                    raise
+                time.sleep(0.05)
     finally:
         temp.unlink(missing_ok=True)
 

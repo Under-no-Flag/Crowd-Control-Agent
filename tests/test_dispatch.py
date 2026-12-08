@@ -23,6 +23,65 @@ from crowd_control_agent.provenance import read, sha, write
 EXAMPLE = Path(__file__).resolve().parents[1] / "config/dispatch/center.example.json"
 
 
+@pytest.mark.parametrize("failures", [3, 20])
+def test_agent_write_retries_permission_error(tmp_path, monkeypatch, failures):
+    path = tmp_path / "record.json"
+    agent.write(path, {"heartbeat": 1})
+    real_replace = Path.replace
+    attempts, sleeps = [], []
+
+    def replace(source, target):
+        attempts.append(source)
+        assert target == path
+        assert agent.read(path) == {"heartbeat": 1}
+        if len(attempts) <= failures:
+            raise PermissionError("Access is denied")
+        return real_replace(source, target)
+
+    monkeypatch.setattr(Path, "replace", replace)
+    monkeypatch.setattr(agent.time, "sleep", sleeps.append)
+    if failures == 20:
+        with pytest.raises(PermissionError, match="Access is denied"):
+            agent.write(path, {"heartbeat": 2})
+        assert agent.read(path) == {"heartbeat": 1}
+        assert len(attempts) == 20
+        assert sleeps == [0.05] * 19
+    else:
+        agent.write(path, {"heartbeat": 2})
+        assert agent.read(path) == {"heartbeat": 2}
+        assert len(attempts) == failures + 1
+        assert sleeps == [0.05] * failures
+    assert len(set(attempts)) == 1
+    assert list(tmp_path.iterdir()) == [path]
+
+
+@pytest.mark.parametrize("failures", [3, 10])
+def test_agent_read_retries_permission_error(tmp_path, monkeypatch, failures):
+    path = tmp_path / "record.json"
+    value = {"heartbeat": 1}
+    agent.write(path, value)
+    real_read_bytes = Path.read_bytes
+    attempts, sleeps = [], []
+
+    def read_bytes(source):
+        attempts.append(source)
+        if len(attempts) <= failures:
+            raise PermissionError("Access is denied")
+        return real_read_bytes(source)
+
+    monkeypatch.setattr(Path, "read_bytes", read_bytes)
+    monkeypatch.setattr(agent.time, "sleep", sleeps.append)
+    if failures == 10:
+        with pytest.raises(PermissionError, match="Access is denied"):
+            agent.read(path)
+        assert attempts == [path] * 10
+        assert sleeps == [0.02] * 9
+    else:
+        assert agent.read(path) == value
+        assert attempts == [path] * (failures + 1)
+        assert sleeps == [0.02] * failures
+
+
 @pytest.fixture
 def config(tmp_path):
     cfg = read(EXAMPLE)

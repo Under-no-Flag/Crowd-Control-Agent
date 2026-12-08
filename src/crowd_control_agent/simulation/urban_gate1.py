@@ -2,6 +2,8 @@
 
 from collections import Counter
 from itertools import accumulate
+from math import isfinite
+from numbers import Real
 from pathlib import Path
 import random
 
@@ -91,6 +93,38 @@ def build_roster(scene, protocol, history, future=None, *, issue_anchored_reside
         future_rng.shuffle(people)
         for i, route_id in enumerate(people):
             add(route_id, start+width*(i+.5)/pulse, future_rng)
+
+    ordered_base_end = issue + forecast["horizon_s"]
+    extra_flows = (future.get("extra_od_flows") if isinstance(future, dict) else None) or forecast.get("extra_od_flows")
+    if extra_flows:
+        extra_rng = random.Random(seed + 3)
+        for item in extra_flows:
+            route_id = item["route"]
+            if route_id not in routes:
+                raise ValueError(f"Unknown route in extra_od_flows: {route_id}")
+            origin = item["origin"]
+            destination = item["destination"]
+            activity = item.get("activity")
+            if origin in ACTIVITY_NODES:
+                raise ValueError(f"extra_od_flows cannot use activity floor as external origin: {origin}")
+            if activity is not None and activity not in ACTIVITY_NODES:
+                raise ValueError(f"Unknown activity in extra_od_flows: {activity}")
+            rate = item["rate_people_min"]
+            if not isinstance(rate, Real) or isinstance(rate, bool) or not isfinite(rate) or rate < 0:
+                raise ValueError(f"Invalid rate_people_min in extra_od_flows: {rate}")
+            start_s = int(issue if item.get("start_s") is None else item["start_s"])
+            stop_s = int(ordered_base_end if item.get("stop_s") is None else item["stop_s"])
+            if not (0 <= start_s <= stop_s <= ordered_base_end):
+                raise ValueError(f"Invalid [start_s, stop_s] in extra_od_flows: [{start_s}, {stop_s}]")
+            if rate > 0 and stop_s > start_s:
+                phase = extra_rng.random()
+                cumulative = list(accumulate((float(rate) / 60.0 for _ in range(start_s, stop_s)), initial=phase))
+                for second, (left, right) in enumerate(zip(cumulative, cumulative[1:]), start_s):
+                    count = int(right) - int(left)
+                    for n in range(count):
+                        when = second + (n + 1) / (count + 1)
+                        plans.append(dict(route=route_id, arrival_frame=int(when * FPS), origin=origin,
+                                          destination=destination, activity=activity, initial=False, dwell_frames=0))
 
     ordered = sorted(plans, key=lambda row: row["arrival_frame"])
     return [dict(row, roster_index=i) for i, row in enumerate(ordered)]

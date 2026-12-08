@@ -1,6 +1,6 @@
 # 论文B：局部视频观测下的人群管控措施效果评估与方案生成数学方案
 
-首次创建：2026-11-13 ｜ 更新：2026-12-06 ｜ 版本：2.1
+首次创建：2026-11-13 ｜ 更新：2026-12-06 ｜ 版本：2.2
 
 本文定义论文 B 的核心研究问题、理论机制、决策判别模型、完备工况体系、多位点候选创新技术路线图（见[第 4.3 节](#43-总体技术路线图与多位点候选创新模块设计)）与实验验证设计。论文 B 聚焦**局部视频观测、行人内部状态（盲区存量、剩余驻留时长、目的地与流向意图、通道既有排队）不可唯一辨识且上下游边界（上游预测到达客流与下游预测疏散通行能力）存在预测误差带的条件下，对刚性人群管控措施的可靠评估与可执行方案生成**，目标是在有限的微观行人仿真预算内，区分在同情景对照中可抵消的无关背景状态与触发上下游容量红线反转的关键状态，在守住三类功能空间安全底线与抑制过度干预的同时提升安全有效干预率与通行改善收益。
 
@@ -419,17 +419,216 @@ flowchart TB
 | **位点 B**<br>**物理底数过于粗糙**（原固定时滞点队列无基本图、无回溢、无动态选路） | **`B1`（默认）** 双向基本图与回溢行人元胞模型（Bidirectional Ped-CTM） | 嵌入双向行人基本图（混合度 $r$ 与坡度折减 $f$）、有限空间发送—接收回溢波及持续时长统计器（$10\text{ s}/15\text{ s}/5\text{ s}$），直接替代固定时滞点队列 | `B2 Macro-RMPC` 仅用静态粗模型直接决策且无三维微观修正；`B1` 既刻画物理回溢又输出逐设施连续底数特征供位点 C/D 残差学习与微观终审 | Flötteröd & Lämmel (2015, *TR-B*)；Moustaid & Flötteröd (2021, *TR-B*, B03)；Mai et al. (2026, PedNStream, B06) | **高**：五场景 14–44 节点规模下 NumPy 矢量化递推 96×6 组合耗时 $< 2\text{ s}$，可由现有 `geometry_walkable_v3.json` 自动构建 |
 | | **`B2`** 拥挤动态选路双向行人链路传输模型（Bidirectional Ped-LTM + Logit） | 以链路累积流波刻画双向拥挤传播与回溢，耦合实时拥挤阻抗 Logit 动态改道，精准预测主巷受限后西/东辅巷与关 7 导 9 的次生负荷转移 | 解决原 `flow_network.py` 硬编码固定改道比例 `original_share` 的失真，对大范围多桥/多层路网（夫子庙、外滩）尤具优势 | Lilasathapornkit & Saberi (2022/2024, *TR-C*, B05)；Guo, Huang & Wong (2011, *TR-B*, B04) | **高**：链路级拓扑建模免细网格剖分，单次全池运行 $< 1\text{ s}$ |
 | | **`B3`** 有限容量排队网络与堵塞传播模型 | 借鉴经典城市交通仿真优化解析排队网，显式刻画受控区与下游瓶颈间堵塞概率传播并导出预筛排队上下界 | 提供解析阻塞概率结构，便于与 `B1`/`B2` 在消融中构建“点队列 $\to$ 排队网 $\to$ Ped-LTM $\to$ Ped-CTM”物理保真度阶梯 | Osorio & Bierlaire (2009, *EJOR*；2013, *OR*)；Zhang, Osorio & Flötteröd (2017, *TR-B*) | **中高**：需对脉冲到达做时间分段适配，零微观预算开销 |
-| **位点 C**<br>跨措施隔离、固定 $\rho=1$、各向同性核在 $B_{\rm sim}=32$ 下极小样本失效 | **`C1`（默认）** 跨措施自回归协同随机克里金（MT-AR-SK） | $g_j = \rho_{j,u}g_j^{\rm q} + \beta^\top\phi_{\rm phy} + \delta_j(u,\psi)+\varepsilon$：自回归缩放对齐消除粗模型系统比例偏差，措施内禀协同核（ICM）跨 6 项措施共享非线性信息，ARD 自动识别主导潜维 | `B5` 依赖 1200 次离线预训练（OOD 失真）；`B6 Pure-cBO/SK` 无物理底数且逐措施孤立拟合；`C1` 在每措施仅 2–4 个实测点时仍能稳定泛化 | Kennedy & O’Hagan (2000, *Biometrika*)；Bonilla et al. (2007, *NeurIPS*)；Ankenman et al. (2010, *OR*) | **极高**：$N \le 32$ 时协方差矩阵极小，SciPy 毫秒级求解，直接替换 `paper_b_residual_search.py` 核与均值函数 |
+| **位点 C**<br>跨措施隔离、固定 $\rho=1$、各向同性核在 $B_{\rm sim}=32$ 下极小样本失效 | **`C1`（默认）** 跨措施自回归协同随机克里金（MT-AR-SK） | $g_j = \rho_j g_j^{\rm q} + \beta_j^\top\phi_{\rm phy} + \alpha_{j,u} + \delta_j(u,\psi)+\varepsilon$：自回归缩放对齐消除粗模型系统比例偏差，措施内禀协同核（ICM）跨 6 项措施共享非线性信息，ARD 自动识别主导潜维 | `B5` 依赖 1200 次离线预训练（OOD 失真）；`B6 Pure-cBO/SK` 无物理底数且逐措施孤立拟合；`C1` 在每措施仅 2–4 个实测点时仍能稳定泛化 | Kennedy & O’Hagan (2000, *Biometrika*)；Bonilla et al. (2007, *NeurIPS*)；Ankenman et al. (2010, *OR*) | **极高**：$N \le 32$ 时协方差矩阵极小，SciPy 毫秒级求解，直接替换 `paper_b_residual_search.py` 核与均值函数 |
 | | **`C2`** 物理特征空间翘曲非平稳残差代理 | 将核输入空间由原始潜特征翘曲为 $[\psi, g^{\rm q}, r_{\rm mix}^{\rm q}, \rho_{\rm buf}^{\rm q}]$，自动拉伸回溢相变临界区并支持路网变更零样本迁移 | 克服平稳 RBF 核过度平滑非光滑红线拐点的固有缺陷，无需深度网络即可应对 OOD 路网拓扑变更 | Perdikaris et al. (2017, *Proc. R. Soc. A*)；Snoek et al. (2014, *ICML*) | **极高**：仅扩展核输入嵌入特征，与 `C1` 可无缝正交组合 |
 | | **`C3`** 逐设施结构化极值合成残差代理 | 对 A/B/C 各设施连续超量分别建平滑残差 GP 再解析/采样合成 $\mathbb{P}(\max_j g_j > 0)$，消除 `max` 尖角并输出设施级越限归因 | 充分利用 v2 设施级连续越限摘要，解决二值 `0/1` margin 丢弃安全余量梯度的问题 | Astudillo & Frazier (2019, *ICML*)；Gardner et al. (2014, *ICML*) | **高**：设施数约 5–10 处，独立小矩阵并行求解耗时 $< 50\text{ ms}$ |
 | **位点 D**<br>低预算搜索效率不足、未利用共享 $u_0$ 半价计费与多目标冲突 | **`D1`（默认）** 成本感知决策信息价值搜索（Cost-Aware TruVaR-CRN） | 将安全证伪、启用门槛/后悔排序与现状认证统一为“单位边际仿真成本的决策截断方差缩减”，显式优先复用已购 $u_0(s,\xi)$（1 次 vs 2 次仿真），统一新点探索与重复加密 | `B6` 无成本感知；`B7` 局限于固定初始池静态 OCBA；`D1` 显式利用共享 $u_0$ 计费结构，使同预算有效配对覆盖大幅提升 | Bogunovic et al. (2016, *NeurIPS*, TruVaR)；Gotovos et al. (2013, *IJCAI*)；Frazier et al. (2009, *INFORMS J. Comput.*) | **高**：96×6 离散池上单步前瞻闭式更新耗时 $< 20\text{ ms}$，直接接入现有计费器 |
 | | **`D2`** 稀缺反例证伪优先 + 最坏后悔双阶段采集 | 阶段 1 最大化反例检出概率/边际成本并立即剪枝；阶段 2 在存留候选集切换为最坏后悔上界削减（服务工况 III） | 针对轨道 B 5%–15% 高稀缺反例显著压低 $\mathrm{QFC}$，同时明确区分证伪与排序两个决策阶段 | Gotovos et al. (2013, *IJCAI*)；Olea, Qiu & Stoye (2023, C10) | **极高**：采集函数透明简洁，易与 `D1` 做同预算头对头对照 |
 | | **`D3`** 最坏次序感知自适应序贯 CRN 分配 | 放松固定 `min_reps=2` 起步，远离红线用 1 次序快速筛查/剪枝，仅对落入红线临界带（$|\hat{g}_j| < \tau_{\rm border}$）的状态按 1→2→3 次序追加检验最坏值跳变 | 严格对齐 v2“多随机次序最坏值”安全口径，在 $B_{\rm sim}=32$ 紧凑预算下释放 30–40% 探索名额 | Lee et al. (2012, *IEEE TAC*)；Binois et al. (2019, *Technometrics*) | **高**：仅调整 `paper_b_residual_search.py` 的起步重复策略与方差估计退化处理 |
 | **位点 E**<br>2 种子终审缺未测态覆盖保障、工况 II 等下游 20 s 0/17 可解 | **`E1`（默认）** 加权共形风险校准 + 前排临界定向微观复核 | 利用各场景 10 段标定集计算标准化残差共形分位数 $\hat{q}_{1-\alpha}$，给出覆盖未测相容状态的无分布安全上界，再对 Top-$K_{\rm cert}$ 高危态及 $u_0$ 边界做独立新随机次序微观复核 | 解决传统 GP 置信界依赖高斯假设的失配风险，以及旧版 $4N$ 全池终审在低预算下 0 推荐锁死问题，全基线均未具备 | Angelopoulos et al. (2024, *ICLR*, Conformal Risk Control)；Stanton et al. (2023, *AISTATS*) | **极高**：直接复用模式 B 标定集评分计算共形分位数，零额外在线仿真开销，平滑升级 `targeted_confirmation.py` |
-| | **`E2`** 核验断面选点与等待时机联合优化 | 面向工况 II，在预登记补盲断面集 $\mathcal{C}_{\rm aux} \times$ 等待延迟 $\Delta t_{\rm wait} \in \{0,10,20,40\}\text{ s}$ 上最大化含延迟代价的决策信息价值，自动反推抗 $\pm 15\%$ 噪声的 1–2 维单调物理核验规则 | 直击“等待原下游断面 20 s 可解率 0/17”的实测痛点，把抽象 $\Omega_u$ 升级为兼具空间选点与介入提前量的可执行核验指令 | Wu, Chen & Ghattas (2021, D03)；Zhong et al. (2026, *SIAM*, D02) | **高**：基于相容池回放轨迹离线/快速评估断面纯度与提前量权衡，直接支撑第 5.5 节实验 4A |
-| | **`E3`** 选择性风险—覆盖校准与两级渐进告警 | 基于后验安全覆盖率 $\hat{p}_{\rm safe}(u)$ 与 $\hat{p}_0^{\rm safe}$ 提供连续可调的风险—覆盖工作点，并在超低预算（$B_{\rm sim}=12\text{—}16$）下严格解耦 `IV-a` 必报与 `IV-b` 合理避险告警 | 替代硬阈值脆性回退，直接支撑第 5.3 节选择性风险—覆盖帕累托前沿曲线生成 | Sawarni et al. (2026, *AISTATS*, C17)；Geifman & El-Yaniv (2017, *NeurIPS*) | **极高**：后处理决策层升级，零额外微观仿真开销 |
+| | **`E2`** 核验断面选点与等待时机联合优化 | 面向工况 II，在预登记补盲断面集 $\mathcal{C}_{\rm aux} \times$ 等待延迟 $\Delta t_{\rm wait} \in \{0,10,20,40\}\text{ s}$ 上最大化含延迟代价的决策信息价值，自动反推抗 $\pm 15\%$ 噪声的 1–2 维单调物理核验规则 | 直击“等待原下游断面 20 s 可解率 0/17”的实测痛点，把抽象 $\Omega_u$ 升级为兼具空间选点与介入提前量的可执行核验指令 | Wu, Chen & Ghattas (2021, D03)；Zhong et al. (2026, *SIAM*, D02) | **高**：基于相容池回放轨迹离线/快速评估断面纯度与提前量权衡，直接支撑第 6.1 节工况 II 核验验证（对应中文论文[第 5 章](../../Writing/PaperB/Chinese/06_实验设计与结果分析.md)实验 4A） |
+| | **`E3`** 选择性风险—覆盖校准与两级渐进告警 | 基于后验安全覆盖率 $\hat{p}_{\rm safe}(u)$ 与 $\hat{p}_0^{\rm safe}$ 提供连续可调的风险—覆盖工作点，并在超低预算（$B_{\rm sim}=12\text{—}16$）下严格解耦 `IV-a` 必报与 `IV-b` 合理避险告警 | 替代硬阈值脆性回退，直接支撑第 6.2 节（对应中文论文第 5 章）选择性风险—覆盖帕累托前沿曲线生成 | Sawarni et al. (2026, *AISTATS*, C17)；Geifman & El-Yaniv (2017, *NeurIPS*) | **极高**：后处理决策层升级，零额外微观仿真开销 |
 
 **推荐分步验证与 TR-C 论文组合策略：** 优先落地 **`A1 + B1 + C1 + D1 + E1`** 作为论文 B 的核心完整方法（`PhysRes-Active v2`），在代码层形成四条极具 TR-C 学术说服力的受控消融轴线：① **物理底数保真度轴**（旧固定时滞点队列 vs. `B3` 有限容量排队网 vs. `B2` 双向 Ped-LTM vs. `B1` 双向回溢 Ped-CTM）；② **多保真残差共享轴**（`B6` 零底数独立 SK vs. 固定 $\rho=1$ 独立 SK vs. `C1` 跨措施自回归协同 MT-AR-SK vs. `C2`/`C3` 物理翘曲与设施合成）；③ **紧凑预算采集轴**（固定交替 Straddle/OCBA vs. `D1` 成本感知共享基线 TruVaR-CRN vs. `D2`/`D3`）；④ **安全终审与核验轴**（无校准 2 种子复核 vs. `E1` 共形风险校准定向复核，以及工况 II 上 `E2` 补盲断面—时机联合优化）。
+
+#### 各候选创新模块的计算流程与数学细节
+
+以下逐位点给出 15 项候选模块的输入输出契约、核心数学公式（公式独立编号为 `M1`–`M16`，不改变正文 `B1`–`B29` 编号）、标定与退化边界处理及当前实现状态（严格区分已验证实现与待接入设计规范）。
+
+##### 4.3.1 位点 A：观测相容状态池与可辨识性构造
+
+- **统一输入**：满足 $t^{\rm obs}(\omega) \le t^{\rm avail}(\omega) \le t_0$ 的公开观测向量 $y_m \in \mathbb{R}^{m}$、标定集历史观测与潜状态记录、预登记物理先验盒域 $[l_{\rm prior}, u_{\rm prior}] \subset \mathbb{R}^p$ 及决策时刻已发布短期客流预测区间。
+- **统一输出**：连续观测相容状态池 $\mathcal{S}(\mathcal{I}_0)$（目标规模 $N_{\rm pool} = 96$）、最小残差可行点 $x^*$、最小一致性松弛因子 $\lambda^*$、生效接受半径 $R$ 及观测算子可辨识性审计报告。
+
+1. **`A1`（默认，已实现验收：`urban_prefix_calibration.py` + `urban_compatibility.py`）多变量仿射观测算子 + 保迹收缩协方差 + 极值/LHS 凸收缩投影**
+   - **步骤 1（物理坐标标准化岭回归）**：将标定集每条记录的 $p$ 维潜状态乘以该历史物理尺度向量 $s_h \in \mathbb{R}_{>0}^p$ 得物理回归矩阵 $X_{\rm phy} \in \mathbb{R}^{N_{\rm cal}\times p}$；仅对非常数维（$\operatorname{std}(X_{{\rm phy},:,j}) > 10^{-12}$）做零均值单位方差标准化构造设计矩阵 $Z = [\mathbf{1}, \tilde{X}_{\rm var}]$，以无截距惩罚岭回归（基准 $\mu_{\rm ridge} = 10^{-4}$）求解：
+     $$
+     \hat{\Theta} = \big(Z^\top Z + \operatorname{diag}(0, \mu_{\rm ridge}\mathbf{1})\big)^{-1} Z^\top Y_{\rm cal},
+     \tag{M1}
+     $$
+     还原物理坐标响应矩阵 $H_{\rm phy} \in \mathbb{R}^{m_{\rm full}\times p}$ 与截距 $c_0 = \hat{\theta}_0 - H_{\rm phy}\bar{x}_{\rm phy}$。
+   - **步骤 2（三项合成协方差与保迹对角收缩）**：由标定残差 $r_i = y_i - (c_0 + H_{\rm phy}x_{{\rm phy},i})$ 按历史均值估计结构偏差协方差 $\Sigma_{\rm disc}$，施加保迹对角收缩（基准 $\eta_{\rm sh} = 0.25$）：$\Sigma_{\rm disc}^{\rm sh} = (1-\eta_{\rm sh})\Sigma_{\rm disc} + \eta_{\rm sh}\operatorname{diag}(\Sigma_{\rm disc})$；按同 `(历史, 潜状态)` 重复组内残差除以自由度 $N_{\rm cal} - |G|$ 得微观波动协方差 $\Sigma_{\rm sim}$；由 $\pm 15\%$ 噪声观测创新协方差叠加半计数分辨率正则项 $0.5^2 I$ 得 $\Sigma_{\rm obs}$；总协方差 $\Sigma_{\rm tot} = \Sigma_{\rm obs} + \Sigma_{\rm disc}^{\rm sh} + \Sigma_{\rm sim}$ 对称化，并执行可辨识性门禁（有效数值秩、零敏感维数、$\operatorname{tr}(\Sigma_{\rm disc}^{\rm sh})/\operatorname{tr}(\Sigma_{\rm tot})$ 与留一法覆盖率）。
+   - **步骤 3（逐历史可行盒域与白化最小残差求解）**：将先验边界与该段短期预测区间逐维取交集得 $[l_h, u_h]$（若任一维 $l_{h,j} \ge u_{h,j}$ 立即停池报错）；按该段历史基准流量尺度投影算子 $H_h = H_{\rm phy}\operatorname{diag}(s_h)$；按 $m$ 个已到报有效通道提取子阵 $\Sigma_m$ 并作 Cholesky 分解 $\Sigma_m = L_m L_m^\top$，白化为 $A = L_m^{-1}H_{h,m}$、$b = L_m^{-1}(y_m - c_{0,m})$。在归一化盒坐标 $z = (x - l_h)\oslash(u_h - l_h) \in [0, 1]^p$ 上，无额外线性约束时用信赖域反射线性最小二乘（`trf`，`tol=1e-13`），含线性约束 $Gx \le g_u$ 时用 SLSQP 并以 `trust-constr` 兜底及 Frank–Wolfe 线性规划对偶间隙校验（$\text{gap} \le 10^{-6}\max(1, \tfrac{1}{2}D_{\min}^2)$），求得最小残差可行点 $x^*$ 与 $D_{\min} = \|Ax^* - b\|_2$。
+   - **步骤 4（三档松弛与射线凸收缩采样）**：令 $\tau_\alpha = \sqrt{\chi^2_{m,0.95}}$、$\lambda^* = \max(1, D_{\min}/\tau_\alpha)$；$\lambda^*=1$ 取 $R=\tau_\alpha$，$1 < \lambda^* \le 1.5$ 取 $R = 1.1\lambda^*\tau_\alpha$，$m=0$ 或 $\lambda^* > 1.5$ 记为空池。先以线性规划求 $2p$ 个极值支撑候选，随后按登记种子分批（每批 96 点、至多 4 批）拉丁超立方采样；对任一候选点 $x$，令方向 $v = x - x^*$、起点残差 $e_0 = Ax^* - b$、白化位移 $a = Av$，沿线段 $x(w) = x^* + w v$ 求最大相容步长：
+     $$
+     w^* = \min\!\left\{1,\ \frac{-e_0^\top a + \sqrt{(e_0^\top a)^2 + \|a\|_2^2 \max(0, R^2 - \|e_0\|_2^2)}}{\|a\|_2^2},\ \min_{i:\,(Gv)_i > 10^{-12}} \frac{\max(0, g_{u,i} - (Gx^*)_i)}{(Gv)_i}\right\},
+     \tag{M2}
+     $$
+     保留收缩点 $x^* + w^* v$，按 $10^{-10}$ 坐标精度去重集满 96 点即止。
+
+2. **`A2`（待接入实现）宏观正向算子驱动的两轮波次非线性历史匹配（Iterative Macro History Matching）**
+   - **步骤 1（非线性前向观测算子与残差标定）**：调用位点 B 物理模型在前缀窗口 $[0, t_0]$ 上前向推演，输出预测观测向量 $\mathcal{M}_{\rm pre}(x) \in \mathbb{R}^{m_{\rm full}}$；在标定集上按非线性残差 $r_i^{\rm nl} = y_i - \mathcal{M}_{\rm pre}(x_i)$ 重新计算结构偏差协方差 $\Sigma_{\rm disc}^{\rm nl}$（施加 $\eta_{\rm sh} = 0.25$ 保迹对角收缩）与总协方差 $\Sigma_{\rm tot}^{\rm nl} = \Sigma_{\rm obs} + \Sigma_{\rm disc}^{\rm nl} + \Sigma_{\rm sim}$。
+   - **步骤 2（波次 1 全局粗筛 $\text{NROY}_1$）**：在可行盒域 $[l_h, u_h]$ 内以 Sobol/LHS 生成 $M_1 = 512$ 个样本，批量计算非线性马氏不可信度：
+     $$
+     I_{\rm nl}(x) = \sqrt{\big(\mathcal{M}_{{\rm pre},m}(x) - y_m\big)^\top (\Sigma_{{\rm tot},m}^{\rm nl})^{-1} \big(\mathcal{M}_{{\rm pre},m}(x) - y_m\big)},
+     \tag{M3}
+     $$
+     记最小值点为 $x^*$ 与 $D_{\min}^{\rm nl} = \min I_{\rm nl}(x)$，按与 `A1` 相同三档松弛定出接受半径 $R$（无有效观测或 $\lambda^* > 1.5$ 记为空池）；保留宽松波次集 $\mathcal{N}_1 = \{x : I_{\rm nl}(x) \le 1.25 R\}$，求其最小外接盒与主成分包络作为波次 2 加密域。
+   - **步骤 3（波次 2 局部精筛 $\text{NROY}_2$ 与等距选点）**：在收缩包络内补采 $M_2 = 512$ 点，筛选满足 $I_{\rm nl}(x) \le R$ 的严格相容集 $\mathcal{N}_2$；强制保留 $\mathcal{N}_2$ 各维极值支撑点，其余名额通过归一化空间最大最小距离（Farthest-Point）贪心选满 96 点。若 $|\mathcal{N}_2| < 96$，以 `A1` 射线收缩在 $\mathcal{N}_1$ 内回退补齐并写入审计标记。全流程 1,024 次前缀推演耗时 $< 0.8\text{ s}$，零微观仿真预算。
+
+3. **`A3`（待接入实现）面向决策分歧的轮廓边界加密采样（Profile-Wise Boundary Sampling）**
+   - **步骤 1（合法接受域锁定）**：完全沿用 `A1`（或 `A2`）确定的合法接受域 $\mathcal{A} = \{x \in [l_h, u_h] : D(x) \le R\}$，绝不修改物理边界或观测容差。
+   - **步骤 2（宏观决策敏感度与临界相界定位）**：在 $\mathcal{A}$ 内预生成 $M_0 = 256$ 个相容样本，批量运行位点 B 物理模型得到全措施最坏安全底数 $g_{\max}^{\rm q}(u; x)$ 与相对代价底数 $\Delta J^{\rm q}(u; x)$；提取落入宏观安全临界带（$\exists u,\ |g_{\max}^{\rm q}(u; x)| \le \Delta_{\rm crit}$）或两安全措施代价排序临界带（$|J^{\rm q}(u_a; x) - J^{\rm q}(u_b; x)| \le \Delta_J$）的候选子集 $\mathcal{C}_{\rm bnd} \subset \mathcal{A}$。
+   - **步骤 3（三段配额合成 96 池）**：按固定配额组合最终 96 状态池——① $2p$ 个物理极值支撑点（经凸收缩）；② 从 $\mathcal{C}_{\rm bnd}$ 中按最大最小距离抽取至多 $N_{\rm bnd} = 24$ 个临界相界支撑点；③ 剩余 $96 - 2p - |\mathcal{C}_{\rm bnd}^{\rm sel}|$ 个池位用标准 LHS + 凸收缩均匀填充 $\mathcal{A}$，兼顾全局空间覆盖与高危反转相界分辨率。
+
+---
+
+##### 4.3.2 位点 B：多保真行人网络物理底数建模
+
+- **统一输入**：相容状态 $s$（初始盲区存量、剩余驻留参数、到达脉冲与去向比例、横向倍率）、冻结三维路网几何 JSON（走廊净宽 $b_i$、长度 $L_i$、可行走面积 $A_i^{\rm cell}$、坡度折减系数 $f_i$、A/B/C 分区保护线）与措施控制时序 $u_{0:K-1}^{\rm act}$。
+- **统一输出**：每组 $(s, u)$ 的逐设施连续物理安全底数向量 $g^{\rm q}(u; s) \in \mathbb{R}^{J_c}$、宏观四项等效人秒代价 $J^{\rm q}(u; s)$、设施诊断特征 $\phi_{\rm phy}(u; s)$ 及仿真前保守预筛标志。
+
+1. **`B1`（默认，待接入实现）双向基本图与有限容量回溢行人元胞传输模型（Bidirectional Ped-CTM with Spillback）**
+   - **步骤 1（几何自动元胞化）**：将每条通道按元胞长度 $\Delta L_i \in [4, 8]\text{ m}$ 离散为 $I_e$ 个一维元胞（离散步长 $\Delta t = 1\text{ s}$、自由流步速 $v_f = 1.35\text{ m/s}$，严格满足 CFL 条件 $v_f \Delta t \le \Delta L_i$）；活动停留区另设独立自愿驻留时钟池（出池时刻按剩余驻留分布提前登记，不计入拥挤或缓冲等待代价）。
+   - **步骤 2（双向基本图与坡度混合折减）**：元胞 $i$ 第 $k$ 秒维护正、反向在场人数 $n_{i,k}^+, n_{i,k}^- \ge 0$，总密度 $\rho_{i,k} = (n_{i,k}^+ + n_{i,k}^-)/A_i^{\rm cell}$，双向混合度 $r_{i,k} = 2\min(n_{i,k}^+, n_{i,k}^-) / \max(n_{i,k}^+ + n_{i,k}^-, \epsilon)$。计算双向坡度折减步速与单步通行能力（$b_i$ 为元胞净宽、$f_i$ 为坡度折减系数，对齐第 2.4 节 TfL S1371 双向流上限）：
+     $$
+     v_{i,k} = f_i\,v_f\,(1 - \kappa_{\rm bi} r_{i,k})\left(1 - \exp\!\left[-\gamma_{\rm fd}\left(\frac{1}{\max(\rho_{i,k}, \rho_{\min})} - \frac{1}{\rho_{\rm jam}}\right)\right]\right)_+, \qquad
+     q_{i,k}^{\max} = \frac{b_i f_i (50 - 10 r_{i,k})}{60}\,\Delta t,
+     \tag{M4}
+     $$
+     其中 $\rho_{\rm jam} = 5.4\text{ 人/m}^2$，参数 $(\kappa_{\rm bi}, \gamma_{\rm fd})$ 在各场景 10 段标定集上以最小化宏观—微观队列误差标定冻结（初值 $\kappa_{\rm bi}=0.20, \gamma_{\rm fd}=1.913$）。
+   - **步骤 3（有限空间发送—接收函数与回溢波传播）**：对方向 $d \in \{+, -\}$ 与有向元胞连边 $i \to j$，结合步骤 4 的分岔转向比例 $\pi_{i\to j,k}^d$（非分岔连边取 $1$），定义连边发送需求 $S_{i\to j,k}^d$、下游元胞总接收上限 $R_{j,k}^{\rm tot}$ 及双向合流按需分配的连边接收上限 $R_{i\to j,k}^d$：
+     $$
+     \begin{aligned}
+     S_{i\to j,k}^d &= \pi_{i\to j,k}^d \min\!\left\{n_{i,k}^d \frac{v_{i,k}\Delta t}{\Delta L_i},\ q_{i,k}^{\max}\frac{n_{i,k}^d}{\max(n_{i,k}^+ + n_{i,k}^-, \epsilon)}\right\}, \\
+     R_{j,k}^{\rm tot} &= \min\!\left\{\frac{w_{\rm bw}\Delta t}{\Delta L_j}\big(\rho_{\rm jam} A_j^{\rm cell} - n_{j,k}^+ - n_{j,k}^-\big)_+,\ q_{j,k}^{\max}\right\}, \qquad
+     R_{i\to j,k}^d = R_{j,k}^{\rm tot}\cdot \frac{S_{i\to j,k}^d}{\max\!\big(\sum_{d'\in\{+,-\}}\sum_{i'\to j} S_{i'\to j,k}^{d'},\ \epsilon\big)},
+     \end{aligned}
+     \tag{M5}
+     $$
+     其中 $w_{\rm bw}\ (\text{m/s})$ 为反向拥挤波速（满足无量纲波速比 $\frac{w_{\rm bw}\Delta t}{\Delta L_j} \in (0, 1]$，初值 $w_{\rm bw} = 0.6\text{ m/s}$ 并在标定集校准）。耦合措施 $u$ 的受控断面放行上限 $C_{i\to j,k}^{\rm ctrl}(u)$（单向禁行置 0、波次按周期开闭切配额、借道启闭同步开关借道元胞边），实际转移流为 $y_{i\to j,k}^d = \min\{S_{i\to j,k}^d, R_{i\to j,k}^d, C_{i\to j,k}^{\rm ctrl}(u)\}$，按 $n_{i,k+1}^d = n_{i,k}^d + \sum_{h\to i} y_{h\to i,k}^d - \sum_{i\to j} y_{i\to j,k}^d$ 守恒推进（每步核验全网守恒残差 $< 10^{-7}$）。当下游瓶颈拥挤趋近 $\rho_{\rm jam}$ 时 $R_{j,k}^{\rm tot} \to 0$，队列波自然向后传递并冲出 B 类蓄客区保护线。
+   - **步骤 4（拥挤感知动态分流）**：在各分岔节点 $v$ 对目的地组 $g$，按可达路径瞬时拥挤阻抗 $c_{p,k} = \sum_{i\in p} \Delta L_i / \max(v_{i,k}, 0.15)$ 计算 Logit 分流比例 $\pi_{p,k}^g = \exp(-\beta_{\rm route} c_{p,k}) / \sum_{p'} \exp(-\beta_{\rm route} c_{p',k})$（被禁行路径阻抗置 $+\infty$），再按目的地在场占比汇总为步骤 3 的元胞连边转向比例 $\pi_{i\to j,k}^d$，同时对到达门户外溢人群维护显式域外等待账本 $Q_{{\rm ext},k}$。
+   - **步骤 5（持续时长底数与保守预筛）**：使用与 `facility_exceedance.py` 相同的连续滑窗统计器，直接提取 A 类 10 s 持续密度相对超量 $g_{{\rm dens},j}^{\rm q}$、A 类 15 s 低速锁死相对超量 $g_{{\rm spd},j}^{\rm q}$、A 类 60 s 双向滚动流量相对超量 $g_{{\rm flow},j}^{\rm q}$、B 类保护线外连续 5 s 越线回溢相对超量 $g_{{\rm spill},j}^{\rm q}$，以及四项宏观等效人秒代价 $J^{\rm q}(u;s)$ 与设施诊断特征向量 $\phi_{\rm phy}(u;s) = [\max r,\ \max \rho/\rho_{\max},\ \max Q_{\rm buf}/Q_{\rm nom},\ \text{改道增距比}]$。仅当在标定集上验证零误杀的保守预筛下界 $\max_j g_j^{\rm q}(u;s) > \tau_{\rm prune}$（由标定集最大负偏差加安全裕度标定）时，将措施 $u$ 提前预筛淘汰。全池 96×6 矢量化计算耗时 $< 2\text{ s}$。
+
+2. **`B2`（待接入实现）拥挤动态选路双向行人链路传输模型（Bidirectional Ped-LTM + Logit Rerouting）**
+   - **步骤 1（链路累计流曲线与双波边界）**：不剖分细元胞，直接对每条物理走廊 $e$（长 $L_e$、可行走面积 $A_e^{\rm cell}$）维护两端累计进出人数 $N_{e,{\rm in}}^d(t), N_{e,{\rm out}}^d(t)$ 及反方向在场存量 $N_e^{\bar{d}}(t) = N_{e,{\rm in}}^{\bar{d}}(t) - N_{e,{\rm out}}^{\bar{d}}(t)$。正向自由流传播时滞 $\tau_{e,f}^d = L_e / (f_e v_f(1 - \kappa_{\rm bi} r_e))$、反向拥挤波传播时滞 $\tau_{e,w} = L_e / w_{\rm bw}$，记 $q_e^{\max}(r_e) = b_e f_e(50 - 10 r_e)/60\ (\text{人/s})$，每步链路发送量与接收量由累计曲线差闭式给出：
+     $$
+     S_e^d(t) = \min\!\big\{\big(N_{e,{\rm in}}^d(t - \tau_{e,f}^d) - N_{e,{\rm out}}^d(t)\big)_+,\ q_e^{\max}(r_e)\Delta t\big\}, \qquad
+     R_e^d(t) = \min\!\big\{\big(N_{e,{\rm out}}^d(t - \tau_{e,w}) + \rho_{\rm jam} A_e^{\rm cell} - N_{e,{\rm in}}^d(t) - N_e^{\bar{d}}(t)\big)_+,\ q_e^{\max}(r_e)\Delta t\big\}.
+     \tag{M6}
+     $$
+   - **步骤 2（节点供给按需分配与动态 Logit 选路）**：节点按各来向需求比例公平分配下游接收上限并受控于 $C_{e_1\to e_2}^{\rm ctrl}(u)$；根据链路实时行程时间 $\hat{\tau}_e(t) = (N_{e,{\rm in}}(t) - N_{e,{\rm out}}(t)) / \max(\bar{q}_e(t), \epsilon)$ 动态更新多路径 Logit 改道分流比例，精准刻画夫子庙平江桥与上海外滩关 7 导 9 的长距动态转移。
+   - **步骤 3（同构底数输出）**：由链路在场存量 $N_e(t)$ 与队列波尾长度换算平均密度、持续越限时长、B 类保护线越线量及宏观代价 $J^{\rm q}(u;s)$，输出与 `B1` 完全兼容的特征接口，全池 96×6 运行 $< 1\text{ s}$。
+
+3. **`B3`（待接入实现）解析有限容量排队网络与堵塞传播模型（Finite-Capacity Queueing Network with Blocking）**
+   - **步骤 1（分段时窗有限容量队列网）**：将推演窗口切分为等长分段（如每 $30\text{ s}$ 一段），各受控缓冲区与核心瓶颈抽象为有限容量 $K_i = \lfloor \rho_{\rm jam} A_i^{\rm cell} \rfloor$、名义服务率 $\mu_i(u) = C_i^{\rm ctrl}(u)/\Delta t$ 的单站队列，输入该段平均到达率 $\lambda_i^{(m)}$。
+   - **步骤 2（堵塞后服务不动点迭代）**：通过节点转向矩阵 $p_{ij}$ 将下游满员堵塞概率 $P_j^{\rm block} = P(N_j = K_j)$ 反传至上游有效服务率 $\tilde{\mu}_i$（显式处理 $\varrho_i = 1$ 可去奇点）：
+     $$
+     \frac{1}{\tilde{\mu}_i} = \frac{1}{\mu_i} + \sum_j p_{ij} P_j^{\rm block} \frac{1}{\tilde{\mu}_j}, \qquad
+     P_i^{\rm block} = \begin{cases} \dfrac{(1 - \varrho_i)\varrho_i^{K_i}}{1 - \varrho_i^{K_i + 1}}, & \varrho_i \neq 1, \\[6pt] \dfrac{1}{K_i + 1}, & \varrho_i = 1 \end{cases}
+     \quad \big(\varrho_i = \lambda_i^{(m)} / \tilde{\mu}_i\big),
+     \tag{M7}
+     $$
+     相邻分段以期末期望存量结转衔接，每段不动点迭代 5–10 步收敛至 $10^{-6}$。
+   - **步骤 3（分位队尾与底数输出）**：由各节点稳态分布解析求得期望队长 $\mathbb{E}[N_i]$、$95\%$ 分位队列上界 $Q_i^{(0.95)}$ 与堵塞概率峰值，映射为连续物理安全底数 $g^{\rm q}(u;s)$ 与预筛上/下界，与 `B1`/`B2` 构成物理保真度阶梯对照。
+
+---
+
+##### 4.3.3 位点 C：跨措施/多设施物理引导在线残差代理
+
+- **统一输入**：位点 B 全池物理底数 $(g^{\rm q}, J^{\rm q}, \phi_{\rm phy})$ 与已购原生微观对照样本 $\mathcal{D}_n = \{(s_i, u_i, \hat{g}_i, \hat{\sigma}_{g,i}^2, \widehat{\Delta J}_i, \hat{\sigma}_{\Delta J,i}^2)\}_{i=1}^n$。
+- **统一输出**：全池 96×6 任意 $(u, s)$ 的后验均值 $\mu$、外推空间方差 $\sigma_{\rm sp}^2$ 与随机采样方差 $\sigma_{\rm ns}^2$（总预测方差 $\sigma^2 = \sigma_{\rm sp}^2 + \sigma_{\rm ns}^2$）。
+
+1. **`C1`（默认，待接入实现）跨措施自回归协同随机克里金（Multi-Task Auto-Regressive Co-Kriging, MT-AR-SK）**
+   - **步骤 1（自回归物理均值函数）**：代理层面向第 $j$ 项设施单次序有效超量均值 $\bar{v}_j(u; s) = \mathbb{E}_\xi[v_j(u; s, \xi)]$（相对代价 $\Delta J$ 同理；任意单次序实测 $v_j > 0$ 按式 B7 即刻确证最坏值越限 $g_j > 0$）构建带自回归缩放项 $\rho_j$ 与设施诊断特征项的物理趋势：
+     $$
+     v_j(u; s, \xi) = \underbrace{\rho_j\,g_j^{\rm q}(u; s) + \beta_j^\top \phi_{\rm phy}(u; s) + \alpha_{j,u}}_{\mathbf{h}_j(u, s)^\top \boldsymbol{\theta}_j} + \delta_j(u, \psi(s)) + \varepsilon_j(u, s, \xi),
+     \tag{M8}
+     $$
+     对回归系数 $\boldsymbol{\theta}_j$ 施加物理中心先验 $\boldsymbol{\theta}_j \sim \mathcal{N}(\boldsymbol{\theta}_{j,0}, \Sigma_{\theta,j})$（其中 $\rho_{j,0} = 1, \beta_{j,0} = \mathbf{0}, \alpha_{j,0} = \mathbf{0}$），保证在线样本 $n < 4$ 时平稳锚定物理底数不发生过拟合。
+   - **步骤 2（跨措施内禀协同核 ICM × ARD 状态核）**：定义联合先验协方差：
+     $$
+     k_j\big((u,\psi),(u',\psi')\big) = B_{u,u'}^{(j)}\cdot \sigma_{f,j}^2 \exp\!\left(-\frac{1}{2}\sum_{d=1}^p \frac{(\psi_d - \psi'_d)^2}{\ell_{j,d}^2}\right), \qquad
+     B^{(j)} = (1 - \omega_{\rm icm}) I_{|\mathcal{U}|} + \omega_{\rm icm} S_{\rm mech},
+     \tag{M9}
+     $$
+     其中 $S_{\rm mech} \succeq 0$ 为基于候选措施共享通道与机制编码（单向方向、波次断面、借道启闭）构造的正定相似度矩阵（并在标定集残差相关性上校验微调）；$\ell_{j,d}$ 与 $\sigma_{f,j}$ 在标定集由对数边缘似然预初始化，在线 $n \ge 8$ 后做有界 MAP 微调。
+   - **步骤 3（异方差通用克里金闭式后验与噪声下界保护）**：记已测样本趋势矩阵为 $H_n$、联合核矩阵为 $K_n$、样本均值噪声对角阵为 $V_n = \operatorname{diag}(v_1, \dots, v_n) + 10^{-8} I$（对 $M_i \ge 2$ 重复点取经验贝叶斯下界保护 $v_i = \max(\widehat{\sigma}_i^2,\ \sigma_{{\rm seed},0}^2 / (4 M_i))$，防止两次序偶然同为零超限时方差塌缩；对 $M_i = 1$ 单次序点取标定集先验单次序方差 $v_i = \sigma_{{\rm seed},0}^2$）。令 $C_n = K_n + V_n$，结合贝叶斯先验 $\Sigma_{\theta}^{-1}$ 求系数后验估计 $\hat{\boldsymbol{\theta}} = (\Sigma_\theta^{-1} + H_n^\top C_n^{-1} H_n)^{-1}(\Sigma_\theta^{-1}\boldsymbol{\theta}_0 + H_n^\top C_n^{-1}\mathbf{y}_n)$，并计算任意预测点 $(u_*, s_*)$ 的后验均值与总方差：
+     $$
+     \mu_* = \mathbf{h}_*^\top \hat{\boldsymbol{\theta}} + k_*^\top C_n^{-1}(\mathbf{y}_n - H_n\hat{\boldsymbol{\theta}}), \qquad
+     \sigma_*^2 = k_{**} - k_*^\top C_n^{-1} k_* + \mathbf{r}_*^\top (\Sigma_\theta^{-1} + H_n^\top C_n^{-1} H_n)^{-1} \mathbf{r}_*,
+     \tag{M10}
+     $$
+     其中 $\mathbf{r}_* = \mathbf{h}_* - H_n^\top C_n^{-1} k_*$。在 $n \le 32$ 规模下单次 Cholesky 分解耗时 $< 0.5\text{ ms}$。
+
+2. **`C2`（待接入实现）物理特征空间翘曲非平稳残差代理（Physics-Warped Non-Stationary SK）**
+   - **步骤 1（相变临界带物理翘曲映射）**：将原潜特征 $\psi(s)$ 扩展并翘曲为物理状态嵌入向量：
+     $$
+     \tilde{\psi}(u, s) = \Big[\psi_{\rm norm}(s),\ \tanh\!\big(g^{\rm q}(u; s)/\kappa_g\big),\ r_{\rm mix}^{\rm q}(u; s),\ \min\!\big(1.5,\ Q_{\rm buf}^{\rm q}(u; s)/Q_{\rm nom}\big)\Big].
+     \tag{M11}
+     $$
+     $\tanh(\cdot)$ 在容量红线 $g^{\rm q} \approx 0$ 附近梯度最大，自动拉伸临界带核距离、禁止跨拐点过度平滑，并在路网结构 OOD 变更时由新 $g^{\rm q}$ 实现零样本迁移。
+   - **步骤 2（Matérn-3/2 复合核推理）**：在 $\tilde{\psi}$ 空间上用一阶不可微拐点友好的 Matérn-3/2 核替换 RBF 核，$k_{\rm warp} = B_{u,u'} \sigma_f^2(1 + \sqrt{3}\,d_{\rm M})\exp(-\sqrt{3}\,d_{\rm M})$（$d_{\rm M} = \|\Lambda^{-1}(\tilde{\psi} - \tilde{\psi}')\|_2$），后验更新完全复用式 (M10)。
+
+3. **`C3`（待接入实现）逐设施结构化极值合成残差代理（Composite Facility-Level GP）**
+   - **步骤 1（逐设施独立拟合）**：按设施越限摘要的 $J_c$ 个具名设施通道（如主坡密度、主坡低速、主坡/辅巷流量、各 B 类缓冲区回溢）分别独立运行 `C1`（或 `C2`），获得每处设施的平滑连续后验 $\mathcal{N}(\mu_j(u,s), \sigma_j^2(u,s))$。
+   - **步骤 2（复合最坏裕度与设施死因归因合成）**：解析计算全设施联合安全概率与越限概率：
+     $$
+     P_{\rm safe}(u; s) = \prod_{j=1}^{J_c} \Phi\!\left(\frac{-\mu_j(u; s)}{\sigma_j(u; s)}\right), \qquad P_{\rm viol}(u; s) = 1 - P_{\rm safe}(u; s);
+     \tag{M12}
+     $$
+     同步在每个 $(u, s)$ 上以 $M_{\rm mc} = 256$ 组 Sobol 准蒙特卡洛样本抽取 $(g_1^{(m)}, \dots, g_{J_c}^{(m)})$，求得 $g_{\max} = \max_j g_j$ 的复合均值、上分位数及各设施主导越限概率 $p_{{\rm cause},j}(u; s) = \frac{1}{M_{\rm mc}}\sum_m \mathbb{I}(j = \arg\max_{j'} g_{j'}^{(m)} \land g_j^{(m)} > 0)$，为位点 D 提供设施级定向探索信号。
+
+---
+
+##### 4.3.4 位点 D：共享基线耦合的有限预算主动搜索与算力分配
+
+- **统一输入**：位点 C 全池后验分布、共享 $u_0$ 已购账本、当前剩余搜索预算 $B_{\rm search,rem}$（总预算 $B_{\rm sim}$ 扣去约 $25\%$ 终审预留额）与已淘汰措施集 $\mathcal{U}_{\rm rej}$。
+- **统一输出**：下一最优查询元组 $q^* = (s^*, u^*, \xi^*)$，以及每步原生回执触发的提前剪枝与早停判定。
+
+1. **`D1`（默认，待接入实现）成本感知统一决策信息价值搜索（Cost-Aware TruVaR-CRN）**
+   - **步骤 1（共享基线边际成本计量）**：对任意候选查询 $q = (s, u, \xi)$，精确计入共享基线复用优惠：
+     $$
+     c_{\rm marg}(s, u, \xi) = \begin{cases} 1, & u = u_0 \text{ 或 } (s, u_0, \xi) \text{ 已购}, \\ 2, & u \neq u_0 \text{ 且 } (s, u_0, \xi) \text{ 未购}. \end{cases}
+     \tag{M13}
+     $$
+   - **步骤 2（动态模糊对集合维护）**：维护两类尚未决断集合——安全模糊对 $\mathcal{M}_{\rm safe} = \{(u,s) : u \notin \mathcal{U}_{\rm rej},\ L_g(u,s) \le 0 < U_g(u,s)\}$（包含 $u_0$ 以服务工况 0 认证）与有效性/排序模糊对 $\mathcal{M}_{\rm eff} = \{(u,s) : u \notin \mathcal{U}_{\rm rej} \cup \{u_0\},\ U_g(u,s) \le 0,\ \text{启用门槛或前两名最坏后悔区间重叠}\}$。
+   - **步骤 3（单步前瞻截断方差缩减闭式选点）**：将式 (M8) 中的贝叶斯趋势先验边缘化进增广先验核 $\tilde{k}((u,\psi),(u',\psi')) = k((u,\psi),(u',\psi')) + \mathbf{h}(u,s)^\top \Sigma_\theta \mathbf{h}(u',s')$，对应当前后验协方差为 $\operatorname{cov}_n(\cdot,\cdot)$。对每个可执行候选 $q$（满足 $c_{\rm marg}(q) \le B_{\rm search,rem}$，涵盖探索全新 $(s, u)$ 与向已测点追加第 $m+1$ 组独立随机次序 $\xi$ 两类动作），因样本均值是充分统计量，两类动作在单次独立观测噪声 $\tilde{v}_q = \hat{\sigma}_{\rm seed}^2(s, u)$ 下均精确服从同一秩-1 Sherman–Morrison 方差缩减公式 $\Delta\sigma^2(u', s' \mid q) = \operatorname{cov}_n^2\big((u',s'), q\big) / (\sigma_n^2(q) + \tilde{v}_q)$，选取单位边际成本信息价值最高者：
+     $$
+     q^* = \arg\max_{q:\, c_{\rm marg}(q) \le B_{\rm search,rem}} \frac{\sum_{(u',s')\in \mathcal{M}_{\rm safe}} w_{\rm s}\,\Delta\sigma_g^2(u',s' \mid q) + \sum_{(u',s')\in \mathcal{M}_{\rm eff}} w_{\rm e}\,\Delta\sigma_{\Delta J}^2(u',s' \mid q)}{c_{\rm marg}(q)},
+     \tag{M14}
+     $$
+     基准权重 $w_{\rm s} : w_{\rm e} = 4 : 1$（安全证伪优先，安全清晰后自然转向代价排序区分）。
+   - **步骤 4（反例早停与预算移交）**：购买 $q^*$ 后若任意非常规措施在真实微观仿真中检出有效硬越限（符合式 B7 持续判据），立即将其移入 $\mathcal{U}_{\rm rej}$ 停止后续全域投算；若 $\mathcal{M}_{\rm safe} \cup \mathcal{M}_{\rm eff} = \emptyset$ 或 $B_{\rm search,rem} = 0$，立即终止搜索并将剩余全部预算移交位点 E 终审。
+
+2. **`D2`（待接入实现）稀缺反例证伪优先 + 最坏后悔双阶段采集（Risk-First Falsification + Minimax-Regret Two-Phase）**
+   - **步骤 1（阶段 1：证伪优先剪枝）**：在搜索预算前 $70\%$（或直至所有未淘汰措施全池越限概率最大值 $< 0.05$），按单位成本越限检出概率最大化选点：$q^* = \arg\max_{s, u \notin \mathcal{U}_{\rm rej}} P_{\rm viol}(u; s) / c_{\rm marg}(s, u, \xi)$，检出越限即刻剪枝并释放后续算力，专为高稀缺反例（5%–15%）压低 $\mathrm{QFC}$。
+   - **步骤 2（阶段 2：工况 III 最坏后悔排序区分）**：当存留安全措施 $|\mathcal{U}_{\rm surv}| \ge 2$ 时，计算各存留措施的最坏后悔上界 $\overline{R}(u) = \max_s [U_J(u,s) - \min_{v \in \mathcal{U}_{\rm feas}(s)} L_J(v,s)]$，锁定当前最坏后悔前两名措施 $u^{(1)}, u^{(2)}$，以 $s^* = \arg\max_s \sigma_{\Delta J}(u^{(1)} - u^{(2)}; s) / c_{\rm marg}$ 精准分配剩余搜索次数。
+
+3. **`D3`（待接入实现）最坏次序感知自适应序贯 CRN 分配（Worst-Seed-Aware Sequential CRN）**
+   - **步骤 1（单次序快速起步）**：首次访问新 $(s, u)$ 仅跑 $m = 1$ 组对齐随机次序 $\xi^{(0)}$。若单次序即检出有效硬越限（$g(u; s, \xi^{(0)}) > 0$），因多随机最坏值必 $> 0$，直接确证反例淘汰，节省 $50\%$ 证伪查询。
+   - **步骤 2（红线临界带按需扩增 $m: 1 \to 2 \to 3$）**：设定边界带宽 $\tau_{\rm border} = 2.0\,\sigma_{\rm seed,0}$（由标定集同状态跨次序安全裕度标准差确定）。仅当某已测点单次序安全但落入临界带（$-\tau_{\rm border} < g \le 0$）时，将追加第 $m+1$ 组次序的动作纳入候选池，并按期望最坏值翻越红线概率 $\mathbb{P}(\max_{r \le m+1} g^{(r)} > 0) / c_{\rm marg}$ 与新点探索统一竞争；远离红线的深安全点保持 $m=1$。
+
+---
+
+##### 4.3.5 位点 E：有限样本统计终审与条件化现场核验交付
+
+- **统一输入**：搜索结束后的全池后验分布与已购原生样本、预留独立终审预算（约 $25\%$）、标定集留出误差集合及预登记候选补盲断面库 $\mathcal{C}_{\rm aux}$。
+- **统一输出**：最终执行动作 $a_\ell \in \mathcal{U}$、各设施最坏安全余量、条件化现场核验规则（断面 $c^*$、截止时刻 $t_0+\Delta t^*$、物理阈值 $\theta^*$）及双口径超载告警标识 $z_{\rm alert} \in \{0, 1\}$。
+
+1. **`E1`（默认，定向复核骨架已实现：`targeted_confirmation.py`，共形风险校准层待接入）加权共形风险校准 + 前排临界定向微观复核**
+   - **步骤 1（标定集加权共形风险分位数校准）**：在各场景 10 段标定集的独立原生留出样本上，计算搜索结束时代理预测对未测状态的标准化单侧非一致性分数 $e_i^{\rm safe} = (g_{\rm true,i} - \mu_{g,i}) / \max(\sigma_{g,i}, \epsilon_s)$ 与 $e_i^{\rm cost} = (\Delta J_{\rm true,i} - \mu_{\Delta J,i}) / \max(\sigma_{\Delta J,i}, \epsilon_c)$；赋予与当前测试工况相容特征距离相关的归一化密度比权重 $\tilde{w}_i = w_i / (\sum_{k=1}^{N_{\rm cal}} w_k + w_{\rm test})$（同分布场景内取均匀权重 $w_i \equiv 1$ 退化为标准有限样本 $\lceil (N_{\rm cal}+1)(1-\alpha_{\rm cal})\rceil / N_{\rm cal}$ 分位，分布外路网或高负荷漂移时按特征核相似度加权），通过共形风险控制（CRC）在标定集选定控制决策级未核验越限风险 $\le \alpha_{\rm risk}$ 的加权分位数 $\hat{q}_{\rm safe} = \inf\{q : \sum_{i=1}^{N_{\rm cal}} \tilde{w}_i \mathbb{I}(e_i^{\rm safe} \le q) \ge 1 - \alpha_{\rm cal}\}$（$\hat{q}_{\rm cost}, \hat{q}_{\rm low}$ 同理），生成无分布假设校准全池界：
+     $$
+     \hat{g}^{\rm conf}(u; s) = \mu_g(u; s) + \hat{q}_{\rm safe}\,\sigma_g(u; s), \qquad
+     \hat{g}_{\rm low}^{\rm conf}(u; s) = \mu_g(u; s) - \hat{q}_{\rm low}\,\sigma_g(u; s), \qquad
+     \widehat{\Delta J}^{\rm conf}(u; s) = \mu_{\Delta J}(u; s) + \hat{q}_{\rm cost}\,\sigma_{\Delta J}(u; s).
+     \tag{M15}
+     $$
+   - **步骤 2（非常规措施前排临界定向独立微观复核）**：筛选全池共形安全且有效的候选措施集合 $\mathcal{U}_{\rm cand} = \{u \neq u_0 : \forall s,\ \hat{g}^{\rm conf}(u;s) \le 0 \land (\hat{g}_{\rm low}^{\rm conf}(u_0;s) > 0 \lor \widehat{\Delta J}^{\rm conf}(u;s) < -\delta_{\rm act}(u))\}$，按共形最坏后悔上界升序遍历；对候选 $u$ 选取按 $(\hat{g}^{\rm conf}(u;s), \widehat{\Delta J}^{\rm conf}(u;s))$ 降序排列的前 $K_{\rm cert} = 2\text{—}3$ 个最高危临界情景，用 **2 组未参与搜索的独立新随机次序**执行真实 MassMotion 平行对照复核，全部通过（2 次序均 $g \le 0$、物理生效且满足安全救回或净省超 $\delta_{\rm act}(u)$）即交付该方案与实测/共形最坏安全余量。
+   - **步骤 3（维持现状安全主动认证与双口径超载告警闭环）**：若无非常规措施通过复核，按三分支收口——① 若全池 $\hat{g}^{\rm conf}(u_0; s) \le 0$，将剩余终审预算投向 $u_0$ 共形风险最高的前 $K_{\rm cert}$ 个情景执行独立微观复核，全通则交付**维持现状全域安全认证（工况 0）**；② 否则若共形局部有效覆盖率 $\hat{\rho}_{\max}^{\rm conf} \ge \tau_{\rm cond} = 0.20$，转入工况 II 输出带核验阈值预备方案（由 `E2` 给出具体断面与时机）；③ 否则若 $\hat{\rho}_{\max}^{\rm conf} < \tau_{\rm cond}$，对全池“最乐观”的前 $K_{\rm cert}$ 个 $(s, u)$ 单元（$\hat{g}_{\rm low}^{\rm conf}$ 最小者）执行独立反证复核，确认仍越限即签发超载告警 $z_{\rm alert} = 1$（覆盖工况 IV-a 必报与 IV-b 合理避险），域内保持 $u_0$ 并提示启动域外跨区截流。
+
+2. **`E2`（待接入实现）核验断面选点与等待时机联合优化（VOI-Optimal Field Verification Rule Synthesis）**
+   - **步骤 1（核验断面×等待时机联合回放表）**：针对工况 II 任务，遍历预登记补盲断面集 $\mathcal{C}_{\rm aux}$ 与等待延迟 $\Delta t_{\rm wait} \in \{0, 10, 20, 40\}\text{ s}$，从相容池 96 态常规回放提取截至 $t_0 + \Delta t_{\rm wait} - \tau_{\rm delay}$ 的短时序观测量 $z_c(s; \Delta t)$（如最近 5 帧人数均值与过线累计量），同时评估推迟至 $t_0 + \Delta t_{\rm wait}$ 部署措施 $u$ 后的有效情景集 $\Omega_u(\Delta t)$（显式扣除等待期延误与控流窗口缩短造成的失效损失）。
+   - **步骤 2（抗 $\pm 15\%$ 噪声的低维单调核验规则反推）**：在特征轴上搜索 1–2 维单调物理阈值规则 $R_\theta(z_c) = \mathbb{I}(\varsigma_1 z_{c,1} \le \varsigma_1 \theta_1 \land \varsigma_2 z_{c,2} \le \varsigma_2 \theta_2)$（方向号 $\varsigma_k \in \{-1, +1\}$ 由特征与有效性的单调相关性定号），以最坏 $\pm 15\%$ 相对计数误差包络 $\tilde{z}_c \in [0.85 z_c, 1.15 z_c]$ 强制约束抗噪触发纯度 $\mathbb{P}(s \in \Omega_u(\Delta t) \mid \exists \tilde{z}_c,\ R_\theta(\tilde{z}_c) = 1) \ge 1 - \alpha_{\rm ver}$（默认 $\alpha_{\rm ver} = 0.05$）且触发覆盖率 $\ge \tau_{\rm cond}$，求解期望条件净价值最优组合：
+     $$
+     (c^*, \Delta t^*, u^*, \theta^*) = \arg\max_{c, \Delta t, u, \theta} \frac{1}{|\mathcal{S}|} \sum_{s \in \mathcal{S}} R_\theta\big(z_c(s; \Delta t)\big) \cdot \Big(J(u_0; s) - J(u_{\Delta t}; s) + w_{\rm res}\,\mathbb{I}_{\rm rescue}(u_{\Delta t}; s)\Big),
+     \tag{M16}
+     $$
+     其中 $w_{\rm res} > 0$ 为安全救回优先加权系数；交付具备明确补盲点位 $c^*$、最晚核验时刻 $t_0 + \Delta t^*$、物理读数阈值 $\theta^*$ 与触发后措施 $u^*$ 的现场预备指令；若全部 $(c, \Delta t)$ 在抗噪纯度约束下均无解，则诚实回退至维持现状或合理避险告警。
+
+3. **`E3`（待接入实现）选择性风险—覆盖校准与两级渐进告警（Hierarchical Safe-Abstention & Dual-Alert Decision Rule）**
+   - **步骤 1（后验概率覆盖聚合）**：利用位点 C 校准后验计算全池后验可采用率 $\hat{p}_{\rm elig}(u) = \frac{1}{N_{\rm pool}}\sum_s \mathbb{P}(u \in \mathcal{U}_{\rm elig}(s))$、后验现状安全率 $\hat{p}_0^{\rm safe} = \frac{1}{N_{\rm pool}}\sum_s \mathbb{P}(u_0 \in \mathcal{U}_{\rm feas}(s))$ 与全措施越限后验率 $\hat{p}_{\rm none} = \frac{1}{N_{\rm pool}}\sum_s \mathbb{P}(\mathcal{U}_{\rm feas}(s) = \emptyset)$。
+   - **步骤 2（连续保守工作点与两级渐进告警）**：以连续保守系数 $\kappa \in [0.5, 3.5]$ 映射容错门槛 $\epsilon(\kappa)$（连续扫描即得第 6.2 节与中文论文第 5 章选择性 Risk–Coverage 帕累托前沿）：当 $\max_u \hat{p}_{\rm elig}(u) \ge 1 - \epsilon(\kappa)$ 且通过前排独立复核时推荐最优措施；否则若 $\hat{p}_0^{\rm safe} \ge 1 - \epsilon_0(\kappa)$ 认证维持现状安全；否则若 $\max_u \hat{p}_{\rm elig}(u) < \tau_{\rm cond}$，按两级渐进告警输出——$\hat{p}_{\rm none} \ge 1 - \epsilon_{\rm hi}$ 输出**一级确定超载告警（对应工况 IV-a 必报）**，$\hat{p}_{\rm none} < 1 - \epsilon_{\rm hi}$ 输出**二级避险超载告警（对应工况 IV-b 合理避险）**，两者均置 $z_{\rm alert} = 1$ 并附置信分级供指挥端分级响应。
 
 ---
 

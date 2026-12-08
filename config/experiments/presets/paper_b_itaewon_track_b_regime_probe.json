@@ -1,0 +1,263 @@
+{
+  "id": "paper_b_itaewon_track_b_regime_probe",
+  "benchmark": "paper_b_track_b_regime_probe",
+  "scene_config": "config/experiments/scenes/itaewon_mode_b_v2.json",
+  "capacity_config": "config/experiments/scenes/itaewon_gate3_capacity_v2.json",
+  "protocol": "config/experiments/protocols/paper_b_itaewon_dual_track_v2.json",
+  "acceptance_preset": "config/experiments/presets/paper_b_itaewon_acceptance.json",
+  "native_archive": "artifacts/paper_b_itaewon_native_fifo_stabilized/paper_b_itaewon_native_controls",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "initial_resident_method": "native_profile_resident_slots",
+  "formal_benchmark_allowed": false,
+  "candidates": [
+    {
+      "id": "tb-regime-i-counterflow",
+      "target_regime": "I",
+      "seed": 9101001,
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {
+          "route_rates_people_min": {
+            "Q1": 52,
+            "Q2": 48,
+            "Q3a": 36,
+            "Q3b": 14,
+            "Q4a": 32,
+            "Q4b": 8,
+            "Q5": 8,
+            "Q6": 8
+          },
+          "station_pulse_phase_s": 25,
+          "station_interval_s": 120,
+          "station_pulse_width_s": 18,
+          "south_short_peak_multiplier": 1.0,
+          "south_short_peak_interval_s": null
+        },
+        "future_forecast": {
+          "station_pulse_people": {
+            "point": 105,
+            "range": [92, 118]
+          },
+          "station_interarrival_s": 115,
+          "station_share_to_north_west": {
+            "point": 0.74,
+            "range": [0.66, 0.82]
+          },
+          "south_lateral_people_min": {
+            "Q1": {"point": 52, "range": [42, 64]},
+            "Q2": {"point": 48, "range": [38, 60]}
+          },
+          "horizon_s": 360
+        }
+      },
+      "corner_states": [
+        {
+          "id": "c0_low_stock_low_pulse",
+          "state": {
+            "north_blind_stock_people": 105.0,
+            "north_residual_dwell_s": 30.0,
+            "south_horizontal_rate_multiplier": 0.90,
+            "station_pulse_people": 92.0,
+            "station_share_to_north_west": 0.68
+          }
+        },
+        {
+          "id": "c1_low_stock_high_pulse",
+          "state": {
+            "north_blind_stock_people": 105.0,
+            "north_residual_dwell_s": 35.0,
+            "south_horizontal_rate_multiplier": 1.10,
+            "station_pulse_people": 118.0,
+            "station_share_to_north_west": 0.80
+          }
+        },
+        {
+          "id": "c2_high_stock_low_pulse",
+          "state": {
+            "north_blind_stock_people": 145.0,
+            "north_residual_dwell_s": 35.0,
+            "south_horizontal_rate_multiplier": 0.90,
+            "station_pulse_people": 92.0,
+            "station_share_to_north_west": 0.76
+          }
+        },
+        {
+          "id": "c3_high_stock_high_pulse",
+          "state": {
+            "north_blind_stock_people": 145.0,
+            "north_residual_dwell_s": 45.0,
+            "south_horizontal_rate_multiplier": 1.10,
+            "station_pulse_people": 118.0,
+            "station_share_to_north_west": 0.72
+          }
+        }
+      ]
+    },
+    {
+      "id": "tb-regime-iii-reversal",
+      "target_regime": "III",
+      "seed": 9102001,
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {
+          "route_rates_people_min": {
+            "Q1": 50,
+            "Q2": 46,
+            "Q3a": 30,
+            "Q3b": 14,
+            "Q4a": 30,
+            "Q4b": 10,
+            "Q5": 8,
+            "Q6": 8
+          },
+          "station_pulse_phase_s": 25,
+          "station_interval_s": 120,
+          "station_pulse_width_s": 18,
+          "south_short_peak_multiplier": 1.0,
+          "south_short_peak_interval_s": null
+        },
+        "future_forecast": {
+          "station_pulse_people": {
+            "point": 96,
+            "range": [72, 120]
+          },
+          "station_interarrival_s": 120,
+          "station_share_to_north_west": {
+            "point": 0.60,
+            "range": [0.42, 0.78]
+          },
+          "south_lateral_people_min": {
+            "Q1": {"point": 50, "range": [40, 62]},
+            "Q2": {"point": 46, "range": [36, 58]}
+          },
+          "horizon_s": 360
+        }
+      },
+      "corner_states": [
+        {
+          "id": "c0_up_heavy",
+          "state": {
+            "north_blind_stock_people": 95.0,
+            "north_residual_dwell_s": 35.0,
+            "south_horizontal_rate_multiplier": 1.00,
+            "station_pulse_people": 118.0,
+            "station_share_to_north_west": 0.76
+          }
+        },
+        {
+          "id": "c1_down_heavy",
+          "state": {
+            "north_blind_stock_people": 155.0,
+            "north_residual_dwell_s": 35.0,
+            "south_horizontal_rate_multiplier": 1.00,
+            "station_pulse_people": 76.0,
+            "station_share_to_north_west": 0.46
+          }
+        },
+        {
+          "id": "c2_mid_high_nw",
+          "state": {
+            "north_blind_stock_people": 120.0,
+            "north_residual_dwell_s": 30.0,
+            "south_horizontal_rate_multiplier": 0.90,
+            "station_pulse_people": 105.0,
+            "station_share_to_north_west": 0.72
+          }
+        },
+        {
+          "id": "c3_mid_low_nw",
+          "state": {
+            "north_blind_stock_people": 140.0,
+            "north_residual_dwell_s": 40.0,
+            "south_horizontal_rate_multiplier": 1.10,
+            "station_pulse_people": 86.0,
+            "station_share_to_north_west": 0.48
+          }
+        }
+      ]
+    },
+    {
+      "id": "tb-regime-iva-overload",
+      "target_regime": "IV-a",
+      "seed": 9103001,
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {
+          "route_rates_people_min": {
+            "Q1": 96,
+            "Q2": 90,
+            "Q3a": 42,
+            "Q3b": 22,
+            "Q4a": 28,
+            "Q4b": 14,
+            "Q5": 30,
+            "Q6": 28
+          },
+          "station_pulse_phase_s": 25,
+          "station_interval_s": 110,
+          "station_pulse_width_s": 18,
+          "south_short_peak_multiplier": 1.0,
+          "south_short_peak_interval_s": null
+        },
+        "future_forecast": {
+          "station_pulse_people": {
+            "point": 145,
+            "range": [128, 160]
+          },
+          "station_interarrival_s": 105,
+          "station_share_to_north_west": {
+            "point": 0.66,
+            "range": [0.54, 0.78]
+          },
+          "south_lateral_people_min": {
+            "Q1": {"point": 96, "range": [86, 110]},
+            "Q2": {"point": 90, "range": [80, 104]}
+          },
+          "horizon_s": 360
+        }
+      },
+      "corner_states": [
+        {
+          "id": "c0_low_low",
+          "state": {
+            "north_blind_stock_people": 135.0,
+            "north_residual_dwell_s": 35.0,
+            "south_horizontal_rate_multiplier": 0.95,
+            "station_pulse_people": 130.0,
+            "station_share_to_north_west": 0.56
+          }
+        },
+        {
+          "id": "c1_low_high",
+          "state": {
+            "north_blind_stock_people": 135.0,
+            "north_residual_dwell_s": 55.0,
+            "south_horizontal_rate_multiplier": 1.15,
+            "station_pulse_people": 158.0,
+            "station_share_to_north_west": 0.76
+          }
+        },
+        {
+          "id": "c2_high_low",
+          "state": {
+            "north_blind_stock_people": 175.0,
+            "north_residual_dwell_s": 45.0,
+            "south_horizontal_rate_multiplier": 0.95,
+            "station_pulse_people": 130.0,
+            "station_share_to_north_west": 0.72
+          }
+        },
+        {
+          "id": "c3_high_high",
+          "state": {
+            "north_blind_stock_people": 175.0,
+            "north_residual_dwell_s": 75.0,
+            "south_horizontal_rate_multiplier": 1.15,
+            "station_pulse_people": 158.0,
+            "station_share_to_north_west": 0.66
+          }
+        }
+      ]
+    }
+  ]
+}

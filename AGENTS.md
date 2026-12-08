@@ -44,6 +44,7 @@
 - **已有能力用配置组合。** 如果只变更已接入的场景、措施、阈值或种子，在 `config/experiments/` 复用或新增协议、预设、公开观测及独立留出输入。使用 `crowd-control` 的 `plan`、`run` 和 `evaluate` 子命令，通过 `--preset` 选择实验。[论文 B 商街预设示例](config/experiments/presets/paper_b_quays.json)
 - **新能力按职责进入包内。** 在 `src/crowd_control_agent/` 下实现新模块，并在注册表登记可选方法和场景适配器。论文 A 的初始化器放在 `methods/initialization/`，论文 B 的措施判别放在 `methods/assessment/`，论文 C 的编排策略放在 `methods/policies/`。场景与仿真适配放在 `simulation/`，运行调度放在 `orchestration/`，指标与守恒核验放在 `analysis/`，留出评分放在 `evaluation/`。[模块注册表](src/crowd_control_agent/config/registry.py) · [架构与已实现范围](doc/framework/ABC统一代码框架与模块架构.md)
 - **历史入口保留兼容性。** 迁移旧实验时保留原命令，由薄入口调用包内实现，并用已封存的逐分支结果核对。MassMotion 需要独立解释器时优先复用已有 SDK 入口，新增的引擎适配放在 `simulation/`。后续实验从统一预设开始，禁止复制旧脚本作为起点。
+- **论文 B 多场景工况构建与探针规范：** 新增或调优论文 B 场景（含梨泰院、南京夫子庙、香港兰桂坊的轨道 B 探针与新需求建库）必须遵循[论文B多场景工况构建与轨道B探针实操指南](doc/specs/2026-12-08_论文B多场景工况构建与轨道B探针实操指南.md)——先核对最短路与绕行净差并配置控流窗内持续双向 OD 流，按外围步行滞后提前设置高频到达截点 `stop_s` 以防撤控反弹，规避单口 180° 折返堵口，确保 `people.mmdb` 路径严格 `< 185` 字符（避开 Windows `MAX_PATH` 写锁失败），并严格隔离轨道 A 与轨道 B 分母。
 
 # 本地神经网络模型测试环境
 本地测试神经网络模型时，统一使用 `alphapose` 环境，包括 DM-Count、MPCount 等模型的推理和评估。执行前确认实际使用的 Python 解释器属于该环境。
@@ -55,7 +56,7 @@
 
 - `doc/framework/`：仅维护 4 份持续演进的核心研究方案（[论文A初始化与聚合预测数学方案](doc/framework/论文A初始化与聚合预测数学方案.md)、[论文B核心问题与数学方案](doc/framework/论文B核心问题与数学方案.md)、[论文C专家判断与主动诊断Agent框架方案](doc/framework/论文C专家判断与主动诊断Agent框架方案.md)、[ABC统一代码框架与模块架构](doc/framework/ABC统一代码框架与模块架构.md)），不放其他文档或子目录。
 - `doc/feasibility/`：可行性分析、数学可解性分析、研究缺口及核心问题/基线再评估文档。
-- `doc/specs/`：仿真域、业务区域、任务边界、未来入流边界条件及评价体系等基础规范定义。
+- `doc/specs/`：仿真域、业务区域、任务边界、未来入流边界条件、评价体系及多场景工况构建实操指南（含[论文B多场景工况构建与轨道B探针实操指南](doc/specs/2026-12-08_论文B多场景工况构建与轨道B探针实操指南.md)）。
 - `doc/plans/`：实施方案、待执行计划、技术选型、早期构想与阶段路线。
 - `doc/record/`：已执行的实验、运行、测试、验证、问题排查及结果记录，说明证据和限制。
 - `doc/assets/`：研究方案框架图与公共示意图件。

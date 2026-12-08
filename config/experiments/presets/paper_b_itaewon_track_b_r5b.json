@@ -1,0 +1,340 @@
+{
+  "id": "paper_b_itaewon_track_b_r5b",
+  "benchmark": "paper_b_track_b_regime_probe",
+  "scene_config": "config/experiments/scenes/itaewon_mode_b_v2.json",
+  "capacity_config": "config/experiments/scenes/itaewon_gate3_capacity_v2.json",
+  "protocol": "config/experiments/protocols/paper_b_itaewon_dual_track_v2.json",
+  "acceptance_preset": "config/experiments/presets/paper_b_itaewon_acceptance.json",
+  "native_archive": "artifacts/paper_b_itaewon_native_fifo_stabilized/paper_b_itaewon_native_controls",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "initial_resident_method": "native_profile_resident_slots",
+  "formal_benchmark_allowed": false,
+  "candidates": [
+    {
+      "id": "r5b-i-od",
+      "target_regime": "I",
+      "seed": 9511001,
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {
+          "route_rates_people_min": {
+            "Q1": 24,
+            "Q2": 24,
+            "Q3a": 8,
+            "Q3b": 6,
+            "Q4a": 8,
+            "Q4b": 6,
+            "Q5": 4,
+            "Q6": 4
+          },
+          "station_pulse_phase_s": 30,
+          "station_interval_s": 180,
+          "station_pulse_width_s": 28,
+          "south_short_peak_multiplier": 1.0,
+          "south_short_peak_interval_s": null
+        },
+        "future_forecast": {
+          "station_pulse_people": {
+            "point": 20,
+            "range": [20, 24]
+          },
+          "station_interarrival_s": 180,
+          "station_share_to_north_west": {
+            "point": 0.55,
+            "range": [0.50, 0.60]
+          },
+          "south_lateral_people_min": {
+            "Q1": {"point": 24, "range": [20, 28]},
+            "Q2": {"point": 24, "range": [20, 28]}
+          },
+          "horizon_s": 360
+        }
+      },
+      "corner_states": [
+        {
+          "id": "c0_54_46",
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 60.0,
+            "south_horizontal_rate_multiplier": 0.96,
+            "station_pulse_people": 20.0,
+            "station_share_to_north_west": 0.54
+          },
+          "extra_od_flows": [
+            {
+              "route": "Q3a",
+              "origin": "S_STATION",
+              "destination": "N_WEST",
+              "activity": "north_west_food_street",
+              "rate_people_min": 54.0,
+              "start_s": 180,
+              "stop_s": 460
+            },
+            {
+              "route": "Q4a",
+              "origin": "N_WEST",
+              "destination": "S_STATION",
+              "activity": "north_west_food_street",
+              "rate_people_min": 46.0,
+              "start_s": 180,
+              "stop_s": 460
+            }
+          ]
+        },
+        {
+          "id": "c1_56_48",
+          "state": {
+            "north_blind_stock_people": 13.0,
+            "north_residual_dwell_s": 64.0,
+            "south_horizontal_rate_multiplier": 1.00,
+            "station_pulse_people": 20.0,
+            "station_share_to_north_west": 0.55
+          },
+          "extra_od_flows": [
+            {
+              "route": "Q3a",
+              "origin": "S_STATION",
+              "destination": "N_WEST",
+              "activity": "north_west_food_street",
+              "rate_people_min": 56.0,
+              "start_s": 180,
+              "stop_s": 460
+            },
+            {
+              "route": "Q4a",
+              "origin": "N_WEST",
+              "destination": "S_STATION",
+              "activity": "north_west_food_street",
+              "rate_people_min": 48.0,
+              "start_s": 180,
+              "stop_s": 460
+            }
+          ]
+        },
+        {
+          "id": "c2_58_50",
+          "state": {
+            "north_blind_stock_people": 14.0,
+            "north_residual_dwell_s": 68.0,
+            "south_horizontal_rate_multiplier": 1.02,
+            "station_pulse_people": 21.0,
+            "station_share_to_north_west": 0.56
+          },
+          "extra_od_flows": [
+            {
+              "route": "Q3a",
+              "origin": "S_STATION",
+              "destination": "N_WEST",
+              "activity": "north_west_food_street",
+              "rate_people_min": 58.0,
+              "start_s": 180,
+              "stop_s": 460
+            },
+            {
+              "route": "Q4a",
+              "origin": "N_WEST",
+              "destination": "S_STATION",
+              "activity": "north_west_food_street",
+              "rate_people_min": 50.0,
+              "start_s": 180,
+              "stop_s": 460
+            }
+          ]
+        },
+        {
+          "id": "c3_60_52",
+          "state": {
+            "north_blind_stock_people": 16.0,
+            "north_residual_dwell_s": 72.0,
+            "south_horizontal_rate_multiplier": 1.04,
+            "station_pulse_people": 22.0,
+            "station_share_to_north_west": 0.58
+          },
+          "extra_od_flows": [
+            {
+              "route": "Q3a",
+              "origin": "S_STATION",
+              "destination": "N_WEST",
+              "activity": "north_west_food_street",
+              "rate_people_min": 60.0,
+              "start_s": 180,
+              "stop_s": 460
+            },
+            {
+              "route": "Q4a",
+              "origin": "N_WEST",
+              "destination": "S_STATION",
+              "activity": "north_west_food_street",
+              "rate_people_min": 52.0,
+              "start_s": 180,
+              "stop_s": 460
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5b-iii-od",
+      "target_regime": "III",
+      "seed": 9512001,
+      "demand": {
+        "network_variant": "base_v3",
+        "preissue": {
+          "route_rates_people_min": {
+            "Q1": 24,
+            "Q2": 24,
+            "Q3a": 8,
+            "Q3b": 6,
+            "Q4a": 8,
+            "Q4b": 6,
+            "Q5": 4,
+            "Q6": 4
+          },
+          "station_pulse_phase_s": 30,
+          "station_interval_s": 180,
+          "station_pulse_width_s": 28,
+          "south_short_peak_multiplier": 1.0,
+          "south_short_peak_interval_s": null
+        },
+        "future_forecast": {
+          "station_pulse_people": {
+            "point": 20,
+            "range": [20, 24]
+          },
+          "station_interarrival_s": 180,
+          "station_share_to_north_west": {
+            "point": 0.55,
+            "range": [0.50, 0.60]
+          },
+          "south_lateral_people_min": {
+            "Q1": {"point": 24, "range": [20, 28]},
+            "Q2": {"point": 24, "range": [20, 28]}
+          },
+          "horizon_s": 360
+        }
+      },
+      "corner_states": [
+        {
+          "id": "c0_up_58_46",
+          "state": {
+            "north_blind_stock_people": 12.0,
+            "north_residual_dwell_s": 60.0,
+            "south_horizontal_rate_multiplier": 0.96,
+            "station_pulse_people": 22.0,
+            "station_share_to_north_west": 0.58
+          },
+          "extra_od_flows": [
+            {
+              "route": "Q3a",
+              "origin": "S_STATION",
+              "destination": "N_WEST",
+              "activity": "north_west_food_street",
+              "rate_people_min": 58.0,
+              "start_s": 180,
+              "stop_s": 460
+            },
+            {
+              "route": "Q4a",
+              "origin": "N_WEST",
+              "destination": "S_STATION",
+              "activity": "north_west_food_street",
+              "rate_people_min": 46.0,
+              "start_s": 180,
+              "stop_s": 460
+            }
+          ]
+        },
+        {
+          "id": "c1_up_54_48",
+          "state": {
+            "north_blind_stock_people": 13.0,
+            "north_residual_dwell_s": 64.0,
+            "south_horizontal_rate_multiplier": 1.00,
+            "station_pulse_people": 21.0,
+            "station_share_to_north_west": 0.56
+          },
+          "extra_od_flows": [
+            {
+              "route": "Q3a",
+              "origin": "S_STATION",
+              "destination": "N_WEST",
+              "activity": "north_west_food_street",
+              "rate_people_min": 54.0,
+              "start_s": 180,
+              "stop_s": 460
+            },
+            {
+              "route": "Q4a",
+              "origin": "N_WEST",
+              "destination": "S_STATION",
+              "activity": "north_west_food_street",
+              "rate_people_min": 48.0,
+              "start_s": 180,
+              "stop_s": 460
+            }
+          ]
+        },
+        {
+          "id": "c2_dn_42_56",
+          "state": {
+            "north_blind_stock_people": 14.0,
+            "north_residual_dwell_s": 68.0,
+            "south_horizontal_rate_multiplier": 1.02,
+            "station_pulse_people": 20.0,
+            "station_share_to_north_west": 0.55
+          },
+          "extra_od_flows": [
+            {
+              "route": "Q3a",
+              "origin": "S_STATION",
+              "destination": "N_WEST",
+              "activity": "north_west_food_street",
+              "rate_people_min": 42.0,
+              "start_s": 180,
+              "stop_s": 460
+            },
+            {
+              "route": "Q4a",
+              "origin": "N_WEST",
+              "destination": "S_STATION",
+              "activity": "north_west_food_street",
+              "rate_people_min": 56.0,
+              "start_s": 180,
+              "stop_s": 460
+            }
+          ]
+        },
+        {
+          "id": "c3_dn_38_58",
+          "state": {
+            "north_blind_stock_people": 16.0,
+            "north_residual_dwell_s": 72.0,
+            "south_horizontal_rate_multiplier": 1.04,
+            "station_pulse_people": 20.0,
+            "station_share_to_north_west": 0.54
+          },
+          "extra_od_flows": [
+            {
+              "route": "Q3a",
+              "origin": "S_STATION",
+              "destination": "N_WEST",
+              "activity": "north_west_food_street",
+              "rate_people_min": 38.0,
+              "start_s": 180,
+              "stop_s": 460
+            },
+            {
+              "route": "Q4a",
+              "origin": "N_WEST",
+              "destination": "S_STATION",
+              "activity": "north_west_food_street",
+              "rate_people_min": 58.0,
+              "start_s": 180,
+              "stop_s": 460
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
