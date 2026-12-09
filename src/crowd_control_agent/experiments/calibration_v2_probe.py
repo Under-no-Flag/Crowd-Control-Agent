@@ -277,9 +277,8 @@ def command(args, preset):
     jobs = [(_branch_path(case, action["id"]), _job(root, case, histories[case["history_id"]],
              scene, protocol, layout, action, placement)) for case in resolved for action in scene["actions"]]
     package = Path(__file__).resolve().parents[1]
-    sources = {p.relative_to(package).as_posix(): sha(p) for folder in
-               ("simulation", "analysis", "evaluation", "observations", "experiments")
-               for p in sorted((package/folder).glob("*.py"))}
+    from ..provenance.legacy_urban import legacy_sources
+    sources = legacy_sources(package, ("simulation", "analysis", "evaluation", "observations", "experiments"))
     contract = {"preset": preset, "candidate_identity": identity, "split": "calibration",
                 "scene": scene, "capacity": capacity, "protocol": protocol, "layout": layout,
                 "prefix_release_sha256": sha(prefix_release), "prefix_records_sha256": digest(records),

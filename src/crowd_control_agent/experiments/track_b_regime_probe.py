@@ -27,7 +27,8 @@ from . import calibration_v2_probe, native_dual_track_bank as nbank, urban_accep
 BENCHMARK = "paper_b_track_b_regime_probe"
 STAGES = ("plan", "run", "evaluate")
 TRACK = "macro_prescreened_stress"
-TARGET_REGIMES = ("I", "III", "IV-a")
+TARGET_REGIMES = ("0", "I", "II", "III", "IV-a", "IV-b")
+LEGACY_TARGET_REGIMES = ("I", "III", "IV-a")
 DEFAULT_DISPATCH_RESOURCES = {
     "threads": THREADS,
     "min_cpu_cores": 2,
@@ -46,7 +47,7 @@ def _number(value):
     return type(value) in (int, float) and isfinite(value)
 
 
-def validate_preset(preset):
+def validate_preset(preset, *, adapter=None):
     required = {
         "id",
         "benchmark",
@@ -63,13 +64,16 @@ def validate_preset(preset):
         "initial_resident_method": resident_placement.METHOD,
         "formal_benchmark_allowed": False,
     }
+    if adapter == "lkf_v3":
+        required = (required - {"acceptance_preset", "native_archive"}) | {"layout_config"}
+        defaults["initial_resident_method"] = "lkf_frontages"
     if not isinstance(preset, dict) or not required <= preset.keys() <= required | defaults.keys():
         raise ValueError("Missing or unknown Track B preset fields")
     p = {**defaults, **preset}
     identifier(p["id"])
     if p["benchmark"] != BENCHMARK or p["formal_benchmark_allowed"] is not False:
         raise ValueError("Invalid Track B benchmark or formal benchmark flag")
-    for key in ("scene_config", "capacity_config", "protocol", "acceptance_preset", "native_archive"):
+    for key in required - {"id", "benchmark", "candidates"}:
         if not isinstance(p[key], str) or not p[key].strip():
             raise ValueError(f"Invalid {key}")
     engine = p["engine_sha256"]
@@ -89,7 +93,8 @@ def validate_preset(preset):
         )
     ):
         raise ValueError("Invalid dispatch_resources")
-    if p["initial_resident_method"] not in (resident_placement.METHOD, "native_default"):
+    methods = ("lkf_frontages",) if adapter == "lkf_v3" else (resident_placement.METHOD, "native_default")
+    if p["initial_resident_method"] not in methods:
         raise ValueError("Unknown resident placement policy")
     candidates = p["candidates"]
     if not isinstance(candidates, list) or not candidates:
@@ -102,7 +107,8 @@ def validate_preset(preset):
         if name in candidate_ids:
             raise ValueError("Duplicate candidate id")
         candidate_ids.add(name)
-        if "target_regime" in candidate and candidate["target_regime"] not in TARGET_REGIMES:
+        regimes = TARGET_REGIMES if adapter == "lkf_v3" else LEGACY_TARGET_REGIMES
+        if "target_regime" in candidate and candidate["target_regime"] not in regimes:
             raise ValueError(f"Unsupported target_regime: {candidate['target_regime']}")
         if type(candidate["seed"]) is not int or not 1 <= candidate["seed"] <= 2**31 - 1:
             raise ValueError("Invalid candidate seed")
@@ -120,6 +126,8 @@ def validate_preset(preset):
                 raise ValueError("Invalid or duplicate corner state")
             corner_ids.add(corner_id)
             if "extra_od_flows" in corner:
+                if adapter == "lkf_v3":
+                    raise ValueError("Register LKF demand in the declared phase curves")
                 flows = corner["extra_od_flows"]
                 if not isinstance(flows, list) or not all(
                     isinstance(item, dict)
@@ -237,7 +245,11 @@ def build_plan_summary(preset):
     }
 
 
-def _design(root, preset):
+def _design(root, preset, *, out=None):
+    requested = read(root / preset["scene_config"])
+    if requested.get("adapter") == "lkf_v3":
+        from .lkf_track_b import design
+        return design(root, out or root / "native_banks" / preset["id"], preset)
     parent = read(root / preset["acceptance_preset"])
     previous_scene, previous_protocol, _, _, identity = urban_acceptance.candidate(
         root, parent, root / parent["candidate_archive"]
@@ -321,8 +333,9 @@ def _design(root, preset):
     package = Path(__file__).resolve().parents[1]
     sources = {k: sha(root / preset[k]) for k in ("scene_config", "capacity_config", "protocol", "acceptance_preset")}
     sources.update({"native_release": sha(archive / "release.json"), "native_model": sha(model), "preset": digest(preset)})
-    for folder in ("simulation", "analysis", "evaluation", "observations", "experiments", "orchestration"):
-        sources.update({p.relative_to(package).as_posix(): sha(p) for p in sorted((package / folder).glob("*.py"))})
+    from ..provenance.legacy_urban import legacy_sources
+    sources.update(legacy_sources(package,
+                   ("simulation", "analysis", "evaluation", "observations", "experiments", "orchestration")))
     return {
         "schema": 2,
         "benchmark": BENCHMARK,
@@ -970,11 +983,21 @@ def _evaluate(out, design, probe_digest):
 
 def command(args, preset):
     validate_cli_args(args)
-    preset = validate_preset(preset)
+    root = args.workspace.resolve()
+    scene_path = preset.get("scene_config") if isinstance(preset, dict) else None
+    adapter = (read(root / scene_path).get("adapter") if isinstance(scene_path, str)
+               and (root / scene_path).is_file() else None)
+    if adapter not in (None, "lkf_v3"):
+        raise ValueError(f"Unknown Track B scene adapter: {adapter}")
+    preset = validate_preset(preset, adapter=adapter)
     summary = build_plan_summary(preset)
+    if adapter == "lkf_v3":
+        from .lkf_track_b import command as lkf_command
+        out = ((args.out or root/"native_banks").resolve() / preset["id"]).resolve()
+        validate_cli_args(args, out_root=out)
+        return lkf_command(args, root, out, preset, summary)
     if args.stage == "plan":
         return summary
-    root = args.workspace.resolve()
     out = (args.out.resolve() / preset["id"]).resolve()
     validate_cli_args(args, out_root=out)
     design = _design(root, preset)

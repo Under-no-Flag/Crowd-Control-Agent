@@ -257,8 +257,9 @@ def _design(root, preset):
     sources = {k: sha(root/preset[k]) for k in ("scene_config", "capacity_config", "protocol", "acceptance_preset")}
     sources.update({"native_release": sha(archive/"release.json"), "native_model": sha(model),
                     "prefix_release": sha(prefix_release), "prefix_records": digest(records), "preset": digest(preset)})
-    for folder in ("simulation", "analysis", "evaluation", "observations", "experiments", "orchestration"):
-        sources.update({p.relative_to(package).as_posix(): sha(p) for p in sorted((package/folder).glob("*.py"))})
+    from ..provenance.legacy_urban import legacy_sources
+    sources.update(legacy_sources(package,
+                   ("simulation", "analysis", "evaluation", "observations", "experiments", "orchestration")))
     return {"schema": 2, "preset": preset, "candidate_identity": identity, "operator": fit,
             "identifiability": fit["identifiability"], **enrolled, "scene": scene, "capacity": capacity,
             "protocol": protocol, "layout": layout, "resident_placement": placement, "scoring": settings,
