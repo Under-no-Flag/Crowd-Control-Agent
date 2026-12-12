@@ -40,6 +40,10 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "wine_native_throughput":
+            from .orchestration.wine_throughput import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
         if preset.get("benchmark") == "paper_b_native_dual_track_bank_v2":
             from .experiments.native_dual_track_bank import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
