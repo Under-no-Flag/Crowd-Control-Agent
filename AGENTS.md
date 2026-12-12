@@ -128,6 +128,16 @@ C:\Program Files\Oasys\MassMotion 11.0
 
 生效配置与原生回执均记录线程数。已完整封存的历史按原配置保留。未完整封存的旧线程历史若需继续生成分支，在独立输出目录中按原种子重新登记并统一重跑该历史的可比分支，保留原回执。同一段历史内的措施对照和参与比较的重复次序须采用一致的设置。
 
+### Linux 服务器（64 vCPU）MassMotion 测试配置
+
+在 64 vCPU 的 Linux 服务器上测试 MassMotion 时，统一使用以下配置。待测分支超过 24 个时，其余分支排队，已有任务完成后依次补位。
+
+| 并行任务数 | 每任务仿真线程数 | CPU 绑定 |
+| :-: | :-: | :-: |
+| 24 | 1（单线程） | 启用，各任务的仿真主线程分别绑定到不同的逻辑 CPU |
+
+对应[梨泰院测速配置](config/experiments/protocols/itaewon_wine_queue.json)中的 `workers=24`、`threads=1`、`pin_main=true`。本机及 Windows 云服务器仍按各自规则执行。
+
 ### Windows 云服务器使用指南
 
 #### 连接与文件传输
