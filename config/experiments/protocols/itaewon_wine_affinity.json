@@ -1,0 +1,6 @@
+{
+  "trials": [
+    {"groups": 4, "workers": 24, "threads": 1, "pin_main": true},
+    {"groups": 8, "workers": 48, "threads": 1, "pin_main": true}
+  ]
+}

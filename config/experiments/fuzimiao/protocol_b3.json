@@ -1,0 +1,15 @@
+{
+  "id": "fzm_b3",
+  "schema": 2,
+  "tau_cond": 0.2,
+  "track": "macro_prescreened_stress",
+  "included_in_main_denominator": false,
+  "formal_benchmark_allowed": false,
+  "criterion": "mean_trip_seconds_excluding_voluntary_dwell_plus_excess_exposure",
+  "sensitivity_scale": [
+    0.9,
+    1,
+    1.1
+  ],
+  "hurdle_unit": "s_per_arrival"
+}

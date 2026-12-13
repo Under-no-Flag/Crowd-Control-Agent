@@ -1,0 +1,133 @@
+{
+  "id": "fzm_band",
+  "benchmark": "paper_b_track_b_regime_probe",
+  "scene_config": "config/experiments/fuzimiao/scene_b2.json",
+  "capacity_config": "config/experiments/fuzimiao/cap.json",
+  "protocol": "config/experiments/fuzimiao/protocol.json",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "formal_benchmark_allowed": false,
+  "candidates": [
+    {
+      "id": "sweep",
+      "target_regime": "II",
+      "seed": 241212,
+      "demand": {
+        "curve": "paired_pulse"
+      },
+      "corner_states": [
+        {
+          "id": "w0",
+          "state": {
+            "crossing_people_min": 95,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w1",
+          "state": {
+            "crossing_people_min": 25,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w2",
+          "state": {
+            "crossing_people_min": 45,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w3",
+          "state": {
+            "crossing_people_min": 60,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w4",
+          "state": {
+            "crossing_people_min": 72,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w5",
+          "state": {
+            "crossing_people_min": 80,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w6",
+          "state": {
+            "crossing_people_min": 88,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w7",
+          "state": {
+            "crossing_people_min": 100,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w8",
+          "state": {
+            "crossing_people_min": 110,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w9",
+          "state": {
+            "crossing_people_min": 120,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w10",
+          "state": {
+            "crossing_people_min": 124,
+            "south_share": 0.72
+          }
+        },
+        {
+          "id": "w11",
+          "state": {
+            "crossing_people_min": 128,
+            "south_share": 0.28
+          }
+        },
+        {
+          "id": "w12",
+          "state": {
+            "crossing_people_min": 145,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w13",
+          "state": {
+            "crossing_people_min": 165,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w14",
+          "state": {
+            "crossing_people_min": 190,
+            "south_share": 0.5
+          }
+        },
+        {
+          "id": "w15",
+          "state": {
+            "crossing_people_min": 210,
+            "south_share": 0.5
+          }
+        }
+      ]
+    }
+  ]
+}

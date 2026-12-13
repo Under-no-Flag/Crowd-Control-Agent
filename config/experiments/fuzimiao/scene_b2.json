@@ -1,0 +1,241 @@
+{
+  "id": "fuzimiao_qinhuai_v3_b2",
+  "adapter": "fzm_v3",
+  "model": "models/fuzimiao/fuzimiao_qinhuai_walkable_v3.mm",
+  "model_sha256": "0ce774d50663dccf03fd2923531e2954aa6b92331ebc4c2bc94ffd4b71957321",
+  "geometry": "models/fuzimiao/geometry_walkable_v3.json",
+  "geometry_sha256": "59a382d5533ed3cc1ddb4ae422d436f93ac1fb0b6315aa4f1893eecc94d156c8",
+  "fps": 5,
+  "issue_s": 90,
+  "control_duration_s": 870,
+  "after_issue_s": 2150,
+  "walk_m_s": 1.25,
+  "route_times": "relative_to_issue_s",
+  "routes": [
+    {
+      "id": "southbound",
+      "origin": "west_outer",
+      "destination": "south_outer",
+      "bridge": "wende",
+      "activity": null,
+      "dwell_s": 0,
+      "start_s": 104,
+      "stop_s": 242,
+      "rate": "south"
+    },
+    {
+      "id": "northbound",
+      "origin": "south_outer",
+      "destination": "west_outer",
+      "bridge": "wende",
+      "activity": null,
+      "dwell_s": 0,
+      "start_s": 0,
+      "stop_s": 138,
+      "rate": "north"
+    },
+    {
+      "id": "north_square",
+      "origin": "north_outer",
+      "destination": "wuyi_outer",
+      "bridge": "wende",
+      "activity": "square_inner",
+      "dwell_s": 14,
+      "start_s": 0,
+      "stop_s": 125,
+      "rate": 3
+    },
+    {
+      "id": "east_west",
+      "origin": "east_outer",
+      "destination": "west_outer",
+      "bridge": null,
+      "activity": "square_inner",
+      "dwell_s": 18,
+      "start_s": 0,
+      "stop_s": 150,
+      "rate": 3
+    },
+    {
+      "id": "east_river",
+      "origin": "east_outer",
+      "destination": "wuyi_outer",
+      "bridge": "wenyuan",
+      "activity": "wenyuan_n_junction",
+      "dwell_s": 0,
+      "start_s": 0,
+      "stop_s": 142,
+      "rate": 3
+    },
+    {
+      "id": "wuyi_return",
+      "origin": "wuyi_outer",
+      "destination": "west_outer",
+      "bridge": "wende",
+      "activity": null,
+      "dwell_s": 0,
+      "start_s": 0,
+      "stop_s": 118,
+      "rate": 2
+    },
+    {
+      "id": "south_visit",
+      "origin": "pipa_e_junction",
+      "destination": "west_outer",
+      "bridge": "wenyuan",
+      "activity": "wenyuan_n_junction",
+      "dwell_s": 0,
+      "start_s": 0,
+      "stop_s": 130,
+      "rate": 2
+    },
+    {
+      "id": "warm_west",
+      "origin": "west_outer",
+      "destination": "south_outer",
+      "bridge": "wende",
+      "activity": null,
+      "dwell_s": 0,
+      "start_s": -90,
+      "stop_s": -45,
+      "rate": 6
+    },
+    {
+      "id": "warm_square",
+      "origin": "north_outer",
+      "destination": "west_outer",
+      "bridge": null,
+      "activity": "square_inner",
+      "dwell_s": 30,
+      "start_s": -90,
+      "stop_s": -5,
+      "rate": 7
+    },
+    {
+      "id": "warm_east",
+      "origin": "east_outer",
+      "destination": "west_outer",
+      "bridge": null,
+      "activity": null,
+      "dwell_s": 0,
+      "start_s": -90,
+      "stop_s": -5,
+      "rate": 5
+    }
+  ],
+  "actions": [
+    {
+      "id": "u0",
+      "label": "双向通行基线",
+      "evidence": "reference",
+      "activation_hurdle": 0,
+      "mechanisms": []
+    },
+    {
+      "id": "u1",
+      "label": "文德向南、文源向北",
+      "evidence": "synthetic",
+      "activation_hurdle": 15,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "allowed": {
+            "wende_s_mouth": "a_to_b",
+            "wenyuan_n_mouth": "b_to_a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "label": "文德向北、文源向南",
+      "evidence": "synthetic",
+      "activation_hurdle": 15,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "allowed": {
+            "wende_n_mouth": "b_to_a",
+            "wenyuan_s_approach": "a_to_b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "label": "双桥向南出口",
+      "evidence": "field_partial",
+      "activation_hurdle": 15,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "allowed": {
+            "wende_s_mouth": "a_to_b",
+            "wenyuan_s_approach": "a_to_b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "label": "文德单桥向南",
+      "evidence": "synthetic",
+      "activation_hurdle": 15,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "allowed": {
+            "wende_s_mouth": "a_to_b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "label": "东、北进，西及两桥出，西侧外部等候",
+      "evidence": "field_direction",
+      "activation_hurdle": 15,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "allowed": {
+            "wende_s_mouth": "a_to_b",
+            "wenyuan_s_approach": "a_to_b",
+            "north_staging": "b_to_a",
+            "east_gate_mouth": "b_to_a"
+          }
+        },
+        {
+          "kind": "wave_meter",
+          "target": "approach_b_gates",
+          "gated_approaches": [
+            "west_staging"
+          ],
+          "cycle_s": 60,
+          "open_s": 0,
+          "aggregate_people_per_cycle": 0,
+          "open_capacity_people_s": 0
+        }
+      ]
+    }
+  ],
+  "observations": {
+    "sample_s": 15,
+    "base_latency_s": [
+      0,
+      2,
+      5
+    ],
+    "public": [
+      "west_staging",
+      "east_perimeter_n",
+      "north_staging",
+      "wende_deck_n"
+    ],
+    "verification": [
+      "wenyuan_deck_n",
+      "pingjiang_bridge",
+      "dashiba_mid_w"
+    ]
+  }
+}

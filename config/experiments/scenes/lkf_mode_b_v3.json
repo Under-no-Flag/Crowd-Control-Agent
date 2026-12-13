@@ -1,0 +1,464 @@
+{
+  "id": "lkf_mode_b_v3",
+  "adapter": "lkf_v3",
+  "status": "unqualified_track_b_probe",
+  "model": "models/lkf/lan_kwai_fong_walkable_v3.mm",
+  "geometry": "models/lkf/geometry_walkable_v3.json",
+  "model_sha256": "8fbdfe26084fa8af5f19e6b0bb1316c4bc2e397869b6e87ae2d2af395c442a34",
+  "geometry_sha256": "b12467c2dd474abd05e2086611f5e33e10df7c62cd6ebfc2c347b2157e0fc0dd",
+  "engine_version": "11.0.12.0",
+  "simulation_threads": 8,
+  "fps": 5,
+  "issue_s": 180,
+  "staff_posts_max": 12,
+  "routes": [
+    {
+      "id": "E1",
+      "origin": "queen_east",
+      "activity": "lkf_turn",
+      "destination": "queen_east",
+      "group": "core",
+      "dwell_s": [
+        12,
+        36
+      ],
+      "earliest_s": 0
+    },
+    {
+      "id": "W1",
+      "origin": "wellington_west",
+      "activity": "lkf_turn",
+      "destination": "queen_east",
+      "group": "core",
+      "dwell_s": [
+        13,
+        40
+      ],
+      "earliest_s": 0
+    },
+    {
+      "id": "N1",
+      "origin": "queen_nw",
+      "activity": "diag_lkf_lower",
+      "destination": "queen_east",
+      "group": "core",
+      "dwell_s": [
+        10,
+        32
+      ],
+      "earliest_s": 0
+    },
+    {
+      "id": "S1",
+      "origin": "stanley_west",
+      "activity": "lkf_turn",
+      "destination": "queen_east",
+      "group": "core",
+      "dwell_s": [
+        12,
+        36
+      ],
+      "earliest_s": 0
+    },
+    {
+      "id": "R1",
+      "origin": "queen_east",
+      "activity": "diag_lkf_upper",
+      "destination": "queen_nw",
+      "group": "return",
+      "dwell_s": [
+        7,
+        22
+      ],
+      "earliest_s": 180
+    },
+    {
+      "id": "Q_EN",
+      "origin": "queen_east",
+      "activity": null,
+      "destination": "queen_nw",
+      "group": "queen",
+      "dwell_s": [
+        0,
+        0
+      ],
+      "earliest_s": 0
+    },
+    {
+      "id": "Q_NE",
+      "origin": "queen_nw",
+      "activity": null,
+      "destination": "queen_east",
+      "group": "queen",
+      "dwell_s": [
+        0,
+        0
+      ],
+      "earliest_s": 0
+    },
+    {
+      "id": "Q_SW",
+      "origin": "stanley_west",
+      "activity": null,
+      "destination": "wellington_west",
+      "group": "local",
+      "dwell_s": [
+        0,
+        0
+      ],
+      "earliest_s": 0
+    },
+    {
+      "id": "Q_WS",
+      "origin": "wellington_west",
+      "activity": null,
+      "destination": "stanley_west",
+      "group": "local",
+      "dwell_s": [
+        0,
+        0
+      ],
+      "earliest_s": 0
+    }
+  ],
+  "residents": [
+    {
+      "id": "RES_LOW",
+      "destinations": [
+        "queen_east",
+        "wellington_west"
+      ]
+    },
+    {
+      "id": "RES_LKF",
+      "destinations": [
+        "queen_east",
+        "queen_nw"
+      ]
+    },
+    {
+      "id": "RES_UP_CURVE",
+      "destinations": [
+        "wellington_west",
+        "queen_east"
+      ]
+    },
+    {
+      "id": "RES_UP",
+      "destinations": [
+        "wellington_west",
+        "queen_east"
+      ]
+    },
+    {
+      "id": "RES_WW_TURN",
+      "destinations": [
+        "queen_east"
+      ]
+    },
+    {
+      "id": "RES_WW",
+      "destinations": [
+        "queen_east"
+      ]
+    },
+    {
+      "id": "RES_WO",
+      "destinations": [
+        "queen_east"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "u0",
+      "name": "Free two-way",
+      "staff_posts": 0,
+      "activation_hurdle": 0,
+      "mechanisms": []
+    },
+    {
+      "id": "u1",
+      "name": "Core uphill relief loop",
+      "staff_posts": 6,
+      "activation_hurdle": 240,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "allowed": {
+            "diag_s1": "a_to_b",
+            "diag_s2": "a_to_b",
+            "diag_s3": "a_to_b",
+            "diag_s4": "a_to_b",
+            "diag_s5": "a_to_b",
+            "lkf_low": "a_to_b",
+            "lkf_up": "a_to_b",
+            "wyndham_s": "a_to_b",
+            "wyndham_m": "a_to_b",
+            "wyndham_n1": "a_to_b",
+            "wyndham_n2": "a_to_b",
+            "wingwah_1": "b_to_a",
+            "woon": "b_to_a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "name": "Two-approach wave metering",
+      "staff_posts": 4,
+      "activation_hurdle": 160,
+      "mechanisms": [
+        {
+          "kind": "wave_meter",
+          "target": "approach_b_gates",
+          "direction": "a_to_b",
+          "gated_approaches": [
+            "wellington_w",
+            "diag_n2"
+          ],
+          "reserve_approach": "lkf_res_out",
+          "cycle_s": 60,
+          "open_s": 45,
+          "open_capacity_people_s": 4.0,
+          "aggregate_people_per_cycle": 180
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "name": "Relief loop and standard wave",
+      "staff_posts": 9,
+      "activation_hurdle": 360,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "allowed": {
+            "diag_s1": "a_to_b",
+            "diag_s2": "a_to_b",
+            "diag_s3": "a_to_b",
+            "diag_s4": "a_to_b",
+            "diag_s5": "a_to_b",
+            "lkf_low": "a_to_b",
+            "lkf_up": "a_to_b",
+            "wyndham_s": "a_to_b",
+            "wyndham_m": "a_to_b",
+            "wyndham_n1": "a_to_b",
+            "wyndham_n2": "a_to_b",
+            "wingwah_1": "b_to_a",
+            "woon": "b_to_a"
+          }
+        },
+        {
+          "kind": "wave_meter",
+          "target": "approach_b_gates",
+          "direction": "a_to_b",
+          "gated_approaches": [
+            "wellington_w",
+            "diag_n2"
+          ],
+          "reserve_approach": "lkf_res_out",
+          "cycle_s": 60,
+          "open_s": 45,
+          "open_capacity_people_s": 4.0,
+          "aggregate_people_per_cycle": 180
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "name": "Relief loop, standard wave and Phase II/III North reserve",
+      "staff_posts": 12,
+      "activation_hurdle": 480,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "allowed": {
+            "diag_s1": "a_to_b",
+            "diag_s2": "a_to_b",
+            "diag_s3": "a_to_b",
+            "diag_s4": "a_to_b",
+            "diag_s5": "a_to_b",
+            "lkf_low": "a_to_b",
+            "lkf_up": "a_to_b",
+            "wyndham_s": "a_to_b",
+            "wyndham_m": "a_to_b",
+            "wyndham_n1": "a_to_b",
+            "wyndham_n2": "a_to_b",
+            "wingwah_1": "b_to_a",
+            "woon": "b_to_a"
+          }
+        },
+        {
+          "kind": "wave_meter",
+          "target": "approach_b_gates",
+          "direction": "a_to_b",
+          "gated_approaches": [
+            "wellington_w",
+            "diag_n2"
+          ],
+          "reserve_approach": "lkf_res_out",
+          "cycle_s": 60,
+          "open_s": 45,
+          "open_capacity_people_s": 4.0,
+          "aggregate_people_per_cycle": 180
+        },
+        {
+          "kind": "physical_reserve",
+          "target": "lkf_reserve",
+          "approach": "diag_n2",
+          "minimum_remaining_s": 100,
+          "north_admission_stride": 3
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "name": "Relief loop and stricter wave",
+      "staff_posts": 10,
+      "activation_hurdle": 400,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "allowed": {
+            "diag_s1": "a_to_b",
+            "diag_s2": "a_to_b",
+            "diag_s3": "a_to_b",
+            "diag_s4": "a_to_b",
+            "diag_s5": "a_to_b",
+            "lkf_low": "a_to_b",
+            "lkf_up": "a_to_b",
+            "wyndham_s": "a_to_b",
+            "wyndham_m": "a_to_b",
+            "wyndham_n1": "a_to_b",
+            "wyndham_n2": "a_to_b",
+            "wingwah_1": "b_to_a",
+            "woon": "b_to_a"
+          }
+        },
+        {
+          "kind": "wave_meter",
+          "target": "approach_b_gates",
+          "direction": "a_to_b",
+          "gated_approaches": [
+            "wellington_w",
+            "diag_n2"
+          ],
+          "reserve_approach": "lkf_res_out",
+          "cycle_s": 60,
+          "open_s": 30,
+          "open_capacity_people_s": 3.5,
+          "aggregate_people_per_cycle": 105
+        }
+      ]
+    }
+  ],
+  "control_assumptions": {
+    "control_duration_s": 540,
+    "issue_s": 180,
+    "walking_speed_m_s": 1.25,
+    "recovery_margin_s": 30,
+    "allow_inside_to_finish": true
+  },
+  "evaluation_window": {
+    "after_issue_s": 1140,
+    "terminal_unserved_weight_s": 60,
+    "cost_unit": "equivalent person-seconds"
+  },
+  "observations": {
+    "timing": "observed_at <= available_at <= issue_time",
+    "base_latency_s": [
+      2,
+      3
+    ],
+    "sample_s": 5,
+    "public_sensors": [
+      {
+        "id": "queen_east_public",
+        "ref": "route_queen_east",
+        "view": "Central MTR approach"
+      },
+      {
+        "id": "queen_wyndham_public",
+        "ref": "route_queen_mid",
+        "view": "Queen lateral receiving / merge"
+      },
+      {
+        "id": "wellington_public",
+        "ref": "route_wellington_w",
+        "view": "West approach"
+      }
+    ],
+    "verification_only_sensors": [
+      {
+        "id": "north_tail",
+        "ref": "route_diag_n2",
+        "view": "North approach tail"
+      },
+      {
+        "id": "core_lower",
+        "ref": "route_diag_s2",
+        "view": "Core movement and blind frontage proxy"
+      },
+      {
+        "id": "core_upper",
+        "ref": "route_lkf_up",
+        "view": "Upper LKF and D’Aguilar"
+      },
+      {
+        "id": "wyndham_receiving",
+        "ref": "route_wyndham_n2",
+        "view": "Downhill Queen receiving"
+      },
+      {
+        "id": "reserve_verification",
+        "ref": "floor_lkf_reserve",
+        "view": "Physical reserve occupancy"
+      }
+    ]
+  },
+  "zones": {
+    "A": {
+      "routes": [
+        "diag_s1",
+        "diag_s2",
+        "diag_s3",
+        "diag_s4",
+        "diag_s5",
+        "lkf_low",
+        "lkf_up",
+        "wyndham_n2",
+        "wingwah_1",
+        "wingwah_2",
+        "woon"
+      ],
+      "slope_turn_floors": [
+        "diag_woon",
+        "diag_lkf_lower",
+        "diag_curve",
+        "diag_lkf_upper",
+        "lkf_turn"
+      ],
+      "flat_merge_floors": [
+        "wellington_diag",
+        "queen_wyndham",
+        "wellington_wyndham",
+        "wyndham_onlan"
+      ]
+    },
+    "B": {
+      "queues": [
+        "wellington_w",
+        "diag_n2",
+        "lkf_reserve"
+      ]
+    },
+    "C": {
+      "rule": "Remaining walkable area after B queue masks and A facilities"
+    }
+  },
+  "source_notes": [
+    "models/lkf/公共步行面核查_v3.md",
+    "models/lkf/依据.md"
+  ]
+}

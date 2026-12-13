@@ -1,0 +1,11 @@
+{
+  "id": "wt41p",
+  "benchmark": "paper_b_track_b_regime_probe",
+  "adapter": "bund_v2041",
+  "stage": "corners",
+  "multiplier": 1,
+  "seed": 20261212,
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false,
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef"
+}

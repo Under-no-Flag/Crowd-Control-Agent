@@ -52,6 +52,10 @@ def main(argv=None):
         }[args.stage]:
             raise ValueError("--dispatch-config is supported on collect for paper_b_urban_prefix_calibration "
                              "and on run for paper_b_native_dual_track_bank_v2 and paper_b_track_b_regime_probe")
+        if preset.get("benchmark") == "wine_native_throughput":
+            from .orchestration.wine_throughput import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
         if preset.get("benchmark") == "paper_b_native_dual_track_bank_v2":
             from .experiments.native_dual_track_bank import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))

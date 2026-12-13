@@ -1,0 +1,193 @@
+{
+  "id": "lkf_g2",
+  "benchmark": "paper_b_track_b_regime_probe",
+  "scene_config": "config/experiments/scenes/lkf_mode_b_v3.json",
+  "layout_config": "config/experiments/scenes/lkf_gate2_layout_v3.json",
+  "capacity_config": "config/experiments/scenes/lkf_gate3_capacity_v3.json",
+  "protocol": "config/experiments/protocols/paper_b_lkf_track_b_v3.json",
+  "formal_benchmark_allowed": false,
+  "candidates": [
+    {
+      "id": "g2s",
+      "target_regime": "0",
+      "seed": 9231,
+      "demand": {
+        "initial_core_people": 16,
+        "initial_alley_people": 3,
+        "preissue": {
+          "W1": [
+            [
+              0,
+              180,
+              5
+            ]
+          ],
+          "N1": [
+            [
+              0,
+              180,
+              3
+            ]
+          ],
+          "S1": [
+            [
+              0,
+              180,
+              3
+            ]
+          ],
+          "Q_EN": [
+            [
+              0,
+              180,
+              5
+            ]
+          ],
+          "Q_NE": [
+            [
+              0,
+              180,
+              4
+            ]
+          ],
+          "Q_SW": [
+            [
+              0,
+              180,
+              3
+            ]
+          ],
+          "Q_WS": [
+            [
+              0,
+              180,
+              2
+            ]
+          ]
+        },
+        "future": {
+          "E1": [
+            [
+              180,
+              235,
+              7.56
+            ],
+            [
+              235,
+              428,
+              12.6
+            ]
+          ],
+          "W1": [
+            [
+              180,
+              235,
+              16.8
+            ],
+            [
+              235,
+              460,
+              28
+            ]
+          ],
+          "N1": [
+            [
+              180,
+              235,
+              14.28
+            ],
+            [
+              235,
+              460,
+              23.8
+            ]
+          ],
+          "S1": [
+            [
+              180,
+              235,
+              12.6
+            ],
+            [
+              235,
+              460,
+              21.0
+            ]
+          ],
+          "R1": [
+            [
+              180,
+              235,
+              8.4
+            ],
+            [
+              235,
+              399,
+              14
+            ]
+          ],
+          "Q_EN": [
+            [
+              180,
+              235,
+              6.0
+            ],
+            [
+              235,
+              575,
+              10
+            ]
+          ],
+          "Q_NE": [
+            [
+              180,
+              235,
+              5.1
+            ],
+            [
+              235,
+              575,
+              8.5
+            ]
+          ],
+          "Q_SW": [
+            [
+              180,
+              235,
+              3.0
+            ],
+            [
+              235,
+              575,
+              5
+            ]
+          ],
+          "Q_WS": [
+            [
+              180,
+              235,
+              2.25
+            ],
+            [
+              235,
+              575,
+              3.75
+            ]
+          ]
+        }
+      },
+      "corner_states": [
+        {
+          "id": "c0",
+          "state": {
+            "core_stock_people": 11,
+            "core_residual_dwell_s": 36,
+            "entry_surge_multiplier": 1,
+            "uphill_lkf_share": 0.57,
+            "queen_lateral_multiplier": 1
+          }
+        }
+      ]
+    }
+  ]
+}

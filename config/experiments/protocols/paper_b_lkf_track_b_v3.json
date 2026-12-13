@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "id": "paper_b_lkf_track_b_v3",
+  "track": "macro_prescreened_stress",
+  "included_in_main_denominator": false,
+  "formal_benchmark_allowed": false,
+  "issue_s": 180,
+  "horizon_s": 540,
+  "tau_cond": 0.2,
+  "feature_bounds": {
+    "core_stock_people": [
+      0,
+      56
+    ],
+    "core_residual_dwell_s": [
+      5,
+      100
+    ],
+    "entry_surge_multiplier": [
+      0.55,
+      1.7
+    ],
+    "uphill_lkf_share": [
+      0.2,
+      0.85
+    ],
+    "queen_lateral_multiplier": [
+      0.5,
+      1.8
+    ]
+  },
+  "stock_definition": "The hidden count of t=0 core residents committed to continued dwell at issue. A fixed per-history placement envelope is held identically until issue; the uncommitted subset then releases on a common short stagger. This keeps paired prefixes causal without adding people at issue.",
+  "stop_rule": "fixed candidates, no replacement, no qualification before native evidence"
+}

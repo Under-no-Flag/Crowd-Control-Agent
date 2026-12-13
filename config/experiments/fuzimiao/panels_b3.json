@@ -1,0 +1,54 @@
+{
+  "id": "fzm_pool_b3",
+  "schema": 2,
+  "tau_cond": 0.2,
+  "track": "macro_prescreened_stress",
+  "included_in_main_denominator": false,
+  "formal_benchmark_allowed": false,
+  "criterion": "mean_trip_seconds_excluding_voluntary_dwell_plus_excess_exposure",
+  "sensitivity_scale": [
+    0.9,
+    1,
+    1.1
+  ],
+  "hurdle_unit": "s_per_arrival",
+  "panels": [
+    {
+      "id": "conditional",
+      "target_regime": "II",
+      "slices": [
+        [
+          "turn",
+          0,
+          28
+        ],
+        [
+          "saturated",
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "risk",
+      "target_regime": "IV-b",
+      "slices": [
+        [
+          "light",
+          0,
+          28
+        ],
+        [
+          "turn",
+          0,
+          1
+        ],
+        [
+          "saturated",
+          4,
+          7
+        ]
+      ]
+    }
+  ]
+}

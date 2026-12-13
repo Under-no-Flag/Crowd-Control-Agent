@@ -1,0 +1,452 @@
+{
+  "id": "lkf_gate2_v3",
+  "site_note": "Synthetic Phase II/III separable North holding/receiving corridor, east side of lower D’Aguilar (diag_n2), linking the Stanley landing to the Wellington landing. Wellington west, Queen mid and Wyndham north flank options were checked; no connected expansion on those flanks is assumed. Carriageway use requires independent field verification.",
+  "reserve": {
+    "polygon": [
+      [
+        68.910268,
+        74.650899
+      ],
+      [
+        36.269918,
+        51.529318
+      ],
+      [
+        37.657213,
+        49.570897
+      ],
+      [
+        70.297563,
+        72.692478
+      ]
+    ],
+    "z_m": 0.65,
+    "phase": "u4_only"
+  },
+  "reserve_links": {
+    "lkf_res_in": {
+      "a": "stanley_diag",
+      "b": "lkf_reserve",
+      "goals_xy": [
+        [
+          [
+            66.363517,
+            77.381112
+          ],
+          [
+            64.894702,
+            76.340641
+          ]
+        ],
+        [
+          [
+            67.380272,
+            72.831803
+          ],
+          [
+            68.849087,
+            73.872274
+          ]
+        ]
+      ]
+    },
+    "lkf_res_out": {
+      "a": "lkf_reserve",
+      "b": "wellington_diag",
+      "goals_xy": [
+        [
+          [
+            38.758784,
+            51.821794
+          ],
+          [
+            37.616372,
+            51.012539
+          ]
+        ],
+        [
+          [
+            29.830122,
+            51.624345
+          ],
+          [
+            30.972534,
+            52.433601
+          ]
+        ]
+      ]
+    }
+  },
+  "queue_geometry_note": "West and North tails are respectively 3.5 m and 5 m upstream of the compiled approach entrances. The reserve retains its interior tail and includes the outlet connector. These are probe boundaries, not surveyed operating limits.",
+  "queue_areas": {
+    "wellington_w": {
+      "objects": [
+        "route_wellington_w",
+        "floor_wellington_west"
+      ],
+      "polygon": [
+        [
+          21.854945,
+          48.908712
+        ],
+        [
+          -15.757611,
+          106.355953
+        ],
+        [
+          -14.723502,
+          108.642591
+        ],
+        [
+          -11.748883,
+          111.310366
+        ],
+        [
+          -10.925877,
+          111.752089
+        ],
+        [
+          -9.652527,
+          112.091494
+        ],
+        [
+          -3.243691,
+          106.701137
+        ],
+        [
+          -0.283987,
+          102.651326
+        ],
+        [
+          31.049041,
+          54.947634
+        ]
+      ],
+      "tail_line": [
+        [
+          -15.761957,
+          101.62564
+        ],
+        [
+          -2.388726,
+          110.409527
+        ]
+      ],
+      "upstream_point": [
+        -9,
+        110
+      ]
+    },
+    "diag_n2": {
+      "objects": [
+        "route_diag_n2",
+        "floor_stanley_diag"
+      ],
+      "polygon": [
+        [
+          28.266209,
+          47.697912
+        ],
+        [
+          21.907774,
+          56.674009
+        ],
+        [
+          57.60473,
+          81.960811
+        ],
+        [
+          66.195252,
+          87.047518
+        ],
+        [
+          67.095306,
+          86.745442
+        ],
+        [
+          71.548942,
+          79.838914
+        ],
+        [
+          63.963165,
+          72.984715
+        ]
+      ],
+      "tail_line": [
+        [
+          61.807731,
+          88.001801
+        ],
+        [
+          71.056364,
+          74.945661
+        ]
+      ],
+      "upstream_point": [
+        67.248056,
+        82.051771
+      ]
+    },
+    "lkf_reserve": {
+      "objects": [
+        "floor_lkf_reserve",
+        "route_lkf_res_in",
+        "route_lkf_res_out"
+      ],
+      "polygon": [
+        [
+          37.657213,
+          49.570897
+        ],
+        [
+          29.822,
+          51.595465
+        ],
+        [
+          29.801204,
+          51.632328
+        ],
+        [
+          30.957704,
+          52.459679
+        ],
+        [
+          68.910268,
+          74.650899
+        ],
+        [
+          70.297563,
+          72.692478
+        ]
+      ],
+      "tail_line": [
+        [
+          61.508385,
+          69.530144
+        ],
+        [
+          63.011288,
+          67.408521
+        ]
+      ],
+      "upstream_point": [
+        68.787907,
+        73.093649
+      ]
+    }
+  },
+  "activities": {
+    "diag_lkf_lower": {
+      "node": "diag_lkf_lower",
+      "clip": [
+        [
+          -6.4,
+          24.5
+        ],
+        [
+          -6.4,
+          27.8
+        ],
+        [
+          -11.1,
+          27.8
+        ],
+        [
+          -11.1,
+          24.5
+        ]
+      ]
+    },
+    "lkf_turn": {
+      "node": "lkf_turn",
+      "clip": [
+        [
+          12.2,
+          -6.8
+        ],
+        [
+          12.2,
+          -4.55
+        ],
+        [
+          7.8,
+          -4.55
+        ],
+        [
+          7.8,
+          -6.8
+        ]
+      ]
+    },
+    "diag_lkf_upper": {
+      "node": "diag_lkf_upper",
+      "clip": [
+        [
+          -33.0,
+          -40.4
+        ],
+        [
+          -33.0,
+          -36.5
+        ],
+        [
+          -38.8,
+          -36.5
+        ],
+        [
+          -38.8,
+          -40.4
+        ]
+      ]
+    }
+  },
+  "residents": {
+    "RES_LOW": {
+      "node": "diag_lkf_lower",
+      "clip": [
+        [
+          -11.5,
+          23.1
+        ],
+        [
+          -11.5,
+          29.65
+        ],
+        [
+          -16.0,
+          29.65
+        ],
+        [
+          -16.0,
+          23.1
+        ]
+      ]
+    },
+    "RES_LKF": {
+      "node": "lkf_turn",
+      "clip": [
+        [
+          14.5,
+          -4.45
+        ],
+        [
+          14.5,
+          -1.85
+        ],
+        [
+          7.5,
+          -1.85
+        ],
+        [
+          7.5,
+          -4.45
+        ]
+      ]
+    },
+    "RES_UP_CURVE": {
+      "node": "diag_curve",
+      "clip": [
+        [
+          -50.9,
+          -14.7
+        ],
+        [
+          -50.9,
+          -7.0
+        ],
+        [
+          -56.8,
+          -7.0
+        ],
+        [
+          -56.8,
+          -14.7
+        ]
+      ]
+    },
+    "RES_UP": {
+      "node": "diag_lkf_upper",
+      "clip": [
+        [
+          -39.0,
+          -42.4
+        ],
+        [
+          -39.0,
+          -38.0
+        ],
+        [
+          -42.6,
+          -38.0
+        ],
+        [
+          -42.6,
+          -42.4
+        ]
+      ]
+    },
+    "RES_WW_TURN": {
+      "node": "wingwah_turn",
+      "clip": [
+        [
+          -31.0,
+          51.6
+        ],
+        [
+          -31.0,
+          52.8
+        ],
+        [
+          -34.6,
+          52.8
+        ],
+        [
+          -34.6,
+          51.6
+        ]
+      ]
+    },
+    "RES_WW": {
+      "node": "wingwah_end",
+      "clip": [
+        [
+          -45.0,
+          39.0
+        ],
+        [
+          -45.0,
+          44.0
+        ],
+        [
+          -50.0,
+          44.0
+        ],
+        [
+          -50.0,
+          39.0
+        ]
+      ]
+    },
+    "RES_WO": {
+      "node": "woon_end",
+      "clip": [
+        [
+          -43.0,
+          114.0
+        ],
+        [
+          -43.0,
+          121.0
+        ],
+        [
+          -52.0,
+          121.0
+        ],
+        [
+          -52.0,
+          114.0
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "wcvalid",
+  "adapter": "bund_v2041",
+  "benchmark": "paper_b_track_b_regime_probe",
+  "revision": 3,
+  "navigation": "lower20",
+  "seed": 24121203,
+  "stage": "validation",
+  "worlds": [
+    [76, 62, 0, 360]
+  ],
+  "groups": {
+    "test": [0]
+  },
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false
+}

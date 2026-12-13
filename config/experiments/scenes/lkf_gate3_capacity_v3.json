@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "scene_id": "lkf_mode_b_v3",
+  "control_layout_id": "lkf_gate2_v3",
+  "status": "registered probe redlines, not local empirical capacity estimates",
+  "rolling_flow": {
+    "window_s": 60,
+    "diagnostic_s": 30,
+    "balanced_people_min_m": 40,
+    "one_way_people_min_m": 50,
+    "slope_factors": {
+      "diag_s1": 0.85,
+      "diag_s2": 0.85,
+      "diag_s3": 0.85,
+      "diag_s4": 0.85,
+      "lkf_low": 0.85,
+      "lkf_up": 0.85,
+      "wyndham_n2": 0.85,
+      "wingwah_1": 0.95,
+      "woon": 0.9
+    },
+    "slope_factor_note": "Pre-registered conservative slope and constrained alley multipliers; not fitted to LKF observations."
+  },
+  "density": {
+    "grid_m": 1.0,
+    "slope_turn_people_m2": 3.0,
+    "flat_merge_people_m2": 3.5,
+    "min_duration_s": 10
+  },
+  "low_speed": {
+    "speed_m_s": 0.3,
+    "min_moving_people": 3,
+    "min_duration_s": 15
+  },
+  "queue_storage": {
+    "spillback_min_people": 10,
+    "spillback_min_duration_s": 30,
+    "queue_speed_m_s": 0.3
+  },
+  "literature_sources": [
+    {
+      "url": "https://www.research-collection.ethz.ch/entities/publication/3bb92055-9c99-4e4c-b645-6194c22ac1b7",
+      "use": "Density–speed–flow and facility geometry context; numerical redlines are study registrations."
+    },
+    {
+      "url": "https://arxiv.org/abs/1207.5931",
+      "use": "Experimental difference in specific flow between uni- and bidirectional walking."
+    },
+    {
+      "url": "https://arxiv.org/abs/1312.2475",
+      "use": "Experimental intersecting-flow configurations; queue and persistence thresholds remain study assumptions."
+    }
+  ]
+}

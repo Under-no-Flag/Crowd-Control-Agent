@@ -1,0 +1,71 @@
+{
+  "version": "wt-v2041-r3c",
+  "development_only": true,
+  "model_sha256": "10c65a778adddc6f5eac48ae90698203b58e5429995491ebe7ccbd0346e397ad",
+  "service_sha256": "fd6cd44313b9eccd073e57cb78750e8308849c71418347a50e85e085763420ca",
+  "service_excluded": {},
+  "controls_s": 600,
+  "follow_up_s": 1500,
+  "platform_cell_m": 4,
+  "platform_density_per_m2": 2,
+  "slow_m_s": 0.5,
+  "platform_slow_fraction": 0.5,
+  "persistence_s": 10,
+  "queue_tail_m": 25,
+  "queue_minimum": 4,
+  "approach_radius_m": 70,
+  "service_reference_60s": {
+    "4": 358,
+    "5": 431,
+    "6": 412,
+    "7": 305,
+    "8": 375,
+    "9": 264,
+    "N": 329,
+    "S": 349
+  },
+  "service_multipliers": [
+    0.9,
+    1,
+    1.1
+  ],
+  "terminal_s": [
+    0,
+    30,
+    60,
+    120
+  ],
+  "primary_terminal_s": 60,
+  "resource_units": {
+    "u0": 0,
+    "east40": 2,
+    "west40": 2,
+    "u1": 1,
+    "u2": 2,
+    "u3b": 3
+  },
+  "resource_budget": 4,
+  "person_seconds_per_unit": 120,
+  "conditional_fraction": 0.2,
+  "comparison_s": [
+    600,
+    1500
+  ],
+  "itineraries": "paired_crossing_waves",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "network_sha256": "a1adfea37c4dd13d6a7fc93abed8bfa0affa3090de7ae5878c3ee19d23152e51",
+  "targets_sha256": "c2f3a32412cad0efc21a42b2b0e12fec3fab0ad6580d1a1275610b8fe37c2e6b",
+  "parent_sha256": "ac94eee6725f5c253784093992aefd2c6c8ea4610f090557ae1aabfe4174f403",
+  "grid_surfaces": [
+    "MainPlatform",
+    "Landing09",
+    "PromenadeSouth",
+    "LowerPromenade",
+    "JN_South",
+    "NJ_Ground",
+    "RiverRoad"
+  ],
+  "parent_validation_sha256": "e335d6eb85ebf1188244312151436a0e8532299b4b1ad513dc3a58144917ba9b",
+  "parent_model_sha256": "6ca57f5898b13e3fb888c230736cd9822b0f3ac5ed84154304a9e6334b50d210",
+  "parent_protocol_sha256": "4b1aadbeb34695977b94d848edbb906ac1c8320fbf536c71ae2d19e04928dc45"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "wa02",
+  "adapter": "bund_v2041",
+  "benchmark": "paper_b_track_b_regime_probe",
+  "revision": 3,
+  "navigation": "lower20",
+  "seed": 24121203,
+  "stage": "corners",
+  "worlds": [
+    [573, 363, 0, 440],
+    [614, 328, 0, 440],
+    [572, 380, 0, 440],
+    [640, 317, 0, 440]
+  ],
+  "waves": [
+    [[555, 309, 0, 150], [18, 54, 320, 440]],
+    [[560, 310, 0, 150], [54, 18, 320, 440]],
+    [[554, 314, 0, 150], [18, 66, 320, 440]],
+    [[574, 299, 0, 147], [66, 18, 320, 440]]
+  ],
+  "groups": {
+    "corners": [0, 1, 2, 3]
+  },
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false
+}

@@ -1,0 +1,53 @@
+{
+  "version": "wt-v2041-r1",
+  "development_only": true,
+  "model_sha256": "34ee328724c0bf0b7eb00d2b1d5f7c924d6bc1d046748fa2a5f70fff52363c56",
+  "validation_sha256": "b399f7b1547154e619f9c829f9d900b86738e776ac14c73d9a315f593aa46273",
+  "service_sha256": "ad395f60932a68bccd8935c59f5f1a6c57864d1aa9bff18deff78f6dc9d9d7c8",
+  "service_excluded": {
+    "ref6b/open": "2 remaining at 480 s"
+  },
+  "controls_s": 600,
+  "follow_up_s": 2400,
+  "platform_cell_m": 4,
+  "platform_density_per_m2": 2,
+  "slow_m_s": 0.5,
+  "platform_slow_fraction": 0.5,
+  "persistence_s": 10,
+  "queue_tail_m": 25,
+  "queue_minimum": 4,
+  "approach_radius_m": 70,
+  "service_reference_60s": {
+    "4": 346,
+    "5": 421,
+    "6": 396,
+    "7": 318,
+    "8": 370,
+    "9": 269,
+    "N": 332,
+    "S": 352
+  },
+  "service_multipliers": [
+    0.9,
+    1,
+    1.1
+  ],
+  "terminal_s": [
+    0,
+    30,
+    60,
+    120
+  ],
+  "primary_terminal_s": 60,
+  "resource_units": {
+    "u0": 0,
+    "u1": 1,
+    "u2": 2,
+    "u3a": 3,
+    "u3b": 3,
+    "u4": 4
+  },
+  "resource_budget": 4,
+  "person_seconds_per_unit": 120,
+  "conditional_fraction": 0.2
+}
