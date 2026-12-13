@@ -67,6 +67,9 @@ def validate_preset(preset, *, adapter=None):
     if adapter == "lkf_v3":
         required = (required - {"acceptance_preset", "native_archive"}) | {"layout_config"}
         defaults["initial_resident_method"] = "lkf_frontages"
+    if adapter == "fzm_v3":
+        required -= {"acceptance_preset", "native_archive"}
+        defaults["initial_resident_method"] = "exterior_only"
     if not isinstance(preset, dict) or not required <= preset.keys() <= required | defaults.keys():
         raise ValueError("Missing or unknown Track B preset fields")
     p = {**defaults, **preset}
@@ -94,6 +97,8 @@ def validate_preset(preset, *, adapter=None):
     ):
         raise ValueError("Invalid dispatch_resources")
     methods = ("lkf_frontages",) if adapter == "lkf_v3" else (resident_placement.METHOD, "native_default")
+    if adapter == "fzm_v3":
+        methods = ("exterior_only",)
     if p["initial_resident_method"] not in methods:
         raise ValueError("Unknown resident placement policy")
     candidates = p["candidates"]
@@ -107,7 +112,7 @@ def validate_preset(preset, *, adapter=None):
         if name in candidate_ids:
             raise ValueError("Duplicate candidate id")
         candidate_ids.add(name)
-        regimes = TARGET_REGIMES if adapter == "lkf_v3" else LEGACY_TARGET_REGIMES
+        regimes = TARGET_REGIMES if adapter in ("lkf_v3", "fzm_v3") else LEGACY_TARGET_REGIMES
         if "target_regime" in candidate and candidate["target_regime"] not in regimes:
             raise ValueError(f"Unsupported target_regime: {candidate['target_regime']}")
         if type(candidate["seed"]) is not int or not 1 <= candidate["seed"] <= 2**31 - 1:
@@ -142,17 +147,18 @@ def validate_preset(preset, *, adapter=None):
     return p
 
 
-def validate_cli_args(args, out_root=None):
+def validate_cli_args(args, out_root=None, *, worker_limit=MAX_WORKERS):
     workers = getattr(args, "workers", None)
     if (
         args.stage not in STAGES
-        or not (workers is None or type(workers) is int and 1 <= workers <= MAX_WORKERS)
+        or not (workers is None or type(workers) is int and 1 <= workers <= worker_limit)
         or any(
             getattr(args, k, None) is not None
             for k in ("config", "initializer", "assessment", "policy", "bank_dir", "frozen_workspace")
         )
     ):
-        raise ValueError("Use Track B stages without overrides and at most two workers")
+        limit = "two" if worker_limit == MAX_WORKERS else str(worker_limit)
+        raise ValueError(f"Use Track B stages without overrides and at most {limit} workers")
     if getattr(args, "dispatch_config", None) is not None and args.stage != "run":
         raise ValueError("--dispatch-config applies only to the run stage")
     out = getattr(args, "out", None)
@@ -180,7 +186,7 @@ def check_state_bounds(state, feature_bounds):
             raise ValueError(f"State outside feature bounds: {key}")
 
 
-def verify_sealed_record(path, expected_binding, expected_actions):
+def verify_sealed_record(path, expected_binding, expected_actions, *, wine=False):
     try:
         box = read(path)
         data = {k: v for k, v in box.items() if k != "content_sha256"}
@@ -204,13 +210,15 @@ def verify_sealed_record(path, expected_binding, expected_actions):
                 or native["sqlite_quick_check"] != "ok"
                 or type(native["simulation_threads"]) is not int
                 or type(process["threads"]) is not int
-                or native["simulation_threads"] != THREADS
-                or process["threads"] != THREADS
+                or native["simulation_threads"] != (1 if wine else THREADS)
+                or process["threads"] != (1 if wine else THREADS)
                 or native["max_mass_residual"] != 0
                 or native["exit_errors"] != 0
                 or process["exit_code"] != 0
                 or not isinstance(process["other_console_pids_at_start"], list)
-                or len(process["other_console_pids_at_start"]) >= MAX_WORKERS
+                or len(process["other_console_pids_at_start"]) >= (24 if wine else MAX_WORKERS)
+                or (wine and (process["affinity"]["samples"] < 1 or
+                    process["affinity"]["last_mask"] != [process["affinity"]["cpu"]]))
             ):
                 raise ValueError("Invalid compact branch receipt")
     except (AttributeError, KeyError, TypeError, OverflowError) as exc:
@@ -247,9 +255,14 @@ def build_plan_summary(preset):
 
 def _design(root, preset, *, out=None):
     requested = read(root / preset["scene_config"])
+    if requested.get("adapter") == "fzm_v3":
+        from .fuzimiao_track_b import design
+        return design(root, out or root / "native_banks" / preset["id"], preset)
     if requested.get("adapter") == "lkf_v3":
         from .lkf_track_b import design
-        return design(root, out or root / "native_banks" / preset["id"], preset)
+        from ..provenance.legacy_urban import bind_registered_lkf
+        folder = out or root / "native_banks" / preset["id"]
+        return bind_registered_lkf(design(root, folder, preset), folder, Path(__file__))
     parent = read(root / preset["acceptance_preset"])
     previous_scene, previous_protocol, _, _, identity = urban_acceptance.candidate(
         root, parent, root / parent["candidate_archive"]
@@ -856,7 +869,7 @@ def _evaluate(out, design, probe_digest):
             path = _score_path(out, cand["id"], member)
             _require(path.is_file(), f"Missing sealed probe score: {path}")
             binding = _binding(probe_digest, cand, member, corner)
-            data = verify_sealed_record(path, binding, actions)
+            data = verify_sealed_record(path, binding, actions, wine=design.get("wine", False))
             scores = data["scores"]
             panel[member] = scores
 
@@ -982,15 +995,24 @@ def _evaluate(out, design, probe_digest):
 
 
 def command(args, preset):
-    validate_cli_args(args)
+    if preset.get("adapter") == "bund_v2041":
+        from .waterfront.runner import command as waterfront_command
+        return waterfront_command(args, preset)
     root = args.workspace.resolve()
     scene_path = preset.get("scene_config") if isinstance(preset, dict) else None
     adapter = (read(root / scene_path).get("adapter") if isinstance(scene_path, str)
                and (root / scene_path).is_file() else None)
-    if adapter not in (None, "lkf_v3"):
+    limit = 24 if adapter == "fzm_v3" and sys.platform == "linux" else MAX_WORKERS
+    validate_cli_args(args, worker_limit=limit)
+    if adapter not in (None, "lkf_v3", "fzm_v3"):
         raise ValueError(f"Unknown Track B scene adapter: {adapter}")
     preset = validate_preset(preset, adapter=adapter)
     summary = build_plan_summary(preset)
+    if adapter == "fzm_v3":
+        from .fuzimiao_track_b import command as fzm_command
+        out = ((args.out or root/"native_banks").resolve() / preset["id"]).resolve()
+        validate_cli_args(args, out_root=out, worker_limit=limit)
+        return fzm_command(args, root, out, preset, summary)
     if adapter == "lkf_v3":
         from .lkf_track_b import command as lkf_command
         out = ((args.out or root/"native_banks").resolve() / preset["id"]).resolve()

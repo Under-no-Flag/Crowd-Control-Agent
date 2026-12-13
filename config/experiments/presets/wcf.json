@@ -1,0 +1,20 @@
+{
+  "id": "wcf",
+  "adapter": "bund_v2041",
+  "benchmark": "paper_b_track_b_regime_probe",
+  "revision": 3,
+  "navigation": "lower20",
+  "seed": 24121203,
+  "stage": "corners",
+  "worlds": [
+    [554, 308, 0, 150],
+    [554, 314, 0, 150],
+    [564, 308, 0, 150],
+    [564, 314, 0, 150]
+  ],
+  "groups": {
+    "corners": [0, 1, 2, 3]
+  },
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false
+}

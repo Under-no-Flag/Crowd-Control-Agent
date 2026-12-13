@@ -1,0 +1,996 @@
+{
+  "description": "上海外滩与南京东路合成实验的源模型和静态核对。仅用于方案设计，尚未生成或验收新版 MassMotion 计算网络。",
+  "checked_on": "2026-12-12",
+  "source": {
+    "version": "v2.041",
+    "baidu_path": "/apps/bdpan/外滩地图重建_v2/v2.041_七号端部直角修正/外滩与南京东路_v2.041_七号端部直角修正.blend",
+    "server_mtime": "2026-12-04T20:30:02+08:00",
+    "remote_bytes": 61894777,
+    "local_path": "artifacts/bund_source/v2.041/外滩与南京东路_v2.041_七号端部直角修正.blend",
+    "local_bytes": 61894777,
+    "local_sha256": "a6939a26df8215221330110f9ef220c05430c10b8e353e6fd536d98b6ff96d1a",
+    "remote_hash_verified": false,
+    "compression": "zstd",
+    "decompressed_bytes": 182190178,
+    "end_marker": "ENDB",
+    "embedded_name": "v2041_七号端部直角",
+    "author_version": [
+      5,
+      2,
+      45
+    ],
+    "reader": "4.5.3 LTS",
+    "readback_limit": "较旧的 Blender 以禁用自动执行、只读方式打开，报告长名称截断和潜在兼容性问题。对下列 33 项的局部顶点数组按原始字节复核。未另存源文件，未证明材质、可走性与计算面一致。",
+    "georeference": {
+      "projected_crs": "EPSG:32651",
+      "geographic_crs": "EPSG:4326",
+      "origin_easting_m": 355776.1107084543,
+      "origin_northing_m": 3457272.9634662997,
+      "axes": [
+        "grid_east",
+        "grid_north",
+        "up"
+      ],
+      "vertical": "relative",
+      "accuracy": "imagery interpretation, not surveyed"
+    },
+    "vertical": "Relative, 0.130 / 3.108 m, inherited",
+    "revision_property": "v2.039 金牛广场：南北长阶、转折封边、连续铺地及八九号接合；照片协调估绘。",
+    "mm_axes": "(X,Y,Z) = (x,z,-y) m"
+  },
+  "baseline": {
+    "source": "外滩与南京东路_v2.038_建筑多样材质与江面.blend",
+    "source_sha256": "225edc4587987918b2c771989291337ddb851fe093dbfc0615eb5ee6e2150408",
+    "layout": "config/geometry/bund_behavior_layout.json",
+    "layout_sha256": "6302c75da21750ce8a3a5e869db2698d2e23f9f1f26ccfd1ed00f35f623b1357",
+    "legacy_model": "artifacts/bund_behavior/bund_behavior.mm",
+    "legacy_model_sha256": "5ea6bb1d2e68df68f5b975ec6e205c77a8577290b3e606275ae5a57b41d8f494"
+  },
+  "mesh_diff": {
+    "method": "同一读取器下按场景中网格对象名比对世界顶点与多边形顶点序列，忽略材质。",
+    "old_meshes": 4646,
+    "new_meshes": 4663,
+    "added": [
+      "七号端部_平台补隙",
+      "金牛广场_v39_北段长阶_L01",
+      "金牛广场_v39_北段长阶_L02",
+      "金牛广场_v39_北段长阶_L02_防滑边",
+      "金牛广场_v39_北段长阶_L03",
+      "金牛广场_v39_北段长阶_L03_防滑边",
+      "金牛广场_v39_北段长阶_L04",
+      "金牛广场_v39_北段长阶_L04_防滑边",
+      "金牛广场_v39_北段长阶_L05",
+      "金牛广场_v39_北段长阶_L05_防滑边",
+      "金牛广场_v39_北段长阶_L06",
+      "金牛广场_v39_北段长阶_L06_防滑边",
+      "金牛广场_v39_北端接入口_L01",
+      "金牛广场_v39_北端接入口_L02",
+      "金牛广场_v39_北端接入口_L02_防滑边",
+      "金牛广场_v39_北端接入口_L03",
+      "金牛广场_v39_北端接入口_L03_防滑边",
+      "金牛广场_v39_北端接入口_L04",
+      "金牛广场_v39_北端接入口_L04_防滑边",
+      "金牛广场_v39_北端接入口_L05",
+      "金牛广场_v39_北端接入口_L05_防滑边",
+      "金牛广场_v39_北端接入口_L06",
+      "金牛广场_v39_北端接入口_L06_防滑边",
+      "金牛广场_v39_北端接入口_L07",
+      "金牛广场_v39_北端接入口_L07_防滑边",
+      "金牛广场_v39_南段长阶与转折收边_L01",
+      "金牛广场_v39_南段长阶与转折收边_L02",
+      "金牛广场_v39_南段长阶与转折收边_L02_防滑边",
+      "金牛广场_v39_南段长阶与转折收边_L03",
+      "金牛广场_v39_南段长阶与转折收边_L03_防滑边",
+      "金牛广场_v39_南段长阶与转折收边_L04",
+      "金牛广场_v39_南段长阶与转折收边_L04_防滑边",
+      "金牛广场_v39_南段长阶与转折收边_L05",
+      "金牛广场_v39_南段长阶与转折收边_L05_防滑边",
+      "金牛广场_v39_南段长阶与转折收边_L06",
+      "金牛广场_v39_南段长阶与转折收边_L06_防滑边",
+      "金牛广场_v39_南端木面接合",
+      "金牛广场_v39_连续广场与同层通行带_L07"
+    ],
+    "removed": [
+      "金牛广场_宽阶踏步01",
+      "金牛广场_宽阶踏步02",
+      "金牛广场_宽阶踏步03",
+      "金牛广场_宽阶踏步04",
+      "金牛广场_宽阶踏步05",
+      "金牛广场_宽阶踏步06",
+      "金牛广场_宽阶防滑带01",
+      "金牛广场_宽阶防滑带02",
+      "金牛广场_宽阶防滑带03",
+      "金牛广场_宽阶防滑带04",
+      "金牛广场_宽阶防滑带05",
+      "金牛广场_宽阶防滑带06",
+      "金牛广场_抬高石铺平台",
+      "金牛广场_横向排水装饰带01",
+      "金牛广场_横向排水装饰带02",
+      "金牛广场_横向排水装饰带03",
+      "金牛广场_横向排水装饰带04",
+      "金牛广场_横向排水装饰带05",
+      "金牛广场_横向排水装饰带06",
+      "金牛广场_横向排水装饰带07",
+      "金牛广场_横向排水装饰带08"
+    ],
+    "changed": [
+      "07号_两侧扶手",
+      "07号_侧扶手立柱",
+      "07号_连续缓坡",
+      "七八号_陆侧墙顶扶手",
+      "平台_上层与通道汇合平台",
+      "平台_手绘陆侧墙_22",
+      "平台_通道侧种植池1",
+      "通道_陆侧随梯护墙_23"
+    ],
+    "unchanged": 4617
+  },
+  "raw_check": {
+    "method": "每个列出的网格的 Blender 局部坐标按原顶点序打包为小端 float32 三元组。与完整解压字节流从所列偏移开始的 12 × points 字节核对 SHA-256。外部对象变换及面序不在此项校验内。",
+    "objects": {
+      "七号端部_平台补隙": {
+        "points": 60,
+        "faces": 82,
+        "sha256_positions_f32_le": "5ed03800b360ccaf02a935338531ca36c4beed2fd1ab186de44071918837b1b5",
+        "uncompressed_offset": 44419027,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.13,
+          3.108
+        ]
+      },
+      "05号_双跑石阶与缓步台": {
+        "points": 128,
+        "faces": 186,
+        "sha256_positions_f32_le": "65e472b50fc185944e2f488d1a23752a175338ebcde2e557b9c870584c0fff1b",
+        "uncompressed_offset": 16247912,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.0,
+          3.108
+        ]
+      },
+      "06号_双跑石阶与缓步台": {
+        "points": 128,
+        "faces": 186,
+        "sha256_positions_f32_le": "a9d1ab56bddcea0a6f8d9b33793f1d688d9eca0506c7ecbc583efc3e0443eae0",
+        "uncompressed_offset": 16329788,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.0,
+          3.108
+        ]
+      },
+      "02号_石阶": {
+        "points": 128,
+        "faces": 186,
+        "sha256_positions_f32_le": "46e6be0f0a8d39d71ca7e644c9c0736cb875946d8bf72625ddac49d982b794b4",
+        "uncompressed_offset": 15986862,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.0,
+          3.108
+        ]
+      },
+      "04号_石阶": {
+        "points": 98,
+        "faces": 141,
+        "sha256_positions_f32_le": "260b41346b5fd57645fc6271e1057bca7bcecf87136f76f5b03d63f740c52a22",
+        "uncompressed_offset": 16110472,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.0,
+          3.108
+        ]
+      },
+      "07号_连续缓坡": {
+        "points": 32,
+        "faces": 30,
+        "sha256_positions_f32_le": "2e11bf4e5513393c3bcd6bc899d1c0dcc337bc9e32e777ee57409d04b8dd5352",
+        "uncompressed_offset": 16525881,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.0,
+          3.108
+        ]
+      },
+      "08号_石阶": {
+        "points": 128,
+        "faces": 186,
+        "sha256_positions_f32_le": "50359e99ea8c73d7a35fd3d04d623d3045597cc78850819856876f4aaf5b3ad0",
+        "uncompressed_offset": 16536902,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.0,
+          3.108
+        ]
+      },
+      "平台_上层与通道汇合平台": {
+        "points": 6216,
+        "faces": 9296,
+        "sha256_positions_f32_le": "d0168b394009ef17682174d921943bc7bd0606d4136d7f707c6742df427a14fb",
+        "uncompressed_offset": 86731282,
+        "mat_identity": false,
+        "modifiers": [],
+        "z_range_m": [
+          0.13,
+          3.108
+        ]
+      },
+      "03A号_石阶": {
+        "points": 68,
+        "faces": 96,
+        "sha256_positions_f32_le": "a02515ada228ea735fb801b2407c346eac26cf9c6ac3312f1e2ffcd27457ef3b",
+        "uncompressed_offset": 16000676,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.0,
+          1.62
+        ]
+      },
+      "03B号_石阶": {
+        "points": 68,
+        "faces": 96,
+        "sha256_positions_f32_le": "2b2ddf049d8f0709b69e590086a58055260f40033dc37a4e4a6ef72fe8402de3",
+        "uncompressed_offset": 16012549,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.0,
+          3.108
+        ]
+      },
+      "09号_双跑石阶与休息平台": {
+        "points": 62,
+        "faces": 89,
+        "sha256_positions_f32_le": "e73d8f190d09f7b2f6195c8174bd07b684d700a771e6918a1e3400ab93ff2c01",
+        "uncompressed_offset": 25928825,
+        "mat_identity": false,
+        "modifiers": [],
+        "z_range_m": [
+          0.13,
+          3.108
+        ]
+      },
+      "10号_连续缓坡与端部缓接": {
+        "points": 988,
+        "faces": 986,
+        "sha256_positions_f32_le": "b4708ae6bfa3f8c82157aadb2cef6da99d622b0cdaa42a2d49e0cab0acb14bde",
+        "uncompressed_offset": 18770567,
+        "mat_identity": false,
+        "modifiers": [],
+        "z_range_m": [
+          0.118,
+          3.108
+        ]
+      },
+      "金牛广场_v39_连续广场与同层通行带_L07": {
+        "points": 798,
+        "faces": 1181,
+        "sha256_positions_f32_le": "2780cf627f834f45ce99b9f0a0611af6ff08db2de8fa5005f3c8654f22cc2258",
+        "uncompressed_offset": 140114211,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          1.148
+        ]
+      },
+      "金牛广场_v39_北段长阶_L01": {
+        "points": 212,
+        "faces": 310,
+        "sha256_positions_f32_le": "31d4deea890e85621326cac25f9d516113b36c92ba062f2f97e7c70abcd5f722",
+        "uncompressed_offset": 139098851,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.2754
+        ]
+      },
+      "金牛广场_v39_北段长阶_L02": {
+        "points": 16,
+        "faces": 20,
+        "sha256_positions_f32_le": "420d397c8563f77c6035cc739c27ada80eaed0b5b081267d33299a036f5d8436",
+        "uncompressed_offset": 139127224,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.4209
+        ]
+      },
+      "金牛广场_v39_北段长阶_L03": {
+        "points": 16,
+        "faces": 20,
+        "sha256_positions_f32_le": "abc22373d61419d83cdeaec410cb8d2123fd77275b733b2b28a496daba9028ff",
+        "uncompressed_offset": 139140210,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.5663
+        ]
+      },
+      "金牛广场_v39_北段长阶_L04": {
+        "points": 16,
+        "faces": 20,
+        "sha256_positions_f32_le": "c6e01a77373380b96fcba14e7a0b7014d79ffc898968da519c737152cd6d71c6",
+        "uncompressed_offset": 139154116,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.7117
+        ]
+      },
+      "金牛广场_v39_北段长阶_L05": {
+        "points": 16,
+        "faces": 20,
+        "sha256_positions_f32_le": "ab146a3e7249f47c435aea487fdec8b34c6c6807db936429a4d0b159dc2f4e2a",
+        "uncompressed_offset": 139167102,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.8571
+        ]
+      },
+      "金牛广场_v39_北段长阶_L06": {
+        "points": 10,
+        "faces": 11,
+        "sha256_positions_f32_le": "83d5a6b2439358e2a23a6e61846fd0f8d90ff5887350c490367ea7fc5e3dfb66",
+        "uncompressed_offset": 139180052,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          1.0026
+        ]
+      },
+      "金牛广场_v39_南段长阶与转折收边_L06": {
+        "points": 666,
+        "faces": 995,
+        "sha256_positions_f32_le": "c23c8281317af9d69a145c6310bf442fd5b3c58e84d305068e07f28135b0f42f",
+        "uncompressed_offset": 139937004,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          1.0026
+        ]
+      },
+      "金牛广场_v39_南段长阶与转折收边_L05": {
+        "points": 646,
+        "faces": 965,
+        "sha256_positions_f32_le": "69f80007f35203145748f1a2682cc332ed90f89b05d81b3e9a596582f77b1847",
+        "uncompressed_offset": 139764930,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.8571
+        ]
+      },
+      "金牛广场_v39_南段长阶与转折收边_L04": {
+        "points": 642,
+        "faces": 959,
+        "sha256_positions_f32_le": "d51488d402e8f100f6dfea669844f49a48af57c897845f2c48eb4442d6434da6",
+        "uncompressed_offset": 139597168,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.7117
+        ]
+      },
+      "金牛广场_v39_南段长阶与转折收边_L03": {
+        "points": 648,
+        "faces": 968,
+        "sha256_positions_f32_le": "6208d9cdc19451a68376cea36fb96e3d6b0ccdb851db34e816b038bb6daeb13b",
+        "uncompressed_offset": 139428474,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.5663
+        ]
+      },
+      "金牛广场_v39_南段长阶与转折收边_L02": {
+        "points": 542,
+        "faces": 809,
+        "sha256_positions_f32_le": "cb188f3b227452c390b72381e6f56d00fa63825b82d71b5bea44b96e4a1571bd",
+        "uncompressed_offset": 139294324,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.4209
+        ]
+      },
+      "金牛广场_v39_南段长阶与转折收边_L01": {
+        "points": 238,
+        "faces": 353,
+        "sha256_positions_f32_le": "6a421de02770d6ffa9f051ad5b836f454d2c1e20323d6a32876fb3a609bda828",
+        "uncompressed_offset": 139259471,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.2754
+        ]
+      },
+      "金牛广场_v39_北端接入口_L01": {
+        "points": 8,
+        "faces": 8,
+        "sha256_positions_f32_le": "80dda3e008c73565081e6344794f5d5c07cfaa4cf02d5bb31082a69c1c97972c",
+        "uncompressed_offset": 139192282,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.2754
+        ]
+      },
+      "金牛广场_v39_北端接入口_L02": {
+        "points": 8,
+        "faces": 8,
+        "sha256_positions_f32_le": "4f51a84c843a698710ea179d880872478d72bf85fdb9b55177ec60b6828af777",
+        "uncompressed_offset": 139196791,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.4209
+        ]
+      },
+      "金牛广场_v39_北端接入口_L03": {
+        "points": 8,
+        "faces": 8,
+        "sha256_positions_f32_le": "b5ba92c2948375e60221686a4f1fd2913597263eb387a6b6ddebd6ff26db1471",
+        "uncompressed_offset": 139206801,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.5663
+        ]
+      },
+      "金牛广场_v39_北端接入口_L04": {
+        "points": 8,
+        "faces": 8,
+        "sha256_positions_f32_le": "8ed6fc79a11d0b2a6abf920b9231f9278cc7bd4b814537ab2c5adc9b4df21d9b",
+        "uncompressed_offset": 139216811,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.7117
+        ]
+      },
+      "金牛广场_v39_北端接入口_L05": {
+        "points": 8,
+        "faces": 8,
+        "sha256_positions_f32_le": "b15351b474b1b3c8601197426e176b3725293d024fa072802559541bb070210c",
+        "uncompressed_offset": 139226821,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          0.8571
+        ]
+      },
+      "金牛广场_v39_北端接入口_L06": {
+        "points": 8,
+        "faces": 8,
+        "sha256_positions_f32_le": "c4c3d65f133ab3cbb7ffe6596caf3bcd911f80c3fd3197f0670461d82f62829d",
+        "uncompressed_offset": 139236831,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          1.0026
+        ]
+      },
+      "金牛广场_v39_北端接入口_L07": {
+        "points": 10,
+        "faces": 11,
+        "sha256_positions_f32_le": "4faa654abc26c659639ac4a1bc5a7e8786e2122e995dbfe84446a5c73ce52a66",
+        "uncompressed_offset": 139246853,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          1.148
+        ]
+      },
+      "金牛广场_v39_南端木面接合": {
+        "points": 8,
+        "faces": 8,
+        "sha256_positions_f32_le": "3ba0362a490c24cb4989c8bb91ee269cfb260a7988182081485332214ac425f9",
+        "uncompressed_offset": 140105010,
+        "mat_identity": true,
+        "modifiers": [],
+        "z_range_m": [
+          0.119,
+          1.148
+        ]
+      }
+    }
+  },
+  "ramp07": {
+    "pairs_zero_based": [
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        17,
+        16
+      ],
+      [
+        21,
+        20
+      ],
+      [
+        25,
+        24
+      ],
+      [
+        29,
+        28
+      ]
+    ],
+    "old": {
+      "length_m": 85.0125,
+      "widths_m": [
+        4.9119,
+        4.9119,
+        4.9124,
+        4.9127,
+        4.9119,
+        5.0355,
+        4.9119,
+        4.9119
+      ],
+      "centers_xyz_m": [
+        [
+          49.58546,
+          -122.30893,
+          0.13
+        ],
+        [
+          49.76564,
+          -124.30893,
+          0.13
+        ],
+        [
+          50.33519,
+          -130.63097,
+          0.36962
+        ],
+        [
+          52.57084,
+          -167.29558,
+          1.75123
+        ],
+        [
+          55.24269,
+          -194.9047,
+          2.79019
+        ],
+        [
+          55.98117,
+          -202.53562,
+          3.05701
+        ],
+        [
+          57.07798,
+          -204.36364,
+          3.108
+        ],
+        [
+          58.27798,
+          -206.36365,
+          3.108
+        ]
+      ]
+    },
+    "new": {
+      "length_m": 83.443,
+      "widths_m": [
+        4.9165,
+        4.9165,
+        4.9056,
+        4.9193,
+        4.9193,
+        4.9193,
+        4.9193,
+        4.9193
+      ],
+      "centers_xyz_m": [
+        [
+          49.58315,
+          -122.30893,
+          0.13
+        ],
+        [
+          49.74235,
+          -124.30893,
+          0.13
+        ],
+        [
+          50.25096,
+          -130.63097,
+          0.36962
+        ],
+        [
+          53.16254,
+          -167.29558,
+          1.75123
+        ],
+        [
+          55.35692,
+          -194.8633,
+          2.79019
+        ],
+        [
+          55.92042,
+          -201.94251,
+          3.05701
+        ],
+        [
+          56.03253,
+          -203.35091,
+          3.108
+        ],
+        [
+          56.19828,
+          -205.43324,
+          3.108
+        ]
+      ]
+    },
+    "upper_midpoint_shift_m": 2.2783,
+    "unit": "m",
+    "width_note": "显示面边长，并非通行净宽。"
+  },
+  "provisional_distance_checks": {
+    "description": "取每条通道网格下端前两个顶点的中点及所列上端边的中点。以直线连接参考端点，7号经源坡面八个断面中点。4号及9号下端为第一级踏步。未计障碍、换层衔接和接入长阶，不能作为可走网络的最短路或实测绕行。",
+    "references": {
+      "4": {
+        "mesh": "04号_石阶",
+        "top_edge": [
+          94,
+          95
+        ],
+        "lower_xyz": [
+          48.66618,
+          79.68443,
+          0.31613
+        ],
+        "upper_xyz": [
+          56.03271,
+          78.40395,
+          3.108
+        ],
+        "ref_length": 7.9812
+      },
+      "5": {
+        "mesh": "05号_双跑石阶与缓步台",
+        "top_edge": [
+          124,
+          125
+        ],
+        "lower_xyz": [
+          46.25099,
+          -29.32268,
+          0.13
+        ],
+        "upper_xyz": [
+          46.13923,
+          -39.8279,
+          3.108
+        ],
+        "ref_length": 10.9197
+      },
+      "6": {
+        "mesh": "06号_双跑石阶与缓步台",
+        "top_edge": [
+          124,
+          125
+        ],
+        "lower_xyz": [
+          45.49481,
+          -72.08376,
+          0.13
+        ],
+        "upper_xyz": [
+          45.60657,
+          -56.10242,
+          3.108
+        ],
+        "ref_length": 16.2568
+      },
+      "7": {
+        "mesh": "07号_连续缓坡",
+        "top_edge": [
+          28,
+          29
+        ],
+        "lower_xyz": [
+          49.58315,
+          -122.30893,
+          0.13
+        ],
+        "upper_xyz": [
+          56.19828,
+          -205.43324,
+          3.108
+        ],
+        "ref_length": 83.443
+      },
+      "8": {
+        "mesh": "08号_石阶",
+        "top_edge": [
+          124,
+          125
+        ],
+        "lower_xyz": [
+          65.77939,
+          -260.30682,
+          0.13
+        ],
+        "upper_xyz": [
+          63.34202,
+          -248.39078,
+          3.108
+        ],
+        "ref_length": 12.522
+      },
+      "9": {
+        "mesh": "09号_双跑石阶与休息平台",
+        "top_edge": [
+          56,
+          57
+        ],
+        "lower_xyz": [
+          121.07607,
+          -425.43791,
+          1.288
+        ],
+        "upper_xyz": [
+          124.48504,
+          -434.37492,
+          3.108
+        ],
+        "ref_length": 9.7367
+      }
+    },
+    "via_channel_m": {
+      "6low_to_7high": {
+        "4": 443.62,
+        "5": 219.6,
+        "6": 165.96,
+        "7": 133.83,
+        "8": 245.38,
+        "9": 609.99
+      },
+      "7low_to_7high": {
+        "4": 493.81,
+        "5": 269.88,
+        "6": 216.35,
+        "7": 83.44,
+        "8": 195.01,
+        "9": 560.09
+      },
+      "7low_to_9high": {
+        "4": 727.3,
+        "5": 506.22,
+        "6": 453.06,
+        "7": 322.35,
+        "8": 347.24,
+        "9": 321.18
+      },
+      "5low_to_7high": {
+        "4": 400.85,
+        "5": 176.83,
+        "6": 208.73,
+        "7": 176.49,
+        "8": 287.88,
+        "9": 651.77
+      }
+    },
+    "approach_note": "旧版门户到新版参考点或旧南过街线的空间直线下界。示例时限按 600 - 30 - 直线距离 / 1.25 秒计算，只给出最乐观的发流上界。",
+    "approach": {
+      "entry_west": {
+        "crossing": {
+          "from_mm": [
+            -1470.0665,
+            -1.04,
+            433.7732
+          ],
+          "to_mm": [
+            -12,
+            -1.04,
+            12
+          ],
+          "distance_floor_m": 1517.844,
+          "stop_ceiling_s": -644.28
+        },
+        "07-low": {
+          "from_mm": [
+            -1470.0665,
+            -1.04,
+            433.7732
+          ],
+          "to_mm": [
+            49.5832,
+            0.13,
+            122.3089
+          ],
+          "distance_floor_m": 1551.24,
+          "stop_ceiling_s": -670.99
+        },
+        "09-first-step": {
+          "from_mm": [
+            -1470.0665,
+            -1.04,
+            433.7732
+          ],
+          "to_mm": [
+            121.0761,
+            1.288,
+            425.4379
+          ],
+          "distance_floor_m": 1591.166,
+          "stop_ceiling_s": -702.93
+        }
+      },
+      "entry_henan": {
+        "crossing": {
+          "from_mm": [
+            -531.7787,
+            -1.04,
+            144.0458
+          ],
+          "to_mm": [
+            -12,
+            -1.04,
+            12
+          ],
+          "distance_floor_m": 536.289,
+          "stop_ceiling_s": 140.97
+        },
+        "07-low": {
+          "from_mm": [
+            -531.7787,
+            -1.04,
+            144.0458
+          ],
+          "to_mm": [
+            49.5832,
+            0.13,
+            122.3089
+          ],
+          "distance_floor_m": 581.769,
+          "stop_ceiling_s": 104.58
+        },
+        "09-first-step": {
+          "from_mm": [
+            -531.7787,
+            -1.04,
+            144.0458
+          ],
+          "to_mm": [
+            121.0761,
+            1.288,
+            425.4379
+          ],
+          "distance_floor_m": 710.919,
+          "stop_ceiling_s": 1.26
+        }
+      },
+      "chenyi_square": {
+        "crossing": {
+          "from_mm": [
+            35.0,
+            0.13,
+            6.0
+          ],
+          "to_mm": [
+            -12,
+            -1.04,
+            12
+          ],
+          "distance_floor_m": 47.396,
+          "stop_ceiling_s": 532.08
+        },
+        "07-low": {
+          "from_mm": [
+            35.0,
+            0.13,
+            6.0
+          ],
+          "to_mm": [
+            49.5832,
+            0.13,
+            122.3089
+          ],
+          "distance_floor_m": 117.22,
+          "stop_ceiling_s": 476.22
+        },
+        "09-first-step": {
+          "from_mm": [
+            35.0,
+            0.13,
+            6.0
+          ],
+          "to_mm": [
+            121.0761,
+            1.288,
+            425.4379
+          ],
+          "distance_floor_m": 428.181,
+          "stop_ceiling_s": 227.46
+        }
+      }
+    }
+  },
+  "comparison_unit": "同一情景的 6 个分支各自全程累计 born 人数相同，取其中一项，非某时刻人数。",
+  "comparison": [
+    {
+      "name": "夫子庙情景池",
+      "archived_scores": "native_banks/fremote/fzm_pool/scores/*/o0/w*.json",
+      "paired_cases": 96,
+      "min_born": 146,
+      "median_born": 279.0,
+      "max_born": 538
+    },
+    {
+      "name": "兰桂坊R1至R4",
+      "archived_scores": "native_banks/lkf_r*/*/scores/*/o0/w*.json",
+      "paired_cases": 48,
+      "min_born": 197,
+      "median_born": 946.0,
+      "max_born": 3982
+    },
+    {
+      "name": "梨泰院R5b与R5c",
+      "archived_scores": "native_banks/itw_r5[bc]/*/scores/*/o0/w*.json",
+      "paired_cases": 16,
+      "min_born": 839,
+      "median_born": 1027.0,
+      "max_born": 1139
+    },
+    {
+      "name": "梨泰院cal32标定",
+      "archived_scores": "native_banks/itaewon_v2_cal32*/paper*/scores/*/o0/w*.json",
+      "paired_cases": 320,
+      "min_born": 955,
+      "median_born": 1704.5,
+      "max_born": 2551
+    }
+  ],
+  "massmotion_runs_started": 0
+}

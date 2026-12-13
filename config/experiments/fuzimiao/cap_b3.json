@@ -1,0 +1,38 @@
+{
+  "id": "fzm_synthetic_b3",
+  "flow_window_s": 60,
+  "rolling_people": {
+    "wende": 75,
+    "wenyuan": 70,
+    "pingjiang": 68
+  },
+  "density_cell_m": 2,
+  "density_people_m2": 2.5,
+  "density_duration_s": 10,
+  "low_speed_m_s": 0.5,
+  "low_speed_duration_s": 45,
+  "low_speed_min_people": 6,
+  "occupancy_people": {
+    "wende": 104,
+    "wenyuan": 98,
+    "pingjiang": 112,
+    "square": 180,
+    "west": 55,
+    "north": 60,
+    "east": 56,
+    "dashiba": 260,
+    "gongyuan": 280
+  },
+  "outside_pending_people": 30,
+  "terminal_unserved_people": 0,
+  "assumption": "Synthetic operating budgets for a reduced festival flow. No observed capacities or statutory limits.",
+  "buffer_facilities": [
+    "west",
+    "north",
+    "east"
+  ],
+  "buffer_limit": "external_fifo_slots",
+  "external_slot_area_m2": 20,
+  "external_queue_density_people_m2": 1.5,
+  "terminal_weight_s": 60
+}
