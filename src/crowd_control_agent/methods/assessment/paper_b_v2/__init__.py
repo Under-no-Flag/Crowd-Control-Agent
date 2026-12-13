@@ -9,6 +9,7 @@ from .feedback import (
     b1_smoothed_feedback, fit_b1_calibration,
 )
 from .physres_active import PhysResActive, ours_physres_active
+from .physres_v22 import PhysResActiveV22
 from .registry import MethodRegistry, build_method, builtin_method_registry, run_method
 from .sampling import maximin_worlds, split_online
 from .sk_search import StochasticKriging
@@ -21,5 +22,5 @@ __all__ = [
     "B5PretrainedDeepEns", "DeepEnsCalibrationRecord", "b5_pretrained_deep_ens",
     "train_b5_deep_ensemble", "B6PureCboSk", "B7CocbaCrn", "b6_pure_cbo_sk", "b7_cocba_crn",
     "maximin_worlds", "split_online", "StochasticKriging",
-    "PhysResActive", "ours_physres_active",
+    "PhysResActive", "ours_physres_active", "PhysResActiveV22",
 ]

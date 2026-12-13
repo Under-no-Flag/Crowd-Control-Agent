@@ -5,6 +5,7 @@ from statistics import mean
 
 from .contracts import BASELINE, eligible_intervention, finite, map_centre
 from .decision import decision, panel_decision
+from .interfaces import REASONS
 from .sampling import buy_block, maximin_latin_hypercube_worlds
 
 
@@ -27,6 +28,7 @@ def empirical_cvar(values, alpha=.85):
 def _paired_decision(method, task, ledger, sample, risk, *, diagnostics):
     # Matched deltas, even when B3 spends an incomplete final replication.
     risk_by_action, deltas, eligible = {}, {}, []
+    counts = dict.fromkeys(REASONS, 0)
     for a in task.actions:
         rows = [(row, sample[w, BASELINE, seed]) for (w, arm, seed), row in sample.items() if arm == a]
         if not rows:
@@ -39,11 +41,16 @@ def _paired_decision(method, task, ledger, sample, risk, *, diagnostics):
             saving=-deltas[a], hurdle=task.hurdles[a],
         ):
             eligible.append(a)
+        elif a != BASELINE:
+            # B3/B4 have one aggregate decision gate per measured arm.
+            reason = ("margin" if risk_by_action[a] > 0 else
+                      "effectiveness" if any(not r.effective for r, _ in rows) else "hurdle")
+            counts[reason] += 1
     complete = set(risk_by_action) == set(task.actions)
     action = min(eligible, key=deltas.get, default=BASELINE) if complete else BASELINE
     alert = complete and all(v > 0 for v in risk_by_action.values())
     return decision(method, ledger=ledger, action=action, alert=alert, regime="IV-a" if alert else None,
-                    diagnostics={**diagnostics, "risk_by_action": risk_by_action,
+                    diagnostics={**diagnostics, "rejection_counts": counts, "risk_by_action": risk_by_action,
                                  "paired_mean_delta": deltas, "eligible": eligible,
                                  "complete_menu_measured": complete})
 

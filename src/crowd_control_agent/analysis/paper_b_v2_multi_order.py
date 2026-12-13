@@ -8,6 +8,7 @@ simulations and verifying archive SHA-256 bindings before reading outcomes.
 from collections import Counter, defaultdict
 from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from dataclasses import dataclass, replace
 from itertools import permutations
 from pathlib import Path
@@ -19,10 +20,13 @@ from time import perf_counter
 
 from ..evaluation.open_scene_metrics import ActionFactV2, _facility_evidence, score_task_v2
 from ..evaluation.urban_oracle_v2 import classify_history_v2, classify_panel_v2
-from ..methods.assessment.paper_b_v2.contracts import REGIMES, BenchmarkTask, BranchOutcome
-from ..methods.assessment.paper_b_v2.deep_ens import DeepEnsCalibrationRecord, train_b5_deep_ensemble
+from ..methods.assessment.paper_b_v2.deep_ens import DeepEnsCalibrationRecord, _AlphaposeWorker, train_b5_deep_ensemble
 from ..methods.assessment.paper_b_v2.feedback import FeedbackCalibrationRecord, fit_b1_calibration
 from ..methods.assessment.paper_b_v2.query_ledger import ArchiveTableBackend, signed_archive_outcome
+from ..methods.assessment.paper_b_v2.contracts import REGIMES, BenchmarkTask, BranchOutcome, select_minimax_regret
+from ..methods.assessment.paper_b_v2.interfaces import (
+    ObservablePolicy, ObservationModel, REASONS, feature_hints, solve_observable_rectangle,
+)
 from ..methods.assessment.paper_b_v2.registry import builtin_method_registry
 from ..provenance import digest, read, sha
 from .paper_b_v2_diagnostic import (
@@ -39,7 +43,17 @@ ABLATION_SPECS = (
     ("Ours-noConfirm", "Ours", {"enable_confirmation": False}),
     ("Ours-noConfirm-noOCBA", "Ours", {"enable_confirmation": False, "enable_boundary_ocba": False}),
 )
-CONFIRM_METHODS = ("B6", "B7", "Ours", "Ours-noPhys")
+V22_SPECS = tuple(
+    (label, "Ours-v2.2", dict(enable_utilization_expansion=util, enable_sign_conflict_guard=conflict,
+                             enable_structural_risk=struct))
+    for label, util, conflict, struct in (
+        ("Ours-v2.2-const", False, False, False),
+        ("Ours-v2.2-util", True, False, False),
+        ("Ours-v2.2-conflict", False, True, False),
+        ("Ours-v2.2", True, True, True),
+    )
+)
+CONFIRM_METHODS = ("B6", "B7", "Ours", "Ours-noPhys", *(s[0] for s in V22_SPECS))
 
 
 @dataclass(frozen=True)
@@ -579,6 +593,10 @@ def _ablation_isolation(method_results, budgets):
         ("confirmation", "Ours", "Ours-noConfirm"),
         ("boundary_ocba_2order", "Ours-noConfirm", "Ours-noConfirm-noOCBA"),
     )
+    if any(k.startswith("Ours-v2.2@") for k in method_results):
+        pairs = tuple((label, "Ours-v2.2", other) for label, other in (
+            ("legacy", "Ours"), ("constant", "Ours-v2.2-const"), ("utilization", "Ours-v2.2-util"),
+            ("conflict", "Ours-v2.2-conflict")))
     out = {}
     for label, lhs_base, rhs_base in pairs:
         rows = {}
@@ -621,6 +639,8 @@ def _per_history_stability(histories, method_results, budgets):
     focus = ["u0", "B1", "B2"] + [
         f"{m}@{budgets[-1]}" for m in ("B3", "B4", "B5", "B6", "B7", "Ours", "Ours-noPhys", "Ours-noConfirm")
     ]
+    if any(k.startswith("Ours-v2.2@") for k in method_results):
+        focus = [k for k in method_results if k != "Oracle"]
     out = {}
     for h in histories:
         hid = h.task.history_id
@@ -640,19 +660,42 @@ def _per_history_stability(histories, method_results, budgets):
     return out
 
 
+class _PublicMacroCache:
+    """Reuse deterministic public physics only for identical fold inputs."""
+    def __init__(self, adapter):
+        self.adapter = adapter
+        self.cache = {}
+        for name in ("scene_id", "actions", "hurdles", "feature_names", "feature_bounds",
+                     "extract_feedback_signals", "build_verification_rule"):
+            setattr(self, name, getattr(adapter, name))
+
+    def __getattr__(self, name):
+        return getattr(self.adapter, name)
+
+    def predict_macro(self, task, world, action):
+        # Fold task replacements share the original public pool and observation.
+        key = task.history_id, id(task.observation), world.world_id, action
+        if key not in self.cache:
+            self.cache[key] = self.adapter.predict_macro(task, world, action)
+        return self.cache[key]
+
+
 def run_multi_order(bank_root, adapter, *, task_loader=None, budgets=DEFAULT_MULTI_BUDGETS,
-                    b5_workers=4, b5_trainer=None, registry=None, bank_label="multi-order", progress=None, enable_b5=True):
+                    b5_workers=4, b5_trainer=None, registry=None, bank_label="multi-order", progress=None,
+                    enable_b5=True, include_v22=False, obs_model=None):
     if (Path(bank_root) / "probe_plan.json").is_file():
         histories, manifest = load_fuzimiao_multi_order_bank(bank_root, adapter, bank=bank_label)
     else:
         histories, manifest = load_multi_order_bank(bank_root, adapter, task_loader=task_loader, bank=bank_label)
     return run_multi_order_evaluation(histories, adapter, manifest=manifest, budgets=budgets,
                                       b5_workers=b5_workers, b5_trainer=b5_trainer, registry=registry,
-                                      progress=progress, enable_b5=enable_b5)
+                                      progress=progress, enable_b5=enable_b5, include_v22=include_v22,
+                                      obs_model=obs_model)
 
 
 def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEFAULT_MULTI_BUDGETS,
-                               b5_workers=4, b5_trainer=None, registry=None, progress=None, enable_b5=True):
+                               b5_workers=4, b5_trainer=None, registry=None, progress=None, enable_b5=True,
+                               include_v22=False, obs_model=None):
     """Run strictly 3-way seed-isolated multi-order replay across all ordered (o_a, o_b, o_c)."""
     t0 = perf_counter()
     notify = progress or (lambda _: None)
@@ -674,14 +717,17 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
         f"({len(triples)} strict 3-way folds/history)"
     )
 
-    calibrated = "B1/B5" if enable_b5 else "B1"
+    calibrated = "/".join(([] if include_v22 else ["B1"]) + (["B5"] if enable_b5 else []))
+    evaluator = ExecutedPolicyEvaluator(adapter, obs_model)
     trainer = b5_trainer or _train_b5_multi_order
-    registry = registry if registry is not None else builtin_method_registry()
+    reuse_worker = include_v22 and enable_b5 and registry is None and b5_trainer is None
+    registry = registry if registry is not None else builtin_method_registry(include_v22=include_v22)
+    replay_adapter = _PublicMacroCache(adapter) if include_v22 else adapter
     panels = defaultdict(list)
     panels_eval_regime = defaultdict(list)
     training_receipts = {}
 
-    with tempfile.TemporaryDirectory(prefix="paper-b-v2-multi-order-") as temporary, ThreadPoolExecutor(
+    with ExitStack() as stack, tempfile.TemporaryDirectory(prefix="paper-b-v2-multi-order-") as temporary, ThreadPoolExecutor(
         max_workers=b5_workers
     ) as workers:
         # Train one leak-free B5 model and one B1 fit per (history, eval_order_idx),
@@ -696,11 +742,10 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
                 key = (h.task.history_id, eval_idx)
                 if h.track == "B":
                     train_histories = [_calibration_history(other, h) for other in train_histories]
-                b1_fits[key] = _calibrate_b1_multi_order(adapter, train_histories, online_indices)
-                _require(
-                    h.task.history_id not in b1_fits[key].history_ids,
-                    f"B1 train/test history overlap: {key}",
-                )
+                if not include_v22:
+                    b1_fits[key] = _calibrate_b1_multi_order(adapter, train_histories, online_indices)
+                    _require(h.task.history_id not in b1_fits[key].history_ids,
+                             f"B1 train/test history overlap: {key}")
                 if not enable_b5:
                     continue
                 ckpt = Path(temporary) / f"b5-{h.task.history_id}-eval-o{eval_idx}.pt"
@@ -711,15 +756,20 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
             hid, eval_idx = key
             receipt = fut.result()
             training_receipts[f"{hid}::eval_o{eval_idx}"] = receipt
-        notify(f"Calibrated {len(b1_fits)} leak-free {calibrated} (history, eval_order) folds")
+        if calibrated:
+            notify(f"Calibrated {max(len(b1_fits), len(b5_models))} leak-free {calibrated} (history, eval_order) folds")
+
+        b5_session = stack.enter_context(_AlphaposeWorker()) if reuse_worker else None
 
         def run_one(method_label, base_method, h, backend, eval_idx, fold_label, budget, **settings):
             task = backend.fold_task(budget)
-            result = registry.run_method(METHODS[base_method], task, adapter, backend, **settings)
+            if base_method == "B5" and b5_session is not None:
+                settings["replay_worker"] = b5_session
+            result = registry.run_method(METHODS[base_method], task, replay_adapter, backend, **settings)
             audit = backend.audit(result)
             _require(audit["charged_queries"] == result.queries_used, "Replay lookup count disagrees with ledger")
             _require(audit["eval_order_leaks"] == 0, "Eval order leaked into online query backend")
-            panels[method_label].append(_evaluate_fold_decision(h, eval_idx, fold_label, result, audit))
+            panels[method_label].append(evaluator.evaluate(h, eval_idx, fold_label, result, audit))
             panels_eval_regime[method_label].append(_evaluate_fold_decision(
                 h, eval_idx, fold_label, result, audit,
                 regime_override=h.per_order_classifications[eval_idx]["regime"],
@@ -729,12 +779,12 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
             fold_label = f"o{a_idx}_o{b_idx}->o{c_idx}"
             for h in histories:
                 # Held-out unranked Oracle on eval_order = c_idx
-                panels["Oracle"].append(_evaluate_fold_decision(h, c_idx, fold_label))
+                panels["Oracle"].append(evaluator.evaluate(h, c_idx, fold_label))
                 panels_eval_regime["Oracle"].append(_evaluate_fold_decision(
                     h, c_idx, fold_label, regime_override=h.per_order_classifications[c_idx]["regime"],
                 ))
                 # Zero-budget baselines
-                for m, extra in (
+                for m, extra in (("u0", {}),) if include_v22 else (
                     ("u0", {}),
                     ("B1", {"calibration": b1_fits[(h.task.history_id, c_idx)]}),
                     ("B2", {}),
@@ -756,7 +806,9 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
                             continue
                         backend = MultiOrderReplay(h, a_idx, b_idx, c_idx)
                         run_one(f"{m}@{budget}", m, h, backend, c_idx, fold_label, budget, **extra)
-                    for abl_name, base_m, extra in ABLATION_SPECS:
+                    for abl_name, base_m, extra in V22_SPECS if include_v22 else ABLATION_SPECS:
+                        if include_v22:
+                            extra = {**extra, "obs_model": obs_model}
                         backend = MultiOrderReplay(h, a_idx, b_idx, c_idx)
                         run_one(f"{abl_name}@{budget}", base_m, h, backend, c_idx, fold_label, budget, **extra)
             notify(f"Finished fold {fold_label}")
@@ -767,6 +819,13 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
         method_results[key] = {
             "ranked": key != "Oracle",
             "decisions": rows,
+            "conditional_policy": evaluator.summarize(rows),
+            "rejection_counts": {
+                reason: sum((r["decision"] or {}).get("diagnostics", {}).get(
+                    "rejection_counts", {}).get(reason, 0) for r in rows) for reason in REASONS
+            },
+            "rejection_instrumented": any("rejection_counts" in (r["decision"] or {}).get("diagnostics", {})
+                                          for r in rows),
             "summary": {view: summarize_replay(rows, view) for view in ("uniform", "centre", "worst")},
             "summary_by_eval_order_regime": {
                 view: summarize_replay(panels_eval_regime[key], view) for view in ("uniform", "centre", "worst")
@@ -809,6 +868,8 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
     )
     return {
         "schema": 1,
+        "include_v22": include_v22, "enable_b5": enable_b5, "track": histories[0].track,
+        "observation_model": _json(obs_model),
         "audit_kind": "paper_b_v2_multi_order_replay",
         "native_simulations_launched": 0,
         "elapsed_s": perf_counter() - t0,
@@ -816,7 +877,8 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
             f"只读 {n_orders} 次序留一交叉验证回放（{len(histories)} 段历史 × {len(triples)} 组有序三向次序排列"
             f" = {len(histories) * len(triples)} 个评估折；formal_benchmark_allowed={manifest['formal_benchmark_allowed']}），"
             "非论文 B 第 5.2–5.6 节五次序正式留出集结果。每折严格隔离搜索次序 o_a、独立确认次序 o_b 与未见评审次序 o_c，"
-            f"{calibrated} 仅在其余历史的在线次序（不含 o_c）上标定/训练。"
+            + (f"{calibrated} 仅在其余历史的在线次序（不含 o_c）上标定/训练。" if calibrated else "")
+            + (f" 轨道 {histories[0].track}，开发集诊断。次序排列为同一历史内的重复测量。" if include_v22 else "")
         ),
         "manifest": manifest,
         "budgets": list(budgets),
@@ -898,6 +960,8 @@ def render_multi_order(data):
             f"{name}@{budget}"
             for name in ("B3", "B4", "B5", "B6", "B7", "Ours", "Ours-noPhys", "Ours-noConfirm", "Ours-noConfirm-noOCBA")
         ] + (["Oracle"] if i == 0 else [])
+        if data.get("include_v22"):
+            order = [k for k in results if k.endswith(f"@{budget}") or (i == 0 and "@" not in k)]
         lines.extend([
             f"### B_sim = {budget}" + ("（后续档位沿用此表零预算参照与未见次序 Oracle）" if i == 0 else ""),
             "",
@@ -960,6 +1024,9 @@ def render_multi_order(data):
         "confirmation": "独立确认（Ours vs noConfirm）",
         "boundary_ocba_2order": "双次序 OCBA（noConfirm vs noConfirm-noOCBA）",
     }
+    if data.get("include_v22"):
+        labels = {k: f"v2.2 vs {k}" for k in data["ablation_isolation"]}
+        lines[-2] = "### 3.2 v2.2 与旧版及各护栏组合的配对差异"
     for key, title in labels.items():
         for b, row in data["ablation_isolation"][key].items():
             iso_rows.append((
@@ -972,28 +1039,147 @@ def render_multi_order(data):
     lines.extend([
         _table(("对照项", "B_sim", "AIAR（左 vs 右）", "SVR（左 vs 右）", "净节省", "跨次序复测格均值"), iso_rows),
         "",
-        f"## 4. 逐历史决策稳定性（最高预算 B_sim = {budgets[-1]}，{len(data['folds'])} 折分布）",
-        "",
-        _table(
-            ("历史（合并工况）", "u0", "B2", f"B4@{budgets[-1]}", f"B6@{budgets[-1]}", f"B7@{budgets[-1]}",
-             f"Ours@{budgets[-1]}", f"Ours-noConfirm@{budgets[-1]}"),
-            (
-                (
-                    f"{h['history_id']} ({h['pooled_regime']})",
-                    *(
-                        "；".join(f"{act}×{cnt}" for act, cnt in stab.get(col, {}).items()) or "—"
-                        for col in (
-                            "u0", "B2", f"B4@{budgets[-1]}", f"B6@{budgets[-1]}", f"B7@{budgets[-1]}",
-                            f"Ours@{budgets[-1]}", f"Ours-noConfirm@{budgets[-1]}",
-                        )
-                    ),
-                )
-                for h in histories
-                for stab in (data["per_history_stability"][h["history_id"]],)
-            ),
-        ),
-        "",
-        "注：`!` 表示触发超载告警，`*` 表示认证现状 `u0` 安全，`(II)` 表示输出条件核验阈值。",
-        "",
     ])
+    if data.get("include_v22"):
+        lines.extend(["## 4. 逐历史稳定性（同一历史内的次序排列）", "",
+                      _table(("历史", "方法", "决策次数"), (
+                          (hid, k, " / ".join(f"{act}×{n}" for act, n in counts.items()))
+                          for hid, methods in data["per_history_stability"].items() for k, counts in methods.items()
+                      )), ""])
+    else:
+        lines.extend([
+            f"## 4. 逐历史决策稳定性（最高预算 B_sim = {budgets[-1]}，{len(data['folds'])} 折分布）",
+            "",
+            _table(
+                ("历史（合并工况）", "u0", "B2", f"B4@{budgets[-1]}", f"B6@{budgets[-1]}", f"B7@{budgets[-1]}",
+                 f"Ours@{budgets[-1]}", f"Ours-noConfirm@{budgets[-1]}"),
+                (
+                    (
+                        f"{h['history_id']} ({h['pooled_regime']})",
+                        *(
+                            "；".join(f"{act}×{cnt}" for act, cnt in stab.get(col, {}).items()) or "—"
+                            for col in (
+                                "u0", "B2", f"B4@{budgets[-1]}", f"B6@{budgets[-1]}", f"B7@{budgets[-1]}",
+                                f"Ours@{budgets[-1]}", f"Ours-noConfirm@{budgets[-1]}",
+                            )
+                        ),
+                    )
+                    for h in histories
+                    for stab in (data["per_history_stability"][h["history_id"]],)
+                ),
+            ),
+            "",
+            "注：`!` 表示触发超载告警，`*` 表示认证现状 `u0` 安全，`(II)` 表示输出条件核验阈值。",
+            "",
+        ])
+    lines.extend(["## 5. 未见评审次序的条件策略执行", "",
+                  "按评审次序划分工况。默认按保证触发执行。R+ 列按可能触发统计。空分母为 NA。", "",
+                  _table(("方法", "II 召回", "II R−", "II R+", "有规则 R−", "有规则 R+", "条件精度",
+                          "条件 AIAR", "策略 AIAR", "策略 SVR", "策略净节省", "误降级", "可观测缺口", "规则缺口"),
+                         ((k, _pct(c["ii_rule_recall"]), _pct(c["held_order_trigger_coverage"]),
+                           _pct(c["possible"]["held_order_trigger_coverage"]), _pct(c["emitted_trigger_coverage"]),
+                           _pct(c["possible"]["emitted_trigger_coverage"]), _pct(c["conditional_eligibility_precision"]),
+                           _pct(c["conditional_aiar"]), _pct(c["policy_aiar"]), _pct(c["policy_svr"]),
+                           _num(c["policy_net_saving"]), _pct(c["false_conditional_downgrade"]),
+                           _pct(c["observable_coverage_gap"]), _pct(c["realized_rule_gap"]))
+                          for k, entry in results.items() for c in [entry["conditional_policy"]])), ""])
+    if data.get("include_v22"):
+        lines.extend(["## 6. 拒绝归因", "", "前四列按筛选格计（B3、B4 按措施计），可观测性按动作计，确认按方案计。未记录项为 NA。", "",
+                      _table(("方法", *REASONS), ((k, *(entry["rejection_counts"][r]
+                          if entry["rejection_instrumented"] else "NA" for r in REASONS))
+                          for k, entry in results.items())), ""])
     return "\n".join(lines)
+
+
+class ExecutedPolicyEvaluator:
+    """Score frozen thresholds on o_c, never using covered_world_ids as a sensor.
+
+    Primary execution uses guaranteed triggers. Possible and nominal execution
+    are separate scenarios, not statistical bounds on rates or net saving.
+    """
+    def __init__(self, adapter=None, obs_model=None):
+        self.adapter = adapter
+        self.obs_model = obs_model
+        self._optima = {}
+
+    def _optimum(self, task, model, outcomes, order):
+        key = task.history_id, id(outcomes), order
+        if key not in self._optima:
+            eligible = select_minimax_regret(task, outcomes).eligible_worlds
+            best = 0
+            for ids in eligible.values():
+                rect = solve_observable_rectangle(task.pool, ids, model.verifiable_features,
+                                                  task.tau_cond, model)
+                if rect:
+                    best = max(best, len(model.guaranteed_triggers(task.pool, rect)))
+            self._optima[key] = max(map(len, eligible.values()), default=0), best
+        return self._optima[key]
+
+    def evaluate(self, history, eval_order_idx, fold_label, result=None, replay_audit=None):
+        row = _evaluate_fold_decision(history, eval_order_idx, fold_label, result, replay_audit)
+        task = history.task
+        regime = row["eval_order_regime"]
+        outcomes = history.outcomes[eval_order_idx]
+        rule = result.conditional_thresholds if result else None
+        sensors = feature_hints(self.adapter, task)
+        obs = self.obs_model or ObservationModel(tuple(sensors))
+        g = p = nominal = frozenset()
+        if self.adapter is not None and not set(obs.verifiable_features) <= set(sensors):
+            raise ValueError("Observation model exceeds declared sensors")
+        if (rule and result.action == "u0" and rule.get("action") in task.actions[1:]
+                and rule.get("thresholds") and set(rule["thresholds"]) <= set(obs.verifiable_features)):
+            policy = ObservablePolicy(rule["action"], rule["thresholds"])
+            g, p = policy.trigger_sets(task.pool, obs)
+            nominal = {w.world_id for w in task.pool if policy.decide(w) != "u0"}
+        n = len(task.pool)
+        actual = {s["world_id"]: s for s in row["world_scores"]}
+        triggered = {w: score_task_v2(history.facts[eval_order_idx][w], rule["action"], regime,
+                                      None, False, False, task.epsilon_loss, task.hurdles,
+                                      result.queries_used, result.first_counterexample, result.wall_s,
+                                      track=history.track) for w in p | nominal}
+
+        def execute(ids):
+            scores = [triggered[w] if w in ids else actual[w] for w in outcomes]
+            return dict(triggered=[w for w in outcomes if w in ids], coverage=len(ids)/n,
+                        hits=sum(triggered[w]["hit"] for w in ids),
+                        adverse_triggers=sum(triggered[w]["adverse"] for w in ids),
+                        policy_aiar=mean(s["adverse"] for s in scores),
+                        policy_svr=mean(s["spatial_failure"] for s in scores),
+                        policy_net_saving=mean(s["gain"] for s in scores))
+
+        data = row["executed_policy"] = dict(emitted=rule is not None, usable=len(g) >= task.tau_cond*n,
+                                             guaranteed=execute(g), possible=execute(p), nominal=execute(nominal))
+        if regime == "II":
+            raw, optimum = self._optimum(task, obs, outcomes, eval_order_idx)
+            data.update(eligible_coverage=raw/n, optimal_coverage=optimum/n,
+                        observable_coverage_gap=(raw-optimum)/n,
+                        realized_rule_gap=max(0, optimum-data["guaranteed"]["hits"])/n)
+        return row
+
+    @staticmethod
+    def summarize(rows):
+        _require(rows and len({r["track"] for r in rows}) == 1, "Cannot combine tracks")
+        data = [r["executed_policy"] for r in rows]
+        ii = [r["executed_policy"] for r in rows if r["eval_order_regime"] == "II"]
+        universal = [r["executed_policy"] for r in rows if r["eval_order_regime"] in ("I", "III")]
+        emitted = [d for d in data if d["emitted"]]
+
+        def average(group, key):
+            return mean(d[key] for d in group) if group else None
+
+        def scenario(name):
+            cases = [d[name] for d in data]
+            count = sum(len(c["triggered"]) for c in cases)
+            return dict(triggered_interventions=count,
+                        held_order_trigger_coverage=average([d[name] for d in ii], "coverage"),
+                        emitted_trigger_coverage=average([d[name] for d in emitted], "coverage"),
+                        conditional_eligibility_precision=_ratio(sum(c["hits"] for c in cases), count),
+                        conditional_aiar=_ratio(sum(c["adverse_triggers"] for c in cases), count),
+                        **{k: average(cases, k) for k in ("policy_aiar", "policy_svr", "policy_net_saving")})
+
+        return dict(**scenario("guaranteed"), possible=scenario("possible"), nominal=scenario("nominal"),
+                    histories=len({r["id"] for r in rows}), folds=len(rows), ii_folds=len(ii),
+                    universal_folds=len(universal), emitted_folds=len(emitted),
+                    ii_rule_recall=average(ii, "usable"), false_conditional_downgrade=average(universal, "emitted"),
+                    observable_coverage_gap=average(ii, "observable_coverage_gap"),
+                    realized_rule_gap=average(ii, "realized_rule_gap"))

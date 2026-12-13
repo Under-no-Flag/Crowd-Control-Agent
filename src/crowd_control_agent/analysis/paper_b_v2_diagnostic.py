@@ -58,6 +58,7 @@ QUALITY = frozenset(("initialization_complete", "accounting_valid", "prefix_comp
 METHODS = {
     "u0": "status_quo", "B1": "b1_smoothed_feedback", "B2": "b2_macro_rmpc",
     "B3": "b3_map_crn", "B4": "b4_cvar_saa", "B5": "b5_pretrained_deep_ens",
+    "Ours-v2.2": "ours_physres_active_v2_2",
     "B6": "b6_pure_cbo_sk", "B7": "b7_cocba_crn", "Ours": "ours_physres_active",
 }
 BUDGET_SCAN = ("B3", "B4", "B6", "B7")
@@ -1632,13 +1633,22 @@ def main(argv=None):
     parser.add_argument("--pilot", type=Path, help="v2.1 sealed pilot directory (with --litmus)")
     parser.add_argument("--before", type=Path, help="Pre-fix litmus reference (default: existing litmus JSON)")
     parser.add_argument("--b5-workers", type=int, default=4)
+    parser.add_argument("--v22", "--include-v22", action="store_true", help="Stage 1 multi-order comparison")
+    parser.add_argument("--skip-b5", action="store_true", help="Development replay without neural training")
     args = parser.parse_args(argv)
+    if args.v22:
+        args.multi_order = True
+    if args.skip_b5 and not args.multi_order:
+        parser.error("--skip-b5 requires multi-order replay")
     if args.litmus and args.multi_order:
         parser.error("--litmus and --multi-order are mutually exclusive")
     if args.multi_order:
         from .paper_b_v2_multi_order import (
             MULTI_ORDER_DATA, MULTI_ORDER_REPORT, run_multi_order,
         )
+        if args.v22:
+            MULTI_ORDER_REPORT = Path("doc/record/2026-12-13_PhysRes-v22开发集回放.md")
+            MULTI_ORDER_DATA = Path("doc/record/assets/2026-12-13_physres_v22.json")
         banks = [args.workspace / p for p in (args.bank or [Path("v21/i21m")])]
         report_path = (args.report if args.report is not None else args.workspace / MULTI_ORDER_REPORT).resolve()
         data_path = (args.data if args.data is not None else args.workspace / MULTI_ORDER_DATA).resolve()
@@ -1651,6 +1661,7 @@ def main(argv=None):
             adapter, task_loader = _resolve_bank_adapter(bank, args.workspace)
             results.append(run_multi_order(
                 bank, adapter, task_loader=task_loader, budgets=budgets, b5_workers=args.b5_workers,
+                include_v22=args.v22, **({"enable_b5": False} if args.skip_b5 else {}),
                 bank_label=bank.name, progress=lambda msg: print(msg, flush=True),
             ))
         data, markdown = _multi_bank_report(results)

@@ -6,6 +6,7 @@ from statistics import mean, stdev
 
 from .contracts import BASELINE, eligible_intervention
 from .decision import decision, verification_options
+from .interfaces import REASONS
 from .sampling import buy_block, crn_keys
 
 
@@ -32,6 +33,25 @@ def screen_eligibility(task, panel):
         a, chosen_safe=row[a].safe, effective=row[a].effective,
         baseline_violated=row[BASELINE].violated, saving=-row[a].delta_upper,
         hurdle=task.hurdles[a])) for a in task.actions[1:]}
+
+
+def screen_rejections(task, panel, eligible):
+    """Attribute each rejected screening cell to its first failed gate."""
+    counts = dict.fromkeys(REASONS, 0)
+    for w, row in panel.items():
+        for a in task.actions[1:]:
+            if w in eligible[a]:
+                continue
+            if not row[a].safe:
+                reason = "margin"
+            elif not row[a].effective:
+                reason = "effectiveness"
+            elif not row[BASELINE].safe and not row[BASELINE].violated:
+                reason = "baseline_rescue_uncertain"
+            else:
+                reason = "hurdle"
+            counts[reason] += 1
+    return counts
 
 
 def screen_rank(panel, actions):
@@ -108,6 +128,7 @@ def confirm_screen(method_id, task, adapter, ledger, panel, split, *, vetoed, k,
     start = ledger.queries_used
     checks = []
     eligible = screen_eligibility(task, panel)
+    counts = screen_rejections(task, panel, eligible)
     universal = [a for a in task.actions[1:] if a not in vetoed and len(eligible[a]) == len(panel)]
     rank, regret = screen_rank(panel, universal)
     complete_scope = set(panel) == {w.world_id for w in task.pool}
@@ -116,12 +137,15 @@ def confirm_screen(method_id, task, adapter, ledger, panel, split, *, vetoed, k,
         if predictive_only:
             return True
         cap = split.confirmation_budget - (ledger.queries_used - start)
-        return confirm_top_k(task, ledger, panel, a, ids, split.confirmation, cap=cap,
-                             k=k, beta=beta, checks=checks, complete_block=baseline_fallback)
+        passed = confirm_top_k(task, ledger, panel, a, ids, split.confirmation, cap=cap,
+                               k=k, beta=beta, checks=checks, complete_block=baseline_fallback)
+        counts["confirmation"] += int(not passed)
+        return passed
 
     def finish(**kwargs):
         return decision(method_id, ledger=ledger, **kwargs, diagnostics={
-            **diagnostics, "screened_worlds": tuple(panel), "screen_covers_full_pool": complete_scope,
+            **diagnostics, "rejection_counts": counts,
+            "screened_worlds": tuple(panel), "screen_covers_full_pool": complete_scope,
             "scope": "predictive_full_pool" if complete_scope else "sampled_subset",
             "eligible_worlds": eligible, "worst_regret": regret, "confirmation_checks": checks,
             "screen_safe_worlds": {a: tuple(w for w in panel if panel[w][a].safe) for a in task.actions},
@@ -140,6 +164,7 @@ def confirm_screen(method_id, task, adapter, ledger, panel, split, *, vetoed, k,
         # trend if held observations already refute its upper safety envelope.
         base_passes = all(c["margin_upper"] <= panel[c["world"]][BASELINE].margin_upper
                           for c in checks if c["action"] == BASELINE)
+        counts["confirmation"] += int(not base_passes)
     if base_safe and base_passes:
         # A sampled subset cannot certify the full compatible pool.
         return finish(regime="0" if complete_scope else None,
@@ -148,9 +173,13 @@ def confirm_screen(method_id, task, adapter, ledger, panel, split, *, vetoed, k,
     baseline_counterexample = any(c["action"] == BASELINE and c["observed_violation"] for c in checks)
     if export_thresholds and (not base_safe or baseline_counterexample):
         partial = {a: ids if len(ids) < len(panel) else () for a, ids in eligible.items()}
+        considered = set()
         for a, rule, ids in verification_options(task, adapter, partial):
+            considered.add(a)
             if confirm(a, ids):
                 return finish(regime="II", thresholds=rule)
+        counts["observability"] = sum(a not in considered and len(ids) >= task.tau_cond * len(task.pool)
+                                      for a, ids in partial.items())
 
     if baseline_counterexample or any(row[BASELINE].violated for row in panel.values()):
         all_unsafe = complete_scope and all(c.violated for row in panel.values() for c in row.values())

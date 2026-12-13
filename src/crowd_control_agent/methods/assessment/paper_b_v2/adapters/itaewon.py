@@ -320,6 +320,10 @@ class ItaewonSceneAdapter:
             previous[key] = minute
         return ema
 
+    def verifiable_feature_hints(self, task):
+        self._check(task)
+        return dict(VERIFIABLE)
+
     def build_verification_rule(self, task, action, eligible_world_ids: Iterable):
         """Return the largest pure, actionable threshold box found on the task pool.
 

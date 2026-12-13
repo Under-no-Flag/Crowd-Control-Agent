@@ -1,5 +1,6 @@
 """B5 calibration and online UCB orchestration; torch stays in Alphapose."""
 
+from contextlib import nullcontext
 from dataclasses import dataclass
 import json
 import os
@@ -9,7 +10,7 @@ import subprocess
 from threading import Thread
 
 from ....provenance import digest, sha
-from .confirmation import ScreenCell, screen_eligibility, screen_rank
+from .confirmation import ScreenCell, screen_eligibility, screen_rank, screen_rejections
 from .contracts import (
     BASELINE, BenchmarkTask, BranchOutcome, WorldID, finite, public_task_context, scene_context_bounds,
 )
@@ -182,6 +183,9 @@ class B5PretrainedDeepEns:
     online_epochs: int = 12
     learning_rate: float = .001
     update_batch_size: int = 4
+    # Optional serial replay session. Each load reconstructs all five models,
+    # random streams and optimizers from the untouched calibration checkpoint.
+    replay_worker: _AlphaposeWorker | None = None
 
     def __call__(self, task, adapter, ledger):
         if (not finite(self.beta, nonnegative=True) or not _positive_int(self.online_epochs)
@@ -198,7 +202,8 @@ class B5PretrainedDeepEns:
         observed, trace = {}, []
         seen_cells = set()
         updates = 0
-        with _AlphaposeWorker() as worker:
+        session = nullcontext(self.replay_worker) if self.replay_worker is not None else _AlphaposeWorker()
+        with session as worker:
             loaded = worker.request("load", path=str(path), binding=_binding(adapter, bounds),
                                     inputs=len(features[0]))
             metadata = loaded["metadata"]
@@ -264,6 +269,7 @@ class B5PretrainedDeepEns:
         return decision("b5_pretrained_deep_ens", ledger=ledger,
                         action=rank[0] if rank else BASELINE, alert=all_unsafe,
                         regime="IV-a" if all_unsafe else None, diagnostics={
+                            "rejection_counts": screen_rejections(task, panel, eligible),
                             **runtime, "training_runtime": loaded["training_runtime"],
                             "checkpoint_sha256": checkpoint_sha256,
                             "offline_training_runs": metadata["training_runs"],

@@ -12,6 +12,7 @@ from .deep_ens import B5PretrainedDeepEns
 from .feedback import B1SmoothedFeedback
 from .physres_active import METHOD_ID as PHYSRES_ACTIVE_ID, PhysResActive
 from .query_ledger import PricedQueryLedger
+from .physres_v22 import METHOD_ID as V22_ID, PhysResActiveV22
 
 
 def _fixed(method):
@@ -67,7 +68,7 @@ class MethodRegistry:
         return replace(result, wall_s=elapsed)
 
 
-def builtin_method_registry():
+def builtin_method_registry(*, include_v22=False):
     registry = MethodRegistry()
     registry.register("status_quo", _fixed(status_quo), online=False)
     registry.register("b1_smoothed_feedback", B1SmoothedFeedback, online=False)
@@ -78,11 +79,13 @@ def builtin_method_registry():
     registry.register("b6_pure_cbo_sk", B6PureCboSk, online=True)
     registry.register("b7_cocba_crn", B7CocbaCrn, online=True)
     registry.register(PHYSRES_ACTIVE_ID, PhysResActive, online=True)
+    if include_v22:
+        registry.register(V22_ID, PhysResActiveV22, online=True)
     # The offline oracle never belongs in this online registry.
     return registry
 
 
-_DEFAULT = builtin_method_registry()
+_DEFAULT = builtin_method_registry(include_v22=True)
 
 
 def build_method(method_id, **settings):
