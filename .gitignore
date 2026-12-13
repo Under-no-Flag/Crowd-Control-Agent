@@ -1,6 +1,7 @@
 artifacts/
 calibration_probes/
 native_banks/
+out/
 pack/
 v21/
 tmp/
