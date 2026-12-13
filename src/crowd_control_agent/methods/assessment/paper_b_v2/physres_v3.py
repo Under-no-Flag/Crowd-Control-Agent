@@ -40,7 +40,8 @@ class _Ambiguity:
     """Freeze the active requirements and possible competitors for one acquisition."""
 
     def __init__(self, model, state, centre, width):
-        self.h = np.array([model.task.hurdles[a] for a in model.arms])/model.delta_scale
+        self.h = np.array([model.task.hurdles[a] for a in model.arms])/model.delta_units
+        self.cost_units = model.cost_units
         self.base = model.base
         self.n = len(model.task.actions)
         base = model.arms == BASELINE
@@ -62,10 +63,11 @@ class _Ambiguity:
         def rival(cost):
             other = np.where(self.competitors, cost, np.inf).reshape(len(cost), -1, self.n)
             return other.min(axis=2)[:, self.base//self.n]
+        j, J = physical_cost(j)*self.cost_units, physical_cost(J)*self.cost_units
         low, high = rival(j), rival(J)
         # No potentially safe competitor means no regret comparison.
         comparable = np.isfinite(low)
-        gap = psi(j-np.where(comparable, high, j), J-np.where(comparable, low, J), 1.)
+        gap = psi(j-np.where(comparable, high, j), J-np.where(comparable, low, J), self.cost_units)
         conditional = np.maximum(safety, np.maximum(hurdle, psi(-Effect, -effect, 2.)))
         values = np.stack((safety, hurdle, gap, safety, conditional), axis=1)*self.mask
         return .35*values.max(axis=(1, 2))+.65*values.sum(axis=(1, 2))/self.count, values.sum(axis=1)
@@ -89,7 +91,7 @@ class CertificateCompletionAcquisition:
         observed = {(w, a): y for (w, a, _), y in model.observations.items()}
         def rank(a):
             misses, regret, costs = 0, 0., 0.
-            blocked = False
+            blocked = not model.model("delta", a).feasible
             for w, row in model.macro.items():
                 y, base = row[a], row[BASELINE]
                 if (w, a) in observed:
@@ -100,7 +102,7 @@ class CertificateCompletionAcquisition:
                     if base.safe:
                         i = model.index[w, a]
                         slack = base.J-y.J-model.task.hurdles[a]
-                        blocked |= slack <= 2*model.noise["delta"][i]*model.delta_scale
+                        blocked |= slack <= 2*model.noise["delta"][i]*model.arm_delta_scale[a]
                 misses += int(not y.safe or not y.effective or
                               (base.safe and y.J+model.task.hurdles[a] >= base.J))
                 best = min((p.J for p in row.values() if p.safe), default=row[a].J)
@@ -112,11 +114,60 @@ class CertificateCompletionAcquisition:
             return blocked or not saves, misses, blocked, regret, costs, a
         arms = sorted({q.keys[-1][1] for q, _ in preferred}, key=rank)
         rescue = np.array([w in state.failures[BASELINE] for w in model.macro])
+        if not state.failures[BASELINE] and all(
+                row[a].J+model.task.hurdles[a] >= row[BASELINE].J
+                for a in arms for row in model.macro.values()):
+            # In a no-saving panel, spread paired probes across arms that
+            # can still reach conditional coverage, reusing paid baselines.
+            pending = []
+            for a in state.status:
+                if state.status[a] == "D":
+                    continue
+                mask = model.arms == a
+                possible = ((physical_cost(centre[1, mask]-width[1, mask])*model.arm_delta_scale[a]
+                             < -model.task.hurdles[a]) & (centre[0, mask]-width[0, mask] <= 0)
+                            & (centre[3, mask]+width[3, mask] > 0))
+                worlds = {w for w, ok in zip(model.macro, possible) if ok} - state.failures[a]
+                if len(worlds) >= model.task.tau_cond*len(model.macro):
+                    pending.extend((q, price) for q, price in blocks
+                                   if q.keys[-1][1] == a and q.keys[-1][0] in worlds)
+            if pending:
+                def info(item):
+                    q, price = item
+                    w, a, _ = q.keys[-1]
+                    # Only a safe pair supplies a delta slab. Prefer public
+                    # slack on both branches over a likely censored probe.
+                    row = model.macro[w]
+                    slack = max(0., -max(row[a].margin, row[BASELINE].margin))
+                    return width[1, model.index[w, a]]*slack/price
+                return [max(pending, key=info)]
+        # Two plausible saving policies need a common stress comparison.
+        # Probe each at its weakest saving and where it most increases
+        # public load relative to the baseline, sharing the same seed.
+        savers = [a for a in arms if all(row[a].J+model.task.hurdles[a] < row[BASELINE].J
+                                        for row in model.macro.values())]
+        if focus == "U" and len(savers) >= 2 and any(row[BASELINE].safe for row in model.macro.values()):
+            for a in savers[:2]:
+                if not model.model("delta", a).feasible:
+                    continue
+                pending = {q.keys[-1][0]: (q, price) for q, price in preferred if q.keys[-1][1] == a}
+                weak = max(model.macro, key=lambda w: model.macro[w][a].J-model.macro[w][BASELINE].J)
+                stress = max(model.macro, key=lambda w: model.macro[w][a].margin-model.macro[w][BASELINE].margin)
+                for w in (weak, stress):
+                    if w in pending:
+                        return [pending[w]]
+        # Once both saving contenders have been screened, resolve their
+        # remaining requirements and regret before probing unrelated arms.
+        viable = [a for a in savers if model.model("delta", a).feasible]
+        if focus == "U" and len(viable) >= 2 and any(row[BASELINE].safe for row in model.macro.values()):
+            arms = viable[:2]
         for a in arms:
+            if focus == "U" and not model.model("delta", a).feasible and not rescue.all():
+                continue
             mask = model.arms == a
             safety = ((centre[0, mask]+width[0, mask] > 0)
                       | (centre[3, mask]-width[3, mask] <= 0))
-            hurdle = ~rescue & (centre[1, mask]+width[1, mask] >= -model.task.hurdles[a]/model.delta_scale)
+            hurdle = ~rescue & (centre[1, mask]+width[1, mask] >= -model.task.hurdles[a]/model.arm_delta_scale[a])
             todo = {w for w, need in zip(model.macro, safety | hurdle) if need}
             pending = [(q, price) for q, price in preferred
                        if q.keys[-1][1] == a and q.keys[-1][0] in todo]
@@ -132,31 +183,42 @@ class CertificateCompletionAcquisition:
                 # For a saving-led intervention, sample the weakest relative
                 # hurdle first. The margin kernel alone misses large delta
                 # uncertainty when the paired baseline was unsafe.
-                h = model.task.hurdles[a]/model.delta_scale
+                h = model.task.hurdles[a]/model.arm_delta_scale[a]
                 saving = [(q, price) for q, price in pending
                           if model.prior["delta"][model.index[q.keys[-1][:2]]] < -h
                           and q.keys[-1][0] not in state.failures[BASELINE]]
-                if saving:
+                if saving and any(model.macro[q.keys[-1][0]][BASELINE].safe for q, _ in saving):
                     def risk(item):
                         i = model.index[item[0].keys[-1][:2]]
                         return (centre[1, i]+width[1, i]+h)/(-model.prior["delta"][i]-h)
                     if max(map(risk, saving)) > 0:
                         return [max(saving, key=risk)]
+                if focus == "U" and len(arms) > 1 and a == arms[1] and rescue.all():
+                    # With no safe baseline, choose the most uncertain
+                    # regret comparison among the remaining safety probes.
+                    lead = arms[0]
+                    gap = np.maximum(model.linear_cost_diff(a, lead), model.linear_cost_diff(lead, a))
+                    weights = dict(zip(model.macro, gap))
+                    return [max(pending, key=lambda item: weights[item[0].keys[-1][0]]/item[1])]
                 return pending
-            if focus == "U" and len(arms) >= 2 and a == arms[0] and not todo:
-                break
+
         # Resolve the largest remaining pairwise regret uncertainty.
         if len(arms) >= 2:
-            left, right = [model.arms == a for a in arms[:2]]
-            # Use paired changes when a baseline is safe and absolute
-            # costs for rescues, where no paired change is fitted.
-            gap = np.where(rescue, abs(centre[2, left]-centre[2, right])
-                           +width[2, left]+width[2, right],
-                           abs(centre[1, left]-centre[1, right])
-                           +width[1, left]+width[1, right])
+            a, b = arms[:2]
+            # Compare in physical units and complete shared-seed pairs at
+            # the worlds with the largest plausible regret.
+            if model.observations:
+                gap = np.maximum(model.linear_cost_diff(a, b), model.linear_cost_diff(b, a))
+            else:
+                left, right = [model.arms == arm for arm in (a, b)]
+                def upper(mask):
+                    cost = physical_cost(centre[2, mask]+width[2, mask])*model.cost_units[mask]
+                    delta = physical_cost(centre[1, mask]+width[1, mask])*model.delta_units[mask]
+                    return np.where(rescue, cost, delta)
+                gap = abs(upper(left)-upper(right))
             weights = dict(zip(model.macro, gap))
             return [max((item for item in preferred if item[0].keys[-1][1] in arms[:2]),
-                        key=lambda item: weights[item[0].keys[-1][0]])]
+                        key=lambda item: weights[item[0].keys[-1][0]]/item[1])]
         return preferred
 
     def select(self, state, uncertainty, candidates):
@@ -231,6 +293,92 @@ def _tails(model):
     return tuple(dict.fromkeys((first, far)))
 
 
+def _completion(model, state, tails):
+    """Screen with outer intervals, then prove completion on paid evidence only."""
+    task = model.task
+    failed = state.failures[BASELINE]
+    live = [a for a in task.actions[1:] if state.status[a] != "D"]
+    if failed and not live:
+        return "overload"
+    if failed and "U" not in state.status.values():
+        return None
+
+    groups = model.safety_groups
+    def linear(g, sign):
+        e = model.model(g)
+        return model.prior[g]+e.mean+sign*(e.width+model.noise[g])
+    lo = np.maximum(model.floor, physical(np.maximum.reduce([linear(g, -1) for g in groups])))
+    hi = np.maximum(model.floor, physical(np.maximum.reduce([linear(g, 1) for g in groups])))
+    if not model.model("effect").feasible:
+        return None
+    effective = linear("effect", -1)
+    maybe = linear("effect", 1)
+    base = np.flatnonzero(model.arms == BASELINE)
+    rescue = (lo[base] > 0) | np.array([w in failed for w in model.macro])
+    baseline = not failed and all(any((w, BASELINE, s) in model.observations
+                                      for s in task.search_seeds) for w in tails)
+    contenders = []
+    ready = []
+    for a in live:
+        ids = np.flatnonzero(model.arms == a)
+        e = model.model("delta", a)
+        threshold = -task.hurdles[a]
+        if e.feasible:
+            mid = model.prior["delta"][ids]+e.mean[ids]
+            half = e.width[ids]+model.noise["delta"][ids]
+            lower, upper = physical_cost(np.array([mid-half, mid+half]))*model.arm_delta_scale[a]
+        else:
+            lower, upper = -np.inf, np.inf
+        possible = (lo[ids] <= 0) & (maybe[ids] > 0) & (rescue | (lower < threshold))
+        possible &= [w not in state.failures[a] for w in model.macro]
+        if possible.sum() >= task.tau_cond*len(base):
+            baseline = False
+        if state.status[a] == "U" and possible.all():
+            contenders.append(a)
+            if (effective[ids] > 0).all():
+                ready.append((a, ids, rescue | (upper < threshold)))
+
+    def safe(i):
+        if hi[i] <= 0:
+            return True
+        if model.solver_mode == "linear" or hi[i] >= 1.5:
+            return False
+        return all(model.interval(g, i, False)[1] <= 0 or
+                   model.prior[g][i]+model.model(g).support(i)+model.noise[g][i] <= 0
+                   for g in groups)
+
+    if baseline and all(safe(i) for i in base):
+        return "baseline"
+    for a, ids, passed in ready:
+        if not all(safe(i) for i in ids):
+            continue
+        if any(model.solver_mode == "linear" or not model.model("delta", a).feasible or
+               model.paired_cost_diff_upper(model.cells[i][0], a, BASELINE) >= -task.hurdles[a]
+               for i in ids[~passed]):
+            continue
+        if len(contenders) == 1:
+            return "universal"
+        # Lower regret requires a definitely safe witness. Upper regret
+        # must cover every possibly safe rival, including non-universal ones.
+        def regret_bound(x, lower):
+            bound = 0.
+            for b in task.actions:
+                if x == b:
+                    continue
+                if lower:
+                    values = -model.linear_cost_diff(b, x)
+                    mask = hi[model.arms == b] <= 0
+                else:
+                    values = model.linear_cost_diff(x, b)
+                    mask = lo[model.arms == b] <= 0
+                bound = max(bound, values[mask].max(initial=0.))
+            return bound
+        worst = regret_bound(a, False)
+        if worst == 0 or all(regret_bound(b, True) > worst for b in contenders if b != a):
+            return "universal"
+    return None
+
+
 def _design(model, state, obs, tails, ledger, seeds, depth, rejects):
     task = model.task
     panel = {w: {} for w in model.macro}
@@ -264,10 +412,10 @@ def _design(model, state, obs, tails, ledger, seeds, depth, rejects):
             rescue = w in state.failures[BASELINE] or row[BASELINE].safety[0] > 0
             reason = _reason(cell, row[BASELINE], task.hurdles[a], rescue)
             if (model.solver_mode == "socp" and reason in ("hurdle", "baseline_rescue_uncertain")
-                    and remaining_solves >= 2 and cell.delta[0] < -task.hurdles[a]
+                    and model.model("delta", a).feasible and remaining_solves >= 2 and cell.delta[0] < -task.hurdles[a]
                     and state.status[a] != "D" and w not in state.failures[a]):
                 remaining_solves -= 2
-                hi = physical_cost(model.interval("delta", i)[1])*model.delta_scale
+                hi = physical_cost(model.interval("delta", i)[1])*model.arm_delta_scale[a]
                 if hi >= -task.hurdles[a]:
                     hi = min(hi, model.paired_cost_diff_upper(w, a, BASELINE))
                 cell = row[a] = Bounds(cell.safety, cell.cost, (cell.delta[0], min(hi, cell.delta[1])), cell.effect)
@@ -364,10 +512,23 @@ class PhysResActiveV3(PhysResActiveV22):
             evidence.initialize(tails, (BASELINE,))
 
         strategy = CertificateCompletionAcquisition(ledger)
+        design = None
         while True:
             model = model.hypothetical_update({r.key: r.outcome for r in ledger.call_log})
             state = _state(model, obs, cache)
-            if ledger.queries_used >= split.search_budget or not split.search:
+            stop = "incompatible" if not model.feasible else _completion(model, state, tails)
+            if stop in ("baseline", "universal"):
+                # The final design has a bounded dual-solve allowance and
+                # must also be affordable. Never stop on a screen alone.
+                rejects = dict.fromkeys(REASONS, 0)
+                candidate = _design(model, state, obs, tails, ledger, split.confirmation, depth, rejects)
+                primary = candidate[0].d1
+                if primary and (primary.action == BASELINE if stop == "baseline"
+                                else primary.action in candidate[2]):
+                    design = candidate
+                    break
+                stop = None
+            if stop or ledger.queries_used >= split.search_budget or not split.search:
                 break
             options = [QueryBlock(crn_keys(w, a, s)) for w, a, s in evidence.choices(macro, task.actions)
                        if (w, a, "margin") in state.unresolved]
@@ -375,22 +536,27 @@ class PhysResActiveV3(PhysResActiveV22):
             if q is None:
                 break
             evidence.buy(*q.keys[-1], "certificate_completion")
-        audit, checks, rejects = evidence.audit(), [], dict.fromkeys(REASONS, 0)
+        audit, checks = evidence.audit(), []
         if any(r.key[2] not in split.search for r in ledger.call_log):
             raise ValueError("Contaminated search")
         plan, eligible, regret = ConfirmationPlan(None, None, QueryBlock()), {}, {}
-        if model.feasible:
+        if design is None:
+            rejects = dict.fromkeys(REASONS, 0)
+        if design is not None:
+            plan, eligible, regret, panel = design
+        elif model.feasible and stop != "overload":
             plan, eligible, regret, panel = _design(model, state, obs, tails, ledger, split.confirmation,
                                                      depth, rejects)
 
         def finish(**kwargs):
             return decision(METHOD_ID, ledger=ledger, **kwargs, diagnostics=dict(
-                **audit, confirmation_queries=ledger.queries_used-audit["search_queries"],
+                **audit, completion_stop=stop, confirmation_queries=ledger.queries_used-audit["search_queries"],
                 confirmation_checks=checks, confirmation_plan=plan, planned_confirmation_cost=len(plan.union.keys),
                 action_states=state.status, coverage_upper=state.coverage, eligible_worlds=eligible,
                 failure_witnesses={a: tuple(w for w in macro if w in bad) for a, bad in state.failures.items()},
                 tail_worlds=tails, inference=model.assumption_provenance, model_incompatible=not model.feasible,
-                rejection_counts=rejects, worst_regret=regret, settings=self))
+                rejection_counts=rejects, settings=self,
+                worst_regret={a: v if np.isfinite(v) else None for a, v in regret.items()}))
 
         for role, policy, q in (("primary", plan.d1, plan.q1), ("backup", plan.d2, plan.q2)):
             if not policy:
@@ -416,6 +582,8 @@ class PhysResActiveV3(PhysResActiveV22):
             reversal = any(min(v) < 0 < max(v) for a, b in combinations(regret, 2)
                            for v in [[sum(row[a].cost)-sum(row[b].cost) for row in panel.values()]])
             return finish(action=policy.action, regime="III" if reversal else "I")
+        if stop == "overload" and all(len(bad) == len(macro) for bad in state.failures.values()):
+            return finish(alert=True, regime="IV-a")
         if not model.feasible or state.failures[BASELINE] or any(c["baseline_violated"] for c in checks):
             return finish(alert=True, regime="IV-b")
         return finish()

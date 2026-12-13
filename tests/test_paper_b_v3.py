@@ -1,4 +1,5 @@
 """Zero-simulation Stage 2 checks."""
+from dataclasses import replace
 import json
 from time import perf_counter
 
@@ -107,7 +108,7 @@ def test_jammed_costs_do_not_enter_recovery():
     u = model(Scene(), t)
     macro = {w: {**row, "e": BranchOutcome(100., 1e9, True)} for w, row in u.macro.items()}
     v = RkhsSocpUncertaintySet(t, macro)
-    assert (v.scale, v.delta_scale) == (98., 42.5)
+    assert v.arm_cost_scale["a"] == 65.5 and v.arm_delta_scale["a"] == 44.5
     jam = BranchOutcome(100., 1e9, True)
     safe = BranchOutcome(-.29, 60, True)
     v = v.hypothetical_update({(0, "a", 11): safe, (0, "e", 11): jam})
@@ -260,7 +261,11 @@ def test_small_budget_focus_and_regret_pair():
     ledger = PricedQueryLedger(t, lambda h, w, a, s: scene.predict_macro(t, t.pool[w], a))
     r = PhysResActiveV3()(t, scene, ledger)
     search = [rec.key[1] for rec in ledger.call_log if rec.charged and rec.key[2] == 11]
-    assert r.action == "a" and search.count("a") >= 2
+    # Unsafe baselines yield no paid delta slabs. At radius 2 the arm's
+    # own scale cannot prove a hurdle on the remaining worlds.
+    assert not r.diagnostics["worst_regret"] and search.count("a") >= 2
+    tight = PricedQueryLedger(t, lambda h, w, a, s: scene.predict_macro(t, t.pool[w], a))
+    assert PhysResActiveV3(cost_radius=.75)(t, scene, tight).action == "a"
     assert set(search) == {"u0", "a"}
 
     # With eligibility settled, target the largest uncertainty between
@@ -300,3 +305,107 @@ def test_singleton_power_and_multiple_groups():
     K = np.array([[[1., .9], [.9, 1.]], np.eye(2)])
     assert kernel_complexity(K, 1, .5, price=2) == 4
     assert elimination([[0, 0]], [[1, 0]], [2, 2])["B_joint"] is None
+
+@pytest.mark.parametrize("case,stop", [("0", "baseline"), ("I", "universal"),
+                                       ("IV-a", "overload"), ("tie", None)])
+def test_completion_stops_only_when_resolved(case, stop):
+    class PublicScene(Scene):
+        def predict_macro(self, t, world, action):
+            if action == "u0":
+                if case == "IV-a":
+                    return BranchOutcome(.4, 110, False, conservation_margin_lower_bound=.2)
+                return BranchOutcome(-.6, 110, False)
+            if case == "IV-a":
+                return BranchOutcome(.4, 140, True, conservation_margin_lower_bound=.2)
+            saves = (case == "I" and action == "a") or (case == "tie" and action in ("a", "b"))
+            return BranchOutcome(-.6, 60 if saves else 170, True)
+
+    t, scene = task(32, seeds=(11, 22, 33)), PublicScene()
+    ledger = PricedQueryLedger(t, lambda h, w, a, s: scene.predict_macro(t, t.pool[w], a))
+    result = PhysResActiveV3()(t, scene, ledger)
+    d = result.diagnostics
+    assert d["completion_stop"] == stop
+    if stop:
+        assert d["search_queries"] <= d["search_budget"] // 2
+    else:
+        assert d["search_queries"] == d["search_budget"]
+        assert all(d["worst_regret"][a] > 0 for a in ("a", "b"))
+    paid = [r.key[2] for r in ledger.call_log if r.charged]
+    assert all(s == 11 for s in paid[:d["search_queries"]])
+    assert all(s in (22, 33) for s in paid[d["search_queries"]:])
+    if case == "IV-a":
+        assert result.regime_estimate == "IV-a"
+        assert result.alert and not d["model_incompatible"] and not d["confirmation_queries"]
+    elif case == "0":
+        assert result.certified_baseline and d["confirmation_queries"]
+    else:
+        assert result.action in (("a", "b") if case == "tie" else ("a",)) and d["confirmation_queries"]
+
+
+def test_cost_contradictions_are_local_and_safety_is_strict():
+    u = model(Scene(base=-.5), task())
+    paid = {(0, a, s): u.macro[0][a] for a in ("u0", "a", "b") for s in (11, 22)}
+    paid[0, "a", 22] = replace(paid[0, "a", 22], J=100000.)
+    v = u.hypothetical_update(paid)
+    assert v.feasible and not v.violating_groups
+    assert {"J:a", "delta:a"} <= set(v.assumption_provenance["cost_violating_channels"])
+    assert v.bounds(0, "a").cost == (0., np.inf)
+    assert v.bounds(0, "a").delta == (-np.inf, np.inf)
+    assert v.paired_cost_diff_upper(0, "a", "u0") == np.inf
+    assert v.bounds(0, "b").delta[1] < -2
+    paid[0, "a", 22] = BranchOutcome(.5, 60, True)
+    bad = u.hypothetical_update(paid)
+    assert not bad.feasible and "margin" in bad.violating_groups
+
+
+def test_extra_expensive_action_cannot_change_paired_hurdle():
+    class Extended(Scene):
+        def predict_macro(self, t, w, a):
+            if a == "dummy":
+                return BranchOutcome(-.5, 100110, True)
+            return super().predict_macro(t, w, a)
+
+    t = task()
+    extra = replace(t, actions=t.actions+("dummy",), hurdles={**t.hurdles, "dummy": 10000})
+    def paid(t):
+        u = model(Extended(base=-.5), t)
+        return u.hypothetical_update({(0, a, 11): row for a, row in u.macro[0].items()})
+    u, v = paid(t), paid(extra)
+    assert u.arm_delta_scale["a"] == v.arm_delta_scale["a"] == 44.5
+    assert v.arm_delta_scale["dummy"] == 100000
+    for w in u.macro:
+        assert v.bounds(w, "a").delta == pytest.approx(u.bounds(w, "a").delta)
+    assert v.bounds(0, "a").delta[1] < -t.hurdles["a"]
+
+
+def test_direct_difference_needs_shared_safe_seed():
+    u = model(Scene(base=-.5), task())
+    a, b = u.macro[0]["a"], u.macro[0]["b"]
+    v = u.hypothetical_update({(0, "a", 11): a, (0, "b", 22): b})
+    indirect = v.paired_cost_diff_upper(0, "a", "b")
+    assert v.hypothetical_update({(0, "b", 11): BranchOutcome(.2, 10000, True)}).paired_cost_diff_upper(
+        0, "a", "b") == pytest.approx(indirect)
+    paired = v.hypothetical_update({(0, "b", 11): b})
+    assert a.J-b.J <= paired.paired_cost_diff_upper(0, "a", "b") < indirect
+    assert paired.paired_cost_diff_upper(0, "b", "a") >= b.J-a.J
+    for w, row in u.macro.items():
+        assert paired.paired_cost_diff_upper(w, "a", "b") >= row["a"].J-row["b"].J-1e-8
+
+def test_resolved_reversal_chooses_minimax_over_mean():
+    class Reversal(Scene):
+        def predict_macro(self, t, w, a):
+            # Mean costs are 65 versus 70, worst regrets are 20 versus 10.
+            costs = {"u0": 120, "a": 60 if w.world_id else 90, "b": 70}
+            return BranchOutcome(-.7, costs[a], a != "u0")
+
+    t = replace(task(32, n=6, seeds=(11, 22, 33)), actions=("u0", "a", "b"),
+                hurdles={"u0": 0, "a": 2, "b": 2})
+    scene = Reversal()
+    ledger = PricedQueryLedger(t, lambda h, w, a, s: scene.predict_macro(t, t.pool[w], a))
+    result = PhysResActiveV3()(t, scene, ledger)
+    d = result.diagnostics
+    assert result.action == "b" and result.regime_estimate == "III"
+    assert d["completion_stop"] == "universal" and d["search_queries"] < d["search_budget"]
+    assert 10 <= d["worst_regret"]["b"] < 20 <= d["worst_regret"]["a"]
+    paid = {r.key for r in ledger.call_log if r.charged}
+    assert {(0, a, 11) for a in t.actions} <= paid

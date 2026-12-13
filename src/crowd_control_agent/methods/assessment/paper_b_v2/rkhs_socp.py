@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from copy import copy
 from functools import lru_cache
+from itertools import combinations
 from typing import Literal
 
 import numpy as np
@@ -74,7 +75,7 @@ def _factor(k):
         return q*np.sqrt(v.clip(0))
 
 
-class Envelope:
+class _LinearRecovery:
     """One normalized residual channel. Rows of K are indexed by pool cell."""
 
     def __init__(self, kernel, indices, y, noise, radius, upper_noise=None):
@@ -83,14 +84,9 @@ class Envelope:
         self.y, self.noise = np.asarray(y, float), np.asarray(noise, float)
         self.k = k = kernel[i]
         self.gram = gram = k[:, i]
-        self.F = _factor(gram)
         self.upper_noise = (self.noise if upper_noise is None
                             else np.broadcast_to(upper_noise, self.y.shape))
         self.upper = ~np.isposinf(self.upper_noise)
-        self.A = np.vstack((self.F[self.upper], -self.F))
-        self.b = np.r_[(self.y+self.upper_noise)[self.upper], self.noise-self.y]
-        self.theta = self._minimum()
-        self.feasible = self.theta is not None and np.linalg.norm(self.theta) <= radius+1e-8
         self.W = w = np.linalg.solve(gram + 1e-5*np.eye(len(i)), k)
         # For the linear outer bound only, close missing faces at the
         # pointwise RKHS ball bound. Never reuse a censored value as an upper.
@@ -99,8 +95,19 @@ class Envelope:
         self.power2 = (kernel.diagonal()-np.sum(w*(2*k-gram@w), axis=0)).clip(0)
         self.linear_noise = .5*(high+self.noise)
         self.width = radius*np.sqrt(self.power2) + self.linear_noise @ abs(w)
+
+class Envelope(_LinearRecovery):
+    """One RKHS ball and its paid slabs, with dual support certificates."""
+
+    def __init__(self, kernel, indices, y, noise, radius, upper_noise=None):
+        super().__init__(kernel, indices, y, noise, radius, upper_noise)
+        self.F = _factor(self.gram)
+        self.A = np.vstack((self.F[self.upper], -self.F))
+        self.b = np.r_[(self.y+self.upper_noise)[self.upper], self.noise-self.y]
+        self.theta = self._minimum()
+        self.feasible = self.theta is not None and np.linalg.norm(self.theta) <= radius+1e-8
         self.cache = {}
-        self.projection = np.linalg.lstsq(self.F, k, rcond=None)[0]
+        self.projection = np.linalg.lstsq(self.F, self.k, rcond=None)[0]
         self.gaps = {}
 
     def _minimum(self):
@@ -248,7 +255,8 @@ class RkhsSocpUncertaintySet:
         if solver_mode not in ("linear", "socp") or any(not np.isfinite(r) or r < 0 for r in (radius, cost_radius)):
             raise ValueError("Invalid recovery settings")
         self.cost_radius = cost_radius
-        self.task, self.macro, self.radius = task, macro, radius
+        self.task, self.radius = task, radius
+        self.macro = {w.world_id: macro[w.world_id] for w in task.pool}
         self.solver_mode, self.signed = solver_mode, enable_signed_low_rank
         self.cells = tuple((w.world_id, a) for w in task.pool for a in task.actions)
         self.index = {key: i for i, key in enumerate(self.cells)}
@@ -260,16 +268,20 @@ class RkhsSocpUncertaintySet:
                                is not None else -np.inf for p in preds])
         m = np.array([p.margin for p in preds])
         costs = np.array([p.J for p in preds])
-        floor = max(1., max(task.hurdles.values()))
         matrix = costs.reshape(len(task.pool), -1)
-        changes = abs(matrix[:, 1:]-matrix[:, :1])
-        self.scale = max(floor, np.median(np.median(matrix, axis=0)))
-        self.delta_scale = max(floor, np.median(np.median(changes, axis=0)) if changes.size else 0.)
-        self.prior = {"margin": compress(m), "J": compress_cost(costs/self.scale),
-                      "delta": compress_cost((costs-costs[base])/self.delta_scale),
+        self.arm_cost_scale = {}
+        self.arm_delta_scale = {}
+        for k, a in enumerate(task.actions):
+            floor = max(1., task.hurdles[a])
+            self.arm_cost_scale[a] = max(floor, float(np.median(abs(matrix[:, k]))))
+            self.arm_delta_scale[a] = max(floor, float(np.median(abs(matrix[:, k]-matrix[:, 0]))))
+        self.cost_units = np.array([self.arm_cost_scale[a] for a in arms])
+        self.delta_units = np.array([self.arm_delta_scale[a] for a in arms])
+        self.prior = {"margin": compress(m), "J": compress_cost(costs/self.cost_units),
+                      "delta": compress_cost((costs-costs[base])/self.delta_units),
                       "effect": np.array([1. if p.effective else -1. for p in preds])}
-        util = np.clip((m+.25)/.35, 0, 1)
-        self.noise = {"J": .02+.06*util, "delta": .02+.06*np.maximum(util, util[base]),
+        self.util = util = np.clip((m+.25)/.35, 0, 1)
+        self.noise = {"J": .02+.06*util, "delta": self._pair_noise(util, util[base]),
                       "effect": np.full(len(m), .01)}
         features = np.array([normalize_features(w.features, task.observation.feature_bounds) for w in task.pool])
         self.x = x = np.repeat(features, len(task.actions), axis=0)
@@ -288,13 +300,27 @@ class RkhsSocpUncertaintySet:
             self.noise[g] = .035+.09*np.clip((raw+.25)/.35, 0, 1)+.015*structural
             phi = np.tanh(np.column_stack((-own, spill, raw-raw[base]))/.25)
             self.kernels[g] = signed_kernel(x, phi, arms, self.signed)
-        for g in ("J", "delta", "effect"):
-            self.kernels[g] = self.kernels["margin"]
+        self.kernels["effect"] = self.kernels["margin"]
+        # Independent world kernels. The block matrix is used only for
+        # vectorized linear acquisition, never for a shared norm constraint.
+        same = np.equal.outer(arms, arms)
+        self.kernels["J"] = self.kernels["margin"]*same
+        # Nearby worlds borrow strength only when the public normalized
+        # change is similar as well. Each arm has its own unit and ball.
+        z = np.column_stack((x/np.sqrt(x.shape[1]), .5*self.prior["delta"]))
+        r = np.sqrt(3)*cdist(z, z)
+        self.kernels["delta"] = same*(1+r)*np.exp(-r)
         self._condition(dict(observations or {}))
+
+    @staticmethod
+    def _pair_noise(left, right):
+        return np.minimum(.025, .015+.04*np.maximum(left, right))
 
     def _condition(self, observations):
         self.observations = observations
         self.models = {}
+        self.pairs = {}
+        self.linear_diffs = {}
         self.samples = {}
         self._append(observations)
 
@@ -307,29 +333,35 @@ class RkhsSocpUncertaintySet:
             values = {g: min(float(compress(v)), .35) for g, v in values.items()}
             values["effect"] = 1. if y.effective else -1.
             if y.safe:
-                values["J"] = compress_cost(y.J/self.scale)
+                values["J"] = compress_cost(y.J/self.cost_units[i])
             base = self.observations.get((w, BASELINE, s))
-            if y.safe and base and base.safe:
-                values["delta"] = compress_cost((y.J-base.J)/self.delta_scale)
+            if a != BASELINE and y.safe and base and base.safe:
+                values["delta"] = compress_cost((y.J-base.J)/self.delta_units[i])
             for g, v in values.items():
                 self.samples.setdefault(g, []).append((i, v-self.prior[g][i], g in censored))
 
     def channel_radius(self, g):
         return self.cost_radius if g in ("J", "delta") else self.radius
 
-    def model(self, g):
-        if g not in self.models:
+    def model(self, g, action=None):
+        key = g, action
+        if key not in self.models:
             data = self.samples.get(g, ())
+            if action is not None:
+                data = [r for r in data if self.cells[r[0]][1] == action]
             idx = [i for i, _, _ in data]
             noise = self.noise[g][idx]
             upper = np.where([c for _, _, c in data], np.inf, noise)
-            self.models[g] = Envelope(self.kernels[g], idx, [v for _, v, _ in data],
-                                      noise, self.channel_radius(g), upper_noise=upper)
-        return self.models[g]
+            # A stacked cost design supplies acquisition weights only.
+            # There is deliberately no joint cost feasibility test.
+            cls = _LinearRecovery if action is None and g in ("J", "delta") else Envelope
+            self.models[key] = cls(self.kernels[g], idx, [v for _, v, _ in data],
+                                   noise, self.channel_radius(g), upper_noise=upper)
+        return self.models[key]
 
     @property
     def violating_groups(self):
-        bad = [g for g in self.samples if not self.model(g).feasible]
+        bad = [g for g in self.samples if g not in ("effect", "J", "delta") and not self.model(g).feasible]
         if any(y.margin < self.floor[self.index[w, a]]-1e-9
                for (w, a, _), y in self.observations.items()):
             bad.append("conservation")
@@ -341,9 +373,16 @@ class RkhsSocpUncertaintySet:
 
     @property
     def assumption_provenance(self):
+        bad = [f"{g}:{a}" for g in ("J", "delta") for a in self.task.actions
+               if not self.model(g, a).feasible]
+        for a, b in combinations(sorted(self.task.actions[1:]), 2):
+            pair = self._pair(a, b)
+            if pair and not pair[0].feasible:
+                bad.append(f"pair:{a}:{b}")
         return dict(radius=self.radius, cost_radius=self.cost_radius, cost_knee=2., solver_mode=self.solver_mode, signed=self.signed,
                     violating_groups=self.violating_groups, channels=tuple(self.samples),
-                    cost_scale=float(self.scale), delta_scale=float(self.delta_scale),
+                    arm_cost_scale=self.arm_cost_scale, arm_delta_scale=self.arm_delta_scale,
+                    cost_violating_channels=tuple(bad), delta_noise=(.015, .04, .025),
                     compression=.15, post_jam_lower_cap=.35, cost_noise=(.02, .06),
                     disturbance=(.035, .09, .015))
 
@@ -357,7 +396,12 @@ class RkhsSocpUncertaintySet:
             out._condition({**self.observations, **new})
         else:
             out.observations = {**self.observations, **new}
-            out.models = {}
+            # A cost ball only changes when that arm receives a new slab.
+            changed = {a for _, a, _ in new}
+            out.models = {key: value for key, value in self.models.items()
+                          if key[1] is not None and key[1] not in changed}
+            out.pairs = {}
+            out.linear_diffs = {}
             out.samples = {g: list(rows) for g, rows in self.samples.items()}
             out._append(new)
         return out
@@ -366,11 +410,13 @@ class RkhsSocpUncertaintySet:
         return frozenset(w for (w, a, _), y in self.observations.items() if a == action and not y.safe)
 
     def kernel_power(self, group, world_id, action):
-        return self.model(group).power(self.index[world_id, action])
+        return self.model(group, action if group in ("J", "delta") else None).power(self.index[world_id, action])
 
     def interval(self, g, j, exact=True):
-        e = self.model(g)
+        e = self.model(g, self.cells[j][1] if g in ("J", "delta") else None)
         if not e.feasible:
+            if g in ("J", "delta", "effect"):
+                return -np.inf, np.inf
             raise ValueError("Empty version space")
         p, d = self.prior[g][j], self.noise[g][j]
         if exact and self.solver_mode == "socp":
@@ -389,27 +435,75 @@ class RkhsSocpUncertaintySet:
         safety = [self.interval(g, j, exact) for g in self.safety_groups]
         lo, hi = (max(v) for v in zip(*safety))
         lo, hi = np.maximum(self.floor[j], physical([lo, hi]))
-        cost = np.maximum(0., physical_cost(self.interval("J", j, exact))*self.scale)
-        delta = (0., 0.) if action == BASELINE else physical_cost(self.interval("delta", j, exact))*self.delta_scale
+        cost = np.maximum(0., physical_cost(self.interval("J", j, exact))*self.cost_units[j])
+        delta = (0., 0.) if action == BASELINE else physical_cost(self.interval("delta", j, exact))*self.delta_units[j]
         return Bounds((float(lo), float(hi)), tuple(map(float, cost)), tuple(map(float, delta)),
                       tuple(map(float, self.interval("effect", j, exact))))
+
+    def _pair(self, a, b):
+        if (a, b) in self.pairs:
+            return self.pairs[a, b]
+        rows = [(self.index[w, a]//len(self.task.actions), y.J-z.J)
+                for (w, arm, seed), y in self.observations.items()
+                if arm == a and y.safe and (z := self.observations.get((w, b, seed))) and z.safe]
+        if not rows:
+            self.pairs[a, b] = None
+            return None
+        diff = np.array([r[a].J-r[b].J for r in self.macro.values()])
+        scale = max(1., np.median(abs(diff)), .1*min(self.arm_delta_scale[a], self.arm_delta_scale[b]))
+        prior = compress_cost(diff/scale)
+        left, right = (np.flatnonzero(self.arms == arm) for arm in (a, b))
+        noise = self._pair_noise(self.util[left], self.util[right])
+        K = self.kernels["J"]
+        kernel = .5*(K[np.ix_(left, left)]+K[np.ix_(right, right)])
+        idx, values = map(np.asarray, zip(*rows))
+        e = Envelope(kernel, idx, compress_cost(values/scale)-prior[idx], noise[idx], self.cost_radius)
+        self.pairs[a, b] = e, prior, noise, scale
+        return self.pairs[a, b]
+
+    def _difference(self, a, b, world=None):
+        """Use independent endpoints in physical units, plus any direct CRN slab."""
+        def endpoint(g, arm, sign):
+            if g == "delta" and arm == BASELINE:
+                return 0.
+            e = self.model(g, arm)
+            if not e.feasible:
+                return np.inf
+            units = self.arm_delta_scale if g == "delta" else self.arm_cost_scale
+            if world is None:
+                mask = self.arms == arm
+                upper = sign*(self.prior[g][mask]+e.mean[mask])+e.width[mask]+self.noise[g][mask]
+            else:
+                i = self.index[world, arm]
+                upper = sign*self.prior[g][i]+e.support(i, sign)+self.noise[g][i]
+            return physical_cost(upper)*units[arm]
+
+        best = np.minimum(endpoint("J", a, 1)+endpoint("J", b, -1),
+                          endpoint("delta", a, 1)+endpoint("delta", b, -1))
+        if BASELINE not in (a, b):
+            pair = self._pair(*sorted((a, b)))
+            if pair and pair[0].feasible:
+                e, prior, noise, scale = pair
+                sign = 1 if a < b else -1
+                if world is None:
+                    upper = sign*(prior+e.mean)+e.width+noise
+                else:
+                    k = self.index[world, a]//len(self.task.actions)
+                    upper = sign*prior[k]+e.support(k, sign)+noise[k]
+                best = np.minimum(best, physical_cost(upper)*scale)
+        return best
+
+    def linear_cost_diff(self, a, b):
+        """Vectorized outer bounds for screening the worst world."""
+        if (a, b) not in self.linear_diffs:
+            value = self._difference(a, b) if a != b else 0.
+            self.linear_diffs[a, b] = np.broadcast_to(value, (len(self.macro),))
+        return self.linear_diffs[a, b]
 
     def paired_cost_diff_upper(self, world_id, a, b):
         if a == b:
             return 0.
-        i, j = self.index[world_id, a], self.index[world_id, b]
-        def upper(g, scale):
-            e = self.model(g)
-            # A compressed difference cannot itself be inverted. Outside the
-            # linear region use the difference of monotone endpoint bounds.
-            left, right = self.interval(g, i, False), self.interval(g, j, False)
-            if max(map(abs, (*left, *right))) > 2:
-                return scale*(physical_cost(left[1])-physical_cost(right[0]))
-            if self.solver_mode == "socp":
-                u = e.support(i, other=j)
-            else:
-                w = e.W[:, i]-e.W[:, j]
-                c = e.representer(i, j)
-                u = w@e.y + e.B*np.linalg.norm(c-np.r_[w@e.F, 0.])+abs(w)@e.noise
-            return scale*(self.prior[g][i]-self.prior[g][j]+u+self.noise[g][i]+self.noise[g][j])
-        return float(min(upper("J", self.scale), upper("delta", self.delta_scale)))
+        if self.solver_mode == "linear":
+            k = self.index[world_id, a]//len(self.task.actions)
+            return float(self.linear_cost_diff(a, b)[k])
+        return float(self._difference(a, b, world_id))
