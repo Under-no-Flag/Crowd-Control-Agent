@@ -66,18 +66,19 @@ def _score_group(out, inputs, history, seed, source):
                 and receipt["sqlite_quick_check"] == "ok" and receipt["success"]
                 and receipt["max_mass_residual"] == receipt["exit_errors"] == 0,
                 f"The reference roster, seed or prefix changed at {branch}")
+        geometry = urban_wine.host_path(job["geometry"])
+        host_job = {**job, "geometry": str(geometry)}
         if grids is None:
-            geometry = urban_wine.host_path(job["geometry"])
             require(sha(geometry) == scene["geometry_sha256"], "Changed native geometry before truth scoring")
-            grids = urban_gate2_replay.registered_grids({**job, "geometry": str(geometry)}, scene, settings)
-            sections, buffers = capacity_replay._regions(job, scene, read(geometry), profile)
+            grids = urban_gate2_replay.registered_grids(host_job, scene, settings)
+            sections, buffers = capacity_replay._regions(host_job, scene, read(geometry), profile)
         binding = _sealed_input(out, history_id, seed, arm)
         proof[arm] = binding
         cache = out / "evaluation" / "measurements" / history_id / str(seed) / (arm + ".json")
-        measured = urban_route_construction._read_measurement(branch, job, receipt, cache, {"native": binding, "analysis": source},
+        measured = urban_route_construction._read_measurement(branch, host_job, receipt, cache, {"native": binding, "analysis": source},
                                                             scene, settings, grids, False)
         branch_measures[arm] = measured
-        scored = capacity_replay._physical_replay(branch, job, receipt, scene, settings, sections, buffers,
+        scored = capacity_replay._physical_replay(branch, host_job, receipt, scene, settings, sections, buffers,
                                                  profile["rolling_flow"], measured,
                                                  queue_storage=profile["queue_storage"])
         require(receipt["departed"] + measured["unserved_at_end"] == len(roster),
