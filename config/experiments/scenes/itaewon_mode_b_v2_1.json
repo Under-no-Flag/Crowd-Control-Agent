@@ -1,0 +1,366 @@
+{
+  "id": "itaewon_2022_v2_1",
+  "status": "v2_1_prospective_natural_track_a",
+  "model": "models/itaewon/itaewon_2022_walkable_v3.mm",
+  "geometry": "models/itaewon/geometry_walkable_v3.json",
+  "model_sha256": "64667a48c0378ff8d5b9cf7eb292628c32f09420639e9f528b1751394474fa31",
+  "geometry_sha256": "e12650633ff40fbd4deb6cc8a85a1571eeb0399b10e77f4044f36cf4526730e4",
+  "engine_version": "11.0.12.0",
+  "simulation_threads": 8,
+  "source_notes": [
+    "models/itaewon/依据.md",
+    "models/itaewon/全域步行面依据.md"
+  ],
+  "map_attribution": "© OpenStreetMap contributors (ODbL)",
+  "route_choice": "massmotion_natural_origin_activity_destination",
+  "route_choice_verification": "Check actual bidirectional use of the main slope and legal diversion to each connected bypass.",
+  "study_outcomes": [
+    "early_congestion",
+    "counterflow_lockup",
+    "queue_spillback"
+  ],
+  "topology": {
+    "main_slope": "main_slope",
+    "west_bypass": "western_bypass",
+    "east_bypass": "eastern_bypass",
+    "hotel_east_courtyard_connection": false,
+    "station_to_north_west_centerline_m": {
+      "main_slope": 95.74,
+      "western_bypass": 165.22,
+      "eastern_bypass": 239.64
+    }
+  },
+  "routes": [
+    {
+      "id": "Q1",
+      "origin": "S_WEST",
+      "destination": "S_EAST",
+      "arrival": "south_lateral"
+    },
+    {
+      "id": "Q2",
+      "origin": "S_EAST",
+      "destination": "S_WEST",
+      "arrival": "south_lateral"
+    },
+    {
+      "id": "Q3a",
+      "origin": "S_STATION",
+      "destination": "N_WEST",
+      "activity": "north_west_food_street",
+      "arrival": "station_pulse"
+    },
+    {
+      "id": "Q3b",
+      "origin": "S_STATION",
+      "destination": "N_EAST",
+      "activity": "north_east_food_street",
+      "arrival": "station_pulse"
+    },
+    {
+      "id": "Q4a",
+      "origin": "north_west_food_street",
+      "destination": "S_STATION",
+      "alternate_destination": "S_EAST",
+      "arrival": "initial_residents_release"
+    },
+    {
+      "id": "Q4b",
+      "origin": "north_east_food_street",
+      "destination": "S_WEST",
+      "arrival": "initial_residents_release"
+    },
+    {
+      "id": "Q5",
+      "origin": "N_WEST",
+      "destination": "N_EAST",
+      "activity": "north_east_food_street",
+      "arrival": "north_lateral"
+    },
+    {
+      "id": "Q6",
+      "origin": "N_EAST",
+      "destination": "N_WEST",
+      "activity": "north_west_food_street",
+      "arrival": "north_lateral"
+    }
+  ],
+  "activities": {
+    "north_west_food_street": {
+      "placement_reference": "food_street_inner_west",
+      "voluntary_pause_probability": 0.3,
+      "complete_dwell_s": [
+        15,
+        75
+      ]
+    },
+    "north_east_food_street": {
+      "placement_reference": "food_street_east_inner",
+      "voluntary_pause_probability": 0.3,
+      "complete_dwell_s": [
+        15,
+        75
+      ]
+    }
+  },
+  "observations": {
+    "timing": "observed_at <= available_at <= issue_time",
+    "normal_features": [
+      "occupancy_people",
+      "directional_crossings_people"
+    ],
+    "base_latency_s": [
+      2,
+      3
+    ],
+    "public_sensors": [
+      {
+        "id": "south_street",
+        "coverage": [
+          "station_buffer",
+          "itaewon_road_approach"
+        ],
+        "view": "south receiving flow and buffer"
+      },
+      {
+        "id": "south_slope_mouth",
+        "coverage": [
+          "main_south_landing"
+        ],
+        "view": "main slope south mouth directional flow"
+      }
+    ],
+    "verification_only_sensors": [
+      {
+        "id": "north_blind_approach",
+        "coverage": [
+          "food_street_inner_west",
+          "food_street_north_mouth"
+        ],
+        "view": "stock and release toward north T junction"
+      },
+      {
+        "id": "station_upstream",
+        "coverage": [
+          "S_STATION",
+          "station_exit_1_frontage"
+        ],
+        "view": "station pulse and upstream queue approach"
+      }
+    ]
+  },
+  "zones": {
+    "A": {
+      "geometry_refs": [
+        "main_slope",
+        "main_north_landing",
+        "food_street_north_mouth",
+        "western_bypass",
+        "eastern_bypass"
+      ],
+      "main_slope_throat_chainage_m": [
+        10,
+        26
+      ],
+      "grid_cell_size_m": 1.0,
+      "slope_density_people_m2": 3.0,
+      "density_duration_s": 5,
+      "low_speed_m_s": 0.3,
+      "low_speed_duration_s": 10,
+      "capacity_threshold_status": "derive rolling throughput and localized density red lines from calibration"
+    },
+    "B": {
+      "geometry_refs": [
+        "station_buffer",
+        "station_exit_1_frontage"
+      ],
+      "spillback_boundaries": [
+        "station_exit_stair_approach",
+        "open_traffic_lane_boundary"
+      ],
+      "candidate_queue_density_people_m2": 2.0,
+      "capacity_status": "v2 calibration: sustained spillback red line on sealed physical waiting polygons",
+      "outside_domain_queue_ledger_required": true
+    },
+    "C": {
+      "geometry_rule": "remaining walkable area, after A and B",
+      "geometry_refs": [
+        "itaewon_road_west",
+        "itaewon_road_approach",
+        "itaewon_road_east_inner",
+        "itaewon_road_east",
+        "main_south_landing",
+        "food_street_west",
+        "food_street_inner_west",
+        "food_street_east_inner",
+        "food_street_east"
+      ],
+      "detour_throats_evaluated_in_A": [
+        "western_bypass",
+        "eastern_bypass"
+      ]
+    }
+  },
+  "staff_posts_max": 12,
+  "actions": [
+    {
+      "id": "u0",
+      "name": "常规双向",
+      "staff_posts": 0,
+      "activation_hurdle": 0,
+      "mechanisms": []
+    },
+    {
+      "id": "u1a",
+      "name": "主坡巷只下不上",
+      "staff_posts": 4,
+      "activation_hurdle": 240,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "target": "main_slope",
+          "allowed": "north_to_south",
+          "entry_control_node": "ALLEY_SOUTH"
+        }
+      ]
+    },
+    {
+      "id": "u1b",
+      "name": "主坡巷只上不下",
+      "staff_posts": 6,
+      "activation_hurdle": 360,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "target": "main_slope",
+          "allowed": "south_to_north",
+          "entry_control_node": "ALLEY_NORTH"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "name": "南巷口平地波次放行",
+      "staff_posts": 3,
+      "activation_hurdle": 180,
+      "mechanisms": [
+        {
+          "kind": "wave_meter",
+          "target": "main_south_landing",
+          "upstream_buffer": "station_buffer",
+          "direction": "south_to_north",
+          "cycle_s": 30,
+          "open_s": 24,
+          "open_capacity_people_s": 2.0
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "name": "主坡巷只下、南口借道和1号口波次(v2)",
+      "staff_posts": 12,
+      "traffic_control_posts_included": 1,
+      "activation_hurdle": 720,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "target": "main_slope",
+          "allowed": "north_to_south",
+          "entry_control_node": "ALLEY_SOUTH"
+        },
+        {
+          "kind": "lane_to_walkable_buffer",
+          "target": "station_buffer",
+          "extra_width_m": 3.5,
+          "present_in_base_model": false
+        },
+        {
+          "kind": "wave_meter",
+          "target": "station_exit_1_release",
+          "upstream_buffer": "station_exit_1_frontage",
+          "direction": "station_outbound",
+          "cycle_s": 30,
+          "open_s": 25,
+          "open_capacity_people_s": 2.4
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "name": "主坡巷只上和1号口平地波次(v2)",
+      "staff_posts": 9,
+      "activation_hurdle": 540,
+      "mechanisms": [
+        {
+          "kind": "one_way",
+          "target": "main_slope",
+          "allowed": "south_to_north",
+          "entry_control_node": "ALLEY_NORTH"
+        },
+        {
+          "kind": "wave_meter",
+          "target": "station_exit_1_release",
+          "upstream_buffer": "station_exit_1_frontage",
+          "direction": "station_outbound",
+          "cycle_s": 30,
+          "open_s": 25,
+          "open_capacity_people_s": 2.4
+        }
+      ]
+    }
+  ],
+  "control_assumptions": {
+    "staff_and_hurdle_status": "v2 calibration values matching 360 s forecast horizon and non-choking station exit-1 wave discharge",
+    "activation_hurdle_unit": "equivalent person-seconds",
+    "control_start_relative_to_issue_s": 0,
+    "control_duration_s": 360,
+    "enabled_at_issue_time": true,
+    "allow_agents_inside_one_way_link_at_switch_to_finish": true,
+    "detour_links_naturally_selected": true,
+    "separate_wave_controls": [
+      "main_south_landing",
+      "station_exit_1_release"
+    ],
+    "station_exit_1_release": {
+      "status": "planned physical control line in the station frontage",
+      "placement_reference": "station_exit_1_frontage"
+    }
+  },
+  "evaluation_window": {
+    "status": "provisional pending route-time and queue-clearance calibration",
+    "after_issue_s": 900,
+    "max_reference_route_m": 239.64,
+    "conservative_walking_speed_m_s": 0.7,
+    "recovery_allowance_s": 300,
+    "cost_unit": "equivalent person-seconds",
+    "terminal_unserved_weight_s": 60,
+    "exclude_voluntary_dwell_from_waiting_cost": true,
+    "measure_complete_clearance_in_extension": true
+  },
+  "continuous_main_slope_od": {
+    "description": "Post-issue continuous external up/down flows via the zero-dwell north-west waypoint, alongside station pulses and moderate lateral flows.",
+    "north_approach_lag_s": 50,
+    "withdrawal_margin_s": 30,
+    "macro_service_to_rolling_redline": 1.15,
+    "macro_service_note": "Uncalibrated screening assumption: physical service headroom above the planning red line; the native limit is unchanged."
+  },
+  "scoring": {
+    "opposed_actions": [
+      "u1a",
+      "u1b"
+    ],
+    "flat_density_people_m2": 4.0,
+    "minimum_grid_support_m2": 0.5,
+    "walking_reference_m_s": 1.35,
+    "minimum_lock_walkers": 2,
+    "queue_confirmation_s": 2,
+    "south_approach_flows": [
+      "Q3a",
+      "Q3b"
+    ],
+    "transfer_links": [
+      "route_station_buffer",
+      "route_itaewon_road_approach"
+    ]
+  }
+}

@@ -9,7 +9,7 @@ from tempfile import NamedTemporaryFile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from ..provenance import digest, freeze, read, sha
-from ..evaluation.budget_methods import csv_rows
+from crowd_control_agent.csv_output import csv_rows
 from ..observations.scenario_flows import counts as transect_counts, verify_counts
 from ..simulation.comparison import camera_history
 from ..simulation.scenario_outages import new_outages, verify_outage_prefix

@@ -1,0 +1,40 @@
+{
+  "id": "i21s",
+  "benchmark": "paper_b_native_dual_track_bank_v2",
+  "scene_config": "config/experiments/scenes/itaewon_mode_b_v2_1.json",
+  "capacity_config": "config/experiments/scenes/itaewon_gate3_capacity_v2_1.json",
+  "protocol": "config/experiments/protocols/paper_b_itaewon_dual_track_v2_1.json",
+  "acceptance_preset": "config/experiments/presets/paper_b_itaewon_acceptance.json",
+  "native_archive": "artifacts/paper_b_itaewon_native_fifo_stabilized/paper_b_itaewon_native_controls",
+  "prefix_archive": "v21/i21p3",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "disc_shrinkage": 0.25,
+  "feature_scales_rule": {
+    "south_horizontal_rate_multiplier": "sum_south_lateral_point"
+  },
+  "identifiability_thresholds": {
+    "min_rank": 3,
+    "max_zero_dims": 1,
+    "max_disc_share": 0.8
+  },
+  "action_band_thresholds": {
+    "min_safe_rate": 0.3
+  },
+  "active_splits": [
+    "calibration"
+  ],
+  "active_tracks": [
+    "natural_stratified_main"
+  ],
+  "pool_size_override": 12,
+  "certification_orders": 1,
+  "initial_resident_method": "native_profile_resident_slots",
+  "formal_benchmark_allowed": false,
+  "histories_file": "config/experiments/heldout/paper_b_itaewon_mode_b_v2_1.json",
+  "active_histories": [
+    "itw21-c02",
+    "itw21-c05",
+    "itw21-c07",
+    "itw21-c09"
+  ]
+}

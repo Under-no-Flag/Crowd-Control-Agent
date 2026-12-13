@@ -1,0 +1,880 @@
+"""Scene-neutral, read-only multi-order replay for sealed Paper B v2 banks.
+
+Separates search, independent confirmation, and held-out evaluation across
+pairwise distinct native random-seed orders (M >= 3), launching zero native
+simulations and verifying archive SHA-256 bindings before reading outcomes.
+"""
+
+from collections import Counter, defaultdict
+from collections.abc import Mapping
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, replace
+from itertools import permutations
+from pathlib import Path
+from random import Random
+from statistics import mean
+import tempfile
+from time import perf_counter
+
+from ..evaluation.open_scene_metrics import ActionFactV2, _facility_evidence, score_task_v2
+from ..evaluation.urban_oracle_v2 import classify_history_v2, classify_panel_v2
+from ..methods.assessment.paper_b_v2.contracts import REGIMES, BenchmarkTask
+from ..methods.assessment.paper_b_v2.deep_ens import DeepEnsCalibrationRecord, train_b5_deep_ensemble
+from ..methods.assessment.paper_b_v2.feedback import FeedbackCalibrationRecord, fit_b1_calibration
+from ..methods.assessment.paper_b_v2.query_ledger import ArchiveTableBackend
+from ..methods.assessment.paper_b_v2.registry import builtin_method_registry
+from ..provenance import digest, read, sha
+from .paper_b_v2_diagnostic import (
+    METHODS, TRACK_NAMES, _exact_score_inventory, _json, _num, _oracle, _pct, _ratio, _require,
+    _table, fidelity, summarize_replay,
+)
+
+
+MULTI_ORDER_REPORT = Path("doc/record/2026-12-09_三次序原生验证与Ours对比评估.md")
+MULTI_ORDER_DATA = Path("doc/record/assets/2026-12-09_multi_order_eval.json")
+DEFAULT_MULTI_BUDGETS = (12, 16, 24, 32)
+ABLATION_SPECS = (
+    ("Ours-noPhys", "Ours", {"enable_physics_base": False}),
+    ("Ours-noConfirm", "Ours", {"enable_confirmation": False}),
+    ("Ours-noConfirm-noOCBA", "Ours", {"enable_confirmation": False, "enable_boundary_ocba": False}),
+)
+CONFIRM_METHODS = ("B6", "B7", "Ours", "Ours-noPhys")
+
+
+@dataclass(frozen=True)
+class MultiOrderHistory:
+    task: BenchmarkTask
+    track: str
+    bank: str
+    native_seeds: tuple[int, ...]
+    outcomes: tuple[Mapping, ...]
+    facts: tuple[Mapping, ...]
+    classification: Mapping
+    per_order_classifications: tuple[Mapping, ...]
+    stochasticity: Mapping
+
+
+def _order_panel(outcomes):
+    return {
+        w: {a: {"margin": r.margin, "J": r.J, "effective": r.effective} for a, r in arms.items()}
+        for w, arms in outcomes.items()
+    }
+
+
+def _build_facts(task, outcomes, order_tag):
+    _require(
+        set(outcomes) == {w.world_id for w in task.pool}
+        and all(set(row) == set(task.actions) for row in outcomes.values()),
+        f"Incomplete world/action panel: {task.history_id}/{order_tag}",
+    )
+    expected = {
+        (r["facility"], r["metric"])
+        for row in outcomes.values()
+        for arm in row.values()
+        for r in (arm.facility_summaries or ())
+    }
+    facts = {}
+    for w, row in outcomes.items():
+        facts[w] = {}
+        for a, arm in row.items():
+            records = arm.facility_summaries or ()
+            safety = _facility_evidence(records, expected)
+            _require(
+                safety.violated is not None and safety.violated == (not arm.safe),
+                f"Missing evidence or sign mismatch: {task.history_id}/{order_tag}/{w}/{a}",
+            )
+            if arm.facility_margins:
+                _require(
+                    arm.margin == max(arm.facility_margins.values()),
+                    f"Signed margin disagrees with facility max: {task.history_id}/{order_tag}/{w}/{a}",
+                )
+            facts[w][a] = ActionFactV2(safety, int(safety.violated), 0, arm.J, records, arm.effective)
+    return facts
+
+
+def _stochasticity_summary(task, outcomes_by_order, facts_by_order):
+    n_orders = len(outcomes_by_order)
+    by_action = {}
+    flips = []
+    facility_exceedances = Counter()
+    for a in task.actions:
+        safe_count = 0
+        j_values = []
+        for w in task.pool:
+            wid = w.world_id
+            per_order = {}
+            for k in range(n_orders):
+                arm = outcomes_by_order[k][wid][a]
+                per_order[f"o{k}"] = bool(arm.safe)
+                safe_count += int(arm.safe)
+                j_values.append(float(arm.J))
+                for rec in (arm.facility_summaries or ()):
+                    if rec.get("exceedance"):
+                        facility_exceedances[f"{rec['facility']}::{rec['metric']}"] += 1
+            if len(set(per_order.values())) > 1:
+                flips.append({"world_id": wid, "action": a, "safe_by_order": per_order})
+        total = len(task.pool) * n_orders
+        by_action[a] = {
+            "safe": safe_count,
+            "total": total,
+            "safe_rate": _ratio(safe_count, total),
+            "mean_J": mean(j_values) if j_values else None,
+        }
+    total_pairs = len(task.pool) * len(task.actions)
+    agree = total_pairs - len(flips)
+    return {
+        "orders": n_orders,
+        "world_action_pairs": total_pairs,
+        "cross_order_agreed_pairs": agree,
+        "cross_order_agreement_rate": _ratio(agree, total_pairs),
+        "boundary_flip_count": len(flips),
+        "boundary_flips": flips,
+        "by_action": by_action,
+        "facility_exceedances": dict(facility_exceedances.most_common()),
+    }
+
+
+def load_multi_order_bank(root, adapter, *, task_loader, bank="multi-order"):
+    """Verify archive bindings/inventory and load all M >= 3 native orders."""
+    root = Path(root)
+    reg_file, eval_file, release_file = (
+        root / name for name in ("registration.json", "bank_evaluation.json", "release.json")
+    )
+    reg, evidence, release = map(read, (reg_file, eval_file, release_file))
+    n_orders = reg["preset"]["certification_orders"]
+    _require(
+        release["registration_sha256"] == sha(reg_file)
+        and release["evaluation_sha256"] == sha(eval_file)
+        and release["score_sha256"] == evidence["score_sha256"]
+        and type(n_orders) is int and n_orders >= 3
+        and evidence["track_a"]["track"] == TRACK_NAMES["A"],
+        f"Expected sealed Track A multi-order (M >= 3) bank release: {root}",
+    )
+    registered = reg["track_a"]
+    labels = {r["id"]: r for r in evidence["track_a"]["records"]}
+    _require(
+        len(registered) == len(labels) == evidence["track_a"]["quality_passed"] and registered,
+        f"Incomplete Track A multi-order label inventory: {root}",
+    )
+    archive = ArchiveTableBackend.from_bank(root, adapter=adapter)
+    histories, score_paths = [], []
+    for row in registered:
+        h = row["id"]
+        _require(labels[h]["status"] == "certified", f"Uncertified Track A history: {h}")
+        raw_seeds = row["streams"]["label_certification"]
+        _require(len(raw_seeds) >= n_orders, f"Fewer than {n_orders} certification seeds for {h}")
+        seeds = tuple(raw_seeds[:n_orders])
+        _require(
+            len(seeds) == n_orders and len(set(seeds)) == n_orders,
+            f"Expected {n_orders} distinct certification seeds for {h}",
+        )
+        task = task_loader(root, h, adapter=adapter)
+        _require(task.metadata.get("track") == "A", f"History track mismatch: {h}")
+        outcomes_by_order = []
+        facts_by_order = []
+        per_order_cls = []
+        multi_panel = {w.world_id: {a: {} for a in task.actions} for w in task.pool}
+        for k, native_seed in enumerate(seeds):
+            score_paths.extend(f"scores/{h}/o{k}/w{w.world_id}.json" for w in task.pool)
+            order_outcomes = {
+                w.world_id: {a: archive(h, w.world_id, a, native_seed) for a in task.actions}
+                for w in task.pool
+            }
+            order_facts = _build_facts(task, order_outcomes, f"o{k}")
+            panel = _order_panel(order_outcomes)
+            cls_k = classify_panel_v2(
+                panel, task.actions, task.hurdles, task.centre.world_id,
+                row.get("verification") or {}, task.tau_cond,
+            )
+            for wid, arms in panel.items():
+                for a, vals in arms.items():
+                    multi_panel[wid][a][native_seed] = vals
+            outcomes_by_order.append(order_outcomes)
+            facts_by_order.append(order_facts)
+            per_order_cls.append(cls_k)
+        pooled = classify_history_v2(
+            multi_panel, task.actions, task.hurdles, task.centre.world_id,
+            row.get("verification") or {}, seeds, task.tau_cond,
+            expected_worlds=len(task.pool), expected_seeds=n_orders,
+        )
+        _require(pooled["regime"] == labels[h]["regime"], f"Recomputed regime differs from bank: {h}")
+        for key in ("coverage_profile", "map_trap"):
+            if key in labels[h]:
+                _require(pooled[key] == labels[h][key], f"Changed {h}/{key}")
+        if "seed_agreement_rate" in labels[h]:
+            _require(
+                abs(pooled["seed_agreement_rate"] - labels[h]["seed_agreement_rate"]) <= 1e-12,
+                f"Changed {h}/seed_agreement_rate",
+            )
+        stoch = _stochasticity_summary(task, outcomes_by_order, facts_by_order)
+        histories.append(MultiOrderHistory(
+            task=task,
+            track="A",
+            bank=bank,
+            native_seeds=seeds,
+            outcomes=tuple(outcomes_by_order),
+            facts=tuple(facts_by_order),
+            classification=pooled,
+            per_order_classifications=tuple(per_order_cls),
+            stochasticity=stoch,
+        ))
+    _exact_score_inventory(root, score_paths)
+    manifest = {
+        "path": str(root),
+        "scene_id": adapter.scene_id,
+        "certification_orders": n_orders,
+        "formal_benchmark_allowed": release["formal_benchmark_allowed"],
+        "final_evaluation_used": evidence["track_a"]["final_evaluation_used"],
+        "release_sha256": sha(release_file),
+        "registration_sha256": sha(reg_file),
+        "evaluation_sha256": sha(eval_file),
+        "score_manifest_sha256": digest(release["score_sha256"]),
+    }
+    return histories, manifest
+
+
+class MultiOrderReplay:
+    """Strictly isolated 3-way seed backend: search -> o_a, confirm -> o_b, eval -> o_c (blocked)."""
+
+    def __init__(self, history, search_order_idx, confirm_order_idx, eval_order_idx):
+        n = len(history.native_seeds)
+        indices = (search_order_idx, confirm_order_idx, eval_order_idx)
+        _require(
+            all(type(i) is int and 0 <= i < n for i in indices) and len(set(indices)) == 3,
+            f"Require 3 pairwise distinct order indices in 0..{n-1}, got {indices}",
+        )
+        self.history = history
+        self.search_order_idx = search_order_idx
+        self.confirm_order_idx = confirm_order_idx
+        self.eval_order_idx = eval_order_idx
+        self.search_seed = history.native_seeds[search_order_idx]
+        self.confirm_seed = history.native_seeds[confirm_order_idx]
+        self.eval_seed = history.native_seeds[eval_order_idx]
+        self._seed_to_order = {
+            self.search_seed: search_order_idx,
+            self.confirm_seed: confirm_order_idx,
+        }
+        self.calls = []
+
+    def fold_task(self, budget):
+        return replace(
+            self.history.task,
+            budget=budget,
+            search_seeds=(self.search_seed, self.confirm_seed),
+            certification_seeds=(self.eval_seed,),
+        )
+
+    def __call__(self, history_id, world_id, action, seed):
+        if history_id != self.history.task.history_id or type(seed) is not int or seed not in self._seed_to_order:
+            raise KeyError((history_id, world_id, action, seed))
+        order_idx = self._seed_to_order[seed]
+        outcome = self.history.outcomes[order_idx][world_id][action]
+        self.calls.append((world_id, action, seed))
+        return outcome
+
+    def audit(self, result):
+        confirm_seeds = tuple(result.diagnostics.get("confirmation_seeds", ()))
+        search_q = sum(s == self.search_seed for _, _, s in self.calls)
+        confirm_q = sum(s == self.confirm_seed for _, _, s in self.calls)
+        eval_leaks = sum(s == self.eval_seed for _, _, s in self.calls)
+        _require(eval_leaks == 0, "Evaluation order leaked into online replay")
+        by_seed = {
+            self.search_seed: {(w, a) for w, a, s in self.calls if s == self.search_seed},
+            self.confirm_seed: {(w, a) for w, a, s in self.calls if s == self.confirm_seed},
+        }
+        unique_cells = len(by_seed[self.search_seed] | by_seed[self.confirm_seed])
+        replicated_cells = len(by_seed[self.search_seed] & by_seed[self.confirm_seed])
+        if confirm_seeds:
+            if "search_queries" in result.diagnostics:
+                split_at = int(result.diagnostics["search_queries"])
+                phase1 = self.calls[:split_at]
+                phase2 = self.calls[split_at:]
+            else:
+                phase1 = [c for c in self.calls if c[2] not in confirm_seeds]
+                phase2 = [c for c in self.calls if c[2] in confirm_seeds]
+            confirmation_independent = (
+                all(s not in confirm_seeds for _, _, s in phase1)
+                and all(s in confirm_seeds for _, _, s in phase2)
+                and set(confirm_seeds) == {self.confirm_seed}
+            )
+        else:
+            confirmation_independent = None
+        return {
+            "charged_queries": len(self.calls),
+            "search_order_queries": search_q,
+            "confirm_order_queries": confirm_q,
+            "unique_o0_cells": unique_cells,
+            "unique_cells_queried": unique_cells,
+            "replicated_cells": replicated_cells,
+            "confirmation_independent": confirmation_independent,
+            "eval_order_leaks": eval_leaks,
+            "paid_keys": list(self.calls),
+        }
+
+
+def _evaluate_fold_decision(history, eval_order_idx, fold_label, result=None, replay_audit=None, *,
+                            regime_override=None):
+    task = history.task
+    outcomes = history.outcomes[eval_order_idx]
+    facts = history.facts[eval_order_idx]
+    regime = regime_override if regime_override is not None else history.classification["regime"]
+    scores = []
+    for w, arms in outcomes.items():
+        d = result or _oracle(task, arms)
+        s = score_task_v2(
+            facts[w], d.action, regime, None, d.certified_baseline, d.alert,
+            task.epsilon_loss, task.hurdles, d.queries_used, d.first_counterexample, d.wall_s,
+            track=history.track,
+        )
+        scores.append(
+            {k: s[k] for k in ("assigned", "effective", "active_spatial_failure", "pure_service_loss",
+                               "adverse", "spatial_failure", "hit", "wes_pct", "wes_lower_bound_pct",
+                               "gain", "baseline_cost", "regret", "npr_pct", "empty_feasible")}
+            | {"world_id": w, "action": d.action, "alert": d.alert, "certified_baseline": d.certified_baseline}
+        )
+    centre = next(s for s in scores if s["world_id"] == task.centre.world_id)
+    return {
+        "id": task.history_id,
+        "fold": fold_label,
+        "eval_order": f"o{eval_order_idx}",
+        "track": history.track,
+        "bank": history.bank,
+        "regime": regime,
+        "eval_order_regime": history.per_order_classifications[eval_order_idx]["regime"],
+        "decision": _json(result),
+        "audit": replay_audit,
+        "certified_baseline_refuted_in_eval_order": (
+            result.certified_baseline and any(not row["u0"].safe for row in outcomes.values())
+        ) if result else None,
+        "certified_baseline_refuted_in_pool": (
+            result.certified_baseline and any(
+                not row["u0"].safe for ord_out in history.outcomes for row in ord_out.values()
+            )
+        ) if result else None,
+        "world_scores": scores,
+        "centre_score": centre,
+    }
+
+
+def _calibrate_b1_multi_order(adapter, train_histories, online_order_indices):
+    records = [
+        FeedbackCalibrationRecord(h.task, "u0", arms)
+        for h in train_histories
+        for idx in online_order_indices
+        for arms in h.outcomes[idx].values()
+    ]
+    return fit_b1_calibration(adapter, records)
+
+
+def _train_b5_multi_order(train_histories, online_order_indices, checkpoint, adapter):
+    rng = Random(2026)
+    streams = []
+    for h in train_histories:
+        for idx in online_order_indices:
+            wids = list(h.outcomes[idx])
+            rng.shuffle(wids)
+            streams.append((h, idx, wids))
+    max_len = max((len(wids) for _, _, wids in streams), default=0)
+    records = (
+        DeepEnsCalibrationRecord(h.task, w, a, h.native_seeds[idx], h.outcomes[idx][w][a])
+        for i in range(max_len)
+        for h, idx, wids in streams if i < len(wids)
+        for w in (wids[i],)
+        for a in h.task.actions
+    )
+    runtime = train_b5_deep_ensemble(records, checkpoint, adapter=adapter)
+    _require(
+        set(runtime["calibration_histories"]) == {h.task.history_id for h in train_histories},
+        "DeepEns multi-order training excluded a calibration history",
+    )
+    return {k: v for k, v in runtime.items() if k != "checkpoint"}
+
+
+def _macro_fidelity_multi_order(histories, adapter):
+    rows = []
+    for h in histories:
+        for w in h.task.pool:
+            for a in h.task.actions:
+                pred = adapter.predict_macro(h.task, w, a)
+                for k, order_outcomes in enumerate(h.outcomes):
+                    sealed = order_outcomes[w.world_id][a]
+                    worst = h.facts[k][w.world_id][a].safety.worst
+                    rows.append({
+                        "history": h.task.history_id,
+                        "order": f"o{k}",
+                        "track": h.track,
+                        "bank": h.bank,
+                        "world": w.world_id,
+                        "action": a,
+                        "native_margin": sealed.margin,
+                        "native_J": sealed.J,
+                        "predicted_margin": pred.margin,
+                        "predicted_J": pred.J,
+                        "dominant_native_failure": f"{worst.location}::{worst.unit}" if worst else None,
+                    })
+    by_action = defaultdict(list)
+    for row in rows:
+        by_action[row["action"]].append(row)
+    return {
+        "overall": fidelity(rows),
+        "by_action": {a: fidelity(v) for a, v in by_action.items()},
+    }
+
+
+def _confirmation_audit(method_rows, history_by_id):
+    stats = {}
+    for key, rows in method_rows.items():
+        base_name = key.split("@", 1)[0]
+        if base_name not in CONFIRM_METHODS:
+            continue
+        counts = {
+            "total_checks": 0,
+            "intervention_checks": 0,
+            "baseline_checks": 0,
+            "passed_checks": 0,
+            "rejected_checks": 0,
+            "rejected_observed_violation": 0,
+            "true_safety_catches": 0,
+            "safe_in_eval_rejections": 0,
+            "confirmed_safe_in_eval": 0,
+            "missed_unsafe_after_confirm": 0,
+            "independent_runs": 0,
+            "total_runs": len(rows),
+        }
+        for row in rows:
+            if row["audit"] and row["audit"]["confirmation_independent"] is True:
+                counts["independent_runs"] += 1
+            checks = (row["decision"].get("diagnostics") or {}).get("confirmation_checks", ())
+            h = history_by_id[row["id"]]
+            eval_idx = int(row["eval_order"][1:])
+            eval_outcomes = h.outcomes[eval_idx]
+            for chk in checks:
+                counts["total_checks"] += 1
+                if chk["action"] == "u0":
+                    counts["baseline_checks"] += 1
+                else:
+                    counts["intervention_checks"] += 1
+                eval_safe = bool(eval_outcomes[chk["world"]][chk["action"]].safe)
+                if chk["passed"]:
+                    counts["passed_checks"] += 1
+                    if eval_safe:
+                        counts["confirmed_safe_in_eval"] += 1
+                    else:
+                        counts["missed_unsafe_after_confirm"] += 1
+                else:
+                    counts["rejected_checks"] += 1
+                    if chk.get("observed_violation"):
+                        counts["rejected_observed_violation"] += 1
+                    if not eval_safe:
+                        counts["true_safety_catches"] += 1
+                    else:
+                        counts["safe_in_eval_rejections"] += 1
+        counts["catch_precision_on_eval_unsafe"] = _ratio(
+            counts["true_safety_catches"], counts["rejected_checks"],
+        )
+        counts["post_confirm_eval_safe_rate"] = _ratio(
+            counts["confirmed_safe_in_eval"], counts["passed_checks"],
+        )
+        stats[key] = counts
+    return stats
+
+
+def _ablation_isolation(method_results, budgets):
+    pairs = (
+        ("physics_base", "Ours", "Ours-noPhys"),
+        ("confirmation", "Ours", "Ours-noConfirm"),
+        ("boundary_ocba_2order", "Ours-noConfirm", "Ours-noConfirm-noOCBA"),
+    )
+    out = {}
+    for label, lhs_base, rhs_base in pairs:
+        rows = {}
+        for b in budgets:
+            lhs_k, rhs_k = f"{lhs_base}@{b}", f"{rhs_base}@{b}"
+            lhs_s = method_results[lhs_k]["summary"]["uniform"]
+            rhs_s = method_results[rhs_k]["summary"]["uniform"]
+            lhs_rep = mean(r["audit"]["replicated_cells"] for r in method_results[lhs_k]["decisions"])
+            rhs_rep = mean(r["audit"]["replicated_cells"] for r in method_results[rhs_k]["decisions"])
+            rows[str(b)] = {
+                "lhs": lhs_k,
+                "rhs": rhs_k,
+                "lhs_AIAR": lhs_s["AIAR"],
+                "rhs_AIAR": rhs_s["AIAR"],
+                "delta_AIAR": lhs_s["AIAR"] - rhs_s["AIAR"],
+                "lhs_SVR": lhs_s["SVR"],
+                "rhs_SVR": rhs_s["SVR"],
+                "delta_SVR": lhs_s["SVR"] - rhs_s["SVR"],
+                "lhs_net_saving": lhs_s["net_saving"],
+                "rhs_net_saving": rhs_s["net_saving"],
+                "delta_net_saving": lhs_s["net_saving"] - rhs_s["net_saving"],
+                "lhs_queries_mean": lhs_s["queries_used_mean"],
+                "rhs_queries_mean": rhs_s["queries_used_mean"],
+                "lhs_replicated_cells_mean": lhs_rep,
+                "rhs_replicated_cells_mean": rhs_rep,
+                "lhs_refuted_u0_eval": sum(
+                    r["certified_baseline_refuted_in_eval_order"] is True
+                    for r in method_results[lhs_k]["decisions"]
+                ),
+                "rhs_refuted_u0_eval": sum(
+                    r["certified_baseline_refuted_in_eval_order"] is True
+                    for r in method_results[rhs_k]["decisions"]
+                ),
+            }
+        out[label] = rows
+    return out
+
+
+def _per_history_stability(histories, method_results, budgets):
+    focus = ["u0", "B1", "B2"] + [
+        f"{m}@{budgets[-1]}" for m in ("B3", "B4", "B5", "B6", "B7", "Ours", "Ours-noPhys", "Ours-noConfirm")
+    ]
+    out = {}
+    for h in histories:
+        hid = h.task.history_id
+        out[hid] = {}
+        for key in focus:
+            if key not in method_results:
+                continue
+            rows = [r for r in method_results[key]["decisions"] if r["id"] == hid]
+            counts = Counter(
+                f"{r['decision']['action']}"
+                + ("!" if r["decision"]["alert"] else "")
+                + ("*" if r["decision"]["certified_baseline"] else "")
+                + ("(II)" if r["decision"]["conditional_thresholds"] is not None else "")
+                for r in rows
+            )
+            out[hid][key] = dict(counts.most_common())
+    return out
+
+
+def run_multi_order(bank_root, adapter, *, task_loader, budgets=DEFAULT_MULTI_BUDGETS,
+                    b5_workers=4, b5_trainer=None, registry=None, bank_label="multi-order", progress=None):
+    """Run strictly 3-way seed-isolated multi-order replay across all ordered (o_a, o_b, o_c)."""
+    t0 = perf_counter()
+    notify = progress or (lambda _: None)
+    budgets = tuple(int(b) for b in budgets)
+    _require(budgets and all(b > 0 for b in budgets), "Budgets must be positive integers")
+    _require(type(b5_workers) is int and b5_workers >= 1, "b5_workers must be positive")
+    histories, manifest = load_multi_order_bank(bank_root, adapter, task_loader=task_loader, bank=bank_label)
+    _require(len(histories) >= 2, "Leave-one-history-out multi-order calibration requires >= 2 histories")
+    n_orders = manifest["certification_orders"]
+    triples = tuple(permutations(range(n_orders), 3))
+    notify(
+        f"Verified {bank_label}: {len(histories)} histories x {n_orders} orders "
+        f"({len(triples)} strict 3-way folds/history)"
+    )
+
+    trainer = b5_trainer or _train_b5_multi_order
+    registry = registry if registry is not None else builtin_method_registry()
+    panels = defaultdict(list)
+    panels_eval_regime = defaultdict(list)
+    training_receipts = {}
+
+    with tempfile.TemporaryDirectory(prefix="paper-b-v2-multi-order-") as temporary, ThreadPoolExecutor(
+        max_workers=b5_workers
+    ) as workers:
+        # Train one leak-free B5 model and one B1 fit per (history, eval_order_idx),
+        # strictly using OTHER histories and online orders k != eval_order_idx.
+        b1_fits = {}
+        b5_models = {}
+        b5_futures = {}
+        for eval_idx in range(n_orders):
+            online_indices = tuple(k for k in range(n_orders) if k != eval_idx)
+            for h in histories:
+                train_histories = [other for other in histories if other is not h]
+                key = (h.task.history_id, eval_idx)
+                b1_fits[key] = _calibrate_b1_multi_order(adapter, train_histories, online_indices)
+                _require(
+                    h.task.history_id not in b1_fits[key].history_ids,
+                    f"B1 train/test history overlap: {key}",
+                )
+                ckpt = Path(temporary) / f"b5-{h.task.history_id}-eval-o{eval_idx}.pt"
+                b5_models[key] = ckpt
+                b5_futures[key] = workers.submit(trainer, train_histories, online_indices, ckpt, adapter)
+
+        for key, fut in b5_futures.items():
+            hid, eval_idx = key
+            receipt = fut.result()
+            training_receipts[f"{hid}::eval_o{eval_idx}"] = receipt
+        notify(f"Calibrated {len(b1_fits)} leak-free B1/B5 (history, eval_order) folds")
+
+        def run_one(method_label, base_method, h, backend, eval_idx, fold_label, budget, **settings):
+            task = backend.fold_task(budget)
+            result = registry.run_method(METHODS[base_method], task, adapter, backend, **settings)
+            audit = backend.audit(result)
+            _require(audit["charged_queries"] == result.queries_used, "Replay lookup count disagrees with ledger")
+            _require(audit["eval_order_leaks"] == 0, "Eval order leaked into online query backend")
+            panels[method_label].append(_evaluate_fold_decision(h, eval_idx, fold_label, result, audit))
+            panels_eval_regime[method_label].append(_evaluate_fold_decision(
+                h, eval_idx, fold_label, result, audit,
+                regime_override=h.per_order_classifications[eval_idx]["regime"],
+            ))
+
+        for a_idx, b_idx, c_idx in triples:
+            fold_label = f"o{a_idx}_o{b_idx}->o{c_idx}"
+            for h in histories:
+                # Held-out unranked Oracle on eval_order = c_idx
+                panels["Oracle"].append(_evaluate_fold_decision(h, c_idx, fold_label))
+                panels_eval_regime["Oracle"].append(_evaluate_fold_decision(
+                    h, c_idx, fold_label, regime_override=h.per_order_classifications[c_idx]["regime"],
+                ))
+                # Zero-budget baselines
+                for m, extra in (
+                    ("u0", {}),
+                    ("B1", {"calibration": b1_fits[(h.task.history_id, c_idx)]}),
+                    ("B2", {}),
+                ):
+                    backend = MultiOrderReplay(h, a_idx, b_idx, c_idx)
+                    run_one(m, m, h, backend, c_idx, fold_label, 0, **extra)
+                # Budgeted baselines + Ours + key ablations
+                ckpt = b5_models[(h.task.history_id, c_idx)]
+                for budget in budgets:
+                    for m, extra in (
+                        ("B3", {}),
+                        ("B4", {}),
+                        ("B5", {"checkpoint": ckpt}),
+                        ("B6", {}),
+                        ("B7", {}),
+                        ("Ours", {}),
+                    ):
+                        backend = MultiOrderReplay(h, a_idx, b_idx, c_idx)
+                        run_one(f"{m}@{budget}", m, h, backend, c_idx, fold_label, budget, **extra)
+                    for abl_name, base_m, extra in ABLATION_SPECS:
+                        backend = MultiOrderReplay(h, a_idx, b_idx, c_idx)
+                        run_one(f"{abl_name}@{budget}", base_m, h, backend, c_idx, fold_label, budget, **extra)
+            notify(f"Finished fold {fold_label}")
+
+    history_by_id = {h.task.history_id: h for h in histories}
+    method_results = {}
+    for key, rows in panels.items():
+        method_results[key] = {
+            "ranked": key != "Oracle",
+            "decisions": rows,
+            "summary": {view: summarize_replay(rows, view) for view in ("uniform", "centre", "worst")},
+            "summary_by_eval_order_regime": {
+                view: summarize_replay(panels_eval_regime[key], view) for view in ("uniform", "centre", "worst")
+            },
+            "mean_replicated_cells": mean(r["audit"]["replicated_cells"] for r in rows) if key != "Oracle" else None,
+            "refuted_u0_in_eval_order": sum(
+                r["certified_baseline_refuted_in_eval_order"] is True for r in rows
+            ) if key != "Oracle" else None,
+            "refuted_u0_in_pool": sum(
+                r["certified_baseline_refuted_in_pool"] is True for r in rows
+            ) if key != "Oracle" else None,
+        }
+
+    history_descriptions = [
+        {
+            "history_id": h.task.history_id,
+            "split": h.task.metadata.get("split"),
+            "worlds": len(h.task.pool),
+            "centre": h.task.centre.world_id,
+            "native_seeds": list(h.native_seeds),
+            "pooled_regime": h.classification["regime"],
+            "regime_by_order": {f"o{k}": c["regime"] for k, c in enumerate(h.per_order_classifications)},
+            "seed_agreement_rate": h.classification["seed_agreement_rate"],
+            "seed_boundary": h.classification["seed_boundary"],
+            "map_trap": h.classification["map_trap"],
+            "stochasticity": h.stochasticity,
+        }
+        for h in histories
+    ]
+
+    total_branches = sum(len(h.task.pool) * len(h.task.actions) * len(h.native_seeds) for h in histories)
+    source_root = Path(__file__).resolve().parents[1]
+    source_files = (
+        Path(__file__).resolve(),
+        source_root / "analysis/paper_b_v2_diagnostic.py",
+        source_root / "evaluation/open_scene_metrics.py",
+        source_root / "evaluation/urban_oracle_v2.py",
+        *sorted((source_root / "methods/assessment/paper_b_v2").rglob("*.py")),
+    )
+    return {
+        "schema": 1,
+        "audit_kind": "paper_b_v2_multi_order_replay",
+        "native_simulations_launched": 0,
+        "elapsed_s": perf_counter() - t0,
+        "banner": (
+            f"只读 {n_orders} 次序留一交叉验证回放（{len(histories)} 段历史 × {len(triples)} 组有序三向次序排列"
+            f" = {len(histories) * len(triples)} 个评估折；formal_benchmark_allowed={manifest['formal_benchmark_allowed']}），"
+            "非论文 B 第 5.2–5.6 节五次序正式留出集结果。每折严格隔离搜索次序 o_a、独立确认次序 o_b 与未见评审次序 o_c，"
+            "B1/B5 仅在其余历史的在线次序（不含 o_c）上标定/训练。"
+        ),
+        "manifest": manifest,
+        "budgets": list(budgets),
+        "folds": [f"o{a}_o{b}->o{c}" for a, b, c in triples],
+        "branch_count": total_branches,
+        "regimes": {r: sum(h.classification["regime"] == r for h in histories) for r in REGIMES},
+        "histories": history_descriptions,
+        "macro_fidelity": _macro_fidelity_multi_order(histories, adapter),
+        "training": training_receipts,
+        "method_results": method_results,
+        "confirmation_audit": _confirmation_audit(panels, history_by_id),
+        "ablation_isolation": _ablation_isolation(method_results, budgets),
+        "per_history_stability": _per_history_stability(histories, method_results, budgets),
+        "source_sha256": {f.relative_to(source_root).as_posix(): sha(f) for f in source_files},
+    }
+
+
+def render_multi_order(data):
+    """Render concise Chinese Markdown report for a sealed multi-order bank."""
+    m = data["manifest"]
+    histories = data["histories"]
+    budgets = data["budgets"]
+    results = data["method_results"]
+    regimes = "、".join(f"{r}={data['regimes'][r]}" for r in REGIMES if data["regimes"][r])
+
+    lines = [
+        f"# 论文 B 多次序原生验证与 Ours 对比评估（{m['scene_id']}）",
+        "",
+        data["banner"],
+        "",
+        f"- **原生仿真新启动**：`{data['native_simulations_launched']}` 次（纯只读回放）",
+        f"- **样本规模**：{len(histories)} 段历史 × {m['certification_orders']} 个独立随机次序 = **{data['branch_count']:,}** 个原生分支；"
+        f"全部有序三向排列共 **{len(data['folds'])} 折/历史**（合计 **{len(histories) * len(data['folds'])} 个任务折**）",
+        f"- **合并工况分布**：{regimes}",
+        "",
+        "## 1. 原生多次序库随机性与工况审计",
+        "",
+        _table(
+            ("历史", "合并工况", "逐次序工况", "跨次序格一致率", "边界翻转数", "u0 安全率", "最优救援动作安全率"),
+            (
+                (
+                    h["history_id"],
+                    h["pooled_regime"],
+                    "/".join(f"{k}:{v}" for k, v in h["regime_by_order"].items()),
+                    f"{_pct(h['stochasticity']['cross_order_agreement_rate'])}%",
+                    h["stochasticity"]["boundary_flip_count"],
+                    f"{h['stochasticity']['by_action']['u0']['safe']}/{h['stochasticity']['by_action']['u0']['total']} "
+                    f"({_pct(h['stochasticity']['by_action']['u0']['safe_rate'])}%)",
+                    max(
+                        (
+                            (a, info["safe_rate"], f"{a}: {info['safe']}/{info['total']} ({_pct(info['safe_rate'])}%)")
+                            for a, info in h["stochasticity"]["by_action"].items() if a != "u0"
+                        ),
+                        key=lambda item: (item[1] if item[1] is not None else -1.0),
+                    )[2],
+                )
+                for h in histories
+            ),
+        ),
+        "",
+    ]
+
+    mf = data["macro_fidelity"]["overall"]
+    if mf:
+        lines.extend([
+            f"**宏观代理（B2）全库连续余量保真**（{mf['n']} 分支）："
+            f"Pearson = `{_num(mf['margin']['pearson'], 4)}`，"
+            f"Spearman = `{_num(mf['margin']['spearman'], 4)}`，"
+            f"越限漏报率（假安全）= `{_pct(mf['false_safe_rate'])}%` "
+            f"（{mf['FP_false_safe']}/{mf['FP_false_safe'] + mf['TN_unsafe']}），"
+            f"成本平均偏差 = `{_num(mf['J']['bias_prediction_minus_native'])}`。",
+            "",
+        ])
+
+    lines.append("## 2. 严格三向种子隔离对照表（搜索 o_a · 确认 o_b · 未见评审 o_c）")
+    lines.append("")
+    for i, budget in enumerate(budgets):
+        order = (["u0", "B1", "B2"] if i == 0 else []) + [
+            f"{name}@{budget}"
+            for name in ("B3", "B4", "B5", "B6", "B7", "Ours", "Ours-noPhys", "Ours-noConfirm", "Ours-noConfirm-noOCBA")
+        ] + (["Oracle"] if i == 0 else [])
+        lines.extend([
+            f"### B_sim = {budget}" + ("（后续档位沿用此表零预算参照与未见次序 Oracle）" if i == 0 else ""),
+            "",
+            _table(
+                ("方法", "AIAR", "SVR", "SEAR", "0 认证", "Rec IV-a", "Alert IV-b", "FAR",
+                 "净节省", "Regret", "QFC 检出 · 均值", "查询均值", "跨次序复测格", "未见次序反驳 u0"),
+                (
+                    (
+                        k,
+                        _pct(s["AIAR"]),
+                        _pct(s["SVR"]),
+                        *(_pct(s[metric]["rate"]) for metric in (
+                            "SEAR", "certified_u0_on_0", "Rec_IVa", "Alert_IVb", "FAR_0_I_III"
+                        )),
+                        _num(s["net_saving"]),
+                        _num(s["Regret"]),
+                        "NA" if s["QFC_detected"] is None else
+                        f"{s['QFC_detected']}/{s['histories']} · {_num(s['QFC_mean_if_detected'])}",
+                        _num(s["queries_used_mean"]),
+                        _num(results[k]["mean_replicated_cells"]),
+                        "NA" if results[k]["refuted_u0_in_eval_order"] is None
+                        else results[k]["refuted_u0_in_eval_order"],
+                    )
+                    for k in order
+                    for s in (results[k]["summary"]["uniform"],)
+                ),
+            ),
+            "",
+        ])
+
+    lines.extend([
+        "## 3. 独立确认拦截审计与核心机制消融",
+        "",
+        "### 3.1 独立确认拦截审计（Phase 1 o_a 筛过 → Phase 2 o_b 复核 → 未见 o_c 检验）",
+        "",
+        _table(
+            ("方法", "独立确认折", "总复核格", "通过格", "拦截格", "命中未见 o_c 越限（真拦截）",
+             "未见 o_c 安全仍拦截", "通过后未见 o_c 仍越限"),
+            (
+                (
+                    k,
+                    f"{a['independent_runs']}/{a['total_runs']}",
+                    a["total_checks"],
+                    a["passed_checks"],
+                    a["rejected_checks"],
+                    a["true_safety_catches"],
+                    a["safe_in_eval_rejections"],
+                    a["missed_unsafe_after_confirm"],
+                )
+                for k, a in data["confirmation_audit"].items()
+            ),
+        ),
+        "",
+        "### 3.2 核心机制对照（物理底座 / 独立确认 / 双次序 OCBA）",
+        "",
+    ])
+    iso_rows = []
+    labels = {
+        "physics_base": "物理底座（Ours vs noPhys）",
+        "confirmation": "独立确认（Ours vs noConfirm）",
+        "boundary_ocba_2order": "双次序 OCBA（noConfirm vs noConfirm-noOCBA）",
+    }
+    for key, title in labels.items():
+        for b, row in data["ablation_isolation"][key].items():
+            iso_rows.append((
+                title, b,
+                f"{_pct(row['lhs_AIAR'])}% vs {_pct(row['rhs_AIAR'])}% ({row['delta_AIAR']*100:+.2f}pp)",
+                f"{_pct(row['lhs_SVR'])}% vs {_pct(row['rhs_SVR'])}% ({row['delta_SVR']*100:+.2f}pp)",
+                f"{_num(row['lhs_net_saving'])} vs {_num(row['rhs_net_saving'])}",
+                f"{_num(row['lhs_replicated_cells_mean'])} vs {_num(row['rhs_replicated_cells_mean'])}",
+            ))
+    lines.extend([
+        _table(("对照项", "B_sim", "AIAR（左 vs 右）", "SVR（左 vs 右）", "净节省", "跨次序复测格均值"), iso_rows),
+        "",
+        f"## 4. 逐历史决策稳定性（最高预算 B_sim = {budgets[-1]}，6 折分布）",
+        "",
+        _table(
+            ("历史（合并工况）", "u0", "B2", f"B4@{budgets[-1]}", f"B6@{budgets[-1]}", f"B7@{budgets[-1]}",
+             f"Ours@{budgets[-1]}", f"Ours-noConfirm@{budgets[-1]}"),
+            (
+                (
+                    f"{h['history_id']} ({h['pooled_regime']})",
+                    *(
+                        "；".join(f"{act}×{cnt}" for act, cnt in stab.get(col, {}).items()) or "—"
+                        for col in (
+                            "u0", "B2", f"B4@{budgets[-1]}", f"B6@{budgets[-1]}", f"B7@{budgets[-1]}",
+                            f"Ours@{budgets[-1]}", f"Ours-noConfirm@{budgets[-1]}",
+                        )
+                    ),
+                )
+                for h in histories
+                for stab in (data["per_history_stability"][h["history_id"]],)
+            ),
+        ),
+        "",
+        "注：`!` 表示触发超载告警，`*` 表示认证现状 `u0` 安全，`(II)` 表示输出条件核验阈值。",
+        "",
+    ])
+    return "\n".join(lines)

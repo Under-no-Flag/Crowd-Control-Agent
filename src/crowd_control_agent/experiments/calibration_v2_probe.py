@@ -130,13 +130,20 @@ def _resolve_states(cases, histories, pools, bounds, out):
     return resolved
 
 
-def _archive_prefix(root, preset, histories):
+def _archive_prefix(root, preset, histories, *, expected_binding=None):
     path = root / preset["prefix_archive"]
-    if path.is_dir():
+    if path.is_dir() or expected_binding is not None and path.suffix != ".json":
         path /= "release.json"
+    if expected_binding is not None:
+        require(path.is_file(), f"Collect and evaluate the dedicated versioned prefix calibration first: {path}")
     base = read(path)
     require(base.get("split") == "calibration" and base.get("formal_benchmark_allowed") is False,
             "Require a calibration-only prefix release")
+    if expected_binding is not None:
+        require(base.get("candidate_identity") == {"versioned_design": expected_binding},
+                "Incompatible versioned calibration prefix design; legacy operators cannot be reused")
+        require((path.parent/"development_compatibility.json").is_file(),
+                "Evaluate the dedicated versioned prefix calibration before registering the bank")
     # Check each archived job before asking the existing loader to read its packet.
     for name in base["plans"]:
         branch = (path.parent / name).resolve()

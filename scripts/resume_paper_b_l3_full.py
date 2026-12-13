@@ -11,7 +11,7 @@ from pathlib import Path
 import sqlite3
 
 from audit_paper_b_l3_q1 import run as audit_q1
-from evaluate_paper_b_l3_full import F, FULL, OUT, PANEL, ROOT, decide, reference_prefix, verify
+from evaluate_paper_b_l3_full import F, FULL, OUT, PANEL, ROOT, reference_prefix, verify
 from paper_b_pilot import sha
 from run_paper_b_bund_direction import load
 from run_paper_b_l3_order_bank import native_source, prepare
@@ -137,8 +137,9 @@ def run_tasks(tasks,workers):
 
 def study(workers):
     verify(OUT/"design_seal.json")
-    if (OUT/"decision_seal.json").is_file():
-        verify(OUT/"decision_seal.json")
+    if not (OUT/"decision_seal.json").is_file():
+        raise ValueError("Decision generation was retired; use the original code snapshot")
+    verify(OUT/"decision_seal.json")
     registry=load(OUT/"evaluation_registration.json")
     if (registry["evaluator"]!=sha(ROOT/"scripts/score_paper_b_l3_full.py") or
             registry["design"]!=sha(OUT/"design_seal.json") or
@@ -147,8 +148,6 @@ def study(workers):
     _,_,tasks=register()
     run_tasks(tasks,workers)
     run_tasks(prepare("work"),workers)
-    if not (OUT/"decision_seal.json").is_file():
-        decide()
     verify(OUT/"decision_seal.json")
     for p in [OUT/"decision_seal.json",OUT/"decisions.json",OUT/"q1_decisions.json",OUT/"search.json",
               OUT/"confirmation.json",*(OUT/"traces").glob("*.json")]:

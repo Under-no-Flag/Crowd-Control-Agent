@@ -1,6 +1,8 @@
 artifacts/
 calibration_probes/
 native_banks/
+pack/
+v21/
 tmp/
 __pycache__/
 *.pyc
@@ -21,3 +23,6 @@ config/dispatch/**/*.local.json
 /doc/literature/pdf/2026-11-10_F07_urban-open-space-risk.pdf
 /doc/literature/pdf/2026-11-12_A25_musuuza-seasonal-streamflow-assimilation.pdf
 /doc/literature/pdf/2026-11-13_A30_nonlinear-functional-observability.pdf
+/doc/record/assets/2026-12-13_外滩两段来流复核数据.zip
+/doc/record/assets/2026-12-09_itaewon_v2_1_multi_order_eval.json
+/doc/record/assets/2026-12-09_ours_vs_b1_b7_litmus.json

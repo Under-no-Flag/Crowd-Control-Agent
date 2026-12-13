@@ -46,6 +46,12 @@
 - **历史入口保留兼容性。** 迁移旧实验时保留原命令，由薄入口调用包内实现，并用已封存的逐分支结果核对。MassMotion 需要独立解释器时优先复用已有 SDK 入口，新增的引擎适配放在 `simulation/`。后续实验从统一预设开始，禁止复制旧脚本作为起点。
 - **论文 B 多场景工况构建与探针规范：** 新增或调优论文 B 场景（含梨泰院、南京夫子庙、香港兰桂坊的轨道 B 探针与新需求建库）必须遵循[论文B多场景工况构建与轨道B探针实操指南](doc/specs/2026-12-08_论文B多场景工况构建与轨道B探针实操指南.md)——先核对最短路与绕行净差并配置控流窗内持续双向 OD 流，按外围步行滞后提前设置高频到达截点 `stop_s` 以防撤控反弹，规避单口 180° 折返堵口，确保 `people.mmdb` 路径严格 `< 185` 字符（避开 Windows `MAX_PATH` 写锁失败），并严格隔离轨道 A 与轨道 B 分母。
 
+### 论文 B 统一基准方法（第 5.1.4 节）
+
+- 所有论文 B 基准方法均以[《实验设计与结果分析》第 5.1.4 节](Writing/PaperB/Chinese/06_实验设计与结果分析.md#514-四类对比基准方法与统一仿真计量规则)为准，遵循该节的观测信息集和仿真计量规则。7 个对比基准为 **B1 Smoothed-Feedback、B2 Macro-RMPC、B3 MAP-CRN、B4 CVaR-SAA、B5 Pretrained-DeepEns、B6 Pure-cBO/SK、B7 cOCBA-CRN**，并与 **Status Quo（$u_0$）**、**Ours（PhysRes-Active）**和**Omniscient Oracle**对照。Omniscient Oracle 仅作为事后全知参考，不参与排名。
+- 方法统一在 `src/crowd_control_agent/` 内实现，核心逻辑不绑定场景。梨泰院（Itaewon）、香港兰桂坊（Lan Kwai Fong）、南京夫子庙（Fuzimiao）、外滩（Bund）和青岚峡（Qinglan Gorge）通过场景适配器接入，不为单个场景另建方法分支或复制实现。B5 Pretrained-DeepEns 必须在 Alphapose 环境运行，解释器为 `D:/Anaconda/envs/Alphapose/python.exe`。
+- 旧八方法对比（`rule`、`point`、`mean`、`unpaired`、`blackbox`、`uniform`、`ocba`、`residual`）已退役，执行代码已删除。禁止重建旧方法脚本或模块；历史结果仍按原配置和代码快照追溯，不得用作第 5.1.4 节新基准的结果。B1—B7、维持现状（`u0`）、`Ours (PhysRes-Active)` 与不参与排名的事后全知参考（Omniscient Oracle）均已在统一多场景框架中实现；第 5.2—5.6 节正式实验尚未执行。
+
 # 本地神经网络模型测试环境
 本地测试神经网络模型时，统一使用 `alphapose` 环境，包括 DM-Count、MPCount 等模型的推理和评估。执行前确认实际使用的 Python 解释器属于该环境。
 当前 Windows 环境路径：`D:/Anaconda/envs/Alphapose`，解释器为 `D:/Anaconda/envs/Alphapose/python.exe`。

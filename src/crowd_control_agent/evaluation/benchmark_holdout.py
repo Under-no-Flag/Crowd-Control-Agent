@@ -6,7 +6,7 @@ from shutil import copyfile
 import sys
 
 from crowd_control_agent.experiments.benchmark_sites import materialize, worlds
-from crowd_control_agent.orchestration.comparison import native_identity
+from crowd_control_agent.orchestration.native_identity import native_identity
 from crowd_control_agent.provenance import digest, exclusive, freeze, read, sha
 from .benchmark import comparison, paired_crossings
 

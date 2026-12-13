@@ -155,7 +155,7 @@ def command(args):
         raise ValueError("Positive worker count required")
     storage = (args.out or root/"artifacts/unified").resolve()/spec["id"]
     sys.path.insert(0, str(root/"scripts"))
-    from crowd_control_agent.orchestration.comparison import native_identity
+    from crowd_control_agent.orchestration.native_identity import native_identity
     with exclusive(storage):
         native = native_identity(root, {"tasks": [templates[n] for n in sites]})
         extra = [Path(__file__), *(root/"src/crowd_control_agent/experiments").glob("bund_*worker.py"),

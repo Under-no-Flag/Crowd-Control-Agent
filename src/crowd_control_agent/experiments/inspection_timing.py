@@ -9,7 +9,7 @@ from crowd_control_agent.evaluation.capacity_strata import station_capacity
 from crowd_control_agent.experiments.benchmark_sites import materialize
 from crowd_control_agent.experiments.bund_controls import paired_gate_model
 from crowd_control_agent.experiments.bund_inspection_clock import build_models
-from crowd_control_agent.orchestration.comparison import native_identity
+from crowd_control_agent.orchestration.native_identity import native_identity
 from crowd_control_agent.orchestration.native_capacity import THREADS, queued_worker
 from crowd_control_agent.provenance import digest, exclusive, freeze, read, sha, write
 

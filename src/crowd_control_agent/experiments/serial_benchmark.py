@@ -55,7 +55,7 @@ class SerialBenchmark(Benchmark):
         return None
 
     def prepare(self):
-        from crowd_control_agent.orchestration.comparison import native_identity
+        from crowd_control_agent.orchestration.native_identity import native_identity
         frozen_source(self.source)
         self.assignment=self.source.assignment
         with exclusive(self.store / "design"):

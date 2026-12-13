@@ -8,20 +8,28 @@ from ..evaluation import urban_compatibility_projection as projection
 from ..provenance import digest, exclusive, freeze, read, sha
 from .urban_acceptance import candidate
 from .urban_bank import require
-from .urban_prefix_calibration import measurements, state_at_forecast
+from .urban_prefix_calibration import design_inputs, measurements, state_at_forecast
 
 
 def archived_records(root, preset, source):
     prefix = source.parent
     base = read(source)
-    parent = read(root/preset["acceptance_preset"])
-    scene, protocol, splits, _, identity = candidate(root, parent, root/parent["candidate_archive"])
+    if preset.get("histories_file"):
+        scene, protocol, splits, identity = design_inputs(root, preset)
+    else:
+        parent = read(root/preset["acceptance_preset"])
+        scene, protocol, splits, _, identity = candidate(root, parent, root/parent["candidate_archive"])
     require(source.name == "release.json" and base["candidate_identity"] == identity and base["split"] == "calibration"
             and base["stage"] == "development_calibration" and base["formal_benchmark_allowed"] is False,
             "A compatible complete development prefix release is required")
     original = prefix/"development_compatibility.json"
     reference = read(original)
     histories = {row["id"]: row for row in splits["calibration"]}
+    if preset.get("histories_file"):
+        expected = {f"native/{h['id']}/stock-{stock}/{seed}" for h in histories.values()
+                    for stock in base["stock_levels_people"] for seed in h["search_seeds"][:2]}
+        require(len(base["stock_levels_people"]) == 2 and set(base["plans"]) == expected
+                and set(reference["native_launches"]) == expected, "Incomplete versioned calibration prefixes")
     jobs = []
     for name, expected in base["plans"].items():
         branch = (prefix/name).resolve()

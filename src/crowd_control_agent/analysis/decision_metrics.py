@@ -6,7 +6,7 @@ from math import sqrt
 import numpy as np
 
 from crowd_control_agent.provenance import read, write, sha, digest
-from crowd_control_agent.evaluation.budget_methods import csv_rows
+from crowd_control_agent.csv_output import csv_rows
 from crowd_control_agent.simulation.massmotion import run_native_job
 from crowd_control_agent.orchestration.native_capacity import queued_worker, THREADS
 from .decision_exposure import exposure, other_channels, records

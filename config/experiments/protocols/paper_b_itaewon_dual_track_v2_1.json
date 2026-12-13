@@ -1,0 +1,271 @@
+{
+  "id": "paper_b_itaewon_dual_track_v2_1",
+  "schema": 2,
+  "version": "2.1",
+  "status": "v2_1_prospective_dual_track_registration",
+  "draw_namespace": "paper_b_itaewon_dual_track_v2_1",
+  "issue_s": 180,
+  "sample_period_s": 2,
+  "pool_size": 96,
+  "tau_cond": 0.2,
+  "pool_noise_fraction": 0.15,
+  "retain_transient_native": false,
+  "stop_rule": "fixed_input_strata_zero_rejection",
+  "random_streams": {
+    "search": 8,
+    "label_certification": 5,
+    "final_evaluation": 5
+  },
+  "load_strata": [
+    {
+      "name": "low",
+      "feature": "continuous_main_slope_people_min",
+      "min_inclusive": 30,
+      "max_exclusive": 47
+    },
+    {
+      "name": "mid",
+      "feature": "continuous_main_slope_people_min",
+      "min_inclusive": 92,
+      "max_exclusive": 101
+    },
+    {
+      "name": "high",
+      "feature": "continuous_main_slope_people_min",
+      "min_inclusive": 112,
+      "max_exclusive": 129
+    },
+    {
+      "name": "extreme",
+      "feature": "continuous_main_slope_people_min",
+      "min_inclusive": 158,
+      "max_exclusive": 183
+    }
+  ],
+  "track_a": {
+    "name": "natural_stratified_main",
+    "admission_rule": "zero_rejection_on_quality_pass",
+    "oracle_version": 2,
+    "mece_regimes": [
+      "0",
+      "I",
+      "II",
+      "III",
+      "IV-a",
+      "IV-b"
+    ],
+    "expected_split_counts": {
+      "calibration": 10,
+      "validation": 24
+    },
+    "seed_boundary_policy": "flag_and_retain"
+  },
+  "track_b": {
+    "name": "macro_prescreened_stress",
+    "included_in_main_denominator": false,
+    "prescreener": "prescreen_macro_candidates",
+    "targets": [
+      "scarce_counterexample",
+      "regime_iii_reversal",
+      "regime_iii_criterion_split",
+      "regime_ii_verifiable",
+      "map_trap_reversal",
+      "envelope_boundary"
+    ],
+    "scarcity_ranges": {
+      "low": {
+        "minimum_exclusive": 0.0,
+        "maximum_exclusive": 0.05
+      },
+      "high": {
+        "minimum_inclusive": 0.05,
+        "maximum_inclusive": 0.15
+      },
+      "medium": {
+        "minimum_exclusive": 0.15,
+        "maximum_inclusive": 0.35
+      },
+      "dense": {
+        "minimum_exclusive": 0.35,
+        "maximum_inclusive": 1.0
+      }
+    },
+    "formal_benchmark_allowed": false
+  },
+  "feature_bounds": {
+    "north_blind_stock_people": [
+      12,
+      180
+    ],
+    "north_residual_dwell_s": [
+      15,
+      150
+    ],
+    "station_pulse_people": [
+      18,
+      160
+    ],
+    "station_share_to_north_west": [
+      0.3,
+      0.85
+    ],
+    "south_horizontal_rate_multiplier": [
+      0.65,
+      1.45
+    ]
+  },
+  "feature_units": {
+    "north_blind_stock_people": "people, round at native placement",
+    "north_residual_dwell_s": "seconds",
+    "station_pulse_people": "people per pulse, round at arrival allocation",
+    "station_share_to_north_west": "proportion of pulse",
+    "south_horizontal_rate_multiplier": "ratio relative to the issue-time forecast"
+  },
+  "special": {
+    "phase_diagram": {
+      "status": "planned_track_b",
+      "axes": {
+        "north_blind_stock_people": [
+          12,
+          26,
+          40,
+          54,
+          68,
+          82,
+          96,
+          110,
+          124,
+          138,
+          152,
+          166,
+          180
+        ],
+        "station_pulse_people": [
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110,
+          120,
+          130,
+          140,
+          150,
+          160
+        ]
+      },
+      "fixed_features": {
+        "north_residual_dwell_s": 60,
+        "station_share_to_north_west": 0.65,
+        "south_horizontal_rate_multiplier": 1.0
+      },
+      "action_pair": [
+        "u1a",
+        "u1b"
+      ]
+    },
+    "ood": {
+      "count": 12,
+      "status": "registered_track_b",
+      "change": "temporary_complete_closure",
+      "closed_link": "western_bypass",
+      "remaining_alternate_link": "eastern_bypass",
+      "apply_at_issue": true,
+      "training_overlap_allowed": false
+    },
+    "condition_verification": {
+      "split": "validation",
+      "target_regime": "II",
+      "sensors": [
+        "north_blind_approach",
+        "station_upstream"
+      ],
+      "wait_s": [
+        0,
+        10,
+        20,
+        40
+      ],
+      "observation_variants": [
+        "clean",
+        "correlated_15pct_noise",
+        "late",
+        "missing"
+      ]
+    },
+    "main_comparison": {
+      "online_budget": 32,
+      "observation_noise_fraction": [
+        0,
+        0.15
+      ],
+      "ucb_beta_range": [
+        0.5,
+        3.5
+      ]
+    },
+    "b5_training_runs": 1200,
+    "b5_training_split": "calibration",
+    "budget_scan": [
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96
+    ]
+  },
+  "task_context_bounds": {
+    "Q1": [
+      0,
+      200
+    ],
+    "Q2": [
+      0,
+      200
+    ],
+    "Q5": [
+      0,
+      200
+    ],
+    "Q6": [
+      0,
+      200
+    ],
+    "Q3a": [
+      0,
+      300
+    ],
+    "Q4a": [
+      0,
+      300
+    ]
+  },
+  "continuous_od_contract": {
+    "start_s": 180,
+    "stop_s": 460,
+    "north_lateral_people_min": [
+      3,
+      7
+    ],
+    "flows": {
+      "Q3a": {
+        "origin": "S_STATION",
+        "destination": "N_WEST",
+        "rate_scale_feature": "station_share_to_north_west"
+      },
+      "Q4a": {
+        "origin": "N_WEST",
+        "destination": "S_STATION",
+        "rate_scale_feature": "north_blind_stock_people"
+      }
+    },
+    "activity": "north_west_food_street",
+    "load_feature": "continuous_main_slope_people_min"
+  }
+}

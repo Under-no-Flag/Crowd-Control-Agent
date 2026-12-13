@@ -4,7 +4,7 @@ from pathlib import Path
 from statistics import mean
 
 from audit_paper_b_l3_q1 import control_audit, diagnostics, order_realization, paired_changes
-from evaluate_paper_b_l3_full import A, BAND, F, FULL, LIMIT, METHODS, OUT, PANEL, PROTO, W, load, reference_prefix
+from evaluate_paper_b_l3_full import A, BAND, F, FULL, LIMIT, OUT, PANEL, PROTO, W, load, reference_prefix
 from score_paper_b_branch_families import assess_worlds
 
 
@@ -132,7 +132,7 @@ def score(reg, out, save, digest):
     for limit in reg["limits"]:
         choices = load(out / f"limit_{limit}/policies.json")
         counts = Counter((r["method"], r["budget"]) for r in choices["decisions"])
-        expected_counts = {(method, b["name"]): len(inventories["factorial"]) for method in METHODS for b in PROTO["budgets"]}
+        expected_counts = {(method, b["name"]): len(inventories["factorial"]) for method in PROTO["methods"] for b in PROTO["budgets"]}
         if counts != expected_counts:
             raise ValueError("Incomplete decision grid")
         results = {}
