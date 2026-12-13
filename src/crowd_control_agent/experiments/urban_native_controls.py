@@ -119,8 +119,12 @@ def verify_pilot(folder, actions, *, threads=None, max_workers=None):
     threads = THREADS if threads is None else threads
     max_workers = (24 if threads == 1 else MAX_WORKERS) if max_workers is None else max_workers
     branch = {a["id"]: verify_trial(folder/a["id"]) for a in actions}
-    require(all(f"Threading initialized with a maximum of {threads} thread" in
-                (folder/name/"UrbanODLog.txt").read_text(encoding="utf-8") for name in branch),
+    def _thread_logged(name):
+        text = (folder/name/"UrbanODLog.txt").read_text(encoding="utf-8")
+        return (f"Threading initialized with a maximum of {threads} thread" in text
+                or (threads == 1 and "Threading disabled." in text))
+
+    require(all(_thread_logged(name) for name in branch),
             "The native logs do not confirm the registered thread count")
     launch = {name: read(folder/name/"gate1_process.json") for name in branch}
     station = {name: source_ledger(folder/name, STATION_SOURCE) for name in branch}

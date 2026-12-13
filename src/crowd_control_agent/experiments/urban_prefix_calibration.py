@@ -72,11 +72,13 @@ def verify_prefix(branch, job, issue, cameras):
     else:
         pids = process.get("other_console_pids_at_start")
         other_processes = len(pids) if isinstance(pids, list) else None
+    log_text = (branch/"UrbanODLog.txt").read_text(encoding="utf8")
+    thread_logged = (f"Threading initialized with a maximum of {expected_threads} thread" in log_text
+                     or (expected_threads == 1 and "Threading disabled." in log_text))
     require(type(process.get("threads")) is int and process["threads"] == receipt["simulation_threads"] == expected_threads
             and type(process.get("exit_code")) is int and process["exit_code"] == 0
             and type(other_processes) is int and 0 <= other_processes < expected_max_workers
-            and f"Threading initialized with a maximum of {expected_threads} thread" in
-            (branch/"UrbanODLog.txt").read_text(encoding="utf8"),
+            and thread_logged,
             f"Native prefix process is outside the resource protocol at {branch}")
     released = public_packet(branch/"observations.json", issue, cameras)
     require(len(released) == receipt["public_observation_rows"] and {camera for camera, _ in released} == cameras,

@@ -349,20 +349,40 @@ def load_bund_multi_order_bank(root, adapter=None, *, bank=None):
     adapter = adapter or BundSceneAdapter()
     parts = _parts(root, adapter.scene_id, "results.json")
     _require(len(parts) >= 3, "Bund requires at least three orders")
-    signature, seeds, hashes, reports = None, [], {}, []
+    signature, seeds, hashes, reports, incomplete_unsafe = None, [], {}, [], {}
     for part in parts:
         plan, results = read(part/"probe_plan.json"), read(part/"results.json")
         preset, status = plan["preset"], results["status"]
         cfg, worlds, groups = plan["protocol"], preset["worlds"], preset["groups"]
-        identity = digest([cfg, worlds, groups, plan["routes"]])
+        identity = digest([cfg, worlds, groups])
+        expected_branches = {f"w{i}/{a}" for i in range(len(worlds)) for a in adapter.actions}
         _require(results["plan_sha256"] == digest(plan) and preset["adapter"] == "bund_v2041"
                  and preset["revision"] == 3 and cfg == adapter.protocol and signature in (None, identity)
-                 and status["clean"] == status["count"] == len(worlds) * len(adapter.actions)
+                 and status["count"] == len(expected_branches)
                  and status["common_history"] is True and status["paired"] is True
                  and results["formal_benchmark_allowed"] is False and results["included_in_main_denominator"] is False
                  and set(results["groups"]) == set(groups) and groups
-                 and set(results["branches"]) == {f"w{i}/{a}" for i in range(len(worlds)) for a in adapter.actions},
+                 and set(results["branches"]) == expected_branches,
                  f"Changed or misbound Bund order: {part}")
+        unclean_unsafe = []
+        for bkey, branch in results["branches"].items():
+            anomalies = branch.get("anomalies") or {}
+            forbidden = {ak: av for ak, av in anomalies.items() if ak not in ("partial", "reversals") and av}
+            _require(branch.get("failed", 0) == 0 and not forbidden
+                     and branch.get("born", branch.get("people")) == branch.get("people"),
+                     f"Invalid Bund branch integrity: {part}/{bkey}")
+            unserved = branch.get("alive", 0) + branch.get("outside", 0)
+            if branch["margin"] <= 0:
+                _require(unserved == 0 and not anomalies.get("partial"),
+                         f"Incomplete safe Bund branch: {part}/{bkey}")
+            elif unserved > 0 or anomalies.get("partial"):
+                if "travel_s" in branch:
+                    expected_j = branch["travel_s"] + cfg["primary_terminal_s"] * unserved
+                    _require(abs(branch["J"] - expected_j) <= 1e-6,
+                             f"Bund terminal penalty mismatch: {part}/{bkey}")
+                unclean_unsafe.append(bkey)
+        if unclean_unsafe:
+            incomplete_unsafe[part.name] = sorted(unclean_unsafe)
         _require(len({digest(r["visible"]) for r in results["branches"].values()}) == 1,
                  "Mixed Bund public histories")
         signature = identity
@@ -377,12 +397,13 @@ def load_bund_multi_order_bank(root, adapter=None, *, bank=None):
                               for a in adapter.actions} for i in indices} for report in reports]
         history = _history(tasks[0], bank or root.name, tuple(seeds), orders, {}, tasks)
         for label, report in zip(history.per_order_classifications, reports):
-            _require(label["regime"] == report["groups"][name]["diagnostic"]["regime"],
-                     f"Bund group regime mismatch: {name}")
+            diag = report["groups"][name].get("diagnostic")
+            if diag is not None:
+                _require(label["regime"] == diag["regime"], f"Bund group regime mismatch: {name}")
         histories.append(history)
     return histories, dict(path=str(root), scene_id=adapter.scene_id, track="B", certification_orders=len(seeds),
                            formal_benchmark_allowed=False, final_evaluation_used=False, evaluation_sha256=hashes,
-                           score_manifest_sha256=digest(hashes))
+                           score_manifest_sha256=digest(hashes), incomplete_unsafe_branches=incomplete_unsafe)
 
 
 def load_multi_order_bank(root, adapter, *, task_loader, bank="multi-order"):

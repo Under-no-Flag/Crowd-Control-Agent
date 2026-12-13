@@ -156,7 +156,7 @@ def test_wine_paths_and_prefix(tmp_path, monkeypatch):
     monkeypatch.setattr(prefix, "public_packet", lambda *a: [("camera", 0)])
     process = dict(threads=1, exit_code=0, other_console_pids_at_start=list(range(23)))
     write(tmp_path/"gate1_process.json", process)
-    (tmp_path/"UrbanODLog.txt").write_text("Threading initialized with a maximum of 1 thread")
+    (tmp_path/"UrbanODLog.txt").write_text("[VERBOSE] Threading disabled.\n")
     assert prefix.verify_prefix(tmp_path, job, 0, {"camera"}) == receipt
     write(tmp_path/"gate1_process.json", dict(process, other_console_pids_at_start=list(range(24))))
     with pytest.raises(ValueError):
@@ -227,7 +227,7 @@ def test_one_thread_scoring_and_pilot(tmp_path, monkeypatch):
     write(branch/"observations.json", {})
     write(branch/"gate1_process.json", dict(threads=1, started_unix_ns=1, finished_unix_ns=2,
           exit_code=0, other_console_pids_at_start=list(range(23))))
-    (branch/"UrbanODLog.txt").write_text("Threading initialized with a maximum of 1 thread")
+    (branch/"UrbanODLog.txt").write_text("[VERBOSE] Threading disabled.\n")
     for name in ("gate1_files.json", "gate1_launch.json"):
         write(branch/name, {})
     act = dict(borrowed_lane=dict(entry_outside_window=0, occupancy_at_end=0, used_floor=0),
