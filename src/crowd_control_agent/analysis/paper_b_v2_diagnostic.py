@@ -1564,6 +1564,11 @@ def render_litmus(data):
 
 def _resolve_bank_adapter(bank_root, workspace):
     """Resolve the registered SceneAdapter and task loader from a sealed bank."""
+    plan = Path(bank_root) / "probe_plan.json"
+    if plan.is_file():
+        from ..methods.assessment.paper_b_v2.adapters import FuzimiaoSceneAdapter, load_fuzimiao_task_from_bank
+        _require(read(plan)["scene"]["adapter"] == "fzm_v3", "Unsupported multi-order probe adapter")
+        return FuzimiaoSceneAdapter(workspace), load_fuzimiao_task_from_bank
     reg_file = Path(bank_root) / "registration.json"
     release_file = Path(bank_root) / "release.json"
     _require(read(release_file)["registration_sha256"] == sha(reg_file),
@@ -1581,6 +1586,35 @@ def _resolve_bank_adapter(bank_root, workspace):
     raise ValueError(f"Unsupported multi-order bank scene_id: {scene_id!r}")
 
 
+def _multi_bank_report(results):
+    from .paper_b_v2_multi_order import render_multi_order
+
+    if len(results) == 1:
+        return results[0], render_multi_order(results[0])
+    summary = []
+    for result in results:
+        manifest = result["manifest"]
+        summary.append({
+            "scene_id": manifest["scene_id"], "track": manifest.get("track", "A"),
+            "path": manifest["path"], "histories": len(result["histories"]),
+            "regimes": result["regimes"], "branches": result["branch_count"],
+            "metrics": {name: row["summary"]["uniform"] for name, row in result["method_results"].items()},
+        })
+    lines = ["# 论文 B 多场景多次序诊断", "", "各库独立标定和评分。工况按各库合并次序后的实测分类统计。", "",
+             _table(("库", "场景", "轨道", "历史数", "分支数", *REGIMES),
+                    ((i, s["scene_id"], s["track"], s["histories"], s["branches"],
+                      *(s["regimes"][r] for r in REGIMES)) for i, s in enumerate(summary, 1))), "",
+             _table(("库", "场景", "轨道", "方法", "AIAR (%)", "SVR (%)", "净节省", "Regret"),
+                    ((i, s["scene_id"], s["track"], name, _pct(m["AIAR"]), _pct(m["SVR"]),
+                      _num(m["net_saving"]), _num(m["Regret"]))
+                     for i, s in enumerate(summary, 1) for name, m in s["metrics"].items())), ""]
+    for i, result in enumerate(results, 1):
+        lines.extend([f"## 库 {i} · {result['manifest']['path']}", "",
+                      render_multi_order(result).replace("# ", "## ", 1), ""])
+    return ({"schema": 1, "audit_kind": "paper_b_v2_multi_scene_replay", "native_simulations_launched": 0,
+             "summary": summary, "banks": results}, "\n".join(lines))
+
+
 def main(argv=None):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, default=Path(__file__).resolve().parents[3])
@@ -1589,8 +1623,8 @@ def main(argv=None):
     parser.add_argument("--litmus", action="store_true", help="Replay the three banks and write new litmus artifacts")
     parser.add_argument("--multi-order", action="store_true",
                         help="Run strict 3-way seed-isolated multi-order replay on a sealed M>=3 bank")
-    parser.add_argument("--bank", type=Path, default=Path("v21/i21m"),
-                        help="Sealed multi-order bank root (with --multi-order)")
+    parser.add_argument("--bank", type=Path, action="append",
+                        help="Repeat for independently calibrated multi-order banks")
     parser.add_argument("--budgets", type=str, default="12,16,24,32",
                         help="Comma-separated B_sim budgets (with --multi-order)")
     parser.add_argument("--report", type=Path, help="Override Markdown report output path (with --multi-order)")
@@ -1603,21 +1637,24 @@ def main(argv=None):
         parser.error("--litmus and --multi-order are mutually exclusive")
     if args.multi_order:
         from .paper_b_v2_multi_order import (
-            MULTI_ORDER_DATA, MULTI_ORDER_REPORT, render_multi_order, run_multi_order,
+            MULTI_ORDER_DATA, MULTI_ORDER_REPORT, run_multi_order,
         )
-        bank = args.bank if args.bank.is_absolute() else (args.workspace / args.bank)
+        banks = [args.workspace / p for p in (args.bank or [Path("v21/i21m")])]
         report_path = (args.report if args.report is not None else args.workspace / MULTI_ORDER_REPORT).resolve()
         data_path = (args.data if args.data is not None else args.workspace / MULTI_ORDER_DATA).resolve()
         for output in (report_path, data_path):
-            if output.is_relative_to(bank.resolve()):
+            if any(output.is_relative_to(bank.resolve()) for bank in banks):
                 parser.error("Refusing to write an audit artifact into an input bank")
         budgets = tuple(int(part.strip()) for part in args.budgets.split(",") if part.strip())
-        adapter, task_loader = _resolve_bank_adapter(bank, args.workspace)
-        data = run_multi_order(
-            bank, adapter, task_loader=task_loader, budgets=budgets, b5_workers=args.b5_workers,
-            bank_label=bank.name, progress=lambda msg: print(msg, flush=True),
-        )
-        markdown = render_multi_order(data)
+        results = []
+        for bank in banks:
+            adapter, task_loader = _resolve_bank_adapter(bank, args.workspace)
+            results.append(run_multi_order(
+                bank, adapter, task_loader=task_loader, budgets=budgets, b5_workers=args.b5_workers,
+                bank_label=bank.name, progress=lambda msg: print(msg, flush=True),
+            ))
+        data, markdown = _multi_bank_report(results)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
         data_path.parent.mkdir(parents=True, exist_ok=True)
         data_path.write_text(json.dumps(data, indent=1, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
         report_path.write_text(markdown, encoding="utf-8")

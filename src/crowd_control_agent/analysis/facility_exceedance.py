@@ -35,7 +35,10 @@ def signed_facility_margins(facility_summaries, *, duration_thresholds, legacy_m
             raise ValueError(f"Duplicate facility channel or nonpositive threshold: {key}")
         exceeded = bool(row["exceedance"])
         intensity = ((limit - value) if metric == "low_speed_m_s" else (value - limit)) / limit
-        if metric == "rolling_flow_people_min":
+        # B3 seals measured peak durations directly in seconds. At exact
+        # duration equality the episode flag determines qualification.
+        if metric in ("rolling_flow_people_min", "rolling_flow", "occupancy_people",
+                      "outside_pending_people", "density_duration_s", "low_speed_duration_s"):
             margin = max(intensity, 1e-6) if exceeded else min(intensity, 0.)
         elif metric in _SUSTAINED:
             duration = duration_thresholds.get(metric)
