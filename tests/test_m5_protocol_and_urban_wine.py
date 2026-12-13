@@ -129,6 +129,7 @@ def test_additive_preflight_and_join(tmp_path, monkeypatch):
 def test_vdi_plans(tmp_path, monkeypatch):
     monkeypatch.setattr(bank, "sys", SimpleNamespace(platform="linux"))
     monkeypatch.setattr(prefix, "sys", SimpleNamespace(platform="linux"))
+    monkeypatch.setattr(prefix.urban_gate1, "sys", SimpleNamespace(platform="linux"))
     p = preset("prefix_vdi")
     assert p == dict(preset("prefix_cal"), id="i21p3_vdi")
     assert prefix.command(args(out=tmp_path), p)["native_threads"] == 1
