@@ -358,7 +358,7 @@ def summarize_replay(rows, mode="uniform"):
     """Equal history weight; unknown/empty masked denominators stay null."""
     _require(rows and len({r["track"] for r in rows}) == 1, "Cannot combine Track A and Track B")
     _require(mode in ("uniform", "centre", "worst"), "Unknown scoring view")
-    worlds = [[r["centre_score"]] if mode == "centre" else r["world_scores"] for r in rows]
+    worlds = [r.get("centre_scores", [r["centre_score"]]) if mode == "centre" else r["world_scores"] for r in rows]
     def values(k):
         return [(s[k], 1 / len(ws)) for ws in worlds for s in ws]
     def expected(k, worst=max, selected=None):
@@ -1566,7 +1566,16 @@ def render_litmus(data):
 def _resolve_bank_adapter(bank_root, workspace):
     """Resolve the registered SceneAdapter and task loader from a sealed bank."""
     plan = Path(bank_root) / "probe_plan.json"
+    if not plan.is_file() and not (Path(bank_root) / "registration.json").is_file():
+        manifest = Path(bank_root) / "multi_order_parts.json"
+        if manifest.is_file():
+            plan = Path(bank_root) / read(manifest)["parts"][0] / "probe_plan.json"
+        else:
+            plan = next(iter(sorted(Path(bank_root).glob("*/probe_plan.json"))), plan)
     if plan.is_file():
+        if read(plan)["preset"].get("adapter") == "bund_v2041":
+            from ..methods.assessment.paper_b_v2.adapters import BundSceneAdapter, load_bund_task_from_order
+            return BundSceneAdapter(workspace), load_bund_task_from_order
         from ..methods.assessment.paper_b_v2.adapters import FuzimiaoSceneAdapter, load_fuzimiao_task_from_bank
         _require(read(plan)["scene"]["adapter"] == "fzm_v3", "Unsupported multi-order probe adapter")
         return FuzimiaoSceneAdapter(workspace), load_fuzimiao_task_from_bank
@@ -1633,10 +1642,12 @@ def main(argv=None):
     parser.add_argument("--pilot", type=Path, help="v2.1 sealed pilot directory (with --litmus)")
     parser.add_argument("--before", type=Path, help="Pre-fix litmus reference (default: existing litmus JSON)")
     parser.add_argument("--b5-workers", type=int, default=4)
+    parser.add_argument("--protocol", choices=("auto", "m3", "m5"), default="auto")
+    parser.add_argument("--m5-ordered-confirm", action="store_true")
     parser.add_argument("--v22", "--include-v22", action="store_true", help="Stage 1 multi-order comparison")
     parser.add_argument("--skip-b5", action="store_true", help="Development replay without neural training")
     args = parser.parse_args(argv)
-    if args.v22:
+    if args.v22 or args.protocol != "auto" or args.m5_ordered_confirm:
         args.multi_order = True
     if args.skip_b5 and not args.multi_order:
         parser.error("--skip-b5 requires multi-order replay")
@@ -1661,6 +1672,7 @@ def main(argv=None):
             adapter, task_loader = _resolve_bank_adapter(bank, args.workspace)
             results.append(run_multi_order(
                 bank, adapter, task_loader=task_loader, budgets=budgets, b5_workers=args.b5_workers,
+                protocol=args.protocol, m5_ordered_confirm=args.m5_ordered_confirm,
                 include_v22=args.v22, **({"enable_b5": False} if args.skip_b5 else {}),
                 bank_label=bank.name, progress=lambda msg: print(msg, flush=True),
             ))

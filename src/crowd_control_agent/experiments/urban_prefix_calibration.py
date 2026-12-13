@@ -14,6 +14,7 @@ from ..evaluation import urban_prefix_calibration as calibration
 from ..observations import urban_compatibility
 from ..orchestration.dispatch.center import Center
 from ..orchestration.dispatch.config import load_config as load_dispatch_config
+from ..orchestration import urban_wine
 from ..orchestration.native_capacity import MAX_WORKERS, THREADS
 from ..provenance import digest, exclusive, freeze, read, sha, write
 from ..simulation import massmotion, resident_placement, urban_gate1
@@ -61,6 +62,9 @@ def verify_prefix(branch, job, issue, cameras):
     require(receipt["success"] is True and receipt["sqlite_quick_check"] == "ok" and receipt["max_mass_residual"] == 0
             and not receipt["pending_at_initial_frame"] and not receipt["exit_errors"]
             and receipt["desired_arrivals"] == len(job["roster"]), f"Incomplete native prefix at {branch}")
+    expected_threads = job.get("simulation_threads", THREADS)
+    expected_max_workers = 24 if expected_threads == 1 else MAX_WORKERS
+    require(expected_threads in (1, THREADS), "Unexpected prefix thread count")
     process = read(branch/"gate1_process.json")
     if "dispatch_task_id" in process:
         # The dispatch agent records a process count, not a local PID list.
@@ -68,10 +72,10 @@ def verify_prefix(branch, job, issue, cameras):
     else:
         pids = process.get("other_console_pids_at_start")
         other_processes = len(pids) if isinstance(pids, list) else None
-    require(type(process.get("threads")) is int and process["threads"] == receipt["simulation_threads"] == THREADS
+    require(type(process.get("threads")) is int and process["threads"] == receipt["simulation_threads"] == expected_threads
             and type(process.get("exit_code")) is int and process["exit_code"] == 0
-            and type(other_processes) is int and 0 <= other_processes < MAX_WORKERS
-            and f"Threading initialized with a maximum of {THREADS} thread" in
+            and type(other_processes) is int and 0 <= other_processes < expected_max_workers
+            and f"Threading initialized with a maximum of {expected_threads} thread" in
             (branch/"UrbanODLog.txt").read_text(encoding="utf8"),
             f"Native prefix process is outside the resource protocol at {branch}")
     released = public_packet(branch/"observations.json", issue, cameras)
@@ -291,12 +295,14 @@ def design_inputs(root, preset):
 
 
 def command(args, preset):
+    wine = sys.platform == "linux"
+    threads, max_workers = (1, 24) if wine else (THREADS, MAX_WORKERS)
     preset = versioned_native_inputs.archive_override(args, preset)
     dispatch_config = getattr(args, "dispatch_config", None)
     stages = ("plan", "register", "collect", "evaluate", "verify")
     require(args.stage in stages and args.bank_dir is None
             and not any(getattr(args, key) for key in ("initializer", "policy", "assessment"))
-            and args.workers in ((None, 1, MAX_WORKERS) if args.stage == "collect" else (None,)),
+            and args.workers in ((None, *range(1, max_workers + 1)) if args.stage == "collect" else (None,)),
             "Use the registered prefix calibration with plan, register, collect, evaluate or verify")
     require(dispatch_config is None or args.stage == "collect", "Prefix dispatch applies only to collect")
     root = args.workspace.resolve()
@@ -325,22 +331,22 @@ def command(args, preset):
         branches.append((branch, history, state, seed))
     manifest = out/"release.json"
     summary = {"release": str(manifest), "development_histories": len(histories), "native_prefix_jobs": len(branches),
-               "native_threads": THREADS, "formal_benchmark_allowed": False}
+               "native_threads": threads, "formal_benchmark_allowed": False}
     if versioned:
         require(preset["initial_resident_method"] in (resident_placement.METHOD, "native_default"),
                 "Unrecognized versioned prefix resident method")
-        summary.update(planned_people_mmdb_max_chars=versioned_native_inputs.check_mmdb_paths(
+        summary.update(planned_people_mmdb_max_chars=(urban_wine.check_paths if wine else versioned_native_inputs.check_mmdb_paths)(
             b for b, *_ in branches), prefix_binding=identity["versioned_design"],
             native_control_archive_present=model.is_file() and (archive/"release.json").is_file())
         if args.stage == "plan" and not summary["native_control_archive_present"]:
             return summary
     registered = read(archive/"release.json")
     model_hash = sha(model)
-    require(model_hash == read(model.parent/"build_files.json")[model.name] and registered["native_threads"] == THREADS,
+    require(model_hash == read(model.parent/"build_files.json")[model.name] and registered["native_threads"] in (threads, THREADS),
             "The verification model or native thread enrollment changed")
     if versioned:
         versioned_native_inputs.verify_control_layout(root, scene, registered)
-    scene = {**scene, "model": str(model), "model_sha256": model_hash, "simulation_threads": THREADS}
+    scene = {**scene, "model": str(model), "model_sha256": model_hash, "simulation_threads": threads}
     placement = (resident_placement.policy(model)
                  if versioned and preset["initial_resident_method"] == resident_placement.METHOD else None)
     jobs = []
@@ -351,6 +357,8 @@ def command(args, preset):
         jobs.append((branch, job, state))
     sources = [Path(__file__).resolve(), Path(urban_gate1.__file__).resolve(),
                Path(urban_gate1.__file__).with_name("urban_gate1_sdk.py").resolve()]
+    if wine:
+        sources.append(Path(urban_wine.__file__).resolve())
     if versioned:
         sources.append(Path(versioned_native_inputs.__file__).resolve())
         if placement is not None:
@@ -358,7 +366,7 @@ def command(args, preset):
     contract = {"candidate_identity": identity, "model_sha256": model_hash, "model_release_sha256": sha(archive/"release.json"),
                 "base_commit": repository_commit(root), "stage": "development_calibration", "split": "calibration",
                 "sources": {path.relative_to(root).as_posix(): sha(path) for path in sources},
-                "simulation_engine": scene["engine_version"], "simulation_threads": THREADS, "max_workers": MAX_WORKERS,
+                "simulation_engine": scene["engine_version"], "simulation_threads": threads, "max_workers": max_workers,
                 "issue_time_s": protocol["issue_s"], "stock_levels_people": stocks, "remaining_dwell_s": remaining,
                 "feature_bounds": bounds, "formal_benchmark_allowed": False,
                 "plans": {branch.relative_to(out).as_posix(): digest(job) for branch, job, _ in jobs}}
@@ -384,7 +392,10 @@ def command(args, preset):
             def run(item):
                 branch, job, _ = item
                 if not versioned or not (branch/"gate1_launch.json").is_file():
-                    if placement is not None:
+                    if wine:
+                        worker = resident_placement.WORKER if placement else Path(urban_gate1.__file__).with_name("urban_gate1_sdk.py")
+                        urban_wine.run_branch(branch, job, worker)
+                    elif placement is not None:
                         resident_placement.run_prepared(branch, job)
                     else:
                         urban_gate1.run_trial(branch, job)
@@ -392,8 +403,11 @@ def command(args, preset):
                 print(job["history_id"], job["pilot_id"], job["seed"], "released camera rows",
                       receipt["public_observation_rows"], file=sys.stderr, flush=True)
 
-            with ThreadPoolExecutor(max_workers=args.workers or MAX_WORKERS) as pool:
-                list(pool.map(run, jobs))
+            if wine:
+                urban_wine.run_pool(args.workers or max_workers, run, jobs)
+            else:
+                with ThreadPoolExecutor(max_workers=args.workers or max_workers) as pool:
+                    list(pool.map(run, jobs))
             return {**summary, "collected": len(jobs)}
         require(args.reference.resolve() == manifest, "Use the prefix campaign's release.json as the reference")
         records, evidence = measurements(out, jobs, scene, protocol)

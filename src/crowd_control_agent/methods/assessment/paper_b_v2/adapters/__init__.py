@@ -1,6 +1,7 @@
 """Built-in Paper B v2 scene adapters."""
 
 from ..contracts import SceneAdapterRegistry
+from .bund import BundSceneAdapter, load_bund_task_from_order
 from .fuzimiao import FuzimiaoSceneAdapter, load_fuzimiao_task_from_bank
 from .itaewon import V21, ItaewonSceneAdapter, load_itaewon_task_from_bank
 
@@ -13,8 +14,11 @@ def builtin_registry(workspace=None) -> SceneAdapterRegistry:
         adapters.append(ItaewonSceneAdapter(workspace, scene_id=V21))
     if (original.workspace / "config/experiments/fuzimiao/scene_b3.json").is_file():
         adapters.append(FuzimiaoSceneAdapter(workspace))
+    if (original.workspace / "config/experiments/waterfront/bund_v2041_r3b.json").is_file():
+        adapters.append(BundSceneAdapter(workspace))
     return SceneAdapterRegistry(adapters)
 
 
-__all__ = ["FuzimiaoSceneAdapter", "load_fuzimiao_task_from_bank",
+__all__ = ["BundSceneAdapter", "load_bund_task_from_order",
+           "FuzimiaoSceneAdapter", "load_fuzimiao_task_from_bank",
            "ItaewonSceneAdapter", "builtin_registry", "load_itaewon_task_from_bank"]

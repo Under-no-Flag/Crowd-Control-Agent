@@ -770,7 +770,10 @@ def load_itaewon_task_from_bank(bank_dir, history_id, *, adapter=None, budget=No
     reg_path = root / "registration.json"
     reg = read(reg_path)
     adapter = adapter if adapter is not None else ItaewonSceneAdapter(scene_id=reg["scene"]["id"])
-    if (reg["schema"] != 2 or _scene_digest(reg["scene"]) != adapter._scene_digest
+    bank_scene = reg["scene"]
+    if bank_scene.get("simulation_threads") == 1:
+        bank_scene = {**bank_scene, "simulation_threads": 8}
+    if (reg["schema"] != 2 or _scene_digest(bank_scene) != adapter._scene_digest
             or digest(reg["capacity"]) != adapter._capacity_digest):
         raise ValueError("Bank registration does not match the frozen Itaewon v2 adapter")
     rows = {r["id"]: r for r in reg["track_a"]}

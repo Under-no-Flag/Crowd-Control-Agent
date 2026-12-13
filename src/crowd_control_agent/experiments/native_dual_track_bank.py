@@ -19,6 +19,7 @@ from ..evaluation.urban_oracle_v2 import classify_history_v2, build_facility_exc
 from ..observations.urban_compatibility import compatible_pool
 from ..orchestration.dispatch.center import Center
 from ..orchestration.dispatch.config import load_config as load_dispatch_config
+from ..orchestration import urban_wine
 from ..orchestration.native_capacity import MAX_WORKERS, THREADS
 from ..provenance import digest, exclusive, freeze, read, sha, write
 from ..simulation import resident_placement, urban_gate1
@@ -188,6 +189,7 @@ def _scales(forecast, rules, bounds):
 
 
 def _design(root, preset, *, out=None, planning=False):
+    threads = 1 if sys.platform == "linux" else THREADS
     parent = read(root/preset["acceptance_preset"])
     versioned = bool(preset.get("histories_file"))
     scene, capacity, protocol = (read(root/preset[k]) for k in ("scene_config", "capacity_config", "protocol"))
@@ -243,6 +245,8 @@ def _design(root, preset, *, out=None, planning=False):
     by_id = {h["id"]: h for split in bank.SPLITS for h in splits[split]}
     archive = root/preset["native_archive"]
     model = archive/"model/controls.mm"
+    if sys.platform == "linux":
+        scene = {**scene, "simulation_threads": threads}
     design = {"preset": preset, **enrolled, "scene": scene, "capacity": capacity, "protocol": protocol}
     if out is not None:
         longest = _longest_mmdb(out, design, by_id)
@@ -254,7 +258,7 @@ def _design(root, preset, *, out=None, planning=False):
         if controls_present:
             release = read(archive/"release.json")
             require(sha(model) == read(model.parent/"build_files.json")[model.name]
-                    and release["native_threads"] == THREADS and release["layout"]["id"] == capacity["control_layout_id"],
+                    and release["native_threads"] in (threads, THREADS) and release["layout"]["id"] == capacity["control_layout_id"],
                     "Changed native control model or layout")
             versioned_native_inputs.verify_control_layout(root, scene, release)
         # No fallback fit: the v2.1 operator must be estimated from its own prefixes.
@@ -281,14 +285,14 @@ def _design(root, preset, *, out=None, planning=False):
     require(fit["identifiability"]["identifiability_pass"] is True, "Pre-registration identifiability gate failed")
     controls = read(archive/"release.json")
     layout = controls["layout"]
-    require(sha(model) == read(model.parent/"build_files.json")[model.name] and controls["native_threads"] == THREADS
+    require(sha(model) == read(model.parent/"build_files.json")[model.name] and controls["native_threads"] in (threads, THREADS)
             and layout["id"] == capacity["control_layout_id"], "Changed native control model or layout")
     if versioned:
         versioned_native_inputs.verify_control_layout(root, scene, controls)
         require(read(prefix_release)["model_sha256"] == sha(model)
                 and read(prefix_release)["model_release_sha256"] == sha(archive/"release.json"),
                 "Prefix calibration and bank must use the same native control model and release")
-    scene = {**scene, "model": str(model), "model_sha256": sha(model), "simulation_threads": THREADS}
+    scene = {**scene, "model": str(model), "model_sha256": sha(model), "simulation_threads": threads}
     placement = resident_placement.policy(model) if preset["initial_resident_method"] == resident_placement.METHOD else None
     settings = {**calibration_v2_probe._scoring_settings(root, preset, parent, scene, protocol, controls),
                 "facility_exceedance_summary": True}
@@ -333,7 +337,8 @@ def _summary(reg):
             "planned_native_branches": len(rows)*orders*size*len(reg["scene"]["actions"]),
             "planned_native_prefixes": (reg["planned_native_prefixes"] if "planned_native_prefixes" in reg
                                         else sum(r["pool_spec"]["packet"] is None for r in rows)),
-            "threads_per_branch": THREADS, "max_workers": MAX_WORKERS,
+            "threads_per_branch": reg["scene"].get("simulation_threads", THREADS),
+            "max_workers": 24 if reg["scene"].get("simulation_threads") == 1 else MAX_WORKERS,
             "identifiability_pass": reg["identifiability"]["identifiability_pass"],
             "identifiability": reg["identifiability"], "track_b_targets": reg["track_b"]["targets"],
             "formal_benchmark_allowed": False}
@@ -355,12 +360,17 @@ def _longest_mmdb(out, reg, histories):
         for order, seed in enumerate(row["streams"]["label_certification"][:preset["certification_orders"]]):
             group = _group_folder(out, preset, hid, order, size-1)
             paths.append(scoring.native_path(group, hid, seed, arm))
+    if sys.platform == "linux":
+        return urban_wine.check_paths(paths)
     return versioned_native_inputs.check_mmdb_paths(paths)
 
 
 def _run_branch(folder, job, placement):
     if not (folder/"gate1_launch.json").is_file():
-        if placement is None:
+        if sys.platform == "linux":
+            worker = resident_placement.WORKER if placement is not None else Path(urban_gate1.__file__).with_name("urban_gate1_sdk.py")
+            urban_wine.run_branch(folder, job, worker)
+        elif placement is None:
             urban_gate1.run_trial(folder, job)
         else:
             resident_placement.run_prepared(folder, job)
@@ -368,10 +378,10 @@ def _run_branch(folder, job, placement):
     receipt = urban_gate1.verify_trial(folder)
     process = read(folder/"gate1_process.json")
     require(receipt["success"] and receipt["history_id"] == job["history_id"]
-            and receipt["seed"] == job["seed"] and receipt["simulation_threads"] == process["threads"] == THREADS
+            and receipt["seed"] == job["seed"] and receipt["simulation_threads"] == process["threads"] == job["simulation_threads"]
             and receipt["roster_sha256"] == job["roster_sha256"]
             and receipt["sqlite_quick_check"] == "ok" and receipt["max_mass_residual"] == receipt["exit_errors"] == 0
-            and process["exit_code"] == 0 and len(process["other_console_pids_at_start"]) < MAX_WORKERS,
+            and process["exit_code"] == 0 and len(process["other_console_pids_at_start"]) < (24 if job["simulation_threads"] == 1 else MAX_WORKERS),
             "Invalid native receipt or resource record")
     return {"receipt": receipt, "process": process, "launch": sha(folder/"gate1_launch.json"),
             "products": sha(folder/"gate1_files.json"),
@@ -440,7 +450,8 @@ def _binding(registration_digest, row, order, member, world):
             "seed": row["streams"]["label_certification"][order], "world_sha256": digest(world)}
 
 
-def _read_score(path, binding, actions):
+def _read_score(path, binding, actions, *, expected_threads=THREADS, expected_max_workers=None):
+    limit = expected_max_workers or (24 if expected_threads == 1 else MAX_WORKERS)
     box = read(path)
     data = {k: v for k, v in box.items() if k != "content_sha256"}
     require(box["content_sha256"] == digest(data) and data["binding"] == binding
@@ -455,50 +466,71 @@ def _read_score(path, binding, actions):
         native, process = receipt["receipt"], receipt["process"]
         require(native["history_id"] == binding["history_id"] and native["seed"] == binding["seed"]
                 and native["success"] is True and native["sqlite_quick_check"] == "ok"
-                and native["simulation_threads"] == process["threads"] == THREADS
+                and native["simulation_threads"] == process["threads"] == expected_threads
                 and native["max_mass_residual"] == native["exit_errors"] == process["exit_code"] == 0
-                and len(process["other_console_pids_at_start"]) < MAX_WORKERS, "Invalid compact branch receipt")
+                and len(process["other_console_pids_at_start"]) < limit, "Invalid compact branch receipt")
     return data
 
 
-def _collect_world(root, out, reg, row, order, member, world, workers, registration_digest):
+def _collect_world(root, out, reg, row, order, member, world, workers, registration_digest, *, pending=None):
     path = _score_path(out, row, order, member)
     binding = _binding(registration_digest, row, order, member, world)
     scene, protocol, layout = (reg[k] for k in ("scene", "protocol", "layout"))
     actions = [a["id"] for a in scene["actions"]]
     folder = _group_folder(out, reg["preset"], row["id"], order, member)
     marker = folder/"owner.json"
-    if not path.exists():
-        require(not folder.exists() or marker.is_file() and read(marker) == binding, "Unowned native work folder")
-        freeze(marker, binding)
-        history, seed = row["history"], binding["seed"]
-        placement = reg["resident_placement"]
 
-        def run(action):
-            branch = folder/"native"/row["id"]/str(seed)/action["id"]
-            job = urban_native_controls.branch_job(root, branch, scene, protocol, history,
-                      {"id": f"w{member}", **world["state"]}, seed, layout, action)
-            require(job["simulation_threads"] == THREADS and
-                    job["control_duration_s"] == scene["control_assumptions"]["control_duration_s"],
-                    "Native job changed threads or duration")
-            if placement is not None:
-                job = resident_placement.prepare_job(job, placement)
-            return action["id"], _run_branch(branch, job, placement)
+    def verify_and_clean():
+        data = _read_score(path, binding, actions, expected_threads=scene.get("simulation_threads", THREADS))
+        if protocol.get("retain_transient_native") is False and folder.exists():
+            target = folder.resolve()
+            require(target == _group_folder(out.resolve(), reg["preset"], row["id"], order, member)
+                    and not folder.is_symlink() and not folder.is_junction()
+                    and marker.is_file() and read(marker) == binding, "Unsafe native cleanup target")
+            if not any(target.rglob("interrupted_*")):
+                shutil.rmtree(target)
+        return data
 
-        with ThreadPoolExecutor(max_workers=workers) as executor:
-            receipts = dict(executor.map(run, scene["actions"]))
+    if path.exists():
+        return verify_and_clean()
+    require(not folder.exists() or marker.is_file() and read(marker) == binding, "Unowned native work folder")
+    freeze(marker, binding)
+    history, seed = row["history"], binding["seed"]
+    placement = reg["resident_placement"]
+
+    def run(action):
+        branch = folder/"native"/row["id"]/str(seed)/action["id"]
+        job = urban_native_controls.branch_job(root, branch, scene, protocol, history,
+                  {"id": f"w{member}", **world["state"]}, seed, layout, action)
+        require(job["simulation_threads"] == scene.get("simulation_threads", THREADS) and
+                job["control_duration_s"] == scene["control_assumptions"]["control_duration_s"],
+                "Native job changed threads or duration")
+        if placement is not None:
+            job = resident_placement.prepare_job(job, placement)
+        return action["id"], _run_branch(branch, job, placement)
+
+    def finish(receipts):
         inputs = (scene, protocol, None, layout, reg["capacity"],
                   {row["id"]: {"state": world["state"]}}, {"scoring": reg["scoring"]})
-        data = _score_and_seal_world(path, binding, folder, inputs, history, seed, actions, receipts, placement, reg["sources"])
-    data = _read_score(path, binding, actions)
-    if protocol.get("retain_transient_native") is False and folder.exists():
-        target = folder.resolve()
-        require(target == _group_folder(out.resolve(), reg["preset"], row["id"], order, member)
-                and not folder.is_symlink() and not folder.is_junction()
-                and marker.is_file() and read(marker) == binding, "Unsafe native cleanup target")
-        if not any(target.rglob("interrupted_*")):
-            shutil.rmtree(target)
-    return data
+        _score_and_seal_world(path, binding, folder, inputs, history, seed, actions, receipts, placement, reg["sources"])
+        return verify_and_clean()
+
+    if pending is None:
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            return finish(dict(executor.map(run, scene["actions"])))
+
+    # One shared executor across worlds. Only the last action seals its group.
+    lock, receipts = threading.Lock(), {}
+
+    def complete(action):
+        arm, receipt = run(action)
+        with lock:
+            receipts[arm] = receipt
+            last = len(receipts) == len(actions)
+        if last:
+            finish(receipts)
+
+    pending.extend((complete, action) for action in scene["actions"])
 
 
 def _score_and_seal_world(path, binding, folder, inputs, history, seed, actions, receipts, placement, sources,
@@ -597,14 +629,29 @@ def evaluate_track_a(reg, panels):
 def _collect(root, out, reg, workers):
     count = 0
     registration_digest = digest(reg)
+    pending = None
+    pools = {}
+    if sys.platform == "linux":
+        pending = []
+
+        def prepare(row):
+            pools[row["id"]] = _pool(root, out, reg, row)
+
+        urban_wine.run_pool(workers, prepare, reg["track_a"])
     for row in reg["track_a"]:
-        pool = _pool(root, out, reg, row)
+        pool = pools[row["id"]] if pending is not None else _pool(root, out, reg, row)
         if len(pool["worlds"]) != reg["protocol"]["pool_size"]:
             continue
         for order in range(reg["preset"]["certification_orders"]):
             for member, world in enumerate(pool["worlds"]):
-                _collect_world(root, out, reg, row, order, member, world, workers, registration_digest)
+                args = (root, out, reg, row, order, member, world, workers, registration_digest)
+                if pending is None:
+                    _collect_world(*args)
+                else:
+                    _collect_world(*args, pending=pending)
                 count += 1
+    if pending:
+        urban_wine.run_pool(workers, lambda item: item[0](item[1]), pending)
     return count
 
 
@@ -979,7 +1026,8 @@ def _evaluation(out, reg, reference):
             for member, world in enumerate(worlds):
                 path = _score_path(out, row, order, member)
                 if path.is_file():
-                    rows[order, member] = _read_score(path, _binding(registration_digest, row, order, member, world), actions)
+                    rows[order, member] = _read_score(path, _binding(registration_digest, row, order, member, world), actions,
+                                                       expected_threads=reg["scene"].get("simulation_threads", THREADS))
                     manifest[path.relative_to(out).as_posix()] = sha(path)
         panels[row["id"]] = {"rows": rows, "centre": min(range(len(worlds)), key=lambda i: worlds[i]["distance"])}
     main = evaluate_track_a(reg, panels)
@@ -1026,12 +1074,13 @@ def _evaluation(out, reg, reference):
 
 def command(args, preset):
     preset = versioned_native_inputs.archive_override(args, preset)
+    max_workers = 24 if sys.platform == "linux" else MAX_WORKERS
     versioned = bool(preset.get("histories_file"))
     require((args.stage in STAGES or versioned and args.stage == "diagnose")
-            and (args.workers is None or type(args.workers) is int and 1 <= args.workers <= MAX_WORKERS)
+            and (args.workers is None or type(args.workers) is int and 1 <= args.workers <= max_workers)
             and all(getattr(args, k, None) is None for k in
                     ("initializer", "assessment", "policy", "bank_dir", "frozen_workspace")),
-            "Use native bank stages without overrides and at most two workers")
+            "Use native bank stages without overrides within the host worker limit")
     preset = validate_preset(preset)
     root = args.workspace.resolve()
     if args.stage == "diagnose":
@@ -1067,7 +1116,7 @@ def command(args, preset):
             if dispatch_cfg is not None:
                 count = _collect_via_dispatch(root, out, reg, dispatch_cfg, local_workers=args.workers)
             else:
-                count = _collect(root, out, reg, args.workers or MAX_WORKERS)
+                count = _collect(root, out, reg, args.workers or max_workers)
             return {**summary, "scored_world_groups": count, "sealed_native_branches": count*len(reg["scene"]["actions"])}
         reference_path = out/"track_b_reference.json"
         supplied = getattr(args, "reference", None)

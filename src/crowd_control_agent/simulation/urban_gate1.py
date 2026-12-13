@@ -6,6 +6,7 @@ from math import isfinite
 from numbers import Real
 from pathlib import Path
 import random
+import sys
 
 from ..provenance import digest, exclusive, freeze, read, sha
 from .massmotion import run_native_job
@@ -182,7 +183,7 @@ def make_job(root, folder, scene, protocol, history, design, seed, threads=None,
         if sha(file) != scene[f"{name}_sha256"]:
             raise ValueError(f"Changed urban {name}: {file}")
     threads = threads if threads is not None else scene["simulation_threads"]
-    if threads not in (6, 8):
+    if threads not in (6, 8) and not (sys.platform == "linux" and threads == 1):
         raise ValueError("Unexpected registered native thread count")
     compiled, _ = compile_scene(read(geometry))
     parts = [part for part in compiled["pieces"] if part["role"] in {"floor","route","portal","test_portal"}]
@@ -195,7 +196,7 @@ def make_job(root, folder, scene, protocol, history, design, seed, threads=None,
     stop = (issue+scene["evaluation_window"]["after_issue_s"])*FPS
     if roster[-1]["arrival_frame"] >= stop:
         raise ValueError("The arrival schedule extends past the registered evaluation window")
-    return dict(mode="gate1", folder=str(folder.resolve()), model=str(model.resolve()),
+    job = dict(mode="gate1", folder=str(folder.resolve()), model=str(model.resolve()),
                 geometry=str(geometry.resolve()), model_sha256=scene["model_sha256"],
                 geometry_sha256=scene["geometry_sha256"], engine_version=scene["engine_version"],
                 driver_sha256=sha(Path(__file__)), worker_sha256=sha(worker), seed=seed,
@@ -209,6 +210,10 @@ def make_job(root, folder, scene, protocol, history, design, seed, threads=None,
                 pieces=parts, zone_a_refs=scene["zones"]["A"]["geometry_refs"],
                 zone_b_refs=scene["zones"]["B"]["geometry_refs"],
                 camera_lag_s=scene["observations"]["base_latency_s"])
+    if sys.platform == "linux":
+        from ..orchestration.urban_wine import wine_job
+        return wine_job(job)
+    return job
 
 
 def run_trial(folder, job):

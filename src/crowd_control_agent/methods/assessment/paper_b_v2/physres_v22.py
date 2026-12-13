@@ -217,8 +217,13 @@ def _design(task, obs, model, state, eligible, signatures, seeds, ledger, reject
     base = ObservablePolicy(BASELINE)
     empty = QueryBlock()
 
+    depth = model.settings.confirmation_mode == "depth" and len(seeds) >= 2
+
     def checks(policy):
         ids = _witnesses(model, policy, task, obs, signatures)
+        if depth:
+            full = _block(policy, ids[:2], seeds[:2])
+            return full if ledger.can_afford(full.keys) else _block(policy, ids[:1], seeds[:2])
         q = _block(policy, ids, seeds[:1])
         if model.settings.enable_sign_conflict_guard and len(seeds) > 1:
             conflict = [w for w in ids if model.macro[w][policy.action].margin > 0]
@@ -248,7 +253,7 @@ def _design(task, obs, model, state, eligible, signatures, seeds, ledger, reject
     if primary and (not q1.keys or not ledger.can_afford(q1.keys)):
         rejects["confirmation"] += 1
         return ConfirmationPlan(None, None, empty), empty, regret
-    if universal and ledger.remaining > len(q1.keys):
+    if universal and not depth and ledger.remaining > len(q1.keys):
         backup = best_rule({w for w, _, _ in q1.keys})
         if backup:
             q2 = checks(backup)
@@ -276,6 +281,7 @@ class PhysResActiveV22:
     confirmation_reps: int = 1
     obs_model: ObservationModel | None = None
     facilities: FacilityEvidence = FacilityEvidence()
+    confirmation_mode: str = "breadth"
 
     def __post_init__(self):
         if (any(type(flag) is not bool for flag in (self.enable_utilization_expansion,
@@ -283,6 +289,7 @@ class PhysResActiveV22:
                 or any(not finite(x, nonnegative=True) for x in (
                     self.delta_min, self.beta_util, self.gamma_struct, self.tau_sub, self.tau_over, self.beta))
                 or self.tau_sub+self.tau_over <= 0 or not finite(self.length_scale) or self.length_scale <= 0
+                or self.confirmation_mode not in ("breadth", "depth")
                 or type(self.confirmation_reps) is not int or self.confirmation_reps < 1):
             raise ValueError("Invalid v2.2 settings")
 
@@ -343,7 +350,8 @@ class PhysResActiveV22:
             state, eligible, rejects = _screen(task, model, obs, pruned)
             baseline_live = not state.failures[BASELINE]
             if baseline_live and all(s == "D" for s in state.status.values()):
-                reserve = min(evidence.split.confirmation_budget, len(task.pool), 2)
+                orders = 2 if self.confirmation_mode == "depth" and len(evidence.split.confirmation) >= 2 else 1
+                reserve = min(evidence.split.confirmation_budget, orders * min(len(task.pool), 2))
                 evidence.split = replace(evidence.split, search_budget=task.budget-reserve,
                                          confirmation_budget=reserve)
             options = [QueryBlock(crn_keys(w, a, s)) for w, a, s in evidence.choices(features, arms)
@@ -425,7 +433,9 @@ class PhysResActiveV22:
         reserve = min(2*min(2, len(task.pool)), max(0, task.budget-2)) if n else 0
         features = {w.world_id: normalize_features(w.features, task.observation.feature_bounds) for w in task.pool}
         macro = {w.world_id: {a: adapter.predict_macro(task, w, a) for a in task.actions} for w in task.pool}
-        if n >= 2 and self.enable_sign_conflict_guard and any(
+        if n >= 2 and self.confirmation_mode == "depth":
+            reserve = min(4 * min(2, len(task.pool)), max(0, task.budget - len(task.actions)))
+        elif n >= 2 and self.enable_sign_conflict_guard and any(
                 row[a].margin > 0 for row in macro.values() for a in task.actions[1:]):
             reserve = min(2*reserve, max(reserve, task.budget-len(task.actions)))
         split = OnlineSplit(task.search_seeds[:cut], task.search_seeds[cut:], task.budget-reserve, reserve)

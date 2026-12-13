@@ -31,7 +31,7 @@ def build_model(root, folder, scene, layout):
 
 
 def branch_job(root, folder, scene, protocol, history, pilot, seed, layout, action):
-    job = make_job(root, folder, scene, protocol, history, pilot, seed, threads=THREADS,
+    job = make_job(root, folder, scene, protocol, history, pilot, seed, threads=scene.get("simulation_threads", THREADS),
                    issue_anchored_resident_dwell=True)
     for row in job["roster"]:
         if row["origin"] == "S_STATION":
@@ -46,10 +46,10 @@ def branch_job(root, folder, scene, protocol, history, pilot, seed, layout, acti
     return job
 
 
-def summarize(branches, launch, station, actions):
+def summarize(branches, launch, station, actions, threads=THREADS, max_workers=MAX_WORKERS):
     paired = {(row["roster_sha256"], row["seed"], row["simulation_threads"], row["preissue_state_sha256"],
                row["public_observation_sha256"]) for row in branches.values()}
-    require(len(paired) == 1, "Paired native controls differ before the cutoff")
+    require(len(paired) == 1 and all(row["simulation_threads"] == threads for row in branches.values()), "Paired native controls differ before the cutoff")
     rows = {}
     action_defs = {action["id"]: action for action in actions}
     for ident, result in branches.items():
@@ -106,23 +106,25 @@ def summarize(branches, launch, station, actions):
     for _, effect in intervals:
         active += effect
         peak = max(peak, active)
-    require(peak <= MAX_WORKERS and all(r["threads"] == THREADS and r["exit_code"] == 0
-                and len(r["other_console_pids_at_start"]) < MAX_WORKERS for r in launch.values()),
+    require(peak <= max_workers and all(r["threads"] == threads and r["exit_code"] == 0
+                and len(r["other_console_pids_at_start"]) < max_workers for r in launch.values()),
             "Native process receipts do not match the host resource policy")
-    return {"actions": rows, "same_preissue_prefix": True, "simulation_threads": THREADS,
+    return {"actions": rows, "same_preissue_prefix": True, "simulation_threads": threads,
             "observed_parallel_consoles": peak, "processes": launch,
             "all_physical_probes_passed": all(r["physical_probe_passed"] for r in rows.values()),
             "formal_benchmark_allowed": False}
 
 
-def verify_pilot(folder, actions):
+def verify_pilot(folder, actions, *, threads=None, max_workers=None):
+    threads = THREADS if threads is None else threads
+    max_workers = (24 if threads == 1 else MAX_WORKERS) if max_workers is None else max_workers
     branch = {a["id"]: verify_trial(folder/a["id"]) for a in actions}
-    require(all(f"Threading initialized with a maximum of {THREADS} thread" in
+    require(all(f"Threading initialized with a maximum of {threads} thread" in
                 (folder/name/"UrbanODLog.txt").read_text(encoding="utf-8") for name in branch),
             "The native logs do not confirm the registered thread count")
     launch = {name: read(folder/name/"gate1_process.json") for name in branch}
     station = {name: source_ledger(folder/name, STATION_SOURCE) for name in branch}
-    return summarize(branch, launch, station, actions)
+    return summarize(branch, launch, station, actions, threads, max_workers)
 
 
 def command(args, preset):

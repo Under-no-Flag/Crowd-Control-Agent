@@ -1,0 +1,15 @@
+{
+  "id": "i21p3_vdi",
+  "benchmark": "paper_b_urban_prefix_calibration",
+  "acceptance_preset": "config/experiments/presets/paper_b_itaewon_acceptance.json",
+  "native_archive": "artifacts/paper_b_itaewon_native_fifo_stabilized/paper_b_itaewon_native_controls",
+  "stock_levels_people": [
+    30,
+    90
+  ],
+  "remaining_dwell_s": 75,
+  "histories_file": "config/experiments/heldout/paper_b_itaewon_mode_b_v2_1.json",
+  "scene_config": "config/experiments/scenes/itaewon_mode_b_v2_1.json",
+  "protocol": "config/experiments/protocols/paper_b_itaewon_dual_track_v2_1.json",
+  "initial_resident_method": "native_profile_resident_slots"
+}
