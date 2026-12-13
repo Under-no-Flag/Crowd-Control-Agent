@@ -56,6 +56,7 @@ TRACK_NAMES = {"A": "natural_stratified_main", "B": "macro_prescreened_stress"}
 QUALITY = frozenset(("initialization_complete", "accounting_valid", "prefix_compatible",
                      "paired_inputs", "safety_complete", "cost_complete", "actuation_audited"))
 METHODS = {
+    "Ours-v3": "ours_physres_active_v3",
     "u0": "status_quo", "B1": "b1_smoothed_feedback", "B2": "b2_macro_rmpc",
     "B3": "b3_map_crn", "B4": "b4_cvar_saa", "B5": "b5_pretrained_deep_ens",
     "Ours-v2.2": "ours_physres_active_v2_2",
@@ -1644,10 +1645,11 @@ def main(argv=None):
     parser.add_argument("--b5-workers", type=int, default=4)
     parser.add_argument("--protocol", choices=("auto", "m3", "m5"), default="auto")
     parser.add_argument("--m5-ordered-confirm", action="store_true")
+    parser.add_argument("--v3", "--include-v3", action="store_true")
     parser.add_argument("--v22", "--include-v22", action="store_true", help="Stage 1 multi-order comparison")
     parser.add_argument("--skip-b5", action="store_true", help="Development replay without neural training")
     args = parser.parse_args(argv)
-    if args.v22 or args.protocol != "auto" or args.m5_ordered_confirm:
+    if args.v3 or args.v22 or args.protocol != "auto" or args.m5_ordered_confirm:
         args.multi_order = True
     if args.skip_b5 and not args.multi_order:
         parser.error("--skip-b5 requires multi-order replay")
@@ -1657,7 +1659,10 @@ def main(argv=None):
         from .paper_b_v2_multi_order import (
             MULTI_ORDER_DATA, MULTI_ORDER_REPORT, run_multi_order,
         )
-        if args.v22:
+        if args.v3:
+            MULTI_ORDER_REPORT = Path("doc/record/2026-12-14_PhysRes-v3开发集回放.md")
+            MULTI_ORDER_DATA = Path("doc/record/assets/2026-12-14_physres_v3.json")
+        elif args.v22:
             MULTI_ORDER_REPORT = Path("doc/record/2026-12-13_PhysRes-v22开发集回放.md")
             MULTI_ORDER_DATA = Path("doc/record/assets/2026-12-13_physres_v22.json")
         banks = [args.workspace / p for p in (args.bank or [Path("v21/i21m")])]
@@ -1673,7 +1678,7 @@ def main(argv=None):
             results.append(run_multi_order(
                 bank, adapter, task_loader=task_loader, budgets=budgets, b5_workers=args.b5_workers,
                 protocol=args.protocol, m5_ordered_confirm=args.m5_ordered_confirm,
-                include_v22=args.v22, **({"enable_b5": False} if args.skip_b5 else {}),
+                include_v22=args.v22, **({"include_v3": True} if args.v3 else {}), **({"enable_b5": False} if args.skip_b5 else {}),
                 bank_label=bank.name, progress=lambda msg: print(msg, flush=True),
             ))
         data, markdown = _multi_bank_report(results)

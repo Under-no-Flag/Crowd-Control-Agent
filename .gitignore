@@ -30,3 +30,4 @@ config/dispatch/**/*.local.json
 /doc/record/assets/2026-12-13_dual_scene_6regime_multi_order_eval.json
 /doc/record/assets/2026-12-13_physres_v22.json
 /doc/record/assets/2026-12-14_three_scene_m5_eval.json
+/doc/record/assets/2026-12-14_three_scene_m5_v3_eval.json

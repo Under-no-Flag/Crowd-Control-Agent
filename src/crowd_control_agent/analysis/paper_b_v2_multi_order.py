@@ -53,7 +53,13 @@ V22_SPECS = tuple(
         ("Ours-v2.2", True, True, True),
     )
 )
-CONFIRM_METHODS = ("B6", "B7", "Ours", "Ours-noPhys", "Ours-v2.2-depth", *(s[0] for s in V22_SPECS))
+V3_SPECS = (
+    ("Ours-v3", "Ours-v3", {}),
+    ("Ours-v3-linear", "Ours-v3", {"solver_mode": "linear"}),
+    ("Ours-v3-noLowRank", "Ours-v3", {"enable_signed_low_rank": False}),
+    ("Ours-v3-depth", "Ours-v3", {"confirmation_mode": "depth"}),
+)
+CONFIRM_METHODS = (*(s[0] for s in V3_SPECS), "B6", "B7", "Ours", "Ours-noPhys", "Ours-v2.2-depth", *(s[0] for s in V22_SPECS))
 
 
 @dataclass(frozen=True)
@@ -803,6 +809,9 @@ def _ablation_isolation(method_results, budgets):
     if any(k.startswith("Ours-v2.2-depth@") for k in method_results):
         pairs += (("depth_vs_breadth", "Ours-v2.2", "Ours-v2.2-depth"),)
     out = {}
+    if any(k.startswith("Ours-v3@") for k in method_results):
+        pairs += tuple((label, "Ours-v3", label) for label, _, _ in V3_SPECS[1:]
+                       if any(k.startswith(label+"@") for k in method_results))
     for label, lhs_base, rhs_base in pairs:
         rows = {}
         for b in budgets:
@@ -844,7 +853,7 @@ def _per_history_stability(histories, method_results, budgets):
     focus = ["u0", "B1", "B2"] + [
         f"{m}@{budgets[-1]}" for m in ("B3", "B4", "B5", "B6", "B7", "Ours", "Ours-noPhys", "Ours-noConfirm")
     ]
-    if any(k.startswith("Ours-v2.2@") for k in method_results):
+    if any(k.startswith(("Ours-v2.2@", "Ours-v3@")) for k in method_results):
         focus = [k for k in method_results if k != "Oracle"]
     out = {}
     for h in histories:
@@ -885,24 +894,29 @@ class _PublicMacroCache:
         return self.cache[key]
 
 
-def run_multi_order(bank_root, adapter, *, task_loader=None, budgets=DEFAULT_MULTI_BUDGETS,
-                    b5_workers=4, b5_trainer=None, registry=None, bank_label="multi-order", progress=None,
-                    enable_b5=True, include_v22=False, obs_model=None, protocol: str = "auto", m5_ordered_confirm=False):
+def load_bank(bank_root, adapter, *, task_loader, bank_label):
     if adapter.scene_id == "bund_v2041_crossing_r3b":
         histories, manifest = load_bund_multi_order_bank(bank_root, adapter, bank=bank_label)
     elif adapter.scene_id == "fuzimiao_qinhuai_b3" or (Path(bank_root) / "probe_plan.json").is_file():
         histories, manifest = load_fuzimiao_multi_order_bank(bank_root, adapter, bank=bank_label)
     else:
         histories, manifest = load_multi_order_bank(bank_root, adapter, task_loader=task_loader, bank=bank_label)
+    return histories, manifest
+
+
+def run_multi_order(bank_root, adapter, *, task_loader=None, budgets=DEFAULT_MULTI_BUDGETS,
+                    b5_workers=4, b5_trainer=None, registry=None, bank_label="multi-order", progress=None,
+                    enable_b5=True, include_v22=False, include_v3=False, obs_model=None, protocol: str = "auto", m5_ordered_confirm=False):
+    histories, manifest = load_bank(bank_root, adapter, task_loader=task_loader, bank_label=bank_label)
     return run_multi_order_evaluation(histories, adapter, manifest=manifest, budgets=budgets,
                                       b5_workers=b5_workers, b5_trainer=b5_trainer, registry=registry,
-                                      progress=progress, enable_b5=enable_b5, include_v22=include_v22,
+                                      progress=progress, enable_b5=enable_b5, include_v22=include_v22, include_v3=include_v3,
                                       obs_model=obs_model, protocol=protocol, m5_ordered_confirm=m5_ordered_confirm)
 
 
 def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEFAULT_MULTI_BUDGETS,
                                b5_workers=4, b5_trainer=None, registry=None, progress=None, enable_b5=True,
-                               include_v22=False, obs_model=None, protocol: str = "auto", m5_ordered_confirm=False):
+                               include_v22=False, include_v3=False, obs_model=None, protocol: str = "auto", m5_ordered_confirm=False):
     """Replay isolated search, confirmation and held-out orders for each history."""
     t0 = perf_counter()
     notify = progress or (lambda _: None)
@@ -930,6 +944,8 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
         specs = tuple((label, method, dict(options, confirmation_reps=2))
                       for label, method, options in specs)
         specs += (("Ours-v2.2-depth", "Ours-v2.2", dict(specs[-1][2], confirmation_mode="depth")),)
+    if include_v3:
+        specs += V3_SPECS if protocol == "m5" else V3_SPECS[:-1]
     notify(
         f"Verified {bank_label}: {len(histories)} histories x {n_orders} orders "
         f"({len(triples)} strict 3-way folds/history)"
@@ -939,8 +955,8 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
     evaluator = ExecutedPolicyEvaluator(adapter, obs_model)
     trainer = b5_trainer or _train_b5_multi_order
     reuse_worker = include_v22 and enable_b5 and registry is None and b5_trainer is None
-    registry = registry if registry is not None else builtin_method_registry(include_v22=include_v22)
-    replay_adapter = _PublicMacroCache(adapter) if include_v22 else adapter
+    registry = registry if registry is not None else builtin_method_registry(include_v22=include_v22, include_v3=include_v3)
+    replay_adapter = _PublicMacroCache(adapter) if include_v22 or include_v3 else adapter
     panels = defaultdict(list)
     training_receipts = {}
 
@@ -1018,7 +1034,7 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
                         backend = MultiOrderReplay(h, a_idx, b_idx, c_idx)
                         run_one(f"{m}@{budget}", m, h, backend, c_idx, fold_label, budget, **extra)
                     for abl_name, base_m, extra in specs:
-                        if include_v22:
+                        if include_v22 or base_m == "Ours-v3":
                             extra = {**extra, "obs_model": obs_model}
                         backend = MultiOrderReplay(h, a_idx, b_idx, c_idx)
                         run_one(f"{abl_name}@{budget}", base_m, h, backend, c_idx, fold_label, budget, **extra)
@@ -1085,6 +1101,7 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
     return {
         "schema": 1,
         "protocol": protocol, "cross_history_calibration_available": cross_history,
+        **({"include_v3": True} if include_v3 else {}),
         "include_v22": include_v22, "enable_b5": enable_b5, "track": histories[0].track,
         "observation_model": _json(obs_model),
         "audit_kind": "paper_b_v2_multi_order_replay",
@@ -1192,7 +1209,7 @@ def render_multi_order(data):
             f"{name}@{budget}"
             for name in ("B3", "B4", "B5", "B6", "B7", "Ours", "Ours-noPhys", "Ours-noConfirm", "Ours-noConfirm-noOCBA")
         ] + (["Oracle"] if i == 0 else [])
-        if data.get("include_v22"):
+        if data.get("include_v22") or data.get("include_v3"):
             order = [k for k in results if k.endswith(f"@{budget}") or (i == 0 and "@" not in k)]
         lines.extend([
             f"### B_sim = {budget}" + ("（后续档位沿用此表零预算参照与未见次序 Oracle）" if i == 0 else ""),
@@ -1259,6 +1276,9 @@ def render_multi_order(data):
     if data.get("include_v22"):
         labels = {k: f"v2.2 vs {k}" for k in data["ablation_isolation"]}
         lines[-2] = "### 3.2 v2.2 与旧版及各护栏组合的配对差异"
+    if data.get("include_v3"):
+        labels.update({k: f"v3 vs {k}" for k in data["ablation_isolation"] if k.startswith("Ours-v3")})
+        lines[-2] = "### 3.2 各方法配对差异"
     for key, title in labels.items():
         for b, row in data["ablation_isolation"][key].items():
             iso_rows.append((
@@ -1272,7 +1292,7 @@ def render_multi_order(data):
         _table(("对照项", "B_sim", "AIAR（左 vs 右）", "SVR（左 vs 右）", "净节省", "跨次序复测格均值"), iso_rows),
         "",
     ])
-    if data.get("include_v22"):
+    if data.get("include_v22") or data.get("include_v3"):
         lines.extend(["## 4. 逐历史稳定性（同一历史内的次序排列）", "",
                       _table(("历史", "方法", "决策次数"), (
                           (hid, k, " / ".join(f"{act}×{n}" for act, n in counts.items()))
