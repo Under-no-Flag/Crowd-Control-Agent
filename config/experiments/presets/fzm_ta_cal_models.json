@@ -1,0 +1,18 @@
+{
+  "id": "fzm_ta_cal_models",
+  "benchmark": "paper_b_multiscene_track_a",
+  "adapter": "fzm_v3",
+  "stage_mode": "track_a_calibrate_models",
+  "scene_config": "config/experiments/fuzimiao/scene_track_a_v1.json",
+  "capacity_config": "config/experiments/fuzimiao/cap_b3.json",
+  "protocol": "config/experiments/fuzimiao/protocol_track_a_v1.json",
+  "histories_file": "config/experiments/fuzimiao/histories_track_a_v1.json",
+  "active_splits": [
+    "calibration"
+  ],
+  "calibration_archive": "native_banks/fzm_ta_cal",
+  "fit_b1": true,
+  "train_b5": true,
+  "max_training_runs": 1200,
+  "b5_seed": 2026
+}

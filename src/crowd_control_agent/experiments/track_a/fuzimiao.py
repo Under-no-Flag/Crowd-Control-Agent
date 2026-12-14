@@ -5,9 +5,9 @@ from __future__ import annotations
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import csv
-from math import dist, isfinite, sqrt
-import os
+from math import ceil, floor, dist, isfinite, sqrt
 from pathlib import Path
+from random import Random
 import shutil
 import sys
 
@@ -51,6 +51,23 @@ RESIDENT_DESTINATIONS = (
     ("wuyi_outer", 0.15),
     ("west_outer", 0.55),
 )
+
+
+def hidden_truth_state(history: dict, protocol: dict, *, mode: str = "drawn_in_forecast") -> dict[str, float]:
+    forecast = history["demand"]["future_forecast"]
+    if mode == "nominal":
+        return {k: float(forecast[k]["point"]) for k in FEATURES}
+    common.require(mode == "drawn_in_forecast", "Unknown truth state mode")
+    domain = common.forecast_domain_filtered(protocol["feature_bounds"], forecast)
+    rng = Random(int(digest({"namespace": protocol["draw_namespace"], "role": "hidden_truth_state",
+                             "history_id": history["id"], "history_seed": int(history["history_seed"])}), 16))
+    state = {}
+    for k in FEATURES:
+        lo, hi = domain[k]
+        state[k] = (float(rng.randint(ceil(lo), floor(hi))) if k == FEATURES[0]
+                    else round(rng.uniform(lo, hi), 6))
+        common.require(lo <= state[k] <= hi, f"Out-of-domain truth for {k}")
+    return state
 
 
 def _pick_resident_dest(rng) -> str:
@@ -324,6 +341,7 @@ def verify_prefix_branch(folder: Path, job: dict, scene: dict) -> dict:
         and native["exit_errors"] == 0
         and native["route_audit_errors"] == 0
         and native["pending_at_initial_frame"] == 0
+        and native["simulation_threads"] == job["simulation_threads"] and native["seed"] == job["seed"]
         and native["population_sha256"] == job["population_sha256"],
         f"Failed prefix native audit at {folder}",
     )
@@ -353,6 +371,10 @@ def replay_track_a_branch(folder: Path, job: dict, cap: dict) -> tuple[dict, dic
         native["native_database_sha256"] == files["people.mmdb"]
         and native["public_observation_sha256"] == files["observations.json"]
         and native["success"] is True
+        and native["action"] == job["action"]["id"]
+        and all(native[k] == job[k] for k in ("seed", "simulation_threads", "population_sha256",
+                                             "formal_benchmark_allowed", "included_in_main_denominator"))
+        and process["threads"] == job["simulation_threads"]
         and not any(native[k] for k in ("max_mass_residual", "exit_errors", "route_audit_errors", "pending_at_initial_frame")),
         f"Native receipt mismatch at {folder}",
     )
@@ -526,6 +548,20 @@ def _prefix_jobs(root: Path, out: Path, preset: dict, scene: dict, geometry: dic
     return items
 
 
+def classify_bank_panel(pooled, task, adapter):
+    action_ids, hurdles = task.actions, task.hurdles
+    verification = {}
+    for aid in action_ids[1:]:
+        eligible = [wi for wi, row in pooled.items() if row[aid]["margin"] <= 0
+                    and row[aid]["effective"] and (row["u0"]["margin"] > 0
+                    or row["u0"]["J"] - row[aid]["J"] > hurdles[aid])]
+        rule = adapter.build_verification_rule(task, aid, eligible)
+        if rule:
+            verification[aid] = rule["covered_world_ids"]
+    return classify_panel_v2(pooled, action_ids, hurdles, task.centre.world_id, verification,
+                            task.tau_cond, expected_worlds=len(task.pool))
+
+
 def command(args, preset: dict) -> dict:
     root = args.workspace.resolve()
     out = ((args.out or root / "native_banks") / preset["id"]).resolve()
@@ -585,7 +621,14 @@ def command(args, preset: dict) -> dict:
                         db.unlink()
             return result
 
+    from . import fuzimiao_phase3 as phase3
+
     if mode == "track_a_bank":
+        stream = preset.get("seed_stream", "label_certification")
+        truth_mode = preset.get("truth_state_mode", "nominal")
+        formal = preset.get("formal_benchmark_allowed", False)
+        common.require(stream in ("search", "label_certification") and type(formal) is bool
+                       and truth_mode in ("nominal", "drawn_in_forecast"), "Invalid bank configuration")
         # Plan or execute Track A compatible-pool bank with optional lossless monotone pruning
         n_pool = int(preset.get("pool_size_override") or protocol["pool_size"])
         n_orders = int(preset.get("certification_orders", 3))
@@ -601,11 +644,15 @@ def command(args, preset: dict) -> dict:
             for w in range(n_pool)
             for a in scene["actions"]
         ]
-        longest = common.check_mmdb_paths(planned_paths)
+        common.require(0 < n_orders <= protocol["random_streams"][stream], "Invalid order count")
+        longest = common.check_mmdb_paths(planned_paths + [
+            out / "obs" / r["id"] / "people.mmdb" for r in selected])
         summary = {
             "id": preset["id"],
             "adapter": "fzm_v3",
             "stage_mode": mode,
+            **phase3.provenance(root, preset, threads),
+            "seed_stream": stream, "truth_state_mode": truth_mode,
             "histories": len(selected),
             "pool_size": n_pool,
             "orders": n_orders,
@@ -622,62 +669,87 @@ def command(args, preset: dict) -> dict:
         prefix_cal_path = root / preset["prefix_archive"] / "prefix_calibration.json"
         common.require(prefix_cal_path.is_file(), f"Missing calibrated prefix operator: {prefix_cal_path}")
         cal_doc = read(prefix_cal_path)
+        if truth_mode == "drawn_in_forecast":
+            common.require(cal_doc["threads"] == threads, "Prefix calibration platform mismatch")
         common.require(cal_doc.get("identifiability_passed") is True, "Prefix calibration failed Gate 4 identifiability")
         cap = read(root / preset["capacity_config"])
         by_id = {h["id"]: h for split_rows in enrolled["splits"].values() for h in split_rows}
         action_map = {a["id"]: a for a in scene["actions"]}
         action_ids = [a["id"] for a in scene["actions"]]
-        hurdles = {a["id"]: float(a["activation_hurdle"]) for a in scene["actions"]}
         u0 = action_map["u0"]
         issue_s = int(scene["issue_s"])
         noise_frac = float(protocol.get("pool_noise_fraction", 0.15))
 
         with exclusive(out):
+            adapter = phase3.FuzimiaoSceneAdapter(root, scene_id=scene["id"])
+            summary["prefix_calibration_sha256"] = sha(prefix_cal_path)
+            legacy = out / "track_a_evaluation.json"
+            if legacy.exists() and not (out / "bank_registration.json").exists():
+                archived = read(legacy)
+                common.require(truth_mode == "nominal" and stream == "label_certification" and not formal
+                               and all(archived[k] == summary[k] for k in (
+                                   "id", "pool_size", "orders", "actions", "lossless_monotone_pruning"))
+                               and set(archived["results"]) == {r["id"] for r in selected},
+                               "Incompatible legacy archive")
+                return archived
+            registration = digest(summary)
+            freeze(out / "bank_registration.json", summary)
+            prefix_jobs = {}
+            for rec in selected:
+                hid = rec["id"]
+                if (out / "pools" / f"{hid}.json").is_file():
+                    continue
+                h = by_id[hid]
+                prefix_jobs[hid] = build_job(
+                    root, scene, geometry, layout, h, hidden_truth_state(h, protocol, mode=truth_mode),
+                    int(h["history_seed"]), u0, wine=wine, threads=threads, prefix_only=True,
+                    formal_benchmark_allowed=False, included_in_main_denominator=False,
+                )
+            if args.stage == "run" and prefix_jobs:
+                pending_prefixes = [(out / "obs" / hid, job) for hid, job in prefix_jobs.items()]
+                _run_jobs(pending_prefixes, wine=wine, workers=min(workers, len(pending_prefixes)))
+
             history_reports = {}
+            calibration_rows = []
             for rec in selected:
                 hid = rec["id"]
                 h = by_id[hid]
                 fc = h["demand"]["future_forecast"]
-                nom_state = {
-                    "square_blind_stock_people": float(fc["square_blind_stock_people"]["point"]),
-                    "square_residual_dwell_s": float(fc["square_residual_dwell_s"]["point"]),
-                    "crossing_people_min": float(fc["crossing_people_min"]["point"]),
-                    "south_share": float(fc["south_share"]["point"]),
-                    "perimeter_secondary_multiplier": float(fc["perimeter_secondary_multiplier"]["point"]),
-                }
-                # 1. Obtain causal public observation packet & 96/32-state pool (idempotent)
+                nom_state = hidden_truth_state(h, protocol, mode="nominal")
+                state = hidden_truth_state(h, protocol, mode=truth_mode)
+                seed = int(h["history_seed"])
                 pool_path = out / "pools" / f"{hid}.json"
                 p_folder = out / "obs" / hid
-                if pool_path.is_file():
-                    pool_doc = read(pool_path)
-                    worlds = pool_doc["pool"]["worlds"]
+                prior = read(pool_path) if pool_path.is_file() else None
+                if prior:
+                    common.require(prior.get("registration", registration if truth_mode == "nominal" else None)
+                                   == registration, "Stale pool")
+                    packet = prior["packet"]
                 else:
-                    p_job = build_job(
-                        root, scene, geometry, layout, h, nom_state, int(h["history_seed"]), u0,
-                        wine=wine, threads=threads, prefix_only=True,
-                        formal_benchmark_allowed=False, included_in_main_denominator=False,
-                    )
-                    if args.stage == "run":
-                        _run_jobs([(p_folder, p_job)], wine=wine, workers=1)
-                    packet = verify_prefix_branch(p_folder, p_job, scene)
-                    rows_obs = upc.summarize(packet, issue_s, noise=noise_frac, seed=int(h["history_seed"]))
-                    hist_cal = dict(cal_doc["calibration"])
-                    hist_cal["feature_bounds"] = common.forecast_domain_filtered(hist_cal["feature_bounds"], fc)
-                    pool = compatible_pool(rows_obs, issue_s, hist_cal, size=n_pool, seed=int(h["history_seed"]))
-                    worlds = pool["worlds"]
-                    common.require(len(worlds) == n_pool, f"{hid}: compatible_pool returned {len(worlds)}/{n_pool} worlds")
-                    freeze(pool_path, {
-                        "history_id": hid,
-                        "split": rec["split"],
-                        "source_stratum": rec["source_stratum"],
-                        "nominal_state": nom_state,
-                        "packet": packet,
-                        "released_summaries": rows_obs,
-                        "calibration": hist_cal,
-                        "pool": pool,
-                    })
+                    packet = verify_prefix_branch(p_folder, prefix_jobs.pop(hid), scene)
+                hist_cal = dict(cal_doc["calibration"])
+                hist_cal["feature_bounds"] = common.forecast_domain_filtered(hist_cal["feature_bounds"], fc)
+                pool_doc = dict(history_id=hid, split=rec["split"], source_stratum=rec["source_stratum"],
+                                nominal_state=nom_state, packet=packet, calibration=hist_cal,
+                                truth_state_sha256=digest(state), registration=registration)
+                coverage = {"truth_state_sha256": digest(state)}
+                for suffix, tag, noise in (("", "noisy", noise_frac), ("_clean", "clean", 0.)):
+                    rows = upc.summarize(packet, issue_s, noise=noise, seed=seed)
+                    pool = (prior or {}).get("pool"+suffix) or compatible_pool(
+                        rows, issue_s, hist_cal, size=n_pool, seed=seed)
+                    common.require(len(pool["worlds"]) == n_pool, f"{hid}: incomplete {tag} pool")
+                    pool_doc["released_samples"+suffix] = upc.public_samples(packet, issue_s, noise=noise, seed=seed)
+                    pool_doc["released_summaries"+suffix] = rows
+                    pool_doc["pool"+suffix] = pool
+                    coverage["contains_truth_"+tag] = upc.contains_state(rows, issue_s, hist_cal, pool, state)
+                    coverage["min_mahalanobis_"+tag] = sqrt(max(0, pool["minimum_squared"]))
+                if not prior or "registration" in prior:
+                    freeze(pool_path, pool_doc)
+                if rec["split"] == "validation":
+                    freeze(out / "truth_coverage" / pool_path.name, coverage)
+                worlds = pool_doc["pool"]["worlds"]
                 world_ids = list(range(n_pool))
-                seeds = [int(s) for s in h["label_certification_seeds"][:n_orders]]
+                seeds = [int(s) for s in h[stream + "_seeds"][:n_orders]]
 
                 # 2. Execute orders 0..M-1 (idempotent resume + 48-core parallel replay)
                 observed: dict[tuple[int, str], dict[int, dict]] = {}
@@ -692,6 +764,9 @@ def command(args, preset: dict) -> dict:
                         sp = out / "scores" / hid / f"o{oi}" / f"w{wi}.json"
                         if sp.is_file():
                             cached = read(sp)
+                            common.require(cached["seed"] == s_val and cached["state"] == worlds[wi]["state"]
+                                           and (not formal or cached.get("registration") == registration),
+                                           "Stale bank score")
                             if aid in cached.get("scores", {}):
                                 observed.setdefault((wi, aid), {})[s_val] = cached["scores"][aid]
                                 continue
@@ -721,6 +796,7 @@ def command(args, preset: dict) -> dict:
                                 entry = by_world.setdefault(
                                     wi, {"scores": {}, "facility_summaries": {}, "zone_metrics": {}, "receipts": {}}
                                 )
+                                phase3.add_signed(entry, aid, score, f_rows, adapter)
                                 entry["scores"][aid] = score
                                 entry["facility_summaries"][aid] = f_rows
                                 entry["zone_metrics"][aid] = audit
@@ -733,7 +809,8 @@ def command(args, preset: dict) -> dict:
                             "source_stratum": rec["source_stratum"],
                             "order_index": oi,
                             "seed": seed,
-                            "world_index": wi,
+                            "world_index": wi, "registration": registration,
+                            "platform": sys.platform, "simulation_threads": threads,
                             "state": w_state,
                             **payload,
                         })
@@ -744,7 +821,11 @@ def command(args, preset: dict) -> dict:
                     print(f"=== TRACK_A_ORDER_DONE {hid} o{oi} sealed={len(by_world)} ===", file=sys.stderr, flush=True)
 
                 pooled, prune_ledger = mcert.aggregate_pruned_panel(world_ids, action_ids, seeds, observed)
-                cls = classify_panel_v2(pooled, action_ids, hurdles, 0, {}, protocol["tau_cond"], expected_worlds=n_pool)
+                task = phase3.build_fuzimiao_benchmark_task(
+                    pool_doc, h, scene, protocol, adapter, noise=noise_frac, budget=0)
+                cls = classify_bank_panel(pooled, task, adapter)
+                if rec["split"] == "calibration":
+                    calibration_rows.extend(pooled.values())
                 history_reports[hid] = {
                     "split": rec["split"],
                     "source_stratum": rec["source_stratum"],
@@ -759,7 +840,9 @@ def command(args, preset: dict) -> dict:
                         pdb.unlink()
 
             report = {**summary, "histories_evaluated": len(history_reports), "results": history_reports}
-            freeze(out / "track_a_evaluation.json", report)
+            if calibration_rows:
+                report["action_band_audit"] = phase3.action_band(calibration_rows, action_ids)
+            phase3.seal_archive(out, "track_a_evaluation.json", report, ("pools", "scores", "truth_coverage"))
             return report
 
-    raise ValueError(f"Unsupported Fuzimiao Track A stage_mode: {mode}")
+    return phase3.command(args, preset, root, out, scene, protocol, enrolled, geometry, layout, workers, threads)

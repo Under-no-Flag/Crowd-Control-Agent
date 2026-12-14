@@ -1,6 +1,7 @@
 """One pinned Wine console per worker on the registered 64-vCPU host."""
 
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 import os
 from pathlib import Path
 import subprocess
@@ -29,21 +30,30 @@ def _live():
     return sorted(ids)
 
 
-def run_pool(workers, function, tasks, *, slot_limit=DEFAULT_WINE_WORKERS):
+@contextmanager
+def wine_executor(workers, *, slot_limit=DEFAULT_WINE_WORKERS):
+    """Reserve the host and assign one pinned Wine slot to each pool thread."""
     cores = sorted(os.sched_getaffinity(0))
     if (type(slot_limit) is not int or not 1 <= slot_limit <= MAX_WINE_WORKERS
             or len(cores) != 64 or type(workers) is not int or not 1 <= workers <= slot_limit):
         raise ValueError(f"Expected 64 available CPUs and at most {slot_limit} workers (ceiling {MAX_WINE_WORKERS})")
     cpus = iter(cores[-slot_limit:])
+
     def start():
         _worker.cpu = next(cpus)
         _worker.slot_limit = slot_limit
+
     with exclusive(Path.home()/".crowd-control-fzm-wine"):
         if _live():
             raise RuntimeError("Other MassMotion consoles are already active")
         with ThreadPoolExecutor(max_workers=workers, initializer=start) as pool:
-            for _ in pool.map(function, tasks):
-                pass
+            yield pool
+
+
+def run_pool(workers, function, tasks, *, slot_limit=DEFAULT_WINE_WORKERS):
+    with wine_executor(workers, slot_limit=slot_limit) as pool:
+        for _ in pool.map(function, tasks):
+            pass
 
 
 def run_native(folder, job, products, worker, key):

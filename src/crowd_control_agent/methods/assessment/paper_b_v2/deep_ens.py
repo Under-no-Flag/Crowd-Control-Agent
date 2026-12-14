@@ -1,7 +1,7 @@
 """B5 calibration and online UCB orchestration; torch stays in Alphapose."""
 
 from contextlib import nullcontext
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 import os
 from pathlib import Path
@@ -10,12 +10,12 @@ import subprocess
 from threading import Thread
 
 from ....provenance import digest, sha
-from .confirmation import ScreenCell, screen_eligibility, screen_rank, screen_rejections
+from .confirmation import ScreenCell, confirm_screen, screen_eligibility, screen_rank, screen_rejections
 from .contracts import (
     BASELINE, BenchmarkTask, BranchOutcome, WorldID, finite, public_task_context, scene_context_bounds,
 )
 from .decision import decision
-from .sampling import buy_block, crn_keys, normalize_features
+from .sampling import buy_block, crn_keys, normalize_features, split_online
 
 
 DEFAULT_ALPHAPOSE = "D:/Anaconda/envs/Alphapose/python.exe"
@@ -187,11 +187,25 @@ class B5PretrainedDeepEns:
     # random streams and optimizers from the untouched calibration checkpoint.
     replay_worker: _AlphaposeWorker | None = None
 
+    enable_confirmation: bool = False
+    k_cert: int = 2
+    reserve_fraction: float = .25
+    confirmation_reps: int = 1
+
     def __call__(self, task, adapter, ledger):
         if (not finite(self.beta, nonnegative=True) or not _positive_int(self.online_epochs)
                 or not finite(self.learning_rate) or self.learning_rate <= 0
-                or not _positive_int(self.update_batch_size)):
+                or not _positive_int(self.update_batch_size)
+                or type(self.enable_confirmation) is not bool
+                or type(self.k_cert) is not int or self.k_cert not in (2, 3)
+                or not finite(self.reserve_fraction) or not 0 < self.reserve_fraction < 1
+                or not _positive_int(self.confirmation_reps)):
             raise ValueError("Invalid DeepEns online settings")
+        split = (split_online(task, reserve_fraction=self.reserve_fraction,
+                              confirmation_reps=self.confirmation_reps, k=self.k_cert,
+                              baseline_fallback=True) if self.enable_confirmation else None)
+        seeds = split.search if split else task.search_seeds
+        ceiling = split.search_budget if split else None
         path = Path(self.checkpoint).resolve(strict=True)
         checkpoint_sha256 = sha(path)
         world_ids = tuple(w.world_id for w in task.pool)
@@ -216,16 +230,16 @@ class B5PretrainedDeepEns:
 
             posterior = predict()
             initial_posterior_sha256 = digest(posterior)
-            while ledger.remaining and task.search_seeds:
+            while ledger.remaining and seeds:
                 bought = 0
                 for _ in range(self.update_batch_size):
                     options = []
                     for wi, w in enumerate(world_ids):
                         for ai, a in enumerate(task.actions):
-                            s = next((s for s in sorted(task.search_seeds,
+                            s = next((s for s in sorted(seeds,
                                                        key=lambda s: (w, BASELINE, s) not in observed)
                                       if (w, a, s) not in observed
-                                      and ledger.can_afford(crn_keys(w, a, s))), None)
+                                      and ledger.can_afford(crn_keys(w, a, s), ceiling=ceiling)), None)
                             if s is not None:
                                 ucb = posterior["mean"][wi][ai][0] + self.beta * posterior["std"][wi][ai][0]
                                 options.append(((w, a) not in seen_cells, ucb, a != BASELINE, w, a, s))
@@ -266,21 +280,32 @@ class B5PretrainedDeepEns:
         universal = [a for a in task.actions[1:] if len(eligible[a]) == len(panel)]
         rank, regret = screen_rank(panel, universal)
         all_unsafe = all(c.violated for row in panel.values() for c in row.values())
+        diagnostics = {
+            "rejection_counts": screen_rejections(task, panel, eligible),
+            **runtime, "training_runtime": loaded["training_runtime"],
+            "checkpoint_sha256": checkpoint_sha256,
+            "offline_training_runs": metadata["training_runs"],
+            "offline_training_runs_sha256": metadata["training_runs_sha256"],
+            "online_updates": updates, "initial_posterior_sha256": initial_posterior_sha256,
+            "final_posterior_sha256": digest(posterior),
+            "input_dimension": len(features[0]), "search_trace": trace,
+            "independent_confirmation": self.enable_confirmation, "eligible_worlds": eligible,
+            "screen_safe_worlds": {a: tuple(w for w in panel if panel[w][a].safe)
+                                   for a in task.actions},
+            "worst_regret": regret,
+        }
+        if split:
+            vetoed = {a for a in task.actions[1:] if any(
+                not r.safe for (_, arm, _), r in observed.items() if arm == a)}
+            return confirm_screen(
+                "b5_pretrained_deep_ens", task, adapter, ledger, panel,
+                replace(split, confirmation_budget=ledger.remaining if split.confirmation else 0),
+                vetoed=vetoed, k=self.k_cert, beta=self.beta, export_thresholds=True,
+                baseline_fallback=True, predictive_only=False,
+                diagnostics={**diagnostics, "enable_confirmation": True})
         return decision("b5_pretrained_deep_ens", ledger=ledger,
                         action=rank[0] if rank else BASELINE, alert=all_unsafe,
-                        regime="IV-a" if all_unsafe else None, diagnostics={
-                            "rejection_counts": screen_rejections(task, panel, eligible),
-                            **runtime, "training_runtime": loaded["training_runtime"],
-                            "checkpoint_sha256": checkpoint_sha256,
-                            "offline_training_runs": metadata["training_runs"],
-                            "offline_training_runs_sha256": metadata["training_runs_sha256"],
-                            "online_updates": updates, "initial_posterior_sha256": initial_posterior_sha256,
-                            "final_posterior_sha256": digest(posterior),
-                            "input_dimension": len(features[0]), "search_trace": trace,
-                            "independent_confirmation": False, "eligible_worlds": eligible,
-                            "screen_safe_worlds": {a: tuple(w for w in panel if panel[w][a].safe)
-                                                   for a in task.actions},
-                            "worst_regret": regret})
+                        regime="IV-a" if all_unsafe else None, diagnostics=diagnostics)
 
 
 def b5_pretrained_deep_ens(task, adapter, ledger, **settings):

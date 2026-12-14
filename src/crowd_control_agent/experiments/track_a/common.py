@@ -158,7 +158,14 @@ def validate_and_enroll(document: dict, protocol: dict, *, active_splits=("calib
 
 
 def check_mmdb_paths(paths) -> int:
-    longest = max((len(str(Path(p).resolve())) for p in paths), default=0)
+    from ...orchestration.wine_throughput import win
+
+    def length(path):
+        resolved = Path(path).resolve()
+        n = len(str(resolved))
+        return max(n, len(win(resolved))) if sys.platform == "linux" else n
+
+    longest = max(map(length, paths), default=0)
     require(longest < 185, f"Longest people.mmdb path is {longest} chars (>= 185)")
     return longest
 

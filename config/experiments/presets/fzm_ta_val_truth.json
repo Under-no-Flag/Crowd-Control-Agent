@@ -1,0 +1,16 @@
+{
+  "id": "fzm_ta_val_truth",
+  "benchmark": "paper_b_multiscene_track_a",
+  "adapter": "fzm_v3",
+  "stage_mode": "track_a_ground_truth",
+  "scene_config": "config/experiments/fuzimiao/scene_track_a_v1.json",
+  "capacity_config": "config/experiments/fuzimiao/cap_b3.json",
+  "protocol": "config/experiments/fuzimiao/protocol_track_a_v1.json",
+  "histories_file": "config/experiments/fuzimiao/histories_track_a_v1.json",
+  "active_splits": [
+    "validation"
+  ],
+  "evaluation_orders": 5,
+  "truth_state_mode": "drawn_in_forecast",
+  "formal_benchmark_allowed": true
+}
