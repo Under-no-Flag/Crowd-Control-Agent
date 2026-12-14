@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import csv
 from math import dist, isfinite, sqrt
 import os
 from pathlib import Path
+import shutil
 import sys
 
 import numpy as np
@@ -471,6 +472,12 @@ def replay_track_a_branch(folder: Path, job: dict, cap: dict) -> tuple[dict, dic
     return score, receipt, rows, audit
 
 
+def _replay_worker(item):
+    wi, aid, s_val, folder, job, cap = item
+    score, receipt, f_rows, audit = replay_track_a_branch(folder, job, cap)
+    return wi, aid, s_val, score, receipt, f_rows, audit
+
+
 def _run_jobs(jobs: list[tuple[Path, dict]], *, wine: bool, workers: int) -> None:
     def _one(item):
         folder, job = item
@@ -638,37 +645,64 @@ def command(args, preset: dict) -> dict:
                     "south_share": float(fc["south_share"]["point"]),
                     "perimeter_secondary_multiplier": float(fc["perimeter_secondary_multiplier"]["point"]),
                 }
-                # 1. Obtain causal public observation packet for this history via short u0 prefix
+                # 1. Obtain causal public observation packet & 96/32-state pool (idempotent)
+                pool_path = out / "pools" / f"{hid}.json"
                 p_folder = out / "obs" / hid
-                p_job = build_job(
-                    root, scene, geometry, layout, h, nom_state, int(h["history_seed"]), u0,
-                    wine=wine, threads=threads, prefix_only=True,
-                    formal_benchmark_allowed=False, included_in_main_denominator=False,
-                )
-                if args.stage == "run":
-                    _run_jobs([(p_folder, p_job)], wine=wine, workers=1)
-                packet = verify_prefix_branch(p_folder, p_job, scene)
-                rows_obs = upc.summarize(packet, issue_s, noise=noise_frac, seed=int(h["history_seed"]))
-                hist_cal = dict(cal_doc["calibration"])
-                hist_cal["feature_bounds"] = common.forecast_domain_filtered(hist_cal["feature_bounds"], fc)
-                pool = compatible_pool(rows_obs, issue_s, hist_cal, size=n_pool, seed=int(h["history_seed"]))
-                worlds = pool["worlds"]
-                common.require(len(worlds) == n_pool, f"{hid}: compatible_pool returned {len(worlds)}/{n_pool} worlds")
+                if pool_path.is_file():
+                    pool_doc = read(pool_path)
+                    worlds = pool_doc["pool"]["worlds"]
+                else:
+                    p_job = build_job(
+                        root, scene, geometry, layout, h, nom_state, int(h["history_seed"]), u0,
+                        wine=wine, threads=threads, prefix_only=True,
+                        formal_benchmark_allowed=False, included_in_main_denominator=False,
+                    )
+                    if args.stage == "run":
+                        _run_jobs([(p_folder, p_job)], wine=wine, workers=1)
+                    packet = verify_prefix_branch(p_folder, p_job, scene)
+                    rows_obs = upc.summarize(packet, issue_s, noise=noise_frac, seed=int(h["history_seed"]))
+                    hist_cal = dict(cal_doc["calibration"])
+                    hist_cal["feature_bounds"] = common.forecast_domain_filtered(hist_cal["feature_bounds"], fc)
+                    pool = compatible_pool(rows_obs, issue_s, hist_cal, size=n_pool, seed=int(h["history_seed"]))
+                    worlds = pool["worlds"]
+                    common.require(len(worlds) == n_pool, f"{hid}: compatible_pool returned {len(worlds)}/{n_pool} worlds")
+                    freeze(pool_path, {
+                        "history_id": hid,
+                        "split": rec["split"],
+                        "source_stratum": rec["source_stratum"],
+                        "nominal_state": nom_state,
+                        "packet": packet,
+                        "released_summaries": rows_obs,
+                        "calibration": hist_cal,
+                        "pool": pool,
+                    })
                 world_ids = list(range(n_pool))
                 seeds = [int(s) for s in h["label_certification_seeds"][:n_orders]]
 
-                # 2. Execute orders 0..M-1 with lossless monotone safety pruning on orders >= 1
+                # 2. Execute orders 0..M-1 (idempotent resume + 48-core parallel replay)
                 observed: dict[tuple[int, str], dict[int, dict]] = {}
                 for oi, seed in enumerate(seeds):
                     if oi == 0 or not pruning:
                         cells = [(wi, aid, seed) for wi in world_ids for aid in action_ids]
                     else:
                         cells = mcert.pending_cells_for_order(world_ids, action_ids, observed, seed)
-                    batch = []
+                    # Reuse already-sealed world scores cleanly on resume
+                    pending_cells = []
                     for wi, aid, s_val in cells:
+                        sp = out / "scores" / hid / f"o{oi}" / f"w{wi}.json"
+                        if sp.is_file():
+                            cached = read(sp)
+                            if aid in cached.get("scores", {}):
+                                observed.setdefault((wi, aid), {})[s_val] = cached["scores"][aid]
+                                continue
+                        pending_cells.append((wi, aid, s_val))
+
+                    batch = []
+                    for wi, aid, s_val in pending_cells:
                         folder = out / "b" / hid / f"o{oi}" / f"w{wi}" / aid
+                        w_state = worlds[wi]["state"] if isinstance(worlds[wi], dict) and "state" in worlds[wi] else worlds[wi]
                         job = build_job(
-                            root, scene, geometry, layout, h, worlds[wi], s_val, action_map[aid],
+                            root, scene, geometry, layout, h, w_state, s_val, action_map[aid],
                             wine=wine, threads=threads, prefix_only=False,
                             formal_benchmark_allowed=bool(preset.get("formal_benchmark_allowed", False)),
                             included_in_main_denominator=(rec["split"] != "ood"),
@@ -676,17 +710,23 @@ def command(args, preset: dict) -> dict:
                         batch.append((wi, aid, s_val, folder, job))
                     if args.stage == "run" and batch:
                         _run_jobs([(folder, job) for _, _, _, folder, job in batch], wine=wine, workers=workers)
-                    # Independent replay + per-world score sealing
+                    # Parallel independent replay + per-world score sealing
                     by_world: dict[int, dict] = {}
-                    for wi, aid, s_val, folder, job in batch:
-                        score, receipt, f_rows, audit = replay_track_a_branch(folder, job, cap)
-                        observed.setdefault((wi, aid), {})[s_val] = score
-                        entry = by_world.setdefault(wi, {"scores": {}, "facility_summaries": {}, "zone_metrics": {}, "receipts": {}})
-                        entry["scores"][aid] = score
-                        entry["facility_summaries"][aid] = f_rows
-                        entry["zone_metrics"][aid] = audit
-                        entry["receipts"][aid] = receipt
+                    if batch:
+                        rep_inputs = [(wi, aid, s_val, folder, job, cap) for wi, aid, s_val, folder, job in batch]
+                        max_rep = min(workers, len(rep_inputs))
+                        with ProcessPoolExecutor(max_workers=max_rep) as rep_pool:
+                            for wi, aid, s_val, score, receipt, f_rows, audit in rep_pool.map(_replay_worker, rep_inputs):
+                                observed.setdefault((wi, aid), {})[s_val] = score
+                                entry = by_world.setdefault(
+                                    wi, {"scores": {}, "facility_summaries": {}, "zone_metrics": {}, "receipts": {}}
+                                )
+                                entry["scores"][aid] = score
+                                entry["facility_summaries"][aid] = f_rows
+                                entry["zone_metrics"][aid] = audit
+                                entry["receipts"][aid] = receipt
                     for wi, payload in by_world.items():
+                        w_state = worlds[wi]["state"] if isinstance(worlds[wi], dict) and "state" in worlds[wi] else worlds[wi]
                         freeze(out / "scores" / hid / f"o{oi}" / f"w{wi}.json", {
                             "history_id": hid,
                             "split": rec["split"],
@@ -694,14 +734,14 @@ def command(args, preset: dict) -> dict:
                             "order_index": oi,
                             "seed": seed,
                             "world_index": wi,
-                            "state": worlds[wi],
+                            "state": w_state,
                             **payload,
                         })
                     if args.stage == "run" and protocol.get("retain_transient_native") is False:
                         for _, _, _, folder, _ in batch:
-                            db = folder / "people.mmdb"
-                            if db.is_file():
-                                db.unlink()
+                            if folder.is_dir():
+                                shutil.rmtree(folder, ignore_errors=True)
+                    print(f"=== TRACK_A_ORDER_DONE {hid} o{oi} sealed={len(by_world)} ===", file=sys.stderr, flush=True)
 
                 pooled, prune_ledger = mcert.aggregate_pruned_panel(world_ids, action_ids, seeds, observed)
                 cls = classify_panel_v2(pooled, action_ids, hurdles, 0, {}, protocol["tau_cond"], expected_worlds=n_pool)

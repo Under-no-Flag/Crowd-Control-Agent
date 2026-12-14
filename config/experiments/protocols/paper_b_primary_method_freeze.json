@@ -1,0 +1,79 @@
+{
+  "schema": "paper_b_primary_method_freeze_v1",
+  "frozen_date": "2026-12-14",
+  "freeze_scope": "Phase 3-4 formal Track A/B/OOD/delay experiments across 4 urban scenes (Itaewon, Fuzimiao, Lan Kwai Fong, Bund)",
+  "calibration_only_attestation": true,
+  "primary_method": {
+    "label": "Ours-v3-hier",
+    "paper_alias": "Ours (PhysRes-Active)",
+    "method_id": "ours_physres_active_v3",
+    "settings": {
+      "confirmation_reps": 2,
+      "confirmation_mode": "breadth",
+      "enable_sign_conflict_guard": true,
+      "solver_mode": "socp",
+      "enable_signed_low_rank": true,
+      "match_low_rank_diagonal": true,
+      "radius": 2.0,
+      "cost_radius": 2.0,
+      "hierarchical_relaxation": true,
+      "nugget": 0.0,
+      "inflate_alpha": 1.15,
+      "radius_cap": 4.0,
+      "cond_coverage_rank": true
+    }
+  },
+  "fixed_references_and_ablations": {
+    "Ours-v2.2": {
+      "method_id": "ours_physres_active_v2_2",
+      "settings": {}
+    },
+    "Ours-v3": {
+      "method_id": "ours_physres_active_v3",
+      "settings": {
+        "hierarchical_relaxation": false,
+        "cond_coverage_rank": false
+      }
+    },
+    "Ours-v3-hier-noLowRank": {
+      "method_id": "ours_physres_active_v3",
+      "settings": {
+        "hierarchical_relaxation": true,
+        "cond_coverage_rank": true,
+        "enable_signed_low_rank": false,
+        "match_low_rank_diagonal": true
+      }
+    },
+    "Ours-v3-hier-linear": {
+      "method_id": "ours_physres_active_v3",
+      "settings": {
+        "hierarchical_relaxation": true,
+        "cond_coverage_rank": true,
+        "solver_mode": "linear"
+      }
+    }
+  },
+  "compute_tier": "D",
+  "compute_spec": {
+    "N_pool": 32,
+    "M_cert": 3,
+    "certification_pruning": "monotone_certification",
+    "lossless": true,
+    "M_eval": 5,
+    "urban_scenes": 4
+  },
+  "phase2_development_banks": [
+    {"bank": "fzm_p2_dev", "split": "calibration", "worlds": 96, "actions": 6, "orders": 3, "slice_worlds": 32},
+    {"bank": "i21_p2_dev", "split": "calibration", "worlds": 96, "actions": 6, "orders": 3, "slice_worlds": 32},
+    {"bank": "bund_wctp5_vdi", "split": "calibration", "worlds": 32, "actions": 6, "orders": 5},
+    {"bank": "itw21_m5_vdi", "split": "calibration", "worlds": 12, "actions": 6, "orders": 5},
+    {"bank": "fzm_6r5o_vdi", "split": "calibration", "worlds": 12, "actions": 6, "orders": 5}
+  ],
+  "frozen_rules": [
+    "Phase 2 used only calibration banks and accessed no validation split data.",
+    "Do not change algorithms or hyperparameters in response to validation outcomes after the freeze.",
+    "Preserve _confirm unchanged and keep enable_sign_conflict_guard enabled.",
+    "Use min(2, len(confirm_seeds)) confirmation repetitions, one at M=3 and two at M=5.",
+    "Run the same registered methods and settings across all four scenes through scene adapters."
+  ]
+}

@@ -414,7 +414,11 @@ def command(args, preset: dict) -> dict:
                 hist_cal = dict(cal_doc["calibration"])
                 hist_cal["feature_bounds"] = common.forecast_domain_filtered(hist_cal["feature_bounds"], fc)
                 pool = compatible_pool(rows_obs, issue_s, hist_cal, size=n_pool, seed=int(h["history_seed"]))
-                worlds = [{**w, "core_stock_people": int(round(w["core_stock_people"]))} for w in pool["worlds"]]
+                worlds = [
+                    {**(w["state"] if isinstance(w, dict) and "state" in w else w),
+                     "core_stock_people": int(round((w["state"] if isinstance(w, dict) and "state" in w else w)["core_stock_people"]))}
+                    for w in pool["worlds"]
+                ]
                 common.require(len(worlds) == n_pool, f"{hid}: compatible_pool returned {len(worlds)}/{n_pool} worlds")
                 world_ids = list(range(n_pool))
                 seeds = [int(s) for s in h["label_certification_seeds"][:n_orders]]

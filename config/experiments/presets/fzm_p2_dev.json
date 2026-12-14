@@ -1,0 +1,17 @@
+{
+  "id": "fzm_p2_dev",
+  "benchmark": "paper_b_multiscene_track_a",
+  "adapter": "fzm_v3",
+  "stage_mode": "track_a_bank",
+  "scene_config": "config/experiments/fuzimiao/scene_track_a_v1.json",
+  "capacity_config": "config/experiments/fuzimiao/cap_b3.json",
+  "protocol": "config/experiments/fuzimiao/protocol_track_a_v1.json",
+  "histories_file": "config/experiments/fuzimiao/histories_track_a_v1.json",
+  "prefix_archive": "native_banks/fzm_ta_p1",
+  "active_splits": ["calibration"],
+  "active_histories": ["fzm1-c05", "fzm1-c07"],
+  "pool_size_override": 96,
+  "certification_orders": 3,
+  "lossless_monotone_pruning": false,
+  "formal_benchmark_allowed": false
+}

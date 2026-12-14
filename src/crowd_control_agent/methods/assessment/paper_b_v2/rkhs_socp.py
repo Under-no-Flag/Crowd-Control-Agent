@@ -1,8 +1,8 @@
-"""Finite-pool conditional recovery. All radii are fixed before the first query."""
+"""Finite-pool conditional recovery with optional arm-wise safety and cost relaxation."""
 from __future__ import annotations
 
 from copy import copy
-from functools import lru_cache
+from functools import cached_property, lru_cache
 from itertools import combinations
 from typing import Literal
 
@@ -10,7 +10,7 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.spatial.distance import cdist
 
-from .contracts import BASELINE
+from .contracts import BASELINE, finite
 from .interfaces import Bounds, FacilityEvidence
 from .sampling import normalize_features
 
@@ -108,16 +108,38 @@ class _LinearRecovery:
 class Envelope(_LinearRecovery):
     """One RKHS ball and its paid slabs, with dual support certificates."""
 
-    def __init__(self, kernel, indices, y, noise, radius, upper_noise=None):
+    def __init__(self, kernel, indices, y, noise, radius, upper_noise=None, *,
+                 known_theta=None, defer_projection=False, _joint_infeasible=False):
         super().__init__(kernel, indices, y, noise, radius, upper_noise)
         self.F = _factor(self.gram)
         self.A = np.vstack((self.F[self.upper], -self.F))
         self.b = np.r_[(self.y+self.upper_noise)[self.upper], self.noise-self.y]
-        self.theta = self._minimum()
-        self.feasible = self.theta is not None and np.linalg.norm(self.theta) <= radius+1e-8
+        if known_theta is not None:
+            theta = np.asarray(known_theta)
+            if not (theta.shape == (len(self.idx),) and np.linalg.norm(theta) <= radius+1e-8
+                    and np.max(self.A@theta-self.b, initial=0.) <= 1e-8):
+                raise ValueError("Invalid RKHS ball or slab witness")
+            self.theta, self.feasible = theta, True
+        else:
+            # Acquisition can still request the stacked margin design after
+            # the joint ball is known empty. Only an explicit theta read
+            # then needs to distinguish incompatible slabs from a tight ball.
+            self.feasible = (not _joint_infeasible and self.theta is not None
+                             and np.linalg.norm(self.theta) <= radius+1e-8)
         self.cache = {}
-        self.projection = np.linalg.lstsq(self.F, self.k, rcond=None)[0]
+        if not defer_projection:
+            _ = self.projection
         self.gaps = {}
+
+    @cached_property
+    def theta(self):
+        return self._minimum()
+
+    @cached_property
+    def projection(self):
+        # Most hierarchical envelopes only screen feasibility and linear bounds.
+        # Solve the same full system on the first exact representer request.
+        return np.linalg.lstsq(self.F, self.k, rcond=None)[0]
 
     def _minimum(self):
         if not len(self.idx):
@@ -256,11 +278,24 @@ class Envelope(_LinearRecovery):
         return float(self.representer(j)[-1])
 
 
+def validate_relaxation(enabled, radius, nugget, inflate_alpha, radius_cap):
+    if (type(enabled) is not bool or not finite(radius, nonnegative=True)
+            or not finite(nugget) or not 0 <= nugget < .25
+            or not finite(inflate_alpha) or inflate_alpha < 1
+            or not finite(radius_cap) or radius_cap < radius):
+        raise ValueError("Invalid hierarchical relaxation settings")
+
+
 class RkhsSocpUncertaintySet:
     """Public macro prior plus bounded residuals. 'margin' also models the scalar maximum."""
 
     def __init__(self, task, macro, observations=None, *, radius=2., cost_radius=2., enable_signed_low_rank=True,
-                 match_low_rank_diagonal=True, solver_mode: Literal["socp", "linear"]="socp"):
+                 match_low_rank_diagonal=True, solver_mode: Literal["socp", "linear"]="socp",
+                 hierarchical_relaxation: bool = False, nugget: float = 0.,
+                 inflate_alpha: float = 1.15, radius_cap: float = 4.):
+        validate_relaxation(hierarchical_relaxation, radius, nugget, inflate_alpha, radius_cap)
+        self.hierarchical_relaxation = hierarchical_relaxation
+        self.nugget, self.inflate_alpha, self.radius_cap = nugget, inflate_alpha, radius_cap
         if solver_mode not in ("linear", "socp") or any(not np.isfinite(r) or r < 0 for r in (radius, cost_radius)):
             raise ValueError("Invalid recovery settings")
         self.cost_radius = cost_radius
@@ -317,6 +352,14 @@ class RkhsSocpUncertaintySet:
         # vectorized linear acquisition, never for a shared norm constraint.
         same = np.equal.outer(arms, arms)
         self.kernels["J"] = self.kernels["margin"]*same
+        if hierarchical_relaxation:
+            # Effect and cost retain their original kernels and scales.
+            for g in ("margin", *self.public, "other"):
+                self.prior[g] = np.minimum(self.prior[g], .35)
+                if nugget:
+                    self.kernels[g] = (1-nugget)*self.kernels[g] + nugget*np.eye(len(arms))
+            self.prior["other"] = np.full(len(arms), -.5)
+            self.noise["other"] = .05 + .015*.5*(arms != BASELINE)
         # Nearby worlds borrow strength only when the public normalized
         # change is similar as well. Each arm has its own unit and ball.
         z = np.column_stack((x/np.sqrt(x.shape[1]), .5*self.prior["delta"]))
@@ -331,6 +374,8 @@ class RkhsSocpUncertaintySet:
     def _condition(self, observations):
         self.observations = observations
         self.models = {}
+        self._joint_infeasible = frozenset()
+        self._safety_models = {}
         self.pairs = {}
         self.linear_diffs = {}
         self.samples = {}
@@ -355,6 +400,26 @@ class RkhsSocpUncertaintySet:
     def channel_radius(self, g):
         return self.cost_radius if g in ("J", "delta") else self.radius
 
+    def _inflate(self, env):
+        """Enlarge only the ball, retaining every slab and its verified witness."""
+        if env.feasible or env.theta is None:
+            return env
+        radius = max(env.B, self.inflate_alpha * float(np.linalg.norm(env.theta)))
+        return Envelope(env.K, env.idx, env.y, env.noise, radius, env.upper_noise,
+                        known_theta=env.theta, defer_projection=True)
+
+    def _stack_cost_radii(self, g, design):
+        # Acquisition uses the stacked widths for focus and B for fantasy
+        # widths. Only inflated blocks change; there is no joint cost ball.
+        for a in {self.cells[i][1] for i in design.idx}:
+            arm = self.model(g, a)
+            if arm.B > self.cost_radius:
+                if np.isscalar(design.B):
+                    design.B = np.full(len(self.cells), self.cost_radius, dtype=float)
+                mask = self.arms == a
+                design.B[mask] = arm.B
+                design.mean[mask], design.width[mask] = arm.mean[mask], arm.width[mask]
+
     def model(self, g, action=None):
         key = g, action
         if key not in self.models:
@@ -364,16 +429,66 @@ class RkhsSocpUncertaintySet:
             idx = [i for i, _, _ in data]
             noise = self.noise[g][idx]
             upper = np.where([c for _, _, c in data], np.inf, noise)
-            # A stacked cost design supplies acquisition weights only.
-            # There is deliberately no joint cost feasibility test.
-            cls = _LinearRecovery if action is None and g in ("J", "delta") else Envelope
-            self.models[key] = cls(self.kernels[g], idx, [v for _, v, _ in data],
-                                   noise, self.channel_radius(g), upper_noise=upper)
+            args = self.kernels[g], idx, [v for _, v, _ in data], noise, self.channel_radius(g), upper
+            if action is None and g in ("J", "delta"):
+                env = _LinearRecovery(*args)
+                if self.hierarchical_relaxation:
+                    self._stack_cost_radii(g, env)
+            else:
+                env = Envelope(*args, defer_projection=self.hierarchical_relaxation,
+                               _joint_infeasible=action is None and g in self._joint_infeasible)
+                if self.hierarchical_relaxation and g in ("J", "delta"):
+                    env = self._inflate(env)
+                elif self.hierarchical_relaxation and action is None and g != "effect" and not env.feasible:
+                    self._joint_infeasible |= {g}
+            self.models[key] = env
         return self.models[key]
+
+    def _joint_safety(self, g):
+        if g in self._joint_infeasible:
+            return None
+        joint = self.model(g)
+        return joint if not self.hierarchical_relaxation or joint.feasible else None
+
+    def safety_model(self, g, action) -> tuple[Envelope, int, float]:
+        """Restrict the RKHS to an arm before relaxing its norm, never its slabs."""
+        key = g, action
+        if key not in self._safety_models:
+            env, tier = self._joint_safety(g), 0
+            if env is None:
+                env, tier = self.model(g, action), 1
+                if not env.feasible:
+                    env, tier = self._inflate(env), 2
+            self._safety_models[key] = env, tier, env.B
+        return self._safety_models[key]
+
+    def safety_linear_arrays(self, g) -> tuple[np.ndarray, np.ndarray]:
+        joint = self._joint_safety(g)
+        if joint is not None:
+            return joint.mean, joint.width
+        mean, width = np.empty(len(self.cells)), np.empty(len(self.cells))
+        for a in self.task.actions:
+            env = self.safety_model(g, a)[0]
+            mask = self.arms == a
+            mean[mask], width[mask] = env.mean[mask], env.width[mask]
+        return mean, width
+
+    def relaxation_summary(self, active_actions=None):
+        actions = self.task.actions if active_actions is None else tuple(active_actions)
+        tiers, maximum = {}, self.radius
+        for g in self.samples:
+            if g in ("effect", "J", "delta"):
+                continue
+            tiers[g] = {}
+            for a in actions:
+                _, tiers[g][a], radius = self.safety_model(g, a)
+                maximum = max(maximum, radius)
+        return tiers, maximum
 
     @property
     def violating_groups(self):
-        bad = [g for g in self.samples if g not in ("effect", "J", "delta") and not self.model(g).feasible]
+        bad = [g for g in self.samples if g not in ("effect", "J", "delta")
+               and any(not self.safety_model(g, a)[0].feasible for a in self.task.actions)]
         if any(y.margin < self.floor[self.index[w, a]]-1e-9
                for (w, a, _), y in self.observations.items()):
             bad.append("conservation")
@@ -385,19 +500,27 @@ class RkhsSocpUncertaintySet:
 
     @property
     def assumption_provenance(self):
-        bad = [f"{g}:{a}" for g in ("J", "delta") for a in self.task.actions
-               if not self.model(g, a).feasible]
+        tiers, maximum = self.relaxation_summary()
+        costs = {f"{g}:{a}": self.model(g, a) for g in ("J", "delta") for a in self.task.actions}
         for a, b in combinations(sorted(self.task.actions[1:]), 2):
             pair = self._pair(a, b)
-            if pair and not pair[0].feasible:
-                bad.append(f"pair:{a}:{b}")
+            if pair:
+                costs[f"pair:{a}:{b}"] = pair[0]
+        bad = tuple(name for name, env in costs.items() if not env.feasible)
+        extra = {}
+        if self.hierarchical_relaxation:
+            extra["cost_relaxation_radii"] = {name: env.B for name, env in costs.items()
+                                               if env.B > self.cost_radius}
         return dict(radius=self.radius, cost_radius=self.cost_radius, cost_knee=2., solver_mode=self.solver_mode, signed=self.signed,
+                    hierarchical_relaxation=self.hierarchical_relaxation, nugget=self.nugget,
+                    inflate_alpha=self.inflate_alpha, radius_cap=self.radius_cap,
+                    relaxation_tiers=tiers, active_max_radius=maximum,
                     match_low_rank_diagonal=self.match_low_rank_diagonal,
                     violating_groups=self.violating_groups, channels=tuple(self.samples),
                     arm_cost_scale=self.arm_cost_scale, arm_delta_scale=self.arm_delta_scale,
-                    cost_violating_channels=tuple(bad), delta_noise=(.015, .04, .025),
+                    cost_violating_channels=bad, delta_noise=(.015, .04, .025),
                     compression=.15, post_jam_lower_cap=.35, cost_noise=(.02, .06),
-                    disturbance=(.035, .09, .015))
+                    disturbance=(.035, .09, .015), **extra)
 
     def hypothetical_update(self, observations):
         out = copy(self)
@@ -409,8 +532,11 @@ class RkhsSocpUncertaintySet:
             out._condition({**self.observations, **new})
         else:
             out.observations = {**self.observations, **new}
-            # A cost ball only changes when that arm receives a new slab.
+            # Adding slabs cannot restore an empty joint ball. Its arm-wise
+            # replacements depend only on observations for the corresponding arm.
             changed = {a for _, a, _ in new}
+            out._safety_models = {key: value for key, value in self._safety_models.items()
+                                  if key[0] in self._joint_infeasible and key[1] not in changed}
             out.models = {key: value for key, value in self.models.items()
                           if key[1] is not None and key[1] not in changed}
             out.pairs = {}
@@ -423,10 +549,15 @@ class RkhsSocpUncertaintySet:
         return frozenset(w for (w, a, _), y in self.observations.items() if a == action and not y.safe)
 
     def kernel_power(self, group, world_id, action):
-        return self.model(group, action if group in ("J", "delta") else None).power(self.index[world_id, action])
+        return self._cell_model(group, action).power(self.index[world_id, action])
+
+    def _cell_model(self, g, action):
+        if g in ("J", "delta", "effect"):
+            return self.model(g, None if g == "effect" else action)
+        return self.safety_model(g, action)[0]
 
     def interval(self, g, j, exact=True):
-        e = self.model(g, self.cells[j][1] if g in ("J", "delta") else None)
+        e = self._cell_model(g, self.cells[j][1])
         if not e.feasible:
             if g in ("J", "delta", "effect"):
                 return -np.inf, np.inf
@@ -470,7 +601,10 @@ class RkhsSocpUncertaintySet:
         K = self.kernels["J"]
         kernel = .5*(K[np.ix_(left, left)]+K[np.ix_(right, right)])
         idx, values = map(np.asarray, zip(*rows))
-        e = Envelope(kernel, idx, compress_cost(values/scale)-prior[idx], noise[idx], self.cost_radius)
+        e = Envelope(kernel, idx, compress_cost(values/scale)-prior[idx], noise[idx], self.cost_radius,
+                     defer_projection=self.hierarchical_relaxation)
+        if self.hierarchical_relaxation:
+            e = self._inflate(e)
         self.pairs[a, b] = e, prior, noise, scale
         return self.pairs[a, b]
 
