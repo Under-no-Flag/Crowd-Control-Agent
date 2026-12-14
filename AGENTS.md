@@ -49,7 +49,7 @@
 ### 论文 B 统一基准方法（第 5.1.4 节）
 
 - 所有论文 B 基准方法均以[《实验设计与结果分析》第 5.1.4 节](Writing/PaperB/Chinese/06_实验设计与结果分析.md#514-四类对比基准方法与统一仿真计量规则)为准，遵循该节的观测信息集和仿真计量规则。7 个对比基准为 **B1 Smoothed-Feedback、B2 Macro-RMPC、B3 MAP-CRN、B4 CVaR-SAA、B5 Pretrained-DeepEns、B6 Pure-cBO/SK、B7 cOCBA-CRN**，并与 **Status Quo（$u_0$）**、**Ours（PhysRes-Active）**和**Omniscient Oracle**对照。Omniscient Oracle 仅作为事后全知参考，不参与排名。
-- 方法统一在 `src/crowd_control_agent/` 内实现，核心逻辑不绑定场景。梨泰院（Itaewon）、香港兰桂坊（Lan Kwai Fong）、南京夫子庙（Fuzimiao）、外滩（Bund）和青岚峡（Qinglan Gorge）通过场景适配器接入，不为单个场景另建方法分支或复制实现。B5 Pretrained-DeepEns 必须在 Alphapose 环境运行，解释器为 `D:/Anaconda/envs/Alphapose/python.exe`。
+- 方法统一在 `src/crowd_control_agent/` 内实现，核心逻辑不绑定场景。论文 B 正式冻结采用四个真实开放城市场景——梨泰院（Itaewon）、香港兰桂坊（Lan Kwai Fong）、南京夫子庙（Fuzimiao）和上海外滩（Bund，已移出虚构青岚峡）——通过场景适配器接入，不为单个场景另建方法分支或复制实现。B5 Pretrained-DeepEns 必须在 Alphapose 环境运行，解释器为 `D:/Anaconda/envs/Alphapose/python.exe`。
 - 旧八方法对比（`rule`、`point`、`mean`、`unpaired`、`blackbox`、`uniform`、`ocba`、`residual`）已退役，执行代码已删除。禁止重建旧方法脚本或模块；历史结果仍按原配置和代码快照追溯，不得用作第 5.1.4 节新基准的结果。B1—B7、维持现状（`u0`）、`Ours (PhysRes-Active)` 与不参与排名的事后全知参考（Omniscient Oracle）均已在统一多场景框架中实现；第 5.2—5.6 节正式实验尚未执行。
 
 # 本地神经网络模型测试环境
@@ -134,15 +134,16 @@ C:\Program Files\Oasys\MassMotion 11.0
 
 生效配置与原生回执均记录线程数。已完整封存的历史按原配置保留。未完整封存的旧线程历史若需继续生成分支，在独立输出目录中按原种子重新登记并统一重跑该历史的可比分支，保留原回执。同一段历史内的措施对照和参与比较的重复次序须采用一致的设置。
 
-### Linux 服务器（64 vCPU）MassMotion 测试配置
+### Linux 服务器（64 vCPU）MassMotion 运行配置
 
-在 64 vCPU 的 Linux 服务器上测试 MassMotion 时，统一使用以下配置。待测分支超过 24 个时，其余分支排队，已有任务完成后依次补位。
+在 64 vCPU 的 Linux 服务器（同济 VDI）上运行 MassMotion 时，按吞吐实测择优调度：优先在通过 1 小时稳态压测（内存与 I/O 无抖动）后使用 **`48` 并行 × `1` 线程（逻辑核 16–63 独立绑定）**；若长时满载出现限频或资源紧张，则回退为稳健基线 **`24` 并行 × `1` 线程（逻辑核 40–63 独立绑定）**。待测分支超过并行槽位数时，其余分支排队，已有任务完成后依次补位。批量建库强制启用 `retain_transient_native = false`（仅保留指定工程案例 `.mmdb`）。
 
-| 并行任务数 | 每任务仿真线程数 | CPU 绑定 |
-| :-: | :-: | :-: |
-| 24 | 1（单线程） | 启用，各任务的仿真主线程分别绑定到不同的逻辑 CPU |
+| 档位 | 并行任务数 | 每任务仿真线程数 | CPU 绑定 | 对应实测与配置 |
+| :-: | :-: | :-: | --- | --- |
+| **优先（吞吐最优）** | 48 | 1（单线程） | 启用，主线程独立绑定不同逻辑 CPU（如 16–63） | [吞吐测速](doc/record/2026-12-12_同济VDI梨泰院原生分支吞吐测速.md)（680.94 支/h）；[单批配置](config/experiments/protocols/itaewon_wine_affinity.json) |
+| **兜底（稳健基线）** | 24 | 1（单线程） | 启用，主线程独立绑定不同逻辑 CPU（如 40–63） | [排队配置](config/experiments/protocols/itaewon_wine_queue.json)（`workers=24`、`threads=1`、`pin_main=true`） |
 
-对应[梨泰院测速配置](config/experiments/protocols/itaewon_wine_queue.json)中的 `workers=24`、`threads=1`、`pin_main=true`。本机及 Windows 云服务器仍按各自规则执行。
+本机及 Windows 云服务器仍按各自规则执行，同一场景正式库严禁跨 Windows/Linux 混拼。
 
 ### Windows 云服务器使用指南
 
