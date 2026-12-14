@@ -15,10 +15,11 @@ from .fuzimiao_wine import (
     _live,
     run_native,
     run_pool,
+    wine_executor,
 )
 from .wine_throughput import wait_console, win
 
-__all__ = ["DEFAULT_WINE_WORKERS", "MAX_WINE_WORKERS", "run_pool", "run_native", "run_build"]
+__all__ = ["DEFAULT_WINE_WORKERS", "MAX_WINE_WORKERS", "run_pool", "wine_executor", "run_native", "run_build"]
 
 
 def run_build(folder: Path, job: dict, products, worker: Path, key: str) -> dict:

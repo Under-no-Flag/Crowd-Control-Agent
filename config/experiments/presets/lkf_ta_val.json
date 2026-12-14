@@ -4,12 +4,19 @@
   "adapter": "lkf_v3",
   "stage_mode": "track_a_bank",
   "scene_config": "config/experiments/scenes/lkf_mode_b_v3.json",
-  "layout_config": "config/experiments/scenes/lkf_gate2_layout_v3.json",
   "capacity_config": "config/experiments/scenes/lkf_gate3_capacity_v3.json",
   "protocol": "config/experiments/lkf/protocol_track_a_v1.json",
   "histories_file": "config/experiments/lkf/histories_track_a_v1.json",
-  "prefix_archive": "native_banks/lkf_ta_p1",
-  "active_splits": ["validation"],
+  "active_splits": [
+    "validation"
+  ],
   "certification_orders": 3,
-  "lossless_monotone_pruning": true
+  "lossless_monotone_pruning": true,
+  "formal_benchmark_allowed": true,
+  "prefix_archive": "native_banks/lkf_ta_p1",
+  "truth_state_mode": "drawn_in_forecast",
+  "layout_config": "config/experiments/scenes/lkf_gate2_layout_v3.json",
+  "pool_size_override": 32,
+  "freeze_config": "config/experiments/protocols/paper_b_primary_method_freeze.json",
+  "expected_freeze_sha256": "21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4"
 }

@@ -21,6 +21,8 @@ def builtin_registry(workspace=None) -> SceneAdapterRegistry:
         adapters.append(BundSceneAdapter(workspace))
     if (original.workspace / "config/experiments/scenes/lkf_mode_b_v3.json").is_file():
         adapters.append(LKFSceneAdapter(workspace))
+        if (original.workspace / "config/experiments/lkf/protocol_track_a_v1.json").is_file():
+            adapters.append(LKFSceneAdapter(workspace, scene_id="lkf_mode_b_v3_track_a_v1"))
     return SceneAdapterRegistry(adapters)
 
 

@@ -103,14 +103,18 @@ class LKFSceneAdapter:
     scene_id = "lkf_mode_b_v3"
     feature_names = FEATURES
 
-    def __init__(self, workspace=None, *, root=None):
+    def __init__(self, workspace=None, *, root=None, scene_id="lkf_mode_b_v3"):
+        if scene_id not in ("lkf_mode_b_v3", "lkf_mode_b_v3_track_a_v1"):
+            raise ValueError(f"Unknown LKF scene {scene_id}")
+        self.scene_id = scene_id
         self.workspace = Path(workspace or root or Path(__file__).resolve().parents[6])
         scenes = self.workspace / "config/experiments/scenes"
         protocols = self.workspace / "config/experiments/protocols"
         self.scene = read(scenes / "lkf_mode_b_v3.json")
         self.capacity = read(scenes / "lkf_gate3_capacity_v3.json")
         self.raw_layout = read(scenes / "lkf_gate2_layout_v3.json")
-        self.protocol = read(protocols / "paper_b_lkf_track_b_v3.json")
+        self.protocol = read(protocols / "paper_b_lkf_track_b_v3.json" if scene_id == "lkf_mode_b_v3"
+                             else protocols.parent / "lkf/protocol_track_a_v1.json")
 
         geometry_path = self.workspace / self.scene["geometry"]
         if sha(geometry_path) != self.scene["geometry_sha256"]:
@@ -220,7 +224,12 @@ class LKFSceneAdapter:
         if action not in self.actions:
             raise ValueError(f"Unknown LKF action: {action}")
         stock, dwell, surge, share, queen_mult = (float(world.features[k]) for k in FEATURES)
-        demand = (task.metadata.get("demand") if task is not None and isinstance(task.metadata, dict) else None) or DEFAULT_DEMAND
+        if self.scene_id == "lkf_mode_b_v3_track_a_v1":
+            if task is None or not task.metadata.get("demand"):
+                raise ValueError("Track A requires the history's public demand")
+            demand = task.metadata["demand"]
+        else:
+            demand = (task.metadata.get("demand") if task is not None and isinstance(task.metadata, dict) else None) or DEFAULT_DEMAND
 
         issue = float(self.scene["issue_s"])
         ctrl_dur = float(self.scene["control_assumptions"]["control_duration_s"])

@@ -1,0 +1,480 @@
+"""Offline, paired Track A integration tests with real scene and protocol inputs."""
+
+import json
+import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from math import isfinite
+from pathlib import Path
+
+import pytest
+
+from crowd_control_agent.cli import main
+from crowd_control_agent.experiments.track_a import common, itaewon, lkf
+from crowd_control_agent.experiments.track_a import phase3_core as core
+from crowd_control_agent.methods.assessment.paper_b_v2.adapters import builtin_registry
+from crowd_control_agent.provenance import digest, read, sha, write
+
+ROOT = Path(__file__).resolve().parents[1]
+PRESETS = ROOT / "config/experiments/presets"
+NAMES = [
+    tag + "_ta_" + suffix
+    for tag in ("itw", "lkf")
+    for suffix in ("cal", "val", "val_truth", "val_search", "val_fill", "val_b5", "cal_models", "gate5")
+] + ["lkf_ta_p1"]
+
+
+@pytest.mark.parametrize("name", NAMES)
+@pytest.mark.parametrize("platform", ["linux", "win32"])
+def test_plan(name, platform, monkeypatch, capsys, tmp_path):
+    monkeypatch.setattr(sys, "platform", platform)
+    main(
+        [
+            "plan",
+            "--workspace",
+            str(ROOT),
+            "--preset",
+            name,
+            "--out",
+            str(tmp_path),
+            "--workers",
+            "48" if platform == "linux" else "2",
+        ]
+    )
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["longest_mmdb_path"] < (130 if name.startswith("itw") else 185)
+    assert summary["threads"] == (1 if platform == "linux" else 8)
+    if name.endswith("p1"):
+        assert summary["total_prefixes"] == 40
+    else:
+        assert summary["pool_size"] == 32
+        if name.endswith("val"):
+            assert summary["total_branches"] == 24 * 32 * 3 * 6
+        if name.endswith("truth"):
+            assert summary["total_branches"] == 720
+        if name.endswith("search"):
+            assert summary["tasks"] == 48 and len(summary["methods"]) == 19
+
+
+@pytest.fixture(params=["itw", "lkf"])
+def scene(request, tmp_path):
+    tag = request.param
+    p = read(PRESETS / f"{tag}_ta_val_search.json")
+    sc, pro, doc = [read(ROOT / p[k]) for k in ("scene_config", "protocol", "histories_file")]
+    mod = itaewon if tag == "itw" else lkf
+    enrolled = (itaewon.enroll if mod is itaewon else common.validate_and_enroll)(doc, pro)
+    adapter = builtin_registry(ROOT).get(itaewon.V21 if mod is itaewon else lkf.TRACK_A)
+    if mod is itaewon:
+        adapter.capacity = read(ROOT / p["capacity_config"])
+    ctx = core.Stage(
+        ROOT,
+        tmp_path / "search",
+        p,
+        sc,
+        pro,
+        {},
+        {},
+        {},
+        48,
+        1 if sys.platform == "linux" else 8,
+        adapter,
+        mod.driver(),
+    )
+    return ctx, mod, enrolled["splits"], doc
+
+
+def pool(ctx, h):
+    fc = h["demand"]["future_forecast"]
+    domain = (
+        itaewon.calibration.forecast_domain
+        if ctx.driver.tag == "itaewon"
+        else common.forecast_domain_filtered
+    )(ctx.protocol["feature_bounds"], fc)
+    n = ctx.pool_size
+    worlds = [
+        dict(
+            state={k: lo + (hi - lo) * (i + 1) / (n + 1) for k, (lo, hi) in domain.items()},
+            distance=abs(i - 1),
+        )
+        for i in range(n)
+    ]
+    sample = dict(
+        camera=ctx.scene["observations"]["public_sensors"][0]["id"],
+        observed_at=170,
+        available_at=175,
+        occupancy_people=7,
+        forward_crossings_people=3,
+        reverse_crossings_people=2,
+    )
+    return core.sealed(
+        dict(
+            history_id=h["id"],
+            split=h["split"],
+            source_stratum="low",
+            registration="test",
+            truth_state_sha256=digest(ctx.driver.hidden_truth_state(h, ctx.protocol)),
+            calibration={"feature_bounds": domain},
+            pool={"worlds": worlds},
+            pool_clean={"worlds": worlds[::-1]},
+            released_samples=[sample],
+            released_samples_clean=[dict(sample, occupancy_people=5)],
+        ),
+        "pool_sha256",
+    )
+
+
+def test_history_support_and_tasks(scene):
+    ctx, mod, splits, doc = scene
+    histories = splits["calibration"] + splits["validation"]
+    seeds = [s for h in histories for k in ctx.protocol["random_streams"] for s in h[k + "_seeds"]]
+    assert len(histories) == 34 and len(set(seeds)) == len(seeds) == 34 * 18
+    if mod is itaewon:
+        assert ctx.protocol["pool_size"] == 96
+        assert set(seeds).isdisjoint(
+            s for h in doc["histories"] for k, v in h.items() if k.endswith("_seeds") for s in v
+        )
+    draws = set()
+    for h in histories:
+        state = mod.hidden_truth_state(h, ctx.protocol)
+        assert state == mod.hidden_truth_state(h, ctx.protocol)
+        assert type(state[ctx.adapter.feature_names[0]]) is int
+        assert state != mod.hidden_truth_state(h, ctx.protocol, mode="nominal")
+        draws.add(digest(state))
+        if mod is itaewon:
+            assert not itaewon.forecast_support(state, h)
+            assert type(state["station_pulse_people"]) is int
+        for k, (lo, hi) in pool(ctx, h)["calibration"]["feature_bounds"].items():
+            assert lo <= state[k] <= hi
+    assert len(draws) == 34
+    h = histories[0]
+    t = ctx.driver.build_benchmark_task(
+        pool(ctx, h), h, ctx.scene, ctx.protocol, ctx.adapter, noise=0.15, budget=32
+    )
+    adapter = builtin_registry(ROOT).for_task(t)
+    assert adapter.scene_id == ctx.adapter.scene_id
+    assert t.centre.world_id == 1 and len(t.pool) == 32
+    signals = adapter.extract_feedback_signals(t)
+    assert signals and all(map(isfinite, signals.values()))
+    assert adapter.build_verification_rule(t, t.actions[1], range(32))
+    assert "truth_state" not in t.metadata and "final_evaluation_seeds" not in t.metadata
+    if mod is itaewon:
+        demand, pre = itaewon.issue_time_demands(h, allow_extra=True)
+        assert (
+            core.plain(t.metadata["macro_demand"]) == demand
+            and core.plain(t.metadata["macro_preissue"]) == pre
+        )
+        altered = replace(
+            t, metadata={**t.metadata, "macro_demand": dict(demand, south_rates_people_min=[300.0, 300.0])}
+        )
+    else:
+        demand = core.plain(t.metadata["demand"])
+        assert all(demand[k] == h["demand"][k] for k in ("preissue", "future"))
+        altered = replace(t, metadata={"demand": dict(demand, future={})})
+    pred = adapter.predict_macro(t, t.centre, "u0")
+    assert isfinite(pred.J) and isfinite(pred.margin)
+    assert pred.J != adapter.predict_macro(altered, t.centre, "u0").J
+
+
+class Worker:
+    """Exercise the real encoder and model bindings without launching torch."""
+
+    runtime = {}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        pass
+
+    def request(self, op, **kw):
+        if op == "train":
+            assert len(kw["records"]) == 1200
+            assert len(kw["metadata"]["calibration_histories"]) == 10
+            Path(kw["path"]).write_bytes(b"synthetic")
+            return {}
+        if op == "load":
+            return dict(
+                metadata=dict(
+                    split="calibration",
+                    calibration_histories=[],
+                    training_runs=1200,
+                    training_runs_sha256="mock",
+                ),
+                training_runtime={},
+            )
+        if op == "predict":
+            n = len(kw["features"]) // 6
+            return dict(
+                mean=[[[-0.2, 90.0, 1.0]] * 6] * n,
+                std=[[[0.0, 0.0, 0.0]] * 6] * n,
+                delta_mean=[[-20.0] * 6] * n,
+                delta_std=[[0.0] * 6] * n,
+            )
+        assert op == "update"
+
+
+def _job(ctx, hid, state, seed, aid):
+    return dict(action=dict(id=aid), seed=seed, population_sha256=digest([hid, state, seed]))
+
+
+def _native(ctx, folder, job):
+    aid = job["action"]["id"]
+    i = ctx.adapter.actions.index(aid)
+    roster = job["population_sha256"]
+    rows = []
+    for name, metric in ctx.driver.expected_facilities(ctx):
+        bad = i == 5 and metric.startswith("rolling")
+        rows.append(
+            dict(
+                facility=name,
+                metric=metric,
+                threshold=10.0,
+                value=11.0 if bad else 5.0 + i,
+                exceedance=bad,
+                first_exceed_s=2.0 if bad else None,
+                max_continuous_s=float(bad),
+                cumulative_s=float(bad),
+                phase="pre_control" if bad else "none",
+                grid_complete=True,
+            )
+        )
+    native = dict(
+        seed=job["seed"], success=True, simulation_threads=ctx.threads, exit_errors=0, max_mass_residual=0
+    )
+    receipt = dict(
+        receipt=native,
+        process=dict(
+            started_unix_ns=0,
+            finished_unix_ns=10**9,
+            threads=ctx.threads,
+            exit_code=0,
+            affinity=dict(cpu=20, last_mask=[20]),
+        ),
+    )
+    if ctx.driver.tag == "itaewon":
+        native.update(roster_sha256=roster, sqlite_quick_check="ok")
+        receipt.update(action=aid, resident_start=dict(quality_passed=True, roster_sha256=roster))
+        if aid == "u0":
+            receipt["paired_reference"] = roster
+        elif "reference" in job:
+            assert job["reference"] == roster
+    else:
+        native.update(
+            action=aid,
+            population_sha256=roster,
+            pending_at_initial_frame=0,
+            native_database_sha256="db",
+            public_observation_sha256="obs",
+        )
+        receipt["products"] = {"people.mmdb": "db", "observations.json": "obs"}
+    return dict(margin=int(i == 5), J=110.0 - 5 * i, effective=i != 0), receipt, rows, {}
+
+
+def test_pipeline(scene, tmp_path, monkeypatch):
+    ctx, _, splits, _ = scene
+    calls, batches = Counter(), []
+
+    def cell(ctx, folder, job):
+        calls[folder] += 1
+        return _native(ctx, folder, job)
+
+    def batch(ctx, jobs):
+        batches.append(len(jobs))
+        return [_native(ctx, *pair) for pair in jobs]
+
+    ctx.driver = replace(ctx.driver, job=_job, batch=batch, run_cell=cell, native_executor=ThreadPoolExecutor)
+    monkeypatch.setattr(core.deep_ens, "_AlphaposeWorker", Worker)
+    models = tmp_path / "models"
+    cal = tmp_path / "cal"
+    bank = tmp_path / "val"
+    vault = tmp_path / "truth"
+    for folder in (ctx.out, vault, cal, bank):
+        write(folder / "model_binding.json", {"model_sha256": "shared", "worker_sha256": "sdk"})
+    ctx.preset.update(
+        budgets=[32],
+        val_bank_archive=str(bank),
+        search_archive=str(ctx.out),
+        truth_archive=str(vault),
+        calibration_archive=str(cal),
+        cal_models_archive=str(models),
+        b1_calibration=str(models / "b1_calibration.json"),
+        cal_archive=str(cal),
+        b5_checkpoint=str(models / f"b5_{ctx.driver.tag}_track_a.pt"),
+        truth_state_mode="drawn_in_forecast",
+        fit_b1=True,
+        train_b5=True,
+        max_training_runs=1200,
+        b5_seed=2026,
+        primary_budget=32,
+        allow_non_linux_for_test=True,
+        bootstrap_seed=20261215,
+        bootstrap_resamples=10000,
+        include_b5_proxy=True,
+        include_ablations=False,
+    )
+    for calibration, folder in ((True, cal), (False, bank)):
+        histories = splits["calibration"] if calibration else splits["validation"][:2]
+        ctx.histories = {h["id"]: h for h in histories}
+        stage = replace(ctx, out=folder)
+        report = dict(
+            **ctx.prov,
+            truth_state_mode="drawn_in_forecast",
+            orders=1 if calibration else 3,
+            pool_size=ctx.pool_size,
+            prefix_calibration_sha256="shared",
+            lossless_monotone_pruning=not calibration,
+            seed_stream="search" if calibration else "label_certification",
+            results={},
+        )
+        for h in histories:
+            doc = pool(ctx, h)
+            write(folder / "pools" / (h["id"] + ".json"), doc)
+            report["results"][h["id"]], _ = core._certify(stage, h, doc, report)
+            if not calibration:
+                count = len(batches)
+                core._certify(stage, h, doc, report)
+                assert len(batches) == count
+        core.seal_archive(folder, "track_a_evaluation.json", report, ("pools", "scores", "truth_coverage"))
+        if calibration:
+            assert core.calibrate(replace(ctx, out=models))["calibration_pairs"] == 320
+            assert read(models / "b1_receipt.json")["records"] == 320
+            trained = read(models / "b5_training_receipt.json")
+            assert trained["training_runs"] == 1200
+            keys = [
+                (hid, wi, a, ctx.histories[hid]["search_seeds"][0])
+                for wi in range(20)
+                for hid in sorted(ctx.histories)
+                for a in ctx.adapter.actions
+            ]
+            assert trained["training_runs_sha256"] == digest(keys)
+    batches.clear()
+    core.ground_truth(replace(ctx, out=vault))
+    assert batches == [48, 12]
+    tasks = ctx.tasks(bank)
+    result = core.online(ctx, tasks)
+    assert max(calls.values()) == 1 and len(calls) == result["unique_cached_branches"] < sum(
+        result["queries"].values()
+    )
+    assert result["eval_order_leaks"] == result["cert_order_leaks"] == 0
+    b5 = replace(ctx, preset=dict(ctx.preset, stage_mode="track_a_b5_eval"))
+    for _ in range(33):
+        result = core.online(b5, tasks)
+        if "missing_count" not in result:
+            break
+        ctx.preset["missing_cells_file"] = result["missing_cells_file"]
+        core.fill(ctx, tasks)
+    assert "missing_count" not in result
+    gate = replace(ctx, out=tmp_path / "gate", preset=dict(ctx.preset, stage_mode="track_a_gate5_release"))
+    assert core.release(gate, tasks)["status"] == "released"
+    doc = core.checked(read(gate.out / "release.json"), "release_sha256")
+    assert doc["summaries"]["n00"]["32"][core.PRIMARY]["summary"]["tasks"] == 2
+    assert doc["summaries"]["n15"]["32"]["Omniscient Oracle"]["ranked"] is False
+    stats = doc["statistics"]["n15"]["B3"]
+    assert stats["bootstrap"]["RDR_agg"]["valid_draws"] == 10000
+    assert "p_holm" in stats["mcnemar"]["SVR"] and "p_holm" in stats["wilcoxon"]["Regret"]
+    for model in ("Macro", "Pure-SK", "PhysRes-SK", "Pretrained-DeepEns"):
+        assert doc["proxy_fidelity"]["metrics"][model]["24"]["n_total"] == 384
+    seal = core.seal_path(ctx.out, "n15", "B3")
+    old = read(seal)
+    corrupt = read(seal)
+    row = corrupt["decisions"][0]
+    row["paid_keys"][0][-1] = ctx.histories[row["history_id"]]["final_evaluation_seeds"][0]
+    del corrupt["seal_sha256"]
+    write(seal, core.sealed(corrupt, "seal_sha256"))
+    with pytest.raises(ValueError, match="leak"):
+        core.release(gate, tasks)
+    write(seal, old)
+    report["platform"] = "wrong"
+    write(bank / "track_a_evaluation.json", report)
+    write(bank / "track_a_evaluation.json.sha256", sha(bank / "track_a_evaluation.json"))
+    with pytest.raises(ValueError, match="platform"):
+        core.release(gate, tasks)
+
+
+def test_pool_and_prefix_cutoff(scene):
+    ctx, _, splits, _ = scene
+    h = splits["validation"][0]
+    doc = pool(ctx, h)
+    sample = doc["released_samples"][0]
+    packet = dict(issue_time=180, observations=[sample, dict(sample, observed_at=180, available_at=181)])
+    operator = dict(
+        feature_bounds=doc["calibration"]["feature_bounds"],
+        observables=[dict(channel=sample["camera"] + "/2/occupancy_people", observed_at=180)],
+        offset=[7.0],
+        response=[[0.01] * 5],
+        covariance={k: [[100.0]] for k in ("observation", "simulation", "discrepancy")},
+    )
+    ctx.driver = replace(ctx.driver, operator=lambda *_: operator)
+    ctx.preset["truth_state_mode"] = "drawn_in_forecast"
+    result = core._pool(ctx, h, packet, "r", "low")
+    assert "truth_state" not in result
+    for suffix in ("", "_clean"):
+        assert len(result["pool" + suffix]["worlds"]) == 32
+        assert len(result["released_samples" + suffix]) == 1
+    coverage = read(ctx.out / "truth_coverage" / (h["id"] + ".json"))
+    assert coverage["truth_state_sha256"] == result["truth_state_sha256"]
+
+
+def test_wine_slots(monkeypatch, tmp_path):
+    wine = itaewon.urban_wine
+    monkeypatch.setattr(wine.os, "sched_getaffinity", lambda _: set(range(64)), raising=False)
+    monkeypatch.setattr(wine.Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(wine, "_live", list)
+    with wine.wine_executor(1, slot_limit=48) as pool:
+        assert pool.submit(lambda: (wine._worker.cpu, wine._worker.slot_limit)).result() == (16, 48)
+    monkeypatch.setattr(wine, "_live", lambda: [1])
+    with pytest.raises(RuntimeError):
+        wine.run_pool(1, lambda x: x, [0])
+
+
+def test_lkf_model_reuse_and_job(monkeypatch, tmp_path):
+    preset = read(PRESETS / "lkf_ta_val_truth.json")
+    model_archive = tmp_path / "lkf_ta_p1"
+    preset["prefix_archive"] = str(model_archive)
+    adapter = lkf.LKFSceneAdapter(ROOT, scene_id=lkf.TRACK_A)
+    h = read(ROOT / preset["histories_file"])["histories"][0]
+    state = lkf.hidden_truth_state(h, adapter.protocol)
+    calls = []
+
+    def model(root, out, design, run):
+        assert out == model_archive and design["layout"] == adapter.layout
+        calls.append(run)
+        write(out / "m/build_files.json", {"controls.mm": "hash"})
+        return out / "m/controls.mm", "hash"
+
+    monkeypatch.setattr(lkf.lkf_b, "_model", model)
+    for name in ("truth", "search"):
+        ctx = core.Stage(
+            ROOT,
+            tmp_path / name,
+            preset,
+            adapter.scene,
+            adapter.protocol,
+            {h["id"]: h},
+            {},
+            adapter.layout,
+            2,
+            8,
+            adapter,
+            lkf.driver(),
+        )
+        with core.exclusive(ctx.out):
+            ctx.driver.prepare(ctx)
+        job = ctx.job(h["id"], state, 41, "u0")
+        assert job["model_sha256"] == "hash" and job["lines"] == adapter.lines
+        assert all(s["line"] for s in job["sensors"] if s["ref"].startswith("route_"))
+        assert ctx.prov["model_binding_sha256"] == sha(ctx.out / "model_binding.json")
+    assert calls == [True, False]
+
+
+def test_lkf_stock_endpoints(monkeypatch):
+    preset = read(PRESETS / "lkf_ta_val.json")
+    protocol = read(ROOT / preset["protocol"])
+    h = read(ROOT / preset["histories_file"])["histories"][0]
+    domain = common.forecast_domain_filtered(protocol["feature_bounds"], h["demand"]["future_forecast"])
+    for index in (0, 1):
+        monkeypatch.setattr(lkf.Random, "randint", lambda self, lo, hi: (lo, hi)[index])
+        monkeypatch.setattr(lkf.Random, "uniform", lambda self, lo, hi: (lo, hi)[index])
+        state = lkf.hidden_truth_state(h, protocol)
+        assert all(state[k] == bounds[index] for k, bounds in domain.items())

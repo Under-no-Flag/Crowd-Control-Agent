@@ -241,6 +241,8 @@ def command(args, preset: dict) -> dict:
     adapter = preset.get("adapter")
     if adapter == "fzm_v3":
         from . import fuzimiao as impl
+    elif adapter == "itaewon_v2_1":
+        from . import itaewon as impl
     elif adapter == "lkf_v3":
         from . import lkf as impl
     elif adapter == "bund_v2041_r4":

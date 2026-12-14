@@ -2,22 +2,23 @@
 
 from __future__ import annotations
 
+import sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from copy import deepcopy
+from math import ceil, floor
 from pathlib import Path
-import sys
+from random import Random
 
 from ...evaluation import lkf_replay
-from ...evaluation import monotone_certification as mcert
-from ...evaluation import urban_prefix_calibration as upc
-from ...evaluation.urban_oracle_v2 import classify_panel_v2
-from ...observations.urban_compatibility import compatible_pool
+from ...methods.assessment.paper_b_v2.adapters.lkf import FEATURES, LKFSceneAdapter
+from ...orchestration import lkf_wine
 from ...orchestration.native_capacity import MAX_WORKERS, THREADS, reserve_workers
 from ...orchestration.wine_throughput import win
 from ...provenance import digest, exclusive, freeze, read, sha
 from ...simulation import lkf_control_geometry, lkf_scene, massmotion
 from .. import lkf_track_b as lkf_b
 from . import common
+from . import phase3_core as core
 
 PACKAGE = Path(__file__).resolve().parents[2]
 SDK_DIR = PACKAGE / "simulation"
@@ -34,8 +35,6 @@ def _modulated_demand(history: dict, state: dict) -> dict:
     surge = float(state["entry_surge_multiplier"])
     share = float(state["uphill_lkf_share"])
     queen = float(state["queen_lateral_multiplier"])
-    fc_surge = float(fc["entry_surge_multiplier"]["point"])
-    fc_share = float(fc["uphill_lkf_share"]["point"])
     fc_queen = float(fc["queen_lateral_multiplier"]["point"])
     surge_ratio = surge
     up_ratio = share / 0.55
@@ -125,13 +124,13 @@ def build_job(
             id=s["id"],
             ref=s["ref"],
             public=(group == "public_sensors"),
-            line=lines.get(s["ref"]),
+            line=lines[s["ref"][6:]]["line"] if s["ref"].startswith("route_") else None,
         )
         for group in ("public_sensors", "verification_only_sensors")
         for s in scene["observations"][group]
     ]
     resident_nodes = {p["key"]: p["node"] for p in layout["extra_parts"] if p["role"] == "resident"}
-    external = sorted(p["node"] for p in layout["base_parts"] if p["role"] == "portal")
+    external = sorted(lkf_scene.EXTERNAL)
     return dict(
         mode="gate1",
         source_dir=path_fn(SDK_DIR),
@@ -153,6 +152,7 @@ def build_job(
         endpoints=layout["endpoints"],
         portals=portals,
         sensors=sensors,
+        lines=lines,
         routing=lkf_b.routing_tables(network, action, portals),
         sample_s=scene["observations"]["sample_s"],
         lags=scene["observations"]["base_latency_s"],
@@ -194,11 +194,13 @@ def _run_jobs(jobs: list[tuple[Path, dict]], *, wine: bool, workers: int) -> Non
         folder, job = item
         if wine:
             from ...orchestration.lkf_wine import run_native
+
             return run_native(folder, job, PRODUCTS, WORKER, KEY)
         return massmotion.run_native_job(folder, job, PRODUCTS, WORKER, KEY)
 
     if wine:
         from ...orchestration.lkf_wine import DEFAULT_WINE_WORKERS, run_pool
+
         if workers > DEFAULT_WINE_WORKERS:
             run_pool(workers, _one, jobs, slot_limit=workers)
         else:
@@ -256,7 +258,9 @@ def command(args, preset: dict) -> dict:
                     "uphill_lkf_share": float(fc["uphill_lkf_share"]["point"]),
                     "queen_lateral_multiplier": float(fc["queen_lateral_multiplier"]["point"]),
                 }
-                population_track_a(scene, layout, h, state, int(h["search_seeds"][0]), limits, prefix_only=True)
+                population_track_a(
+                    scene, layout, h, state, int(h["search_seeds"][0]), limits, prefix_only=True
+                )
         summary = {
             "id": preset["id"],
             "adapter": "lkf_v3",
@@ -282,7 +286,9 @@ def command(args, preset: dict) -> dict:
                     for k in ("lkf_control_geometry_sdk", "lkf_gate2_native", "urban_gate1_sdk")
                 },
             }
-            model_path, model_sha = lkf_b._model(root, out, design_stub, run=(args.stage in ("collect", "run")))
+            model_path, model_sha = lkf_b._model(
+                root, out, design_stub, run=(args.stage in ("collect", "run"))
+            )
             u0 = next(a for a in scene["actions"] if a["id"] == "u0")
             items = []
             for h in cal_histories:
@@ -299,9 +305,21 @@ def command(args, preset: dict) -> dict:
                         }
                         folder = out / "p" / h["id"] / f"s{si}_o{oi}"
                         job = build_job(
-                            root, scene, layout, lines, network, model_path, model_sha,
-                            h, state, seed, limits, u0,
-                            wine=wine, threads=threads, prefix_only=True,
+                            root,
+                            scene,
+                            layout,
+                            lines,
+                            network,
+                            model_path,
+                            model_sha,
+                            h,
+                            state,
+                            seed,
+                            limits,
+                            u0,
+                            wine=wine,
+                            threads=threads,
+                            prefix_only=True,
                         )
                         items.append((folder, job, h["id"], seed, state))
             if args.stage in ("collect", "run"):
@@ -322,7 +340,7 @@ def command(args, preset: dict) -> dict:
                 identifiability_thresholds=preset.get("identifiability_thresholds"),
                 pool_size=int(protocol["pool_size"]),
             )
-            result = {**summary, **audit}
+            result = {**summary, **audit, "route_crossings": True}
             freeze(out / "prefix_calibration.json", result)
             if args.stage in ("collect", "run") and protocol.get("retain_transient_native") is False:
                 for folder, *_ in items:
@@ -331,167 +349,221 @@ def command(args, preset: dict) -> dict:
                         db.unlink()
             return result
 
-    if mode == "track_a_bank":
-        n_pool = int(preset.get("pool_size_override") or protocol["pool_size"])
-        n_orders = int(preset.get("certification_orders", 3))
-        pruning = bool(preset.get("lossless_monotone_pruning", True))
-        selected = enrolled["enrolled"]
-        if preset.get("active_histories"):
-            keep = set(preset["active_histories"])
-            selected = [r for r in selected if r["id"] in keep]
-        planned_paths = [
-            out / "b" / r["id"] / f"o{o}" / f"w{w}" / a["id"] / "people.mmdb"
-            for r in selected
-            for o in range(n_orders)
-            for w in range(n_pool)
-            for a in scene["actions"]
-        ]
-        longest = common.check_mmdb_paths(planned_paths)
-        summary = {
-            "id": preset["id"],
-            "adapter": "lkf_v3",
-            "stage_mode": mode,
-            "histories": len(selected),
-            "pool_size": n_pool,
-            "orders": n_orders,
-            "actions": len(scene["actions"]),
-            "total_branches": len(planned_paths),
-            "longest_mmdb_path": longest,
-            "lossless_monotone_pruning": pruning,
-            "retain_transient_native": protocol["retain_transient_native"],
-            "stratum_counts": enrolled["stratum_counts"],
-        }
-        if args.stage == "plan":
-            return summary
+    adapter = LKFSceneAdapter(root, scene_id=TRACK_A)
+    common.require(raw_layout == adapter.raw_layout, "Changed LKF layout")
+    return core.command(
+        args,
+        preset,
+        root,
+        out,
+        scene,
+        protocol,
+        enrolled,
+        {},
+        layout,
+        workers,
+        threads,
+        adapter=adapter,
+        driver=driver(),
+    )
 
-        prefix_cal_path = root / preset["prefix_archive"] / "prefix_calibration.json"
-        common.require(prefix_cal_path.is_file(), f"Missing calibrated LKF prefix operator: {prefix_cal_path}")
-        cal_doc = read(prefix_cal_path)
-        common.require(cal_doc.get("identifiability_passed") is True, "LKF prefix calibration failed Gate 4 identifiability")
-        capacity = read(root / preset["capacity_config"])
-        by_id = {h["id"]: h for split_rows in enrolled["splits"].values() for h in split_rows}
-        action_map = {a["id"]: a for a in scene["actions"]}
-        action_ids = [a["id"] for a in scene["actions"]]
-        hurdles = {a["id"]: float(a["activation_hurdle"]) for a in scene["actions"]}
-        u0 = action_map["u0"]
-        issue_s = int(scene["issue_s"])
-        noise_frac = float(protocol.get("pool_noise_fraction", 0.15))
 
-        with exclusive(out):
-            design_stub = {
-                "scene": scene,
-                "layout": layout,
-                "wine": wine,
-                "sources": {
-                    f"simulation/{k}.py": sha(SDK_DIR / f"{k}.py")
-                    for k in ("lkf_control_geometry_sdk", "lkf_gate2_native", "urban_gate1_sdk")
-                },
-            }
-            model_path, model_sha = lkf_b._model(root, out, design_stub, run=(args.stage == "run"))
-            replay_design = {"scene": scene, "capacity": capacity, "layout": layout, "lines": lines}
-            history_reports = {}
-            for rec in selected:
-                hid = rec["id"]
-                h = by_id[hid]
-                fc = h["demand"]["future_forecast"]
-                nom_state = {
-                    "core_stock_people": int(round(fc["core_stock_people"]["point"])),
-                    "core_residual_dwell_s": float(fc["core_residual_dwell_s"]["point"]),
-                    "entry_surge_multiplier": float(fc["entry_surge_multiplier"]["point"]),
-                    "uphill_lkf_share": float(fc["uphill_lkf_share"]["point"]),
-                    "queen_lateral_multiplier": float(fc["queen_lateral_multiplier"]["point"]),
-                }
-                p_folder = out / "obs" / hid
-                p_job = build_job(
-                    root, scene, layout, lines, network, model_path, model_sha,
-                    h, nom_state, int(h["history_seed"]), limits, u0,
-                    wine=wine, threads=threads, prefix_only=True,
+TRACK_A = "lkf_mode_b_v3_track_a_v1"
+
+
+def hidden_truth_state(history, protocol, *, mode="drawn_in_forecast"):
+    common.require(mode in ("nominal", "drawn_in_forecast"), "Unknown truth state mode")
+    forecast = history["demand"]["future_forecast"]
+    domain = common.forecast_domain_filtered(protocol["feature_bounds"], forecast)
+    rng = Random(
+        int(
+            digest(
+                dict(
+                    namespace=protocol["draw_namespace"],
+                    role="hidden_truth_state",
+                    history_id=history["id"],
+                    history_seed=history["history_seed"],
                 )
-                if args.stage == "run":
-                    _run_jobs([(p_folder, p_job)], wine=wine, workers=1)
-                packet = verify_prefix_branch(p_folder, p_job, scene)
-                rows_obs = upc.summarize(packet, issue_s, noise=noise_frac, seed=int(h["history_seed"]))
-                hist_cal = dict(cal_doc["calibration"])
-                hist_cal["feature_bounds"] = common.forecast_domain_filtered(hist_cal["feature_bounds"], fc)
-                pool = compatible_pool(rows_obs, issue_s, hist_cal, size=n_pool, seed=int(h["history_seed"]))
-                worlds = [
-                    {**(w["state"] if isinstance(w, dict) and "state" in w else w),
-                     "core_stock_people": int(round((w["state"] if isinstance(w, dict) and "state" in w else w)["core_stock_people"]))}
-                    for w in pool["worlds"]
-                ]
-                common.require(len(worlds) == n_pool, f"{hid}: compatible_pool returned {len(worlds)}/{n_pool} worlds")
-                world_ids = list(range(n_pool))
-                seeds = [int(s) for s in h["label_certification_seeds"][:n_orders]]
+            ),
+            16,
+        )
+    )
+    state = {}
+    for name in FEATURES:
+        lo, hi = domain[name]
+        if mode == "nominal":
+            value = forecast[name]["point"]
+        elif name == "core_stock_people":
+            value = rng.randint(ceil(lo), floor(hi))
+        else:
+            value = round(rng.uniform(lo, hi), 6)
+        state[name] = int(round(value)) if name == "core_stock_people" else float(value)
+        common.require(lo <= state[name] <= hi, f"Invalid truth feature {name}")
+    return state
 
-                observed: dict[tuple[int, str], dict[int, dict]] = {}
-                for oi, seed in enumerate(seeds):
-                    if oi == 0 or not pruning:
-                        cells = [(wi, aid, seed) for wi in world_ids for aid in action_ids]
-                    else:
-                        cells = mcert.pending_cells_for_order(world_ids, action_ids, observed, seed)
-                    batch = []
-                    for wi, aid, s_val in cells:
-                        folder = out / "b" / hid / f"o{oi}" / f"w{wi}" / aid
-                        job = build_job(
-                            root, scene, layout, lines, network, model_path, model_sha,
-                            h, worlds[wi], s_val, limits, action_map[aid],
-                            wine=wine, threads=threads, prefix_only=False,
-                        )
-                        batch.append((wi, aid, s_val, folder, job))
-                    if args.stage == "run" and batch:
-                        _run_jobs([(folder, job) for _, _, _, folder, job in batch], wine=wine, workers=workers)
-                    by_world: dict[int, dict] = {}
-                    replay_items = [
-                        ((wi, aid, s_val), folder, job, layout, capacity, scene, False, wine)
-                        for wi, aid, s_val, folder, job in batch
-                    ]
-                    if replay_items:
-                        max_rep = min(workers, len(replay_items))
-                        with ProcessPoolExecutor(max_workers=max_rep) as rep_pool:
-                            for (wi, aid, s_val), replayed, compact in rep_pool.map(lkf_b._replay_task, replay_items):
-                                score = {k: replayed[k] for k in ("margin", "J", "effective")}
-                                observed.setdefault((wi, aid), {})[s_val] = score
-                                entry = by_world.setdefault(wi, {"scores": {}, "facility_summaries": {}, "zone_metrics": {}, "receipts": {}})
-                                entry["scores"][aid] = score
-                                entry["facility_summaries"][aid] = replayed["facility_summaries"]
-                                entry["zone_metrics"][aid] = {
-                                    k: replayed[k] for k in ("peak_zone_people", "zone_person_s", "terminal_unserved")
-                                }
-                                entry["receipts"][aid] = compact
-                    for wi, payload in by_world.items():
-                        freeze(out / "scores" / hid / f"o{oi}" / f"w{wi}.json", {
-                            "history_id": hid,
-                            "split": rec["split"],
-                            "source_stratum": rec["source_stratum"],
-                            "order_index": oi,
-                            "seed": seed,
-                            "world_index": wi,
-                            "state": worlds[wi],
-                            **payload,
-                        })
-                    if args.stage == "run" and protocol.get("retain_transient_native") is False:
-                        for _, _, _, folder, _ in batch:
-                            db = folder / "people.mmdb"
-                            if db.is_file():
-                                db.unlink()
 
-                pooled, prune_ledger = mcert.aggregate_pruned_panel(world_ids, action_ids, seeds, observed)
-                cls = classify_panel_v2(pooled, action_ids, hurdles, 0, {}, protocol["tau_cond"], expected_worlds=n_pool)
-                history_reports[hid] = {
-                    "split": rec["split"],
-                    "source_stratum": rec["source_stratum"],
-                    "regime": cls["regime"],
-                    "classification": cls,
-                    "pruning_ledger": prune_ledger,
-                }
-                freeze(out / "history_summary" / f"{hid}.json", history_reports[hid])
-                if args.stage == "run" and protocol.get("retain_transient_native") is False:
-                    pdb = p_folder / "people.mmdb"
-                    if pdb.is_file():
-                        pdb.unlink()
+def build_lkf_benchmark_task(pool_doc, history, scene, protocol, adapter, *, noise, budget):
+    demand = {
+        k: history["demand"][k] for k in ("initial_core_people", "initial_alley_people", "preissue", "future")
+    }
+    return core.build_benchmark_task(
+        pool_doc,
+        history,
+        scene,
+        protocol,
+        adapter,
+        noise=noise,
+        budget=budget,
+        metadata={"track": "A", "demand": demand},
+    )
 
-            report = {**summary, "histories_evaluated": len(history_reports), "results": history_reports}
-            freeze(out / "track_a_evaluation.json", report)
-            return report
 
-    raise ValueError(f"Unsupported LKF Track A stage_mode: {mode}")
+def _prepare(ctx):
+    design = dict(
+        scene=ctx.scene,
+        layout=ctx.layout,
+        wine=sys.platform == "linux",
+        sources={
+            f"simulation/{k}.py": sha(SDK_DIR / f"{k}.py")
+            for k in ("lkf_control_geometry_sdk", "lkf_gate2_native", "urban_gate1_sdk")
+        },
+    )
+    # Reuse P1's verified model so separately authored UUIDs cannot change
+    # the model hash between calibration, validation, truth and cache stages.
+    model_archive = ctx.path("prefix_archive")
+    with exclusive(model_archive):
+        ctx.geometry["model"] = lkf_b._model(
+            ctx.root, model_archive, design, run=not (model_archive / "m/build_files.json").exists()
+        )
+    evidence = dict(
+        model_sha256=ctx.geometry["model"][1],
+        layout_sha256=sha(ctx.path("layout_config")),
+        worker_sha256=sha(WORKER),
+    )
+    freeze(ctx.out / "model_binding.json", evidence)
+    if ctx.preset["stage_mode"] == "track_a_bank":
+        path = ctx.path("prefix_archive") / "prefix_calibration.json"
+        cal = read(path)
+        common.require(
+            cal["threads"] == ctx.threads and cal["identifiability_passed"] is True,
+            "Incompatible LKF prefix operator",
+        )
+        ctx.geometry["operator"] = cal["calibration"]
+        # The first P1 archive measured occupancy only. Keep its observation
+        # operator paired with its original sensor channels on bank replay.
+        ctx.geometry["route_crossings"] = cal.get("route_crossings", False)
+        evidence["route_crossings"] = ctx.geometry["route_crossings"]
+        evidence["prefix_calibration_sha256"] = sha(path)
+    return evidence
+
+
+def _operator(ctx, h):
+    op = ctx.geometry["operator"]
+    return dict(
+        op,
+        feature_bounds=common.forecast_domain_filtered(op["feature_bounds"], h["demand"]["future_forecast"]),
+    )
+
+
+def _job(ctx, hid, state, seed, aid, *, prefix_only=False):
+    adapter = ctx.adapter
+    action = next(a for a in ctx.scene["actions"] if a["id"] == aid)
+    state = dict(state, core_stock_people=round(state["core_stock_people"]))
+    return build_job(
+        ctx.root,
+        ctx.scene,
+        ctx.layout,
+        adapter.lines,
+        adapter.network,
+        *ctx.geometry["model"],
+        ctx.histories[hid],
+        state,
+        seed,
+        adapter.stop_limits,
+        action,
+        wine=sys.platform == "linux",
+        threads=ctx.threads,
+        prefix_only=prefix_only,
+    )
+
+
+def _run(folder, job):
+    run = lkf_wine.run_native if sys.platform == "linux" else massmotion.run_native_job
+    run(folder, job, PRODUCTS, WORKER, KEY)
+
+
+def _prefix(ctx, h):
+    state = hidden_truth_state(h, ctx.protocol, mode=ctx.preset["truth_state_mode"])
+    folder = ctx.out / "obs" / h["id"]
+    job = _job(ctx, h["id"], state, h["history_seed"], "u0", prefix_only=True)
+    if not ctx.geometry["route_crossings"]:
+        for sensor in job["sensors"]:
+            sensor["line"] = None
+    _run(folder, job)
+    return verify_prefix_branch(folder, job, ctx.scene)
+
+
+def _replay(item):
+    _, result, receipt = lkf_b._replay_task(item)
+    score = {k: result[k] for k in ("margin", "J", "effective")}
+    audit = {k: result[k] for k in ("peak_zone_people", "zone_person_s", "terminal_unserved")}
+    return score, receipt, result["facility_summaries"], audit
+
+
+def _item(ctx, folder, job):
+    return None, folder, job, ctx.layout, ctx.adapter.capacity, ctx.scene, False, sys.platform == "linux"
+
+
+def _batch(ctx, jobs):
+    _run_jobs(jobs, wine=sys.platform == "linux", workers=ctx.workers)
+    with ProcessPoolExecutor(max_workers=min(len(jobs), ctx.workers)) as pool:
+        return list(pool.map(_replay, (_item(ctx, *pair) for pair in jobs)))
+
+
+def _cell(ctx, folder, job):
+    _run(folder, job)
+    return _replay(_item(ctx, folder, job))
+
+
+def expected_facilities(ctx):
+    area = ctx.scene["zones"]["A"]
+    return sorted(
+        [
+            (name, m)
+            for group in ("routes", "slope_turn_floors", "flat_merge_floors")
+            for name in area[group]
+            for m in ("density_people_m2", "low_speed_m_s")
+        ]
+        + [(name, "rolling_flow_people_min_m") for name in area["routes"]]
+        + [(name, "spillback_people") for name in ctx.adapter.layout["queues"]]
+    )
+
+
+def verify_receipt(receipt, seed, aid, threads, roster, platform):
+    native = receipt["receipt"]
+    core.verify_process(receipt, seed, threads, platform)
+    common.require(
+        native["action"] == aid
+        and native["population_sha256"] == roster
+        and native["pending_at_initial_frame"] == native["max_mass_residual"] == native["exit_errors"] == 0
+        and native["native_database_sha256"] == receipt["products"]["people.mmdb"]
+        and native["public_observation_sha256"] == receipt["products"]["observations.json"],
+        "Invalid LKF native receipt",
+    )
+
+
+def driver():
+    return core.SceneDriver(
+        "lkf",
+        build_lkf_benchmark_task,
+        hidden_truth_state,
+        verify_receipt,
+        expected_facilities,
+        _job,
+        _batch,
+        _cell,
+        lambda n: core.executor(lkf_wine, n),
+        _prepare,
+        _prefix,
+        _operator,
+    )

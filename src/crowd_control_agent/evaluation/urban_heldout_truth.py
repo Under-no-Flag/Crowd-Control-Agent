@@ -27,11 +27,13 @@ def _sealed_input(out, history, seed, arm):
     return {"launch": sha(folder / "gate1_launch.json"), "products": sha(folder / "gate1_files.json")}
 
 
-def _score_group(out, inputs, history, seed, source, *, expected_closed_links=()):
+def _score_group(out, inputs, history, seed, source, *, expected_closed_links=(),
+                 branch_folder=None, paired_reference=None):
+    """Optionally replay a short-path action subset against a sealed same-order u0."""
     scene, protocol, _, layout, profile, witnesses, contract = inputs
     actions, settings = scene["actions"], contract["scoring"]
     history_id = history["id"]
-    folder = native_path(out, history_id, seed, "u0").parent
+    folder = branch_folder or native_path(out, history_id, seed, "u0").parent
     state = witnesses[history_id]["state"]
     roster = build_roster(scene, protocol, history, state, issue_anchored_resident_dwell=True)
     for person in roster:
@@ -40,10 +42,14 @@ def _score_group(out, inputs, history, seed, source, *, expected_closed_links=()
     roster_sha = digest(roster)
     native = verify_pilot(folder, actions, threads=scene["simulation_threads"],
                           max_workers=None if scene["simulation_threads"] == 1 else MAX_WORKERS)
-    public_path = folder / "u0/observations.json"
+    reference_arm = "u0" if paired_reference is None else actions[0]["id"]
+    public_path = folder / reference_arm / "observations.json"
     issue = protocol["issue_s"]
     urban_gate2_reversal.public_packet(public_path, issue, {row["id"] for row in scene["observations"]["public_sensors"]})
     prefix_sha = digest(read(public_path))
+    if paired_reference is not None:
+        require((history_id, seed, roster_sha, prefix_sha) == tuple(paired_reference[k] for k in
+                ("history_id", "seed", "roster_sha256", "public_prefix_sha256")), "Mispaired detour reference")
     branch_measures = {}
     evaluated = {}
     proof = {}
@@ -73,9 +79,11 @@ def _score_group(out, inputs, history, seed, source, *, expected_closed_links=()
             require(sha(geometry) == scene["geometry_sha256"], "Changed native geometry before truth scoring")
             grids = urban_gate2_replay.registered_grids(host_job, scene, settings)
             sections, buffers = capacity_replay._regions(host_job, scene, read(geometry), profile)
-        binding = _sealed_input(out, history_id, seed, arm)
+        binding = {"launch": sha(branch / "gate1_launch.json"), "products": sha(branch / "gate1_files.json")}
         proof[arm] = binding
         cache = out / "evaluation" / "measurements" / history_id / str(seed) / (arm + ".json")
+        if branch_folder is not None:
+            cache = branch / "measurement.json"
         measured = urban_route_construction._read_measurement(branch, host_job, receipt, cache, {"native": binding, "analysis": source},
                                                             scene, settings, grids, False)
         branch_measures[arm] = measured
@@ -93,7 +101,7 @@ def _score_group(out, inputs, history, seed, source, *, expected_closed_links=()
                           "max_mass_residual": receipt["max_mass_residual"], "engine_process": native["processes"][arm]}
     weight = scene["evaluation_window"]["terminal_unserved_weight_s"]
     for arm, measure in branch_measures.items():
-        cost = urban_gate2_reversal.cost_row(measure, branch_measures["u0"], weight, settings["walking_reference_m_s"])
+        cost = urban_gate2_reversal.cost_row(measure, paired_reference or branch_measures["u0"], weight, settings["walking_reference_m_s"])
         evaluated[arm].update({name: cost[name] for name in ("B_wait_person_s", "congestion_slowdown_person_s",
                                "congestion_exposure_person_s", "detour_person_s", "terminal_person_s", "J_person_s")})
     return {"history": history_id, "seed": seed, "roster_sha256": roster_sha, "public_prefix_sha256": prefix_sha,
