@@ -21,8 +21,13 @@ def previous_waterfront(plan, out, phase, bind):
 def previous_crossing(plan, out):
     """Accept an existing R3/R3b plan only if every generated job still matches."""
     key = "src/crowd_control_agent/experiments/waterfront/crossing.py"
-    if ("waves" in plan["preset"] or plan["sources"].get(key) !=
-            "aadaf63916cde6fe6ab4c65175ba7d3a7d6f32e15d58a6e0fbb9dd8ccf43d33e"):
+    # 4d1cf3e changed only Wine slot scheduling. Keep the exact archived
+    # plan comparison below, including job digests and all other sources.
+    compatible = {
+        "aadaf63916cde6fe6ab4c65175ba7d3a7d6f32e15d58a6e0fbb9dd8ccf43d33e",
+        "a3990d1f204e1697bd1f491fe04d0c63c74c8c262a950b17134014b1258d60d4",
+    }
+    if "waves" in plan["preset"] or plan["sources"].get(key) not in compatible:
         return plan
     old = "80cd57a89323bbaa2ffffcb22665d40558ff30643838c861f96063905f6c97d1"
     prior = dict(plan, sources={**plan["sources"], key: old})

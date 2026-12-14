@@ -47,7 +47,15 @@ def grid_metrics(sample, upper, sec, cfg):
     slow = np.bincount(rev,weights=(points["speed"]<cfg["slow_m_s"]) & (points["dwell"]==0))
     bad = keys[(n > width*width*cfg["platform_density_per_m2"]) & (slow>=n*cfg["platform_slow_fraction"])]
     runs = np.diff(np.r_[0,np.flatnonzero(np.diff(bad)!=1)+1,len(bad)])
-    return dict(peak=int(n.max()),sustained=int(runs.max(initial=0)),bad_cell_seconds=len(bad))
+    result = dict(peak=int(n.max()),sustained=int(runs.max(initial=0)),bad_cell_seconds=len(bad))
+    if cfg.get("episode_timing") and len(bad):
+        # Consecutive keys belong to one cell. Union qualifying seconds
+        # across cells without combining short episodes on different cells.
+        keep = np.repeat(runs >= cfg["persistence_s"], runs)
+        seconds = np.unique(bad[keep] % 10000)
+        if len(seconds):
+            result.update(first_s=int(seconds[0]), qualified_s=len(seconds))
+    return result
 
 
 UPPER_FK_ZONES = (
@@ -100,12 +108,20 @@ def queue_metrics(sample, sec, floor, target, ids, job, cfg):
             waiting[idx[in_line]]=True
             result[ch+str(side)] = dict(max_waiting=int(count.max()),peak_tail=round(float(tail.max()),2),
                                         spill_s=longest(tail>cfg["queue_tail_m"]),waiting_s=int(in_line.sum()))
+            if cfg.get("episode_timing"):
+                spill = tail > cfg["queue_tail_m"]
+                result[ch+str(side)].update(first_s=int(np.argmax(spill)) if spill.any() else None,
+                                           cumulative_s=int(spill.sum()))
     return result,waiting
 
 
 def measure(path,job,passages,raw):
-    entries,floors,targets = raw
     cfg = read(path.parents[1]/"probe_plan.json")["protocol"]
+    return _measure_branch(path, job, passages, raw, cfg)
+
+
+def _measure_branch(path, job, passages, raw, cfg):
+    entries,floors,targets = raw
     sample = np.fromfile(path/"samples.bin",SAMPLES)
     fps,cut = job["fps"],job["prefix"]*job["fps"]
     size = (job["duration"]+job["prefix"])*fps+2

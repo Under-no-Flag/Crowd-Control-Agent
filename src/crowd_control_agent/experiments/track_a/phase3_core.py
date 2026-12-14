@@ -908,7 +908,7 @@ def command(
     mode = preset["stage_mode"]
     require(
         scene == adapter.scene
-        and protocol == adapter.protocol
+        and protocol == getattr(adapter, "track_a_protocol", adapter.protocol)
         and read(root / preset["capacity_config"]) == adapter.capacity,
         "Adapter configuration mismatch",
     )

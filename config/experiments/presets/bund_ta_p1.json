@@ -3,12 +3,30 @@
   "benchmark": "paper_b_multiscene_track_a",
   "adapter": "bund_v2041_r4",
   "stage_mode": "prefix_calibration",
-  "model": "models/bund/bund_v2041_r4.mm",
-  "model_sha256": "fa39e683f72eeafbb8890f8179c1c094da32f51fdf57762f955dbbf114798c0b",
+  "scene_config": "config/geometry/bund_v2041_surfaces.json",
+  "capacity_config": "config/experiments/waterfront/bund_v2041_r3b.json",
   "protocol": "config/experiments/waterfront/protocol_track_a_v1.json",
   "histories_file": "config/experiments/waterfront/histories_track_a_v1.json",
-  "active_splits": ["calibration"],
-  "stock_levels_people": [70, 220],
+  "active_splits": [
+    "calibration"
+  ],
+  "stock_levels_people": [
+    70,
+    220
+  ],
   "remaining_dwell_s": 90,
-  "seeds_per_level": 2
+  "seeds_per_level": 2,
+  "ridge": 0.0001,
+  "disc_shrinkage": 0.25,
+  "identifiability_thresholds": {
+    "min_rank": 3,
+    "max_zero_dims": 1,
+    "max_disc_share": 0.8
+  },
+  "freeze_config": "config/experiments/protocols/paper_b_primary_method_freeze.json",
+  "expected_freeze_sha256": "21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4",
+  "model": "models/bund/bund_v2041_r4.mm",
+  "model_sha256": "fa39e683f72eeafbb8890f8179c1c094da32f51fdf57762f955dbbf114798c0b",
+  "truth_state_mode": "drawn_in_forecast",
+  "formal_benchmark_allowed": true
 }
