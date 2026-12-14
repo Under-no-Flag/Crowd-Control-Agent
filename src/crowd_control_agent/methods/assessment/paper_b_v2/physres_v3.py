@@ -15,7 +15,12 @@ from .rkhs_socp import RkhsSocpUncertaintySet, physical, physical_cost, validate
 from .sampling import OnlineSplit, crn_keys
 
 METHOD_ID = "ours_physres_active_v3"
-UNRESOLVED_CAUSES = ("physically_infeasible", "model_incompatible", "budget_exhausted")
+UNRESOLVED_CAUSES = (
+    "physically_infeasible",
+    "no_admissible_policy",
+    "model_incompatible",
+    "budget_exhausted",
+)
 RESOLUTION_STATUSES = ("resolved", *UNRESOLVED_CAUSES)
 
 
@@ -27,14 +32,25 @@ def _surviving_actions(model, state):
     return [a for a in model.task.actions if a != BASELINE and state.status.get(a) != "D"]
 
 
+def _is_spatially_infeasible(model, state) -> bool:
+    """Only spatial witnesses can rule out the required coverage for every action."""
+    candidates = model.task.actions[1:]
+    n = len(model.macro)
+    return bool(candidates) and n > 0 and all(
+        (n - len(state.failures.get(a, frozenset()))) / n < model.task.tau_cond
+        for a in candidates
+    )
+
+
 def _classify_resolution(model, state, stop, checks, *, resolved: bool) -> tuple[str, str | None]:
-    """Classify outcome into mutually exclusive resolved / 3-way unresolved causes."""
     if resolved:
         return "resolved", None
     all_candidates_eliminated = bool(state.status) and all(s == "D" for s in state.status.values())
     baseline_failed = bool(state.failures.get(BASELINE)) or any(c.get("baseline_violated") for c in checks)
-    if (stop == "overload" and all_candidates_eliminated) or (all_candidates_eliminated and baseline_failed):
+    if baseline_failed and _is_spatially_infeasible(model, state):
         return "physically_infeasible", "physically_infeasible"
+    if all_candidates_eliminated and (stop in ("overload", "no_admissible_policy") or baseline_failed):
+        return "no_admissible_policy", "no_admissible_policy"
     if not model.feasible:
         return "model_incompatible", "model_incompatible"
     if model.hierarchical_relaxation:
@@ -57,6 +73,30 @@ def _ineligible(model, a, bad):
         if not y.effective or (base is not None and base.safe and y.J + model.task.hurdles[a] >= base.J):
             excluded.add(w)
     return frozenset(excluded)
+
+
+def _elimination_causes(model, state, obs, *, cond_coverage_rank: bool) -> dict[str, str]:
+    """Distinguish world-count shortfalls from limits of observable rectangles."""
+    n, tau = len(model.macro), model.task.tau_cond
+    causes = {}
+    for a in model.task.actions[1:]:
+        if state.status.get(a) != "D":
+            continue
+        bad = state.failures.get(a, frozenset())
+        if (n - len(bad)) / n < tau:
+            causes[a] = "spatial_safety"
+            continue
+        inel = _ineligible(model, a, bad) if cond_coverage_rank else bad
+        if (n - len(inel)) / n < tau:
+            causes[a] = "eligibility"
+            continue
+        rect_bad = solve_observable_rectangle(
+            model.task.pool, set(model.macro) - bad, obs.verifiable_features, tau, obs
+        )
+        cov_bad = len(obs.guaranteed_triggers(model.task.pool, rect_bad)) / n if rect_bad else 0.0
+        causes[a] = ("spatial_and_observable_rectangle" if cov_bad < tau
+                     else "eligibility_and_observable_rectangle")
+    return causes
 
 
 def _state(model, obs, cache, rectangles=None):
@@ -492,7 +532,7 @@ def _completion(model, state, tails):
     failed = state.failures[BASELINE]
     live = [a for a in task.actions[1:] if state.status[a] != "D"]
     if failed and not live:
-        return "overload"
+        return "overload" if _is_spatially_infeasible(model, state) else "no_admissible_policy"
     if failed and "U" not in state.status.values():
         return None
 
@@ -778,7 +818,7 @@ class PhysResActiveV3(PhysResActiveV22):
             rejects = dict.fromkeys(REASONS, 0)
         if design is not None:
             plan, eligible, regret, panel = design
-        elif model.feasible and stop != "overload":
+        elif model.feasible and stop not in ("overload", "no_admissible_policy"):
             plan, eligible, regret, panel = _design(model, state, obs, tails, ledger, split.confirmation,
                                                      depth, rejects, sign_conflict_guard=self.enable_sign_conflict_guard)
 
@@ -795,6 +835,7 @@ class PhysResActiveV3(PhysResActiveV22):
                 **audit, completion_stop=stop, confirmation_queries=ledger.queries_used-audit["search_queries"],
                 confirmation_checks=checks, confirmation_plan=plan, planned_confirmation_cost=len(plan.union.keys),
                 action_states=state.status, coverage_upper=state.coverage, eligible_worlds=eligible,
+                elimination_causes=_elimination_causes(model, state, obs, cond_coverage_rank=self.cond_coverage_rank),
                 failure_witnesses={a: tuple(w for w in macro if w in bad) for a, bad in state.failures.items()},
                 tail_worlds=tails, inference=inference,
                 model_incompatible=not model.feasible or resolution_status == "model_incompatible",

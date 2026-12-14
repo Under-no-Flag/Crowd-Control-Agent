@@ -110,9 +110,49 @@ def test_resolution_uses_surviving_arms_and_baseline_witnesses(monkeypatch):
     assert classify(failed) == exhausted
     assert classify(replace(failed, status={**state.status, "b": "D"})) == incompatible
     eliminated = dict.fromkeys(state.status, "D")
-    assert classify(replace(failed, status=eliminated)) == ("physically_infeasible",) * 2
+    assert classify(replace(failed, status=eliminated)) == ("no_admissible_policy",) * 2
+    spatial = {**failed.failures, **dict.fromkeys(eliminated, frozenset(u.macro))}
+    assert classify(replace(failed, status=eliminated, failures=spatial)) == ("physically_infeasible",) * 2
     radii["u0"] = u.radius_cap
     assert classify(replace(state, status=eliminated)) == exhausted
+
+
+@pytest.mark.parametrize("case, cause", [
+    ("unsafe", "spatial_safety"),
+    ("ineffective", "eligibility"),
+    ("hurdle", "eligibility"),
+    ("unsafe_hidden", "spatial_and_observable_rectangle"),
+    ("ineffective_hidden", "eligibility_and_observable_rectangle"),
+])
+def test_eliminated_policy_resolution(case, cause):
+    # In the four-world pool, worlds 0 and 3 share sensor y. Excluding only
+    # world 0 leaves exactly 75% coverage by count but no observable rectangle.
+    hidden = case.endswith("_hidden")
+    t = replace(task(budget=32, n=4 if hidden else 2), tau_cond=.75)
+
+    class Panel(Scene):
+        verifiable_features = ("y",) if hidden else ("x",)
+
+        def predict_macro(self, task, world, action):
+            first = world.world_id == 0
+            if action == "u0":
+                return BranchOutcome(.2 if first else -.2, 110, False)
+            unsafe = case == "unsafe" or (case == "unsafe_hidden" and first)
+            ineffective = case == "ineffective" or (case == "ineffective_hidden" and first)
+            return BranchOutcome(.2 if unsafe else -.2, 108 if case == "hurdle" else 60,
+                                 not ineffective)
+
+    scene = Panel()
+    ledger = PricedQueryLedger(t, lambda h, w, a, s: scene.predict_macro(t, t.pool[w], a))
+    result = PhysResActiveV3(hierarchical_relaxation=True, cond_coverage_rank=True)(t, scene, ledger)
+    d = result.diagnostics
+    status = "physically_infeasible" if case == "unsafe" else "no_admissible_policy"
+    assert d["resolution_status"] == d["unresolved_cause"] == status
+    assert d["completion_stop"] == ("overload" if case == "unsafe" else "no_admissible_policy")
+    assert d["elimination_causes"] == dict.fromkeys(t.actions[1:], cause)
+    assert d["failure_witnesses"]["u0"] == (0,)
+    assert d["confirmation_queries"] == 0
+    assert result.alert and result.regime_estimate == "IV-b"
 
 
 def test_cost_tier_two_preserves_slabs_and_widens_only_infeasible_balls():

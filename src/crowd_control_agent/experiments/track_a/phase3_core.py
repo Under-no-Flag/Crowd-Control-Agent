@@ -32,6 +32,7 @@ from ...methods.assessment.paper_b_v2.contracts import (
     WorldState,
 )
 from ...methods.assessment.paper_b_v2.interfaces import ObservationModel
+from ...methods.assessment.paper_b_v2.physres_v3 import RESOLUTION_STATUSES
 from ...methods.assessment.paper_b_v2.query_ledger import signed_archive_outcome
 from ...methods.assessment.paper_b_v2.sampling import (
     maximin_latin_hypercube_worlds,
@@ -184,7 +185,7 @@ def load_frozen_method_suite(
     path = Path(root) / freeze_path
     require(sha(path) == expected_freeze_sha256 == EXPECTED, "Method freeze SHA-256 mismatch")
     frozen_sources = {
-        "physres_v3.py": "f92a1e456102b2e6e3e992a99a9db5775a877373c871b2d932f0db460d148bae",
+        "physres_v3.py": "eb69b391067883c49cc818917f998370926e002cc498580e4e0efa297a1707be",
         "rkhs_socp.py": "fd50ba0021d3e7541debf00c27dba4f34a15a880c13b62ee5c3d29efb0c8e269",
     }
     for source, checksum in frozen_sources.items():
@@ -1556,12 +1557,7 @@ def release(ctx, tasks):
                     if label == PRIMARY:
                         group[label]["resolution_status"] = {
                             k: statuses[k]
-                            for k in (
-                                "resolved",
-                                "physically_infeasible",
-                                "model_incompatible",
-                                "budget_exhausted",
-                            )
+                            for k in RESOLUTION_STATUSES
                         }
                 if budget == ctx.preset["primary_budget"]:
                     statistics[tag] = paired_statistics(

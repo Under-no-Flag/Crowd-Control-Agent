@@ -30,6 +30,7 @@ from ..methods.assessment.paper_b_v2.adapters.fuzimiao import TRACK_A as FUZIMIA
 from ..methods.assessment.paper_b_v2.interfaces import (
     ObservablePolicy, ObservationModel, REASONS, feature_hints, solve_observable_rectangle,
 )
+from ..methods.assessment.paper_b_v2.physres_v3 import RESOLUTION_STATUSES
 from ..methods.assessment.paper_b_v2.registry import builtin_method_registry
 from ..provenance import digest, read, sha
 from .paper_b_v2_diagnostic import (
@@ -1283,7 +1284,7 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
             "resolution_status_counts": {
                 status: sum((r["decision"] or {}).get("diagnostics", {}).get("resolution_status") == status
                             for r in rows)
-                for status in ("resolved", "physically_infeasible", "model_incompatible", "budget_exhausted")
+                for status in RESOLUTION_STATUSES
             } if any("resolution_status" in (r["decision"] or {}).get("diagnostics", {}) for r in rows) else None,
             "summary": {view: summarize_replay(rows, view) for view in ("uniform", "centre", "worst")},
             "summary_by_eval_order_regime": {

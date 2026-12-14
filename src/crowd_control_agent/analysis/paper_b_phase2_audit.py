@@ -316,7 +316,7 @@ def render_phase2_report(report: dict) -> str:
                     _pct(r["regime_ii_recall"]), f"{r['trigger_hits']}/{r['trigger_count']}",
                     _pct(r["trigger_precision"]))
         lines += ["## 3. 执行策略与仿真预算",
-                  "按留出次序评分，仅执行观测误差下确定触发的规则。状态依次为已判定、物理不可行、模型不相容、预算耗尽。NA 表示未报告或分母为零。",
+                  "按留出次序评分，仅执行观测误差下确定触发的规则。状态依次为已判定、物理不可行、无可行策略、模型不相容、预算耗尽。NA 表示未报告或分母为零。",
                   _table(["方法", "预算", "折数", "SVR (%)", "AIAR (%)", "平均调用", "耗时均值 / P95 / 最大值 (s)",
                           "状态计数", "II 类召回 (%)", "命中/触发", "触发精度 (%)"],
                          [method_row(r) for r in ladder["methods"].values()])]
