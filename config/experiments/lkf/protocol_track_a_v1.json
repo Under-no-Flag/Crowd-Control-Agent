@@ -67,7 +67,7 @@
   "feature_bounds": {
     "core_stock_people": [8, 52],
     "core_residual_dwell_s": [10, 95],
-    "entry_surge_multiplier": [0.55, 1.70],
+    "entry_surge_multiplier": [0.35, 2.20],
     "uphill_lkf_share": [0.25, 0.80],
     "queen_lateral_multiplier": [0.55, 1.75]
   },

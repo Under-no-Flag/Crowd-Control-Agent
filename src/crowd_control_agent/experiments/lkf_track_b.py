@@ -313,6 +313,12 @@ def _verify_and_replay_branch(folder, job, layout, capacity, scene, smoke, wine)
     return result, {"receipt": receipt, "process": process, "products": files, "job_sha256": digest(job)}
 
 
+def _replay_task(item):
+    key, folder, job, layout, capacity, scene, smoke, wine = item
+    result, compact = _verify_and_replay_branch(folder, job, layout, capacity, scene, smoke, wine)
+    return key, result, compact
+
+
 def _collect(root, out, design, probe_digest, workers, *, run):
     scene, layout = design["scene"], design["layout"]
     wine = bool(design.get("wine"))
@@ -347,6 +353,17 @@ def _collect(root, out, design, probe_digest, workers, *, run):
         else:
             lkf_wine.run_pool(workers, run_wine_item, flat)
 
+    replayed_map = {}
+    if wine:
+        replay_items = [
+            ((history["id"], member, arm), folder, job, layout, design["capacity"], scene, smoke, True)
+            for history, member, _, jobs_by_arm in work
+            for arm, (folder, job) in jobs_by_arm.items()
+        ]
+        with ProcessPoolExecutor(max_workers=min(workers, len(replay_items))) as pool:
+            for key, result, compact in pool.map(_replay_task, replay_items):
+                replayed_map[key] = (result, compact)
+
     count = 0
     observed_by_history = {}
     for history, member, corner, jobs_by_arm in work:
@@ -354,16 +371,19 @@ def _collect(root, out, design, probe_digest, workers, *, run):
         path = probe._score_path(out, history["id"], member)
         binding = probe._binding(probe_digest, history, member, corner)
 
-        def branch(action):
-            arm = action["id"]
-            folder, job = jobs_by_arm[arm]
-            if run and not wine:
-                massmotion.run_native_job(folder, job, PRODUCTS, worker, "CROWD_CONTROL_LKF_GATE1")
-            result, compact = _verify_and_replay_branch(folder, job, layout, design["capacity"], scene, smoke, wine)
-            return arm, result, compact
+        if wine:
+            records = [(a["id"], *replayed_map[history["id"], member, a["id"]]) for a in scene["actions"]]
+        else:
+            def branch(action):
+                arm = action["id"]
+                folder, job = jobs_by_arm[arm]
+                if run:
+                    massmotion.run_native_job(folder, job, PRODUCTS, worker, "CROWD_CONTROL_LKF_GATE1")
+                result, compact = _verify_and_replay_branch(folder, job, layout, design["capacity"], scene, smoke, False)
+                return arm, result, compact
 
-        with ThreadPoolExecutor(max_workers=min(workers, len(scene["actions"]))) as executor:
-            records = list(executor.map(branch, scene["actions"]))
+            with ThreadPoolExecutor(max_workers=min(workers, len(scene["actions"]))) as executor:
+                records = list(executor.map(branch, scene["actions"]))
         receipts = {arm: compact for arm, _, compact in records}
         prefix = {(r["receipt"]["preissue_state_sha256"], r["receipt"]["public_observation_sha256"])
                   for r in receipts.values()}

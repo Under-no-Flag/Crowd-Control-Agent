@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from copy import deepcopy
 from pathlib import Path
 import sys
@@ -37,25 +37,25 @@ def _modulated_demand(history: dict, state: dict) -> dict:
     fc_surge = float(fc["entry_surge_multiplier"]["point"])
     fc_share = float(fc["uphill_lkf_share"]["point"])
     fc_queen = float(fc["queen_lateral_multiplier"]["point"])
-    surge_ratio = surge / max(0.25, fc_surge)
-    up_ratio = share / max(0.15, fc_share)
-    ret_ratio = (1.0 - share) / max(0.15, 1.0 - fc_share)
+    surge_ratio = surge
+    up_ratio = share / 0.55
+    ret_ratio = (1.0 - share) / 0.45
     queen_ratio = queen / max(0.25, fc_queen)
     stock_slope = float(demand.get("stock_preissue_slope", 0.14))
 
     pre = {}
     for route, segs in demand["preissue"].items():
         if route == "E1":
-            scale = 0.55 + 0.45 * surge_ratio * up_ratio
+            scale = 0.25 + 0.75 * surge_ratio * up_ratio
             add = stock_slope * stock
         elif route == "W1":
-            scale = 0.50 + 0.50 * surge_ratio * up_ratio
+            scale = 0.20 + 0.80 * surge_ratio * up_ratio
             add = 0.0
         elif route in ("N1", "S1"):
-            scale = 0.50 + 0.50 * surge_ratio * ret_ratio
+            scale = 0.20 + 0.80 * surge_ratio * ret_ratio
             add = 0.0
         elif route in ("Q_EN", "Q_NE"):
-            scale = 0.40 + 0.60 * queen_ratio
+            scale = 0.25 + 0.75 * queen_ratio
             add = 0.0
         else:
             scale, add = 1.0, 0.0
@@ -437,15 +437,23 @@ def command(args, preset: dict) -> dict:
                     if args.stage == "run" and batch:
                         _run_jobs([(folder, job) for _, _, _, folder, job in batch], wine=wine, workers=workers)
                     by_world: dict[int, dict] = {}
-                    for wi, aid, s_val, folder, job in batch:
-                        replayed = lkf_replay.replay_branch(folder, job, replay_design)
-                        score = replayed["score"]
-                        observed.setdefault((wi, aid), {})[s_val] = score
-                        entry = by_world.setdefault(wi, {"scores": {}, "facility_summaries": {}, "zone_metrics": {}, "receipts": {}})
-                        entry["scores"][aid] = score
-                        entry["facility_summaries"][aid] = replayed["facility_summary"]
-                        entry["zone_metrics"][aid] = replayed["zone_metrics"]
-                        entry["receipts"][aid] = replayed["receipt"]
+                    replay_items = [
+                        ((wi, aid, s_val), folder, job, layout, capacity, scene, False, wine)
+                        for wi, aid, s_val, folder, job in batch
+                    ]
+                    if replay_items:
+                        max_rep = min(workers, len(replay_items))
+                        with ProcessPoolExecutor(max_workers=max_rep) as rep_pool:
+                            for (wi, aid, s_val), replayed, compact in rep_pool.map(lkf_b._replay_task, replay_items):
+                                score = {k: replayed[k] for k in ("margin", "J", "effective")}
+                                observed.setdefault((wi, aid), {})[s_val] = score
+                                entry = by_world.setdefault(wi, {"scores": {}, "facility_summaries": {}, "zone_metrics": {}, "receipts": {}})
+                                entry["scores"][aid] = score
+                                entry["facility_summaries"][aid] = replayed["facility_summaries"]
+                                entry["zone_metrics"][aid] = {
+                                    k: replayed[k] for k in ("peak_zone_people", "zone_person_s", "terminal_unserved")
+                                }
+                                entry["receipts"][aid] = compact
                     for wi, payload in by_world.items():
                         freeze(out / "scores" / hid / f"o{oi}" / f"w{wi}.json", {
                             "history_id": hid,
