@@ -1,0 +1,35 @@
+{
+  "title": "Aerial Photograph from Lands Department",
+  "copyright": "\u00a9 Government of the Hong Kong Special Administrative Region",
+  "provider": "Lands Department, CSDI Portal",
+  "api_documentation": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+  "logo_url": "https://www.map.gov.hk/gm/res/images/core/gm_logo_195.png",
+  "tile_url": "https://mapapi.hkmapservice.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png",
+  "zoom": 20,
+  "tiles_x": [
+    856788,
+    856795
+  ],
+  "tiles_y": [
+    457685,
+    457692
+  ],
+  "imagery_capture_date": null,
+  "source_epsg": 3857,
+  "output_epsg": 32650,
+  "local_origin_m": [
+    206893.88183082815,
+    2466673.690413017
+  ],
+  "bounds_local_m": [
+    -75,
+    -90,
+    178,
+    149
+  ],
+  "image_pixels": [
+    1807,
+    1707
+  ],
+  "resampling": "bilinear"
+}
