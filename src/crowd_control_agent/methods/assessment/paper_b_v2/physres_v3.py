@@ -1,6 +1,7 @@
 """Priced finite-pool certificate search with independent, frozen confirmation."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import combinations
+from math import ceil
 
 import numpy as np
 
@@ -22,6 +23,10 @@ def _active_actions(model, state):
     return tuple(a for a in model.task.actions if a == BASELINE or state.status.get(a) != "D")
 
 
+def _surviving_actions(model, state):
+    return [a for a in model.task.actions if a != BASELINE and state.status.get(a) != "D"]
+
+
 def _classify_resolution(model, state, stop, checks, *, resolved: bool) -> tuple[str, str | None]:
     """Classify outcome into mutually exclusive resolved / 3-way unresolved causes."""
     if resolved:
@@ -30,10 +35,28 @@ def _classify_resolution(model, state, stop, checks, *, resolved: bool) -> tuple
     baseline_failed = bool(state.failures.get(BASELINE)) or any(c.get("baseline_violated") for c in checks)
     if (stop == "overload" and all_candidates_eliminated) or (all_candidates_eliminated and baseline_failed):
         return "physically_infeasible", "physically_infeasible"
-    if not model.feasible or (model.hierarchical_relaxation and
-            model.relaxation_summary(_active_actions(model, state))[1] > model.radius_cap):
+    if not model.feasible:
         return "model_incompatible", "model_incompatible"
+    if model.hierarchical_relaxation:
+        surviving = _surviving_actions(model, state)
+        baseline_incompatible = not baseline_failed and model.relaxation_summary((BASELINE,))[1] > model.radius_cap
+        all_surviving_incompatible = bool(surviving) and all(
+            model.relaxation_summary((a,))[1] > model.radius_cap for a in surviving)
+        if baseline_incompatible or all_surviving_incompatible:
+            return "model_incompatible", "model_incompatible"
     return "budget_exhausted", "budget_exhausted"
+
+
+def _ineligible(model, a, bad):
+    """Only a paid baseline on the same search seed can refute the saving."""
+    excluded = set(bad)
+    for (w, arm, seed), y in model.observations.items():
+        if arm != a:
+            continue
+        base = model.observations.get((w, BASELINE, seed))
+        if not y.effective or (base is not None and base.safe and y.J + model.task.hurdles[a] >= base.J):
+            excluded.add(w)
+    return frozenset(excluded)
 
 
 def _state(model, obs, cache, rectangles=None):
@@ -43,17 +66,21 @@ def _state(model, obs, cache, rectangles=None):
         bad = model.counterexamples(a) | frozenset(
             w for w in model.macro if model.floor[model.index[w, a]] > 0)
         failures[a] = bad
+        # The caller supplies a rectangle cache only for conditional coverage ranking.
+        ineligible = bad
         if a != BASELINE:
-            if bad not in cache:
-                rect = solve_observable_rectangle(task.pool, set(model.macro)-bad,
+            if rectangles is not None:
+                ineligible = _ineligible(model, a, bad)
+            if ineligible not in cache:
+                rect = solve_observable_rectangle(task.pool, set(model.macro)-ineligible,
                                                   obs.verifiable_features, task.tau_cond, obs)
                 if rectangles is not None:
-                    rectangles[bad] = rect
-                cache[bad] = len(obs.guaranteed_triggers(task.pool, rect))/len(task.pool) if rect else 0.
-            coverage[a] = cache[bad]
-            status[a] = "D" if coverage[a] < task.tau_cond else "C" if bad else "U"
+                    rectangles[ineligible] = rect
+                cache[ineligible] = len(obs.guaranteed_triggers(task.pool, rect))/len(task.pool) if rect else 0.
+            coverage[a] = cache[ineligible]
+            status[a] = "D" if coverage[a] < task.tau_cond else "C" if ineligible else "U"
         if status.get(a) != "D":
-            for w in model.macro.keys()-bad:
+            for w in model.macro.keys()-ineligible:
                 unresolved.add((w, a, "margin"))
     return CertificateState(status, failures, coverage, frozenset(unresolved))
 
@@ -95,6 +122,32 @@ class _Ambiguity:
         return .35*values.max(axis=(1, 2))+.65*values.sum(axis=(1, 2))/self.count, values.sum(axis=1)
 
 
+def _slack_rectangle(model, a, allowed, centre, width, obs, rect, *, prefer_macro_safe: bool = False):
+    task = model.task
+
+    def risk(w):
+        i = model.index[w, a]
+        margin = model.macro[w][a].margin
+        upper = centre[0, i] + width[0, i]
+        return (margin > 0, upper, margin) if prefer_macro_safe else (upper, margin)
+
+    ranked = sorted((w for w in model.macro if w in allowed), key=risk)
+    # A pure box remains feasible as the prefix grows. Find the first
+    # feasible prefix without enumerating every intermediate sensor grid.
+    start = ceil(max(task.tau_cond, .30) * len(task.pool))
+    end = len(ranked)
+    size = start
+    while start < end:
+        candidate = solve_observable_rectangle(task.pool, ranked[:size], obs.verifiable_features,
+                                               task.tau_cond, obs)
+        if candidate:
+            end, rect = size, candidate
+        else:
+            start = size + 1
+        size = (start + end) // 2
+    return rect
+
+
 @dataclass
 class CertificateCompletionAcquisition:
     ledger: object
@@ -103,6 +156,9 @@ class CertificateCompletionAcquisition:
     cond_coverage_rank: bool = False
     obs_model: ObservationModel | None = None
     rectangles: dict | None = None
+    search_budget: int | None = None
+    single_confirm_seed: bool = False
+    _targets: dict = field(default_factory=dict, init=False, repr=False)
 
     def __post_init__(self):
         if not 0 <= self.blend <= 1 or not 8 <= self.top_k <= 12:
@@ -110,7 +166,9 @@ class CertificateCompletionAcquisition:
 
     @staticmethod
     def _focus(model, state, blocks, preferred, focus, centre, width, *,
-               cond_coverage_rank=False, obs_model=None, rectangles=None):
+               cond_coverage_rank=False, obs_model=None, rectangles=None, remaining_search_budget=None,
+               total_search_budget=None, targets=None, single_confirm_seed=False):
+        prefer_macro_safe = model.hierarchical_relaxation and single_confirm_seed
         conditional = cond_coverage_rank and focus == "C"
         probes = {q.keys[-1][0]: q for q, price in blocks if q.keys[-1][1] == BASELINE and price == 1}
         # Rank on public predictions, vetoing paid failures. Do not mix
@@ -148,6 +206,13 @@ class CertificateCompletionAcquisition:
                       else {q.keys[-1][1] for q, _ in preferred})
         arms = sorted(candidates, key=rank)
         rescue = np.array([w in state.failures[BASELINE] for w in model.macro])
+        if model.hierarchical_relaxation:
+            base_ids = np.flatnonzero(model.arms == BASELINE)
+            rescue |= centre[0, base_ids] - width[0, base_ids] > 0
+            probes = {w: probes[w] for w, unsafe in zip(model.macro, rescue) if not unsafe and w in probes}
+            n_u0 = sum(arm == BASELINE for _, arm, _ in model.observations)
+            if total_search_budget is None:
+                total_search_budget = model.task.budget
         if not conditional and not state.failures[BASELINE] and all(
                 row[a].J+model.task.hurdles[a] >= row[BASELINE].J
                 for a in arms for row in model.macro.values()):
@@ -203,25 +268,77 @@ class CertificateCompletionAcquisition:
                       | (centre[3, mask]-width[3, mask] <= 0))
             hurdle = ~rescue & (centre[1, mask]+width[1, mask] >= -model.task.hurdles[a]/model.arm_delta_scale[a])
             todo = {w for w, need in zip(model.macro, safety | hurdle) if need}
+            if model.hierarchical_relaxation:
+                excluded = _ineligible(model, a, state.failures[a]) if conditional else state.failures[a]
+                a_clean = sum(b == a and w not in excluded for w, b in observed)
             if conditional:
                 if obs_model is None:
                     raise ValueError("Conditional coverage ranking requires an observation model")
-                failed = state.failures[a]
+                failed = excluded if model.hierarchical_relaxation else _ineligible(model, a, state.failures[a])
+                allowed = set(model.macro) - failed
                 rect = (rectangles[failed] if rectangles is not None and failed in rectangles else
-                        solve_observable_rectangle(model.task.pool, set(model.macro)-failed,
+                        solve_observable_rectangle(model.task.pool, allowed,
                                                    obs_model.verifiable_features, model.task.tau_cond, obs_model))
                 if not rect:
                     continue
                 # A rule must be safe even at the edge of the sensor error box.
-                todo &= obs_model.possible_triggers(model.task.pool, rect)
+                pool = model.task.pool
+                todo_rect = todo & obs_model.possible_triggers(pool, rect)
+                if remaining_search_budget is None:
+                    remaining_search_budget = model.task.budget - len(model.observations)
+                if len(pool) > 16 and len(todo_rect) > max(4, remaining_search_budget // 2):
+                    # Keep one target as widths change. A new paid exclusion
+                    # invalidates the box and requires a fresh purity check.
+                    key = a, failed
+                    if targets is not None and key in targets:
+                        sub_rect = targets[key]
+                    else:
+                        sub_rect = _slack_rectangle(model, a, allowed, centre, width, obs_model, rect,
+                                                    prefer_macro_safe=prefer_macro_safe)
+                        if targets is not None:
+                            targets[key] = sub_rect
+                    todo_rect = todo & obs_model.possible_triggers(pool, sub_rect) or todo_rect
+                todo = todo_rect
+            elif (model.hierarchical_relaxation and cond_coverage_rank and focus == "U"
+                  and obs_model is not None and len(model.task.pool) > 16):
+                if remaining_search_budget is None:
+                    remaining_search_budget = total_search_budget - len(model.observations)
+                if ((a_clean >= 6 or remaining_search_budget <= total_search_budget // 2)
+                        and len(todo) > max(4, remaining_search_budget)):
+                    # Keep a viable conditional target while the arm is still universal.
+                    key = a, state.failures[a], "U"
+                    if targets is not None and key in targets:
+                        sub_rect = targets[key]
+                    else:
+                        allowed = set(model.macro) - state.failures[a]
+                        base_rect = solve_observable_rectangle(
+                            model.task.pool, allowed, obs_model.verifiable_features, model.task.tau_cond, obs_model)
+                        sub_rect = None
+                        if base_rect:
+                            sub_rect = _slack_rectangle(model, a, allowed, centre, width, obs_model, base_rect,
+                                                        prefer_macro_safe=prefer_macro_safe)
+                            if targets is not None:
+                                targets[key] = sub_rect
+                    if sub_rect:
+                        todo = (todo & obs_model.possible_triggers(model.task.pool, sub_rect)) or todo
             pending = [(q, price) for q, price in preferred
                        if q.keys[-1][1] == a and q.keys[-1][0] in todo]
-            # A failed baseline may be the missing rescue witness. Only pay
-            # for its companion when that action also needs a measurement.
-            if state.failures[BASELINE] and (conditional or (pending and sum(b == a for _, b in observed) >= 2)):
+            probe_worlds = set()
+            if model.hierarchical_relaxation and state.failures[BASELINE]:
+                # Bound baseline spending by evidence for this arm, not its rivals.
+                safety_todo = {w for w, need in zip(model.macro, safety) if need}
+                hurdle_only = todo - safety_todo
+                if not pending or (a_clean >= 1 and n_u0 <= a_clean + 6 and n_u0 < total_search_budget // 2):
+                    probe_worlds = todo
+                elif a_clean >= 1:
+                    probe_worlds = hurdle_only
+            elif not model.hierarchical_relaxation:
+                if state.failures[BASELINE] and (conditional or (pending and sum(b == a for _, b in observed) >= 2)):
+                    probe_worlds = todo
+            if probe_worlds:
                 for w, q in probes.items():
                     row = model.macro[w]
-                    if (w in todo and not row[BASELINE].safe and row[a].safe
+                    if (w in probe_worlds and not row[BASELINE].safe and row[a].safe
                             and row[a].J+model.task.hurdles[a] >= row[BASELINE].J):
                         return [(q, 1)]
             if pending:
@@ -290,8 +407,14 @@ class CertificateCompletionAcquisition:
             centre[0], width[0] = model.prior["margin"]+mean, half+noise[0]
         if preferred or (self.cond_coverage_rank and focus == "C" and "C" in state.status.values()):
             blocks = self._focus(model, state, blocks, preferred, focus, centre, width,
+                                 single_confirm_seed=self.single_confirm_seed,
                                  cond_coverage_rank=self.cond_coverage_rank, obs_model=self.obs_model,
-                                 rectangles=self.rectangles)
+                                 rectangles=self.rectangles, targets=self._targets,
+                                 total_search_budget=(model.task.budget if self.search_budget is None
+                                                      else self.search_budget),
+                                 remaining_search_budget=(
+                                     self.ledger.remaining if self.search_budget is None
+                                     else self.search_budget - self.ledger.queries_used))
             if not blocks:
                 return None
         if len(blocks) == 1:
@@ -450,12 +573,14 @@ def _completion(model, state, tails):
     return None
 
 
-def _design(model, state, obs, tails, ledger, seeds, depth, rejects):
+def _design(model, state, obs, tails, ledger, seeds, depth, rejects, sign_conflict_guard: bool = False):
     task = model.task
     panel = {w: {} for w in model.macro}
     eligible = {a: [] for a in task.actions[1:]}
     measured = {(w, a) for w, a, _ in model.observations}
     remaining_solves = max(128, 4 * len(task.pool)) if model.hierarchical_relaxation else 128
+    rescue_solves = (max(128, 2 * len(task.pool)) if model.hierarchical_relaxation
+                     and model.solver_mode == "socp" and state.failures[BASELINE] else 0)
     for w, row in panel.items():
         for a in task.actions:
             i = model.index[w, a]
@@ -479,6 +604,17 @@ def _design(model, state, obs, tails, ledger, seeds, depth, rejects):
                 cell = Bounds((cell.safety[0], hi), cell.cost, cell.delta, cell.effect)
             row[a] = cell
             if a == BASELINE:
+                if rescue_solves and w not in state.failures[a] and cell.safety[0] <= 0 < cell.safety[1]:
+                    lower = {g: model.interval(g, i, False)[0] for g in model.safety_groups}
+                    max_lo = max(lower.values())
+                    for g in sorted(lower, key=lower.get, reverse=True):
+                        if max_lo > 0 or not rescue_solves:
+                            break
+                        env = model.safety_model(g, a)[0]
+                        rescue_solves -= 1
+                        max_lo = max(max_lo, model.prior[g][i] - env.support(i, -1) - model.noise[g][i])
+                    lo = max(cell.safety[0], float(physical(max_lo)), float(model.floor[i]))
+                    row[a] = Bounds((lo, cell.safety[1]), cell.cost, cell.delta, cell.effect)
                 continue
             rescue = w in state.failures[BASELINE] or row[BASELINE].safety[0] > 0
             reason = _reason(cell, row[BASELINE], task.hurdles[a], rescue)
@@ -514,6 +650,8 @@ def _design(model, state, obs, tails, ledger, seeds, depth, rejects):
         candidates = []
         for a, ids in eligible.items():
             allowed = [w for w in ids if w not in excluded]
+            if model.hierarchical_relaxation and sign_conflict_guard and len(seeds) < 2:
+                allowed = [w for w in allowed if model.macro[w][a].margin <= 0]
             if len(allowed) < task.tau_cond*len(panel):
                 continue
             rect = solve_observable_rectangle(task.pool, allowed, obs.verifiable_features,
@@ -545,7 +683,8 @@ def _design(model, state, obs, tails, ledger, seeds, depth, rejects):
         q = block(policy)
         if q.keys and ledger.can_afford(q.keys):
             plans.append((policy, q))
-            if policy.action in universal and not depth and ledger.remaining > len(q.keys):
+            conditional_backup = model.hierarchical_relaxation and policy.rect is not None
+            if (policy.action in universal or conditional_backup) and not depth and ledger.remaining > len(q.keys):
                 for backup in rules({w for w, _, _ in q.keys}):
                     q2 = block(backup)
                     if q2.keys and ledger.can_afford(q.keys + q2.keys):
@@ -601,8 +740,11 @@ class PhysResActiveV3(PhysResActiveV22):
             evidence.initialize(tails, (BASELINE,))
 
         rectangles = {} if self.cond_coverage_rank else None
+        single_confirm_seed = self.enable_sign_conflict_guard and len(split.confirmation) < 2
         strategy = CertificateCompletionAcquisition(ledger, cond_coverage_rank=self.cond_coverage_rank,
-                                                    obs_model=obs, rectangles=rectangles)
+                                                    single_confirm_seed=single_confirm_seed,
+                                                    obs_model=obs, rectangles=rectangles,
+                                                    search_budget=split.search_budget)
         design = None
         while True:
             model = model.hypothetical_update({r.key: r.outcome for r in ledger.call_log})
@@ -612,7 +754,8 @@ class PhysResActiveV3(PhysResActiveV22):
                 # The final design has a bounded dual-solve allowance and
                 # must also be affordable. Never stop on a screen alone.
                 rejects = dict.fromkeys(REASONS, 0)
-                candidate = _design(model, state, obs, tails, ledger, split.confirmation, depth, rejects)
+                candidate = _design(model, state, obs, tails, ledger, split.confirmation, depth, rejects,
+                                    sign_conflict_guard=self.enable_sign_conflict_guard)
                 primary = candidate[0].d1
                 if primary and (primary.action == BASELINE if stop == "baseline"
                                 else primary.action in candidate[2]):
@@ -637,7 +780,7 @@ class PhysResActiveV3(PhysResActiveV22):
             plan, eligible, regret, panel = design
         elif model.feasible and stop != "overload":
             plan, eligible, regret, panel = _design(model, state, obs, tails, ledger, split.confirmation,
-                                                     depth, rejects)
+                                                     depth, rejects, sign_conflict_guard=self.enable_sign_conflict_guard)
 
         def finish(*, resolved: bool, **kwargs):
             resolution_status, unresolved_cause = _classify_resolution(
@@ -646,6 +789,8 @@ class PhysResActiveV3(PhysResActiveV22):
             inference = model.assumption_provenance
             if self.hierarchical_relaxation:
                 inference["active_max_radius"] = model.relaxation_summary(_active_actions(model, state))[1]
+                inference["surviving_min_radius"] = min(
+                    (model.relaxation_summary((a,))[1] for a in _surviving_actions(model, state)), default=None)
             return decision(METHOD_ID, ledger=ledger, **kwargs, diagnostics=dict(
                 **audit, completion_stop=stop, confirmation_queries=ledger.queries_used-audit["search_queries"],
                 confirmation_checks=checks, confirmation_plan=plan, planned_confirmation_cost=len(plan.union.keys),

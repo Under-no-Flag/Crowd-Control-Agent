@@ -1,5 +1,6 @@
 """Offline Phase 2 regressions, using small complete panels without native launches."""
 
+from collections import Counter
 from copy import copy
 from dataclasses import replace
 import json
@@ -15,9 +16,9 @@ from crowd_control_agent.methods.assessment.paper_b_v2.adapters.fuzimiao import 
 from crowd_control_agent.methods.assessment.paper_b_v2.contracts import (
     BenchmarkTask, BranchOutcome, ObservationPacket, WorldState,
 )
-from crowd_control_agent.methods.assessment.paper_b_v2.interfaces import ObservationModel, QueryBlock
+from crowd_control_agent.methods.assessment.paper_b_v2.interfaces import Bounds, ObservationModel, QueryBlock
 from crowd_control_agent.methods.assessment.paper_b_v2.physres_v3 import (
-    CertificateCompletionAcquisition, PhysResActiveV3, _classify_resolution, _state,
+    CertificateCompletionAcquisition, PhysResActiveV3, _classify_resolution, _design, _state,
 )
 from crowd_control_agent.methods.assessment.paper_b_v2.query_ledger import PricedQueryLedger
 from crowd_control_agent.methods.assessment.paper_b_v2.rkhs_socp import Envelope, RkhsSocpUncertaintySet
@@ -78,7 +79,9 @@ def test_tiers_contradiction_conservation_and_active_radius():
     assert v.assumption_provenance["relaxation_tiers"]["margin"]["a"] == 2
     assert v.relaxation_summary(("u0", "b"))[1] == .3
     state = _state(v, ObservationModel(("x",)), {frozenset(): 1.})
-    assert _classify_resolution(v, state, None, [], resolved=False)[0] == "model_incompatible"
+    assert _classify_resolution(v, state, None, [], resolved=False)[0] == "budget_exhausted"
+    only_a = replace(state, status={a: "U" if a == "a" else "D" for a in state.status})
+    assert _classify_resolution(v, only_a, None, [], resolved=False)[0] == "model_incompatible"
     removed = replace(state, status={**state.status, "a": "D"})
     assert _classify_resolution(v, removed, None, [], resolved=False)[0] == "budget_exhausted"
     assert _classify_resolution(v, state, None, [], resolved=True)[0] == "resolved"
@@ -87,6 +90,29 @@ def test_tiers_contradiction_conservation_and_active_radius():
     assert not bad.feasible and v.feasible and u.feasible
     floor = model(Scene(prune=True), t, hierarchical_relaxation=True).hypothetical_update(paid)
     assert not floor.feasible and "conservation" in floor.violating_groups
+
+
+def test_resolution_uses_surviving_arms_and_baseline_witnesses(monkeypatch):
+    u = model(Scene(), task(), hierarchical_relaxation=True)
+    state = _state(u, ObservationModel(("x",)), {})
+    radii = {a: 8. for a in u.task.actions}
+    radii["b"] = u.radius_cap
+    monkeypatch.setattr(u, "relaxation_summary", lambda arms: (1, max(radii[a] for a in arms)))
+
+    def classify(current, checks=()):
+        return _classify_resolution(u, current, None, checks, resolved=False)
+
+    incompatible = ("model_incompatible",) * 2
+    exhausted = ("budget_exhausted",) * 2
+    assert classify(state) == incompatible
+    assert classify(state, [{"baseline_violated": True}]) == exhausted
+    failed = replace(state, failures={**state.failures, "u0": frozenset({0})})
+    assert classify(failed) == exhausted
+    assert classify(replace(failed, status={**state.status, "b": "D"})) == incompatible
+    eliminated = dict.fromkeys(state.status, "D")
+    assert classify(replace(failed, status=eliminated)) == ("physically_infeasible",) * 2
+    radii["u0"] = u.radius_cap
+    assert classify(replace(state, status=eliminated)) == exhausted
 
 
 def test_cost_tier_two_preserves_slabs_and_widens_only_infeasible_balls():
@@ -207,6 +233,7 @@ def test_cached_hierarchy_matches_full_reconditioning_decision(monkeypatch):
 
     result, trace = decide()
     info = result.diagnostics["inference"]
+    assert info["radius"] <= info["surviving_min_radius"] <= info["active_max_radius"]
     assert info["relaxation_tiers"]["margin"]["a"] == 2 and info["cost_relaxation_radii"]
 
     def rebuild(self, observations):
@@ -225,6 +252,236 @@ def test_cached_hierarchy_matches_full_reconditioning_decision(monkeypatch):
     monkeypatch.setattr(RkhsSocpUncertaintySet, "hypothetical_update", rebuild)
     monkeypatch.setattr(Envelope, "__init__", uncached)
     assert decide() == (result, trace)
+
+
+def test_paid_ineligibility_requires_same_seed_and_preserves_safety():
+    u = model(Scene(base=-.1), task()).hypothetical_update({
+        (0, "u0", 11): BranchOutcome(-.1, 110, False),
+        (0, "a", 11): BranchOutcome(-.2, 108, True),
+        (1, "a", 11): BranchOutcome(-.2, 60, False),
+        (2, "u0", 22): BranchOutcome(-.1, 110, False),
+        (2, "a", 11): BranchOutcome(-.2, 109, True),
+        (3, "u0", 11): BranchOutcome(.1, 110, False),
+        (3, "a", 11): BranchOutcome(-.2, 109, True),
+    })
+    obs = ObservationModel(("x",))
+    assert _state(u, obs, {}).status["a"] == "U"
+    rectangles = {}
+    state = _state(u, obs, {}, rectangles)
+    assert state.status["a"] == "C" and state.coverage["a"] == 10/12
+    assert not state.failures["a"] and state.failures["u0"] == {3}
+    assert rectangles[frozenset({0, 1})] == {"x": (2, 11)}
+
+
+def test_default_v3_preserves_rescue_query_trace():
+    t = task(24, seeds=(11, 22, 33))
+    t = replace(t, hurdles={a: 0 if a == "u0" else 90 for a in t.actions})
+    scene = Scene()
+
+    def decide(**options):
+        ledger = PricedQueryLedger(t, lambda h, w, a, s: scene.predict_macro(t, t.pool[w], a))
+        result = PhysResActiveV3(**options)(t, scene, ledger)
+        return result, [r.key for r in ledger.call_log]
+
+    result, trace = decide()
+    assert (result, trace) == decide(hierarchical_relaxation=False, cond_coverage_rank=False)
+    assert "surviving_min_radius" not in result.diagnostics["inference"]
+    assert (result.action, result.regime_estimate, result.queries_used) == ("a", "I", 24)
+    # Pre-change ledger order, including reuse of paid baselines and confirmation.
+    assert trace == ([(w, "u0", 11) for w in (0, 11)]
+                     + [key for w in (0, 11) for key in crn_keys(w, "a", 11)]
+                     + [(w, "u0", 11) for w in range(1, 11)]
+                     + [key for w in (6, 2, 8, 1, 4, 10) for key in crn_keys(w, "a", 11)]
+                     + [key for w in (9, 3) for key in crn_keys(w, "a", 22)])
+
+
+def test_rescue_probe_is_bounded_by_clean_arm_evidence_and_search_budget():
+    t = task(n=12, budget=32)
+    t = replace(t, hurdles={a: 0 if a == "u0" else 90 for a in t.actions})
+    obs = ObservationModel(("x",))
+    pair = (QueryBlock(crn_keys(9, "a", 11)), 2)
+    probe = (QueryBlock(crn_keys(9, "u0", 11)), 1)
+
+    def focus(clean=0, *, n_u0=7, total=32, safe=False, certified=False, affordable=True, legacy=False):
+        u = model(Scene(), t, hierarchical_relaxation=not legacy)
+        paid = {(w, "u0", 11): u.macro[w]["u0"] for w in range(n_u0)}
+        paid.update({(w, "a", 11): u.macro[w]["a"] for w in range(1, clean+1)})
+        if not legacy:
+            # The paid arm at w=0 failed the hurdle and cannot count as clean.
+            paid[0, "u0", 11] = BranchOutcome(-.2, 110, False)
+            paid[0, "a", 11] = u.macro[0]["a"]
+        v = u.hypothetical_update(paid)
+        centre = np.zeros((4, len(v.cells)))
+        centre[0, v.index[9, "u0"]] = 2 if certified else 0
+        if safe:
+            centre[0, v.index[9, "a"]] = -2
+            centre[3, v.index[9, "a"]] = 2
+        preferred = [pair] if affordable else []
+        state = _state(v, obs, {}, {} if not legacy else None)
+        assert state.status["a"] == ("U" if legacy else "C")
+        return CertificateCompletionAcquisition._focus(
+            v, state, [probe, *preferred], preferred, state.status["a"], centre,
+            np.ones_like(centre), cond_coverage_rank=not legacy, obs_model=obs,
+            total_search_budget=total, remaining_search_budget=total-len(paid) if affordable else 1)
+
+    assert focus(n_u0=6) == [pair]
+    assert focus(1) == [probe]
+    assert focus(1, n_u0=8) == [pair]
+    assert focus(2, n_u0=8) == [probe]
+    assert focus(1, total=14) == [pair]
+    assert focus(safe=True) == [pair]
+    assert focus(1, n_u0=8, safe=True) == [probe]
+    assert focus(1, safe=True, certified=True) == []
+    assert focus(1, certified=True) == [pair]
+    assert focus(affordable=False) == [probe]
+    assert focus(1, legacy=True) == [pair]
+    assert focus(2, legacy=True) == [probe]
+
+
+@pytest.mark.parametrize("n,hier,rank", [(32, True, True), (16, True, True),
+                                         (32, False, True), (32, True, False), (32, False, False)])
+def test_universal_slack_target_after_six_clean_pairs_or_search_midpoint(n, hier, rank):
+    t = task(n=n, budget=48)
+    u = model(Scene(), t, hierarchical_relaxation=hier)
+    obs = ObservationModel(("x",))
+    state = _state(u, obs, {})
+    blocks = [(QueryBlock(crn_keys(w, "a", 11)), 2) for w in range(n)]
+    centre = np.zeros((4, len(u.cells)))
+    targets = {}
+
+    def select(remaining, clean=0):
+        paid = {(w, a, 11): u.macro[w][a] for w in range(n-clean, n) for a in ("u0", "a")}
+        current = u.hypothetical_update(paid) if paid else u
+        pending = blocks[:n-clean]
+        selected = CertificateCompletionAcquisition._focus(
+            current, _state(current, obs, {}) if paid else state, pending, pending, "U", centre, np.ones_like(centre),
+            cond_coverage_rank=rank, obs_model=obs, targets=targets,
+            total_search_budget=remaining+2*clean if clean else 24, remaining_search_budget=remaining)
+        return [q.keys[-1][0] for q, _ in selected]
+
+    for w in range(5, 15):
+        centre[0, u.index[w, "a"]] = -.5
+    assert select(13) == list(range(n)) and not targets
+    assert select(14, 5) == list(range(n-5)) and not targets
+    if n <= 16 or not (hier and rank):
+        assert select(13, 6) == list(range(n-6)) and not targets
+        assert select(12) == list(range(n)) and not targets
+        return
+    assert select(13, 6) == list(range(5, 15))
+    targets.clear()
+    # Enough budget for every outstanding world still keeps universal search.
+    centre[0, u.arms == "a"] = -2
+    centre[3, u.arms == "a"] = 2
+    centre[1, u.arms == "a"] = -100
+    for w in range(12):
+        centre[0, u.index[w, "a"]] = 0
+    assert select(12) == list(range(12)) and not targets
+    centre.fill(0)
+    for w in range(5, 15):
+        centre[0, u.index[w, "a"]] = -.5
+    assert select(12) == list(range(5, 15))
+    assert set(targets) == {("a", frozenset(), "U")}
+    for w in range(20, 30):
+        centre[0, u.index[w, "a"]] = -.8
+    assert select(11) == list(range(5, 15))
+
+
+def test_socp_rescue_lower_bound_matches_exact_support():
+    t = task()
+    t = replace(t, hurdles={a: 0 if a == "u0" else 90 for a in t.actions})
+    obs = ObservationModel(("x",))
+    u = model(Scene(base=.1, macro=-.8), t, hierarchical_relaxation=True, radius=.3).hypothetical_update({
+        (0, "u0", 11): BranchOutcome(1., 110, False)})
+    state = _state(u, obs, {})
+    assert u.bounds(4, "u0", exact=False).safety[0] <= 0
+    _, eligible, _, panel = _design(u, state, obs, (0,), PricedQueryLedger(t, None), (22,), False, Counter())
+    assert 0 < panel[4]["u0"].safety[0] == pytest.approx(u.bounds(4, "u0").safety[0])
+    assert 4 in eligible["a"]
+    assert panel[11]["u0"].safety[0] <= 0 and 11 not in eligible["a"]
+    assert state.failures["u0"] == {0}
+
+
+@pytest.mark.parametrize("hier,guard,seeds,first,passes", [
+    (True, True, (22,), 2, True),
+    (True, True, (22, 33), 0, True),
+    (True, False, (22,), 0, True),
+    (False, True, (22,), 0, False),
+])
+def test_conditional_design_and_strict_confirmation(monkeypatch, hier, guard, seeds, first, passes):
+    t = task(budget=12, seeds=(11, *seeds))
+    obs = ObservationModel(("x",))
+    u = model(Scene(macro=lambda w: .05 if w < 2 else 0.), t, hierarchical_relaxation=hier)
+    state = _state(u, obs, {})
+
+    # Only a is certified, on worlds 0..9. The two riskiest cells have positive macro margins.
+    def bounds(w, a, exact):
+        hi = -.2 - .01*w if a == "a" and w < 10 else .3
+        return Bounds((hi, hi), (60, 60), (-50, -50), (1, 1))
+
+    monkeypatch.setattr(u, "bounds", bounds)
+    ledger = PricedQueryLedger(t, lambda h, w, a, s: BranchOutcome(.4, 110, False) if a == "u0"
+                               else BranchOutcome(-.6, 60, True))
+    args = (u, state, obs, (0,), ledger, seeds, False, Counter())
+    plan = _design(*args, sign_conflict_guard=guard)[0]
+    assert plan.d1.trigger_sets(t.pool, obs)[1] == set(range(first, 10))
+    if not guard or not hier or len(seeds) == 2:
+        assert plan == _design(*args)[0]
+    if hier:
+        excluded = {w for w, _, _ in plan.q1.keys}
+        assert plan.d2.trigger_sets(t.pool, obs)[1] == set(range(first, 10)) - excluded
+        assert ledger.can_afford(plan.union.keys)
+        tight = PricedQueryLedger(replace(t, budget=len(plan.q1.keys)), None)
+        assert _design(u, state, obs, (0,), tight, seeds, False, Counter(), guard)[0].d2 is None
+    else:
+        assert plan.d2 is None
+    checks = []
+    method = PhysResActiveV3(hierarchical_relaxation=hier, enable_sign_conflict_guard=guard)
+    assert method._confirm(t, plan.d1, plan.q1, u, ledger, checks, "primary") == passes
+    assert all(tuple(c["seeds"]) == seeds and c["positive_macro_conflict"] == (first == 0) for c in checks)
+
+
+@pytest.mark.parametrize("hier,single,start", [(True, True, 20), (True, False, 1), (False, True, 1)])
+def test_conditional_focus_prefers_confirmable_worlds_only_with_one_guarded_seed(hier, single, start):
+    t = task(n=32, budget=32)
+    u = model(Scene(macro=lambda w: .05 if w < 20 else 0.), t, hierarchical_relaxation=hier)
+    u = u.hypothetical_update({(0, "a", 11): BranchOutcome(.2, 60, True)})
+    obs = ObservationModel(("x",))
+    state = _state(u, obs, {})
+    blocks = [(QueryBlock(crn_keys(w, "a", 11)), 2) for w in range(1, 32)]
+    centre = np.zeros((4, len(u.cells)))
+    for w in range(32):
+        centre[0, u.index[w, "a"]] = w / 32
+    selected = CertificateCompletionAcquisition._focus(
+        u, state, blocks, blocks, "C", centre, np.ones_like(centre),
+        cond_coverage_rank=True, obs_model=obs, remaining_search_budget=24, single_confirm_seed=single)
+    assert [q.keys[-1][0] for q, _ in selected] == list(range(start, start + 10))
+
+
+def test_large_conditional_focus_uses_one_high_slack_box():
+    t = task(n=32, budget=32)
+    u = model(Scene(), t).hypothetical_update({(0, "a", 11): BranchOutcome(.2, 60, True)})
+    obs = ObservationModel(("x",))
+    rectangles = {}
+    state = _state(u, obs, {}, rectangles)
+    blocks = [(QueryBlock(crn_keys(w, "a", 11)), 2) for w in range(1, 32)]
+    centre = np.zeros((4, len(u.cells)))
+    for w in range(10, 20):
+        centre[0, u.index[w, "a"]] = -.5
+    targets = {}
+
+    def focused_worlds(current):
+        selected = CertificateCompletionAcquisition._focus(
+            u, current, blocks, blocks, "C", centre, np.ones_like(centre),
+            cond_coverage_rank=True, obs_model=obs, rectangles=rectangles,
+            remaining_search_budget=24, targets=targets)
+        return [q.keys[-1][0] for q, _ in selected]
+
+    assert focused_worlds(state) == list(range(10, 20))
+    for w in range(20, 30):
+        centre[0, u.index[w, "a"]] = -.8
+    assert focused_worlds(state) == list(range(10, 20))
+    u = u.hypothetical_update({(14, "a", 11): BranchOutcome(.2, 60, True)})
+    assert focused_worlds(_state(u, obs, {}, rectangles)) == list(range(20, 30))
 
 
 def test_conditional_focus_pure_rectangle_and_one_query_witness():
@@ -246,11 +503,11 @@ def test_conditional_focus_pure_rectangle_and_one_query_witness():
     assert q.keys[-1][:2] in ((5, "b"), (8, "b"))
     assert strategy.select(state, u, [blocks[1]]) is None
 
-    # A failed u0 can independently establish rescue where the macro predicts no saving.
+    # With no clean sample of b, its pair takes priority over a standalone witness.
     v = model(Scene(base=.4), replace(t, hurdles={a: 0 if a == "u0" else 90 for a in t.actions}),
               hierarchical_relaxation=True).hypothetical_update(samples)
     witness = QueryBlock(crn_keys(5, "u0", 11))
-    assert strategy.select(state, v, blocks + [witness]) == witness
+    assert strategy.select(state, v, blocks + [witness]) in (blocks[3], blocks[5])
     assert strategy.select(state, v, [QueryBlock(crn_keys(1, "u0", 11)), witness]) == witness
 
 
@@ -484,3 +741,46 @@ def test_slack_ellipsoid_dropout_missing_data_and_report():
                   compatibility=coverage)
     text = audit.render_phase2_report(json.loads(json.dumps(report, allow_nan=False)))
     assert all(token in text for token in ("临界", "单调剪枝", "SVR", "AIAR", "触发", "λ*", "包围盒"))
+
+
+def test_primary_method_freeze_protocol_matches_registry_and_defaults():
+    from pathlib import Path
+
+    from crowd_control_agent.methods.assessment.paper_b_v2.registry import builtin_method_registry
+
+    path = Path(__file__).resolve().parents[1] / "config/experiments/protocols/paper_b_primary_method_freeze.json"
+    assert path.is_file()
+    protocol = json.loads(path.read_text(encoding="utf-8"))
+    assert protocol["schema"] == "paper_b_primary_method_freeze_v1"
+    assert protocol["frozen_date"] == "2026-12-14"
+    assert protocol["calibration_only_attestation"] is True
+    assert protocol["compute_tier"] == "D"
+    banks = protocol["phase2_development_banks"]
+    assert len(banks) == 5 and all(bank["split"] == "calibration" for bank in banks)
+
+    primary = protocol["primary_method"]
+    assert primary["label"] == "Ours-v3-hier"
+    assert primary["paper_alias"] == "Ours (PhysRes-Active)"
+    assert primary["method_id"] == "ours_physres_active_v3"
+    specs = {label: settings for label, _, settings in audit.DEFAULT_METHOD_SPECS}
+    hier = specs[primary["label"]]
+    assert hier == {"hierarchical_relaxation": True, "cond_coverage_rank": True}
+
+    registry = builtin_method_registry(include_v22=True, include_v3=True)
+    settings = primary["settings"]
+    method = registry.build_method(primary["method_id"], **settings)
+    assert isinstance(method, PhysResActiveV3)
+    expected = PhysResActiveV3(**hier)
+    assert vars(method) == vars(expected)
+    assert set(settings) == set(PhysResActiveV3.__annotations__) | {"confirmation_mode", "enable_sign_conflict_guard"}
+    for name, value in settings.items():
+        assert type(value) is type(getattr(expected, name)), name
+        assert getattr(method, name) == value, name
+
+    comparisons = protocol["fixed_references_and_ablations"]
+    assert set(comparisons) == {"Ours-v2.2", "Ours-v3", "Ours-v3-hier-noLowRank", "Ours-v3-hier-linear"}
+    for label, entry in comparisons.items():
+        method_id = "ours_physres_active_v2_2" if label == "Ours-v2.2" else primary["method_id"]
+        overrides = dict.fromkeys(hier, False) if label == "Ours-v3" else specs[label]
+        assert entry == {"method_id": method_id, "settings": overrides}
+        registry.build_method(entry["method_id"], **entry["settings"])
