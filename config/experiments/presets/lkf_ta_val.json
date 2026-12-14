@@ -1,0 +1,15 @@
+{
+  "id": "lkf_ta_val",
+  "benchmark": "paper_b_multiscene_track_a",
+  "adapter": "lkf_v3",
+  "stage_mode": "track_a_bank",
+  "scene_config": "config/experiments/scenes/lkf_mode_b_v3.json",
+  "layout_config": "config/experiments/scenes/lkf_gate2_layout_v3.json",
+  "capacity_config": "config/experiments/scenes/lkf_gate3_capacity_v3.json",
+  "protocol": "config/experiments/lkf/protocol_track_a_v1.json",
+  "histories_file": "config/experiments/lkf/histories_track_a_v1.json",
+  "prefix_archive": "native_banks/lkf_ta_p1",
+  "active_splits": ["validation"],
+  "certification_orders": 3,
+  "lossless_monotone_pruning": true
+}

@@ -11,7 +11,7 @@ from crowd_control_agent.evaluation.capacity_strata import certificate, next_cel
 from crowd_control_agent.experiments import benchmark_sites
 from crowd_control_agent.experiments.benchmark_history_extension import extension
 from crowd_control_agent.provenance import digest, exclusive, freeze, read, sha, write
-from .comparison import native_identity
+from .native_identity import native_identity
 
 
 def stratify(args, workers):

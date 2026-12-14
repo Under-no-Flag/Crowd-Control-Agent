@@ -1,0 +1,20 @@
+{
+  "id": "waval",
+  "adapter": "bund_v2041",
+  "benchmark": "paper_b_track_b_regime_probe",
+  "revision": 3,
+  "navigation": "lower20",
+  "seed": 24121203,
+  "stage": "validation",
+  "worlds": [
+    [122, 93, 0, 440]
+  ],
+  "waves": [
+    [[90, 68, 0, 150], [32, 25, 320, 440]]
+  ],
+  "groups": {
+    "check": [0]
+  },
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false
+}

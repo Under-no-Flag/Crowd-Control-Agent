@@ -1,0 +1,49 @@
+{
+  "id": "fzm_p1",
+  "benchmark": "paper_b_track_b_regime_probe",
+  "scene_config": "config/experiments/fuzimiao/scene.json",
+  "capacity_config": "config/experiments/fuzimiao/cap.json",
+  "protocol": "config/experiments/fuzimiao/protocol.json",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "formal_benchmark_allowed": false,
+  "candidates": [
+    {
+      "id": "loops",
+      "target_regime": "III",
+      "seed": 241209,
+      "demand": {
+        "curve": "paired_pulse"
+      },
+      "corner_states": [
+        {
+          "id": "w0",
+          "state": {
+            "crossing_people_min": 102,
+            "south_share": 0.4
+          }
+        },
+        {
+          "id": "w1",
+          "state": {
+            "crossing_people_min": 102,
+            "south_share": 0.6
+          }
+        },
+        {
+          "id": "w2",
+          "state": {
+            "crossing_people_min": 108,
+            "south_share": 0.4
+          }
+        },
+        {
+          "id": "w3",
+          "state": {
+            "crossing_people_min": 108,
+            "south_share": 0.6
+          }
+        }
+      ]
+    }
+  ]
+}

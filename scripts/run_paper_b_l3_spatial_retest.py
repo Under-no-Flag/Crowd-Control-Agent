@@ -1,4 +1,4 @@
-"""Freeze threshold-specific L3 decisions, replay unseen orders and score their native outcomes."""
+"""Resume native scoring for a spatial retest with sealed L3 decisions."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -9,13 +9,11 @@ import os
 from pathlib import Path
 import shutil
 import sqlite3
-from statistics import mean
 import subprocess
 
-from decide_paper_b_branch_families import receipts
 from evaluate_paper_b_l3_full import (
-    A, ARCHIVE, BAND, Bank, CONSOLE, D, F, FULL, LIMIT, METHODS, OUT, PANEL, PROTO,
-    RAW, READER, ROOT, SPEC, W, load, q1, reference_prefix, run_policy, verify,
+    A, BAND, CONSOLE, D, F, FULL, LIMIT, OUT, PROTO,
+    RAW, READER, ROOT, SPEC, W, load, reference_prefix, verify, work_archive,
 )
 from run_paper_b_l3_order_bank import native_source
 from run_paper_b_l3_service_factorial import execute, read_cell
@@ -95,7 +93,7 @@ def register(spec, out, native_inputs):
             or dev["history"] == FULL["working_template"] or dev["history"] in spec["reference_orders_by_history"]
             or dev["statistic"] != "maximum_of_two_floor_cell_peaks_over_registered_horizon"):
         raise ValueError("Incompatible development comparator or parent protocol")
-    base = ARCHIVE / dev["history"] / "reference" / dev["action"]
+    base = work_archive() / dev["history"] / "reference" / dev["action"]
     db = base / "behavior.mmdb"
     db_hash = load(OUT / "coarse.json")["calibration"][A[0]]["database"]
     if digest(db) != db_hash:
@@ -128,58 +126,6 @@ def register(spec, out, native_inputs):
         effective["base_commit"] = load(out / "registration.json")["base_commit"]
     save(out / "registration.json", effective)
     return effective
-
-
-def decisions_at(limit, out):
-    banks = []
-    for phase in ("search", "confirmation"):
-        native = load(OUT / (phase + ".json"))
-        rows = {(r["world"], r["action"], r["replicate"]):
-                dict(total_J=r["total_J"], g=[p-limit for p in r["peaks"]]) for r in native}
-        if len(rows) != len(native) or any(r["g"] != [p-LIMIT for p in r["peaks"]] for r in native):
-            raise ValueError("Duplicate native query or incorrect archived spatial margin")
-        banks.append(Bank(rows))
-    bank, final = banks
-    previous_grid = load(OUT / "coarse.json")["grid"]
-    grid = {w: {a: dict(J=v["J"], g=[g + (LIMIT-limit) for g in v["g"]]) for a, v in acts.items()}
-            for w, acts in previous_grid.items()}
-    settings = {k: v for k, v in PROTO["search"].items() if k != "method"}
-    risk = dict(PROTO["risk"], queue_limit_people=limit)
-    settings.update(epsilon_loss=BAND, z=risk["z"])
-    design = dict(actions=A, worlds={"ready": dict(rates=[10, 10], dwell_s=0), "both": dict(rates=[12, 8], dwell_s=30)})
-    proofs = {w: {a: [dict(certified_overflow=False) for _ in range(2)] for a in A} for w in W}
-    table = {w: {a: dict(J=mean(final.query(w, a, i)["J"] for i in final.seeds),
-                         g=[mean(final.query(w, a, i)["g"][j] for i in final.seeds) for j in (0, 1)]) for a in A} for w in W}
-    rows, controlled, cache = [], [], {}
-    folder = out / f"limit_{limit}"
-    for p in load(D / "policies.json"):
-        if p["method"] != "calibrated":
-            continue
-        worlds = W if FULL["working_template"] in p["pool"] else []
-        for method in ("point", "unpaired", "paired"):
-            controlled.append(dict(history=p["seed"], method=method, **q1(table, worlds, method)))
-        for budget in PROTO["budgets"]:
-            for method in METHODS:
-                key = (bool(worlds), budget["name"], method)
-                if key not in cache:
-                    d, tr = run_policy(method, worlds, dict(booked=[8, 8]), design, grid, proofs,
-                                       bank, final, settings, budget, risk)
-                    calls = receipts(tr, bank, final, budget, method in ("rule", "point", "mean", "blackbox"))
-                    trace = folder / "traces" / f"{int(bool(worlds))}_{budget['name']}_{method}.json"
-                    save(trace, tr)
-                    cache[key] = dict(method=method, budget=budget["name"], decision=d, calls=calls,
-                                      trace=str(trace.relative_to(out)), digest=digest(trace))
-                rows.append(dict(history=p["seed"], **cache[key]))
-    if limit == LIMIT:
-        for r, prior in zip(rows, load(OUT / "decisions.json"), strict=True):
-            if any(r[k] != prior[k] for k in ("history", "method", "budget", "decision", "calls")):
-                raise ValueError("Legacy decision or budget regression")
-        if controlled != load(OUT / "q1_decisions.json"):
-            raise ValueError("Legacy Q1 regression")
-    result = dict(limit=limit, risk=risk, settings=settings, coarse=grid, decisions=rows, q1=controlled)
-    path = folder / "policies.json"
-    save(path, result)
-    return path
 
 
 def native_cell(task, out, raw):
@@ -247,18 +193,14 @@ def sample_new(cells, tasks, out):
 def run(workers):
     spec = load(PRESET)
     out, raw = ROOT / spec["output"], Path(spec["native_root"])
-    out.mkdir(parents=True, exist_ok=True)
+    seal = out / "decision_seal.json"
+    if not seal.is_file():
+        raise ValueError("Decision generation was retired; use the original code snapshot")
     with (out / "resume.lock").open("a+b") as lock:
         lock.seek(0)
         msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         inputs, tasks = prepare_inputs(spec, raw)
         reg = register(spec, out, inputs)
-        seal = out / "decision_seal.json"
-        if not seal.is_file():
-            if any((task[-1].parent / "console.log").exists() for task in tasks):
-                raise ValueError("Reference outputs exist before decision freeze")
-            results = [decisions_at(limit, out) for limit in reg["limits"]]
-            save(seal, fingerprints([out / "registration.json", *results]))
         verify(seal)
         print("Sealed thresholds", reg["limits"], "absolute", reg["primary"], "development", reg["development"], flush=True)
         with ThreadPoolExecutor(max_workers=workers) as executor:

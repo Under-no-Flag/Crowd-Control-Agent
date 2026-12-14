@@ -6,6 +6,7 @@ from math import isfinite
 from numbers import Real
 from pathlib import Path
 import random
+import sys
 
 from ..provenance import digest, exclusive, freeze, read, sha
 from .massmotion import run_native_job
@@ -16,6 +17,44 @@ FPS = 5
 PRODUCTS = ("people.mmdb", "ledger.csv", "events.csv", "trajectories.csv.gz", "observations.json")
 ENVIRONMENT_KEY = "CROWD_CONTROL_URBAN_GATE1"
 ACTIVITY_NODES = {"north_west_food_street": "N_WEST_HOLD", "north_east_food_street": "N_EAST_ALLEY"}
+OD_SCALE_FIELDS = frozenset({"rate_scale_feature", "rate_scale_reference", "rate_scale_strength"})
+
+
+def _finite_real(value):
+    return isinstance(value, Real) and not isinstance(value, bool) and isfinite(value)
+
+
+def extra_od_rate(item, future=None):
+    """Resolve the shared native/macro rate; public forecasts are unmodulated."""
+    rate = item["rate_people_min"]
+    if not _finite_real(rate) or rate < 0:
+        raise ValueError(f"Invalid rate_people_min in extra_od_flows: {rate}")
+    if not OD_SCALE_FIELDS.intersection(item):
+        return rate
+    if not OD_SCALE_FIELDS <= item.keys():
+        raise ValueError("Extra OD scaling requires feature, reference and strength together")
+    feature, ref, strength = (item[k] for k in (
+        "rate_scale_feature", "rate_scale_reference", "rate_scale_strength"))
+    if (not isinstance(feature, str) or not feature.strip()
+            or not _finite_real(ref) or ref <= 0 or not _finite_real(strength) or strength < 0):
+        raise ValueError("Invalid extra OD rate scaling")
+    if future is None:
+        return rate
+    value = future.get(feature)
+    if not _finite_real(value) or value < 0:
+        raise ValueError(f"Missing or invalid extra OD scaling feature: {feature}")
+    scaled = rate * (1.0 + strength * (value - ref) / ref)
+    if not isfinite(scaled):
+        raise ValueError(f"Nonfinite scaled extra OD rate: {feature}")
+    return max(0.0, scaled)
+
+
+def extra_od_window(item, issue, end):
+    start = int(issue if item.get("start_s") is None else item["start_s"])
+    stop = int(end if item.get("stop_s") is None else item["stop_s"])
+    if not 0 <= start <= stop <= end:
+        raise ValueError(f"Invalid [start_s, stop_s] in extra_od_flows: [{start}, {stop}]")
+    return start, stop
 
 
 def build_roster(scene, protocol, history, future=None, *, issue_anchored_resident_dwell=False):
@@ -109,13 +148,8 @@ def build_roster(scene, protocol, history, future=None, *, issue_anchored_reside
                 raise ValueError(f"extra_od_flows cannot use activity floor as external origin: {origin}")
             if activity is not None and activity not in ACTIVITY_NODES:
                 raise ValueError(f"Unknown activity in extra_od_flows: {activity}")
-            rate = item["rate_people_min"]
-            if not isinstance(rate, Real) or isinstance(rate, bool) or not isfinite(rate) or rate < 0:
-                raise ValueError(f"Invalid rate_people_min in extra_od_flows: {rate}")
-            start_s = int(issue if item.get("start_s") is None else item["start_s"])
-            stop_s = int(ordered_base_end if item.get("stop_s") is None else item["stop_s"])
-            if not (0 <= start_s <= stop_s <= ordered_base_end):
-                raise ValueError(f"Invalid [start_s, stop_s] in extra_od_flows: [{start_s}, {stop_s}]")
+            rate = extra_od_rate(item, future)
+            start_s, stop_s = extra_od_window(item, issue, ordered_base_end)
             if rate > 0 and stop_s > start_s:
                 phase = extra_rng.random()
                 cumulative = list(accumulate((float(rate) / 60.0 for _ in range(start_s, stop_s)), initial=phase))
@@ -149,7 +183,7 @@ def make_job(root, folder, scene, protocol, history, design, seed, threads=None,
         if sha(file) != scene[f"{name}_sha256"]:
             raise ValueError(f"Changed urban {name}: {file}")
     threads = threads if threads is not None else scene["simulation_threads"]
-    if threads not in (6, 8):
+    if threads not in (6, 8) and not (sys.platform == "linux" and threads == 1):
         raise ValueError("Unexpected registered native thread count")
     compiled, _ = compile_scene(read(geometry))
     parts = [part for part in compiled["pieces"] if part["role"] in {"floor","route","portal","test_portal"}]
@@ -162,7 +196,7 @@ def make_job(root, folder, scene, protocol, history, design, seed, threads=None,
     stop = (issue+scene["evaluation_window"]["after_issue_s"])*FPS
     if roster[-1]["arrival_frame"] >= stop:
         raise ValueError("The arrival schedule extends past the registered evaluation window")
-    return dict(mode="gate1", folder=str(folder.resolve()), model=str(model.resolve()),
+    job = dict(mode="gate1", folder=str(folder.resolve()), model=str(model.resolve()),
                 geometry=str(geometry.resolve()), model_sha256=scene["model_sha256"],
                 geometry_sha256=scene["geometry_sha256"], engine_version=scene["engine_version"],
                 driver_sha256=sha(Path(__file__)), worker_sha256=sha(worker), seed=seed,
@@ -176,6 +210,10 @@ def make_job(root, folder, scene, protocol, history, design, seed, threads=None,
                 pieces=parts, zone_a_refs=scene["zones"]["A"]["geometry_refs"],
                 zone_b_refs=scene["zones"]["B"]["geometry_refs"],
                 camera_lag_s=scene["observations"]["base_latency_s"])
+    if sys.platform == "linux":
+        from ..orchestration.urban_wine import wine_job
+        return wine_job(job)
+    return job
 
 
 def run_trial(folder, job):

@@ -1,0 +1,22 @@
+{
+  "id": "lkf_ta_p1",
+  "benchmark": "paper_b_multiscene_track_a",
+  "adapter": "lkf_v3",
+  "stage_mode": "prefix_calibration",
+  "scene_config": "config/experiments/scenes/lkf_mode_b_v3.json",
+  "layout_config": "config/experiments/scenes/lkf_gate2_layout_v3.json",
+  "capacity_config": "config/experiments/scenes/lkf_gate3_capacity_v3.json",
+  "protocol": "config/experiments/lkf/protocol_track_a_v1.json",
+  "histories_file": "config/experiments/lkf/histories_track_a_v1.json",
+  "active_splits": ["calibration"],
+  "stock_levels_people": [12, 44],
+  "remaining_dwell_s": 45,
+  "seeds_per_level": 2,
+  "ridge": 0.0001,
+  "disc_shrinkage": 0.25,
+  "identifiability_thresholds": {
+    "min_rank": 3,
+    "max_zero_dims": 1,
+    "max_disc_share": 0.8
+  }
+}

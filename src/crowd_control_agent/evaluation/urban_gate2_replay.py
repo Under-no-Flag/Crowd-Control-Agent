@@ -142,8 +142,9 @@ def registered_grids(job, scene, settings):
     if {surface for _, surfaces, _ in regions for surface in surfaces} != expected:
         raise ValueError("The replay must cover the registered A-zone surfaces")
     parts = {p["id"]: footprint(p["geometry"]) for p in job["pieces"] if p["role"] in {"floor", "route"}}
+    from ..orchestration import urban_wine
     topology = {"route_" + edge["id"]: ("floor_" + edge["a"], "floor_" + edge["b"])
-                for edge in read(job["geometry"])["links"]}
+                for edge in read(urban_wine.host_path(job["geometry"]))["links"]}
     result = []
     for name, surfaces, limit in regions:
         own = set(surfaces)

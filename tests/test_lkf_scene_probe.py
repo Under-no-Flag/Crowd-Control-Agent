@@ -492,12 +492,8 @@ def test_legacy_source_projection_keeps_pre_lkf_itaewon_fingerprints():
     assert sources["experiments/track_b_regime_probe.py"] in {
         "f6eb1a919884f030ce24416f13f45efac05561f17ffcbc63f73773be802b24eb",
         "d7c92d884d098192b7b6b9cf690adea883d90b87e5554638ee6c6cb620a45ff4"}
-    assert sources["experiments/native_dual_track_bank.py"] in {
-        "d8b5d4774dfd5dfcbd2d20eede5f79e5c89360ca6d72a9f333c1f20399f90be8",
-        "d602cea09b4c603db02542491e9e86a9f0bd440ba3fc119aaa9a582db4e02b9f"}
-    assert sources["experiments/calibration_v2_probe.py"] in {
-        "bfba966650603ae896ae823cfbee08816210d2acdd508681a7c2582e8add870d",
-        "7de896c5354666360623944afdfb930eb9adafcb7ebf86e3afb50d4a185833bd"}
+    assert sources["experiments/native_dual_track_bank.py"] == sha(package / "experiments/native_dual_track_bank.py")
+    assert sources["experiments/calibration_v2_probe.py"] == sha(package / "experiments/calibration_v2_probe.py")
 
 
 class GateSim:

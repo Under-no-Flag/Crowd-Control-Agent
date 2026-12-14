@@ -19,10 +19,11 @@ from ..evaluation.urban_oracle_v2 import classify_history_v2, build_facility_exc
 from ..observations.urban_compatibility import compatible_pool
 from ..orchestration.dispatch.center import Center
 from ..orchestration.dispatch.config import load_config as load_dispatch_config
+from ..orchestration import urban_wine
 from ..orchestration.native_capacity import MAX_WORKERS, THREADS
 from ..provenance import digest, exclusive, freeze, read, sha, write
 from ..simulation import resident_placement, urban_gate1
-from . import urban_acceptance, urban_native_controls, calibration_v2_probe
+from . import urban_acceptance, urban_native_controls, calibration_v2_probe, versioned_native_inputs
 from .urban_bank import require
 
 BENCHMARK = "paper_b_native_dual_track_bank_v2"
@@ -38,6 +39,7 @@ DEFAULTS = {"disc_shrinkage": 0.0, "feature_scales_rule": {},
             "dispatch_resources": dict(DEFAULT_DISPATCH_RESOURCES),
             "initial_resident_method": resident_placement.METHOD,
             "formal_benchmark_allowed": False}
+OPTIONAL = {"histories_file", "active_histories"}
 QUALITY = (*bank.QUALITY, "safety_complete", "cost_complete", "actuation_audited")
 DISPATCH_REQUIRED_OUTPUTS = ["people.mmdb", "ledger.csv", "events.csv",
                              "trajectories.csv.gz", "observations.json", "gate1_receipt.json", "UrbanODLog.txt"]
@@ -59,13 +61,21 @@ def _number(value):
 
 
 def validate_preset(preset):
-    require(isinstance(preset, dict) and REQUIRED <= preset.keys() <= REQUIRED | DEFAULTS.keys(),
+    require(isinstance(preset, dict) and REQUIRED <= preset.keys() <= REQUIRED | DEFAULTS.keys() | OPTIONAL,
             "Missing or unknown native bank preset fields")
     p = {**DEFAULTS, **preset}
     identifier(p["id"])
     require(p["benchmark"] == BENCHMARK, "Incorrect native bank benchmark")
     for k in ("scene_config", "capacity_config", "protocol", "acceptance_preset", "native_archive", "prefix_archive"):
         require(isinstance(p[k], str) and bool(p[k].strip()), f"Invalid {k}")
+    source = p.get("histories_file")
+    require(source is None or isinstance(source, str) and bool(source.strip()), "Invalid histories_file")
+    active = p.get("active_histories")
+    require(active is None or isinstance(active, list) and bool(active)
+            and all(isinstance(x, str) and identifier(x) == x for x in active)
+            and len(active) == len(set(active)), "Invalid active_histories")
+    # Absent optional fields must not change the legacy effective preset digest.
+    p = {k: v for k, v in p.items() if k not in OPTIONAL or v is not None}
     require(_number(p["disc_shrinkage"]) and 0 <= p["disc_shrinkage"] <= 1,
             "disc_shrinkage must be in [0, 1]")
     for k, allowed in (("active_splits", bank.SPLITS), ("active_tracks", bank.TRACKS)):
@@ -178,11 +188,20 @@ def _scales(forecast, rules, bounds):
     return result
 
 
-def _design(root, preset):
+def _design(root, preset, *, out=None, planning=False):
+    threads = 1 if sys.platform == "linux" else THREADS
     parent = read(root/preset["acceptance_preset"])
-    previous_scene, previous_protocol, splits, _, identity = urban_acceptance.candidate(
-        root, parent, root/parent["candidate_archive"])
+    versioned = bool(preset.get("histories_file"))
     scene, capacity, protocol = (read(root/preset[k]) for k in ("scene_config", "capacity_config", "protocol"))
+    if versioned:
+        previous_scene, previous_protocol, splits = versioned_native_inputs.read_design(root, preset)
+        prefix_binding = versioned_native_inputs.prefix_binding(
+            scene, protocol, sorted(splits["calibration"], key=lambda h: h["id"]), preset["initial_resident_method"])
+        identity = {"versioned_design": prefix_binding, "histories_sha256": sha(root/preset["histories_file"])}
+        require(preset["active_tracks"] == [TRACK_A], "Versioned natural histories cannot enter the Track B probe bank")
+    else:
+        previous_scene, previous_protocol, splits, _, identity = urban_acceptance.candidate(
+            root, parent, root/parent["candidate_archive"])
     require(protocol["schema"] == 2 and scene["geometry_sha256"] == previous_scene["geometry_sha256"]
             and protocol["issue_s"] == previous_protocol["issue_s"] and capacity["scene_id"] == scene["id"],
             "Native bank geometry, scene or issue time mismatch")
@@ -209,6 +228,12 @@ def _design(root, preset):
             and type(protocol.get("retain_transient_native", True)) is bool, "Invalid pool protocol")
     protocol = {**protocol, "pool_size": pool_size}
     enrolled = enroll_native_dual_track(splits, protocol, preset["active_splits"], preset["active_tracks"])
+    if versioned:
+        enrolled["track_b"]["formal_benchmark_allowed"] = False
+    if preset.get("active_histories") is not None:
+        active = set(preset["active_histories"])
+        require(active <= {row["id"] for row in enrolled["track_a"]}, "Unknown or inactive Track A history")
+        enrolled["track_a"] = [r for r in enrolled["track_a"] if r["id"] in active]
     expected = protocol.get("track_a", {}).get("expected_split_counts")
     if expected is not None:
         require(set(expected) == set(bank.SPLITS) and
@@ -217,8 +242,39 @@ def _design(root, preset):
     require(protocol["random_streams"]["search"] >= 3 and
             protocol["random_streams"]["label_certification"] >= preset["certification_orders"],
             "Insufficient search or certification seeds")
+    by_id = {h["id"]: h for split in bank.SPLITS for h in splits[split]}
+    archive = root/preset["native_archive"]
+    model = archive/"model/controls.mm"
+    if sys.platform == "linux":
+        scene = {**scene, "simulation_threads": threads}
+    design = {"preset": preset, **enrolled, "scene": scene, "capacity": capacity, "protocol": protocol}
+    if out is not None:
+        longest = _longest_mmdb(out, design, by_id)
+    if versioned and planning:
+        prefix_path = root / preset["prefix_archive"]
+        if prefix_path.suffix != ".json":
+            prefix_path /= "release.json"
+        controls_present = model.is_file() and (archive/"release.json").is_file()
+        if controls_present:
+            release = read(archive/"release.json")
+            require(sha(model) == read(model.parent/"build_files.json")[model.name]
+                    and release["native_threads"] in (threads, THREADS) and release["layout"]["id"] == capacity["control_layout_id"],
+                    "Changed native control model or layout")
+            versioned_native_inputs.verify_control_layout(root, scene, release)
+        # No fallback fit: the v2.1 operator must be estimated from its own prefixes.
+        return {**design, "identifiability": {"identifiability_pass": None},
+                "planned_native_prefixes": sum(by_id[r["id"]].get("public_packet") is None for r in enrolled["track_a"]),
+                "planned_people_mmdb_max_chars": longest,
+                "prefix_binding": prefix_binding,
+                "prefix_evidence_present": (prefix_path.is_file() and
+                                            (prefix_path.parent/"development_compatibility.json").is_file()),
+                "native_control_archive_present": controls_present}
     histories = calibration_v2_probe.calibration_histories(splits)
-    records, prefix_protocol, prefix_release = calibration_v2_probe._archive_prefix(root, preset, histories)
+    if versioned:
+        records, prefix_protocol, prefix_release = calibration_v2_probe._archive_prefix(
+            root, preset, histories, expected_binding=prefix_binding)
+    else:
+        records, prefix_protocol, prefix_release = calibration_v2_probe._archive_prefix(root, preset, histories)
     require(prefix_protocol["issue_s"] == protocol["issue_s"] and bool(records)
             and all(r["history"] in histories for r in records), "Invalid calibration-only prefix records")
     bounds, rules = protocol["feature_bounds"], preset["feature_scales_rule"]
@@ -227,16 +283,19 @@ def _design(root, preset):
     fit = calibration.fit_multivariate(scaled, protocol["issue_s"], bounds,
             disc_shrinkage=preset["disc_shrinkage"], identifiability_thresholds=preset["identifiability_thresholds"])
     require(fit["identifiability"]["identifiability_pass"] is True, "Pre-registration identifiability gate failed")
-    archive = root/preset["native_archive"]
     controls = read(archive/"release.json")
-    layout, model = controls["layout"], archive/"model/controls.mm"
-    require(sha(model) == read(model.parent/"build_files.json")[model.name] and controls["native_threads"] == THREADS
+    layout = controls["layout"]
+    require(sha(model) == read(model.parent/"build_files.json")[model.name] and controls["native_threads"] in (threads, THREADS)
             and layout["id"] == capacity["control_layout_id"], "Changed native control model or layout")
-    scene = {**scene, "model": str(model), "model_sha256": sha(model), "simulation_threads": THREADS}
+    if versioned:
+        versioned_native_inputs.verify_control_layout(root, scene, controls)
+        require(read(prefix_release)["model_sha256"] == sha(model)
+                and read(prefix_release)["model_release_sha256"] == sha(archive/"release.json"),
+                "Prefix calibration and bank must use the same native control model and release")
+    scene = {**scene, "model": str(model), "model_sha256": sha(model), "simulation_threads": threads}
     placement = resident_placement.policy(model) if preset["initial_resident_method"] == resident_placement.METHOD else None
     settings = {**calibration_v2_probe._scoring_settings(root, preset, parent, scene, protocol, controls),
                 "facility_exceedance_summary": True}
-    by_id = {h["id"]: h for split in bank.SPLITS for h in splits[split]}
     for row in enrolled["track_a"]:
         h = by_id[row["id"]]
         row["history"] = {k: h[k] for k in ("id", "history_seed", "demand")}
@@ -255,6 +314,8 @@ def _design(root, preset):
         row["verification"] = {}
     package = Path(__file__).resolve().parents[1]
     sources = {k: sha(root/preset[k]) for k in ("scene_config", "capacity_config", "protocol", "acceptance_preset")}
+    if versioned:
+        sources["histories_file"] = sha(root/preset["histories_file"])
     sources.update({"native_release": sha(archive/"release.json"), "native_model": sha(model),
                     "prefix_release": sha(prefix_release), "prefix_records": digest(records), "preset": digest(preset)})
     from ..provenance.legacy_urban import legacy_sources
@@ -274,27 +335,60 @@ def _summary(reg):
                                for s in protocol["load_strata"]},
             "track_a_histories": len(rows), "pool_size": size, "certification_orders": orders,
             "planned_native_branches": len(rows)*orders*size*len(reg["scene"]["actions"]),
-            "planned_native_prefixes": sum(r["pool_spec"]["packet"] is None for r in rows),
-            "threads_per_branch": THREADS, "max_workers": MAX_WORKERS,
+            "planned_native_prefixes": (reg["planned_native_prefixes"] if "planned_native_prefixes" in reg
+                                        else sum(r["pool_spec"]["packet"] is None for r in rows)),
+            "threads_per_branch": reg["scene"].get("simulation_threads", THREADS),
+            "max_workers": 24 if reg["scene"].get("simulation_threads") == 1 else MAX_WORKERS,
             "identifiability_pass": reg["identifiability"]["identifiability_pass"],
             "identifiability": reg["identifiability"], "track_b_targets": reg["track_b"]["targets"],
             "formal_benchmark_allowed": False}
 
 
+def _group_folder(out, preset, history_id, order, member):
+    folder = "n" if preset.get("histories_file") else "temporary_native"
+    return out/folder/history_id/f"o{order}"/f"w{member}"
+
+
+def _longest_mmdb(out, reg, histories):
+    preset, size = reg["preset"], reg["protocol"]["pool_size"]
+    arm = max((a["id"] for a in reg["scene"]["actions"]), key=len)
+    paths = []
+    for row in reg["track_a"]:
+        hid = row["id"]
+        if histories[hid].get("public_packet") is None:
+            paths.append(out/"prefixes"/hid)
+        for order, seed in enumerate(row["streams"]["label_certification"][:preset["certification_orders"]]):
+            group = _group_folder(out, preset, hid, order, size-1)
+            paths.append(scoring.native_path(group, hid, seed, arm))
+    if sys.platform == "linux":
+        return urban_wine.check_paths(paths)
+    return versioned_native_inputs.check_mmdb_paths(paths)
+
+
+def _wine_slot_limit(process):
+    limit = process.get("host_slot_limit", urban_wine.DEFAULT_WINE_WORKERS)
+    require(type(limit) is int and 1 <= limit <= urban_wine.MAX_WINE_WORKERS, "Invalid Wine host_slot_limit")
+    return limit
+
+
 def _run_branch(folder, job, placement):
     if not (folder/"gate1_launch.json").is_file():
-        if placement is None:
+        if sys.platform == "linux":
+            worker = resident_placement.WORKER if placement is not None else Path(urban_gate1.__file__).with_name("urban_gate1_sdk.py")
+            urban_wine.run_branch(folder, job, worker)
+        elif placement is None:
             urban_gate1.run_trial(folder, job)
         else:
             resident_placement.run_prepared(folder, job)
     require(digest(read(folder/"gate1_job.json")) == digest(job), "Changed registered native job")
     receipt = urban_gate1.verify_trial(folder)
     process = read(folder/"gate1_process.json")
+    limit = _wine_slot_limit(process) if job["simulation_threads"] == 1 else MAX_WORKERS
     require(receipt["success"] and receipt["history_id"] == job["history_id"]
-            and receipt["seed"] == job["seed"] and receipt["simulation_threads"] == process["threads"] == THREADS
+            and receipt["seed"] == job["seed"] and receipt["simulation_threads"] == process["threads"] == job["simulation_threads"]
             and receipt["roster_sha256"] == job["roster_sha256"]
             and receipt["sqlite_quick_check"] == "ok" and receipt["max_mass_residual"] == receipt["exit_errors"] == 0
-            and process["exit_code"] == 0 and len(process["other_console_pids_at_start"]) < MAX_WORKERS,
+            and process["exit_code"] == 0 and len(process["other_console_pids_at_start"]) < limit,
             "Invalid native receipt or resource record")
     return {"receipt": receipt, "process": process, "launch": sha(folder/"gate1_launch.json"),
             "products": sha(folder/"gate1_files.json"),
@@ -363,7 +457,7 @@ def _binding(registration_digest, row, order, member, world):
             "seed": row["streams"]["label_certification"][order], "world_sha256": digest(world)}
 
 
-def _read_score(path, binding, actions):
+def _read_score(path, binding, actions, *, expected_threads=THREADS, expected_max_workers=None):
     box = read(path)
     data = {k: v for k, v in box.items() if k != "content_sha256"}
     require(box["content_sha256"] == digest(data) and data["binding"] == binding
@@ -376,52 +470,75 @@ def _read_score(path, binding, actions):
         build_facility_exceedance_summary(rows)
     for receipt in data["receipts"].values():
         native, process = receipt["receipt"], receipt["process"]
+        limit = (expected_max_workers if expected_max_workers is not None
+                 else (_wine_slot_limit(process) if expected_threads == 1 else MAX_WORKERS))
         require(native["history_id"] == binding["history_id"] and native["seed"] == binding["seed"]
                 and native["success"] is True and native["sqlite_quick_check"] == "ok"
-                and native["simulation_threads"] == process["threads"] == THREADS
+                and native["simulation_threads"] == process["threads"] == expected_threads
                 and native["max_mass_residual"] == native["exit_errors"] == process["exit_code"] == 0
-                and len(process["other_console_pids_at_start"]) < MAX_WORKERS, "Invalid compact branch receipt")
+                and len(process["other_console_pids_at_start"]) < limit, "Invalid compact branch receipt")
     return data
 
 
-def _collect_world(root, out, reg, row, order, member, world, workers, registration_digest):
+def _collect_world(root, out, reg, row, order, member, world, workers, registration_digest, *, pending=None):
     path = _score_path(out, row, order, member)
     binding = _binding(registration_digest, row, order, member, world)
     scene, protocol, layout = (reg[k] for k in ("scene", "protocol", "layout"))
     actions = [a["id"] for a in scene["actions"]]
-    folder = out/"temporary_native"/row["id"]/f"o{order}"/f"w{member}"
+    folder = _group_folder(out, reg["preset"], row["id"], order, member)
     marker = folder/"owner.json"
-    if not path.exists():
-        require(not folder.exists() or marker.is_file() and read(marker) == binding, "Unowned native work folder")
-        freeze(marker, binding)
-        history, seed = row["history"], binding["seed"]
-        placement = reg["resident_placement"]
 
-        def run(action):
-            branch = folder/"native"/row["id"]/str(seed)/action["id"]
-            job = urban_native_controls.branch_job(root, branch, scene, protocol, history,
-                      {"id": f"w{member}", **world["state"]}, seed, layout, action)
-            require(job["simulation_threads"] == THREADS and
-                    job["control_duration_s"] == scene["control_assumptions"]["control_duration_s"],
-                    "Native job changed threads or duration")
-            if placement is not None:
-                job = resident_placement.prepare_job(job, placement)
-            return action["id"], _run_branch(branch, job, placement)
+    def verify_and_clean():
+        data = _read_score(path, binding, actions, expected_threads=scene.get("simulation_threads", THREADS))
+        if protocol.get("retain_transient_native") is False and folder.exists():
+            target = folder.resolve()
+            require(target == _group_folder(out.resolve(), reg["preset"], row["id"], order, member)
+                    and not folder.is_symlink() and not folder.is_junction()
+                    and marker.is_file() and read(marker) == binding, "Unsafe native cleanup target")
+            if not any(target.rglob("interrupted_*")):
+                shutil.rmtree(target)
+        return data
 
-        with ThreadPoolExecutor(max_workers=workers) as executor:
-            receipts = dict(executor.map(run, scene["actions"]))
+    if path.exists():
+        return verify_and_clean()
+    require(not folder.exists() or marker.is_file() and read(marker) == binding, "Unowned native work folder")
+    freeze(marker, binding)
+    history, seed = row["history"], binding["seed"]
+    placement = reg["resident_placement"]
+
+    def run(action):
+        branch = folder/"native"/row["id"]/str(seed)/action["id"]
+        job = urban_native_controls.branch_job(root, branch, scene, protocol, history,
+                  {"id": f"w{member}", **world["state"]}, seed, layout, action)
+        require(job["simulation_threads"] == scene.get("simulation_threads", THREADS) and
+                job["control_duration_s"] == scene["control_assumptions"]["control_duration_s"],
+                "Native job changed threads or duration")
+        if placement is not None:
+            job = resident_placement.prepare_job(job, placement)
+        return action["id"], _run_branch(branch, job, placement)
+
+    def finish(receipts):
         inputs = (scene, protocol, None, layout, reg["capacity"],
                   {row["id"]: {"state": world["state"]}}, {"scoring": reg["scoring"]})
-        data = _score_and_seal_world(path, binding, folder, inputs, history, seed, actions, receipts, placement, reg["sources"])
-    data = _read_score(path, binding, actions)
-    if protocol.get("retain_transient_native") is False and folder.exists():
-        target = folder.resolve()
-        require(target == out.resolve()/"temporary_native"/row["id"]/f"o{order}"/f"w{member}"
-                and not folder.is_symlink() and not folder.is_junction()
-                and marker.is_file() and read(marker) == binding, "Unsafe native cleanup target")
-        if not any(target.rglob("interrupted_*")):
-            shutil.rmtree(target)
-    return data
+        _score_and_seal_world(path, binding, folder, inputs, history, seed, actions, receipts, placement, reg["sources"])
+        return verify_and_clean()
+
+    if pending is None:
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            return finish(dict(executor.map(run, scene["actions"])))
+
+    # One shared executor across worlds. Only the last action seals its group.
+    lock, receipts = threading.Lock(), {}
+
+    def complete(action):
+        arm, receipt = run(action)
+        with lock:
+            receipts[arm] = receipt
+            last = len(receipts) == len(actions)
+        if last:
+            finish(receipts)
+
+    pending.extend((complete, action) for action in scene["actions"])
 
 
 def _score_and_seal_world(path, binding, folder, inputs, history, seed, actions, receipts, placement, sources,
@@ -520,14 +637,35 @@ def evaluate_track_a(reg, panels):
 def _collect(root, out, reg, workers):
     count = 0
     registration_digest = digest(reg)
+    pending = None
+    pools = {}
+    if sys.platform == "linux":
+        pending = []
+
+        def prepare(row):
+            pools[row["id"]] = _pool(root, out, reg, row)
+
+        if workers > urban_wine.DEFAULT_WINE_WORKERS:
+            urban_wine.run_pool(workers, prepare, reg["track_a"], slot_limit=workers)
+        else:
+            urban_wine.run_pool(workers, prepare, reg["track_a"])
     for row in reg["track_a"]:
-        pool = _pool(root, out, reg, row)
+        pool = pools[row["id"]] if pending is not None else _pool(root, out, reg, row)
         if len(pool["worlds"]) != reg["protocol"]["pool_size"]:
             continue
         for order in range(reg["preset"]["certification_orders"]):
             for member, world in enumerate(pool["worlds"]):
-                _collect_world(root, out, reg, row, order, member, world, workers, registration_digest)
+                args = (root, out, reg, row, order, member, world, workers, registration_digest)
+                if pending is None:
+                    _collect_world(*args)
+                else:
+                    _collect_world(*args, pending=pending)
                 count += 1
+    if pending:
+        if workers > urban_wine.DEFAULT_WINE_WORKERS:
+            urban_wine.run_pool(workers, lambda item: item[0](item[1]), pending, slot_limit=workers)
+        else:
+            urban_wine.run_pool(workers, lambda item: item[0](item[1]), pending)
     return count
 
 
@@ -836,7 +974,7 @@ def _collect_via_dispatch(root, out, reg, dispatch_config_path, *, local_workers
                     world = pools_by_id[hid]["worlds"][member]
                     binding = _binding(registration_digest, row, order, member, world)
                     seed = binding["seed"]
-                    folder = out / "temporary_native" / hid / f"o{order}" / f"w{member}"
+                    folder = _group_folder(out, reg["preset"], hid, order, member)
                     if folder.exists():
                         shutil.rmtree(folder)
                     freeze(folder / "owner.json", binding)
@@ -902,7 +1040,8 @@ def _evaluation(out, reg, reference):
             for member, world in enumerate(worlds):
                 path = _score_path(out, row, order, member)
                 if path.is_file():
-                    rows[order, member] = _read_score(path, _binding(registration_digest, row, order, member, world), actions)
+                    rows[order, member] = _read_score(path, _binding(registration_digest, row, order, member, world), actions,
+                                                       expected_threads=reg["scene"].get("simulation_threads", THREADS))
                     manifest[path.relative_to(out).as_posix()] = sha(path)
         panels[row["id"]] = {"rows": rows, "centre": min(range(len(worlds)), key=lambda i: worlds[i]["distance"])}
     main = evaluate_track_a(reg, panels)
@@ -948,22 +1087,38 @@ def _evaluation(out, reg, reference):
 
 
 def command(args, preset):
-    require(args.stage in STAGES and (args.workers is None or type(args.workers) is int and 1 <= args.workers <= MAX_WORKERS)
+    preset = versioned_native_inputs.archive_override(args, preset)
+    default_workers = urban_wine.DEFAULT_WINE_WORKERS if sys.platform == "linux" else MAX_WORKERS
+    worker_ceiling = urban_wine.MAX_WINE_WORKERS if sys.platform == "linux" else MAX_WORKERS
+    versioned = bool(preset.get("histories_file"))
+    require((args.stage in STAGES or versioned and args.stage == "diagnose")
+            and (args.workers is None or type(args.workers) is int and 1 <= args.workers <= worker_ceiling)
             and all(getattr(args, k, None) is None for k in
-                    ("config", "initializer", "assessment", "policy", "bank_dir", "frozen_workspace")),
-            "Use native bank stages without overrides and at most two workers")
+                    ("initializer", "assessment", "policy", "bank_dir", "frozen_workspace")),
+            "Use native bank stages without overrides within the host worker limit")
     preset = validate_preset(preset)
     root = args.workspace.resolve()
+    if args.stage == "diagnose":
+        from .itaewon_macro_precheck import diagnose
+
+        require(args.workers is None, "The macro pre-check does not use native workers")
+        return diagnose(root, preset)
     require(args.stage == "plan" or args.out is not None, "Supply --out outside artifacts/")
-    out = ((args.out or root/"native_banks").resolve()/preset["id"]).resolve()
+    out = ((args.out or root/("v21" if versioned else "native_banks")).resolve()/preset["id"]).resolve()
     require(not out.is_relative_to((root/"artifacts").resolve()), "Keep native bank outputs outside artifacts/")
+    require(not versioned or not out.is_relative_to((root/"native_banks").resolve()),
+            "Versioned natural bank outputs cannot use the frozen native_banks tree")
     try:
-        reg = _design(root, preset)
+        # The versioned layout has the new path gate; legacy paths and plan
+        # semantics remain unchanged for replay of frozen registrations.
+        reg = _design(root, preset, out=out if versioned else None, planning=args.stage == "plan")
     except (KeyError, TypeError) as exc:
         raise ValueError(f"Invalid native bank input: {exc}") from exc
     summary = _summary(reg)
     if args.stage == "plan":
-        return summary
+        return {**summary, **{k: reg[k] for k in ("planned_people_mmdb_max_chars", "prefix_binding",
+                                                  "prefix_evidence_present", "native_control_archive_present")
+                              if k in reg}}
     registration = out/"registration.json"
     require(args.stage == "register" or registration.is_file(), "Register before native collection or evaluation")
     with exclusive(out):
@@ -976,7 +1131,7 @@ def command(args, preset):
             if dispatch_cfg is not None:
                 count = _collect_via_dispatch(root, out, reg, dispatch_cfg, local_workers=args.workers)
             else:
-                count = _collect(root, out, reg, args.workers or MAX_WORKERS)
+                count = _collect(root, out, reg, args.workers or default_workers)
             return {**summary, "scored_world_groups": count, "sealed_native_branches": count*len(reg["scene"]["actions"])}
         reference_path = out/"track_b_reference.json"
         supplied = getattr(args, "reference", None)
@@ -997,7 +1152,8 @@ def command(args, preset):
             freeze(release_path, release)
         require(read(release_path) == release, "Changed bank release")
         verified = args.stage == "verify"
-        full = (verified and preset["certification_orders"] == 5 and set(preset["active_splits"]) == set(bank.SPLITS)
+        full = (verified and not preset.get("active_histories") and preset["certification_orders"] == 5
+                and set(preset["active_splits"]) == set(bank.SPLITS)
                 and report["track_a"]["denominator"] > 0
                 and report["track_a"]["quality_passed"] == report["track_a"]["denominator"]
                 and report["identifiability"]["identifiability_pass"] and report["identifiability"]["action_band_pass"] is True)

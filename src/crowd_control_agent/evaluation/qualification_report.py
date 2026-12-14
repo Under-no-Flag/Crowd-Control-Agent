@@ -5,7 +5,7 @@ import sqlite3
 from statistics import mean
 
 from ..provenance import read,sha,write
-from .budget_methods import csv_rows
+from crowd_control_agent.csv_output import csv_rows
 
 
 def every(values):

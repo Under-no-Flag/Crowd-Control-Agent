@@ -25,7 +25,7 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, help="Experiment storage root")
     parser.add_argument("--bank-dir", type=Path, help="Destination for the versioned scene bank")
     parser.add_argument("--workers", type=int)
-    parser.add_argument("--frozen-workspace", type=Path, help="Code snapshot used to seal the source decisions")
+    parser.add_argument("--frozen-workspace", type=Path, help=argparse.SUPPRESS)
     for role in ("initializer", "policy", "assessment"):
         parser.add_argument("--" + role)
     parser.add_argument("--reference", type=Path, help="Committed input for the offline evaluation stage")
@@ -35,18 +35,43 @@ def main(argv=None):
         parser.error("--reference is required for evaluate, verify, score and bank, and only applies to those stages")
     if args.bank_dir is not None and args.stage != "bank":
         parser.error("--bank-dir applies to the bank stage")
-    if args.dispatch_config is not None and args.stage != "run":
-        parser.error("--dispatch-config applies only to the run stage")
+    if args.dispatch_config is not None and args.stage not in ("collect", "run"):
+        parser.error("--dispatch-config applies only to supported collect and run stages")
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") in ("budget_reference", "budget_methods") or (
+            "comparison" in preset and args.stage != "report"
+        ):
+            raise ValueError("The legacy Paper B comparison is retired; use its original code snapshot for reproduction")
+        if args.frozen_workspace is not None:
+            raise ValueError("--frozen-workspace was retired with the legacy Paper B comparison")
+        if args.dispatch_config is not None and preset.get("benchmark") not in {
+            "collect": ("paper_b_urban_prefix_calibration",),
+            "run": ("paper_b_native_dual_track_bank_v2", "paper_b_track_b_regime_probe"),
+        }[args.stage]:
+            raise ValueError("--dispatch-config is supported on collect for paper_b_urban_prefix_calibration "
+                             "and on run for paper_b_native_dual_track_bank_v2 and paper_b_track_b_regime_probe")
+        if preset.get("benchmark") == "wine_native_throughput":
+            from .orchestration.wine_throughput import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
         if preset.get("benchmark") == "paper_b_native_dual_track_bank_v2":
             from .experiments.native_dual_track_bank import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
             return
-        if args.dispatch_config is not None and preset.get("benchmark") not in (
-                "paper_b_native_dual_track_bank_v2", "paper_b_track_b_regime_probe"):
-            raise ValueError("--dispatch-config is supported only by paper_b_native_dual_track_bank_v2 and paper_b_track_b_regime_probe")
+        if preset.get("benchmark") == "paper_b_itaewon_special_v2_1":
+            from .experiments.itaewon_special import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_multiscene_track_a":
+            from .experiments.track_a import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
+        if preset.get("benchmark") == "paper_b_v2_baselines":
+            from .experiments.paper_b_v2_baselines import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
         if preset.get("benchmark") == "paper_b_track_b_regime_probe":
             from .experiments.track_b_regime_probe import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
@@ -57,22 +82,6 @@ def main(argv=None):
             from .experiments.native_archive_replay import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
             return
-        if preset.get("benchmark") == "budget_reference":
-            from .evaluation.budget_methods import evaluate
-            from .orchestration.budget_methods import Campaign
-            from .orchestration.budget_trials import execute
-            from .orchestration.native_capacity import REFERENCE_WORKERS
-
-            if (args.stage not in ("evaluate", "report") or args.frozen_workspace is None
-                    or args.workers not in (None, REFERENCE_WORKERS) or args.out is None):
-                raise ValueError("Use evaluate or report with the frozen workspace and archive root, and two reference workers")
-            frozen=args.frozen_workspace.resolve()
-            campaign=Campaign(frozen,args.out,read(frozen/preset["decisions"]))
-            execute(argparse.Namespace(stage="register"),campaign)
-            print(json.dumps(evaluate(args,campaign,native_workspace=args.workspace.resolve()),ensure_ascii=False,indent=2))
-            return
-        if args.frozen_workspace is not None:
-            raise ValueError("The frozen workspace applies only to independent budget reference scoring")
         if preset.get("benchmark") == "massmotion_scene_candidate":
             from .simulation.candidate_scene import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
@@ -223,13 +232,6 @@ def main(argv=None):
             from .analysis.ivr_replay import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
             return
-        if preset.get("benchmark") == "budget_methods":
-            if args.stage=="report":
-                from .analysis.budget_report import command
-            else:
-                from .orchestration.budget_methods import command
-            print(json.dumps(command(args,preset),ensure_ascii=False,indent=2))
-            return
         if preset.get("benchmark") == "inspection_timing":
             if args.stage=="inspect":
                 from .orchestration.inspection_field import command
@@ -337,20 +339,15 @@ def main(argv=None):
             from .experiments.bund_controls import command
             print(json.dumps(command(args),ensure_ascii=False,indent=2))
             return
-        if "comparison" in preset:
-            if args.stage == "report":
-                from .evaluation.site_summary import export
-                from .orchestration.comparison import config
-                root = args.workspace.resolve()
-                spec = config(root,args.preset)
-                storage = (args.out or root/"artifacts/unified").resolve()/spec["id"]
-                print(json.dumps(export(root,storage,spec,root/"doc/record/assets"),ensure_ascii=False))
-                return
-            from .orchestration.comparison import command
-            print(json.dumps(command(args),ensure_ascii=False,indent=2))
+        if "comparison" in preset and args.stage == "report":
+            from .evaluation.site_summary import archive_protocol, export
+            root = args.workspace.resolve()
+            spec = archive_protocol(root, preset)
+            storage = (args.out or root / "artifacts/unified").resolve() / spec["id"]
+            print(json.dumps(export(root, storage, spec, root / "doc/record/assets"), ensure_ascii=False))
             return
-        if args.stage in ("register","collect","report"):
-            raise ValueError("This stage requires a multi-site comparison preset")
+        if args.stage in ("register", "collect", "report"):
+            raise ValueError("This stage requires a supported benchmark preset")
         cli = {"modules": {role: getattr(args, role) for role in ("initializer", "policy", "assessment")
                            if getattr(args, role) is not None}}
         if args.workers is not None:

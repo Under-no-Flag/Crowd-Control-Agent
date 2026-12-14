@@ -11,7 +11,8 @@ from ..experiments import urban_gate2_reversal
 from ..experiments.urban_bank import require
 from ..experiments.urban_heldout_truth import native_path
 from ..experiments.urban_native_controls import verify_pilot
-from ..orchestration.native_capacity import THREADS
+from ..orchestration import urban_wine
+from ..orchestration.native_capacity import MAX_WORKERS
 from ..provenance import digest, exclusive, freeze, read, sha, write
 from ..simulation.urban_control_geometry import STATION_SOURCE
 from ..simulation.urban_gate1 import FPS, build_roster
@@ -26,7 +27,7 @@ def _sealed_input(out, history, seed, arm):
     return {"launch": sha(folder / "gate1_launch.json"), "products": sha(folder / "gate1_files.json")}
 
 
-def _score_group(out, inputs, history, seed, source):
+def _score_group(out, inputs, history, seed, source, *, expected_closed_links=()):
     scene, protocol, _, layout, profile, witnesses, contract = inputs
     actions, settings = scene["actions"], contract["scoring"]
     history_id = history["id"]
@@ -37,7 +38,8 @@ def _score_group(out, inputs, history, seed, source):
         if person["origin"] == "S_STATION":
             person["origin"] = STATION_SOURCE
     roster_sha = digest(roster)
-    native = verify_pilot(folder, actions)
+    native = verify_pilot(folder, actions, threads=scene["simulation_threads"],
+                          max_workers=None if scene["simulation_threads"] == 1 else MAX_WORKERS)
     public_path = folder / "u0/observations.json"
     issue = protocol["issue_s"]
     urban_gate2_reversal.public_packet(public_path, issue, {row["id"] for row in scene["observations"]["public_sensors"]})
@@ -57,25 +59,27 @@ def _score_group(out, inputs, history, seed, source):
                 and job["issue_frame"] == issue * FPS and job["fps"] == FPS
                 and job["issue_anchored_resident_dwell"] is True and job["use_legal_rerouting"] == "graph"
                 and job["use_gate_fifo"] == any(item["kind"] == "wave_meter" for item in action["mechanisms"])
-                and not job["closed_links"], f"The native reference changed the registered action or window at {branch}")
+                and tuple(job["closed_links"]) == tuple(expected_closed_links),
+                f"The native reference changed the registered action or window at {branch}")
         require(receipt["history_id"] == history_id and receipt["seed"] == seed
                 and receipt["roster_sha256"] == roster_sha and receipt["desired_arrivals"] == len(roster)
-                and receipt["simulation_threads"] == THREADS and receipt["public_observation_sha256"] == prefix_sha
+                and receipt["simulation_threads"] == scene["simulation_threads"] and receipt["public_observation_sha256"] == prefix_sha
                 and receipt["sqlite_quick_check"] == "ok" and receipt["success"]
                 and receipt["max_mass_residual"] == receipt["exit_errors"] == 0,
                 f"The reference roster, seed or prefix changed at {branch}")
+        geometry = urban_wine.host_path(job["geometry"])
+        host_job = {**job, "geometry": str(geometry)}
         if grids is None:
-            geometry = Path(job["geometry"])
             require(sha(geometry) == scene["geometry_sha256"], "Changed native geometry before truth scoring")
-            grids = urban_gate2_replay.registered_grids(job, scene, settings)
-            sections, buffers = capacity_replay._regions(job, scene, read(geometry), profile)
+            grids = urban_gate2_replay.registered_grids(host_job, scene, settings)
+            sections, buffers = capacity_replay._regions(host_job, scene, read(geometry), profile)
         binding = _sealed_input(out, history_id, seed, arm)
         proof[arm] = binding
         cache = out / "evaluation" / "measurements" / history_id / str(seed) / (arm + ".json")
-        measured = urban_route_construction._read_measurement(branch, job, receipt, cache, {"native": binding, "analysis": source},
+        measured = urban_route_construction._read_measurement(branch, host_job, receipt, cache, {"native": binding, "analysis": source},
                                                             scene, settings, grids, False)
         branch_measures[arm] = measured
-        scored = capacity_replay._physical_replay(branch, job, receipt, scene, settings, sections, buffers,
+        scored = capacity_replay._physical_replay(branch, host_job, receipt, scene, settings, sections, buffers,
                                                  profile["rolling_flow"], measured,
                                                  queue_storage=profile["queue_storage"])
         require(receipt["departed"] + measured["unserved_at_end"] == len(roster),

@@ -4,7 +4,7 @@ import json
 from csv import DictReader
 from functools import lru_cache
 
-from crowd_control_agent.evaluation.budget_methods import csv_rows
+from crowd_control_agent.csv_output import csv_rows
 from crowd_control_agent.evaluation.capacity_strata import station_capacity
 from crowd_control_agent.evaluation.inspection_timing import spatial, summarize
 from crowd_control_agent.experiments.inspection_timing import verify_branch

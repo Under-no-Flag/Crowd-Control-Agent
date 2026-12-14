@@ -1,0 +1,17 @@
+{
+  "id": "itaewon_wine_throughput",
+  "benchmark": "wine_native_throughput",
+  "bank": "native_banks/itaewon_v2_cal32_20261206/paper_b_itaewon_dual_track_v2_cal32",
+  "registration_digest": "5c877e1ca04b1877953ac56deb740fb50aa891e71043851c03ca0d40b47f648e",
+  "histories": ["itaewon-c01", "itaewon-c05", "itaewon-c03", "itaewon-c06", "itaewon-c02", "itaewon-c04", "itaewon-c07", "itaewon-c08"],
+  "member": 0,
+  "order": 0,
+  "timeout_s": 1200,
+  "trials": [
+    {"groups": 1, "workers": 6, "threads": 8},
+    {"groups": 1, "workers": 6, "threads": 1},
+    {"groups": 4, "workers": 24, "threads": 2},
+    {"groups": 4, "workers": 24, "threads": 1},
+    {"groups": 8, "workers": 48, "threads": 1}
+  ]
+}

@@ -5,6 +5,24 @@ from itertools import groupby
 from crowd_control_agent.provenance import read, sha, write
 
 
+def archive_protocol(root, preset):
+    """Validate the protocol used by a completed five-site archive."""
+    from crowd_control_agent.config.experiment import identifier, seeds
+    from crowd_control_agent.simulation.comparison import ADAPTERS
+
+    spec=read(root/"config/experiments/protocols"/(identifier(preset["comparison"])+".json"))
+    if len({c["id"] for c in spec["tasks"]})!=len(spec["tasks"]):
+        raise ValueError("Duplicate decision history")
+    seeds(spec["search_orders"]+spec["confirmation_orders"])
+    for c in spec["tasks"]:
+        if (c["scene"] not in ADAPTERS or len(c["features"])!=len(c["worlds"])
+                or len(set(c["controls"]))!=len(c["controls"]) or not 0<c["lag"]<c["cut"]<c["check"]):
+            raise ValueError("Invalid site protocol")
+        for n in [c["id"],*c["controls"],*c["worlds"]]:
+            identifier(n)
+    return spec
+
+
 def service_bounds(case, groups):
     rows=[]
     for order, subset in groupby(sorted(groups,key=lambda g:g["order"]),key=lambda g:g["order"]):

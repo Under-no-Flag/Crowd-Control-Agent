@@ -15,34 +15,48 @@ STOCK = "north_blind_stock_people"
 FIELDS = ("occupancy_people", "forward_crossings_people", "reverse_crossings_people")
 
 
-def summarize(packet, issue, *, noise=0.0, dropout=None, seed=0):
-    """Form minute summaries using only the readings released at the issue time."""
+def public_samples(packet, issue, *, noise=0.0, dropout=None, seed=0):
+    """Replay the causal noisy camera samples before minute aggregation."""
     if packet["issue_time"] != issue:
         raise ValueError("The native packet and the public issue time disagree")
     rng = np.random.default_rng(seed)
     seen = set()
-    buckets = defaultdict(list)
     correlated = defaultdict(float)
+    samples = []
     for row in sorted(packet["observations"], key=lambda r: (r["observed_at"], r["camera"])):
         camera, observed, available = (row[k] for k in ("camera", "observed_at", "available_at"))
         reading = camera, observed
-        if not 0 < observed <= available or reading in seen:
+        if not 0 < observed <= available or not np.isfinite(available) or reading in seen:
             raise ValueError("Invalid or duplicated raw observation")
         seen.add(reading)
         if available > issue or camera == dropout:
             continue
         if noise:
             correlated[camera] = 0.65 * correlated[camera] + np.sqrt(1 - 0.65**2) * rng.normal()
-        group = (observed - 1) // 60
+        sample = {"camera": camera, "observed_at": observed, "available_at": available}
         for field in FIELDS:
-            value = row[field]
+            value = row.get(field)
+            if value is None:
+                continue
             if not np.isfinite(value) or value < 0:
                 raise ValueError("Public counts must be finite and nonnegative")
             if noise and value:
                 centered_poisson = (rng.poisson(value) - value) / np.sqrt(value)
                 multiplier = 1 + noise * (correlated[camera] + centered_poisson) / np.sqrt(2)
                 value = max(0, round(value * multiplier))
-            buckets[camera, group, field].append(value)
+            sample[field] = value
+        samples.append(sample)
+    return samples
+
+
+def summarize(packet, issue, *, noise=0.0, dropout=None, seed=0):
+    """Form minute summaries using only the readings released at the issue time."""
+    buckets = defaultdict(list)
+    for row in public_samples(packet, issue, noise=noise, dropout=dropout, seed=seed):
+        camera, group = row["camera"], (row["observed_at"] - 1) // 60
+        for field in FIELDS:
+            if field in row:
+                buckets[camera, group, field].append(row[field])
     return [{"channel": f"{camera}/{minute}/{field}", "observed_at": issue, "available_at": issue,
              "value": float(np.mean(values) if field == FIELDS[0] else sum(values))}
             for (camera, minute, field), values in sorted(buckets.items())]

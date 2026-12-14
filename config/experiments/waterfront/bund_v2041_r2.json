@@ -1,0 +1,57 @@
+{
+  "version": "wt-v2041-r2",
+  "development_only": true,
+  "model_sha256": "6ca57f5898b13e3fb888c230736cd9822b0f3ac5ed84154304a9e6334b50d210",
+  "validation_sha256": "e335d6eb85ebf1188244312151436a0e8532299b4b1ad513dc3a58144917ba9b",
+  "service_sha256": "fd6cd44313b9eccd073e57cb78750e8308849c71418347a50e85e085763420ca",
+  "service_excluded": {},
+  "controls_s": 600,
+  "follow_up_s": 5400,
+  "platform_cell_m": 4,
+  "platform_density_per_m2": 2,
+  "slow_m_s": 0.5,
+  "platform_slow_fraction": 0.5,
+  "persistence_s": 10,
+  "queue_tail_m": 25,
+  "queue_minimum": 4,
+  "approach_radius_m": 70,
+  "service_reference_60s": {
+    "4": 358,
+    "5": 431,
+    "6": 412,
+    "7": 305,
+    "8": 375,
+    "9": 264,
+    "N": 329,
+    "S": 349
+  },
+  "service_multipliers": [
+    0.9,
+    1,
+    1.1
+  ],
+  "terminal_s": [
+    0,
+    30,
+    60,
+    120
+  ],
+  "primary_terminal_s": 60,
+  "resource_units": {
+    "u0": 0,
+    "u1": 1,
+    "u2": 2,
+    "u3a": 3,
+    "u3b": 3,
+    "u4": 4
+  },
+  "resource_budget": 4,
+  "person_seconds_per_unit": 120,
+  "conditional_fraction": 0.2,
+  "comparison_s": [
+    600,
+    2400,
+    5400
+  ],
+  "itineraries": "plaza_visits"
+}

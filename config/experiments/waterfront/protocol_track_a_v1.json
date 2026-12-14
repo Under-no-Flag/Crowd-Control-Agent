@@ -1,0 +1,108 @@
+{
+  "id": "paper_b_bund_r4_dual_track_v1",
+  "schema": 2,
+  "version": "1.0",
+  "status": "prospective_dual_track_registration",
+  "draw_namespace": "paper_b_bund_r4_dual_track_v1",
+  "issue_s": 180,
+  "sample_period_s": 10,
+  "pool_size": 32,
+  "tau_cond": 0.2,
+  "pool_noise_fraction": 0.15,
+  "retain_transient_native": false,
+  "stop_rule": "fixed_input_strata_zero_rejection",
+  "random_streams": {
+    "search": 8,
+    "label_certification": 5,
+    "final_evaluation": 5
+  },
+  "load_strata": [
+    {
+      "name": "low",
+      "feature": "total_crossing_people",
+      "min_inclusive": 220,
+      "max_exclusive": 420
+    },
+    {
+      "name": "mid",
+      "feature": "total_crossing_people",
+      "min_inclusive": 460,
+      "max_exclusive": 680
+    },
+    {
+      "name": "high",
+      "feature": "total_crossing_people",
+      "min_inclusive": 740,
+      "max_exclusive": 960
+    },
+    {
+      "name": "extreme",
+      "feature": "total_crossing_people",
+      "min_inclusive": 1020,
+      "max_exclusive": 1220
+    }
+  ],
+  "track_a": {
+    "name": "natural_stratified_main",
+    "admission_rule": "zero_rejection_on_quality_pass",
+    "oracle_version": 2,
+    "mece_regimes": ["0", "I", "II", "III", "IV-a", "IV-b"],
+    "expected_split_counts": {
+      "calibration": 10,
+      "validation": 24
+    },
+    "seed_boundary_policy": "flag_and_retain"
+  },
+  "track_b": {
+    "name": "macro_prescreened_stress",
+    "included_in_main_denominator": false,
+    "formal_benchmark_allowed": false,
+    "targets": [
+      "scarce_counterexample",
+      "regime_iii_reversal",
+      "regime_ii_verifiable",
+      "map_trap_reversal"
+    ]
+  },
+  "feature_bounds": {
+    "upper_blind_stock_people": [40, 260],
+    "upper_residual_dwell_s": [30, 180],
+    "eastbound_people": [80, 720],
+    "westbound_people": [80, 520],
+    "promenade_lateral_multiplier": [0.60, 1.50]
+  },
+  "feature_units": {
+    "upper_blind_stock_people": "t=0 residents on MainPlatform upper deck F-K zones",
+    "upper_residual_dwell_s": "seconds of unobserved post-issue upper-deck viewing dwell",
+    "eastbound_people": "west-to-east Nanjing Road crossing demand into Bund",
+    "westbound_people": "east-to-west Bund egress demand across RiverRoad",
+    "promenade_lateral_multiplier": "multiplier on north-south promenade background traffic"
+  },
+  "special": {
+    "ood": {
+      "count": 12,
+      "status": "registered_track_b",
+      "change": "temporary_complete_stair_closure",
+      "closed_stairs": ["Stair05", "Stair06", "Stair08"],
+      "remaining_alternate_links": ["Stair04", "BC_Ramp07_1", "Stair09"],
+      "apply_at_issue": true,
+      "training_overlap_allowed": false
+    },
+    "phase_diagram": {
+      "status": "registered_track_b",
+      "axes": {
+        "eastbound_people": [120, 170, 220, 270, 320, 370, 420, 470, 520, 570, 620, 670, 720],
+        "crossing_window_s": [180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460]
+      },
+      "action_pair": ["u0", "east40", "west40"]
+    },
+    "fk_upper_grid": {
+      "cell_m": 5.0,
+      "zones": ["F", "G", "H", "I", "J", "K"]
+    },
+    "main_comparison": {
+      "online_budget": 32,
+      "observation_noise_fraction": [0, 0.15]
+    }
+  }
+}

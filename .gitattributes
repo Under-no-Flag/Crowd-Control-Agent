@@ -75,3 +75,11 @@ config/experiments/presets/paper_b_itaewon_acceptance.json text eol=lf
 config/experiments/scenes/itaewon_gate2_layout.json text eol=lf
 config/experiments/presets/paper_b_itaewon_native_controls.json text eol=lf
 doc/specs/2026-12-04_论文B开放场景构建与实验准入验收规范.md text eol=crlf
+
+# Preserve registered Bund, Fuzimiao, and LKF model and protocol bytes across checkouts.
+models/bund/*.mm binary
+models/fuzimiao/*.mm binary
+models/lkf/*.mm binary
+config/experiments/waterfront/*.json text eol=lf
+config/experiments/fuzimiao/*.json text eol=lf
+config/geometry/bund_v2041_surfaces.json text eol=lf

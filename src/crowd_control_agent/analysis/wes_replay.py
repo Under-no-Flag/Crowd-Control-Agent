@@ -9,7 +9,7 @@ from statistics import mean
 
 import numpy as np
 
-from crowd_control_agent.evaluation.budget_methods import csv_rows
+from crowd_control_agent.csv_output import csv_rows
 from crowd_control_agent.provenance import digest, read, sha, write
 from .ivr_replay import LABELS, inspection_rows, published_rows, score
 

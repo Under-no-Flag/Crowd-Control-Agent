@@ -29,7 +29,7 @@ class ConditionalSites:
         self.store = (out or self.root/"artifacts/unified").resolve()/self.design["id"]
 
     def prepare(self):
-        from crowd_control_agent.orchestration.comparison import native_identity
+        from crowd_control_agent.orchestration.native_identity import native_identity
         with exclusive(self.store/"design"):
             native = native_identity(self.root,{"tasks":[self.templates[n] for n in self.design["sites"]]})
             register_execution(self.root,self.store/"design/registration.json",dict(design=self.design,base=self.base,test=self.test,

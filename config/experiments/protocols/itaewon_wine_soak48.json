@@ -1,0 +1,12 @@
+{
+  "trials": [
+    {
+      "groups": 8,
+      "workers": 48,
+      "threads": 1,
+      "pin_main": true,
+      "repeats": 14,
+      "retain_native": false
+    }
+  ]
+}
