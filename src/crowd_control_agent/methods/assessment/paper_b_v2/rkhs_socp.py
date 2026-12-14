@@ -57,14 +57,23 @@ def grouped(public, outcome):
     return facility_alignment(tuple(public), tuple(native)).maxima(native)
 
 
-def signed_kernel(x, phi, arms, enable_signed_low_rank=True):
+def signed_kernel(x, phi, arms, enable_signed_low_rank=True, *, match_diagonal=False):
     d = np.sqrt(3)*cdist(x, x)/np.sqrt(x.shape[1])
     def matern(r):
         return (1+r)*np.exp(-r)
     # Each signed coordinate is a tanh, so the normalized row norm is at most one.
     phi_n = phi/np.sqrt(phi.shape[1])
-    shared = .20 + (.35*(phi_n @ phi_n.T) if enable_signed_low_rank else 0.)
-    return shared*matern(d/.85) + .45*np.equal.outer(arms, arms)*matern(d/.55)
+    same = np.equal.outer(arms, arms)
+    if enable_signed_low_rank:
+        shared = .20 + .35*(phi_n @ phi_n.T)
+    elif match_diagonal:
+        # Preserve exact cell-wise prior variance while removing all cross-action
+        # signed coupling (strictly PSD Schur product of same-arm and rank-1 norms).
+        norms = np.linalg.norm(phi_n, axis=1)
+        shared = .20 + .35*same*np.outer(norms, norms)
+    else:
+        shared = .20
+    return shared*matern(d/.85) + .45*same*matern(d/.55)
 
 
 def _factor(k):
@@ -251,13 +260,14 @@ class RkhsSocpUncertaintySet:
     """Public macro prior plus bounded residuals. 'margin' also models the scalar maximum."""
 
     def __init__(self, task, macro, observations=None, *, radius=2., cost_radius=2., enable_signed_low_rank=True,
-                 solver_mode: Literal["socp", "linear"]="socp"):
+                 match_low_rank_diagonal=True, solver_mode: Literal["socp", "linear"]="socp"):
         if solver_mode not in ("linear", "socp") or any(not np.isfinite(r) or r < 0 for r in (radius, cost_radius)):
             raise ValueError("Invalid recovery settings")
         self.cost_radius = cost_radius
         self.task, self.radius = task, radius
         self.macro = {w.world_id: macro[w.world_id] for w in task.pool}
         self.solver_mode, self.signed = solver_mode, enable_signed_low_rank
+        self.match_low_rank_diagonal = bool(match_low_rank_diagonal)
         self.cells = tuple((w.world_id, a) for w in task.pool for a in task.actions)
         self.index = {key: i for i, key in enumerate(self.cells)}
         self.arms = arms = np.array([a for _, a in self.cells])
@@ -299,7 +309,9 @@ class RkhsSocpUncertaintySet:
             structural = .5*(arms != BASELINE) + .5*((loads >= m[:, None]-.05).sum(axis=1)>1)
             self.noise[g] = .035+.09*np.clip((raw+.25)/.35, 0, 1)+.015*structural
             phi = np.tanh(np.column_stack((-own, spill, raw-raw[base]))/.25)
-            self.kernels[g] = signed_kernel(x, phi, arms, self.signed)
+            self.kernels[g] = signed_kernel(
+                x, phi, arms, self.signed, match_diagonal=self.match_low_rank_diagonal
+            )
         self.kernels["effect"] = self.kernels["margin"]
         # Independent world kernels. The block matrix is used only for
         # vectorized linear acquisition, never for a shared norm constraint.
@@ -380,6 +392,7 @@ class RkhsSocpUncertaintySet:
             if pair and not pair[0].feasible:
                 bad.append(f"pair:{a}:{b}")
         return dict(radius=self.radius, cost_radius=self.cost_radius, cost_knee=2., solver_mode=self.solver_mode, signed=self.signed,
+                    match_low_rank_diagonal=self.match_low_rank_diagonal,
                     violating_groups=self.violating_groups, channels=tuple(self.samples),
                     arm_cost_scale=self.arm_cost_scale, arm_delta_scale=self.arm_delta_scale,
                     cost_violating_channels=tuple(bad), delta_noise=(.015, .04, .025),

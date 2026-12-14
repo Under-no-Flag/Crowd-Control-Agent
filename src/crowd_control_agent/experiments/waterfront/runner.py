@@ -52,7 +52,7 @@ def prepare(root, out, preset, stage):
 def command(args, preset):
     root = args.workspace.resolve()
     out = ((args.out or root/"native_banks")/args.preset).resolve()
-    probe.validate_cli_args(args, out_root=out, worker_limit=24 if WINE else 2)
+    probe.validate_cli_args(args, out_root=out, worker_limit=48 if WINE else 2)
     if preset.get("revision") == 3:
         from .crossing import command as crossing
         return crossing(args, root, out, preset)
@@ -195,7 +195,10 @@ def experiment(args, root, out, preset):
 
     workers = args.workers or limit
     if WINE:
-        fuzimiao_wine.run_pool(workers, branch, cases)
+        if workers > fuzimiao_wine.DEFAULT_WINE_WORKERS:
+            fuzimiao_wine.run_pool(workers, branch, cases, slot_limit=workers)
+        else:
+            fuzimiao_wine.run_pool(workers, branch, cases)
     else:
         with reserve_workers(workers, threads), ThreadPoolExecutor(workers) as pool:
             list(pool.map(branch, cases))

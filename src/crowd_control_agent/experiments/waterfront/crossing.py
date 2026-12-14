@@ -150,7 +150,10 @@ def command(args, root, out, preset):
 
         count=min(len(jobs),args.workers or plan["summary"]["workers"])
         if backend.WINE:
-            fuzimiao_wine.run_pool(count,branch,jobs)
+            if count > fuzimiao_wine.DEFAULT_WINE_WORKERS:
+                fuzimiao_wine.run_pool(count,branch,jobs,slot_limit=count)
+            else:
+                fuzimiao_wine.run_pool(count,branch,jobs)
         else:
             with backend.reserve_workers(count,8),ThreadPoolExecutor(max_workers=count) as pool:
                 list(pool.map(branch,jobs))

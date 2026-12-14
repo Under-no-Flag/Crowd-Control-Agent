@@ -27,7 +27,7 @@ def _sealed_input(out, history, seed, arm):
     return {"launch": sha(folder / "gate1_launch.json"), "products": sha(folder / "gate1_files.json")}
 
 
-def _score_group(out, inputs, history, seed, source):
+def _score_group(out, inputs, history, seed, source, *, expected_closed_links=()):
     scene, protocol, _, layout, profile, witnesses, contract = inputs
     actions, settings = scene["actions"], contract["scoring"]
     history_id = history["id"]
@@ -39,7 +39,7 @@ def _score_group(out, inputs, history, seed, source):
             person["origin"] = STATION_SOURCE
     roster_sha = digest(roster)
     native = verify_pilot(folder, actions, threads=scene["simulation_threads"],
-                          max_workers=24 if scene["simulation_threads"] == 1 else MAX_WORKERS)
+                          max_workers=None if scene["simulation_threads"] == 1 else MAX_WORKERS)
     public_path = folder / "u0/observations.json"
     issue = protocol["issue_s"]
     urban_gate2_reversal.public_packet(public_path, issue, {row["id"] for row in scene["observations"]["public_sensors"]})
@@ -59,7 +59,8 @@ def _score_group(out, inputs, history, seed, source):
                 and job["issue_frame"] == issue * FPS and job["fps"] == FPS
                 and job["issue_anchored_resident_dwell"] is True and job["use_legal_rerouting"] == "graph"
                 and job["use_gate_fifo"] == any(item["kind"] == "wave_meter" for item in action["mechanisms"])
-                and not job["closed_links"], f"The native reference changed the registered action or window at {branch}")
+                and tuple(job["closed_links"]) == tuple(expected_closed_links),
+                f"The native reference changed the registered action or window at {branch}")
         require(receipt["history_id"] == history_id and receipt["seed"] == seed
                 and receipt["roster_sha256"] == roster_sha and receipt["desired_arrivals"] == len(roster)
                 and receipt["simulation_threads"] == scene["simulation_threads"] and receipt["public_observation_sha256"] == prefix_sha

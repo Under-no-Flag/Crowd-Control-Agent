@@ -117,7 +117,6 @@ def summarize(branches, launch, station, actions, threads=THREADS, max_workers=M
 
 def verify_pilot(folder, actions, *, threads=None, max_workers=None):
     threads = THREADS if threads is None else threads
-    max_workers = (24 if threads == 1 else MAX_WORKERS) if max_workers is None else max_workers
     branch = {a["id"]: verify_trial(folder/a["id"]) for a in actions}
     def _thread_logged(name):
         text = (folder/name/"UrbanODLog.txt").read_text(encoding="utf-8")
@@ -127,6 +126,14 @@ def verify_pilot(folder, actions, *, threads=None, max_workers=None):
     require(all(_thread_logged(name) for name in branch),
             "The native logs do not confirm the registered thread count")
     launch = {name: read(folder/name/"gate1_process.json") for name in branch}
+    if max_workers is None:
+        if threads == 1:
+            limits = [r.get("host_slot_limit", 24) for r in launch.values()]
+            require(all(type(v) is int and 1 <= v <= 48 for v in limits),
+                    "Invalid Wine host_slot_limit in native process receipt")
+            max_workers = max(limits, default=24)
+        else:
+            max_workers = MAX_WORKERS
     station = {name: source_ledger(folder/name, STATION_SOURCE) for name in branch}
     return summarize(branch, launch, station, actions, threads, max_workers)
 

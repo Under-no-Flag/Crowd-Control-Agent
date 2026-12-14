@@ -14,6 +14,21 @@ from .rkhs_socp import RkhsSocpUncertaintySet, physical, physical_cost
 from .sampling import OnlineSplit, crn_keys
 
 METHOD_ID = "ours_physres_active_v3"
+UNRESOLVED_CAUSES = ("physically_infeasible", "model_incompatible", "budget_exhausted")
+RESOLUTION_STATUSES = ("resolved", *UNRESOLVED_CAUSES)
+
+
+def _classify_resolution(model, state, stop, checks, *, resolved: bool) -> tuple[str, str | None]:
+    """Classify outcome into mutually exclusive resolved / 3-way unresolved causes."""
+    if resolved:
+        return "resolved", None
+    all_candidates_eliminated = bool(state.status) and all(s == "D" for s in state.status.values())
+    baseline_failed = bool(state.failures.get(BASELINE)) or any(c.get("baseline_violated") for c in checks)
+    if (stop == "overload" and all_candidates_eliminated) or (all_candidates_eliminated and baseline_failed):
+        return "physically_infeasible", "physically_infeasible"
+    if not model.feasible:
+        return "model_incompatible", "model_incompatible"
+    return "budget_exhausted", "budget_exhausted"
 
 
 def _state(model, obs, cache):
@@ -490,6 +505,7 @@ class PhysResActiveV3(PhysResActiveV22):
     confirmation_reps: int = 2
     solver_mode: str = "socp"
     enable_signed_low_rank: bool = True
+    match_low_rank_diagonal: bool = True
     radius: float = 2.
     cost_radius: float = 2.
 
@@ -499,8 +515,11 @@ class PhysResActiveV3(PhysResActiveV22):
         if not set(obs.verifiable_features) <= set(hints):
             raise ValueError("Undeclared sensors")
         macro = {w.world_id: {a: adapter.predict_macro(task, w, a) for a in task.actions} for w in task.pool}
-        model = RkhsSocpUncertaintySet(task, macro, radius=self.radius, cost_radius=self.cost_radius, solver_mode=self.solver_mode,
-                                       enable_signed_low_rank=self.enable_signed_low_rank)
+        model = RkhsSocpUncertaintySet(
+            task, macro, radius=self.radius, cost_radius=self.cost_radius, solver_mode=self.solver_mode,
+            enable_signed_low_rank=self.enable_signed_low_rank,
+            match_low_rank_diagonal=self.match_low_rank_diagonal,
+        )
         tails = _tails(model)
         depth = self.confirmation_mode == "depth"
         reserve = min(8 if depth or task.budget >= 32 else 4, max(0, task.budget-8))
@@ -548,13 +567,17 @@ class PhysResActiveV3(PhysResActiveV22):
             plan, eligible, regret, panel = _design(model, state, obs, tails, ledger, split.confirmation,
                                                      depth, rejects)
 
-        def finish(**kwargs):
+        def finish(*, resolved: bool, **kwargs):
+            resolution_status, unresolved_cause = _classify_resolution(
+                model, state, stop, checks, resolved=resolved
+            )
             return decision(METHOD_ID, ledger=ledger, **kwargs, diagnostics=dict(
                 **audit, completion_stop=stop, confirmation_queries=ledger.queries_used-audit["search_queries"],
                 confirmation_checks=checks, confirmation_plan=plan, planned_confirmation_cost=len(plan.union.keys),
                 action_states=state.status, coverage_upper=state.coverage, eligible_worlds=eligible,
                 failure_witnesses={a: tuple(w for w in macro if w in bad) for a, bad in state.failures.items()},
                 tail_worlds=tails, inference=model.assumption_provenance, model_incompatible=not model.feasible,
+                resolution_status=resolution_status, unresolved_cause=unresolved_cause,
                 rejection_counts=rejects, settings=self,
                 worst_regret={a: v if np.isfinite(v) else None for a, v in regret.items()}))
 
@@ -567,7 +590,7 @@ class PhysResActiveV3(PhysResActiveV22):
                 rejects["confirmation"] += 1
                 continue
             if policy.action == BASELINE:
-                return finish(regime="0", certified=True)
+                return finish(resolved=True, regime="0", certified=True)
             if policy.rect:
                 g, p = policy.trigger_sets(task.pool, obs)
                 thresholds = {}
@@ -575,15 +598,15 @@ class PhysResActiveV3(PhysResActiveV22):
                     hint = hints[k] if hasattr(hints, "items") else k
                     sensor, unit = hint if isinstance(hint, tuple) else (hint, None)
                     thresholds[k] = dict(lower=lo, upper=hi, sensor=sensor, unit=unit)
-                return finish(regime="II", thresholds=dict(action=policy.action, thresholds=thresholds,
+                return finish(resolved=True, regime="II", thresholds=dict(action=policy.action, thresholds=thresholds,
                     require_all=True, requires_fresh_field_verification=True, coverage=len(g)/len(macro),
                     covered_world_ids=tuple(w for w in macro if w in g),
                     possible_world_ids=tuple(w for w in macro if w in p)))
             reversal = any(min(v) < 0 < max(v) for a, b in combinations(regret, 2)
                            for v in [[sum(row[a].cost)-sum(row[b].cost) for row in panel.values()]])
-            return finish(action=policy.action, regime="III" if reversal else "I")
+            return finish(resolved=True, action=policy.action, regime="III" if reversal else "I")
         if stop == "overload" and all(len(bad) == len(macro) for bad in state.failures.values()):
-            return finish(alert=True, regime="IV-a")
+            return finish(resolved=False, alert=True, regime="IV-a")
         if not model.feasible or state.failures[BASELINE] or any(c["baseline_violated"] for c in checks):
-            return finish(alert=True, regime="IV-b")
-        return finish()
+            return finish(resolved=False, alert=True, regime="IV-b")
+        return finish(resolved=False)

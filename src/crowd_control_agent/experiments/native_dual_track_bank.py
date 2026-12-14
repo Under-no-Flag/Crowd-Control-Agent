@@ -365,6 +365,12 @@ def _longest_mmdb(out, reg, histories):
     return versioned_native_inputs.check_mmdb_paths(paths)
 
 
+def _wine_slot_limit(process):
+    limit = process.get("host_slot_limit", urban_wine.DEFAULT_WINE_WORKERS)
+    require(type(limit) is int and 1 <= limit <= urban_wine.MAX_WINE_WORKERS, "Invalid Wine host_slot_limit")
+    return limit
+
+
 def _run_branch(folder, job, placement):
     if not (folder/"gate1_launch.json").is_file():
         if sys.platform == "linux":
@@ -377,11 +383,12 @@ def _run_branch(folder, job, placement):
     require(digest(read(folder/"gate1_job.json")) == digest(job), "Changed registered native job")
     receipt = urban_gate1.verify_trial(folder)
     process = read(folder/"gate1_process.json")
+    limit = _wine_slot_limit(process) if job["simulation_threads"] == 1 else MAX_WORKERS
     require(receipt["success"] and receipt["history_id"] == job["history_id"]
             and receipt["seed"] == job["seed"] and receipt["simulation_threads"] == process["threads"] == job["simulation_threads"]
             and receipt["roster_sha256"] == job["roster_sha256"]
             and receipt["sqlite_quick_check"] == "ok" and receipt["max_mass_residual"] == receipt["exit_errors"] == 0
-            and process["exit_code"] == 0 and len(process["other_console_pids_at_start"]) < (24 if job["simulation_threads"] == 1 else MAX_WORKERS),
+            and process["exit_code"] == 0 and len(process["other_console_pids_at_start"]) < limit,
             "Invalid native receipt or resource record")
     return {"receipt": receipt, "process": process, "launch": sha(folder/"gate1_launch.json"),
             "products": sha(folder/"gate1_files.json"),
@@ -451,7 +458,6 @@ def _binding(registration_digest, row, order, member, world):
 
 
 def _read_score(path, binding, actions, *, expected_threads=THREADS, expected_max_workers=None):
-    limit = expected_max_workers or (24 if expected_threads == 1 else MAX_WORKERS)
     box = read(path)
     data = {k: v for k, v in box.items() if k != "content_sha256"}
     require(box["content_sha256"] == digest(data) and data["binding"] == binding
@@ -464,6 +470,8 @@ def _read_score(path, binding, actions, *, expected_threads=THREADS, expected_ma
         build_facility_exceedance_summary(rows)
     for receipt in data["receipts"].values():
         native, process = receipt["receipt"], receipt["process"]
+        limit = (expected_max_workers if expected_max_workers is not None
+                 else (_wine_slot_limit(process) if expected_threads == 1 else MAX_WORKERS))
         require(native["history_id"] == binding["history_id"] and native["seed"] == binding["seed"]
                 and native["success"] is True and native["sqlite_quick_check"] == "ok"
                 and native["simulation_threads"] == process["threads"] == expected_threads
@@ -637,7 +645,10 @@ def _collect(root, out, reg, workers):
         def prepare(row):
             pools[row["id"]] = _pool(root, out, reg, row)
 
-        urban_wine.run_pool(workers, prepare, reg["track_a"])
+        if workers > urban_wine.DEFAULT_WINE_WORKERS:
+            urban_wine.run_pool(workers, prepare, reg["track_a"], slot_limit=workers)
+        else:
+            urban_wine.run_pool(workers, prepare, reg["track_a"])
     for row in reg["track_a"]:
         pool = pools[row["id"]] if pending is not None else _pool(root, out, reg, row)
         if len(pool["worlds"]) != reg["protocol"]["pool_size"]:
@@ -651,7 +662,10 @@ def _collect(root, out, reg, workers):
                     _collect_world(*args, pending=pending)
                 count += 1
     if pending:
-        urban_wine.run_pool(workers, lambda item: item[0](item[1]), pending)
+        if workers > urban_wine.DEFAULT_WINE_WORKERS:
+            urban_wine.run_pool(workers, lambda item: item[0](item[1]), pending, slot_limit=workers)
+        else:
+            urban_wine.run_pool(workers, lambda item: item[0](item[1]), pending)
     return count
 
 
@@ -1074,10 +1088,11 @@ def _evaluation(out, reg, reference):
 
 def command(args, preset):
     preset = versioned_native_inputs.archive_override(args, preset)
-    max_workers = 24 if sys.platform == "linux" else MAX_WORKERS
+    default_workers = urban_wine.DEFAULT_WINE_WORKERS if sys.platform == "linux" else MAX_WORKERS
+    worker_ceiling = urban_wine.MAX_WINE_WORKERS if sys.platform == "linux" else MAX_WORKERS
     versioned = bool(preset.get("histories_file"))
     require((args.stage in STAGES or versioned and args.stage == "diagnose")
-            and (args.workers is None or type(args.workers) is int and 1 <= args.workers <= max_workers)
+            and (args.workers is None or type(args.workers) is int and 1 <= args.workers <= worker_ceiling)
             and all(getattr(args, k, None) is None for k in
                     ("initializer", "assessment", "policy", "bank_dir", "frozen_workspace")),
             "Use native bank stages without overrides within the host worker limit")
@@ -1116,7 +1131,7 @@ def command(args, preset):
             if dispatch_cfg is not None:
                 count = _collect_via_dispatch(root, out, reg, dispatch_cfg, local_workers=args.workers)
             else:
-                count = _collect(root, out, reg, args.workers or max_workers)
+                count = _collect(root, out, reg, args.workers or default_workers)
             return {**summary, "scored_world_groups": count, "sealed_native_branches": count*len(reg["scene"]["actions"])}
         reference_path = out/"track_b_reference.json"
         supplied = getattr(args, "reference", None)

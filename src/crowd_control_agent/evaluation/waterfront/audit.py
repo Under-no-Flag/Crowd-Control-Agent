@@ -33,7 +33,8 @@ def verify(path, job, files):
     require(proc["exit_code"] == 0 and proc["threads"] == job["simulation_threads"] ==
             receipt["simulation_threads"] and receipt["success"] and not receipt["issues"], f"Engine {path}")
     if proc["threads"] == 1:
-        require(len(proc["affinity"]["last_mask"])==1 and proc["host_slot_limit"]==24,"Affinity")
+        limit = proc.get("host_slot_limit")
+        require(len(proc["affinity"]["last_mask"])==1 and type(limit) is int and 1 <= limit <= 48, "Affinity")
     events = list(csv.DictReader((path/"events.csv").open(encoding="utf8")))
     entries = {int(e["agent"]): (int(e["index"]), int(e["frame"])) for e in events if e["event"]=="in"}
     exits = {int(e["agent"]):int(e["frame"]) for e in events if e["event"]=="out"}

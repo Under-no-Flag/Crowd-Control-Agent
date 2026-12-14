@@ -28,9 +28,14 @@ def validate(preset):
         require(type(preset[key]) is int and preset[key] >= 0, "Invalid " + key)
     require(preset["trials"], "No trials")
     for trial in preset["trials"]:
-        require(set(trial) - {"pin_main"} == {"groups", "threads", "workers"}, "Unexpected trial fields")
+        require(set(trial) - {"pin_main", "repeats", "retain_native"} == {"groups", "threads", "workers"},
+                "Unexpected trial fields")
         for key in ("groups", "threads", "workers"):
             positive(trial[key], key)
+        if "repeats" in trial:
+            positive(trial["repeats"], "repeats")
+        if "retain_native" in trial:
+            require(type(trial["retain_native"]) is bool, "retain_native must be boolean")
         require(type(trial.get("pin_main", False)) is bool and
                 (not trial.get("pin_main") or trial["threads"] == 1), "CPU pinning needs single-thread trials")
         require(trial["groups"] <= len(histories) and trial["workers"] <= 6 * trial["groups"],
@@ -145,8 +150,30 @@ def wait_console(process, cpu):
     return process.returncode, stats
 
 
-def run_branch(inputs, folder, job, threads, timeout, cpu=None):
-    folder.mkdir()
+TRANSIENT_PRODUCTS = ("people.mmdb", "trajectories.csv.gz", "events.csv", "ledger.csv")
+
+
+def _host_memory_snapshot():
+    """Read Linux /proc/meminfo availability in MiB for multi-wave soak diagnostics."""
+    path = Path("/proc/meminfo")
+    if not path.is_file():
+        return {}
+    wanted = {"MemTotal": "mem_total_mb", "MemAvailable": "mem_available_mb", "SwapFree": "swap_free_mb"}
+    snapshot = {}
+    try:
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            parts = line.split()
+            if len(parts) >= 2:
+                key = parts[0].rstrip(":")
+                if key in wanted:
+                    snapshot[wanted[key]] = round(int(parts[1]) / 1024.0, 1)
+    except OSError:
+        return {}
+    return snapshot
+
+
+def run_branch(inputs, folder, job, threads, timeout, cpu=None, *, retain_native=True, record_key=None):
+    folder.mkdir(parents=True)
     path = folder / "gate1_job.json"
     require(len(win(folder / "people.mmdb")) < 185, "Database path too long")
     effective = dict(job, model=win(inputs / "model.mm"), geometry=win(inputs / "geometry.json"),
@@ -163,23 +190,29 @@ def run_branch(inputs, folder, job, threads, timeout, cpu=None):
         process = subprocess.Popen(cmd, env=env, stdout=log, stderr=subprocess.STDOUT, cwd=folder)
         code, affinity = wait_console(process, cpu)
         finish = time.time_ns()
-    record = dict(key=folder.name, started_unix_ns=start, finished_unix_ns=finish,
+    label = folder.name if record_key is None else record_key
+    record = dict(key=label, started_unix_ns=start, finished_unix_ns=finish,
                   threads=threads, exit_code=code, pid=process.pid, job_sha256=sha(path), affinity=affinity)
     write(folder / "process.json", record)
-    require(code == 0, f"{folder.name}: console exited {code}")
-    require(cpu is None or affinity.get("last_mask") == [cpu], "Unverified affinity for " + folder.name)
+    require(code == 0, f"{label}: console exited {code}")
+    require(cpu is None or affinity.get("last_mask") == [cpu], "Unverified affinity for " + label)
     receipt = read(folder / "gate1_receipt.json")
     require(receipt.get("success") is True and receipt["sqlite_quick_check"] == "ok" and
             receipt["simulation_threads"] == threads and receipt["max_mass_residual"] == receipt["exit_errors"] == 0
             and receipt["desired_arrivals"] == receipt["born"] == len(job["roster"])
             and receipt["actuation"]["action"] == job["action"]["id"] and
             all(receipt[k] == job[k] for k in ("seed", "history_id", "pilot_id", "roster_sha256", "resident_plan_sha256"))
-            and receipt["native_database_sha256"] == sha(folder / "people.mmdb"), "Invalid result: " + folder.name)
+            and receipt["native_database_sha256"] == sha(folder / "people.mmdb"), "Invalid result: " + label)
     record.update({k: receipt[k] for k in ("born", "departed", "preissue_state_sha256", "public_observation_sha256",
                   "native_database_sha256", "roster_sha256", "seed", "max_mass_residual", "exit_errors")})
     record["receipt_sha256"] = sha(folder / "gate1_receipt.json")
     write(folder / "checked.json", record)
-    print(folder.name, "ok", round((finish-start)/1e9, 2), flush=True)
+    if not retain_native:
+        for artifact in TRANSIENT_PRODUCTS:
+            target = folder / artifact
+            if target.is_file():
+                target.unlink()
+    print(label, "ok", round((finish-start)/1e9, 2), flush=True)
     return record
 
 
@@ -224,6 +257,8 @@ def run(out, preset):
             folder = result / f"t{i}"
             folder.mkdir()
             keys = manifest["jobs"][:6 * trial["groups"]]
+            repeats = trial.get("repeats", 1)
+            retain_native = trial.get("retain_native", repeats == 1)
             print("trial", i, trial, flush=True)
             slots = iter(cpus[-trial["workers"]:])
             worker = threading.local()
@@ -231,16 +266,35 @@ def run(out, preset):
             def initialize():
                 worker.cpu = next(slots) if trial.get("pin_main") else None
 
-            def measure(key):
-                return run_branch(inputs, folder / key, jobs[key], trial["threads"],
-                                  preset["timeout_s"], worker.cpu)
+            def measure(item):
+                rep, key = item
+                target = folder / key if repeats == 1 else folder / f"r{rep}" / key
+                label = None if repeats == 1 else f"r{rep}/{key}"
+                return run_branch(inputs, target, jobs[key], trial["threads"],
+                                  preset["timeout_s"], worker.cpu,
+                                  retain_native=retain_native, record_key=label)
 
             start = time.monotonic()
+            records = []
+            wave_stats = []
             with ThreadPoolExecutor(max_workers=trial["workers"], initializer=initialize) as pool:
-                records = list(pool.map(measure, keys))
+                for rep in range(repeats):
+                    wave_start = time.monotonic()
+                    wave_records = list(pool.map(measure, [(rep, k) for k in keys]))
+                    wave_wall = time.monotonic() - wave_start
+                    records.extend(wave_records)
+                    if repeats > 1:
+                        ws = dict(wave=rep, wall_s=wave_wall, **summary(wave_records),
+                                  checked_per_hour=len(wave_records)*3600/wave_wall,
+                                  memory=_host_memory_snapshot())
+                        wave_stats.append(ws)
+                        print(f"wave {rep+1}/{repeats}", "bph", round(ws["branches_per_hour"], 1),
+                              "mem_avail_mb", ws["memory"].get("mem_available_mb"), flush=True)
             elapsed = time.monotonic() - start
             report = dict(trial=trial, records=records, **summary(records), wall_s=elapsed,
                           checked_per_hour=len(records)*3600/elapsed)
+            if repeats > 1:
+                report["wave_stats"] = wave_stats
             write(folder / "trial.json", report)
             print("checked/h", report["checked_per_hour"], flush=True)
     return evaluate(out, preset)
@@ -249,8 +303,10 @@ def run(out, preset):
 def compare_trial(data, trial, keys, local=None):
     """Recompute rates from successful native process intervals, keeping local group boundaries."""
     rows = data["records"]
-    require(data["trial"] == trial and len(rows) == 6*trial["groups"]
-            and [r["key"] for r in rows] == keys and len(set(keys)) == len(keys),
+    repeats = trial.get("repeats", 1)
+    expected_keys = keys if repeats == 1 else [f"r{rep}/{k}" for rep in range(repeats) for k in keys]
+    require(data["trial"] == trial and len(rows) == 6*trial["groups"]*repeats
+            and [r["key"] for r in rows] == expected_keys and len(set(expected_keys)) == len(expected_keys),
             "Incomplete, duplicated or reordered trial")
     require(all(r["threads"] == trial["threads"] and r["exit_code"] == r["exit_errors"]
                 == r["max_mass_residual"] == 0 for r in rows), "Invalid native receipt")
@@ -271,9 +327,24 @@ def compare_trial(data, trial, keys, local=None):
                       r["public_observation_sha256"]) for r in group}) == 1 for group in groups)
     stats.update(trial=trial, paired_prefix_groups=paired, wall_s=data["wall_s"],
                  checked_per_hour=len(rows)*3600/data["wall_s"])
+    if repeats > 1 and "wave_stats" in data:
+        ws = data["wave_stats"]
+        require(len(ws) == repeats, "Incomplete soak wave statistics")
+        bphs = [w["branches_per_hour"] for w in ws]
+        mems = [w["memory"]["mem_available_mb"] for w in ws if "mem_available_mb" in w.get("memory", {})]
+        stats["soak_stability"] = {
+            "waves": repeats,
+            "first_wave_bph": bphs[0],
+            "last_wave_bph": bphs[-1],
+            "min_wave_bph": min(bphs),
+            "max_wave_bph": max(bphs),
+            "tail_to_head_ratio": bphs[-1] / bphs[0] if bphs[0] > 0 else 0.0,
+            "min_mem_available_mb": min(mems) if mems else None,
+        }
     if local is not None:
+        base_key = (lambda k: k.split("/", 1)[-1]) if repeats > 1 else (lambda k: k)
         require(all(local[k]["threads"] == 8 for k in keys), "Unexpected reference thread count")
-        total = sum(summary([local[row["key"]] for row in group])["span_s"] for group in groups)
+        total = sum(summary([local[base_key(row["key"])] for row in group])["span_s"] for group in groups)
         stats.update(local_group_seconds=total, local_group_rate=3600*len(rows)/total,
                      rate_ratio=total/stats["span_s"])
     return stats

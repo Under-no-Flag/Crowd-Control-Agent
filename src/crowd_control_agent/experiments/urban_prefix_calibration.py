@@ -63,9 +63,15 @@ def verify_prefix(branch, job, issue, cameras):
             and not receipt["pending_at_initial_frame"] and not receipt["exit_errors"]
             and receipt["desired_arrivals"] == len(job["roster"]), f"Incomplete native prefix at {branch}")
     expected_threads = job.get("simulation_threads", THREADS)
-    expected_max_workers = 24 if expected_threads == 1 else MAX_WORKERS
     require(expected_threads in (1, THREADS), "Unexpected prefix thread count")
     process = read(branch/"gate1_process.json")
+    if expected_threads == 1:
+        recorded_limit = process.get("host_slot_limit", urban_wine.DEFAULT_WINE_WORKERS)
+        require(type(recorded_limit) is int and 1 <= recorded_limit <= urban_wine.MAX_WINE_WORKERS,
+                f"Invalid Wine slot limit at {branch}")
+        expected_max_workers = recorded_limit
+    else:
+        expected_max_workers = MAX_WORKERS
     if "dispatch_task_id" in process:
         # The dispatch agent records a process count, not a local PID list.
         other_processes = process.get("runtime", {}).get("resources_before", {}).get("native_processes")
@@ -298,13 +304,14 @@ def design_inputs(root, preset):
 
 def command(args, preset):
     wine = sys.platform == "linux"
-    threads, max_workers = (1, 24) if wine else (THREADS, MAX_WORKERS)
+    threads, max_workers = (1, urban_wine.DEFAULT_WINE_WORKERS) if wine else (THREADS, MAX_WORKERS)
+    worker_ceiling = urban_wine.MAX_WINE_WORKERS if wine else MAX_WORKERS
     preset = versioned_native_inputs.archive_override(args, preset)
     dispatch_config = getattr(args, "dispatch_config", None)
     stages = ("plan", "register", "collect", "evaluate", "verify")
     require(args.stage in stages and args.bank_dir is None
             and not any(getattr(args, key) for key in ("initializer", "policy", "assessment"))
-            and args.workers in ((None, *range(1, max_workers + 1)) if args.stage == "collect" else (None,)),
+            and args.workers in ((None, *range(1, worker_ceiling + 1)) if args.stage == "collect" else (None,)),
             "Use the registered prefix calibration with plan, register, collect, evaluate or verify")
     require(dispatch_config is None or args.stage == "collect", "Prefix dispatch applies only to collect")
     root = args.workspace.resolve()
@@ -406,7 +413,11 @@ def command(args, preset):
                       receipt["public_observation_rows"], file=sys.stderr, flush=True)
 
             if wine:
-                urban_wine.run_pool(args.workers or max_workers, run, jobs)
+                chosen = args.workers or max_workers
+                if chosen > urban_wine.DEFAULT_WINE_WORKERS:
+                    urban_wine.run_pool(chosen, run, jobs, slot_limit=chosen)
+                else:
+                    urban_wine.run_pool(chosen, run, jobs)
             else:
                 with ThreadPoolExecutor(max_workers=args.workers or max_workers) as pool:
                     list(pool.map(run, jobs))

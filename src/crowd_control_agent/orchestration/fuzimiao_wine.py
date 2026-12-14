@@ -14,6 +14,8 @@ from .wine_throughput import wait_console, win
 
 _worker = threading.local()
 _launch = threading.Lock()
+DEFAULT_WINE_WORKERS = 24
+MAX_WINE_WORKERS = 48
 
 
 def _live():
@@ -27,13 +29,15 @@ def _live():
     return sorted(ids)
 
 
-def run_pool(workers, function, tasks):
+def run_pool(workers, function, tasks, *, slot_limit=DEFAULT_WINE_WORKERS):
     cores = sorted(os.sched_getaffinity(0))
-    if len(cores) != 64 or not 1 <= workers <= 24:
-        raise ValueError("Expected 64 available CPUs and at most 24 workers")
-    cpus = iter(cores[-24:])
+    if (type(slot_limit) is not int or not 1 <= slot_limit <= MAX_WINE_WORKERS
+            or len(cores) != 64 or type(workers) is not int or not 1 <= workers <= slot_limit):
+        raise ValueError(f"Expected 64 available CPUs and at most {slot_limit} workers (ceiling {MAX_WINE_WORKERS})")
+    cpus = iter(cores[-slot_limit:])
     def start():
         _worker.cpu = next(cpus)
+        _worker.slot_limit = slot_limit
     with exclusive(Path.home()/".crowd-control-fzm-wine"):
         if _live():
             raise RuntimeError("Other MassMotion consoles are already active")
@@ -49,6 +53,7 @@ def run_native(folder, job, products, worker, key):
     receipt = folder/"gate1_receipt.json"
     process_path = folder/"gate1_process.json"
     cpu = _worker.cpu
+    limit = getattr(_worker, "slot_limit", DEFAULT_WINE_WORKERS)
     if job["simulation_threads"] != 1 or len(win(folder/"people.mmdb")) >= 185:
         raise ValueError("Wrong thread count or long path")
     files = [*products, receipt.name]
@@ -68,14 +73,14 @@ def run_native(folder, job, products, worker, key):
     with (folder/"gate1.log").open("wb") as log:
         with _launch:
             live = _live()
-            if len(live) >= 24:
+            if len(live) >= limit:
                 raise RuntimeError("Wine capacity exceeded")
             start = time_ns()
             process = subprocess.Popen(cmd, cwd=folder, env={**os.environ, key: win(path)},
                                        stdout=log, stderr=subprocess.STDOUT)
         code, affinity = wait_console(process, cpu)
         end = time_ns()
-    record = dict(started_unix_ns=start, finished_unix_ns=end, threads=1, host_slot_limit=24,
+    record = dict(started_unix_ns=start, finished_unix_ns=end, threads=1, host_slot_limit=limit,
                   exit_code=code, pid=process.pid, other_console_pids_at_start=live, affinity=affinity)
     write(process_path, record)
     result = read(receipt) if receipt.exists() else {}

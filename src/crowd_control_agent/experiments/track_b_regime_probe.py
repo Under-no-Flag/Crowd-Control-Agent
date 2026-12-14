@@ -205,6 +205,7 @@ def verify_sealed_record(path, expected_binding, expected_actions, *, wine=False
             build_facility_exceedance_summary(rows)
         for row in data["receipts"].values():
             native, process = row["receipt"], row["process"]
+            wine_limit = process.get("host_slot_limit", 24) if wine else MAX_WORKERS
             if (
                 native["success"] is not True
                 or native["sqlite_quick_check"] != "ok"
@@ -216,7 +217,8 @@ def verify_sealed_record(path, expected_binding, expected_actions, *, wine=False
                 or native["exit_errors"] != 0
                 or process["exit_code"] != 0
                 or not isinstance(process["other_console_pids_at_start"], list)
-                or len(process["other_console_pids_at_start"]) >= (24 if wine else MAX_WORKERS)
+                or (wine and (type(wine_limit) is not int or not 1 <= wine_limit <= 48))
+                or len(process["other_console_pids_at_start"]) >= wine_limit
                 or (wine and (process["affinity"]["samples"] < 1 or
                     process["affinity"]["last_mask"] != [process["affinity"]["cpu"]]))
             ):
@@ -1002,7 +1004,7 @@ def command(args, preset):
     scene_path = preset.get("scene_config") if isinstance(preset, dict) else None
     adapter = (read(root / scene_path).get("adapter") if isinstance(scene_path, str)
                and (root / scene_path).is_file() else None)
-    limit = 24 if adapter == "fzm_v3" and sys.platform == "linux" else MAX_WORKERS
+    limit = 48 if adapter == "fzm_v3" and sys.platform == "linux" else MAX_WORKERS
     validate_cli_args(args, worker_limit=limit)
     if adapter not in (None, "lkf_v3", "fzm_v3"):
         raise ValueError(f"Unknown Track B scene adapter: {adapter}")

@@ -1057,6 +1057,11 @@ def run_multi_order_evaluation(histories, adapter, *, manifest=None, budgets=DEF
             },
             "rejection_instrumented": any("rejection_counts" in (r["decision"] or {}).get("diagnostics", {})
                                           for r in rows),
+            "resolution_status_counts": {
+                status: sum((r["decision"] or {}).get("diagnostics", {}).get("resolution_status") == status
+                            for r in rows)
+                for status in ("resolved", "physically_infeasible", "model_incompatible", "budget_exhausted")
+            } if any("resolution_status" in (r["decision"] or {}).get("diagnostics", {}) for r in rows) else None,
             "summary": {view: summarize_replay(rows, view) for view in ("uniform", "centre", "worst")},
             "summary_by_eval_order_regime": {
                 view: summarize_replay(eval_rows, view) for view in ("uniform", "centre", "worst")

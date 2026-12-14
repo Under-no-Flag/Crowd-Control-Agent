@@ -158,8 +158,11 @@ def command(args, root, out, preset, summary):
                     return run_native(folder, job, PRODUCTS, WORKER, KEY)
                 massmotion.run_native_job(folder, job, PRODUCTS, WORKER, KEY)
             if wine:
-                from ..orchestration.fuzimiao_wine import run_pool
-                run_pool(workers, run_task, tasks(out, plan))
+                from ..orchestration.fuzimiao_wine import DEFAULT_WINE_WORKERS, run_pool
+                if workers > DEFAULT_WINE_WORKERS:
+                    run_pool(workers, run_task, tasks(out, plan), slot_limit=workers)
+                else:
+                    run_pool(workers, run_task, tasks(out, plan))
             else:
                 with reserve_workers(workers, THREADS), ThreadPoolExecutor(max_workers=workers) as pool:
                     for _ in pool.map(run_task, tasks(out, plan)):
