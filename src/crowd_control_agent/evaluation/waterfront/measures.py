@@ -50,6 +50,27 @@ def grid_metrics(sample, upper, sec, cfg):
     return dict(peak=int(n.max()),sustained=int(runs.max(initial=0)),bad_cell_seconds=len(bad))
 
 
+UPPER_FK_ZONES = (
+    ("F", -78.3, 40.4),
+    ("G", 40.4, 55.5),
+    ("H", 55.5, 207.9),
+    ("I", 207.9, 247.8),
+    ("J", 247.8, 436.9),
+    ("K", 436.9, 472.2),
+)
+
+
+def fk_grid_metrics(sample, upper, sec, cfg):
+    """Evaluate upper-deck F-K fine grid (default 5 m x 5 m) overall and per zone."""
+    fk_mask = upper & (sample["z"] >= UPPER_FK_ZONES[0][1]) & (sample["z"] <= UPPER_FK_ZONES[-1][2])
+    overall = grid_metrics(sample, fk_mask, sec, cfg)
+    by_zone = {
+        name: grid_metrics(sample, upper & (sample["z"] >= zlo) & (sample["z"] < zhi), sec, cfg)
+        for name, zlo, zhi in UPPER_FK_ZONES
+    }
+    return dict(overall, cell_m=cfg["platform_cell_m"], by_zone=by_zone)
+
+
 def queue_metrics(sample, sec, floor, target, ids, job, cfg):
     # Group slow visitors by their next native connection and origin floor.
     # Count a queue only when it reaches the gate and its radial bands touch.

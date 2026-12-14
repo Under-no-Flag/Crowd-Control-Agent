@@ -309,6 +309,121 @@ def load_fuzimiao_multi_order_bank(root, adapter=None, *, bank=None):
                            evaluation_sha256=reports[0] if direct else digest(reports), score_manifest_sha256=digest(seals))
 
 
+def _lkf_part(root, adapter):
+    from ..experiments import track_b_regime_probe as probe
+
+    plan = read(root / "probe_plan.json")
+    evaluation = read(root / "probe_evaluation.json")
+    plan_id = digest(plan)
+    _require(evaluation["probe_sha256"] == plan_id and plan["scene"] == adapter.scene
+             and evaluation["formal_benchmark_allowed"] is False and evaluation["included_in_main_denominator"] is False
+             and plan["formal_benchmark_allowed"] is False and plan["included_in_main_denominator"] is False,
+             "Changed or misbound LKF probe plan")
+    registered = plan["preset"]["candidates"]
+    actual = [
+        {
+            **{k: v for k, v in c.items() if k != "preissue_roster_sha256"},
+            "corner_states": [
+                {k: v for k, v in w.items() if k not in ("planned_population_sha256", "planned_arrivals")}
+                for w in c["corner_states"]
+            ],
+        }
+        for c in plan["candidates"]
+    ]
+    _require(registered == actual, "Changed registered LKF candidates")
+    groups = defaultdict(dict)
+    paths = []
+    for candidate in plan["candidates"]:
+        cid = candidate["id"]
+        match = re.fullmatch(r"([A-Za-z0-9][A-Za-z0-9_.-]*)_o(0|[1-9][0-9]*)", cid)
+        _require(match, f"Invalid LKF order candidate: {cid}")
+        group, index = match[1], int(match[2])
+        _require(index not in groups[group], f"Duplicate LKF candidate: {cid}")
+        groups[group][index] = (candidate, root, plan_id)
+        paths.extend(f"scores/{cid}/o0/w{i}.json" for i in range(len(candidate["corner_states"])))
+    _exact_score_inventory(root, paths)
+    expected = probe._evaluate(root, plan, plan_id)
+    _require(all(evaluation.get(k) == v for k, v in expected.items()), "Changed LKF probe evaluation")
+    return plan, groups
+
+
+def load_lkf_multi_order_bank(root, adapter=None, *, bank=None):
+    """Verify LKF v3 probe seals and join separately registered o0 panels by native order."""
+    from ..evaluation.lkf_replay import QUALITY
+    from ..experiments import track_b_regime_probe as probe
+    from ..methods.assessment.paper_b_v2.adapters.lkf import (
+        LKFSceneAdapter, load_lkf_task_from_bank, observation_path,
+    )
+
+    root = Path(root)
+    adapter = adapter or LKFSceneAdapter()
+    direct = (root / "probe_plan.json").is_file()
+    parts = [root] if direct else _parts(root, adapter.scene_id, "probe_evaluation.json")
+    groups, plans, reports = defaultdict(dict), [], []
+    for part in parts:
+        plan, candidates = _lkf_part(part, adapter)
+        if not direct:
+            _require("sources" in plan and (not plans or all(plan[k] == plans[0][k]
+                     for k in ("scene", "capacity", "protocol", "sources"))), "Mixed LKF part inputs")
+        plans.append(plan)
+        reports.append(sha(part / "probe_evaluation.json"))
+        for base, entries in candidates.items():
+            _require(not groups[base].keys() & entries.keys(), "Duplicate LKF candidate across parts")
+            groups[base].update(entries)
+    n = len(next(iter(groups.values()), {}))
+    _require(n >= 3 and all(set(g) == set(range(n)) for g in groups.values()),
+             "Require matching contiguous LKF orders (M >= 3)")
+    histories, seals = [], {}
+    for base, group in groups.items():
+        seeds = tuple(group[k][0]["seed"] for k in range(n))
+        _require(len(set(seeds)) == n, f"Require distinct LKF native seeds: {base}")
+        tasks, orders = [], []
+        for k in range(n):
+            candidate, part, plan_id = group[k]
+            cid = candidate["id"]
+            task = load_lkf_task_from_bank(part, f"lkf-{base}", adapter=adapter, candidate_id=cid)
+            _require(not tasks or (task.pool == tasks[0].pool and candidate["demand"] == group[0][0]["demand"]
+                                   and candidate.get("target_regime") == group[0][0].get("target_regime")),
+                     f"Changed ordered LKF corner states: {cid}")
+            tasks.append(task)
+            obs_hash = sha(observation_path(part, cid, first_corner=candidate["corner_states"][0]["id"]))
+            rows, prefixes = {}, set()
+            for i, world in enumerate(task.pool):
+                path = probe._score_path(part, cid, i)
+                box = read(path)
+                seal = box.pop("content_sha256")
+                _require(digest(box) == seal and set(box["quality"]) == QUALITY
+                         and all(v is True for v in box["quality"].values()), f"Invalid LKF seal or quality: {path}")
+                seals[path.resolve().relative_to(root.resolve()).as_posix()] = seal
+                corner = candidate["corner_states"][i]
+                _require(box["binding"] == probe._binding(plan_id, candidate, i, corner),
+                         f"Misbound LKF cell: {path}")
+                for arm, receipt in box["receipts"].items():
+                    native = receipt["receipt"]
+                    _require(native["seed"] == seeds[k] and native["action"] == arm
+                             and native["public_observation_sha256"] == obs_hash
+                             and native.get("population_sha256") == corner.get("planned_population_sha256"),
+                             f"Mispaired LKF receipt: {path}")
+                    prefixes.add(native["preissue_state_sha256"])
+                rows[world.world_id] = {
+                    arm: signed_archive_outcome(
+                        BranchOutcome(**box["scores"][arm], facility_summaries=box["facility_summaries"][arm]),
+                        adapter.duration_thresholds,
+                    )
+                    for arm in task.actions
+                }
+            _require(len(prefixes) == 1, f"Mixed LKF prefixes: {cid}")
+            for arms in rows.values():
+                arms["u0"] = replace(arms["u0"], effective=False)
+            orders.append(rows)
+        histories.append(_history(tasks[0], bank or root.name, seeds, orders, {}, tasks))
+    return histories, dict(path=str(root), scene_id=adapter.scene_id, track="B", certification_orders=n,
+                           formal_benchmark_allowed=False, final_evaluation_used=False,
+                           probe_sha256=digest(plans[0] if direct else plans),
+                           evaluation_sha256=reports[0] if direct else digest(reports),
+                           score_manifest_sha256=digest(seals))
+
+
 def _bund_outcome(branch, action, cfg):
     margins, records = {}, []
     persistence = cfg["persistence_s"]
@@ -897,6 +1012,8 @@ class _PublicMacroCache:
 def load_bank(bank_root, adapter, *, task_loader, bank_label):
     if adapter.scene_id == "bund_v2041_crossing_r3b":
         histories, manifest = load_bund_multi_order_bank(bank_root, adapter, bank=bank_label)
+    elif adapter.scene_id == "lkf_mode_b_v3":
+        histories, manifest = load_lkf_multi_order_bank(bank_root, adapter, bank=bank_label)
     elif adapter.scene_id == "fuzimiao_qinhuai_b3" or (Path(bank_root) / "probe_plan.json").is_file():
         histories, manifest = load_fuzimiao_multi_order_bank(bank_root, adapter, bank=bank_label)
     else:

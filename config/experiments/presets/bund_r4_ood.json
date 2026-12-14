@@ -1,0 +1,12 @@
+{
+  "id": "bund_r4_ood",
+  "benchmark": "paper_b_multiscene_track_a",
+  "adapter": "bund_v2041_r4",
+  "stage_mode": "ood_6stair",
+  "model": "models/bund/bund_v2041_r4.mm",
+  "model_sha256": "fa39e683f72eeafbb8890f8179c1c094da32f51fdf57762f955dbbf114798c0b",
+  "protocol": "config/experiments/waterfront/protocol_track_a_v1.json",
+  "histories_file": "config/experiments/waterfront/histories_track_a_v1.json",
+  "active_splits": ["ood"],
+  "certification_orders": 3
+}

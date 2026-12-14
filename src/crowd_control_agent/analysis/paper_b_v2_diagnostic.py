@@ -1574,11 +1574,15 @@ def _resolve_bank_adapter(bank_root, workspace):
         else:
             plan = next(iter(sorted(Path(bank_root).glob("*/probe_plan.json"))), plan)
     if plan.is_file():
-        if read(plan)["preset"].get("adapter") == "bund_v2041":
+        loaded = read(plan)
+        if loaded["preset"].get("adapter") == "bund_v2041":
             from ..methods.assessment.paper_b_v2.adapters import BundSceneAdapter, load_bund_task_from_order
             return BundSceneAdapter(workspace), load_bund_task_from_order
+        if loaded.get("scene", {}).get("adapter") == "lkf_v3":
+            from ..methods.assessment.paper_b_v2.adapters import LKFSceneAdapter, load_lkf_task_from_bank
+            return LKFSceneAdapter(workspace), load_lkf_task_from_bank
         from ..methods.assessment.paper_b_v2.adapters import FuzimiaoSceneAdapter, load_fuzimiao_task_from_bank
-        _require(read(plan)["scene"]["adapter"] == "fzm_v3", "Unsupported multi-order probe adapter")
+        _require(loaded["scene"]["adapter"] == "fzm_v3", "Unsupported multi-order probe adapter")
         return FuzimiaoSceneAdapter(workspace), load_fuzimiao_task_from_bank
     reg_file = Path(bank_root) / "registration.json"
     release_file = Path(bank_root) / "release.json"

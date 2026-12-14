@@ -29,17 +29,43 @@ for num in (7, 10):
         CHANNEL[f"BC_Ramp{num:02d}_{j}"] = str(num)
 
 
-def targets(polys):
+R4_PORTAL_OVERRIDES = {
+    "WT_bN": (EAST, 10.2, -3.5),
+    "WT_bS": (EAST, 10.2, 8.5),
+    "WT_aCY": (EAST, 10.2, 1.5),
+    # Relocate WT_aJS south of widened JN_South to eliminate the 5.8 m northward overshoot & hairpin U-turn.
+    "WT_aJS": (SOUTH, 97.0, 424.0),
+}
+R4_HALF_XZ = {
+    "WT_aJS": (2.5, 1.5),
+    "WT_b6": (3.5, 1.5),
+    "WT_bJW": (1.5, 3.0),
+    "WT_bJN": (3.0, 1.5),
+    "WT_a5": (2.5, 1.5),
+}
+
+
+def targets(polys, *, revision=1):
+    if revision not in (1, 4):
+        raise ValueError(f"Unsupported waterfront demand revision: {revision}")
     coords = {f"WT_{side}{ch}": p for ch, pair in PAIRS.items() for side, p in zip("ab", pair)}
     coords.update(WT_west=(WEST, -186, 20), WT_north=(LOW, 49, -191), WT_south=(SOUTH, 129, 475),
                   WT_park=(UP, 65, 118), WT_mid=(UP, 69, 196), WT_gallery=(UP, 96, 305),
                   WT_bend=(UP, 76, -125), WT_square=(LOW, 36, -19), WT_river=(LOW, 39, 185))
+    if revision == 4:
+        coords.update(R4_PORTAL_OVERRIDES)
     out = {}
     for name, (floor, x, z) in coords.items():
-        radius = .7 if name == "WT_a8" else 1.15
-        if not polys[floor].covers(s.box(x-radius, z-radius, x+radius, z+radius)):
-            raise ValueError("Portal leaves floor: "+name)
-        out[name] = dict(floor=floor, xyz=[x, LEVEL[floor], z], radius=radius)
+        if revision == 4 and name in R4_HALF_XZ:
+            dx, dz = R4_HALF_XZ[name]
+            if not polys[floor].covers(s.box(x - dx, z - dz, x + dx, z + dz)):
+                raise ValueError("R4 wide portal leaves floor: " + name)
+            out[name] = dict(floor=floor, xyz=[x, LEVEL[floor], z], radius=max(dx, dz), half_xz=[dx, dz])
+        else:
+            radius = .7 if name == "WT_a8" else 1.15
+            if not polys[floor].covers(s.box(x-radius, z-radius, x+radius, z+radius)):
+                raise ValueError("Portal leaves floor: "+name)
+            out[name] = dict(floor=floor, xyz=[x, LEVEL[floor], z], radius=radius)
     return out
 
 

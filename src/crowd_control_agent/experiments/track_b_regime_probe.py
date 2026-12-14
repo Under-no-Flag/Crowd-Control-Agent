@@ -1004,7 +1004,7 @@ def command(args, preset):
     scene_path = preset.get("scene_config") if isinstance(preset, dict) else None
     adapter = (read(root / scene_path).get("adapter") if isinstance(scene_path, str)
                and (root / scene_path).is_file() else None)
-    limit = 48 if adapter == "fzm_v3" and sys.platform == "linux" else MAX_WORKERS
+    limit = 48 if adapter in ("fzm_v3", "lkf_v3") and sys.platform == "linux" else MAX_WORKERS
     validate_cli_args(args, worker_limit=limit)
     if adapter not in (None, "lkf_v3", "fzm_v3"):
         raise ValueError(f"Unknown Track B scene adapter: {adapter}")
@@ -1018,7 +1018,7 @@ def command(args, preset):
     if adapter == "lkf_v3":
         from .lkf_track_b import command as lkf_command
         out = ((args.out or root/"native_banks").resolve() / preset["id"]).resolve()
-        validate_cli_args(args, out_root=out)
+        validate_cli_args(args, out_root=out, worker_limit=limit)
         return lkf_command(args, root, out, preset, summary)
     if args.stage == "plan":
         return summary

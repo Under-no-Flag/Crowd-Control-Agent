@@ -30,8 +30,11 @@ def assemble(job, path):
         profile.set_speed_distribution(mm.Distribution.create_normal(1.05, 1.65, 1.32, .13))
         for key, spot in job["targets"].items():
             x, h, z = spot["xyz"]
-            d = spot["radius"]
-            points = [mm.Vec2d(x+dx, z+dz) for dx, dz in [(-d,-d), (d,-d), (d,d), (-d,d)]]
+            if "half_xz" in spot:
+                dx, dz = spot["half_xz"]
+            else:
+                dx = dz = spot["radius"]
+            points = [mm.Vec2d(x+sx, z+sz) for sx, sz in [(-dx,-dz), (dx,-dz), (dx,dz), (-dx,dz)]]
             p.create_portal(key, mm.MeshGeometry.create_flat_polygon(h, points)).set_visible(False)
         p.save(str(path))
     finally:
@@ -40,10 +43,15 @@ def assemble(job, path):
     # the surveyed goal lines (including the 10 mm marker lift on four stairs).
     tree = ET.parse(str(path))
     objects = tree.getroot().find("Objects")
+    res_map = {"50cm": ("SurfaceMapResolution50cm", "0"),
+               "20cm": ("SurfaceMapResolution20cm", "1"),
+               "10cm": ("SurfaceMapResolution10cm", "2")}
+    custom_res = network.get("surface_resolutions") or {}
     for floor in network["floors"]:
         data = objects.find(floor["name"]+"/Attributes/AttrSurfaceMapResolution/Data")
-        data.find("EnumString").set("v", "SurfaceMapResolution50cm")
-        data.find("EnumValue").set("v", "0")
+        enum_str, enum_val = res_map[custom_res.get(floor["name"], "50cm")]
+        data.find("EnumString").set("v", enum_str)
+        data.find("EnumValue").set("v", enum_val)
     for row in network["connections"]:
         obj = objects.find(row["name"])
         gate = obj.find("Attributes/AttrCEActorGateDefaultState/Data")

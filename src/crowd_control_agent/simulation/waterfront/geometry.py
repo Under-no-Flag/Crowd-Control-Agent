@@ -46,7 +46,9 @@ def center(line):
     return [sum(v)/len(v) for v in zip(*line)]
 
 
-def compile_network(layout, overlay):
+def compile_network(layout, overlay, *, revision=1):
+    if revision not in (1, 4):
+        raise ValueError(f"Unsupported waterfront geometry revision: {revision}")
     old = layout["network"]
     floors = {r["name"]: {k: r[k] for k in ("kind", "name", "vertices", "faces")} for r in old["floors"]}
     polys = {r["name"]: shape(r["polygon"]) for r in old["floors"]}
@@ -80,12 +82,25 @@ def compile_network(layout, overlay):
         floors[name] = mesh(name, poly, .13)
     # Insert three landing spans from horizontal sections through real treads.
     north = s.union_all([p for k, p in jin.items() if "北端接入口" in k])
-    links["JN_North"] = segment("JN_North", (58, .13, north.bounds[1]-2.5),
-                                (59, 1.148, north.bounds[3]+3), 6)
-    for name, group, z, width in [("JN_West", "北段长阶", 275, 4), ("JN_South", "南段长阶", 417, 4)]:
-        span = s.union_all([p for k, p in jin.items() if group in k]).intersection(s.LineString([(0, z), (150, z)]))
-        links[name] = segment(name, (span.bounds[0]-1.8, .16, z+.8),
-                              (span.bounds[2]+1.8, 1.178, z-.8), width)
+    if revision == 4:
+        polys[EAST] = major(polys[EAST], 100)
+        floors[EAST] = mesh(EAST, polys[EAST], LEVEL[EAST])
+        links["JN_North"] = segment("JN_North", (60.5, .13, 262.0),
+                                    (60.5, 1.148, 270.2), 8.0)
+        span_w = s.union_all([p for k, p in jin.items() if "北段长阶" in k]).intersection(s.LineString([(0, 288), (150, 288)]))
+        links["JN_West"] = segment("JN_West", (span_w.bounds[0]-1.8, .16, 288+.8),
+                                   (span_w.bounds[2]+1.8, 1.178, 288-.8), 10.0)
+        links["JN_South"] = segment("JN_South", (92.62, .16, 411.56),
+                                    (101.19, 1.178, 407.02), 12)
+        links["BC_ChenYiWestStair"] = segment("BC_ChenYiWestStair", (13.25, -1.17, 0.0),
+                                              (27.0, .13, 0.0), 8.0, "stair")
+    else:
+        links["JN_North"] = segment("JN_North", (58, .13, north.bounds[1]-2.5),
+                                    (59, 1.148, north.bounds[3]+3), 6)
+        for name, group, z, width in [("JN_West", "北段长阶", 275, 4), ("JN_South", "南段长阶", 417, 4)]:
+            span = s.union_all([p for k, p in jin.items() if group in k]).intersection(s.LineString([(0, z), (150, z)]))
+            links[name] = segment(name, (span.bounds[0]-1.8, .16, z+.8),
+                                  (span.bounds[2]+1.8, 1.178, z-.8), width)
     v = meshes["07号_连续缓坡"]["vertices"]
     axes = [center([[v[i][0], v[i][2], -v[i][1]] for i in pair])
             for pair in [(0, 1), (3, 2), (9, 8), (13, 12), (17, 16), (21, 20), (25, 24), (29, 28)]]
@@ -110,7 +125,12 @@ def compile_network(layout, overlay):
         end = at(1+2.45/length if i == 2 else (i+1)/3)
         links[name] = segment(name, start, end, 3.8, "ramp")
     name = "BC_CrossNanjingNorth"
-    links[name] = segment(name, (-12, -1.04, 1), (12, -1.17, -3), 6, "ramp")
+    if revision == 4:
+        # Shorten both Nanjing crossing ramps to X=8 on RiverRoad, opening a 4.17 m flat apron west of ChenYi stair.
+        links[name] = segment(name, (-12, -1.04, 1), (8, -1.17, -3), 6, "ramp")
+        links["BC_CrossNanjingSouth"] = segment("BC_CrossNanjingSouth", (-12, -1.04, 12), (8, -1.17, 8), 6, "ramp")
+    else:
+        links[name] = segment(name, (-12, -1.04, 1), (12, -1.17, -3), 6, "ramp")
     # Replace only the two crossings at Nanjing. Beijing remains a legal bypass.
     if polys[LOW].intersection(polys[JIN]).area > .001:
         raise ValueError("Duplicate raised-square walking surface")
@@ -131,7 +151,7 @@ def compile_network(layout, overlay):
                     "Stair09": [JIN, UP], "BC_ChenYiWestStair": [EAST, LOW],
                     "BC_NorthSidewalkJoin": [WEST, "BC_WestNorthSidewalk"],
                     "BC_CrossBeijing": ["BC_WestNorthSidewalk", LOW]}.get(n, [LOW, UP])
-        if n == "JN_North":
+        if n == "JN_North" or (revision == 4 and n == "BC_ChenYiWestStair"):
             row["explicit_goal_lines"] = [[[x, y+.01, z] for x,y,z in line] for line in row["explicit_goal_lines"]]
         lines = row["explicit_goal_lines"]
         edges[n] = dict(ends=ends, centers=list(map(center, lines)), width=min(dist(*line) for line in lines))
@@ -139,6 +159,20 @@ def compile_network(layout, overlay):
             p = center(line)
             if polys[floor].distance(s.Point(p[0], p[2])) > .16:
                 raise ValueError(f"Disconnected endpoint {n} {floor} {p}")
-    return dict(floors=list(floors.values()), connections=list(links.values()), edges=edges,
-                source=overlay["source_sha256"], axis07=axes,
-                area={k: round(poly.area, 2) for k, poly in polys.items()}), polys
+            if revision == 4 and not n.startswith("Stair34"):
+                for end_pt in line:
+                    ep = s.Point(end_pt[0], end_pt[2])
+                    if not polys[floor].contains(ep) or polys[floor].boundary.distance(ep) < .24:
+                        raise ValueError(f"R4 goal-line endpoint clearance <0.24m: {n} {floor} {end_pt}")
+    result = dict(floors=list(floors.values()), connections=list(links.values()), edges=edges,
+                  source=overlay["source_sha256"], axis07=axes,
+                  area={k: round(poly.area, 2) for k, poly in polys.items()})
+    if revision == 4:
+        res = {f["name"]: "20cm" for f in result["floors"]}
+        res[WEST] = "50cm"
+        for mid in ("BC_Ramp07Mid1", "BC_Ramp07Mid2", "BC_Ramp10Mid1", "BC_Ramp10Mid2"):
+            if mid in res:
+                res[mid] = "10cm"
+        result["revision"] = 4
+        result["surface_resolutions"] = res
+    return result, polys

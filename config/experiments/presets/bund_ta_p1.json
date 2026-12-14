@@ -1,0 +1,14 @@
+{
+  "id": "bund_ta_p1",
+  "benchmark": "paper_b_multiscene_track_a",
+  "adapter": "bund_v2041_r4",
+  "stage_mode": "prefix_calibration",
+  "model": "models/bund/bund_v2041_r4.mm",
+  "model_sha256": "fa39e683f72eeafbb8890f8179c1c094da32f51fdf57762f955dbbf114798c0b",
+  "protocol": "config/experiments/waterfront/protocol_track_a_v1.json",
+  "histories_file": "config/experiments/waterfront/histories_track_a_v1.json",
+  "active_splits": ["calibration"],
+  "stock_levels_people": [70, 220],
+  "remaining_dwell_s": 90,
+  "seeds_per_level": 2
+}

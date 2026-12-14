@@ -1,0 +1,103 @@
+{
+  "id": "paper_b_lkf_dual_track_v1",
+  "schema": 2,
+  "version": "1.0",
+  "status": "prospective_dual_track_registration",
+  "draw_namespace": "paper_b_lkf_dual_track_v1",
+  "issue_s": 180,
+  "sample_period_s": 5,
+  "pool_size": 32,
+  "tau_cond": 0.2,
+  "pool_noise_fraction": 0.15,
+  "retain_transient_native": false,
+  "stop_rule": "fixed_input_strata_zero_rejection",
+  "random_streams": {
+    "search": 8,
+    "label_certification": 5,
+    "final_evaluation": 5
+  },
+  "load_strata": [
+    {
+      "name": "low",
+      "feature": "core_entry_people_min",
+      "min_inclusive": 40,
+      "max_exclusive": 75
+    },
+    {
+      "name": "mid",
+      "feature": "core_entry_people_min",
+      "min_inclusive": 82,
+      "max_exclusive": 115
+    },
+    {
+      "name": "high",
+      "feature": "core_entry_people_min",
+      "min_inclusive": 122,
+      "max_exclusive": 158
+    },
+    {
+      "name": "extreme",
+      "feature": "core_entry_people_min",
+      "min_inclusive": 168,
+      "max_exclusive": 215
+    }
+  ],
+  "track_a": {
+    "name": "natural_stratified_main",
+    "admission_rule": "zero_rejection_on_quality_pass",
+    "oracle_version": 2,
+    "mece_regimes": ["0", "I", "II", "III", "IV-a", "IV-b"],
+    "expected_split_counts": {
+      "calibration": 10,
+      "validation": 24
+    },
+    "seed_boundary_policy": "flag_and_retain"
+  },
+  "track_b": {
+    "name": "macro_prescreened_stress",
+    "included_in_main_denominator": false,
+    "formal_benchmark_allowed": false,
+    "targets": [
+      "scarce_counterexample",
+      "regime_iii_reversal",
+      "regime_ii_verifiable",
+      "map_trap_reversal"
+    ]
+  },
+  "feature_bounds": {
+    "core_stock_people": [8, 52],
+    "core_residual_dwell_s": [10, 95],
+    "entry_surge_multiplier": [0.55, 1.70],
+    "uphill_lkf_share": [0.25, 0.80],
+    "queen_lateral_multiplier": [0.55, 1.75]
+  },
+  "feature_units": {
+    "core_stock_people": "t=0 long-dwell residents committed inside core frontages",
+    "core_residual_dwell_s": "seconds of unobserved post-issue frontage dwell",
+    "entry_surge_multiplier": "multiplier on core/return entry flow curves",
+    "uphill_lkf_share": "uphill entry fraction of total core/return demand",
+    "queen_lateral_multiplier": "multiplier on Queen's Road Central lateral flows"
+  },
+  "special": {
+    "ood": {
+      "count": 12,
+      "status": "registered_track_b",
+      "change": "temporary_complete_closure",
+      "closed_link": "wingwah_1",
+      "remaining_alternate_link": "woon",
+      "apply_at_issue": true,
+      "training_overlap_allowed": false
+    },
+    "condition_verification": {
+      "split": "validation",
+      "target_regime": "II",
+      "sensors": ["north_tail", "core_lower"],
+      "wait_s": [0, 10, 20, 40],
+      "observation_variants": ["clean", "correlated_15pct_noise", "late", "missing"]
+    },
+    "main_comparison": {
+      "online_budget": 32,
+      "observation_noise_fraction": [0, 0.15]
+    }
+  }
+}

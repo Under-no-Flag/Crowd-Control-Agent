@@ -1,0 +1,103 @@
+{
+  "id": "paper_b_fuzimiao_dual_track_v1",
+  "schema": 2,
+  "version": "1.0",
+  "status": "prospective_dual_track_registration",
+  "draw_namespace": "paper_b_fuzimiao_dual_track_v1",
+  "issue_s": 300,
+  "sample_period_s": 15,
+  "pool_size": 32,
+  "tau_cond": 0.2,
+  "pool_noise_fraction": 0.15,
+  "retain_transient_native": false,
+  "stop_rule": "fixed_input_strata_zero_rejection",
+  "random_streams": {
+    "search": 8,
+    "label_certification": 5,
+    "final_evaluation": 5
+  },
+  "load_strata": [
+    {
+      "name": "low",
+      "feature": "crossing_people_min",
+      "min_inclusive": 28,
+      "max_exclusive": 52
+    },
+    {
+      "name": "mid",
+      "feature": "crossing_people_min",
+      "min_inclusive": 76,
+      "max_exclusive": 98
+    },
+    {
+      "name": "high",
+      "feature": "crossing_people_min",
+      "min_inclusive": 106,
+      "max_exclusive": 136
+    },
+    {
+      "name": "extreme",
+      "feature": "crossing_people_min",
+      "min_inclusive": 158,
+      "max_exclusive": 194
+    }
+  ],
+  "track_a": {
+    "name": "natural_stratified_main",
+    "admission_rule": "zero_rejection_on_quality_pass",
+    "oracle_version": 2,
+    "mece_regimes": ["0", "I", "II", "III", "IV-a", "IV-b"],
+    "expected_split_counts": {
+      "calibration": 10,
+      "validation": 24
+    },
+    "seed_boundary_policy": "flag_and_retain"
+  },
+  "track_b": {
+    "name": "macro_prescreened_stress",
+    "included_in_main_denominator": false,
+    "formal_benchmark_allowed": false,
+    "targets": [
+      "scarce_counterexample",
+      "regime_iii_reversal",
+      "regime_ii_verifiable",
+      "map_trap_reversal"
+    ]
+  },
+  "feature_bounds": {
+    "square_blind_stock_people": [16, 128],
+    "square_residual_dwell_s": [60, 260],
+    "crossing_people_min": [24, 200],
+    "south_share": [0.35, 0.75],
+    "perimeter_secondary_multiplier": [0.60, 1.50]
+  },
+  "feature_units": {
+    "square_blind_stock_people": "people placed at t=0 inside floor_square_inner",
+    "square_residual_dwell_s": "seconds of unobserved remaining plaza dwell after issue_s=300",
+    "crossing_people_min": "bidirectional Qinhuai river crossing demand (people/min)",
+    "south_share": "southbound fraction of total river crossing demand",
+    "perimeter_secondary_multiplier": "multiplier on north/east/south-bank secondary routes"
+  },
+  "special": {
+    "ood": {
+      "count": 12,
+      "status": "registered_track_b",
+      "change": "temporary_complete_closure",
+      "closed_link": "wenyuan_deck_n",
+      "remaining_alternate_link": "pingjiang_bridge",
+      "apply_at_issue": true,
+      "training_overlap_allowed": false
+    },
+    "condition_verification": {
+      "split": "validation",
+      "target_regime": "II",
+      "sensors": ["square_access_w", "wenyuan_deck_n"],
+      "wait_s": [0, 10, 20, 40],
+      "observation_variants": ["clean", "correlated_15pct_noise", "late", "missing"]
+    },
+    "main_comparison": {
+      "online_budget": 32,
+      "observation_noise_fraction": [0, 0.15]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "wcr4s",
+  "benchmark": "paper_b_track_b_regime_probe",
+  "adapter": "bund_v2041",
+  "revision": 4,
+  "stage": "repro_smoke",
+  "geometry_preset": "wt41g4",
+  "seed": 24121205,
+  "duration_s": 1200,
+  "include_smoke": true,
+  "actions": ["u0", "east40", "west40"],
+  "worlds": [
+    [160, 60, 0, 300]
+  ],
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false,
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef"
+}

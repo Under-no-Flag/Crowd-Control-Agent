@@ -56,6 +56,9 @@ def command(args, preset):
     if preset.get("revision") == 3:
         from .crossing import command as crossing
         return crossing(args, root, out, preset)
+    if preset.get("revision") == 4:
+        from .r4 import command as r4_command
+        return r4_command(args, root, out, preset)
     if (not out.is_relative_to((root/"native_banks").resolve()) or (set(preset)-{"revision","itineraries"}) != {"benchmark","adapter","stage","multiplier","seed","id","formal_benchmark_allowed",
                         "included_in_main_denominator","engine_sha256"} or preset["id"] != args.preset
             or preset["formal_benchmark_allowed"] is not False or preset["included_in_main_denominator"] is not False

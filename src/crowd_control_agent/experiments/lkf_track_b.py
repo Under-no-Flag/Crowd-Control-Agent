@@ -1,12 +1,15 @@
 """Opt-in local Track B adapter for the frozen Lan Kwai Fong v3 scene."""
 
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+import os
 from pathlib import Path
 import ast
+import sys
 import xml.etree.ElementTree as ET
 
 from ..evaluation import lkf_replay
 from ..orchestration.native_capacity import MAX_WORKERS, THREADS, reserve_workers
+from ..orchestration.wine_throughput import win
 from ..provenance import digest, exclusive, freeze, read, sha
 from ..simulation import lkf_scene, lkf_control_geometry, lkf_gate2_native as gates, massmotion
 from . import track_b_regime_probe as probe
@@ -117,11 +120,17 @@ def _check_registration(scene, protocol, capacity, layout):
 
 
 def design(root, out, preset):
+    wine = sys.platform == "linux"
     scene, capacity, protocol, raw_layout = [read(root / preset[k]) for k in
                                              ("scene_config", "capacity_config", "protocol", "layout_config")]
     longest = path_preflight(out, preset["candidates"], scene["actions"])
+    _require(len(longest) + (2 if wine else 0) < 185,
+             f"LKF resolved people.mmdb path must be < 185 characters: {len(longest) + (2 if wine else 0)}")
     _require(isinstance(preset["id"], str) and len(preset["id"]) <= 20 and
              all(len(c["id"]) <= 20 for c in preset["candidates"]), "Use short LKF preset and candidate IDs")
+    if preset.get("engine_sha256") is not None:
+        console = Path(os.environ["MM_CONSOLE"]) if wine else massmotion.CONSOLE
+        _require(sha(console) == preset["engine_sha256"], "Unexpected MassMotion engine for LKF")
     _require(sha(root/scene["model"]) == scene["model_sha256"] and
              sha(root/scene["geometry"]) == scene["geometry_sha256"], "Frozen LKF asset SHA-256 mismatch")
     geo = read(root/scene["geometry"])
@@ -146,19 +155,28 @@ def design(root, out, preset):
         candidates.append({**candidate, "target_regime": candidate.get("target_regime"), "corner_states": records,
                            "preissue_roster_sha256": prefixes.pop()})
     sources = {key: sha(root / preset[key]) for key in ("scene_config", "capacity_config", "protocol", "layout_config")}
-    for rel in ("experiments/lkf_track_b.py", "experiments/track_b_regime_probe.py",
-                "evaluation/lkf_replay.py", "evaluation/urban_oracle_v2.py", "simulation/urban_geometry.py",
-                "simulation/urban_control_geometry.py", "simulation/massmotion.py", "simulation/urban_gate1_sdk.py",
-                "simulation/lkf_scene.py", "simulation/lkf_control_geometry.py", "simulation/lkf_control_geometry_sdk.py",
-                "simulation/lkf_gate2_native.py", "simulation/lkf_gate1_sdk.py"):
-        sources[rel] = sha(PACKAGE/rel)
-    return {
+    src_files = [
+        "experiments/lkf_track_b.py", "experiments/track_b_regime_probe.py",
+        "evaluation/lkf_replay.py", "evaluation/urban_oracle_v2.py", "simulation/urban_geometry.py",
+        "simulation/urban_control_geometry.py", "simulation/massmotion.py", "simulation/urban_gate1_sdk.py",
+        "simulation/lkf_scene.py", "simulation/lkf_control_geometry.py", "simulation/lkf_control_geometry_sdk.py",
+        "simulation/lkf_gate2_native.py", "simulation/lkf_gate1_sdk.py",
+    ]
+    if wine:
+        src_files.extend(("orchestration/lkf_wine.py", "orchestration/fuzimiao_wine.py", "orchestration/wine_throughput.py"))
+    for rel in src_files:
+        sources[rel] = sha(PACKAGE / rel)
+    result = {
         "schema": 2, "adapter": ADAPTER, "scene": scene, "capacity": capacity, "protocol": protocol,
         "layout": compiled, "lines": lines, "routes": routes, "stop_limits_s": limits,
-        "preset": preset, "candidates": candidates, "people_mmdb_max_path": longest,
+        "preset": ({**preset, "dispatch_resources": {**preset["dispatch_resources"], "threads": 1}} if wine else preset),
+        "candidates": candidates, "people_mmdb_max_path": longest,
         "benchmark": probe.BENCHMARK, "track": probe.TRACK, "included_in_main_denominator": False,
         "formal_benchmark_allowed": False, "sources": sources,
     }
+    if wine:
+        result.update(wine=True, threads=1)
+    return result
 
 
 def _portals(layout):
@@ -206,15 +224,21 @@ def _model(root, out, design, run):
     folder = out/"m"
     model = folder/"controls.mm"
     scene, layout = design["scene"], design["layout"]
+    wine = bool(design.get("wine"))
+    path_fn = win if wine else str
     worker = SDK_DIR / "lkf_control_geometry_sdk.py"
-    job = {"mode": "build", "model": str(root/scene["model"]), "base_sha256": scene["model_sha256"],
-           "source_dir": str(SDK_DIR),
+    job = {"mode": "build", "model": path_fn(root/scene["model"]), "base_sha256": scene["model_sha256"],
+           "source_dir": path_fn(SDK_DIR),
            "layout": {k: layout[k] for k in ("base_parts", "extra_parts", "endpoints")},
            "source_sha256": {k: design["sources"][k] for k in ("simulation/lkf_control_geometry_sdk.py",
                                                                   "simulation/lkf_gate2_native.py",
                                                                   "simulation/urban_gate1_sdk.py")}}
     if run:
-        receipt = massmotion.run_native_job(folder, job, ["controls.mm"], worker, "CROWD_CONTROL_LKF_GEOMETRY")
+        if wine:
+            from ..orchestration import lkf_wine
+            receipt = lkf_wine.run_build(folder, job, ["controls.mm"], worker, "CROWD_CONTROL_LKF_GEOMETRY")
+        else:
+            receipt = massmotion.run_native_job(folder, job, ["controls.mm"], worker, "CROWD_CONTROL_LKF_GEOMETRY")
     else:
         receipt, _ = _read_native(folder, job, ["controls.mm"])
     _require(receipt["success"] and receipt["model_sha256"] == sha(model) and
@@ -224,15 +248,18 @@ def _model(root, out, design, run):
 
 def _job(root, design, model, data, history, action, network):
     scene, layout = design["scene"], design["layout"]
+    wine = bool(design.get("wine"))
+    path_fn = win if wine else str
+    threads = int(design.get("threads", THREADS))
     fps, issue = scene["fps"], scene["issue_s"]
     portals = _portals(layout)
     cameras = [{**cam, "public": key == "public_sensors",
                 "line": design["lines"].get(cam["ref"][6:], {}).get("line") if cam["ref"].startswith("route_") else None}
                for key in ("public_sensors", "verification_only_sensors") for cam in scene["observations"][key]]
-    return dict(mode="gate1", source_dir=str(SDK_DIR), model=str(model[0]), model_sha256=model[1],
-                geometry=str(root/scene["geometry"]),
+    return dict(mode="gate1", source_dir=path_fn(SDK_DIR), model=path_fn(model[0]), model_sha256=model[1],
+                geometry=path_fn(root/scene["geometry"]),
                 included_in_main_denominator=False, formal_benchmark_allowed=False,
-                geometry_sha256=scene["geometry_sha256"], action=action, simulation_threads=THREADS, seed=history["seed"],
+                geometry_sha256=scene["geometry_sha256"], action=action, simulation_threads=threads, seed=history["seed"],
                 fps=fps, issue_frame=issue*fps, stop_frame=(issue+scene["control_assumptions"]["control_duration_s"])*fps,
                 frames=(issue+scene["evaluation_window"]["after_issue_s"])*fps,
                 population=data, population_sha256=digest(data), portals=portals, external_nodes=sorted(lkf_scene.EXTERNAL),
@@ -260,83 +287,120 @@ def _check_smoke_clearance(receipt):
              f"Incomplete LKF smoke clearance: {departed}/{desired} departed (requires >= 95%)")
 
 
+def _verify_and_replay_branch(folder, job, layout, capacity, scene, smoke, wine):
+    receipt, files = _read_native(folder, job, PRODUCTS)
+    _require(receipt["native_database_sha256"] == files["people.mmdb"] and
+             receipt["public_observation_sha256"] == files["observations.json"], "Invalid LKF native receipt")
+    obs = read(folder/"observations.json")
+    public = {s["id"] for s in scene["observations"]["public_sensors"]}
+    _require(obs["issue_time"] == scene["issue_s"] and bool(obs["observations"]) and all(
+        x["camera"] in public and 0 <= x["observed_at"] <= x["available_at"] <= scene["issue_s"]
+        for x in obs["observations"]), "Non-causal or leaked LKF public observations")
+    result = lkf_replay.replay_branch(folder, job, layout, capacity, scene, receipt, smoke=smoke)
+    if smoke:
+        _check_smoke_clearance(receipt)
+    process = read(folder/"gate1_process.json")
+    expected_threads = 1 if wine else THREADS
+    slot_limit = process.get("host_slot_limit", 24) if wine else MAX_WORKERS
+    _require(type(receipt["simulation_threads"]) is int and receipt["simulation_threads"] == expected_threads
+             and type(process["threads"]) is int and process["threads"] == expected_threads
+             and process["exit_code"] == 0 and isinstance(process["other_console_pids_at_start"], list)
+             and (not wine or (type(slot_limit) is int and 1 <= slot_limit <= 48
+                               and process["affinity"]["samples"] >= 1
+                               and process["affinity"]["last_mask"] == [process["affinity"]["cpu"]]))
+             and len(process["other_console_pids_at_start"]) < slot_limit,
+             "LKF process receipt differs from registered native capacity")
+    return result, {"receipt": receipt, "process": process, "products": files, "job_sha256": digest(job)}
+
+
 def _collect(root, out, design, probe_digest, workers, *, run):
     scene, layout = design["scene"], design["layout"]
+    wine = bool(design.get("wine"))
     model = _model(root, out, design, run)
     network = lkf_scene.Network(read(root/scene["geometry"]), layout)
     worker = SDK_DIR / "lkf_gate1_sdk.py"
     smoke = design["preset"]["id"] == "lkf_g2"
     actions = [a["id"] for a in scene["actions"]]
-    count = 0
+
+    # Pre-build all (history, corner, action) jobs so Linux/Wine runs saturate 24-48 pinned cores.
+    work = []
     for history in design["candidates"]:
-        observed_prefixes = set()
         for member, corner in enumerate(history["corner_states"]):
-            path = probe._score_path(out, history["id"], member)
-            binding = probe._binding(probe_digest, history, member, corner)
             data = lkf_scene.build_roster(scene, layout, history["demand"], corner["state"],
                                           history["seed"], design["stop_limits_s"])
             _require(digest(data) == corner["planned_population_sha256"], "LKF roster differs from plan")
-            def branch(action):
+            jobs_by_arm = {}
+            for action in scene["actions"]:
                 arm = action["id"]
                 folder = branch_folder(out, history["id"], corner["id"], arm)
-                job = _job(root, design, model, data, history, action, network)
-                if run:
-                    massmotion.run_native_job(folder, job, PRODUCTS, worker, "CROWD_CONTROL_LKF_GATE1")
-                receipt, files = _read_native(folder, job, PRODUCTS)
-                _require(receipt["native_database_sha256"] == files["people.mmdb"] and
-                         receipt["public_observation_sha256"] == files["observations.json"], "Invalid LKF native receipt")
-                obs = read(folder/"observations.json")
-                public = {s["id"] for s in scene["observations"]["public_sensors"]}
-                _require(obs["issue_time"] == scene["issue_s"] and bool(obs["observations"]) and all(
-                    x["camera"] in public and 0 <= x["observed_at"] <= x["available_at"] <= scene["issue_s"]
-                    for x in obs["observations"]), "Non-causal or leaked LKF public observations")
-                result = lkf_replay.replay_branch(folder, job, layout, design["capacity"], scene, receipt, smoke=smoke)
-                if smoke:
-                    _check_smoke_clearance(receipt)
-                process = read(folder/"gate1_process.json")
-                _require(type(receipt["simulation_threads"]) is int and receipt["simulation_threads"] == THREADS
-                         and type(process["threads"]) is int and process["threads"] == THREADS
-                         and process["exit_code"] == 0 and isinstance(process["other_console_pids_at_start"], list)
-                         and len(process["other_console_pids_at_start"]) < MAX_WORKERS,
-                         "LKF process receipt differs from registered native capacity")
-                return arm, result, {"receipt": receipt, "process": process,
-                                     "products": files, "job_sha256": digest(job)}
+                jobs_by_arm[arm] = (folder, _job(root, design, model, data, history, action, network))
+            work.append((history, member, corner, jobs_by_arm))
 
-            # Recompute from sealed raw evidence at evaluate, rather than
-            # trusting an edited compact score or accepting an incomplete cohort.
-            with ThreadPoolExecutor(max_workers=workers) as executor:
-                records = list(executor.map(branch, scene["actions"]))
-            receipts = {arm: compact for arm, _, compact in records}
-            prefix = {(r["receipt"]["preissue_state_sha256"], r["receipt"]["public_observation_sha256"])
-                      for r in receipts.values()}
-            _require(len(prefix) == 1, "LKF paired branch prefixes disagree")
-            observed_prefixes.update(prefix)
-            _require(len(observed_prefixes) == 1, "LKF causal prefixes disagree across hidden corners")
-            payload = {"binding": binding, "quality": dict.fromkeys(sorted(lkf_replay.QUALITY), True),
-                       "scores": {a: {k: res[k] for k in ("margin", "J", "effective")} for a, res, _ in records},
-                       "facility_summaries": {a: res["facility_summaries"] for a, res, _ in records},
-                       "zone_metrics": {a: {k: res[k] for k in ("peak_zone_people", "zone_person_s", "terminal_unserved")}
-                                        for a, res, _ in records},
-                       "receipts": receipts, "included_in_main_denominator": False, "formal_benchmark_allowed": False}
-            sealed = {**payload, "content_sha256": digest(payload)}
-            if run:
-                freeze(path, sealed)
-            verified = probe.verify_sealed_record(path, binding, actions)
-            _require(digest(verified) == digest(payload) and set(verified["quality"]) == lkf_replay.QUALITY and
-                     all(verified["quality"].values()), "LKF sealed quality/score differs from the measured evidence")
-            count += 1
+    if run and wine:
+        from ..orchestration import lkf_wine
+        flat = [(folder, job) for _, _, _, jobs_by_arm in work for folder, job in jobs_by_arm.values()]
+        def run_wine_item(item):
+            folder, job = item
+            lkf_wine.run_native(folder, job, PRODUCTS, worker, "CROWD_CONTROL_LKF_GATE1")
+        if workers > lkf_wine.DEFAULT_WINE_WORKERS:
+            lkf_wine.run_pool(workers, run_wine_item, flat, slot_limit=workers)
+        else:
+            lkf_wine.run_pool(workers, run_wine_item, flat)
+
+    count = 0
+    observed_by_history = {}
+    for history, member, corner, jobs_by_arm in work:
+        observed_prefixes = observed_by_history.setdefault(history["id"], set())
+        path = probe._score_path(out, history["id"], member)
+        binding = probe._binding(probe_digest, history, member, corner)
+
+        def branch(action):
+            arm = action["id"]
+            folder, job = jobs_by_arm[arm]
+            if run and not wine:
+                massmotion.run_native_job(folder, job, PRODUCTS, worker, "CROWD_CONTROL_LKF_GATE1")
+            result, compact = _verify_and_replay_branch(folder, job, layout, design["capacity"], scene, smoke, wine)
+            return arm, result, compact
+
+        with ThreadPoolExecutor(max_workers=min(workers, len(scene["actions"]))) as executor:
+            records = list(executor.map(branch, scene["actions"]))
+        receipts = {arm: compact for arm, _, compact in records}
+        prefix = {(r["receipt"]["preissue_state_sha256"], r["receipt"]["public_observation_sha256"])
+                  for r in receipts.values()}
+        _require(len(prefix) == 1, "LKF paired branch prefixes disagree")
+        observed_prefixes.update(prefix)
+        _require(len(observed_prefixes) == 1, "LKF causal prefixes disagree across hidden corners")
+        payload = {"binding": binding, "quality": dict.fromkeys(sorted(lkf_replay.QUALITY), True),
+                   "scores": {a: {k: res[k] for k in ("margin", "J", "effective")} for a, res, _ in records},
+                   "facility_summaries": {a: res["facility_summaries"] for a, res, _ in records},
+                   "zone_metrics": {a: {k: res[k] for k in ("peak_zone_people", "zone_person_s", "terminal_unserved")}
+                                    for a, res, _ in records},
+                   "receipts": receipts, "included_in_main_denominator": False, "formal_benchmark_allowed": False}
+        if wine:
+            payload["dispatch_provenance"] = {"node": "vdi-linux"}
+        sealed = {**payload, "content_sha256": digest(payload)}
+        if run:
+            freeze(path, sealed)
+        verified = probe.verify_sealed_record(path, binding, actions, wine=wine)
+        _require(digest(verified) == digest(payload) and set(verified["quality"]) == lkf_replay.QUALITY and
+                 all(verified["quality"].values()), "LKF sealed quality/score differs from the measured evidence")
+        count += 1
     return count
 
 
 def command(args, root, out, preset, summary):
     if getattr(args, "dispatch_config", None) is not None:
-        raise ValueError("LKF v3 is local-only; no LKF remote runtime bundle is registered")
+        raise ValueError("LKF v3 is local/VDI-only; no remote dispatch bundle is registered")
     if getattr(args, "reference", None) is not None:
         raise ValueError("LKF v3 has no independent field-verification release")
     resolved = probe._design(root, preset, out=out)
+    wine = bool(resolved.get("wine"))
+    threads = int(resolved.get("threads", THREADS))
+    default_workers = 24 if wine else MAX_WORKERS
     _require(out.is_relative_to((root/"native_banks").resolve()), "Keep LKF Track B outputs under native_banks/")
     summary = {**summary, "adapter": ADAPTER, "output": str(out),
-               "people_mmdb_max_chars": len(resolved["people_mmdb_max_path"]),
+               "threads_per_branch": threads, "max_workers": default_workers,
+               "people_mmdb_max_chars": len(resolved["people_mmdb_max_path"]) + (2 if wine else 0),
                "people_mmdb_max_path": resolved["people_mmdb_max_path"],
                "stop_limits_s": resolved["stop_limits_s"], "reserve_geometry": resolved["layout"]["reserve_audit"],
                "planned_arrivals": {c["id"]: {w["id"]: w["planned_arrivals"] for w in c["corner_states"]}
@@ -347,14 +411,19 @@ def command(args, root, out, preset, summary):
     plan = out/"probe_plan.json"
     with exclusive(out):
         if args.stage == "run":
+            if wine:
+                _require(preset.get("engine_sha256") is not None, "Set engine_sha256 for Linux/Wine LKF runs")
             freeze(plan, resolved)
-            workers = args.workers or MAX_WORKERS
-            with reserve_workers(workers, THREADS):
+            workers = args.workers or default_workers
+            if wine:
                 count = _collect(root, out, resolved, plan_digest, workers, run=True)
+            else:
+                with reserve_workers(workers, THREADS):
+                    count = _collect(root, out, resolved, plan_digest, workers, run=True)
             return {**summary, "probe_sha256": plan_digest, "scored_world_groups": count,
                     "sealed_native_branches": count * 6}
         _require(plan.is_file() and digest(read(plan)) == plan_digest, "Missing or changed LKF probe_plan.json")
-        _collect(root, out, resolved, plan_digest, args.workers or MAX_WORKERS, run=False)
+        _collect(root, out, resolved, plan_digest, args.workers or default_workers, run=False)
         report = probe._evaluate(out, resolved, plan_digest)
         freeze(out/"probe_evaluation.json", report)
         return report

@@ -1,0 +1,21 @@
+{
+  "id": "bund_r4_ph2d",
+  "benchmark": "paper_b_multiscene_track_a",
+  "adapter": "bund_v2041_r4",
+  "stage_mode": "phase_2d",
+  "model": "models/bund/bund_v2041_r4.mm",
+  "model_sha256": "fa39e683f72eeafbb8890f8179c1c094da32f51fdf57762f955dbbf114798c0b",
+  "seed": 20261214,
+  "duration_s": 1200,
+  "retain_transient_native": false,
+  "actions": ["u0", "east40", "west40"],
+  "axes": {
+    "eastbound_people": [120, 170, 220, 270, 320, 370, 420, 470, 520, 570, 620, 670, 720],
+    "crossing_window_s": [180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460]
+  },
+  "fixed": {
+    "westbound_people": 260
+  },
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false
+}
