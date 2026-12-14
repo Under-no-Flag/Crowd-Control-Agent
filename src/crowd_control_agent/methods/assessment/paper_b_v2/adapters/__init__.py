@@ -2,7 +2,7 @@
 
 from ..contracts import SceneAdapterRegistry
 from .bund import BundSceneAdapter, load_bund_task_from_order
-from .fuzimiao import FuzimiaoSceneAdapter, load_fuzimiao_task_from_bank
+from .fuzimiao import TRACK_A as FUZIMIAO_TRACK_A, FuzimiaoSceneAdapter, load_fuzimiao_task_from_bank
 from .itaewon import V21, ItaewonSceneAdapter, load_itaewon_task_from_bank
 from .lkf import LKFSceneAdapter, load_lkf_task_from_bank
 
@@ -15,6 +15,8 @@ def builtin_registry(workspace=None) -> SceneAdapterRegistry:
         adapters.append(ItaewonSceneAdapter(workspace, scene_id=V21))
     if (original.workspace / "config/experiments/fuzimiao/scene_b3.json").is_file():
         adapters.append(FuzimiaoSceneAdapter(workspace))
+    if (original.workspace / "config/experiments/fuzimiao/scene_track_a_v1.json").is_file():
+        adapters.append(FuzimiaoSceneAdapter(workspace, scene_id=FUZIMIAO_TRACK_A))
     if (original.workspace / "config/experiments/waterfront/bund_v2041_r3b.json").is_file():
         adapters.append(BundSceneAdapter(workspace))
     if (original.workspace / "config/experiments/scenes/lkf_mode_b_v3.json").is_file():

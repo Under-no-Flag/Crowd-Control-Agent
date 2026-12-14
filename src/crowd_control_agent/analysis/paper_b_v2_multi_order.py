@@ -23,7 +23,10 @@ from ..evaluation.urban_oracle_v2 import classify_history_v2, classify_panel_v2
 from ..methods.assessment.paper_b_v2.deep_ens import DeepEnsCalibrationRecord, _AlphaposeWorker, train_b5_deep_ensemble
 from ..methods.assessment.paper_b_v2.feedback import FeedbackCalibrationRecord, fit_b1_calibration
 from ..methods.assessment.paper_b_v2.query_ledger import ArchiveTableBackend, signed_archive_outcome
-from ..methods.assessment.paper_b_v2.contracts import REGIMES, BenchmarkTask, BranchOutcome, select_minimax_regret
+from ..methods.assessment.paper_b_v2.contracts import (
+    REGIMES, BenchmarkTask, BranchOutcome, ObservationPacket, WorldState, select_minimax_regret,
+)
+from ..methods.assessment.paper_b_v2.adapters.fuzimiao import TRACK_A as FUZIMIAO_TRACK_A
 from ..methods.assessment.paper_b_v2.interfaces import (
     ObservablePolicy, ObservationModel, REASONS, feature_hints, solve_observable_rectangle,
 )
@@ -307,6 +310,95 @@ def load_fuzimiao_multi_order_bank(root, adapter=None, *, bank=None):
     return histories, dict(path=str(root), scene_id=adapter.scene_id, track="B", certification_orders=n,
                            formal_benchmark_allowed=False, final_evaluation_used=False, probe_sha256=digest(plans[0] if direct else plans),
                            evaluation_sha256=reports[0] if direct else digest(reports), score_manifest_sha256=digest(seals))
+
+
+def _fuzimiao_track_a_task(adapter, hid, doc, size):
+    from ..methods.assessment.paper_b_v2.adapters.fuzimiao import PUBLIC_FIELDS
+
+    packet = doc["packet"]
+    issue = adapter.scene["issue_s"]
+    readings = packet["observations"]
+    _require(doc["history_id"] == hid and packet["issue_time"] == issue and readings
+             and all(r["camera"] in adapter.scene["observations"]["public"]
+                     and 0 <= r["observed_at"] <= r["available_at"] <= issue for r in readings),
+             f"Invalid public Track A packet: {hid}")
+    public = [{k: r[k] for k in ("camera", "observed_at", "available_at", *PUBLIC_FIELDS) if k in r}
+              for r in readings]
+    names = adapter.feature_names
+    obs = ObservationPacket(issue, public, names, adapter.feature_bounds)
+    worlds = doc["pool"]["worlds"]
+    _require(len(worlds) == size and all(set(w["state"]) == set(names) for w in worlds),
+             f"Invalid Track A world count or features: {hid}")
+    pool = tuple(WorldState(i, {k: w["state"][k] for k in names}, tuple(w["state"][k] for k in names),
+                            w["distance"], w.get("support")) for i, w in enumerate(worlds))
+    return BenchmarkTask(adapter.scene_id, hid, adapter.actions, adapter.hurdles, 0.,
+                         adapter.protocol["tau_cond"], obs, pool, (), (),
+                         metadata={"track": "A", "scene_id": adapter.scene_id, "split": doc.get("split")})
+
+
+def load_fuzimiao_track_a_multi_order_bank(bank_root, adapter=None, *, bank=None):
+    """Load complete Track A orders. Pruned branches cannot serve as online lookups."""
+    from ..methods.assessment.paper_b_v2.adapters.fuzimiao import FuzimiaoSceneAdapter
+
+    root = Path(bank_root)
+    adapter = adapter or FuzimiaoSceneAdapter(scene_id=FUZIMIAO_TRACK_A)
+    path = root / "track_a_evaluation.json"
+    report = read(path)
+    n, size = report["orders"], report["pool_size"]
+    _require(adapter.scene_id == FUZIMIAO_TRACK_A and report.get("adapter", "fzm_v3") == "fzm_v3"
+             and type(n) is int and n >= 3 and type(size) is int and size > 0
+             and report.get("actions", len(adapter.actions)) == len(adapter.actions),
+             "Expected Qinhuai Track A world count and M >= 3 orders")
+    results = report["results"]
+    _require(results and len(results) == report.get("histories", len(results))
+             == report.get("histories_evaluated", len(results))
+             and all(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", h) for h in results),
+             "Incomplete Track A history inventory")
+    _exact_score_inventory(root, (f"scores/{h}/o{o}/w{w}.json"
+                                  for h in results for o in range(n) for w in range(size)))
+    histories, scores, pools = [], {}, {}
+    for hid, registered in results.items():
+        summary = read(root / "history_summary" / f"{hid}.json")
+        _require(summary == registered, f"Changed Track A history summary: {hid}")
+        pool_path = root / "pools" / f"{hid}.json"
+        pools[hid] = sha(pool_path)
+        task = _fuzimiao_track_a_task(adapter, hid, read(pool_path), size)
+        seeds, orders = [], []
+        for o in range(n):
+            rows = {}
+            for w in task.pool:
+                i = w.world_id
+                name = f"scores/{hid}/o{o}/w{i}.json"
+                box = read(root / name)
+                scores[name] = digest(box)
+                seed = box.get("seed")
+                _require(box.get("history_id") == hid and box.get("order_index") == o
+                         and box.get("world_index") == i and box.get("state") == w.features
+                         and type(seed) is int and seed >= 0,
+                         f"Misbound Track A score: {name}")
+                if i == 0:
+                    _require(seed not in seeds, f"Require distinct Track A seeds: {hid}")
+                    seeds.append(seed)
+                _require(seed == seeds[o] and set(box.get("scores", {})) == set(task.actions)
+                         and set(box.get("facility_summaries", {})) == set(task.actions),
+                         f"Mixed seed or incomplete Track A scores: {name}")
+                rows[i] = {}
+                for arm in task.actions:
+                    score = box["scores"][arm]
+                    outcome = BranchOutcome(**score, facility_summaries=box["facility_summaries"][arm])
+                    if arm == "u0":
+                        outcome = replace(outcome, effective=False)
+                    rows[i][arm] = signed_archive_outcome(outcome, adapter.duration_thresholds)
+            orders.append(rows)
+        task = replace(task, certification_seeds=tuple(seeds))
+        history = _history(task, bank or root.name, tuple(seeds), orders, {})
+        _require(history.classification["regime"] == summary["regime"],
+                 f"Recomputed Track A regime differs from bank: {hid}")
+        histories.append(history)
+    return histories, dict(path=str(root), scene_id=adapter.scene_id, track="A", pool_size=size,
+                           certification_orders=n, formal_benchmark_allowed=False, final_evaluation_used=False,
+                           evaluation_sha256=sha(path), score_manifest_sha256=digest(scores),
+                           pool_manifest_sha256=digest(pools))
 
 
 def _lkf_part(root, adapter):
@@ -1009,7 +1101,20 @@ class _PublicMacroCache:
         return self.cache[key]
 
 
-def load_bank(bank_root, adapter, *, task_loader, bank_label):
+def _bank_adapter(bank_root, adapter):
+    if (Path(bank_root) / "track_a_evaluation.json").is_file():
+        if adapter is None or adapter.scene_id == "fuzimiao_qinhuai_b3":
+            from ..methods.assessment.paper_b_v2.adapters.fuzimiao import FuzimiaoSceneAdapter
+            return FuzimiaoSceneAdapter(getattr(adapter, "workspace", None), scene_id=FUZIMIAO_TRACK_A)
+        _require(adapter.scene_id == FUZIMIAO_TRACK_A, "Incompatible Track A adapter")
+    _require(adapter is not None, "Missing multi-order scene adapter")
+    return adapter
+
+
+def load_bank(bank_root, adapter=None, *, task_loader=None, bank_label=None):
+    adapter = _bank_adapter(bank_root, adapter)
+    if adapter.scene_id == FUZIMIAO_TRACK_A:
+        return load_fuzimiao_track_a_multi_order_bank(bank_root, adapter, bank=bank_label)
     if adapter.scene_id == "bund_v2041_crossing_r3b":
         histories, manifest = load_bund_multi_order_bank(bank_root, adapter, bank=bank_label)
     elif adapter.scene_id == "lkf_mode_b_v3":
@@ -1024,6 +1129,7 @@ def load_bank(bank_root, adapter, *, task_loader, bank_label):
 def run_multi_order(bank_root, adapter, *, task_loader=None, budgets=DEFAULT_MULTI_BUDGETS,
                     b5_workers=4, b5_trainer=None, registry=None, bank_label="multi-order", progress=None,
                     enable_b5=True, include_v22=False, include_v3=False, obs_model=None, protocol: str = "auto", m5_ordered_confirm=False):
+    adapter = _bank_adapter(bank_root, adapter)
     histories, manifest = load_bank(bank_root, adapter, task_loader=task_loader, bank_label=bank_label)
     return run_multi_order_evaluation(histories, adapter, manifest=manifest, budgets=budgets,
                                       b5_workers=b5_workers, b5_trainer=b5_trainer, registry=registry,
