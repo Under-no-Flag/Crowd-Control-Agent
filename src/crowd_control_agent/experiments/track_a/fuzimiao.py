@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import csv
+import gzip
 from math import ceil, floor, dist, isfinite, sqrt
 from pathlib import Path
 from random import Random
@@ -356,6 +357,38 @@ def verify_prefix_branch(folder: Path, job: dict, scene: dict) -> dict:
     return obs
 
 
+def _audit_static_navmesh_pins(folder: Path, unfinished: list[int], frames: int, fps: int) -> list[dict]:
+    """Keep only the last minute of samples for the unfinished roster indices."""
+    width = 60 * fps
+    tails = {rid: [] for rid in sorted(unfinished)}
+    with gzip.open(folder / "trajectories.csv.gz", "rt", newline="") as stream:
+        rows = csv.reader(stream)
+        next(rows, None)
+        for row in rows:
+            frame = int(row[0])
+            if frames - width < frame <= frames:
+                rid = int(row[1])
+                if rid in tails:
+                    tails[rid].append((frame, float(row[2]), float(row[3]), row[6]))
+
+    pins = []
+    for rid, tail in tails.items():
+        error = f"Unfinished trips at {folder}: roster_index {rid}"
+        common.require(
+            len(tail) == width and all(r[0] == t for t, r in enumerate(tail, frames - width + 1)),
+            f"{error} lacks a complete terminal minute",
+        )
+        _, xs, ys, objects = zip(*tail)
+        obj = objects[-1]
+        common.require(len(set(objects)) == 1 and obj.startswith("route_"), f"{error} left the route object")
+        common.require(
+            all(all(map(isfinite, axis)) and max(axis) - min(axis) <= 1e-3 for axis in (xs, ys)),
+            f"{error} is not stationary",
+        )
+        pins.append(dict(roster_index=rid, object=obj, xy=[xs[-1], ys[-1]], stationary_tail_frames=len(tail)))
+    return pins
+
+
 def replay_track_a_branch(folder: Path, job: dict, cap: dict) -> tuple[dict, dict, list, dict]:
     """Independent replay of a full Fuzimiao Track A branch (supports initial blind residents)."""
     files = read(folder / "gate1_files.json")
@@ -378,6 +411,7 @@ def replay_track_a_branch(folder: Path, job: dict, cap: dict) -> tuple[dict, dic
         and not any(native[k] for k in ("max_mass_residual", "exit_errors", "route_audit_errors", "pending_at_initial_frame")),
         f"Native receipt mismatch at {folder}",
     )
+    common.require(native["pending_outside"] == 0, f"Unfinished trips at {folder}: pending outside")
     ledger = fzm_replay.ledger_check(folder, job, native)
 
     # Event verification accepting initial=True residents (initial -> dwell_end -> exit)
@@ -448,7 +482,25 @@ def replay_track_a_branch(folder: Path, job: dict, cap: dict) -> tuple[dict, dic
                 crossings[k][DIRECTIONS.index(direction), frame - 1] += 1
                 bridges[k + ":" + direction] += 1
                 routes[person["route"] + ":" + k] += 1
-    common.require(entries == gates["route_entries"] and not active and not dwell_starts, "Event accounting failure")
+    common.require(
+        entries == gates["route_entries"] and not dwell_starts and len(by_id) == len(roster) == native["born"],
+        "Event accounting failure",
+    )
+    outside_end = int(ledger[-1, 5])
+    live_end = int(ledger[-1, 6])
+    pending = outside_end + live_end
+    unfinished = sorted(set(by_id) - set(completed))
+    common.require(
+        len(unfinished) == live_end and set(active) <= set(unfinished),
+        f"Unfinished trips at {folder}: inconsistent live agents or deck crossings",
+    )
+    common.require(
+        cap["terminal_unserved_people"] == 0 and outside_end == 0 and live_end == pending
+        and pending <= min(3, max(1, int(0.005 * len(roster)))),
+        f"Unfinished trips at {folder}: outside={outside_end}, live={live_end}, invalid terminal counts or cap",
+    )
+    if pending > 0:
+        pins = _audit_static_navmesh_pins(folder, unfinished, job["frames"], job["fps"])
 
     width = cap["flow_window_s"] * job["fps"]
     rows, rolling = [], {}
@@ -468,9 +520,11 @@ def replay_track_a_branch(folder: Path, job: dict, cap: dict) -> tuple[dict, dic
         exposure = {k: v for k, v in exposure.items() if k not in buffers}
     rows.extend(spatial_rows)
     rows.append(fzm_replay.row("boundary", "outside_pending_people", ledger[:, 5], cap["outside_pending_people"], job))
-    pending = int(ledger[-1, 5:7].sum())
-    common.require(pending == cap["terminal_unserved_people"] == 0, f"Unfinished trips at {folder}")
-    elapsed_trip_s = (sum(completed.values()) - sum(x["arrival_frame"] for x in roster) - sum(dwell_frames.values())) / job["fps"]
+    elapsed_trip_s = (
+        sum(completed.get(i, job["frames"]) for i in range(len(roster)))
+        - sum(x["arrival_frame"] for x in roster)
+        - sum(dwell_frames.values())
+    ) / job["fps"]
     cost = elapsed_trip_s + sum(exposure.values()) + cap["terminal_weight_s"] * pending
     rows = [r for r in rows if not r.get("diagnostic_only")]
     audit = dict(
@@ -485,6 +539,8 @@ def replay_track_a_branch(folder: Path, job: dict, cap: dict) -> tuple[dict, dic
         outside_person_s=float(ledger[:, 5].sum()) / job["fps"],
         reroute_entries=sum(native["active_diverted_entries"].values()),
     )
+    if pending > 0:
+        audit["static_navmesh_pins"] = pins
     score = dict(
         margin=int(any(r["exceedance"] for r in rows)),
         J=cost / native["born"],

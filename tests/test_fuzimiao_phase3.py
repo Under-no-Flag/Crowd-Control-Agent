@@ -1,5 +1,6 @@
 """Offline Phase 3 integration checks. No MassMotion or torch process required."""
 
+import gzip
 import json
 import sys
 from collections import Counter
@@ -25,6 +26,87 @@ SCENE = read(CONFIG / "scene_track_a_v1.json")
 PROTOCOL = read(CONFIG / "protocol_track_a_v1.json")
 HISTORIES = read(CONFIG / "histories_track_a_v1.json")["histories"]
 VALIDATION = [h for h in HISTORIES if h["split"] == "validation"]
+
+
+def _branch(folder, *, live=1, outside=0, edge="wende_n_mouth", fault=None):
+    frames, fps = 130, 2
+    n = max(1, live + outside)
+    roster = [dict(initial=False, origin="a", destination="b", arrival_frame=2) for _ in range(n)]
+    shared = dict(seed=1, simulation_threads=8, population_sha256=digest(roster),
+                  formal_benchmark_allowed=False, included_in_main_denominator=False)
+    job = dict(**shared, frames=frames, fps=fps, issue_frame=5, stop_frame=90,
+               action=dict(id="u0", mechanisms=[]), endpoints={edge: dict(nodes=["a", "b"])},
+               population=dict(roster=roster, resident_release_frames={}))
+    born = n - outside
+    events = ["frame,roster_index,event,from,to"]
+    events.extend(f"3,{i},enter,a,floor_a" for i in range(born))
+    events.extend(f"4,{i},transition,floor_a,route_{edge}" for i in range(born))
+    events.extend(f"100,{i},exit,floor_b,b" for i in range(live, born))
+    (folder / "events.csv").write_text("\n".join(events))
+    with (folder / "ledger.csv").open("w") as ledger, gzip.open(folder / "trajectories.csv.gz", "wt") as tracks:
+        ledger.write("frame,wanted,born,exited,errors,outside,live,dwelling,waiting,residual\n")
+        tracks.write("frame,roster_index,x_m,y_m,z_m,speed_m_s,object,status,route\n")
+        for t in range(1, frames + 1):
+            wanted = n if t >= 3 else 0
+            admitted = born if t >= 3 else 0
+            exited = born - live if t >= 100 else 0
+            ledger.write(f"{t},{wanted},{admitted},{exited},0,{wanted-admitted},{admitted-exited},0,0,0\n")
+            for i in range(admitted - exited):
+                if fault == "missing" and t == frames:
+                    continue
+                obj = "floor_wende_top" if t == 3 or fault == "floor" else "route_" + edge
+                if fault == "switch" and t == 50:
+                    obj = "route_wende_deck_n"
+                x = -142.1 if t <= 10 or (fault == "moving" and t == 11) else -142.1183
+                tracks.write(f"{t},{i},{x},-93.6725,0,0,{obj},walking,r\n")
+    for name in ("people.mmdb", "observations.json", "verification.json"):
+        (folder / name).touch()
+    files = {name: sha(folder / name) for name in f.PRODUCTS}
+    native = dict(**shared, success=True, action="u0", desired_arrivals=n, born=born, departed=born-live,
+                  pending_outside=outside, native_database_sha256=files["people.mmdb"],
+                  public_observation_sha256=files["observations.json"], active_diverted_entries={},
+                  max_mass_residual=0, exit_errors=0, route_audit_errors=0, pending_at_initial_frame=0,
+                  actuation=dict(state_errors=0, forbidden_entries=0, unauthorized_wave_entries=0,
+                                 wave_red_phase_entries=0, route_entries={edge + ":a_to_b": born}))
+    write(folder / "gate1_job.json", job)
+    write(folder / "gate1_process.json", {"threads": 8})
+    write(folder / "gate1_receipt.json", native)
+    files["gate1_receipt.json"] = sha(folder / "gate1_receipt.json")
+    write(folder / "gate1_files.json", files)
+    return job, read(CONFIG / "cap_b3.json")
+
+
+def test_completed_replay_skips_pin_audit(tmp_path, monkeypatch):
+    job, cap = _branch(tmp_path, live=0)
+    monkeypatch.setattr(f, "_audit_static_navmesh_pins", lambda *args: pytest.fail("unexpected pin scan"))
+    score, receipt, rows, audit = f.replay_track_a_branch(tmp_path, job, cap)
+    assert score == dict(margin=0, J=49.0, effective=True)
+    assert receipt["job_sha256"] == digest(job)
+    assert rows and all(not row["exceedance"] for row in rows)
+    assert audit["trip_person_s"] == 49 and audit["terminal_unserved"] == 0
+    assert "static_navmesh_pins" not in audit
+
+
+@pytest.mark.parametrize("edge", ["wende_n_mouth", "wende_deck_n"])
+def test_static_route_pin_charged_to_horizon(tmp_path, edge):
+    job, cap = _branch(tmp_path, edge=edge)
+    score, _, _, audit = f.replay_track_a_branch(tmp_path, job, cap)
+    assert audit["trip_person_s"] == (job["frames"] - 2) / job["fps"]
+    assert score["J"] == audit["total_cost_person_s"] == audit["trip_person_s"] + cap["terminal_weight_s"]
+    assert audit["terminal_unserved"] == 1
+    assert audit["static_navmesh_pins"] == [
+        dict(roster_index=0, object="route_" + edge, xy=[-142.1183, -93.6725], stationary_tail_frames=120)
+    ]
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"fault": "moving"}, {"fault": "floor"}, {"fault": "missing"}, {"fault": "switch"},
+    {"live": 0, "outside": 1}, {"live": 2}, {"live": 4},
+])
+def test_reject_unverified_unfinished_trips(tmp_path, kwargs):
+    job, cap = _branch(tmp_path, **kwargs)
+    with pytest.raises(ValueError, match="Unfinished trips at"):
+        f.replay_track_a_branch(tmp_path, job, cap)
 
 
 @pytest.mark.parametrize(
