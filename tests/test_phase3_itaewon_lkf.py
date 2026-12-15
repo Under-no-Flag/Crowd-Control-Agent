@@ -1,6 +1,7 @@
 """Offline, paired Track A integration tests with real scene and protocol inputs."""
 
 import json
+import pickle
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -271,6 +272,28 @@ def _native(ctx, folder, job):
     return dict(margin=int(i == 5), J=110.0 - 5 * i, effective=i != 0), receipt, rows, {}
 
 
+def test_picklable_cell_replay(scene, tmp_path, monkeypatch):
+    ctx, mod, _, _ = scene
+    ctx.histories = {"h": {"id": "h"}}
+    ctx.geometry = {"scene": {"scoring": {}}, "sources": {}}
+    job = dict(history_id="h", action={"id": "u0"}, state={}, seed=3, population_sha256="hash")
+    fields = ("plan_sha256", "first_frame_positions_sha256", "cutoff_ids_sha256", "preissue_state_sha256")
+    receipt = {"resident_start": dict.fromkeys(fields, "start"), "receipt": {"public_observation_sha256": "obs"}}
+    assert callable(ctx.driver.run_native)
+    fn, args = ctx.driver.replay_task(ctx, tmp_path, job, receipt)
+    fn, args = pickle.loads(pickle.dumps((fn, args)))
+    if mod is itaewon:
+        measured = dict(completed_roster_ids=[1], distance_m_by_roster=[2.5])
+        write(tmp_path / "measurement.json", {"measurement": measured})
+        monkeypatch.setattr(mod, "_replay", lambda item: {"u0": ({}, item[5]["u0"], [], {})})
+        assert fn(*args)[1]["paired_reference"] == dict(
+            history_id="h", seed=3, roster_sha256="hash", public_prefix_sha256="obs",
+            resident=receipt["resident_start"], **measured,
+        )
+    else:
+        assert fn is lkf._replay
+
+
 def test_pipeline(scene, tmp_path, monkeypatch):
     ctx, _, splits, _ = scene
     calls, batches = Counter(), []
@@ -283,7 +306,10 @@ def test_pipeline(scene, tmp_path, monkeypatch):
         batches.append(len(jobs))
         return [_native(ctx, *pair) for pair in jobs]
 
-    ctx.driver = replace(ctx.driver, job=_job, batch=batch, run_cell=cell, native_executor=ThreadPoolExecutor)
+    ctx.driver = replace(
+        ctx.driver, job=_job, batch=batch, run_cell=cell, native_executor=ThreadPoolExecutor,
+        run_native=None, replay_task=None,
+    )
     monkeypatch.setattr(core.deep_ens, "_AlphaposeWorker", Worker)
     models = tmp_path / "models"
     cal = tmp_path / "cal"

@@ -82,9 +82,17 @@ def batch(self, jobs):
         return [future.result() for future in futures]
 
 
-def run_cell(ctx, folder, job):
+def run_native(ctx, folder, job):
     run = fuzimiao_wine.run_native if sys.platform == "linux" else fzm.massmotion.run_native_job
     run(folder, job, fzm.PRODUCTS, fzm.WORKER, fzm.KEY)
+
+
+def replay_task(ctx, folder, job, _):
+    return fzm.replay_track_a_branch, (folder, job, ctx.adapter.capacity)
+
+
+def run_cell(ctx, folder, job):
+    run_native(ctx, folder, job)
     return fzm.replay_track_a_branch(folder, job, ctx.adapter.capacity)
 
 
@@ -99,6 +107,8 @@ def driver():
         batch,
         run_cell,
         native_executor,
+        run_native=run_native,
+        replay_task=replay_task,
     )
 
 

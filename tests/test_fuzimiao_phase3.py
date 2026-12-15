@@ -2,11 +2,13 @@
 
 import gzip
 import json
+import pickle
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
+from threading import Event, get_ident
 from types import SimpleNamespace
 
 import pytest
@@ -364,6 +366,115 @@ def test_ground_truth_batch_resume(ctx, native, monkeypatch, capsys):
     assert p.ground_truth(ctx) == report
     assert calls == [Counter({key: 6 for key in missing})]
     assert "=== TRACK_A_TRUTH_BATCH done=2/2 ===" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("fail", [False, True])
+def test_split_cache_releases_slot_and_shares_future(ctx, native, monkeypatch, fail):
+    tasks = ctx.tasks(ctx.path("val_bank_archive"))
+    task = next(iter(tasks.values()))
+    key = ("n00", task.history_id, 1, "u1", task.search_seeds[0])
+    other = (*key[:3], "u2", key[4])
+    blocked, release, waiting, second = Event(), Event(), Event(), Event()
+    calls = Counter()
+
+    def run(ctx, folder, job):
+        calls["native", folder] += 1
+        if folder == ctx.temp(other):
+            second.set()
+        return get_ident()
+
+    def delayed(folder, job, capacity):
+        if folder == ctx.temp(key):
+            blocked.set()
+            assert release.wait(10)
+        return replay(folder, job, capacity)
+
+    def make_task(ctx, folder, job, native_thread):
+        assert get_ident() != native_thread
+        calls["task", folder] += 1
+        if fail and folder == ctx.temp(key):
+            blocked.set()
+            assert release.wait(10)
+            raise RuntimeError("replay preparation failed")
+        return delayed, (folder, job, ctx.adapter.capacity)
+
+    ctx.driver = replace(ctx.driver, run_native=run, replay_task=make_task)
+    with ThreadPoolExecutor(1) as pool, ThreadPoolExecutor(1) as replays, ThreadPoolExecutor(3) as callers:
+        backend = p.DiskCachedNativeBackend(ctx, tasks, pool, replay_executor=replays)
+        first = callers.submit(backend.get, key)
+        try:
+            assert blocked.wait(10)
+            shared = backend.inflight[key]
+            result = shared.result
+
+            def wait_for_owner():
+                waiting.set()
+                return result()
+
+            monkeypatch.setattr(shared, "result", wait_for_owner)
+            duplicate = callers.submit(backend.get, key)
+            assert waiting.wait(10)
+            independent = callers.submit(backend.get, other)
+            assert second.wait(10)
+        finally:
+            release.set()
+        independent.result()
+        if fail:
+            for request in (first, duplicate):
+                with pytest.raises(RuntimeError, match="replay preparation failed"):
+                    request.result()
+            assert key not in backend.memory
+        else:
+            assert first.result() is duplicate.result() is backend.memory[key]
+        assert not backend.inflight
+        assert calls["native", ctx.temp(key)] == calls["task", ctx.temp(key)] == 1
+
+
+def test_linux_replay_affinity(ctx, monkeypatch):
+    pinned = []
+    monkeypatch.setattr(p.core, "sys", SimpleNamespace(platform="linux"))
+    monkeypatch.setattr(p.core, "os", SimpleNamespace(
+        sched_getaffinity=lambda pid: set(range(64)),
+        sched_setaffinity=lambda pid, cpus: pinned.append((pid, cpus)),
+    ))
+    monkeypatch.setattr(p.core, "ProcessPoolExecutor", lambda **kwargs: p.core.nullcontext(kwargs))
+    with p.core._replay_pool(ctx) as disabled:
+        assert disabled is None
+    with p.core._replay_pool(replace(ctx, workers=48)) as config:
+        assert config["max_workers"] == 16
+        assert config["mp_context"].get_start_method() == "spawn"
+        config["initializer"](*config["initargs"])
+        assert pinned == [(0, tuple(range(16)))]
+
+
+def test_online_split_reuses_cells_and_seals(ctx, native, monkeypatch):
+    tasks = ctx.tasks(ctx.path("val_bank_archive"))
+    suite = [spec for spec in ctx.suite() if spec[0] == "B3"]
+    assert suite
+    ctx.suite = lambda: suite
+    first = p.online(ctx, tasks)
+    assert first["new_branches"] > 0
+    monkeypatch.setattr(p.core, "_replay_pool", lambda ctx: p.replay_executor(1))
+    second = p.online(ctx, tasks)
+    assert second["new_branches"] == 0
+    assert second["seals"] == first["seals"]
+
+
+def test_spawned_cache_matches_inline_bytes(ctx, native):
+    tasks = ctx.tasks(ctx.path("val_bank_archive"))
+    task = next(iter(tasks.values()))
+    key = ("n00", task.history_id, 1, "u1", task.search_seeds[0])
+    inline = replace(ctx, out=ctx.out.parent / "inline")
+    fn, args = ctx.driver.replay_task(ctx, ctx.temp(key), {}, None)
+    assert callable(ctx.driver.run_native)
+    pickle.dumps((fn, args))
+    with p.replay_executor(1) as replays, ThreadPoolExecutor(1) as pool:
+        expected = p.DiskCachedNativeBackend(inline, tasks, pool).get(key)
+        backend = p.DiskCachedNativeBackend(ctx, tasks, pool, replay_executor=replays)
+        assert backend.get(key) == expected
+        assert p.cell_path(ctx.out, key).read_bytes() == p.cell_path(inline.out, key).read_bytes()
+        cached = p.DiskCachedNativeBackend(inline, tasks, pool, replay_executor=replays)
+        assert cached.get(key) == expected and cached.created == 0
 
 
 def test_cache_concurrency_and_misses(ctx, native):

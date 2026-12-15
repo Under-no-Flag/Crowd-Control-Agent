@@ -1,6 +1,7 @@
 """Bund R4 input contracts, native replay and offline formal pipeline."""
 
 import json
+import pickle
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -192,6 +193,8 @@ def test_pipeline(tmp_path, inputs, monkeypatch):
         job=_job,
         batch=batch,
         run_cell=cell,
+        run_native=None,
+        replay_task=None,
         native_executor=ThreadPoolExecutor,
         prefix=lambda ctx, h: synthetic_packet(bund.hidden_truth_state(h, pro)),
     )
@@ -302,7 +305,7 @@ def test_replay_native_format(inputs, tmp_path, seconds, monkeypatch):
     import sqlite3
     from contextlib import closing
 
-    monkeypatch.setattr(sys, "platform", "win32")
+    threads = 1 if sys.platform == "linux" else 8
     _, _, (net, _, targets, _) = inputs
     adapter = bund.BundSceneAdapter(ROOT, scene_id=bund.TRACK_A)
     cut, end, n = 900, 3900, 51
@@ -318,13 +321,13 @@ def test_replay_native_format(inputs, tmp_path, seconds, monkeypatch):
         edges=net["edges"],
         channels=bund.demand.CHANNEL,
         targets=targets,
-        simulation_threads=8,
+        simulation_threads=threads,
         population_sha256=digest(people),
     )
     write(tmp_path / "gate1_job.json", job)
     write(
         tmp_path / "gate1_process.json",
-        dict(threads=8, exit_code=0, started_unix_ns=0, finished_unix_ns=10**9),
+        dict(threads=threads, affinity={"cpu": 16, "last_mask": [16]}, exit_code=0, started_unix_ns=0, finished_unix_ns=10**9),
     )
     k = np.arange(end)
     born = (k >= cut) * n
@@ -384,7 +387,7 @@ def test_replay_native_format(inputs, tmp_path, seconds, monkeypatch):
         dict(
             success=True,
             issues=[],
-            simulation_threads=8,
+            simulation_threads=threads,
             native_database_sha256=sha(tmp_path / "people.mmdb"),
             born=n,
             exits=n,
@@ -403,6 +406,12 @@ def test_replay_native_format(inputs, tmp_path, seconds, monkeypatch):
         {key: sha(tmp_path / key) for key in (*bund.backend.PRODUCTS, "gate1_receipt.json")},
     )
     score, receipt, rows, stats = bund.replay_track_a_branch(tmp_path, job, adapter.capacity)
+    driver = replace(bund.driver(), native_executor=ThreadPoolExecutor)
+    ctx = SimpleNamespace(adapter=adapter, driver=driver, workers=2)
+    assert callable(driver.run_native)
+    pickle.dumps(driver.replay_task(ctx, tmp_path, job, None))
+    monkeypatch.setattr(bund, "_run", lambda folder, spec: None)
+    assert bund._batch(ctx, [(tmp_path, job)]) == [(score, receipt, rows, stats)]
     assert score == dict(margin=int(seconds == 10), J=n * seconds, effective=True)
     assert stats["surface"]["MainPlatform"]["by_zone"]["H"]["sustained"] == seconds
     assert stats["surface"]["MainPlatform"]["cell_m"] == 5

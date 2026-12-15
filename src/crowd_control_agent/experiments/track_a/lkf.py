@@ -520,6 +520,14 @@ def _batch(ctx, jobs):
         return list(pool.map(_replay, (_item(ctx, *pair) for pair in jobs)))
 
 
+def run_native(ctx, folder, job):
+    return _run(folder, job)
+
+
+def replay_task(ctx, folder, job, _):
+    return _replay, (_item(ctx, folder, job),)
+
+
 def _cell(ctx, folder, job):
     _run(folder, job)
     return _replay(_item(ctx, folder, job))
@@ -566,4 +574,6 @@ def driver():
         _prepare,
         _prefix,
         _operator,
+        run_native=run_native,
+        replay_task=replay_task,
     )

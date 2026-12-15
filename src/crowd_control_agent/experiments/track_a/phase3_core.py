@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import multiprocessing
+import os
 import shutil
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor
 from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, fields, is_dataclass, replace
 from itertools import product
@@ -45,6 +47,7 @@ from .common import DEFAULT_ACTION_BAND, check_mmdb_paths, require
 
 FREEZE = "config/experiments/protocols/paper_b_primary_method_freeze.json"
 EXPECTED = "21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4"
+_MAX_REPLAY_WORKERS = 16
 BUDGETS = (96, 64, 48, 32, 24, 16, 12)
 PRIMARY = "Ours-v3-hier"
 CELL_FIELDS = ("noise_tag", "history_id", "world_index", "action", "seed")
@@ -245,6 +248,42 @@ class SceneDriver:
     operator: Callable | None = None
     paired_cost: bool = False
     scratch_root: Callable = Path
+    run_native: Callable | None = None
+    replay_task: Callable | None = None
+
+
+def _pin_replay_worker(cpus: tuple[int, ...]):
+    if cpus and hasattr(os, "sched_setaffinity"):
+        os.sched_setaffinity(0, cpus)
+
+
+@contextmanager
+def replay_executor(workers: int):
+    cores = sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else []
+    if len(cores) > workers:
+        replay_cpus = tuple(cores[: len(cores) - workers])
+        pool_size = min(_MAX_REPLAY_WORKERS, len(replay_cpus))
+    else:
+        replay_cpus = ()
+        pool_size = min(_MAX_REPLAY_WORKERS, max(1, workers))
+    with ProcessPoolExecutor(
+        max_workers=pool_size,
+        mp_context=multiprocessing.get_context("spawn"),
+        initializer=_pin_replay_worker,
+        initargs=(replay_cpus,),
+    ) as pool:
+        yield pool
+
+
+def _replay_pool(ctx):
+    if (
+        sys.platform == "linux"
+        and ctx.workers >= 4
+        and ctx.driver.run_native is not None
+        and ctx.driver.replay_task is not None
+    ):
+        return replay_executor(ctx.workers)
+    return nullcontext()
 
 
 def executor(wine, workers):
@@ -597,6 +636,8 @@ def cache_result(doc):
 class CacheOnlyBackend:
     """The cache registration belongs to the simulation host, even for local replay."""
 
+    replay_executor = None
+
     def __init__(self, ctx, tasks, *, create=False):
         self.ctx, self.tasks = ctx, tasks
         self.lock = Lock()
@@ -666,6 +707,7 @@ class CacheOnlyBackend:
 
     def get(self, key):
         self.validate(key)
+        owner = False
         with self.lock:
             if key in self.memory:
                 self.hits += 1
@@ -679,8 +721,24 @@ class CacheOnlyBackend:
                     self.memory[key] = doc
                     self.hits += 1
                     return doc
-                future = self.inflight[key] = self.submit(key)
+                owner = self.replay_executor is not None
+                future = self.inflight[key] = Future() if owner else self.submit(key)
                 self.created += 1
+        if owner:
+            try:
+                doc = self.run_split(key)
+                with self.lock:
+                    self.memory[key] = doc
+                future.set_result(doc)
+                return doc
+            except BaseException as exc:
+                future.set_exception(exc)
+                raise
+            finally:
+                with self.lock:
+                    self.inflight.pop(key, None)
+        if self.replay_executor is not None:
+            return future.result()
         doc = future.result()
         with self.lock:
             self.memory[key] = doc
@@ -689,9 +747,11 @@ class CacheOnlyBackend:
 
 
 class DiskCachedNativeBackend(CacheOnlyBackend):
-    def __init__(self, ctx, tasks, executor):
+    def __init__(self, ctx, tasks, executor, replay_executor=None):
         super().__init__(ctx, tasks, create=True)
         self.executor = executor
+        if replay_executor is not None and ctx.driver.run_native is not None and ctx.driver.replay_task is not None:
+            self.replay_executor = replay_executor
 
     def prepare(self, key):
         tag, hid, wi, a, seed = key
@@ -733,11 +793,23 @@ class DiskCachedNativeBackend(CacheOnlyBackend):
             super().get((*key[:3], "u0", key[4]))
         return super().get(key)
 
-    def run_cell(self, key):
+    def _prepare_cell(self, key):
         folder, job = self.prepare(key)
         if self.ctx.driver.paired_cost and key[3] != "u0":
             baseline = self.load((*key[:3], "u0", key[4]))
             job["reference"] = baseline["receipt"]["paired_reference"]
+        return folder, job
+
+    def run_split(self, key):
+        folder, job = self._prepare_cell(key)
+        driver = self.ctx.driver
+        native = self.executor.submit(driver.run_native, self.ctx, folder, job).result()
+        fn, args = driver.replay_task(self.ctx, folder, job, native)
+        replay = self.replay_executor.submit(fn, *args).result()
+        return self.save(key, job, replay)
+
+    def run_cell(self, key):
+        folder, job = self._prepare_cell(key)
         return self.save(key, job, self.ctx.driver.run_cell(self.ctx, folder, job))
 
     def submit(self, key):
@@ -745,7 +817,12 @@ class DiskCachedNativeBackend(CacheOnlyBackend):
 
 
 def fill(ctx, tasks):
-    backend = DiskCachedNativeBackend(ctx, tasks, None)
+    with _replay_pool(ctx) as replay_pool:
+        backend = DiskCachedNativeBackend(ctx, tasks, None, replay_executor=replay_pool)
+        return _fill(ctx, backend)
+
+
+def _fill(ctx, backend):
     keys = set()
     for row in read(ctx.path("missing_cells_file")):
         require(set(row) == set(CELL_FIELDS), "Invalid miss manifest")
@@ -753,11 +830,15 @@ def fill(ctx, tasks):
         if backend.load(key) is None:
             keys.add(key)
     pending = sorted(keys)
-    if ctx.driver.paired_cost and pending:
-        with ctx.driver.native_executor(ctx.workers) as pool, ThreadPoolExecutor(ctx.workers) as callers:
+    if pending and (ctx.driver.paired_cost or backend.replay_executor is not None):
+        callers_count = ctx.workers + (_MAX_REPLAY_WORKERS if backend.replay_executor is not None else 0)
+        with ctx.driver.native_executor(ctx.workers) as pool, ThreadPoolExecutor(callers_count) as callers:
             backend.executor = pool
             list(callers.map(backend.get, pending))
-        return {"filled": len(pending), "new_branches": backend.created}
+        result = {"filled": len(pending)}
+        if ctx.driver.paired_cost:
+            result["new_branches"] = backend.created
+        return result
     for i in range(0, len(pending), ctx.workers):
         batch = pending[i : i + ctx.workers]
         jobs = [backend.prepare(k) for k in batch]
@@ -816,10 +897,13 @@ def online(ctx, tasks):
     suite = ctx.suite()
     rows = defaultdict(list)
     with (
+        nullcontext() if readonly else _replay_pool(ctx) as replay_pool,
         nullcontext() if readonly else ctx.driver.native_executor(ctx.workers) as executor,
         deep_ens._AlphaposeWorker() if b5 else nullcontext() as worker,
     ):
-        backend = CacheOnlyBackend(ctx, tasks) if readonly else DiskCachedNativeBackend(ctx, tasks, executor)
+        backend = CacheOnlyBackend(ctx, tasks) if readonly else DiskCachedNativeBackend(
+            ctx, tasks, executor, replay_executor=replay_pool
+        )
 
         def one(item):
             (tag, _), task = item
@@ -833,7 +917,9 @@ def online(ctx, tasks):
                     result.append(((tag, spec[0]), row))
             return result
 
-        with ThreadPoolExecutor(max_workers=1 if b5 else min(48, len(tasks))) as pool:
+        # Leave callers available to feed Wine while others wait for replay.
+        limit = max(48, ctx.workers + _MAX_REPLAY_WORKERS) if replay_pool is not None else 48
+        with ThreadPoolExecutor(max_workers=1 if b5 else min(limit, len(tasks))) as pool:
             for batch in pool.map(one, tasks.items()):
                 for key, row in batch:
                     rows[key].append(row)

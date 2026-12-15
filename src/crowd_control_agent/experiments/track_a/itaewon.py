@@ -281,16 +281,30 @@ def _replay(item):
     return result
 
 
-def _cell(ctx, folder, job):
+def run_native(ctx, folder, job):
+    return _run(ctx, folder, job)
+
+
+def replay_task(ctx, folder, job, receipt):
     aid = job["action"]["id"]
-    receipt = _run(ctx, folder, job)
-    result = _replay(_inputs(ctx, folder.parent, [job], {aid: receipt}))[aid]
+    item = _inputs(ctx, folder.parent, [job], {aid: receipt})
+    return _replay_cell, (item, aid, folder, job["history_id"], job["seed"], job["population_sha256"])
+
+
+def _cell(ctx, folder, job):
+    fn, args = replay_task(ctx, folder, job, run_native(ctx, folder, job))
+    return fn(*args)
+
+
+def _replay_cell(item, aid, folder, history_id, seed, population_sha256):
+    result = _replay(item)[aid]
+    receipt = result[1]
     if aid == "u0":
         measured = read(folder / "measurement.json")["measurement"]
         receipt["paired_reference"] = dict(
-            history_id=job["history_id"],
-            seed=job["seed"],
-            roster_sha256=job["population_sha256"],
+            history_id=history_id,
+            seed=seed,
+            roster_sha256=population_sha256,
             public_prefix_sha256=receipt["receipt"]["public_observation_sha256"],
             resident=_pair(receipt),
             **{k: measured[k] for k in ("completed_roster_ids", "distance_m_by_roster")},
@@ -383,6 +397,8 @@ def driver():
         lambda ctx, h: ctx.geometry["operators"][h["id"]],
         paired_cost=True,
         scratch_root=_scratch,
+        run_native=run_native,
+        replay_task=replay_task,
     )
 
 

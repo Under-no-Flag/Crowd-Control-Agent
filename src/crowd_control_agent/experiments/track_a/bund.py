@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import csv
+import multiprocessing
 import sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from functools import lru_cache
 from math import ceil, floor
 from pathlib import Path
@@ -826,14 +827,26 @@ def replay_track_a_branch(folder, job, cfg):
     )
 
 
+def run_native(ctx, folder, job):
+    return _run(folder, job)
+
+
+def replay_task(ctx, folder, job, _):
+    return replay_track_a_branch, (folder, job, ctx.adapter.capacity)
+
+
 def _cell(ctx, folder, job):
     _run(folder, job)
     return replay_track_a_branch(folder, job, ctx.adapter.capacity)
 
 
 def _batch(ctx, jobs):
-    with ctx.driver.native_executor(min(len(jobs), ctx.workers)) as pool:
-        return list(pool.map(lambda pair: _cell(ctx, *pair), jobs))
+    workers = min(len(jobs), ctx.workers)
+    with ctx.driver.native_executor(workers) as pool:
+        list(pool.map(lambda pair: _run(*pair), jobs))
+    with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as pool:
+        futures = [pool.submit(replay_track_a_branch, folder, job, ctx.adapter.capacity) for folder, job in jobs]
+        return [future.result() for future in futures]
 
 
 def driver():
@@ -850,4 +863,6 @@ def driver():
         _prepare,
         _prefix,
         _operator,
+        run_native=run_native,
+        replay_task=replay_task,
     )
