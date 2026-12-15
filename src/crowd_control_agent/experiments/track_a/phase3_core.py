@@ -906,21 +906,26 @@ def online(ctx, tasks):
         )
 
         def one(item):
-            (tag, _), task = item
+            tag, task, spec = item
             result = []
-            for spec in suite:
-                for budget in spec[-1]:
-                    try:
-                        row = run_decision(ctx, backend, tag, task, spec, budget, worker)
-                    except _CacheMissError:
-                        continue
-                    result.append(((tag, spec[0]), row))
+            for budget in spec[-1]:
+                try:
+                    row = run_decision(ctx, backend, tag, task, spec, budget, worker)
+                except _CacheMissError:
+                    continue
+                result.append(((tag, spec[0]), row))
             return result
 
-        # Leave callers available to feed Wine while others wait for replay.
-        limit = max(48, ctx.workers + _MAX_REPLAY_WORKERS) if replay_pool is not None else 48
-        with ThreadPoolExecutor(max_workers=1 if b5 else min(limit, len(tasks))) as pool:
-            for batch in pool.map(one, tasks.items()):
+        if b5:
+            work = [(tag, task, spec) for (tag, _), task in tasks.items() for spec in suite]
+            limit = 1
+        else:
+            # Start heavier histories first in each method pass. Only callers wait on shared cells.
+            histories = list(reversed(tasks.items()))
+            work = [(tag, task, spec) for spec in suite for (tag, _), task in histories]
+            limit = min(len(work), max(64, ctx.workers * 4))
+        with ThreadPoolExecutor(max_workers=limit) as pool:
+            for batch in pool.map(one, work):
                 for key, row in batch:
                     rows[key].append(row)
     if readonly:
@@ -934,8 +939,12 @@ def online(ctx, tasks):
             }
     counts = Counter()
     seals = {}
+    hist_rank = {hid: i for i, hid in enumerate(ctx.histories)}
     for tag, (label, mid, settings, _, budgets) in product(ctx.tracks, suite):
-        decisions = rows[tag, label]
+        budget_rank = {b: i for i, b in enumerate(budgets)}
+        decisions = sorted(
+            rows[tag, label], key=lambda r: (hist_rank[r["history_id"]], budget_rank[r["budget"]])
+        )
         require(len(decisions) == len(ctx.histories) * len(budgets), "Incomplete decisions")
         counts[label] += sum(r["queries_used"] for r in decisions)
         path = seal_path(ctx.out, tag, label)

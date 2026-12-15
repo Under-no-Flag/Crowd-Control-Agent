@@ -8,7 +8,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
-from threading import Event, get_ident
+from threading import Barrier, Event, get_ident
 from types import SimpleNamespace
 
 import pytest
@@ -447,6 +447,25 @@ def test_linux_replay_affinity(ctx, monkeypatch):
         assert pinned == [(0, tuple(range(16)))]
 
 
+def test_online_runs_methods_concurrently_for_one_history(ctx, native, monkeypatch):
+    ctx.histories = dict(list(ctx.histories.items())[:1])
+    ctx.preset["noise_tracks"] = [0.0]
+    tasks = ctx.tasks(ctx.path("val_bank_archive"))
+    suite = [spec for spec in ctx.suite() if spec[0] in ("B3", "B4")]
+    assert len(tasks) == 1 and len(suite) == 2
+    ctx.suite = lambda: suite
+    barrier = Barrier(2, timeout=10)
+    run_decision = p.core.run_decision
+
+    def synchronized(ctx, backend, tag, task, spec, budget, worker):
+        if budget == spec[-1][0]:
+            barrier.wait()
+        return run_decision(ctx, backend, tag, task, spec, budget, worker)
+
+    monkeypatch.setattr(p.core, "run_decision", synchronized)
+    assert len(p.online(ctx, tasks)["seals"]) == 2
+
+
 def test_online_split_reuses_cells_and_seals(ctx, native, monkeypatch):
     tasks = ctx.tasks(ctx.path("val_bank_archive"))
     suite = [spec for spec in ctx.suite() if spec[0] == "B3"]
@@ -454,8 +473,13 @@ def test_online_split_reuses_cells_and_seals(ctx, native, monkeypatch):
     ctx.suite = lambda: suite
     first = p.online(ctx, tasks)
     assert first["new_branches"] > 0
+    for tag in ctx.tracks:
+        decisions = read(p.core.seal_path(ctx.out, tag, "B3"))["decisions"]
+        assert [(r["history_id"], r["budget"]) for r in decisions] == [
+            (hid, budget) for hid in ctx.histories for budget in suite[0][-1]
+        ]
     monkeypatch.setattr(p.core, "_replay_pool", lambda ctx: p.replay_executor(1))
-    second = p.online(ctx, tasks)
+    second = p.online(ctx, dict(reversed(tasks.items())))
     assert second["new_branches"] == 0
     assert second["seals"] == first["seals"]
 
