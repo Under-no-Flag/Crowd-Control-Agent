@@ -369,7 +369,7 @@ def _audit_static_navmesh_pins(folder: Path, unfinished: list[int], frames: int,
             if frames - width < frame <= frames:
                 rid = int(row[1])
                 if rid in tails:
-                    tails[rid].append((frame, float(row[2]), float(row[3]), row[6]))
+                    tails[rid].append((frame, float(row[2]), float(row[3]), row[6], row[7]))
 
     pins = []
     for rid, tail in tails.items():
@@ -378,9 +378,13 @@ def _audit_static_navmesh_pins(folder: Path, unfinished: list[int], frames: int,
             len(tail) == width and all(r[0] == t for t, r in enumerate(tail, frames - width + 1)),
             f"{error} lacks a complete terminal minute",
         )
-        _, xs, ys, objects = zip(*tail)
+        _, xs, ys, objects, activities = zip(*tail)
         obj = objects[-1]
-        common.require(len(set(objects)) == 1 and obj.startswith("route_"), f"{error} left the route object")
+        common.require(
+            len(set(objects)) == 1 and obj.startswith(("route_", "floor_")),
+            f"{error} did not stay on a single route or floor",
+        )
+        common.require(set(activities) == {"travel"}, f"{error} was not in travel throughout the terminal minute")
         common.require(
             all(all(map(isfinite, axis)) and max(axis) - min(axis) <= 1e-3 for axis in (xs, ys)),
             f"{error} is not stationary",

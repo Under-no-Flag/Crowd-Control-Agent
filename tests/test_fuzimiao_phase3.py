@@ -28,7 +28,7 @@ HISTORIES = read(CONFIG / "histories_track_a_v1.json")["histories"]
 VALIDATION = [h for h in HISTORIES if h["split"] == "validation"]
 
 
-def _branch(folder, *, live=1, outside=0, edge="wende_n_mouth", fault=None):
+def _branch(folder, *, live=1, outside=0, edge="wende_n_mouth", terminal_object=None, activity="travel", fault=None):
     frames, fps = 130, 2
     n = max(1, live + outside)
     roster = [dict(initial=False, origin="a", destination="b", arrival_frame=2) for _ in range(n)]
@@ -45,7 +45,7 @@ def _branch(folder, *, live=1, outside=0, edge="wende_n_mouth", fault=None):
     (folder / "events.csv").write_text("\n".join(events))
     with (folder / "ledger.csv").open("w") as ledger, gzip.open(folder / "trajectories.csv.gz", "wt") as tracks:
         ledger.write("frame,wanted,born,exited,errors,outside,live,dwelling,waiting,residual\n")
-        tracks.write("frame,roster_index,x_m,y_m,z_m,speed_m_s,object,status,route\n")
+        tracks.write("frame,roster_index,x_m,y_m,z_m,speed_m_s,object,activity,approach\n")
         for t in range(1, frames + 1):
             wanted = n if t >= 3 else 0
             admitted = born if t >= 3 else 0
@@ -54,11 +54,14 @@ def _branch(folder, *, live=1, outside=0, edge="wende_n_mouth", fault=None):
             for i in range(admitted - exited):
                 if fault == "missing" and t == frames:
                     continue
-                obj = "floor_wende_top" if t == 3 or fault == "floor" else "route_" + edge
+                obj = "floor_wende_top" if t == 3 else "route_" + edge
+                if terminal_object is not None and t >= 11:
+                    obj = terminal_object
                 if fault == "switch" and t == 50:
                     obj = "route_wende_deck_n"
+                state = "controlled_queue" if fault == "mixed_activity" and t == 50 else activity
                 x = -142.1 if t <= 10 or (fault == "moving" and t == 11) else -142.1183
-                tracks.write(f"{t},{i},{x},-93.6725,0,0,{obj},walking,r\n")
+                tracks.write(f"{t},{i},{x},-93.6725,0,0,{obj},{state},r\n")
     for name in ("people.mmdb", "observations.json", "verification.json"):
         (folder / name).touch()
     files = {name: sha(folder / name) for name in f.PRODUCTS}
@@ -87,20 +90,26 @@ def test_completed_replay_skips_pin_audit(tmp_path, monkeypatch):
     assert "static_navmesh_pins" not in audit
 
 
-@pytest.mark.parametrize("edge", ["wende_n_mouth", "wende_deck_n"])
-def test_static_route_pin_charged_to_horizon(tmp_path, edge):
-    job, cap = _branch(tmp_path, edge=edge)
+@pytest.mark.parametrize("edge,expected_object", [
+    ("wende_n_mouth", "route_wende_n_mouth"),
+    ("wende_deck_n", "route_wende_deck_n"),
+    ("gongyuan_weststreet_mid", "floor_square_inner"),
+])
+def test_static_navmesh_pin_charged_to_horizon(tmp_path, edge, expected_object):
+    job, cap = _branch(tmp_path, edge=edge, terminal_object=expected_object)
     score, _, _, audit = f.replay_track_a_branch(tmp_path, job, cap)
     assert audit["trip_person_s"] == (job["frames"] - 2) / job["fps"]
     assert score["J"] == audit["total_cost_person_s"] == audit["trip_person_s"] + cap["terminal_weight_s"]
     assert audit["terminal_unserved"] == 1
     assert audit["static_navmesh_pins"] == [
-        dict(roster_index=0, object="route_" + edge, xy=[-142.1183, -93.6725], stationary_tail_frames=120)
+        dict(roster_index=0, object=expected_object, xy=[-142.1183, -93.6725], stationary_tail_frames=120)
     ]
 
 
 @pytest.mark.parametrize("kwargs", [
-    {"fault": "moving"}, {"fault": "floor"}, {"fault": "missing"}, {"fault": "switch"},
+    {"fault": "moving"}, {"fault": "missing"}, {"fault": "switch"}, {"fault": "mixed_activity"},
+    {"activity": "controlled_queue"}, {"activity": "voluntary_dwell", "terminal_object": "floor_square_inner"},
+    {"terminal_object": "portal_x"}, {"terminal_object": ""},
     {"live": 0, "outside": 1}, {"live": 2}, {"live": 4},
 ])
 def test_reject_unverified_unfinished_trips(tmp_path, kwargs):
