@@ -116,7 +116,7 @@ def outcome(doc, aid):
     return BranchOutcome(
         doc["signed_margin"][aid],
         score["J"],
-        score["effective"],
+        aid != "u0" and bool(score["effective"]),
         doc["facility_margins"][aid],
         doc["facility_summaries"][aid],
     )
@@ -627,7 +627,7 @@ def cache_result(doc):
     return BranchOutcome(
         doc["signed_margin"],
         score["J"],
-        score["effective"],
+        doc["action"] != "u0" and bool(score["effective"]),
         doc["facility_margins"],
         doc["facility_summaries"],
     )

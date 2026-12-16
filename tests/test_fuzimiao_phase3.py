@@ -17,6 +17,7 @@ from crowd_control_agent.cli import main
 from crowd_control_agent.experiments.track_a import common
 from crowd_control_agent.experiments.track_a import fuzimiao as f
 from crowd_control_agent.experiments.track_a import fuzimiao_phase3 as p
+from crowd_control_agent.experiments.track_a import phase3_core as core
 from crowd_control_agent.methods.assessment.paper_b_v2.query_ledger import (
     PricedQueryLedger,
 )
@@ -28,6 +29,26 @@ SCENE = read(CONFIG / "scene_track_a_v1.json")
 PROTOCOL = read(CONFIG / "protocol_track_a_v1.json")
 HISTORIES = read(CONFIG / "histories_track_a_v1.json")["histories"]
 VALIDATION = [h for h in HISTORIES if h["split"] == "validation"]
+
+
+@pytest.mark.parametrize("effective", [True, False])
+def test_baseline_is_never_effective_in_archive_or_cache(effective):
+    archive = {
+        "scores": {"u0": dict(J=100.0, effective=True), "u1": dict(J=90.0, effective=effective)},
+        "signed_margin": {"u0": 0.0, "u1": 0.0},
+        "facility_margins": {"u0": {}, "u1": {}},
+        "facility_summaries": {"u0": {}, "u1": {}},
+    }
+    assert core.outcome(archive, "u0").effective is False
+    assert archive["scores"]["u0"]["effective"] is True
+    assert core.outcome(archive, "u1").effective is effective
+
+    cell = dict(action="u0", score=dict(J=100.0, effective=True), signed_margin=0.0,
+                facility_margins={}, facility_summaries={})
+    assert core.cache_result(cell).effective is False
+    assert cell["score"]["effective"] is True
+    intervention = dict(cell, action="u2", score=dict(J=90.0, effective=effective))
+    assert core.cache_result(intervention).effective is effective
 
 
 def _branch(folder, *, live=1, outside=0, edge="wende_n_mouth", terminal_object=None, activity="travel", fault=None):
