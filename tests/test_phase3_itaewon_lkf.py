@@ -272,6 +272,47 @@ def _native(ctx, folder, job):
     return dict(margin=int(i == 5), J=110.0 - 5 * i, effective=i != 0), receipt, rows, {}
 
 
+def test_truth_facts_requires_complete_menu_and_known_verdict(scene):
+    ctx, _, splits, _ = scene
+    h = splits["validation"][0]
+    hid = h["id"]
+    ctx.histories = {hid: h}
+    ctx.preset["truth_state_mode"] = "drawn_in_forecast"
+    ctx.driver = replace(ctx.driver, job=_job, batch=lambda ctx, jobs: [_native(ctx, *pair) for pair in jobs])
+    core.ground_truth(ctx)
+    path = ctx.out / "truth_scores" / hid / "o0.json"
+    doc = read(path)
+    del doc["order_sha256"]
+
+    def facts():
+        write(path, core.sealed(doc, "order_sha256"))
+        return core.truth_facts(ctx, ctx.out, hid, doc["truth_state_sha256"], sys.platform, ctx.threads)[0]
+
+    action = ctx.adapter.actions[5]
+    rows = doc["facility_summaries"][action]
+    next(r for r in rows if not r["exceedance"])["grid_complete"] = False
+    evidence = facts()
+    safety = evidence[action].safety
+    assert safety.violated is True and safety.wes_pct is None
+    assert safety.worst.pct == 10.0
+    hurdles = {a: 0 if a == "u0" else 20 for a in evidence}
+    row = core.metrics.score_task_v2(
+        evidence, action, "I", True, False, False, 10, hurdles, 12, None, 0.3, track="A"
+    )
+    assert row["wes_pct"] is None and row["wes_lower_bound_pct"] == 10.0
+    assert core.metrics.summarize_v2([row])["WES"]["known_lower_bounds"] == 1
+    stats = core.paired_statistics({core.PRIMARY: {hid: row}, "B1": {hid: row}}, 10, 1)
+    assert stats["B1"]["bootstrap"]["WES_mean"]["valid_draws"] == 0
+
+    doc["facility_summaries"]["u0"][0]["grid_complete"] = False
+    with pytest.raises(ValueError, match="Indeterminate truth branch safety"):
+        facts()
+    doc["facility_summaries"]["u0"][0]["grid_complete"] = True
+    rows.remove(next(r for r in rows if not r["exceedance"]))
+    with pytest.raises(ValueError, match="Incomplete facility menu"):
+        facts()
+
+
 def test_picklable_cell_replay(scene, tmp_path, monkeypatch):
     ctx, mod, _, _ = scene
     ctx.histories = {"h": {"id": "h"}}

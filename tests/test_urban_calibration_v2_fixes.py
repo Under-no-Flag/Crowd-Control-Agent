@@ -309,6 +309,57 @@ def test_invalid_spillback_thresholds(duration, people):
         replay._queue_findings(*_queue_inputs([1]), min_duration_s=duration, min_people=people)
 
 
+@pytest.mark.parametrize("speed_possible", [False, True])
+def test_violated_replay_bounds_each_edge_metric(monkeypatch, speed_possible):
+    from unittest.mock import Mock
+    from crowd_control_agent.evaluation import urban_gate2_replay, urban_route_construction
+
+    eligible, state, outside, cut, fps, buffers, archived = _queue_inputs([0] * 25)
+    edge, junction = "western_bypass", "north_t_junction"
+    monkeypatch.setattr(replay.urban_capacity, "native_loads",
+                        lambda *args: ({edge: []}, eligible, state, outside))
+    rolling = {"peak_window": {}, "thresholds": {"1.0": {"exceeds": False, "facility_summary": {}}}}
+    monkeypatch.setattr(replay.urban_capacity, "flow_redline", lambda *args, **kwargs: rolling)
+    monkeypatch.setattr(urban_gate2_replay, "registered_grids", lambda *args: [])
+    possible = {junction: dict(density_event_possible=True, low_speed_event_possible=False),
+                edge: dict(density_event_possible=False, low_speed_event_possible=speed_possible)}
+    bound = Mock(return_value=dict(unknown_person_frames=1, safe_under_worst_case_assignment=False,
+                                   possible_events=possible))
+    monkeypatch.setattr(urban_route_construction, "grid_upper_bounds", bound)
+    event = dict(location=junction, unit="people_m2", extra=1., pct=25., start_s=21., duration_s=5.)
+    rows = {name: dict(density_limit_people_m2=4, density_event=event if name == junction else None,
+                       low_speed_lock_event=None, facility_summary=[
+                           dict(facility=name, metric=metric, grid_complete=name == junction,
+                                exceedance=name == junction and metric == "density_people_m2")
+                           for metric in ("density_people_m2", "low_speed_m_s")])
+            for name in (edge, junction)}
+    measured = dict(A=rows, A_exceeded=True, B=archived, B_exceeded=False, A_unmapped_person_frames={edge: 1})
+    before = deepcopy(measured)
+    scene = {"zones": {"A": dict(density_duration_s=5, low_speed_duration_s=5, slope_density_people_m2=4)}}
+    flow = dict(one_way_people_min_m=40, balanced_people_min_m=30, window_s=60,
+                diagnostic_window_s=10, sensitivity_factors=[1.])
+    args = (None, dict(issue_frame=cut, fps=fps, control_duration_s=5), {}, scene,
+            dict(flat_density_people_m2=4, facility_exceedance_summary=True), {edge: {}}, buffers, flow, measured)
+    assert replay._physical_replay(*args)["grid_exact_or_bounded"] is False
+    bound.assert_not_called()
+    storage = {"spillback_min_people": 2}
+    result = replay._physical_replay(*args, queue_storage=storage)
+    assert result["space_safe"] is False
+    assert result["facility_summary"][0]["grid_complete"] is True
+    assert result["facility_summary"][1]["grid_complete"] is (not speed_possible)
+    assert result["grid_exact_or_bounded"] is (not speed_possible)
+    assert result["wes_pct"] == (None if speed_possible else 25.)
+    assert result["observed_wes_lower_bound_pct"] == 25.
+    assert measured == before
+    bound.return_value["unknown_person_frames"] = 2
+    with pytest.raises(ValueError, match="edge-coverage recount disagrees"):
+        replay._physical_replay(*args, queue_storage=storage)
+    cached = dict(measured, grid_coverage_bound=bound.return_value,
+                  A_unmapped_person_frames={edge: 1, "unregistered": 1})
+    assert replay._physical_replay(*args[:-1], cached, queue_storage=storage)["grid_exact_or_bounded"] is False
+    assert bound.call_count == 2
+
+
 def test_physical_replay_recomputes_sustained_flags_but_checks_v1_archive(monkeypatch):
     eligible, state, outside, cut, fps, buffers, archived = _queue_inputs([1] * 23)
     monkeypatch.setattr(replay.urban_capacity, "native_loads",

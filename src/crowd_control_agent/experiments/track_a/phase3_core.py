@@ -441,9 +441,12 @@ def truth_facts(ctx, folder, hid, state_hash, platform, threads):
             row = paired[seed][a] = outcome(doc, a)
             records = doc["facility_summaries"][a]
             require(
-                sorted((r["facility"], r["metric"]) for r in records) == expected
-                and all(r["grid_complete"] for r in records),
+                sorted((r["facility"], r["metric"]) for r in records) == expected,
                 "Incomplete facility menu",
+            )
+            require(
+                all(r["grid_complete"] for r in records) or any(r["exceedance"] for r in records),
+                "Indeterminate truth branch safety",
             )
             branches[a].append(
                 metrics.NativeOrderV2(

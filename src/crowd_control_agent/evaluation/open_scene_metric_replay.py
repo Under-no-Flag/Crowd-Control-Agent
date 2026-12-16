@@ -166,13 +166,14 @@ def _physical_replay(folder, job, receipt, scene, settings, sections, buffers, f
             (min_duration_s > 0 or min_people > 1 or bool(b_events) == measured["B_exceeded"]),
             f"Native event flags disagree with recorded A/B rules: {folder}")
     bound = measured.get("grid_coverage_bound", {})
-    clear_grid = (not any(measured["A_unmapped_person_frames"].values()) or
+    unmapped = measured["A_unmapped_person_frames"]
+    clear_grid = (not any(unmapped.values()) or
                   bound.get("safe_under_worst_case_assignment") is True)
     flow_events = [row["thresholds"]["1.0"]["worst_event"] for row in rolling.values()
                    if row["thresholds"]["1.0"]["exceeds"]]
     sustained = min_duration_s > 0 or min_people > 1
-    if (sustained and not clear_grid and not a_events and not flow_events and not b_events
-            and "grid_coverage_bound" not in measured):
+    if (sustained and not clear_grid and "grid_coverage_bound" not in measured
+            and (detailed or not (a_events or flow_events or b_events))):
         from . import urban_gate2_replay, urban_route_construction
 
         # Legacy replay skips the grid bound when instantaneous spillback fails.
@@ -180,7 +181,12 @@ def _physical_replay(folder, job, receipt, scene, settings, sections, buffers, f
         bound = urban_route_construction.grid_upper_bounds(folder, job, grids, a_rule, settings)
         require(bound["unknown_person_frames"] == sum(measured["A_unmapped_person_frames"].values()),
                 "The independent edge-coverage recount disagrees with the native replay")
-        clear_grid = bool(bound["safe_under_worst_case_assignment"])
+    possible = bound.get("possible_events", {}) if sustained else {}
+    if sustained:
+        # Events on fully mapped grids cannot make the edge assignment uncertain.
+        clear_grid = bound.get("safe_under_worst_case_assignment") is True or all(
+            name in possible and not any(possible[name].values())
+            for name, count in unmapped.items() if count > 0)
     observed = [*(_event(row) for row in a_events + flow_events), *b_events]
     safety = metrics.Safety(clear_grid, max(observed, key=lambda event: event.pct, default=None))
     result = {"A_events": a_events, "B_events": [asdict(event) for event in b_events], "queue_peaks_people": queue_peaks,
@@ -188,12 +194,23 @@ def _physical_replay(folder, job, receipt, scene, settings, sections, buffers, f
             "space_safe": None if safety.violated is None else not safety.violated,
             "wes_pct": safety.wes_pct, "observed_wes_lower_bound_pct": safety.worst.pct if safety.worst else 0.0}
     if detailed:
-        # A safe worst-case bound completes the hazard verdict, not the raw grid samples.
-        # Copy the output records so the legacy measurement remains unchanged.
-        bounded_grid = sustained and bound.get("safe_under_worst_case_assignment") is True
+        metric_keys = {"density_people_m2": "density_event_possible",
+                       "low_speed_m_s": "low_speed_event_possible"}
+
+        def bounded(name, record):
+            if not sustained:
+                return False
+            if not unmapped.get(name, 0) or bound.get("safe_under_worst_case_assignment") is True:
+                return True
+            if name not in possible or record.get("exceedance"):
+                return False
+            if "metric" not in record:
+                return not any(possible[name].values())
+            return possible[name].get(metric_keys.get(record["metric"])) is False
+
         result["facility_summary"] = [
-            *({**record, "grid_complete": True} if bounded_grid else record
-              for row in measured["A"].values() for record in row["facility_summary"]),
+            *({**record, "grid_complete": True} if bounded(name, record) else record
+              for name, row in measured["A"].items() for record in row["facility_summary"]),
             *facility_records,
             *(row["thresholds"]["1.0"]["facility_summary"] for row in rolling.values())]
     return result
