@@ -9,8 +9,10 @@ from contextlib import nullcontext
 from dataclasses import replace
 from math import isfinite
 from pathlib import Path
-from threading import Event
+from threading import Barrier, Event, Lock
+from time import sleep
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 
@@ -18,6 +20,7 @@ from crowd_control_agent.cli import main
 from crowd_control_agent.experiments.track_a import common, itaewon, lkf
 from crowd_control_agent.experiments.track_a import phase3_core as core
 from crowd_control_agent.methods.assessment.paper_b_v2.adapters import builtin_registry
+from crowd_control_agent.methods.assessment.paper_b_v2.contracts import SceneAdapter
 from crowd_control_agent.provenance import digest, read, sha, write
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -178,6 +181,162 @@ def test_history_support_and_tasks(scene):
     pred = adapter.predict_macro(t, t.centre, "u0")
     assert isfinite(pred.J) and isfinite(pred.margin)
     assert pred.J != adapter.predict_macro(altered, t.centre, "u0").J
+
+
+@pytest.fixture
+def macro_task():
+    observation = core.ObservationPacket(1, (), ("x",), {"x": (0, 10)})
+    worlds = tuple(core.WorldState(i, {"x": i}, (i,), i) for i in range(2))
+    return core.BenchmarkTask(
+        "scene", "h", ("u0", "a"), {"u0": 0, "a": 1}, 0, 0.5,
+        observation, worlds, (1,), (2,), metadata={"noise": 0},
+    )
+
+
+def test_macro_adapter_registration(macro_task):
+    task = macro_task
+    other = replace(task, metadata={"noise": 1})
+    predict = Mock(side_effect=lambda *_: core.BranchOutcome(0, 1, False))
+    adapter = SimpleNamespace(predict_macro=predict, capacity=object(), scene_id="scene")
+    cached = core._CachedMacroAdapter(adapter, [task, other])
+    assert isinstance(cached, SceneAdapter)
+    assert cached.capacity is adapter.capacity and cached.scene_id == adapter.scene_id
+    assert core._CachedMacroAdapter(cached, [])._adapter is adapter
+    with pytest.raises(ValueError):
+        core._CachedMacroAdapter(adapter, [], max_concurrent_misses=0)
+
+    world = task.centre
+    result = cached.predict_macro(task, world, "u0")
+    for budget in (8, 32, 64):
+        public = replace(task, budget=budget, certification_seeds=())
+        assert cached.predict_macro(public, world, "u0") is result
+    assert predict.call_count == 1
+    assert cached.predict_macro(other, world, "u0") is not result
+    for changed in (replace(world, distance=3), replace(world, features={"y": 0})):
+        assert cached.predict_macro(task, changed, "u0") is not result
+    for unregistered in (
+        replace(public, pool=tuple(list(task.pool))),
+        replace(public, observation=replace(task.observation)),
+        replace(public, metadata={"noise": 2}),
+    ):
+        first = cached.predict_macro(unregistered, world, "u0")
+        assert cached.predict_macro(unregistered, world, "u0") is not first
+    assert predict.call_count == 10
+
+
+@pytest.mark.parametrize("fail", [False, True])
+def test_macro_single_flight(macro_task, monkeypatch, fail):
+    # Release the owner only once all other callers have joined its future.
+    joined = Barrier(16, timeout=10)
+    outcome = core.BranchOutcome(0, 1, False)
+
+    class JoinedFuture(core.Future):
+        def result(self):
+            joined.wait()
+            return super().result(timeout=10)
+
+    def compute(*args):
+        joined.wait()
+        if fail:
+            raise ValueError("macro failed")
+        return outcome
+
+    monkeypatch.setattr(core, "Future", JoinedFuture)
+    predict = Mock(side_effect=compute)
+    cached = core._CachedMacroAdapter(SimpleNamespace(predict_macro=predict), [macro_task])
+    args = macro_task, macro_task.centre, "u0"
+    with ThreadPoolExecutor(16) as pool:
+        futures = [pool.submit(cached.predict_macro, *args) for _ in range(16)]
+        for future in futures:
+            if fail:
+                with pytest.raises(ValueError, match="macro failed"):
+                    future.result(timeout=15)
+            else:
+                assert future.result(timeout=15) is outcome
+    assert predict.call_count == 1
+    predict.side_effect = None
+    predict.return_value = outcome
+    assert cached.predict_macro(*args) is outcome
+    assert predict.call_count == 1 + fail
+
+
+def test_macro_serializes_distinct_misses(macro_task):
+    start, lock = Barrier(8, timeout=10), Lock()
+    active = peak = calls = 0
+
+    def compute(*args):
+        nonlocal active, peak, calls
+        with lock:
+            active += 1
+            calls += 1
+            peak = max(peak, active)
+        sleep(0.01)
+        with lock:
+            active -= 1
+        return core.BranchOutcome(0, 1, False)
+
+    cached = core._CachedMacroAdapter(SimpleNamespace(predict_macro=compute), [macro_task])
+
+    def one(i):
+        start.wait()
+        return cached.predict_macro(macro_task, replace(macro_task.centre, distance=i), "u0")
+
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(one, range(8)))
+    assert (calls, peak) == (8, 1)
+
+
+def test_online_macro_reuse_and_seal_order(macro_task, tmp_path, monkeypatch):
+    calls, submitted = Counter(), []
+    suite = [("B2", "b2_macro_rmpc", {}, False, (4, 8)), ("Q", "query", {}, False, (4, 8))]
+    tasks = {("n00", "h"): macro_task, ("n15", "h"): replace(macro_task, metadata={"noise": 15})}
+
+    def predict(task, world, action):
+        calls[task.metadata["noise"], task.history_id, world.world_id, action] += 1
+        return core.BranchOutcome(0, world.distance + task.metadata["noise"], False)
+
+    def method(mid, task, adapter, query):
+        costs = [adapter.predict_macro(task, w, a).J for w in task.pool for a in task.actions]
+        paid = mid == "query"
+        if paid:
+            query(task.history_id, 0, "u0", 1)
+        return core.MethodDecision(mid, "u0", None, False, False, queries_used=int(paid),
+                                   diagnostics={"costs": costs})
+
+    class RecordingPool(ThreadPoolExecutor):
+        def submit(self, fn, item):
+            submitted.append(item[2][0])
+            return super().submit(fn, item)
+
+    backend = SimpleNamespace(
+        pools_hash="pools", binding="registration", missing=set(), hits=0, created=0,
+        get=lambda key: dict(score={"J": 1}, action="u0", signed_margin=0, facility_margins={},
+                             facility_summaries=None, sim_wall_s=1, cell_sha256=digest(key)),
+    )
+    ctx = SimpleNamespace(
+        out=tmp_path, workers=48, tracks=("n00", "n15"), histories=["h"],
+        adapter=SimpleNamespace(predict_macro=predict), driver=SimpleNamespace(paired_cost=False),
+        preset={"stage_mode": "search", "cache_only": True}, suite=lambda: suite,
+        path=lambda name: Path(__file__), empty_pool_by_track=lambda *_: {"n00": [], "n15": []},
+    )
+    monkeypatch.setattr(core, "ThreadPoolExecutor", RecordingPool)
+    monkeypatch.setattr(core, "CacheOnlyBackend", lambda *_: backend)
+    monkeypatch.setattr(core.methods, "run_method", method)
+    summary = core.online(ctx, tasks)
+    assert submitted == ["Q", "Q", "B2", "B2"]
+    assert len(calls) == 8 and set(calls.values()) == {1}
+    assert list(summary["seals"]) == ["n00/B2", "n00/Q", "n15/B2", "n15/Q"]
+    doc = core.checked(read(core.seal_path(tmp_path, "n00", "Q")), "seal_sha256")
+    assert set(doc) == {
+        "noise_tag", "label", "method_id", "settings", "freeze_sha256",
+        "pools_sha256", "registration", "decisions", "seal_sha256",
+    }
+    assert [r["budget"] for r in doc["decisions"]] == [4, 8]
+    # Replay checks every field except solver_wall_s and decision.wall_s.
+    calls.clear()
+    monkeypatch.setattr(core, "_CachedMacroAdapter", lambda adapter, tasks: adapter)
+    assert core.online(ctx, tasks) == summary
+    assert len(calls) == 8 and set(calls.values()) == {4}
 
 
 class Worker:

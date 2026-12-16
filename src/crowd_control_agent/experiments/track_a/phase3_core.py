@@ -11,10 +11,11 @@ from collections.abc import Callable, Mapping
 from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 from contextlib import ExitStack, contextmanager, nullcontext
 from dataclasses import dataclass, fields, is_dataclass, replace
+from inspect import signature
 from itertools import product
 from math import comb, erfc, sqrt
 from pathlib import Path
-from threading import Lock
+from threading import Lock, Semaphore
 from time import perf_counter
 
 import numpy as np
@@ -998,13 +999,112 @@ def _fill(ctx, backend):
     return {"filled": len(pending)}
 
 
-def run_decision(ctx, backend, tag, task, spec, budget, worker):
+class _CachedMacroAdapter:
+    """Share frozen macro outcomes within one online run, independently of paid queries."""
+
+    def __init__(self, adapter, tasks, max_concurrent_misses=1):
+        if type(max_concurrent_misses) is not int or max_concurrent_misses < 1:
+            raise ValueError("max_concurrent_misses must be a positive integer")
+        self._adapter = adapter._adapter if isinstance(adapter, _CachedMacroAdapter) else adapter
+        self._tasks = {self._task_key(task): task for task in tasks}
+        self._by_pool = defaultdict(list)
+        for key in self._tasks:
+            self._by_pool[key[:2]].append(key)
+        self._lock = Lock()
+        self._values = {}
+        self._inflight = {}
+        # Bound Python rollouts so native launch threads can still acquire the GIL.
+        self._compute = Semaphore(max_concurrent_misses)
+
+    def __getattr__(self, name):
+        return getattr(self._adapter, name)
+
+    # Runtime protocol checks use static attribute lookup on Python 3.12.
+    scene_id = property(lambda self: self._adapter.scene_id)
+    actions = property(lambda self: self._adapter.actions)
+    hurdles = property(lambda self: self._adapter.hurdles)
+    feature_names = property(lambda self: self._adapter.feature_names)
+    feature_bounds = property(lambda self: self._adapter.feature_bounds)
+
+    def extract_feedback_signals(self, *args, **kwargs):
+        return self._adapter.extract_feedback_signals(*args, **kwargs)
+
+    def build_verification_rule(self, *args, **kwargs):
+        return self._adapter.build_verification_rule(*args, **kwargs)
+
+    @staticmethod
+    def _task_key(task):
+        return (
+            id(task.pool), id(task.observation), id(task.metadata), id(task.hurdles),
+            task.scene_id, task.history_id, task.actions, task.epsilon_loss,
+            task.tau_cond, task.search_seeds,
+        )
+
+    def _registered_key(self, task):
+        key = self._task_key(task)
+        base = self._tasks.get(key)
+        if (base is not None and task.pool is base.pool and task.observation is base.observation
+                and task.metadata is base.metadata and task.hurdles is base.hurdles):
+            return key
+        # replace() re-freezes both mappings in BenchmarkTask.__post_init__.
+        # Only accept a public copy with one unambiguous registration.
+        match = None
+        if not task.certification_seeds:
+            for candidate in self._by_pool.get(key[:2], ()):
+                base = self._tasks[candidate]
+                if (key[4:] == candidate[4:] and task.metadata == base.metadata
+                        and task.hurdles == base.hurdles):
+                    if match is not None:
+                        return None
+                    match = candidate
+        return match
+
+    def predict_macro(self, task, world, action):
+        if (not isinstance(task, BenchmarkTask) or not isinstance(world, WorldState)
+                or type(world.world_id) is not int or not isinstance(action, str)
+                or not isinstance(world.feature_vector, tuple)):
+            return self._adapter.predict_macro(task, world, action)
+        try:
+            task_key = self._registered_key(task)
+            key = (task_key, world.world_id, tuple(world.features.items()), world.distance, action)
+            hash(key)
+        except TypeError:
+            task_key = None
+        if task_key is None:
+            return self._adapter.predict_macro(task, world, action)
+
+        with self._lock:
+            if key in self._values:
+                return self._values[key]
+            fut = self._inflight.get(key)
+            owner = fut is None
+            if owner:
+                fut = self._inflight[key] = Future()
+        if not owner:
+            return fut.result()
+        try:
+            with self._compute:
+                result = self._adapter.predict_macro(task, world, action)
+        except BaseException as exc:
+            with self._lock:
+                del self._inflight[key]
+            fut.set_exception(exc)
+            raise
+        with self._lock:
+            self._values[key] = result
+            del self._inflight[key]
+        fut.set_result(result)
+        return result
+
+
+def run_decision(ctx, backend, tag, task, spec, budget, worker, *, adapter=None):
+    active = ctx.adapter if adapter is None else adapter
     _, mid, settings, needs_obs, _ = spec
     settings = dict(settings)
     # The complete registration is retained for offline audits only.
     public = replace(task, budget=budget, certification_seeds=())
     if needs_obs:
-        settings["obs_model"] = ObservationModel(tuple(ctx.adapter.verifiable_feature_hints(public)))
+        settings["obs_model"] = ObservationModel(tuple(active.verifiable_feature_hints(public)))
     if worker is not None:
         settings.update(checkpoint=ctx.path("b5_checkpoint"), replay_worker=worker)
     paid, cells = [], []
@@ -1020,7 +1120,7 @@ def run_decision(ctx, backend, tag, task, spec, budget, worker):
         cells.append(doc)
         return cache_result(doc)
 
-    decision = methods.run_method(mid, public, ctx.adapter, query, **settings)
+    decision = methods.run_method(mid, public, active, query, **settings)
     require(len(paid) == len(set(paid)) == decision.queries_used <= budget, "Paid ledger mismatch")
     return {
         "history_id": task.history_id,
@@ -1047,6 +1147,14 @@ def online(ctx, tasks):
     b5 = ctx.preset["stage_mode"] == "track_a_b5_eval"
     readonly = b5 or ctx.preset.get("cache_only", False)
     suite = ctx.suite()
+    macro_adapter = _CachedMacroAdapter(ctx.adapter, tasks.values())
+    # Legacy decision hooks accept only the original seven positional arguments.
+    # Check once before dispatch so a TypeError inside a method is never retried.
+    options = {"adapter": macro_adapter}
+    try:
+        signature(run_decision).bind_partial(**options)
+    except TypeError:
+        options = {}
     rows = defaultdict(list)
     with (
         nullcontext() if readonly else _replay_pool(ctx) as replay_pool,
@@ -1062,7 +1170,7 @@ def online(ctx, tasks):
             result = []
             for budget in spec[-1]:
                 try:
-                    row = run_decision(ctx, backend, tag, task, spec, budget, worker)
+                    row = run_decision(ctx, backend, tag, task, spec, budget, worker, **options)
                 except _CacheMissError:
                     continue
                 result.append(((tag, spec[0]), row))
@@ -1074,7 +1182,8 @@ def online(ctx, tasks):
         else:
             # Start heavier histories first in each method pass. Only callers wait on shared cells.
             histories = list(reversed(tasks.items()))
-            work = [(tag, task, spec) for spec in suite for (tag, _), task in histories]
+            ordered_suite = sorted(suite, key=lambda spec: spec[1] == "b2_macro_rmpc")
+            work = [(tag, task, spec) for spec in ordered_suite for (tag, _), task in histories]
             limit = min(len(work), max(64, ctx.workers * 4))
         with ThreadPoolExecutor(max_workers=max(1, limit)) as pool:
             for batch in pool.map(one, work):
