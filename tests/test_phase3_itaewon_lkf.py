@@ -5,6 +5,7 @@ import pickle
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from dataclasses import replace
 from math import isfinite
 from pathlib import Path
@@ -437,7 +438,81 @@ def test_streamed_bank_and_truth_match_batch(scene, tmp_path, monkeypatch, capsy
     ]
 
 
+def _validation_with_rejection(ctx, bank, histories, monkeypatch):
+    _, clean_only, bad = histories
+    hid = bad["id"]
+    docs = {h["history_seed"]: pool(ctx, h) for h in histories}
+    calls = Counter()
+
+    def compatible(rows, issue, operator, *, seed, size):
+        calls[seed] += 1
+        if seed == bad["history_seed"]:
+            return dict(status="severe_mismatch", worlds=[], lambda_star=2.0,
+                        minimum_squared=100.0, threshold=5.0, sample_shortfall=32)
+        if seed == clean_only["history_seed"] and calls[seed] == 2:
+            return dict(status="no_released_observation", worlds=[], lambda_star=None, sample_shortfall=32)
+        return dict(docs[seed]["pool"], status="nominal", minimum_squared=0, lambda_star=1.0)
+
+    certify = core._certify
+
+    def guarded(stage, h, *args):
+        assert h["id"] != hid
+        return certify(stage, h, *args)
+
+    monkeypatch.setattr(core, "_certify", guarded)
+    monkeypatch.setattr(core, "compatible_pool", compatible)
+    monkeypatch.setattr(core.upc, "contains_state", lambda *args: True)
+    driver = replace(
+        ctx.driver, prepare=lambda _: {"prefix_calibration_sha256": "shared"},
+        operator=lambda _, h: docs[h["history_seed"]]["calibration"],
+        prefix=lambda _, h: dict(issue_time=180, observations=docs[h["history_seed"]]["released_samples"]),
+    )
+    enrolled = dict(
+        splits={"validation": histories}, stratum_counts={"validation": {"low": 3}},
+        enrolled=[dict(id=h["id"], source_stratum="low") for h in histories],
+    )
+
+    def run():
+        return core.track_a_bank(
+            SimpleNamespace(stage="run"), read(PRESETS / "itw_ta_val.json"), ROOT, bank,
+            ctx.scene, ctx.protocol, enrolled, {}, {}, 2, ctx.threads, ctx.adapter, driver,
+        )
+
+    report = run()
+    assert report["histories_evaluated"] == report["denominator"] == 3
+    assert report["admitted_count"] == 2 and report["quality_rejected"] == 1
+    assert report["empty_pool_histories"] == [hid]
+    assert ctx.rejected_histories(bank) == [hid]
+    label = report["results"][hid]
+    assert label == read(bank / "history_summary" / f"{hid}.json")
+    assert label["status"] == "quality_rejected" and label["failed_quality"] == ["prefix_compatible"]
+    assert label["regime"] is label["classification"] is label["pruning_ledger"] is None
+    assert not (bank / "scores" / hid).exists()
+    coverage = read(bank / "truth_coverage" / f"{hid}.json")
+    for tag in ("noisy", "clean"):
+        assert coverage["contains_truth_" + tag] is False
+        assert coverage["min_mahalanobis_" + tag] == 10
+    assert read(bank / "truth_coverage" / (clean_only["id"] + ".json"))["min_mahalanobis_clean"] is None
+    before = sha(bank / "track_a_evaluation.json")
+    # Exercise the outer streaming scheduler on resume. All admitted scores already exist.
+    with monkeypatch.context() as patch:
+        patch.setattr(core, "_group_stream", lambda _: nullcontext(lambda spec: pytest.fail("new job")))
+        assert run()["results"][hid] == label
+    assert sha(bank / "track_a_evaluation.json") == before
+    assert calls == Counter({seed: 2 for seed in docs})
+    return report
+
+
 def test_pipeline(scene, tmp_path, monkeypatch):
+    _pipeline(scene, tmp_path, monkeypatch, False)
+
+
+@pytest.mark.parametrize("scene", ["itw"], indirect=True)
+def test_empty_pool_pipeline(scene, tmp_path, monkeypatch):
+    _pipeline(scene, tmp_path, monkeypatch, True)
+
+
+def _pipeline(scene, tmp_path, monkeypatch, rejection):
     ctx, _, splits, _ = scene
     calls, batches = Counter(), []
 
@@ -483,8 +558,13 @@ def test_pipeline(scene, tmp_path, monkeypatch):
         include_ablations=False,
     )
     for calibration, folder in ((True, cal), (False, bank)):
-        histories = splits["calibration"] if calibration else splits["validation"][:2]
+        histories = splits["calibration"] if calibration else splits["validation"][:3 if rejection else 2]
         ctx.histories = {h["id"]: h for h in histories}
+        if rejection and not calibration:
+            report = _validation_with_rejection(ctx, bank, histories, monkeypatch)
+            bad = histories[-1]["id"]
+            skipped = {"n00": sorted([histories[1]["id"], bad]), "n15": [bad]}
+            continue
         stage = replace(ctx, out=folder)
         report = dict(
             **ctx.prov,
@@ -519,9 +599,18 @@ def test_pipeline(scene, tmp_path, monkeypatch):
             assert trained["training_runs_sha256"] == digest(keys)
     batches.clear()
     core.ground_truth(replace(ctx, out=vault))
-    assert batches == [48, 12]
+    assert batches == ([48, 42] if rejection else [48, 12])
     tasks = ctx.tasks(bank)
     result = core.online(ctx, tasks)
+    assert "missing_count" not in result
+    if rejection:
+        assert result["empty_pool_histories"] == skipped["n00"]
+        for tag, ids in skipped.items():
+            seal = read(core.seal_path(ctx.out, tag, "B3"))
+            assert seal["empty_pool_histories"] == ids
+            assert {r["history_id"] for r in seal["decisions"]} == set(ctx.histories) - set(ids)
+    else:
+        assert "empty_pool_histories" not in result
     assert max(calls.values()) == 1 and len(calls) == result["unique_cached_branches"] < sum(
         result["queries"].values()
     )
@@ -537,7 +626,21 @@ def test_pipeline(scene, tmp_path, monkeypatch):
     gate = replace(ctx, out=tmp_path / "gate", preset=dict(ctx.preset, stage_mode="track_a_gate5_release"))
     assert core.release(gate, tasks)["status"] == "released"
     doc = core.checked(read(gate.out / "release.json"), "release_sha256")
-    assert doc["summaries"]["n00"]["32"][core.PRIMARY]["summary"]["tasks"] == 2
+    if rejection:
+        assert doc["empty_pool_audit"] == dict(
+            denominator=3, admitted_count=2, quality_rejected=1, empty_pool_rate=1 / 3,
+            rejected_histories={bad: dict(status="quality_rejected", pool_status="severe_mismatch",
+                                         pool_clean_status="severe_mismatch", lambda_star=2.0,
+                                         lambda_star_clean=2.0)}, by_track=skipped,
+        )
+        assert doc["labels"][bad] == report["results"][bad]
+        assert bad not in doc["proxy_fidelity"]["sample_indices"]
+    else:
+        assert "empty_pool_audit" not in doc
+    for tag in ctx.tracks:
+        n = len(ctx.histories) - len(skipped[tag]) if rejection else 2
+        assert doc["summaries"][tag]["32"][core.PRIMARY]["summary"]["tasks"] == n
+        assert doc["statistics"][tag]["B3"]["n"] == n
     assert doc["summaries"]["n15"]["32"]["Omniscient Oracle"]["ranked"] is False
     stats = doc["statistics"]["n15"]["B3"]
     assert stats["bootstrap"]["RDR_agg"]["valid_draws"] == 10000
@@ -546,6 +649,13 @@ def test_pipeline(scene, tmp_path, monkeypatch):
         assert doc["proxy_fidelity"]["metrics"][model]["24"]["n_total"] == 384
     seal = core.seal_path(ctx.out, "n15", "B3")
     old = read(seal)
+    if rejection:
+        corrupt = read(seal)
+        del corrupt["seal_sha256"], corrupt["empty_pool_histories"]
+        write(seal, core.sealed(corrupt, "seal_sha256"))
+        with pytest.raises(ValueError, match="empty pool ledger"):
+            core.release(gate, tasks)
+        write(seal, old)
     corrupt = read(seal)
     row = corrupt["decisions"][0]
     row["paid_keys"][0][-1] = ctx.histories[row["history_id"]]["final_evaluation_seeds"][0]
@@ -559,6 +669,19 @@ def test_pipeline(scene, tmp_path, monkeypatch):
     write(bank / "track_a_evaluation.json.sha256", sha(bank / "track_a_evaluation.json"))
     with pytest.raises(ValueError, match="platform"):
         core.release(gate, tasks)
+
+
+@pytest.mark.parametrize("split,status", [
+    ("validation", "nominal"), ("validation", "relaxed"), ("calibration", "severe_mismatch"),
+])
+def test_incomplete_pool_fails(scene, monkeypatch, split, status):
+    ctx, _, splits, _ = scene
+    ctx.driver = replace(ctx.driver, operator=lambda *_: {})
+    ctx.preset["truth_state_mode"] = "drawn_in_forecast"
+    worlds = [] if split == "calibration" else [{}] * (ctx.pool_size - 1)
+    monkeypatch.setattr(core, "compatible_pool", lambda *a, **kw: dict(status=status, worlds=worlds))
+    with pytest.raises(ValueError, match="Incomplete compatible pool"):
+        core._pool(ctx, splits[split][0], dict(issue_time=180, observations=[]), "r", "low")
 
 
 def test_pool_and_prefix_cutoff(scene):

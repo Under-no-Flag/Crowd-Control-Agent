@@ -304,6 +304,30 @@ def windows_executor(workers):
         yield pool
 
 
+def _empty_pool(pool, split, size):
+    if pool.get("status") in ("severe_mismatch", "no_released_observation"):
+        require(split == "validation" and len(pool["worlds"]) == 0, "Incomplete compatible pool")
+        return True
+    require(len(pool["worlds"]) == size, "Incomplete compatible pool")
+    return False
+
+
+def _rejection(doc):
+    return dict(
+        split=doc["split"],
+        source_stratum=doc["source_stratum"],
+        status="quality_rejected",
+        failed_quality=["prefix_compatible"],
+        regime=None,
+        classification=None,
+        pruning_ledger=None,
+        pool_status=doc["pool"]["status"],
+        pool_clean_status=doc["pool_clean"].get("status"),
+        lambda_star=doc["pool"].get("lambda_star"),
+        lambda_star_clean=doc["pool_clean"].get("lambda_star"),
+    )
+
+
 @dataclass
 class Stage:
     root: Path
@@ -383,14 +407,38 @@ class Stage:
         si = self.histories[hid]["search_seeds"].index(seed)
         return self.scratch / "t" / tag / hid / f"s{si}" / f"w{wi}" / aid
 
-    def tasks(self, folder):
-        tasks = {}
+    def _pools(self, folder):
         for hid, h in self.histories.items():
             doc = read(folder / "pools" / (hid + ".json"))
             require(doc["split"] == h["split"] and "truth_state" not in doc, "Wrong bank split or truth leak")
             if "pool_sha256" in doc:
                 checked(doc, "pool_sha256")
+            noisy = _empty_pool(doc["pool"], h["split"], self.pool_size)
+            clean = _empty_pool(doc["pool_clean"], h["split"], self.pool_size)
+            # Certification uses the noisy bank, so its rejection applies to every track.
+            skipped = {tag for tag, noise in self.tracks.items() if noisy or (noise == 0 and clean)}
+            yield hid, doc, noisy, skipped
+
+    def rejected_histories(self, folder):
+        return sorted(hid for hid, _, noisy, _ in self._pools(folder) if noisy)
+
+    def empty_pool_by_track(self, folder, tasks=None):
+        skipped = {tag: [] for tag in self.tracks}
+        for hid, _, _, tags in self._pools(folder):
+            for tag in tags:
+                skipped[tag].append(hid)
+        if tasks is not None:
+            expected = {(tag, hid) for tag, ids in skipped.items() for hid in self.histories if hid not in ids}
+            require(set(tasks) == expected, "Task coverage differs from compatible pools")
+        return {tag: sorted(ids) for tag, ids in skipped.items()}
+
+    def tasks(self, folder):
+        tasks = {}
+        for hid, doc, _, skipped in self._pools(folder):
+            h = self.histories[hid]
             for tag, noise in self.tracks.items():
+                if tag in skipped:
+                    continue
                 task = self.driver.build_benchmark_task(
                     doc, h, self.scene, self.protocol, self.adapter, noise=noise, budget=0
                 )
@@ -995,6 +1043,7 @@ def seal_path(out, tag, label):
 
 
 def online(ctx, tasks):
+    skipped = ctx.empty_pool_by_track(ctx.path("val_bank_archive"), tasks)
     b5 = ctx.preset["stage_mode"] == "track_a_b5_eval"
     readonly = b5 or ctx.preset.get("cache_only", False)
     suite = ctx.suite()
@@ -1027,7 +1076,7 @@ def online(ctx, tasks):
             histories = list(reversed(tasks.items()))
             work = [(tag, task, spec) for spec in suite for (tag, _), task in histories]
             limit = min(len(work), max(64, ctx.workers * 4))
-        with ThreadPoolExecutor(max_workers=limit) as pool:
+        with ThreadPoolExecutor(max_workers=max(1, limit)) as pool:
             for batch in pool.map(one, work):
                 for key, row in batch:
                     rows[key].append(row)
@@ -1048,7 +1097,8 @@ def online(ctx, tasks):
         decisions = sorted(
             rows[tag, label], key=lambda r: (hist_rank[r["history_id"]], budget_rank[r["budget"]])
         )
-        require(len(decisions) == len(ctx.histories) * len(budgets), "Incomplete decisions")
+        admitted = sum((tag, hid) in tasks for hid in ctx.histories)
+        require(len(decisions) == admitted * len(budgets), "Incomplete decisions")
         counts[label] += sum(r["queries_used"] for r in decisions)
         path = seal_path(ctx.out, tag, label)
         doc = {
@@ -1061,6 +1111,8 @@ def online(ctx, tasks):
             "registration": backend.binding,
             "decisions": plain(decisions),
         }
+        if skipped[tag]:
+            doc["empty_pool_histories"] = skipped[tag]
         if path.exists():
             previous = checked(read(path), "seal_sha256")
 
@@ -1089,6 +1141,8 @@ def online(ctx, tasks):
         "search_stream_only": True,
         "seals": seals,
     }
+    if any(skipped.values()):
+        summary["empty_pool_histories"] = sorted(set().union(*skipped.values()))
     if ctx.driver.paired_cost:
         paid = {
             (tag, row["history_id"], w, a, s)
@@ -1398,6 +1452,8 @@ def proxy_table(ctx, backend):
     counts = (8, 16, 24)
     with deep_ens._AlphaposeWorker() if use_b5 else nullcontext() as worker:
         for hid in ctx.histories:
+            if ("n15", hid) not in backend.tasks:
+                continue
             task = replace(backend.tasks["n15", hid], certification_seeds=())
             cells = list(product(task.pool, task.actions))
             available = []
@@ -1475,6 +1531,7 @@ def audit_seals(ctx, backend):
         require(rosters.setdefault((tag, hid, wi, seed), roster) == roster, "Mismatched search roster")
         cells[key] = doc["cell_sha256"], doc["sim_wall_s"]
     indexed, hashes = {}, {}
+    skipped = ctx.empty_pool_by_track(ctx.path("val_bank_archive"), backend.tasks)
     for tag, (label, mid, settings, _, budgets) in product(ctx.tracks, suite):
         path = seal_path(out, tag, label)
         doc = checked(read(path), "seal_sha256")
@@ -1489,7 +1546,9 @@ def audit_seals(ctx, backend):
             and doc["label"] == label,
             "Changed method registration",
         )
-        expected = set(product(ctx.histories, budgets))
+        require(doc.get("empty_pool_histories", []) == skipped[tag], "Changed empty pool ledger")
+        admitted = [hid for hid in ctx.histories if (tag, hid) in backend.tasks]
+        expected = set(product(admitted, budgets))
         for row in doc["decisions"]:
             hid, budget = row["history_id"], row["budget"]
             require((hid, budget) in expected, "Unregistered or duplicate decision")
@@ -1579,6 +1638,11 @@ def audit_inputs(ctx, backend):
     states = {}
     for hid, h in ctx.histories.items():
         pool = read(bank / "pools" / (hid + ".json"))
+        label = validation["results"][hid]
+        if label.get("status") == "quality_rejected":
+            require(not pool["pool"]["worlds"] and label == _rejection(pool), "Invalid pool rejection")
+        else:
+            require(("n15", hid) in backend.tasks, "Missing noisy task or rejection")
         states[hid] = digest(ctx.driver.hidden_truth_state(h, ctx.protocol))
         require(
             "truth_state" not in pool
@@ -1599,6 +1663,7 @@ def audit_inputs(ctx, backend):
             and row["platform"] == platform
             and row["simulation_threads"] == threads
             and row["seed"] == ctx.histories[hid]["label_certification_seeds"][oi]
+            and ("n15", hid) in backend.tasks
             and row["state"] == backend.tasks["n15", hid].pool[wi].features,
             "Changed validation order",
         )
@@ -1621,6 +1686,8 @@ def audit_inputs(ctx, backend):
             )
             observed[hid][wi, a][row["seed"]] = score
     for hid, history in ctx.histories.items():
+        if validation["results"][hid].get("status") == "quality_rejected":
+            continue
         task = backend.tasks["n15", hid]
         panel, ledger = mcert.aggregate_pruned_panel(
             range(len(task.pool)), task.actions, history["label_certification_seeds"][:3], observed[hid]
@@ -1691,9 +1758,13 @@ def release(ctx, tasks):
     with exclusive(search):
         backend = CacheOnlyBackend(replace(ctx, out=search), tasks)
         decisions, labels, states, evidence = audit_inputs(ctx, backend)
+        rejected = sorted(hid for hid, label in labels.items() if label.get("status") == "quality_rejected")
+        skipped = {}
         spec = backend.registration
         facts, oracles = {}, {}
         for hid, h in ctx.histories.items():
+            if hid in rejected:
+                continue
             facts[hid], paired = truth_facts(
                 ctx, ctx.path("truth_archive"), hid, states[hid], spec["platform"], spec["simulation_threads"]
             )
@@ -1708,6 +1779,11 @@ def release(ctx, tasks):
         methods_budgets[oracle] = (0,)
         for tag in ctx.tracks:
             summaries[tag] = {}
+            admitted = [hid for hid in ctx.histories if (tag, hid) in tasks]
+            skipped[tag] = sorted(ctx.histories.keys() - set(admitted))
+            if not admitted:
+                statistics[tag] = {}
+                continue
             for budget in ctx.budgets:
                 panels = {}
                 group = summaries[tag][str(budget)] = {}
@@ -1715,7 +1791,7 @@ def release(ctx, tasks):
                     panel = panels[label] = {}
                     statuses = Counter()
                     solver, sim = [], []
-                    for hid in ctx.histories:
+                    for hid in admitted:
                         task = tasks[tag, hid]
                         row = (
                             {"decision": oracles[hid], "solver_wall_s": 0.0, "sim_wall_s": 0.0}
@@ -1773,6 +1849,16 @@ def release(ctx, tasks):
                 "proxy_fidelity": proxy_table(ctx, backend),
             }
         )
+        if any(skipped.values()):
+            fields = ("status", "pool_status", "pool_clean_status", "lambda_star", "lambda_star_clean")
+            result["empty_pool_audit"] = {
+                "denominator": len(ctx.histories),
+                "admitted_count": len(ctx.histories) - len(rejected),
+                "quality_rejected": len(rejected),
+                "empty_pool_rate": len(rejected) / len(ctx.histories),
+                "rejected_histories": {hid: {k: labels[hid][k] for k in fields} for hid in rejected},
+                "by_track": skipped,
+            }
         freeze(ctx.out / "release.json", sealed(result, "release_sha256"))
         return {
             "status": "released",
@@ -1800,12 +1886,14 @@ def _pool(ctx, h, packet, registration, stratum):
     for suffix, tag, noise in (("", "noisy", ctx.protocol["pool_noise_fraction"]), ("_clean", "clean", 0.0)):
         rows = upc.summarize(packet, issue, noise=noise, seed=seed)
         pool = compatible_pool(rows, issue, operator, size=ctx.pool_size, seed=seed)
-        require(len(pool["worlds"]) == ctx.pool_size, "Incomplete compatible pool")
+        empty = _empty_pool(pool, h["split"], ctx.pool_size)
         doc["released_samples" + suffix] = upc.public_samples(packet, issue, noise=noise, seed=seed)
         doc["released_summaries" + suffix] = rows
         doc["pool" + suffix] = pool
-        coverage["contains_truth_" + tag] = upc.contains_state(rows, issue, operator, pool, state)
-        coverage["min_mahalanobis_" + tag] = sqrt(max(0, pool["minimum_squared"]))
+        coverage["contains_truth_" + tag] = not empty and upc.contains_state(rows, issue, operator, pool, state)
+        coverage["min_mahalanobis_" + tag] = (
+            None if empty and pool.get("minimum_squared") is None else sqrt(max(0, pool["minimum_squared"]))
+        )
     if h["split"] == "validation":
         freeze(ctx.out / "truth_coverage" / f"{hid}.json", coverage)
     doc = sealed(doc, "pool_sha256")
@@ -1954,7 +2042,8 @@ def track_a_bank(
                         strict=True,
                     )
                 )
-        docs = {}
+        docs, results = {}, {}
+        rejected = []
         for rec in enrolled["enrolled"]:
             hid = rec["id"]
             path = out / "pools" / (hid + ".json")
@@ -1969,8 +2058,14 @@ def track_a_bank(
             else:
                 doc = _pool(ctx, histories[hid], packets[hid], registration, rec["source_stratum"])
             ctx.cleanup(ctx.scratch / "obs" / hid)
-            docs[hid] = doc
-        results, calibration = {}, []
+            _empty_pool(doc["pool_clean"], split, ctx.pool_size)
+            if _empty_pool(doc["pool"], split, ctx.pool_size):
+                rejected.append(hid)
+                results[hid] = _rejection(doc)
+                freeze(out / "history_summary" / f"{hid}.json", results[hid])
+            else:
+                docs[hid] = doc
+        calibration = []
         futures = {}
         with _group_stream(ctx) as submit:
             if submit and docs:
@@ -1984,6 +2079,13 @@ def track_a_bank(
             if split == "calibration":
                 calibration.extend(panel.values())
         report = dict(summary, histories_evaluated=len(results), results=results)
+        if rejected:
+            report.update(
+                denominator=len(histories),
+                admitted_count=len(docs),
+                quality_rejected=len(rejected),
+                empty_pool_histories=sorted(rejected),
+            )
         if driver.paired_cost:
             report["additional_u0_replays"] = sum(
                 any("paired_u0_launch" in audit for audit in read(path)["zone_metrics"].values())
