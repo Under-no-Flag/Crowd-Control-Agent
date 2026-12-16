@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
+import posixpath
 import shutil
 import socket
 import subprocess
@@ -118,8 +119,57 @@ def command(args, preset):
     raise ValueError("Expected plan, register, run or evaluate")
 
 
-def win(path):
-    return "Z:" + str(path.resolve()).replace("/", "\\")
+def is_win_drive(value: str) -> bool:
+    return (len(value) >= 3 and value[0].isascii() and value[0].isalpha()
+            and value[1] == ":" and value[2] in ("\\", "/"))
+
+
+def _posix_path(path) -> str:
+    if sys.platform != "win32" and os.name == "posix":
+        return str(Path(path).resolve())
+    # Keep Linux mount paths independent of the current Windows drive.
+    return posixpath.normpath(Path(path).as_posix())
+
+
+def _wine_drives() -> list[tuple[str, str]]:
+    drives = {}
+    for entry in os.environ.get("CROWD_CONTROL_WINE_DRIVES", "").split(";"):
+        if not entry.strip():
+            continue
+        name, _, root = entry.partition("=")
+        letter = name.strip().removesuffix(":").strip()
+        root = root.strip()
+        require(len(letter) == 1 and letter.isascii() and "A" <= letter.upper() <= "Y"
+                and root.startswith("/"), f"Invalid CROWD_CONTROL_WINE_DRIVES entry: {entry}")
+        letter = letter.upper()
+        require(letter not in drives, f"Duplicate Wine drive: {letter}")
+        drives[letter] = _posix_path(root)
+    return sorted(drives.items(), key=lambda item: len(item[1]), reverse=True)
+
+
+def win(path) -> str:
+    drives = _wine_drives()
+    if drives:
+        resolved = _posix_path(path)
+        for letter, root in drives:
+            if resolved == root:
+                return f"{letter}:\\"
+            prefix = root.rstrip("/") + "/"
+            if resolved.startswith(prefix):
+                return f"{letter}:\\" + resolved[len(prefix):].replace("/", "\\")
+    return "Z:" + str(Path(path).resolve()).replace("/", "\\")
+
+
+def posix_from_win(value: str) -> Path:
+    if is_win_drive(value):
+        letter = value[0].upper()
+        tail = value[2:].replace("\\", "/")
+        if letter == "Z":
+            return Path(tail)
+        for drive, root in _wine_drives():
+            if drive == letter:
+                return Path(root) / tail.lstrip("/")
+    return Path(value)
 
 
 def wait_console(process, cpu):

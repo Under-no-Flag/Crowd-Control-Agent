@@ -4,8 +4,44 @@ from pathlib import Path
 import pytest
 
 from crowd_control_agent.cli import main
+from crowd_control_agent.orchestration import urban_wine
 from crowd_control_agent.orchestration import wine_throughput as bench
 from crowd_control_agent.provenance import read
+
+
+def test_default_wine_drive(monkeypatch):
+    monkeypatch.delenv("CROWD_CONTROL_WINE_DRIVES", raising=False)
+    path = Path("/mnt/data/people.mmdb")
+    assert bench.win(path) == "Z:" + str(path.resolve()).replace("/", "\\")
+    assert bench.posix_from_win(r"Z:\mnt\data\people.mmdb") == path
+
+
+def test_wine_drive_round_trip(monkeypatch):
+    root = "/media/administrator/本地磁盘"
+    monkeypatch.setenv("CROWD_CONTROL_WINE_DRIVES", f"M={root}")
+    monkeypatch.setattr(urban_wine, "WINE", True)
+    path = Path(root) / "cca_nb/a/people.mmdb"
+    mapped = r"M:\cca_nb\a\people.mmdb"
+    assert bench.win(path) == mapped
+    assert bench.posix_from_win(mapped) == urban_wine.host_path(mapped) == path
+    assert urban_wine.wine_job({"folder": mapped, "model": root + "/model.mm"}) == {
+        "folder": mapped, "model": r"M:\model.mm"}
+
+
+def test_wine_drive_mount_boundaries(monkeypatch):
+    monkeypatch.setenv("CROWD_CONTROL_WINE_DRIVES", "M=/mnt/data; n:= /mnt/data/sub/ ")
+    assert bench.win("/mnt/data/sub") == "N:\\"
+    assert bench.win("/mnt/data/sub/a") == r"N:\a"
+    assert bench.win("/mnt/data/subdir") == r"M:\subdir"
+    assert bench.posix_from_win("n:/a") == Path("/mnt/data/sub/a")
+    assert bench.posix_from_win("X:/a") == Path("X:/a")
+
+
+@pytest.mark.parametrize("letter", ["Z", "é", "AA"])
+def test_invalid_wine_drive(monkeypatch, letter):
+    monkeypatch.setenv("CROWD_CONTROL_WINE_DRIVES", f"{letter}=/mnt/data")
+    with pytest.raises(ValueError, match="CROWD_CONTROL_WINE_DRIVES"):
+        bench.win("/mnt/data")
 
 
 def test_throughput_plan_and_platform_guard(tmp_path, monkeypatch, capsys):

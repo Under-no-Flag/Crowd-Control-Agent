@@ -12,7 +12,7 @@ from time import time_ns
 
 from ..provenance import digest, exclusive, read, sha, write
 from ..simulation import resident_placement, urban_gate1
-from .wine_throughput import wait_console, win
+from .wine_throughput import is_win_drive, posix_from_win, wait_console, win
 
 WINE = sys.platform == "linux"
 DEFAULT_WINE_WORKERS = 24
@@ -21,15 +21,15 @@ MAX_WINE_WORKERS = 48
 
 def host_path(raw):
     value = str(raw)
-    if (WINE or sys.platform == "linux") and value.startswith("Z:\\"):
-        return Path(value[2:].replace("\\", "/"))
+    if (WINE or sys.platform == "linux") and is_win_drive(value):
+        return posix_from_win(value)
     return Path(raw)
 
 
 def wine_job(job):
     result = dict(job)
     for key in ("folder", "model", "geometry", "source_dir"):
-        if key in job and not str(job[key]).startswith("Z:"):
+        if key in job and not is_win_drive(str(job[key])):
             result[key] = win(Path(job[key]))
     return result
 
