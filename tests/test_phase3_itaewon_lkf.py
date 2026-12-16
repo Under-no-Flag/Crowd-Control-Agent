@@ -8,6 +8,8 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from math import isfinite
 from pathlib import Path
+from threading import Event
+from types import SimpleNamespace
 
 import pytest
 
@@ -219,13 +221,14 @@ def _job(ctx, hid, state, seed, aid):
     return dict(action=dict(id=aid), seed=seed, population_sha256=digest([hid, state, seed]))
 
 
-def _native(ctx, folder, job):
+def _native(ctx, folder, job, *, unsafe_u0=False):
     aid = job["action"]["id"]
     i = ctx.adapter.actions.index(aid)
     roster = job["population_sha256"]
+    unsafe = i == 5 or (unsafe_u0 and i == 0)
     rows = []
     for name, metric in ctx.driver.expected_facilities(ctx):
-        bad = i == 5 and metric.startswith("rolling")
+        bad = unsafe and metric.startswith("rolling")
         rows.append(
             dict(
                 facility=name,
@@ -269,7 +272,7 @@ def _native(ctx, folder, job):
             public_observation_sha256="obs",
         )
         receipt["products"] = {"people.mmdb": "db", "observations.json": "obs"}
-    return dict(margin=int(i == 5), J=110.0 - 5 * i, effective=i != 0), receipt, rows, {}
+    return dict(margin=int(unsafe), J=110.0 - 5 * i, effective=i != 0), receipt, rows, {}
 
 
 def test_truth_facts_requires_complete_menu_and_known_verdict(scene):
@@ -333,6 +336,105 @@ def test_picklable_cell_replay(scene, tmp_path, monkeypatch):
         )
     else:
         assert fn is lkf._replay
+
+
+def test_streamed_bank_and_truth_match_batch(scene, tmp_path, monkeypatch, capsys):
+    ctx, mod, splits, _ = scene
+    monkeypatch.setattr(sys, "platform", "linux")
+    monkeypatch.setattr(core, "replay_executor", ThreadPoolExecutor)
+    monkeypatch.setattr(core, "executor", lambda wine, n: ThreadPoolExecutor(n))
+    monkeypatch.setattr(mod, "ProcessPoolExecutor", ThreadPoolExecutor)
+    overridden = replace(ctx.driver, batch=lambda *_: pytest.fail("unexpected batch"))
+    with core._group_stream(replace(ctx, driver=overridden)) as submit:
+        assert submit is None
+    histories = splits["validation"][:2]
+    fast, slow = [h["id"] for h in histories]
+    enrolled = dict(
+        splits={"validation": histories}, stratum_counts={"validation": {"low": 2}},
+        enrolled=[dict(id=h["id"], source_stratum="low") for h in histories],
+    )
+    ctx.histories = {h["id"]: h for h in histories}
+    ctx.threads = 1
+    ctx.preset = read(PRESETS / ("itw_ta_val.json" if mod is itaewon else "lkf_ta_val.json"))
+    ctx.preset["pool_size_override"] = 2 * len(ctx.adapter.feature_names) + 1
+    slow_started, advanced = Event(), Event()
+
+    def make_pool(stage, h, packet, registration, stratum):
+        doc = pool(stage, h)
+        del doc["pool_sha256"]
+        doc = core.sealed(dict(doc, registration=registration), "pool_sha256")
+        write(stage.out / "pools" / (h["id"] + ".json"), doc)
+        return doc
+
+    def run(stage, folder, job):
+        folder.mkdir(parents=True)
+        if stage.workers > 3 and folder.parent.name == "w0":
+            if folder.parent.parent.name == "o0" and folder.name == "u0":
+                if job["history_id"] == slow:
+                    slow_started.set()
+                    assert advanced.wait(15), "fast history blocked by slow order"
+                else:
+                    assert slow_started.wait(15), "histories did not overlap"
+            if folder.parent.parent.name == "o1" and job["history_id"] == fast:
+                assert (stage.out / "scores" / fast / "o0/w0.json").exists()
+                assert not (stage.scratch / "b" / fast / "o0/w0/u0").exists()
+                advanced.set()
+        job.update(_job(stage, job["history_id"], job["state"], job["seed"], folder.name))
+        return {"launch": "launch-" + folder.name}
+
+    def score(folder, job):
+        return _native(ctx, folder, job, unsafe_u0=folder.parent.name.startswith("w"))
+
+    def task(stage, folder, job, receipt):
+        assert receipt["launch"] == "launch-" + folder.name and "population_sha256" in job
+        if stage.driver.paired_cost and folder.name != "u0":
+            assert job["reference"] == job["population_sha256"]
+        return score, (folder, job)
+
+    # Exercise the real batch grouping, extra u0 and launch audit with deterministic native data.
+    if mod is itaewon:
+        monkeypatch.setattr(mod, "_run", run)
+        monkeypatch.setattr(mod, "_inputs", lambda stage, folder, specs, receipts: (folder, specs))
+
+        def replay(item):
+            folder, specs = item
+            results = {j["action"]["id"]: score(folder / j["action"]["id"], j) for j in specs}
+            del results["u0"][1]["paired_reference"]
+            return results
+
+        monkeypatch.setattr(mod, "_replay", replay)
+    else:
+        monkeypatch.setattr(mod, "_run_jobs", lambda jobs, **kw: [run(ctx, *pair) for pair in jobs])
+        monkeypatch.setattr(mod, "_replay", lambda item: score(*item[1:3]))
+    monkeypatch.setattr(core, "_pool", make_pool)
+    ctx.driver = replace(
+        ctx.driver, prepare=lambda stage: {}, prefix=lambda stage, h: None, job=itaewon._job,
+        run_native=run, replay_task=task, scratch_root=Path,
+    )
+
+    def archives(name, workers):
+        ctx.workers = workers
+        out = tmp_path / name
+        report = core.track_a_bank(
+            SimpleNamespace(stage="run"), ctx.preset, ROOT, out / "bank", ctx.scene, ctx.protocol,
+            enrolled, {}, {}, workers, 1, ctx.adapter, ctx.driver,
+        )
+        assert list(report["results"]) == [fast, slow]
+        if mod is itaewon:
+            assert report["additional_u0_replays"] == 4 * ctx.pool_size
+        order = read(out / "bank" / "scores" / fast / "o1/w0.json")
+        assert list(order["scores"]) == list(ctx.adapter.actions[1:-1])
+        core.ground_truth(replace(ctx, out=out / "truth"))
+        assert not list(out.rglob("u0"))
+        return {p.relative_to(out): p.read_bytes() for p in out.rglob("*.json*")}
+
+    expected = archives("seq", 3)
+    capsys.readouterr()
+    assert archives("par", 12) == expected
+    assert advanced.is_set()
+    assert capsys.readouterr().err.splitlines() == [
+        f"=== TRACK_A_TRUTH_BATCH done={n}/10 ===" for n in range(2, 11, 2)
+    ]
 
 
 def test_pipeline(scene, tmp_path, monkeypatch):

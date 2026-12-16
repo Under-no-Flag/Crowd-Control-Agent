@@ -8,8 +8,8 @@ import shutil
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping
-from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor
-from contextlib import contextmanager, nullcontext
+from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+from contextlib import ExitStack, contextmanager, nullcontext
 from dataclasses import dataclass, fields, is_dataclass, replace
 from itertools import product
 from math import comb, erfc, sqrt
@@ -250,6 +250,12 @@ class SceneDriver:
     scratch_root: Callable = Path
     run_native: Callable | None = None
     replay_task: Callable | None = None
+    _original_batch: Callable | None = None
+
+    def __post_init__(self):
+        # dataclasses.replace retains this binding when a caller overrides batch.
+        if self._original_batch is None:
+            object.__setattr__(self, "_original_batch", self.batch)
 
 
 def _pin_replay_worker(cpus: tuple[int, ...]):
@@ -456,6 +462,98 @@ def truth_facts(ctx, folder, hid, state_hash, platform, threads):
     return metrics.paired_facts_v2(branches, seeds, expected_facilities=expected), paired
 
 
+_STAGE_BATCH = Stage.batch
+
+
+@contextmanager
+def _group_stream(ctx):
+    driver = ctx.driver
+    if getattr(ctx.batch, "__func__", None) is not _STAGE_BATCH or driver.batch is not driver._original_batch:
+        yield None
+        return
+    with _replay_pool(ctx) as replay_pool, ExitStack() as stack:
+        if replay_pool is None:
+            yield None
+            return
+        # Only coordinators wait on futures. Open native slots lazily on a partial resume.
+        lock = Lock()
+        native_pool = None
+        # Bound live rosters while keeping a second wave ready during replay.
+        with ThreadPoolExecutor(max_workers=2 * ctx.workers) as callers:
+
+            def submit(spec):
+                nonlocal native_pool
+                with lock:
+                    if native_pool is None:
+                        native_pool = stack.enter_context(driver.native_executor(ctx.workers))
+                return callers.submit(_run_group, ctx, spec, native_pool, replay_pool)
+
+            yield submit
+
+
+def _group_jobs(ctx, spec):
+    parent, hid, state, seed, arms = spec
+    return [(parent / a, ctx.job(hid, state, seed, a)) for a in arms]
+
+
+def _run_group(ctx, spec, native_pool, replay_pool):
+    driver = ctx.driver
+    jobs = _group_jobs(ctx, spec)
+    work = dict(jobs)
+    baseline = spec[0] / "u0" if driver.paired_cost else None
+    extra = driver.paired_cost and baseline not in work
+    if extra:
+        work = {baseline: dict(jobs[0][1], action=ctx.scene["actions"][0]), **work}
+    native = {f: native_pool.submit(driver.run_native, ctx, f, j) for f, j in work.items()}
+
+    def replay(folder, receipt):
+        fn, args = driver.replay_task(ctx, folder, work[folder], receipt)
+        return replay_pool.submit(fn, *args)
+
+    # Itaewon needs the baseline distance trace even after u0 becomes unsafe.
+    if driver.paired_cost:
+        u0_native = native.pop(baseline).result()
+        score, receipt, rows, audit = replay(baseline, u0_native).result()
+        receipt = receipt.copy()
+        reference = receipt.pop("paired_reference")
+        base_result = score, receipt, rows, audit
+    pending = {future: folder for folder, future in native.items()}
+    replays = {}
+    for future in as_completed(pending):
+        folder = pending[future]
+        receipt = future.result()
+        if driver.paired_cost:
+            work[folder]["reference"] = reference
+        replays[folder] = replay(folder, receipt)
+    results = []
+    for folder, job in jobs:
+        result = base_result if folder == baseline else replays[folder].result()
+        if extra:
+            result[3]["paired_u0_launch"] = u0_native["launch"]
+        results.append(((folder, job), result))
+    return results, tuple(work)
+
+
+def _groups(ctx, specs, submit):
+    """Yield completed groups in arm order. The caller freezes each before cleanup."""
+    if not specs:
+        return
+    if submit is None:
+        jobs = [pair for spec in specs.values() for pair in _group_jobs(ctx, spec)]
+        pairs = iter(list(zip(jobs, ctx.batch(jobs), strict=True)))
+        for key, spec in specs.items():
+            yield key, [next(pairs) for _ in spec[-1]]
+        for folder, _ in jobs:
+            ctx.cleanup(folder)
+        return
+    futures = {submit(spec): key for key, spec in specs.items()}
+    for future in as_completed(futures):
+        pairs, folders = future.result()
+        yield futures.pop(future), pairs
+        for folder in folders:
+            ctx.cleanup(folder)
+
+
 def ground_truth(ctx):
     states, reports = {}, {}
     pending = []
@@ -472,46 +570,48 @@ def ground_truth(ctx):
             pending.append((hid, oi, seed, state))
 
     orders_per_batch = max(1, ctx.workers // len(ctx.adapter.actions))
-    for start in range(0, len(pending), orders_per_batch):
-        orders = pending[start : start + orders_per_batch]
-        batch_jobs = [
-            (ctx.scratch / "b" / hid / f"o{oi}" / a, ctx.job(hid, state, seed, a))
-            for hid, oi, seed, state in orders
-            for a in ctx.adapter.actions
-        ]
-        results = ctx.batch(batch_jobs)
-        paired = list(zip(batch_jobs, results, strict=True))
-        for index, (hid, oi, seed, _) in enumerate(orders):
-            offset = index * len(ctx.adapter.actions)
-            path = ctx.out / "truth_scores" / hid / f"o{oi}.json"
-            doc = {
-                "history_id": hid,
-                "seed": seed,
-                "truth_state_sha256": states[hid],
-                "platform": sys.platform,
-                "simulation_threads": ctx.threads,
-                "scores": {},
-                "receipts": {},
-                "facility_summaries": {},
-                "roster_sha256": {},
-                "zone_metrics": {},
+    progress_lock = Lock()
+    done = 0
+    with _group_stream(ctx) if pending else nullcontext() as submit:
+        if submit:
+            pending.reverse()
+        step = len(pending) if submit else orders_per_batch
+        for start in range(0, len(pending), step):
+            specs = {
+                (hid, oi, seed): (ctx.scratch / "b" / hid / f"o{oi}", hid, state, seed, ctx.adapter.actions)
+                for hid, oi, seed, state in pending[start : start + step]
             }
-            for (_, job), (score, receipt, rows, audit) in paired[offset : offset + len(ctx.adapter.actions)]:
-                a = job["action"]["id"]
-                add_signed(doc, a, score, rows, ctx.adapter)
-                doc["scores"][a], doc["receipts"][a] = score, receipt
-                doc["facility_summaries"][a], doc["zone_metrics"][a] = rows, audit
-                doc["roster_sha256"][a] = job["population_sha256"]
-            require(len(set(doc["roster_sha256"].values())) == 1, "Mispaired truth roster")
-            doc["signed_margins"] = doc["signed_margin"]
-            freeze(path, sealed(doc, "order_sha256"))
-        for folder, _ in batch_jobs:
-            ctx.cleanup(folder)
-        print(
-            f"=== TRACK_A_TRUTH_BATCH done={start + len(orders)}/{len(pending)} ===",
-            file=sys.stderr,
-            flush=True,
-        )
+            for (hid, oi, seed), paired in _groups(ctx, specs, submit):
+                path = ctx.out / "truth_scores" / hid / f"o{oi}.json"
+                doc = {
+                    "history_id": hid,
+                    "seed": seed,
+                    "truth_state_sha256": states[hid],
+                    "platform": sys.platform,
+                    "simulation_threads": ctx.threads,
+                    "scores": {},
+                    "receipts": {},
+                    "facility_summaries": {},
+                    "roster_sha256": {},
+                    "zone_metrics": {},
+                }
+                for (_, job), (score, receipt, rows, audit) in paired:
+                    a = job["action"]["id"]
+                    add_signed(doc, a, score, rows, ctx.adapter)
+                    doc["scores"][a], doc["receipts"][a] = score, receipt
+                    doc["facility_summaries"][a], doc["zone_metrics"][a] = rows, audit
+                    doc["roster_sha256"][a] = job["population_sha256"]
+                require(len(set(doc["roster_sha256"].values())) == 1, "Mispaired truth roster")
+                doc["signed_margins"] = doc["signed_margin"]
+                freeze(path, sealed(doc, "order_sha256"))
+                with progress_lock:
+                    done += 1
+                    if done % orders_per_batch == 0 or done == len(pending):
+                        print(
+                            f"=== TRACK_A_TRUTH_BATCH done={done}/{len(pending)} ===",
+                            file=sys.stderr,
+                            flush=True,
+                        )
 
     for hid in ctx.histories:
         facts, _ = truth_facts(ctx, ctx.out, hid, states[hid], sys.platform, ctx.threads)
@@ -1713,7 +1813,7 @@ def _pool(ctx, h, packet, registration, stratum):
     return doc
 
 
-def _certify(ctx, h, doc, summary):
+def _certify(ctx, h, doc, summary, submit=None):
     hid, actions = h["id"], ctx.adapter.actions
     seeds = h[summary["seed_stream"] + "_seeds"][: summary["orders"]]
     worlds = doc["pool"]["worlds"]
@@ -1728,7 +1828,7 @@ def _certify(ctx, h, doc, summary):
         menu = defaultdict(list)
         for wi, aid, _ in pending:
             menu[wi].append(aid)
-        jobs, missing = [], {}
+        specs, missing = {}, {}
         for wi, arms in menu.items():
             path = ctx.out / "scores" / hid / f"o{oi}" / f"w{wi}.json"
             header = dict(
@@ -1754,25 +1854,19 @@ def _certify(ctx, h, doc, summary):
                     observed[wi, aid][seed] = saved["scores"][aid]
                 continue
             missing[wi] = (path, header)
-            for aid in arms:
-                folder = ctx.scratch / "b" / hid / f"o{oi}" / f"w{wi}" / aid
-                jobs.append((folder, ctx.job(hid, header["state"], seed, aid)))
-        if not jobs:
-            continue
-        results = iter(ctx.batch(jobs))
-        for wi, (path, header) in missing.items():
+            parent = ctx.scratch / "b" / hid / f"o{oi}" / f"w{wi}"
+            specs[wi] = parent, hid, header["state"], seed, arms
+        for wi, pairs in _groups(ctx, specs, submit):
+            path, header = missing[wi]
             entry = dict(header, scores={}, facility_summaries={}, zone_metrics={}, receipts={})
-            for aid in menu[wi]:
-                score, receipt, rows, audit = next(results)
+            for (folder, _), (score, receipt, rows, audit) in pairs:
+                aid = folder.name
                 add_signed(entry, aid, score, rows, ctx.adapter)
                 observed[wi, aid][seed] = entry["scores"][aid] = score
                 entry["facility_summaries"][aid] = rows
                 entry["zone_metrics"][aid] = audit
                 entry["receipts"][aid] = receipt
             freeze(path, sealed(entry, "score_sha256"))
-        require(next(results, None) is None, "Extra replay result")
-        for folder, _ in jobs:
-            ctx.cleanup(folder)
     panel, ledger = mcert.aggregate_pruned_panel(ids, actions, seeds, observed)
     task = ctx.driver.build_benchmark_task(
         doc, h, ctx.scene, ctx.protocol, ctx.adapter, noise=ctx.protocol["pool_noise_fraction"], budget=0
@@ -1860,7 +1954,7 @@ def track_a_bank(
                         strict=True,
                     )
                 )
-        results, calibration = {}, []
+        docs = {}
         for rec in enrolled["enrolled"]:
             hid = rec["id"]
             path = out / "pools" / (hid + ".json")
@@ -1875,7 +1969,18 @@ def track_a_bank(
             else:
                 doc = _pool(ctx, histories[hid], packets[hid], registration, rec["source_stratum"])
             ctx.cleanup(ctx.scratch / "obs" / hid)
-            results[hid], panel = _certify(ctx, histories[hid], doc, summary)
+            docs[hid] = doc
+        results, calibration = {}, []
+        futures = {}
+        with _group_stream(ctx) as submit:
+            if submit and docs:
+                with ThreadPoolExecutor(max_workers=len(docs)) as outer:
+                    futures = {
+                        hid: outer.submit(_certify, ctx, histories[hid], docs[hid], summary, submit)
+                        for hid in reversed(docs)
+                    }
+        for hid, doc in docs.items():
+            results[hid], panel = futures[hid].result() if futures else _certify(ctx, histories[hid], doc, summary)
             if split == "calibration":
                 calibration.extend(panel.values())
         report = dict(summary, histories_evaluated=len(results), results=results)
