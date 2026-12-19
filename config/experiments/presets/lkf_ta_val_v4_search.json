@@ -3,7 +3,7 @@
   "benchmark": "paper_b_v4_blind_search",
   "scene": "lkf",
   "freeze_config": "config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json",
-  "expected_freeze_sha256": "d902e6d0ec872f1aa351305c82a92259319a61d665e12ea6793face1260c098a",
+  "expected_freeze_sha256": "64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981",
   "budgets": [32],
   "tracks": ["n15", "n00"],
   "methods": ["B3-Mitig", "B4-Mitig", "A5o", "A4a"],

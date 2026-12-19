@@ -83,6 +83,7 @@ models/lkf/*.mm binary
 models/fuzimiao/geometry_walkable_v3.json text eol=crlf
 models/lkf/geometry_walkable_v3.json text eol=crlf
 config/experiments/protocols/paper_b_primary_method_freeze.json text eol=lf
+config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json text eol=lf
 config/experiments/waterfront/*.json text eol=lf
 config/experiments/fuzimiao/*.json text eol=lf
 config/geometry/bund_v2041_surfaces.json text eol=lf

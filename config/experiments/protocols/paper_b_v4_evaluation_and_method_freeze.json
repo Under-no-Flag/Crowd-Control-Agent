@@ -14,7 +14,7 @@
     "src/crowd_control_agent/evaluation/open_scene_metrics_v3.py": "7ab40305a2993a0495f6b585bf6ff5c263a38b89954c0eea038e5201de0fda65",
     "src/crowd_control_agent/methods/assessment/paper_b_v2/rkhs_socp_v4.py": "1592faae7eded8fb356398b2f6a481fb3569414dd03be4ac3ff102796fef324e",
     "src/crowd_control_agent/methods/assessment/paper_b_v2/physres_v4.py": "3537353731634c3015d289ca9d4383dc780b32393df06fd601a2d4614b1c23c1",
-    "src/crowd_control_agent/methods/assessment/paper_b_v2/comparisons.py": "2e8b638b0fc37175a3931935de9f9dcb58fb951c18be769757606f121db602ef",
+    "src/crowd_control_agent/methods/assessment/paper_b_v2/comparisons.py": "bcd8117a4d77a8afe81863941e4c2dffa171094dffccaa07c66c49759e90c924",
     "src/crowd_control_agent/experiments/track_a_v4_blind.py": "69a8cd0c66951456306811bd8efc004a64eb313c2dfb922bf0bb073c55b2140d"
   },
   "holdout_blind_attestation": {

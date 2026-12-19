@@ -3,7 +3,7 @@
 2026-12-20　|　Stage 3 协议封存　|　前瞻留出盲态有效（兰桂坊与外滩均未解封、未查看任何验证或隐真值评分）
 
 - 冻结协议文件：[paper_b_v4_evaluation_and_method_freeze.json](../../config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json)
-- 冻结协议 SHA-256：`d902e6d0ec872f1aa351305c82a92259319a61d665e12ea6793face1260c098a`
+- 冻结协议 SHA-256：`64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981`（`.gitattributes` 已注册 `eol=lf`，确保 Windows 与 Linux 逐字节一致）
 - 原 `freeze_v1` 保持只读不变：[paper_b_primary_method_freeze.json](../../config/experiments/protocols/paper_b_primary_method_freeze.json)（SHA-256 `21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4`）
 - 关联依据：[Stage 2.5 双场景选型记录](2026-12-19_Stage25_双场景主预算补洞与Ours-v4选型记录.md)　·　[分层评价与研究计划](../plans/2026-12-18_论文B分层评价体系与Ours-v4-hier研究实验计划.md)　·　[兰桂坊补仿真交接](../plans/2026-12-19_论文B兰桂坊Stage2.5后补仿真交接.md)
 
@@ -29,7 +29,7 @@
 | `src/crowd_control_agent/evaluation/open_scene_metrics_v3.py` | 分层评价引擎 | `7ab40305a2993a0495f6b585bf6ff5c263a38b89954c0eea038e5201de0fda65` |
 | `src/crowd_control_agent/methods/assessment/paper_b_v2/rkhs_socp_v4.py` | v4 分层代理模型 | `1592faae7eded8fb356398b2f6a481fb3569414dd03be4ac3ff102796fef324e` |
 | `src/crowd_control_agent/methods/assessment/paper_b_v2/physres_v4.py` | v4 多预算主动决策 | `3537353731634c3015d289ca9d4383dc780b32393df06fd601a2d4614b1c23c1` |
-| `src/crowd_control_agent/methods/assessment/paper_b_v2/comparisons.py` | `B3-Mitig` / `B4-Mitig` | `2e8b638b0fc37175a3931935de9f9dcb58fb951c18be769757606f121db602ef` |
+| `src/crowd_control_agent/methods/assessment/paper_b_v2/comparisons.py` | `B3-Mitig` / `B4-Mitig` | `bcd8117a4d77a8afe81863941e4c2dffa171094dffccaa07c66c49759e90c924` |
 | `src/crowd_control_agent/experiments/track_a_v4_blind.py` | 盲态多预算调度入口 | `69a8cd0c66951456306811bd8efc004a64eb313c2dfb922bf0bb073c55b2140d` |
 
 ### 2.2 四场景标定半径（仅用 `*_ta_cal` 10 段标定历史）
