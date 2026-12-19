@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-19T23:55:00+08:00",
+  "code_commit": "bb54c33",
+  "vdi_job_id": "20261219T141821Z-3566be70e00b",
+  "wp1_hard_quota": 4500,
+  "wp1_used_stage25": 144,
+  "wp1_remaining": 4356,
+  "converged_round": 5,
+  "rounds": [
+    {
+      "round": 1,
+      "fzm_miss": 46,
+      "itw_miss": 26,
+      "fzm_new": 46,
+      "itw_new": 26,
+      "actual_new_branches": 72,
+      "cum_filled": 72,
+      "ts": "2026-12-19T22:39:46+08:00"
+    },
+    {
+      "round": 2,
+      "fzm_miss": 39,
+      "itw_miss": 16,
+      "fzm_new": 39,
+      "itw_new": 16,
+      "actual_new_branches": 55,
+      "cum_filled": 127,
+      "ts": "2026-12-19T23:00:06+08:00"
+    },
+    {
+      "round": 3,
+      "fzm_miss": 12,
+      "itw_miss": 2,
+      "fzm_new": 12,
+      "itw_new": 2,
+      "actual_new_branches": 14,
+      "cum_filled": 141,
+      "ts": "2026-12-19T23:17:25+08:00"
+    },
+    {
+      "round": 4,
+      "fzm_miss": 3,
+      "itw_miss": 0,
+      "fzm_new": 3,
+      "itw_new": 0,
+      "actual_new_branches": 3,
+      "cum_filled": 144,
+      "ts": "2026-12-19T23:29:15+08:00"
+    }
+  ],
+  "archives": {
+    "stage25_out_sha256": "dd45d748e254d17c2fc6410f0c0c930f0f9c9b5a4c7d567ac1139f51847d8c76",
+    "stage25_new_cache_sha256": "e4e97618c0b2f68b2871e5025019519417e5bdc2e176f43db0b210acf5b46e4c",
+    "new_cache_files": 144,
+    "methods_csv_sha256": "7e9094d248747242c5e0cb1b587af3f34995e813d32eb3cdadf7870d73b1809a",
+    "tango_csv_sha256": "ae43794c538dd57798ba7f9325a870186d4e506b492a10a618011722d91a12e0"
+  },
+  "clean_1thread_n15_mean_solver_ms": {
+    "A4a": 87.38,
+    "A4a-lin": 79.28,
+    "A4a-noLR": 82.41,
+    "A5o": 85.84,
+    "A5o-lin": 82.2
+  },
+  "lkf_blind_archive_update": {
+    "vdi_resume_job_id": "20261219T122607Z-8719fae2ad06",
+    "tar_size_bytes": 87826151,
+    "tar_sha256": "375294c45f4b1ad10092a4df6fd72dfd053303fc2e5c54f913346f10a8b61096",
+    "cache_json_count": 15826,
+    "seal_count": 38,
+    "bad_sha": 0,
+    "eval_order_leaks": 0,
+    "cert_order_leaks": 0,
+    "search_stream_only": true,
+    "lkf_ta_gate5_exists": false,
+    "lkf_ta_val_b5_run": false,
+    "bund_ta_dirs": [],
+    "holdout_scores_read": false
+  }
+}
