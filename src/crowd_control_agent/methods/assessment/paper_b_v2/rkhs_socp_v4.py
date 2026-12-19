@@ -119,7 +119,8 @@ class LayeredModel(RkhsSocpUncertaintySet):
                 v = float(compress(x))
                 if g == "H" or not self.uncap:
                     v = min(v, 0.35)
-                self.samples.setdefault(g, []).append((j, v - self.prior[g][j], x > 0))
+                censored = (x > 0) if (g == "H" or not self.uncap) else False
+                self.samples.setdefault(g, []).append((j, v - self.prior[g][j], censored))
             if not self.all_cost:
                 continue
             base = self.observations.get((w, BASELINE, seed))

@@ -12,7 +12,10 @@ from .rkhs_socp import compress, physical
 from .rkhs_socp_v4 import LayeredModel, compare
 
 METHOD_ID = "ours_physres_active_v4"
-ACTIVE = ("A3a", "A3b", "A4a", "A4b", "A5", "A5-lin", "A5-noLR")
+ACTIVE = (
+    "A3a", "A3b", "A4a", "A4a-lin", "A4a-noLR", "A4b",
+    "A5", "A5-lin", "A5-noLR", "A5o", "A5o-lin", "A5o-noLR",
+)
 
 
 def pair_at(model, w, a, soft):
@@ -209,6 +212,17 @@ def designs(model, rule, info, obs, memo, *, exact=False, backup=False):
                     return (min(abs(v.h[j]), abs(v.s[j] - bound)), -v.hw[j] - v.sw[j], j)
 
                 edges = sorted(ix, key=distance)[:2]
+                # An expensive rescue can become harmful if the baseline event disappears.
+                flips = []
+                for j in ix:
+                    if j == edges[0]:
+                        continue
+                    b = model.base[j]
+                    b_est = max(v.h[b], v.s[b])
+                    if b_est < 0.03 and v.saving[j] < -rule.mitigation * max(1.0, v.j[b]):
+                        flips.append((b_est, v.saving[j], j))
+                if flips:
+                    edges[1] = min(flips)[2]
                 worst = max(max(v.h[j] + v.hw[j], v.s[j] + v.sw[j] - bound) for j in edges)
                 if exact:
                     worst = max(
@@ -320,15 +334,26 @@ def next_query(model, info, rule, obs, memo, budget_left, limit, *, retain, earl
     def ambiguity(x, w):
         return np.maximum(0.0, 1 - abs(x) / np.maximum(w, 1e-10))
 
+    def plaus(slack, width):
+        return np.clip(0.5 + 0.5 * slack / np.maximum(width, 1e-6), 0.0, 1.0)
+
     baseline_bad = np.maximum(v.h[b], v.s[b]) > 0
     fractions = np.where((v.s[ix] > 0) & retain, rule.mitigation, rule.rescue)
     hurdles = np.asarray([task.hurdles[model.cells[i][1]] for i in ix])
     need = np.where(baseline_bad, -fractions * v.j[b], hurdles)
+    cost_slack = (v.saving[ix] - need) / model.delta_units[ix]
+    s_cap = float(compress(rule.peak)) if retain else 0.0
     risk = ambiguity(v.h[ix], v.hw[ix]) + ambiguity(v.s[ix], v.sw[ix])
     if retain:
-        risk += ambiguity(v.s[ix] - compress(rule.peak), v.sw[ix])
-    gain = risk + ambiguity((v.saving[ix] - need) / model.delta_units[ix], v.dw[ix])
+        risk += ambiguity(v.s[ix] - s_cap, v.sw[ix])
+    gain = risk + ambiguity(cost_slack, v.dw[ix])
     gain += ambiguity(np.maximum(v.h[b], v.s[b]), np.maximum(v.hw[b], v.sw[b]))
+    p_joint = (
+        plaus(-v.h[ix], v.hw[ix])
+        * plaus(s_cap - v.s[ix], v.sw[ix])
+        * plaus(cost_slack, v.dw[ix])
+    )
+    gain *= 0.05 + 0.95 * p_joint
     # Arm-wise recovery prevents an incompatible arm from donating cross-arm information.
     reduction = np.zeros(len(ix))
     for channel in ("H", "S", "delta"):
@@ -368,7 +393,7 @@ class PhysResActiveV4:
             raise ValueError("Expected registered B32 search/confirmation streams")
         retain = self.variant != "A3a"
         dynamic = self.variant not in ("A3a", "A3b")
-        early = dynamic and self.variant != "A4a"
+        early = self.variant in ("A4b", "A5", "A5-lin", "A5-noLR")
         radius = self.calibrated if self.variant.startswith("A5") else 2.0
         search, *seeds = task.search_seeds
         hints = feature_hints(adapter, task)
@@ -379,8 +404,8 @@ class PhysResActiveV4:
             macro,
             soft=self.soft,
             radius=radius,
-            solver_mode="linear" if self.variant == "A5-lin" else "socp",
-            enable_signed_low_rank=self.variant != "A5-noLR",
+            solver_mode="linear" if self.variant.endswith("-lin") else "socp",
+            enable_signed_low_rank=not self.variant.endswith("-noLR"),
         )
         memo = {}
         queries = {}

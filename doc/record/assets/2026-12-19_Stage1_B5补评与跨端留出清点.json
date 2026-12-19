@@ -1,0 +1,222 @@
+{
+  "created_utc": "2026-12-19T04:38:00+00:00",
+  "base_commit": "9a02b978e72508c72b2f5509232ee14d4bbdcb56",
+  "native_runs": 0,
+  "projection_sha256": "f79b91e3afd2fcea800bfdae0761f62d4db9b976b65b964d6771fee9c1160956",
+  "existing_12_methods_crosscheck_rows": 672,
+  "b5_layer1_csv": "doc/record/assets/2026-12-19_Stage1_B5与B5Cert补充复评.csv",
+  "b5_layer1_csv_sha256": "66b64a389e06458a5fb5db6f31ee805af6a719068518310c6924e8ba2221f78b",
+  "b5_layer1_rows": 672,
+  "b5_seals_audited": [
+    {
+      "scene": "itw",
+      "noise": "n00",
+      "method": "B5",
+      "path": "native_banks/itw_ta_val_search/seals/n00/B5.seal.json",
+      "file_sha256": "95fd339f191327be5238d6b5149e81313b218ef8789f2ad3ed7e9c9681a87259",
+      "seal_sha256": "f23cb7ee738c11c4ad7421d5a0faab25b42e2f16c20e39197e2210ac8e955aa1",
+      "checkpoint_sha256": "ba9cfbac384154688396a4680ee67fe1882f25e84e2898d2953302da98caa2f6",
+      "decisions": 154
+    },
+    {
+      "scene": "itw",
+      "noise": "n00",
+      "method": "B5+Cert",
+      "path": "native_banks/itw_ta_val_search/seals/n00/B5+Cert.seal.json",
+      "file_sha256": "297638862682cfb8b8981b58ddc34fdcced3bef676ef7604f298484844434f46",
+      "seal_sha256": "34553ee91fb101228570f5c50d18ffcc69215764a61ea426387bf6b4b6723d69",
+      "checkpoint_sha256": "ba9cfbac384154688396a4680ee67fe1882f25e84e2898d2953302da98caa2f6",
+      "decisions": 154
+    },
+    {
+      "scene": "itw",
+      "noise": "n15",
+      "method": "B5",
+      "path": "native_banks/itw_ta_val_search/seals/n15/B5.seal.json",
+      "file_sha256": "50a9f91bb27e87535a59f5ada9cc0f24bf9f6ca20be57f39b6610b228a3cff97",
+      "seal_sha256": "535bb40f6c0d3d4f237f06fbdde33e82dabca40dd7edd8d4f092440ff808e102",
+      "checkpoint_sha256": "ba9cfbac384154688396a4680ee67fe1882f25e84e2898d2953302da98caa2f6",
+      "decisions": 154
+    },
+    {
+      "scene": "itw",
+      "noise": "n15",
+      "method": "B5+Cert",
+      "path": "native_banks/itw_ta_val_search/seals/n15/B5+Cert.seal.json",
+      "file_sha256": "7b624af82762f39fb7e85cc4e1c5bfb0421345fc2dfa1cba4620455a2b68b64e",
+      "seal_sha256": "b9c927a944b61cca17991071e35593a54fe0ca1fd5c5f12b2adb771292dac29e",
+      "checkpoint_sha256": "ba9cfbac384154688396a4680ee67fe1882f25e84e2898d2953302da98caa2f6",
+      "decisions": 154
+    },
+    {
+      "scene": "fzm",
+      "noise": "n00",
+      "method": "B5",
+      "path": "native_banks/fzm_ta_val_search/seals/n00/B5.seal.json",
+      "file_sha256": "3c70f20baa20fce67c45783a0d431de9e324a521c85ba72294fe537ffd5dfcfd",
+      "seal_sha256": "2b354678d0e79a45ba0e31071e4d3be7c4302d89caaa6e276beddbf7c3e2f279",
+      "checkpoint_sha256": "ab3564c4db7abbf33a3003349ccb6cbc53d0569962f1f6a37b8490f4c0813075",
+      "decisions": 168
+    },
+    {
+      "scene": "fzm",
+      "noise": "n00",
+      "method": "B5+Cert",
+      "path": "native_banks/fzm_ta_val_search/seals/n00/B5+Cert.seal.json",
+      "file_sha256": "3ec8d7680f9861797efb1dc8c9b8cd7c2547875974f10de6d6acfb71bb4a6ca1",
+      "seal_sha256": "6a7919d0e2bd7459a3e70b9c0bff3a9f232b7db6241196e838c30135146fff7e",
+      "checkpoint_sha256": "ab3564c4db7abbf33a3003349ccb6cbc53d0569962f1f6a37b8490f4c0813075",
+      "decisions": 168
+    },
+    {
+      "scene": "fzm",
+      "noise": "n15",
+      "method": "B5",
+      "path": "native_banks/fzm_ta_val_search/seals/n15/B5.seal.json",
+      "file_sha256": "ba17262f1c706e982245d410764dbcf613a79a70df7bcb8181b17ca45f2439a8",
+      "seal_sha256": "dc98f8b54fbd8bc7dcc4502347912a15f339d22d40c8621aa4321a5d7b6f177e",
+      "checkpoint_sha256": "ab3564c4db7abbf33a3003349ccb6cbc53d0569962f1f6a37b8490f4c0813075",
+      "decisions": 168
+    },
+    {
+      "scene": "fzm",
+      "noise": "n15",
+      "method": "B5+Cert",
+      "path": "native_banks/fzm_ta_val_search/seals/n15/B5+Cert.seal.json",
+      "file_sha256": "f4c282d63d42b61d943dcae2d7013dcfba0e1451d2735ca5b6c844161a6395d5",
+      "seal_sha256": "b08e1f3077ba75ea845d7a2a6130c9ca93699c6a118590dea38eb48e0df774d0",
+      "checkpoint_sha256": "ab3564c4db7abbf33a3003349ccb6cbc53d0569962f1f6a37b8490f4c0813075",
+      "decisions": 168
+    }
+  ],
+  "holdout_isolation_metadata": {
+    "windows_worktree": {
+      "metadata_utc": "2026-12-19T04:36:33+00:00",
+      "root": "C:\\Users\\pc\\.gemini\\antigravity\\worktrees\\Crowd-Control-Agent\\full_scenario_construction_plan\\native_banks",
+      "holdouts": {
+        "lkf_ta_p1": {
+          "size": 0,
+          "mtime_ns": 1797303940015780700,
+          "atime_ns": 1797303940015780700,
+          "mtime_utc": "2026-12-15T03:05:40Z",
+          "atime_utc": "2026-12-15T03:05:40Z"
+        },
+        "lkf_ta_cal": {
+          "size": 4096,
+          "mtime_ns": 1797560518000000000,
+          "atime_ns": 1797561569810666800,
+          "mtime_utc": "2026-12-18T02:21:58Z",
+          "atime_utc": "2026-12-18T02:39:29Z"
+        },
+        "lkf_ta_cal_models": {
+          "size": 4096,
+          "mtime_ns": 1797561619341217700,
+          "atime_ns": 1797561619341217700,
+          "mtime_utc": "2026-12-18T02:40:19Z",
+          "atime_utc": "2026-12-18T02:40:19Z"
+        },
+        "lkf_ta_val": {
+          "size": 4096,
+          "mtime_ns": 1797597867000000000,
+          "atime_ns": 1797601221801614600,
+          "mtime_utc": "2026-12-18T12:44:27Z",
+          "atime_utc": "2026-12-18T13:40:21Z"
+        },
+        "lkf_ta_val/track_a_evaluation.json": {
+          "size": 249103,
+          "mtime_ns": 1797597867000000000,
+          "atime_ns": 1797601359269768100,
+          "mtime_utc": "2026-12-18T12:44:27Z",
+          "atime_utc": "2026-12-18T13:42:39Z"
+        },
+        "lkf_ta_val_truth": {
+          "size": 4096,
+          "mtime_ns": 1797563732000000000,
+          "atime_ns": 1797574365846495000,
+          "mtime_utc": "2026-12-18T03:15:32Z",
+          "atime_utc": "2026-12-18T06:12:45Z"
+        },
+        "lkf_ta_val_truth/truth_evaluation.json": {
+          "size": 130595,
+          "mtime_ns": 1797563723000000000,
+          "atime_ns": 1797574397100201800,
+          "mtime_utc": "2026-12-18T03:15:23Z",
+          "atime_utc": "2026-12-18T06:13:17Z"
+        },
+        "lkf_ta_val_search": null,
+        "lkf_ta_val_search/online_cache_summary.json": null,
+        "lkf_ta_gate5": null,
+        "lkf_ta_gate5/release.json": null,
+        "bund_ta_p1": null,
+        "bund_ta_cal": null,
+        "bund_ta_val": null,
+        "bund_ta_val/track_a_evaluation.json": null,
+        "bund_ta_val_truth": null,
+        "bund_ta_val_truth/truth_evaluation.json": null,
+        "bund_ta_val_search": null,
+        "bund_ta_val_search/online_cache_summary.json": null,
+        "bund_ta_gate5": null,
+        "bund_ta_gate5/release.json": null
+      }
+    },
+    "windows_main_repo": {
+      "root": "D:\\PHDResearch\\Crowd-Control-Agent\\native_banks",
+      "track_a_lkf_or_bund_dirs": [],
+      "note": "仅含 2026-12-08 至 12-09 的历史几何探针目录 lkf_g2*、lkf_r1..r4，无任何轨道 A lkf_ta_* 或 bund_ta_* 目录"
+    },
+    "vdi_server": {
+      "metadata_utc": "2026-12-19T04:36:25+00:00",
+      "host": "PC-C9049C",
+      "holdouts": {
+        "lkf_ta_val": {
+          "size": 4096,
+          "mtime_ns": 1797597867751000000,
+          "atime_ns": 1797597867897000000,
+          "mtime_utc": "2026-12-18T12:44:27Z",
+          "atime_utc": "2026-12-18T12:44:27Z"
+        },
+        "lkf_ta_val/track_a_evaluation.json": {
+          "size": 249103,
+          "mtime_ns": 1797597867737000000,
+          "atime_ns": 1797597867932000000,
+          "mtime_utc": "2026-12-18T12:44:27Z",
+          "atime_utc": "2026-12-18T12:44:27Z"
+        },
+        "lkf_ta_val_truth": {
+          "size": 4096,
+          "mtime_ns": 1797563732719000000,
+          "atime_ns": 1797650148613000000,
+          "mtime_utc": "2026-12-18T03:15:32Z",
+          "atime_utc": "2026-12-19T03:15:48Z"
+        },
+        "lkf_ta_val_truth/truth_evaluation.json": {
+          "size": 130595,
+          "mtime_ns": 1797563723662000000,
+          "atime_ns": 1797563732864000000,
+          "mtime_utc": "2026-12-18T03:15:23Z",
+          "atime_utc": "2026-12-18T03:15:32Z"
+        },
+        "lkf_ta_val_search": {
+          "size": 4096,
+          "mtime_ns": 1797601467835000000,
+          "atime_ns": 1797602173094000000,
+          "mtime_utc": "2026-12-18T13:44:27Z",
+          "atime_utc": "2026-12-18T13:56:13Z"
+        },
+        "lkf_ta_val_search/online_cache_summary.json": null,
+        "lkf_ta_gate5": null,
+        "lkf_ta_gate5/release.json": null,
+        "bund_ta_p1": null,
+        "bund_ta_cal": null,
+        "bund_ta_val": null,
+        "bund_ta_val/track_a_evaluation.json": null,
+        "bund_ta_val_truth": null,
+        "bund_ta_val_truth/truth_evaluation.json": null,
+        "bund_ta_val_search": null,
+        "bund_ta_val_search/online_cache_summary.json": null,
+        "bund_ta_gate5": null,
+        "bund_ta_gate5/release.json": null
+      }
+    }
+  }
+}
