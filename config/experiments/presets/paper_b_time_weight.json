@@ -1,0 +1,66 @@
+{
+  "id": "paper_b_time_weight",
+  "benchmark": "paper_b_time_weight",
+  "simulation": false,
+  "weights": [
+    1,
+    0.5,
+    0.33,
+    0.25,
+    0.2,
+    0.1,
+    0.05
+  ],
+  "budget": 32,
+  "tax": "Tax-S",
+  "mode": "M-Mitig",
+  "cost": "alpha*T + E + P",
+  "score_unit": "travel seconds: T+(E+P)/alpha",
+  "terminal_s": 60,
+  "hurdle_travel_s": 15,
+  "guard_sensitivity": [
+    "fixed nominal hurdle",
+    "freeze original eligibility"
+  ],
+  "prior": "frozen public macro cost, no refit",
+  "alpha1_validation": [
+    "Stage 1",
+    "P0"
+  ],
+  "paired_family": [
+    "switch",
+    "overlap_cross",
+    "top_switch",
+    "any_switch",
+    "dwell_switch"
+  ],
+  "methods": [
+    "v3-hier",
+    "v2.2",
+    "A3a",
+    "A4a",
+    "A5o"
+  ],
+  "banks": [
+    "fzm_p2_dev",
+    "fzm_6r5o_vdi"
+  ],
+  "provenance": {
+    "projection_sha256": "f79b91e3afd2fcea800bfdae0761f62d4db9b976b65b964d6771fee9c1160956",
+    "panel_digest": "296f370c14ad71334130909ee713b65557c38120eb250da80cf4f34f6da70b7a",
+    "inputs_digest": "c0d03f8e5dd8c9500df4b62fa2502bbe33b66f67202dadcef8e0f5330dbbeaf1",
+    "archives": {
+      "fzm_6r5o_vdi": "4507fa1b92af3d930422a8671b00c936cc70db2bddd54de8b184f484cca9d772",
+      "fzm_p2_dev": "b56711b2857cf9384e1322e80fd53d628eee5d81043f3b337e761218e73b2cfa",
+      "pool": "510f04ea14e5e298b4bd18a6b95729b4c99d1922110a763d328f55499304ce23",
+      "truth": "2d7a40a28eee23dc6f209f2077b7dab75dbe28d6e7d1200be0db69693e8e2fd5"
+    }
+  },
+  "files": {
+    "config/experiments/presets/paper_b_qualification_replay.json": "1b58f18d6331d159e197b8b62b733322757f6d602dd74bd431766df2a2b0482c",
+    "config/experiments/presets/paper_b_p0.json": "fff7935d63ec690dee6653ed557dda5bc014a3b2ed848902459490b0bc3af4a8",
+    "config/experiments/fuzimiao/cap_b3.json": "29034c986ac3e8550fff10a27aab0600a85f85e80084999cb8358e8e22b1d6ce",
+    "doc/record/assets/2026-12-19_P0五方法回放与评分.zip": "c5f06d11a0a29273975eaeb8bec3d9f96bd74e7c6268e5316e6f21d9004c39e2",
+    "doc/record/assets/2026-12-19_Stage1_B5与B5Cert补充复评.csv": "66b64a389e06458a5fb5db6f31ee805af6a719068518310c6924e8ba2221f78b"
+  }
+}

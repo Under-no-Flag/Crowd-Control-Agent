@@ -1,0 +1,28 @@
+{
+  "id": "paper_b_p0",
+  "benchmark": "paper_b_p0",
+  "simulation": false,
+  "methods": ["v3-hier", "v2.2", "A3a", "A4a", "A5o"],
+  "banks": ["fzm_p2_dev", "i21_p2_dev", "itw21_m5_vdi", "fzm_6r5o_vdi", "bund_wctp5_vdi"],
+  "budget": 32,
+  "inputs": {
+    "config/experiments/presets/paper_b_v4_replay.json": "35d54c43c7d88d08b331973efc798277c09948a3372a9e206b49506b4ba97ce8",
+    "config/experiments/protocols/paper_b_primary_method_freeze.json": "21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4",
+    "doc/record/assets/2026-12-19_Stage2_v41最小修正134折复核.json": "0818b2c4deaf712303dabdb960e7d7e8a5bf02d2250d9e49b42db1abf74d82ac",
+    "doc/record/assets/2026-12-18_Stage1双场景评分与核验数据.zip": "2d63077ed5cbc14d5c601bb8d63133fc2bb283784a93833295148f7a2833d430"
+  },
+  "cache": {
+    "verified/public/manifest.json": "7f8e3abccfce944f2cd52b970629c41a9a8931d2493e94b27544fb15cbc15223",
+    "verified/paper_b_v4_replay/fit.json": "58f6872092b3d85f6de3bb9d99872fdf5c501b5f7904d34ef98ba05e64505dd3",
+    "verified/paper_b_v4_replay/folds.csv": "f2d6af6c2d4c5bbb28aa0b7855c1dc77d08ed14a50e6b36d7a9d2df8813aa8e5"
+  },
+  "comparison": {
+    "primary": "fzm_p2_dev|n=32|c=1",
+    "cost": "100 * sum(J-J0) / sum(J0)",
+    "risk_gain": "100 * mean(WES0-WES)",
+    "support": "paired complete outcomes for all five policies, no filtering on success",
+    "matching": "uniform whole-policy thinning with u0 at maximum positive common target; no extrapolation",
+    "sensitivity": ["gross additional cost", "coverage", "harm cap", "longest event", "common triggers", "history", "rotation"],
+    "grade_value": "delivered grade vs observed grade, suppress C2 proposals, opportunity set C1 vs C1+C2"
+  }
+}

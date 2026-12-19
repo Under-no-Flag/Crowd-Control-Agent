@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="988" viewBox="0 0 1160 988" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">局部观测下的人群管控分层决策方法</title>
+<desc id="desc">根据观测相容情景、候选措施、宏观客流预测和初始现状对照，建立分层残差模型。按设施和代价约束生成候选，更新主动选点，配对查询后返回模型。搜索结束后，对首选及预算允许的同措施备选独立复核。根据结果直接启用、核验后启用或维持现状。</desc>
+<defs>
+  <style>
+    text{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-weight:400;text-anchor:middle;fill:#1a3442;font-size:22px}
+    .title{font-weight:600;font-size:26px;fill:currentColor}
+    .subtitle{font-size:22px;font-weight:600;fill:currentColor}
+    .label{font-size:20px;fill:#324f5b}
+    .math{font-family:"Times New Roman","STIX Two Text",serif;font-style:italic;font-size:24px}
+    .box{stroke:currentColor;stroke-width:1.5}
+    .line{fill:none;stroke:#3a5662;stroke-width:2.1;stroke-linejoin:miter;marker-end:url(#arrow)}
+    .aux{fill:none;stroke:currentColor;stroke-width:1.1}
+    .cycle{stroke:#13675f;marker-end:url(#loop)}
+    .ltext{font-size:20px;fill:#115e59}
+    .n{font-size:16px;fill:#365861}
+  </style>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9.3" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3a5662"/></marker>
+  <marker id="loop" viewBox="0 0 10 10" refX="9.3" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#13675f"/></marker>
+</defs>
+<rect width="1160" height="988" fill="#ffffff"/>
+<g id="inputs-and-priors" color="#234f69" fill="#eff5f8">
+  <g id="input">
+    <rect class="box" x="24" y="20" width="316" height="119"/>
+    <text x="182" y="55" class="title">局部观测与管理目标</text>
+    <text x="182" y="90">人数、流向与来流范围</text>
+    <text x="182" y="120">设施限值及可选措施</text>
+  </g>
+  <g id="prior">
+    <rect class="box" x="414" y="20" width="316" height="119"/>
+    <text x="572" y="55" class="title">宏观客流推演</text>
+    <text x="572" y="90">在相容情景中比较措施</text>
+    <text x="572" y="120">估计排队、分流和代价</text>
+  </g>
+  <g id="initial-baseline">
+    <rect class="box" x="820" y="20" width="316" height="119"/>
+    <text x="978" y="55" class="title">初始现状查询</text>
+    <text x="978" y="90">宏观负荷最不利的情景</text>
+    <text x="978" y="120">及距其最远的情景</text>
+  </g>
+  <path class="line" d="M340 80 H412"/><path class="line" d="M730 80 H818"/>
+  <path class="line" d="M490 139 V202"/>
+  <text x="380" y="179" class="label">负荷与代价先验</text>
+  <path class="line" d="M978 139 V171 H663 V202"/>
+  <text x="945" y="196" class="label">初始微观结果</text>
+</g>
+<g id="physical-residuals" color="#216675">
+  <rect class="box" x="24" y="204" width="706" height="140" fill="#eef7f7"/>
+  <text x="377" y="240" class="title">物理引导的分层 RKHS 残差模型</text>
+  <text x="377" y="276">分别估计硬约束、可缓解越限、生效情况与代价</text>
+  <path class="aux" d="M42 294 H712"/>
+  <text x="133" y="326" class="subtitle">联合约束</text>
+  <text x="377" y="326" class="subtitle">按措施分开</text>
+  <text x="613" y="326" class="subtitle">调整半径</text>
+  <path class="line" d="M194 319 H295"/><path class="line" d="M456 319 H548"/>
+  <text x="243" y="311" class="n">不相容</text><text x="501" y="311" class="n">不相容</text>
+  <path class="line" d="M377 344 V405"/>
+  <text x="528" y="382" class="label">预测中心、区间与仿真结果</text>
+</g>
+<g id="candidate-domain" color="#775525">
+  <rect class="box" x="24" y="407" width="706" height="143" fill="#fbf7ef"/>
+  <text x="377" y="443" class="title">措施分级与可核验条件提取</text>
+  <text x="377" y="479">根据设施与代价要求，区分完全达标和合规缓解</text>
+  <path class="aux" d="M42 495 H712 M359 495 V536"/>
+  <text x="192" y="531" class="subtitle">全体通过，拟直接启用</text>
+  <text x="540" y="531" class="subtitle">局部通过，提取区间或矩形</text>
+</g>
+<g id="active-search" color="#126259" fill="#eef7f3">
+  <rect class="box" x="820" y="231" width="316" height="113"/>
+  <text x="978" y="266" class="title">同情景配对查询</text>
+  <text x="978" y="301">已有现状结果时新增 1 次</text>
+  <text x="978" y="330">否则新增 2 次</text>
+  <rect class="box" x="820" y="407" width="316" height="143"/>
+  <text x="978" y="443" class="title">主动选择下一组对照</text>
+  <text x="978" y="475">为关键情景复核预留次数</text>
+  <text x="978" y="505">比较每次查询能减少的</text>
+  <text x="978" y="535">加权不确定性</text>
+  <path class="line cycle" d="M730 478 H818"/>
+  <text x="775" y="466" class="ltext">可继续</text>
+  <path class="line cycle" d="M978 407 V346"/>
+  <text x="1059" y="383" class="ltext">情景与措施</text>
+  <path class="line cycle" d="M820 285 H732"/>
+  <text x="775" y="274" class="ltext">更新</text>
+</g>
+<g id="verification" color="#2c4c5b">
+  <path class="line" d="M377 550 V621"/>
+  <text x="525" y="591" class="label">无待查组合或剩余预算不足</text>
+  <rect class="box" x="24" y="623" width="706" height="124" fill="#f2f5f6"/>
+  <text x="377" y="661" class="title">候选排序与独立次序复核</text>
+  <text x="377" y="697">确定首选和可用备选，各选两个关键情景</text>
+  <text x="377" y="729">在新的随机次序下对照现状，逐项复核设施与代价</text>
+  <path class="line" d="M377 747 V777 H182 V822"/>
+  <path class="line" d="M377 777 H572 V822"/>
+  <text x="287" y="807" class="label">直接候选通过</text>
+  <text x="463" y="807" class="label">条件候选通过</text>
+  <path class="line" d="M730 684 H978 V822"/>
+  <text x="854" y="670" class="label">无候选通过复核</text>
+</g>
+<g id="decisions" color="#23566d" fill="#edf4f7">
+  <rect class="box" x="24" y="824" width="316" height="104"/>
+  <text x="182" y="864" class="title">直接启用</text>
+  <text x="182" y="903">执行所选措施</text>
+  <rect class="box" x="414" y="824" width="316" height="104"/>
+  <text x="572" y="864" class="title">现场核验后启用</text>
+  <text x="572" y="903">补测读数须同时满足阈值</text>
+  <rect class="box" x="820" y="824" width="316" height="104"/>
+  <text x="978" y="864" class="title">维持现状</text>
+  <text x="978" y="903">沿用原有通行组织</text>
+  <path class="line" d="M730 883 H818"/>
+  <text x="775" y="868" class="label">未满足</text>
+</g>
+<g id="held-evaluation" color="#465e67">
+  <path class="aux" d="M24 950 H1136" stroke-dasharray="5 5"/>
+  <text x="580" y="979" class="label">独立评审　按保留的随机次序逐情景统计合格执行、干预失误及通行代价</text>
+</g>
+</svg>

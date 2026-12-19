@@ -50,6 +50,7 @@ def posterior(model, rule, *, retain=True):
     projected = np.maximum(v.s[base], v.h[base])
     c2 = (
         (v.s > 0)
+        & rule.allow_relief
         & relief
         & was_bad
         & (v.saving >= -rule.mitigation * scaled)
@@ -180,7 +181,7 @@ class Candidate:
     priority: tuple
 
 
-def designs(model, rule, info, obs, memo, *, exact=False, backup=False):
+def designs(model, rule, info, obs, memo, *, exact=False, backup=False, direct_only=False):
     v, labels, paid, _, _ = info
     ids = tuple(model.macro)
     options = []
@@ -194,6 +195,8 @@ def designs(model, rule, info, obs, memo, *, exact=False, backup=False):
                 w for w in ids if labels[model.index[w, a]] in (("C1",) if grade == "C1" else ("C1", "C2"))
             }
             if not good & hit:
+                continue
+            if direct_only and len(good) != len(ids):
                 continue
             choice = (ids, {}) if len(good) == len(ids) else rectangle(model.task, obs, good, memo)
             for attempt in range(1 + int(backup)):
@@ -231,7 +234,7 @@ def designs(model, rule, info, obs, memo, *, exact=False, backup=False):
                 priority = (bool(box), kind != "C1", -len(ix), float(worst), float(v.j[ix].mean()), a)
                 witness = tuple(model.cells[j][0] for j in edges)
                 options.append(Candidate(a, covered, box, kind, witness, priority))
-                if not backup or attempt:
+                if direct_only or not backup or attempt:
                     break
                 choice = rectangle(model.task, obs, set(covered) - {witness[0]}, memo)
     options.sort(key=lambda d: d.priority)
@@ -274,16 +277,30 @@ def affordable(used, price, required, budget):
     return used + price + required <= budget
 
 
-def next_query(model, info, rule, obs, memo, budget_left, limit, *, retain, early, focus_after, focus_share):
+def next_query(model, info, rule, obs, memo, budget_left, limit, *, retain, early, focus_after, focus_share,
+               direct_only=False, rng=None):
     """Risk-weighted integrated posterior variance decrease per newly paid CRN key."""
     v, labels, paid, visited, rejected = info
     task = model.task
     ids = tuple(model.macro)
     seed = task.search_seeds[0]
+    if rng is not None:
+        # Uniform, without replacement, over affordable active cells. No posterior,
+        # risk screen or focus enters the draw. Already paid u0 keys are free.
+        choices = []
+        for i, (w, a) in enumerate(model.cells):
+            if a == BASELINE or i in visited:
+                continue
+            keys = tuple((w, k, seed) for k in (BASELINE, a) if model.index[w, k] not in visited)
+            if len(keys) <= budget_left:
+                choices.append(keys)
+        return (rng.choice(choices), False, 0.0) if choices else None
     candidates = []
     for a in task.actions[1:]:
         eligible = {w for w in ids if model.index[w, a] not in rejected}
         if len(eligible) < len(ids):
+            if direct_only:
+                continue
             box = rectangle(task, obs, eligible, memo)
             if not box:
                 continue
@@ -297,7 +314,7 @@ def next_query(model, info, rule, obs, memo, budget_left, limit, *, retain, earl
         good = sum(paid.get(i) in ("C1", "C2") for i in indices)
         focused = False
         if (
-            len(ids) > 16
+            not direct_only and len(ids) > 16
             and len(available) > max(4, budget_left)
             and (good >= focus_after[int(early)] or limit - budget_left >= limit * focus_share[int(early)])
         ):
@@ -387,11 +404,15 @@ class PhysResActiveV4:
     calibrated: float
     focus_after: tuple
     focus_share: tuple
+    direct_only: bool = False
+    uniform_seed: int | None = None
 
     def __call__(self, task, adapter, ledger):
         if self.variant not in ACTIVE or len(task.search_seeds) not in (2, 3) or task.budget != 32:
             raise ValueError("Expected registered B32 search/confirmation streams")
         retain = self.variant != "A3a"
+        from random import Random
+        rng = None if self.uniform_seed is None else Random(self.uniform_seed)
         dynamic = self.variant not in ("A3a", "A3b")
         early = self.variant in ("A4b", "A5", "A5-lin", "A5-noLR")
         radius = self.calibrated if self.variant.startswith("A5") else 2.0
@@ -416,7 +437,7 @@ class PhysResActiveV4:
         model = model.hypothetical_update(queries)
         while True:
             info = posterior(model, self.rule, retain=retain)
-            plans = designs(model, self.rule, info, obs, memo)
+            plans = designs(model, self.rule, info, obs, memo, direct_only=self.direct_only)
             required = len(set(confirm_keys(plans[0], seeds))) if plans else 4
             reserve = required if dynamic else 8
             limit = task.budget - reserve
@@ -430,7 +451,9 @@ class PhysResActiveV4:
                 memo,
                 limit - ledger.queries_used,
                 limit,
-                retain=retain,
+                retain=retain and self.rule.allow_relief,
+                direct_only=self.direct_only,
+                rng=rng,
                 early=early,
                 focus_after=self.focus_after,
                 focus_share=self.focus_share,
@@ -443,7 +466,7 @@ class PhysResActiveV4:
             trace.append((ledger.queries_used, reserve, block, focused, gain))
             model = model.hypothetical_update({k: ledger.query(*k) for k in block})
         n = ledger.queries_used
-        plans = designs(model, self.rule, info, obs, memo, exact=True, backup=True)
+        plans = designs(model, self.rule, info, obs, memo, exact=True, backup=True, direct_only=self.direct_only)
         checks = {}
         log = []
         choice = None

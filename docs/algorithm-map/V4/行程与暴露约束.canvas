@@ -1,0 +1,114 @@
+{
+  "nodes": [
+    {
+      "id": "cbtask01",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 550,
+      "height": 225,
+      "color": "#285369",
+      "text": "## 01　先购买同种子现状\n\n同一状态、种子的 u0 和主动措施分别计费。先换算人均行程、暴露和窗末惩罚。\n\n[[V4/行程与暴露约束#01　先购买同种子现状|下钻计算与算例]] · [[V4/行程与暴露约束#L0　输入与出口|上层]]"
+    },
+    {
+      "id": "cbtask02",
+      "type": "text",
+      "x": 0,
+      "y": 325,
+      "width": 550,
+      "height": 225,
+      "color": "#84633e",
+      "text": "## 02　分开约束与目标\n\n人均最多多等或多走 120 秒。复核状态 20 的 u1 多用 84.88 秒，少暴露 21.72 秒。\n\n[[V4/行程与暴露约束#02　分开约束与目标|下钻计算与算例]] · [[V4/行程与暴露约束#L0　输入与出口|上层]]"
+    },
+    {
+      "id": "cbtask03",
+      "type": "text",
+      "x": 0,
+      "y": 650,
+      "width": 550,
+      "height": 225,
+      "color": "#256265",
+      "text": "## 03　重新搜索和复核\n\nA4a 用 28 次搜索和 4 次复核得出双条件，文德向南、文源向北在 26/32 状态触发。\n\n[[V4/行程与暴露约束#03　重新搜索和复核|下钻计算与算例]] · [[V4/行程与暴露约束#L0　输入与出口|上层]]"
+    },
+    {
+      "id": "cbtask04",
+      "type": "text",
+      "x": 0,
+      "y": 975,
+      "width": 550,
+      "height": 225,
+      "color": "#2c6553",
+      "text": "## 04　独立评审\n\n评审 32 个状态。状态 1、10、17 超时，合计 23 次达标、3 次超时、0 次有害。\n\n[[V4/行程与暴露约束#04　独立评审|下钻计算与算例]] · [[V4/行程与暴露约束#L0　输入与出口|上层]]"
+    },
+    {
+      "id": "cbtask05",
+      "type": "text",
+      "x": 0,
+      "y": 1300,
+      "width": 550,
+      "height": 225,
+      "color": "#495f72",
+      "text": "## 05　配对比较\n\n六折中 137/192 个组合达标。分别比较全部状态收益、每次达标行程和共同达标子集。\n\n[[V4/行程与暴露约束#05　配对比较|下钻计算与算例]] · [[V4/行程与暴露约束#L0　输入与出口|上层]]"
+    },
+    {
+      "id": "cbintro",
+      "x": -640,
+      "y": 0,
+      "width": 500,
+      "height": 245,
+      "color": "#285369",
+      "type": "text",
+      "text": "## L0　行程与暴露约束\n\n夫子庙 c05 · 32 状态 · 搜索次序 1\n\n[[V4/行程与暴露约束#L1　看一条实际数据流|按实测展开]] · [[V4/回放全图.canvas|原方法]] · [[README|目录]]"
+    }
+  ],
+  "edges": [
+    {
+      "id": "cbedge01",
+      "fromNode": "cbtask01",
+      "fromSide": "bottom",
+      "toNode": "cbtask02",
+      "toSide": "top",
+      "label": "人均秒、配对键"
+    },
+    {
+      "id": "cbedge02",
+      "fromNode": "cbtask02",
+      "fromSide": "bottom",
+      "toNode": "cbtask03",
+      "toSide": "top",
+      "label": "目标与准入条件，循环查询"
+    },
+    {
+      "id": "cbedge03",
+      "fromNode": "cbtask03",
+      "fromSide": "bottom",
+      "toNode": "cbtask04",
+      "toSide": "top",
+      "label": "独立复核后的干预范围"
+    },
+    {
+      "id": "cbedge04",
+      "fromNode": "cbtask04",
+      "fromSide": "bottom",
+      "toNode": "cbtask05",
+      "toSide": "top",
+      "label": "实际交付效果"
+    },
+    {
+      "id": "cbentry",
+      "fromNode": "cbintro",
+      "fromSide": "right",
+      "toNode": "cbtask01",
+      "toSide": "left",
+      "label": "配对"
+    },
+    {
+      "id": "cbloop",
+      "fromNode": "cbtask03",
+      "fromSide": "right",
+      "toNode": "cbtask01",
+      "toSide": "right",
+      "label": "需新证据，先检查剩余预算"
+    }
+  ]
+}

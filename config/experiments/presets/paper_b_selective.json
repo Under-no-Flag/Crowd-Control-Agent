@@ -1,0 +1,28 @@
+{
+  "id":"paper_b_selective",
+  "benchmark":"paper_b_selective",
+  "simulation":false,
+  "budget":32,
+  "base":"config/experiments/presets/paper_b_p0.json",
+  "sha256":"fff7935d63ec690dee6653ed557dda5bc014a3b2ed848902459490b0bc3af4a8",
+  "constrained":"doc/record/assets/2026-12-19_夫子庙三项约束决策与核验.zip",
+  "constrained_sha256":"04ca9e11ec8eba5e5329ba7589f12f161678a4a3359143a953afb171cda5e486",
+  "prior":"doc/record/assets/2026-12-19_P0五方法回放与评分.zip",
+  "prior_sha256":"c5f06d11a0a29273975eaeb8bec3d9f96bd74e7c6268e5316e6f21d9004c39e2",
+  "banks":{
+    "fzm_p2_dev":[["weighted",1],["time_cap",120],["time_cap",180],["exposure_floor",20],["weighted",0.1]],
+    "fzm_6r5o_vdi":[["weighted",1],["time_cap",120],["time_cap",180],["exposure_floor",20],["weighted",0.1]],
+    "i21_p2_dev":[["weighted",1]],
+    "itw21_m5_vdi":[["weighted",1]]
+  },
+  "methods":["A4a","A4a-direct","A4a-C1","v3-hier","v3-hier-C1","v3-hier-C12","v2.2","v2.2-C1","v2.2-C12"],
+  "uniform_seeds":[413,571,801,1259,2179,3049,4591,6029,7771,9551],
+  "uniform":"simple random without replacement among affordable active state-action pairs after common baseline initialization",
+  "fixed":"all five active arms separately, one observable cut, two independent boundary checks",
+  "selection":"one arm per held history, train only on other histories in same bank, size, objective and review count. Minimize known harm plus unknown harm, then maximize hits, then minimize failed executions and arm index",
+  "legacy":"paid C1 or C1+C2 eligibility, C2 at zero signed margin in search, joint grade instead of original stress test at review",
+  "direct":"no observable rectangles in search, reserves, proposals or review",
+  "missing":"unknown does not count as a success or confirmed absence of opportunity. Keep denominators, report unresolved harm separately",
+  "tolerance":1e-9,
+  "rescue_ratio_off":10000
+}
