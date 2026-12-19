@@ -40,6 +40,10 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "paper_b_p0":
+            from .experiments.paper_b_p0 import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
         if preset.get("benchmark") == "paper_b_stage25_selection":
             from .experiments.stage25_selection import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
