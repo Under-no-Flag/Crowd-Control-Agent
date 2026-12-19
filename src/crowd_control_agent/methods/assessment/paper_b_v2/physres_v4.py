@@ -396,7 +396,7 @@ def next_query(model, info, rule, obs, memo, budget_left, limit, *, retain, earl
 
 @dataclass(frozen=True)
 class PhysResActiveV4:
-    """R-Screen prototype restricted to the registered development replays."""
+    """R-Screen prototype for registered search and confirmation streams."""
 
     variant: str
     soft: tuple
@@ -408,8 +408,9 @@ class PhysResActiveV4:
     uniform_seed: int | None = None
 
     def __call__(self, task, adapter, ledger):
-        if self.variant not in ACTIVE or len(task.search_seeds) not in (2, 3) or task.budget != 32:
-            raise ValueError("Expected registered B32 search/confirmation streams")
+        if (self.variant not in ACTIVE or len(task.search_seeds) not in (2, 3)
+                or type(task.budget) is not int or task.budget < 12):
+            raise ValueError("Expected registered budget and search/confirmation streams")
         retain = self.variant != "A3a"
         from random import Random
         rng = None if self.uniform_seed is None else Random(self.uniform_seed)
@@ -431,14 +432,18 @@ class PhysResActiveV4:
         memo = {}
         queries = {}
         trace = []
-        for w in _tails(model):
+        tails = _tails(model)
+        init_reserve = 4 * len(seeds) if dynamic else 8
+        if len(tails) + init_reserve > task.budget:
+            raise ValueError("Insufficient budget for tails and confirmation reserve")
+        for w in tails:
             key = (w, BASELINE, search)
             queries[key] = ledger.query(*key)
         model = model.hypothetical_update(queries)
         while True:
             info = posterior(model, self.rule, retain=retain)
             plans = designs(model, self.rule, info, obs, memo, direct_only=self.direct_only)
-            required = len(set(confirm_keys(plans[0], seeds))) if plans else 4
+            required = len(set(confirm_keys(plans[0], seeds))) if plans else 4 * len(seeds)
             reserve = required if dynamic else 8
             limit = task.budget - reserve
             if ledger.queries_used >= limit:
