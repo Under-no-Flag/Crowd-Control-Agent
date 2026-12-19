@@ -1,8 +1,10 @@
 """B2 macro MPC, B3 MAP-CRN, and B4 CVaR-SAA."""
 
+from dataclasses import dataclass
 from math import fsum
 from statistics import mean
 
+from ....evaluation.open_scene_metrics_v3 import Rule
 from .contracts import BASELINE, eligible_intervention, finite, map_centre
 from .decision import decision, panel_decision
 from .interfaces import REASONS
@@ -55,19 +57,24 @@ def _paired_decision(method, task, ledger, sample, risk, *, diagnostics):
                                  "complete_menu_measured": complete})
 
 
-def b3_map_crn(task, adapter, ledger):
+def _map_sample(task, ledger):
     world = map_centre(task.pool).world_id
     n = min(ledger.remaining, len(task.actions) * len(task.search_seeds))
     # Use the whole budget: full matched blocks plus an at-most-one imbalance.
     # Every measured active arm always has a same-seed u0 comparator.
     plan = [(world, a, s) for s in task.search_seeds for a in task.actions][:n]
     sample = buy_block(ledger, plan)
+    return world, n, sample
+
+
+def b3_map_crn(task, adapter, ledger):
+    world, n, sample = _map_sample(task, ledger)
     return _paired_decision("b3_map_crn", task, ledger, sample, max,
                             diagnostics={"map_world": world, "full_crn_reps": n // len(task.actions),
                                          "partial_crn_arms": n % len(task.actions)})
 
 
-def b4_cvar_saa(task, adapter, ledger):
+def _saa_sample(task, ledger):
     blocks = ledger.remaining // len(task.actions)
     subset = maximin_latin_hypercube_worlds(task, blocks) if task.search_seeds else ()
     sample, cells = {}, []
@@ -82,7 +89,74 @@ def b4_cvar_saa(task, adapter, ledger):
         else:
             continue
         break
+    return subset, cells, sample
+
+
+def b4_cvar_saa(task, adapter, ledger):
+    subset, cells, sample = _saa_sample(task, ledger)
     return _paired_decision("b4_cvar_saa", task, ledger, sample, empirical_cvar,
                             diagnostics={"world_subset": tuple(w.world_id for w in subset),
                                          "paired_cells": cells, "cvar_alpha": .85})
 
+
+@dataclass(frozen=True)
+class _Mitig:
+    soft: tuple[str, ...]
+    rule: Rule
+
+    def select(self, task, ledger, worlds, sample):
+        from .rkhs_socp_v4 import combine, compare
+
+        # B3 can end mid-block. Use all measured baseline events for the
+        # alert, but only same-seed baselines for each intervention's grade.
+        def hard(outcome):
+            return any(k.split("::")[-1] not in self.soft for k in outcome.events)
+
+        grades, deltas, reasons = {}, {}, {}
+        complete = bool(worlds)
+        alert = True
+        for w in worlds:
+            seeds = [s for s in task.search_seeds if (w, BASELINE, s) in sample]
+            if not seeds:
+                complete = False
+                continue
+            alert &= hard(combine([sample[w, BASELINE, s] for s in seeds]))
+            for a in task.actions[1:]:
+                matched = [s for s in seeds if (w, a, s) in sample]
+                if not matched:
+                    complete = False
+                    continue
+                pair = compare(task, a, [sample[w, BASELINE, s] for s in matched],
+                               [sample[w, a, s] for s in matched], self.soft)
+                grade, why = pair.classify(self.rule)
+                grades.setdefault(a, []).append(grade)
+                reasons.setdefault(a, []).append(why)
+                deltas.setdefault(a, []).append(pair.action.cost - pair.baseline.cost)
+                alert &= bool(pair.hard)
+
+        means = {a: mean(values) for a, values in deltas.items()}
+        eligible = [a for a, gs in grades.items()
+                    if len(gs) == len(worlds) and set(gs) <= {"C1", "C2"}]
+        best = min(eligible, key=lambda a: ("C2" in grades[a], means[a], a), default=BASELINE)
+        alert = complete and alert
+        return decision(self.method_id, ledger=ledger, action=best if complete else BASELINE,
+                        alert=alert, regime="IV-a" if alert else None,
+                        diagnostics=dict(complete_menu_measured=complete, eligible=eligible,
+                                         world_subset=worlds, grades=grades, reasons=reasons,
+                                         paired_mean_delta=means))
+
+
+class B3MapCrnMitig(_Mitig):
+    method_id = "b3_map_crn_mitig"
+
+    def __call__(self, task, adapter, ledger):
+        world, _, sample = _map_sample(task, ledger)
+        return self.select(task, ledger, (world,), sample)
+
+
+class B4CvarSaaMitig(_Mitig):
+    method_id = "b4_cvar_saa_mitig"
+
+    def __call__(self, task, adapter, ledger):
+        subset, _, sample = _saa_sample(task, ledger)
+        return self.select(task, ledger, tuple(w.world_id for w in subset), sample)

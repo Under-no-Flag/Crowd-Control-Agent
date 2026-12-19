@@ -1097,7 +1097,7 @@ class _CachedMacroAdapter:
         return result
 
 
-def run_decision(ctx, backend, tag, task, spec, budget, worker, *, adapter=None):
+def run_decision(ctx, backend, tag, task, spec, budget, worker, *, adapter=None, registry=methods):
     active = ctx.adapter if adapter is None else adapter
     _, mid, settings, needs_obs, _ = spec
     settings = dict(settings)
@@ -1120,7 +1120,7 @@ def run_decision(ctx, backend, tag, task, spec, budget, worker, *, adapter=None)
         cells.append(doc)
         return cache_result(doc)
 
-    decision = methods.run_method(mid, public, active, query, **settings)
+    decision = registry.run_method(mid, public, active, query, **settings)
     require(len(paid) == len(set(paid)) == decision.queries_used <= budget, "Paid ledger mismatch")
     return {
         "history_id": task.history_id,

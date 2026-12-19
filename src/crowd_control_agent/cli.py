@@ -31,7 +31,7 @@ def main(argv=None):
     parser.add_argument("--reference", type=Path, help="Committed input for the offline evaluation stage")
     parser.add_argument("--dispatch-config", type=Path, help="MassMotion dispatch center config JSON for distributed native runs")
     args = parser.parse_args(argv)
-    if args.reference is not None and args.stage not in ("evaluate", "bank", "score", "verify"):
+    if args.reference is not None and args.stage not in ("evaluate", "bank", "score", "verify", "collect"):
         parser.error("--reference is required for evaluate, verify, score and bank, and only applies to those stages")
     if args.bank_dir is not None and args.stage != "bank":
         parser.error("--bank-dir applies to the bank stage")
@@ -40,6 +40,12 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "paper_b_stage25_selection":
+            from .experiments.stage25_selection import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
+        if args.stage == "collect" and args.reference is not None:
+            parser.error("--reference on collect applies only to Stage 2.5")
         if preset.get("benchmark") in ("budget_reference", "budget_methods") or (
             "comparison" in preset and args.stage != "report"
         ):
@@ -382,3 +388,7 @@ def main(argv=None):
     except (ValueError, OSError, RuntimeError) as exc:
         parser.exit(2, f"crowd-control: {exc}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

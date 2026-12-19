@@ -1,0 +1,88 @@
+{
+  "nodes": [
+    {
+      "id": "s25step1",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 570,
+      "height": 210,
+      "color": "#305A75",
+      "text": "## 01　搜索预算与分支配对\n\n夫子庙 24 段、梨泰院 22 段，每轨分别登记。B3 选中心状态，B4 选分散状态。每段最多 32 次。\n\n[[V4/同目标筛选#01　搜索预算与分支配对|公式与算例]] · [[README|目录]]"
+    },
+    {
+      "id": "s25step2",
+      "type": "text",
+      "x": 0,
+      "y": 300,
+      "width": 570,
+      "height": 210,
+      "color": "#805B36",
+      "text": "## 02　同目标判定\n\n每个状态只聚合同种子的现状与措施。全状态 C1 优先，其次允许 C2。菜单未测齐时维持现状。\n\n[[V4/同目标筛选#02　同目标判定|公式与算例]] · [[README|目录]]"
+    },
+    {
+      "id": "s25step3",
+      "type": "text",
+      "x": 0,
+      "y": 600,
+      "width": 570,
+      "height": 210,
+      "color": "#286974",
+      "text": "## 03　缺失与封存\n\n缺失时记录查询键，梨泰院同步检查现状。齐全时按场景、轨道、方法写入独立封存区。\n\n[[V4/同目标筛选#03　缺失与封存|公式与算例]] · [[README|目录]]"
+    },
+    {
+      "id": "s25step4",
+      "type": "text",
+      "x": 0,
+      "y": 900,
+      "width": 570,
+      "height": 210,
+      "color": "#326B57",
+      "text": "## 04　隐藏状态与执行结果\n\n核实两个散列，按闭区间核验条件。5 次真值聚合后，每段只计一个有效标记和一个有害标记。\n\n[[V4/同目标筛选#04　隐藏状态与执行结果|公式与算例]] · [[README|目录]]"
+    },
+    {
+      "id": "s25step5",
+      "type": "text",
+      "x": 0,
+      "y": 1200,
+      "width": 570,
+      "height": 210,
+      "color": "#495E78",
+      "text": "## 05　配对检验\n\n每轨 46 对。反演 Tango 得分检验，另报 McNemar 双侧概率。同步判断有害率和求解加速比。\n\n[[V4/同目标筛选#05　配对检验|公式与算例]] · [[README|目录]]"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s25edge1",
+      "fromNode": "s25step1",
+      "fromSide": "bottom",
+      "toNode": "s25step2",
+      "toSide": "top",
+      "label": "配对观测"
+    },
+    {
+      "id": "s25edge2",
+      "fromNode": "s25step2",
+      "fromSide": "bottom",
+      "toNode": "s25step3",
+      "toSide": "top",
+      "label": "措施与触发条件"
+    },
+    {
+      "id": "s25edge3",
+      "fromNode": "s25step3",
+      "fromSide": "bottom",
+      "toNode": "s25step4",
+      "toSide": "top",
+      "label": "仅完整封存"
+    },
+    {
+      "id": "s25edge4",
+      "fromNode": "s25step4",
+      "fromSide": "bottom",
+      "toNode": "s25step5",
+      "toSide": "top",
+      "label": "按历史对齐的二元向量"
+    }
+  ]
+}

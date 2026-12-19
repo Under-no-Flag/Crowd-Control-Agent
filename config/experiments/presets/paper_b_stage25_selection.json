@@ -1,0 +1,123 @@
+{
+  "id": "paper_b_stage25_selection",
+  "benchmark": "paper_b_stage25_selection",
+  "source_freeze_sha256": "21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4",
+  "scenes": [
+    "fzm",
+    "itw"
+  ],
+  "wp1_quota_limit": 4500,
+  "budget": 32,
+  "tracks": [
+    "n15",
+    "n00"
+  ],
+  "anchor": {
+    "rescue": 0.35,
+    "mitigation": 0.15,
+    "reduction": 0.25,
+    "peak": 0.4,
+    "duration": 90
+  },
+  "focus_after": [
+    6,
+    3
+  ],
+  "focus_share": [
+    0.5,
+    0.3333333333333333
+  ],
+  "calibrated_radii": {
+    "fuzimiao_qinhuai_track_a_v1": 0.15918287521997718,
+    "itaewon_2022_v2_1": 1.2836139448628172
+  },
+  "panels": {
+    "fzm": {
+      "pool": "510f04ea14e5e298b4bd18a6b95729b4c99d1922110a763d328f55499304ce23",
+      "truth": "2d7a40a28eee23dc6f209f2077b7dab75dbe28d6e7d1200be0db69693e8e2fd5",
+      "hurdles": {
+        "u1": 15,
+        "u2": 15,
+        "u3": 15,
+        "u4": 15,
+        "u5": 15
+      },
+      "epsilon_loss": 0,
+      "soft": [
+        "rolling_flow",
+        "occupancy_people"
+      ],
+      "bridge_occupancy": [
+        "wende",
+        "wenyuan",
+        "pingjiang"
+      ]
+    },
+    "itw": {
+      "pool": "a06e4bd565bdea302ce179125fd13f924e68c53ff818e953e652b9715941edb6",
+      "truth": "16bfe7bf7a7c5885fffc287bf3ff7a40bf3e3997bb28a0650f6b94b064d73fa5",
+      "hurdles": {
+        "u1a": 240,
+        "u1b": 360,
+        "u2": 180,
+        "u3": 720,
+        "u4": 540
+      },
+      "epsilon_loss": 0,
+      "soft": [
+        "rolling_flow_people_min"
+      ],
+      "bridge_occupancy": []
+    }
+  },
+  "methods": [
+    {
+      "label": "B3-Mitig",
+      "method_id": "b3_map_crn_mitig",
+      "confirm_orders": 1
+    },
+    {
+      "label": "B4-Mitig",
+      "method_id": "b4_cvar_saa_mitig",
+      "confirm_orders": 1
+    },
+    {
+      "label": "A4a",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A4a",
+      "confirm_orders": 1
+    },
+    {
+      "label": "A5o",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A5o",
+      "confirm_orders": 1
+    },
+    {
+      "label": "A4a-lin",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A4a-lin",
+      "confirm_orders": 1
+    },
+    {
+      "label": "A4a-noLR",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A4a-noLR",
+      "confirm_orders": 1
+    }
+  ],
+  "paired_comparisons": [
+    [
+      "A4a-lin",
+      "A4a"
+    ],
+    [
+      "A4a-noLR",
+      "A4a"
+    ],
+    [
+      "A5o",
+      "A4a"
+    ]
+  ]
+}
