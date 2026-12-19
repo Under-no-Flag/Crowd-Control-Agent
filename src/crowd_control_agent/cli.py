@@ -64,6 +64,10 @@ def main(argv=None):
             from .experiments.itaewon_special import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
             return
+        if preset.get("benchmark") == "paper_b_v4_replay":
+            from .experiments.v4_replay import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))
+            return
         if preset.get("benchmark") == "paper_b_qualification_replay":
             from .experiments.qualification_replay import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2))

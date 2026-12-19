@@ -1,0 +1,211 @@
+{
+  "nodes": [
+    {
+      "id": "a410000000000000",
+      "type": "text",
+      "x": 0,
+      "y": -212,
+      "width": 1190,
+      "height": 154,
+      "color": "#265778",
+      "text": "## Ours-v4-hier　模块与变量　·　夫子庙 32 状态 × 6 选项\n\n[[README|算法目录]]　·　[[V4/回放全图.canvas|返回 L0]]　·　[[V4/回放账本|32 笔查询实测]]　·　[[V4/基础与算例|L4 基础]]\n\n沿实线阅读，带查询键的回路只传搜索记录。08 为独立诊断。"
+    },
+    {
+      "id": "a410000000000001",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 450,
+      "height": 227,
+      "color": "#225676",
+      "text": "## 01　32 个状态如何留出评审\n\n32 × 6 个选项，3 个次序\n\nrotations\n\n[[V4/01 32 个状态如何留出评审|L2 数据与 L3 推导]]"
+    },
+    {
+      "id": "a410000000000002",
+      "type": "text",
+      "x": 740,
+      "y": 0,
+      "width": 450,
+      "height": 227,
+      "color": "#225676",
+      "text": "## 02　越限样本能提供什么信息\n\n状态 11 的 u1 消除了越限，代价增加 10.90%\n\nLayeredModel._append\n\n[[V4/02 越限样本能提供什么信息|L2 数据与 L3 推导]]"
+    },
+    {
+      "id": "a410000000000003",
+      "type": "text",
+      "x": 740,
+      "y": 370,
+      "width": 450,
+      "height": 227,
+      "color": "#795937",
+      "text": "## 03　如何处理预测误差\n\n硬裕度第 1 层，软裕度第 2 层\n\ncalibrate\n\n[[V4/03 如何处理预测误差|L2 数据与 L3 推导]]"
+    },
+    {
+      "id": "a410000000000004",
+      "type": "text",
+      "x": 0,
+      "y": 370,
+      "width": 450,
+      "height": 227,
+      "color": "#136864",
+      "text": "## 04　下一次查询花在哪里\n\n22 轮选点，共 28 笔搜索\n\nnext_query\n\n[[V4/04 下一次查询花在哪里|L2 数据与 L3 推导]]"
+    },
+    {
+      "id": "a410000000000005",
+      "type": "text",
+      "x": 0,
+      "y": 740,
+      "width": 450,
+      "height": 227,
+      "color": "#136864",
+      "text": "## 05　把候选变成现场条件\n\n30 个初筛状态，28 个可触发\n\nposterior\n\n[[V4/05 把候选变成现场条件|L2 数据与 L3 推导]]"
+    },
+    {
+      "id": "a410000000000006",
+      "type": "text",
+      "x": 740,
+      "y": 740,
+      "width": 450,
+      "height": 227,
+      "color": "#435878",
+      "text": "## 06　复核最靠近边界的两点\n\n新次序 4 笔，两个见证均通过\n\nconfirm_keys\n\n[[V4/06 复核最靠近边界的两点|L2 数据与 L3 推导]]"
+    },
+    {
+      "id": "a410000000000007",
+      "type": "text",
+      "x": 740,
+      "y": 1110,
+      "width": 450,
+      "height": 227,
+      "color": "#506070",
+      "text": "## 07　独立评审与临界反例\n\n原条件 28/28 合格，下界略降则出现 1 次有害干预\n\none_history\n\n[[V4/07 独立评审与临界反例|L2 数据与 L3 推导]]"
+    },
+    {
+      "id": "a410000000000008",
+      "type": "text",
+      "x": 0,
+      "y": 1110,
+      "width": 450,
+      "height": 227,
+      "color": "#506070",
+      "text": "## 08　为什么要分开两组软指标\n\n状态 11 的 m₀=−1/3，ψ₊=−1\n\ngroups\n\n[[V4/08 为什么要分开两组软指标|L2 数据与 L3 推导]]"
+    },
+    {
+      "id": "a410000000000009",
+      "type": "text",
+      "x": -462,
+      "y": 370,
+      "width": 332,
+      "height": 227,
+      "color": "#795937",
+      "text": "## 回到 02\n\n预算允许就购买 1 或 2 个键。\n\n[[V4/02 越限样本能提供什么信息|更新残差并再次估计]]"
+    }
+  ],
+  "edges": [
+    {
+      "id": "b410000000000001",
+      "fromNode": "a410000000000001",
+      "toNode": "a410000000000002",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "同种子现状与措施",
+      "color": "#43757a",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "b410000000000002",
+      "fromNode": "a410000000000002",
+      "toNode": "a410000000000003",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "H、S、J、ΔJ",
+      "color": "#43757a",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "b410000000000003",
+      "fromNode": "a410000000000003",
+      "toNode": "a410000000000004",
+      "fromSide": "left",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "label": "区间中心与半宽",
+      "color": "#43757a",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "b410000000000004",
+      "fromNode": "a410000000000004",
+      "toNode": "a410000000000005",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "预估合格状态",
+      "color": "#43757a",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "b410000000000005",
+      "fromNode": "a410000000000005",
+      "toNode": "a410000000000006",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "停止后复核",
+      "color": "#43757a",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "b410000000000006",
+      "fromNode": "a410000000000006",
+      "toNode": "a410000000000007",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "通过 / 保持现状",
+      "color": "#43757a",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "b410000000000007",
+      "fromNode": "a410000000000007",
+      "toNode": "a410000000000008",
+      "fromSide": "left",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "label": "冻结后对照",
+      "color": "#43757a",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "b410000000000008",
+      "fromNode": "a410000000000004",
+      "toNode": "a410000000000009",
+      "fromSide": "left",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "label": "新键",
+      "color": "#795937",
+      "styleAttributes": {
+        "pathfindingMethod": "square",
+        "path": "dashed"
+      }
+    }
+  ]
+}

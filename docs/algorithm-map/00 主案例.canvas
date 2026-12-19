@@ -1,0 +1,181 @@
+{
+	"nodes":[
+		{"id":"c6499ed43d1f25ad","type":"group","x":0,"y":0,"width":1690,"height":260,"color":"#265778","label":"阶段 1　输入与先验　·　从宏观估计出发，哪些客流情景可以互相借鉴？"},
+		{"id":"e4955d6615f6d26c","type":"group","x":0,"y":380,"width":1690,"height":260,"color":"#136864","label":"阶段 2　分层与最坏上界　·　相近情景的响应突变时，如何保留所有观测？"},
+		{"id":"89b66debbc92c653","type":"group","x":0,"y":760,"width":1690,"height":260,"color":"#885e20","label":"阶段 3　主动分配仿真次数　·　先查两端，再反复选择最有助于判定的一组对照。"},
+		{"id":"81448e8a75527ec6","type":"group","x":0,"y":1140,"width":1690,"height":260,"color":"#176882","label":"阶段 4　提取可核验条件　·　哪些状态合格？能否用现场读数把它们识别出来？"},
+		{"id":"77218566337d23e6","type":"group","x":0,"y":1520,"width":1690,"height":260,"color":"#4f6076","label":"阶段 5　独立确认与交付　·　更换种子后仍能通过吗？现场何时才可以启用？"},
+		{"id":"731e01344755814b","type":"text","text":"## Ours-v3-hier　为什么 11 个情景合格，只有 9 个保证触发？\n\n32 种状态 × 6 项措施 · 合成教学　　[[README|入口]]　　[[主案例复现|查询顺序]]　　[[主案例/4.2 为什么是 39 至 57 人|先试 57 和 59 人]]\n\n先看每行从左到右的计算。3.1 仅初始化一次，虚线回到阶段 2，之后从 3.2 继续。","x":0,"y":-220,"width":1690,"height":145,"color":"#305677"},
+		{"id":"2d79cfdfef4304f8","type":"text","text":"### 2.1　为什么要把误差范围分成三层\n\n共同约束失效后，只调整必要的措施\n\n[[主案例/2.1 为什么要把误差范围分成三层|推导]]　半径 2 → 11.782","x":460,"y":415,"width":330,"height":210,"color":"#136864"},
+		{"id":"2c87485fd805adcd","type":"text","text":"### 2.2　还没查完，怎样给出最坏上界\n\n先用线性区间，再按需收紧\n\n[[主案例/2.2 还没查完，怎样给出最坏上界|推导]]　设计上界 −0.0314","x":900,"y":415,"width":330,"height":210,"color":"#136864"},
+		{"id":"cdaebe56ef832c81","type":"text","text":"### 3.2　反例能否淘汰整项措施\n\nU、C、D 分别表示全域待查、条件待查和淘汰\n\n[[主案例/3.2 反例能否淘汰整项措施|推导]]　a 从 U 转为 C","x":460,"y":795,"width":330,"height":210,"color":"#885e20"},
+		{"id":"8ed7344aba1e5cdd","type":"text","text":"### 3.3　大池内怎样缩小搜索范围\n\n优先查可能构成连续启用范围的情景\n\n[[主案例/3.3 大池内怎样缩小搜索范围|推导]]　首次聚焦 83–99 人","x":900,"y":795,"width":330,"height":210,"color":"#885e20"},
+		{"id":"dce95c26d1012ec8","type":"text","text":"### 3.4　每多算一次能减少多少分歧\n\n比较同批客流，重复的现状结果不再扣次\n\n[[主案例/3.4 每多算一次能减少多少分歧|推导]]　首选状态 31 × b","x":1340,"y":795,"width":330,"height":210,"color":"#885e20"},
+		{"id":"9a8b6bf600830dc6","type":"text","text":"### 4.1　哪些情景有充分证据启用措施\n\n措施 a 通过 11 格，仍不能全域采用\n\n[[主案例/4.1 哪些情景有充分证据启用措施|推导]]　11 个合格情景","x":460,"y":1175,"width":330,"height":210,"color":"#176882"},
+		{"id":"7213beb8b24b9543","type":"text","text":"### 4.2　为什么是 39 至 57 人\n\n11 个合格，10 个可能触发，9 个保证触发\n\n[[主案例/4.2 为什么是 39 至 57 人|推导]]　保证覆盖 28.125%","x":900,"y":1175,"width":330,"height":210,"color":"#176882"},
+		{"id":"61e7140ce65ca7b8","type":"text","text":"### 1.1　从 32 种客流状态到越限量\n\n情景 8 与措施 a 对应第 49 格\n\n[[主案例/1.1 从 32 种客流状态到越限量|推导]]　格 49 · 状态 8 × a","x":240,"y":35,"width":330,"height":210,"color":"#265778"},
+		{"id":"27f922325ca9517d","type":"text","text":"### 1.2　安全边界附近要留多少误差\n\n不同位置使用不同的扰动半宽\n\n[[主案例/1.2 安全边界附近要留多少误差|推导]]　半宽 0.0425","x":680,"y":35,"width":330,"height":210,"color":"#265778"},
+		{"id":"f2964b3d6a7b7460","type":"text","text":"### 1.3　哪些情景可以共享信息\n\n用带符号的核描述响应相似程度\n\n[[主案例/1.3 哪些情景可以共享信息|推导]]　K₁,₄₉ ≈ 0.876","x":1120,"y":35,"width":330,"height":210,"color":"#265778"},
+		{"id":"d952c2dfef271f79","type":"text","text":"### 重新估计\n\n按新增计费键更新残差带。复查每项措施的半径和最坏上界。\n\n[[主案例/2.1 为什么要把误差范围分成三层|查看分层变化]]","x":1820,"y":380,"width":300,"height":260,"color":"#187869"},
+		{"id":"06af520d6ffdd0ea","type":"text","text":"### 还有预算且需要证据\n\n只对首次出现的键扣费。实际结果进入下一轮。\n\n[[主案例/3.4 每多算一次能减少多少分歧|查看首轮选择]]","x":1820,"y":760,"width":300,"height":260,"color":"#187869"},
+		{"id":"ff9f56306d360f95","type":"text","text":"### 5.1　换一个随机种子还能通过吗\n\n冻结方案，只在最薄弱的两个位置复核\n\n[[主案例/5.1 换一个随机种子还能通过吗|推导]]　加压后 −0.2375","x":460,"y":1555,"width":330,"height":210,"color":"#4f6076"},
+		{"id":"f1d2c1fe6f44737c","type":"text","text":"### 5.2　如何读懂条件建议与未解原因\n\n即时动作 u₀，重新核验后才允许 a\n\n[[主案例/5.2 如何读懂条件建议与未解原因|推导]]　工况 II · 条件建议","x":900,"y":1555,"width":330,"height":210,"color":"#4f6076"},
+		{"id":"32e7c5d4d25dab60","type":"text","text":"### 3.1　先算哪两种现状\n\n64 次中先给搜索 56 次，预留 8 次\n\n[[主案例/3.1 先算哪两种现状|推导]]　搜索 56 · 预留 8","x":130,"y":760,"width":330,"height":210,"color":"#885e20"}
+	],
+	"edges":[
+		{
+			"id":"77859f912d39d37b",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"61e7140ce65ca7b8",
+			"fromSide":"right",
+			"toNode":"27f922325ca9517d",
+			"toSide":"left",
+			"color":"#587388",
+			"label":"原始 m"
+		},
+		{
+			"id":"7053267b35de9ca7",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"27f922325ca9517d",
+			"fromSide":"right",
+			"toNode":"f2964b3d6a7b7460",
+			"toSide":"left",
+			"color":"#587388",
+			"label":"共享输入"
+		},
+		{
+			"id":"4ed3a9c9f2b16074",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"c6499ed43d1f25ad",
+			"fromSide":"bottom",
+			"toNode":"e4955d6615f6d26c",
+			"toSide":"top",
+			"color":"#587388",
+			"label":"核与误差带"
+		},
+		{
+			"id":"49211cffde71649c",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"2d79cfdfef4304f8",
+			"fromSide":"right",
+			"toNode":"2c87485fd805adcd",
+			"toSide":"left",
+			"color":"#587388",
+			"label":"半径"
+		},
+		{
+			"id":"2ba0c7bf4cfebe3c",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"e4955d6615f6d26c",
+			"fromSide":"bottom",
+			"toNode":"89b66debbc92c653",
+			"toSide":"top",
+			"color":"#587388",
+			"label":"初始化或更新后判定"
+		},
+		{
+			"id":"4686ee9d72646070",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"32e7c5d4d25dab60",
+			"fromSide":"right",
+			"toNode":"cdaebe56ef832c81",
+			"toSide":"left",
+			"color":"#587388",
+			"label":"启动"
+		},
+		{
+			"id":"f93ffdf202effbae",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"cdaebe56ef832c81",
+			"fromSide":"right",
+			"toNode":"8ed7344aba1e5cdd",
+			"toSide":"left",
+			"color":"#587388",
+			"label":"状态"
+		},
+		{
+			"id":"8c5b54b6803b61a7",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"8ed7344aba1e5cdd",
+			"fromSide":"right",
+			"toNode":"dce95c26d1012ec8",
+			"toSide":"left",
+			"color":"#587388",
+			"label":"候选块"
+		},
+		{
+			"id":"92405e4066a643de",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"89b66debbc92c653",
+			"fromSide":"bottom",
+			"toNode":"81448e8a75527ec6",
+			"toSide":"top",
+			"color":"#587388",
+			"label":"停止搜索，提交 56 条证据"
+		},
+		{
+			"id":"a703975992190ff9",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"9a8b6bf600830dc6",
+			"fromSide":"right",
+			"toNode":"7213beb8b24b9543",
+			"toSide":"left",
+			"color":"#587388",
+			"label":"合格集"
+		},
+		{
+			"id":"41d970a84b903d88",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"81448e8a75527ec6",
+			"fromSide":"bottom",
+			"toNode":"77218566337d23e6",
+			"toSide":"top",
+			"color":"#587388",
+			"label":"冻结方案与确认键"
+		},
+		{
+			"id":"91b861cd7a596101",
+			"styleAttributes":{"pathfindingMethod":"direct"},
+			"fromNode":"ff9f56306d360f95",
+			"fromSide":"right",
+			"toNode":"f1d2c1fe6f44737c",
+			"toSide":"left",
+			"color":"#587388",
+			"label":"复核结果"
+		},
+		{
+			"id":"291b79ecfc1e215c",
+			"styleAttributes":{"pathfindingMethod":"direct","path":"short-dashed"},
+			"fromNode":"89b66debbc92c653",
+			"fromSide":"right",
+			"toNode":"06af520d6ffdd0ea",
+			"toSide":"left",
+			"color":"#187869",
+			"label":"继续"
+		},
+		{
+			"id":"0eac6e44644a03ca",
+			"styleAttributes":{"pathfindingMethod":"direct","path":"short-dashed"},
+			"fromNode":"06af520d6ffdd0ea",
+			"fromSide":"top",
+			"toNode":"d952c2dfef271f79",
+			"toSide":"bottom",
+			"color":"#187869",
+			"label":"加入回放结果"
+		},
+		{
+			"id":"cc2256ce9493a1e6",
+			"styleAttributes":{"pathfindingMethod":"direct","path":"short-dashed"},
+			"fromNode":"d952c2dfef271f79",
+			"fromSide":"left",
+			"toNode":"e4955d6615f6d26c",
+			"toSide":"right",
+			"color":"#187869",
+			"label":"新约束"
+		}
+	],
+	"metadata":{
+		"version":"1.0-1.0",
+		"frontmatter":{}
+	}
+}

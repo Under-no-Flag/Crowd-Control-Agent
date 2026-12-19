@@ -1,0 +1,10 @@
+{
+  "nodeStylingFeatureEnabled": true,
+  "edgesStylingFeatureEnabled": true,
+  "collapsibleGroupsFeatureEnabled": true,
+  "enableSingleNodeLinks": true,
+  "canvasMetadataCompatibilityEnabled": true,
+  "defaultEdgeStyleAttributes": {"pathfindingMethod": "direct"},
+  "autoResizeNodeEnabledByDefault": false,
+  "presentationFeatureEnabled": true
+}

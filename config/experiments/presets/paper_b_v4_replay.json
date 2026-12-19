@@ -1,0 +1,59 @@
+{
+  "id": "paper_b_v4_replay",
+  "benchmark": "paper_b_v4_replay",
+  "archive_sha256": {
+    "fzm_ta_cal": "2d2900b37f7057566a538b6852fd2b58ab3cbe518038ccb616eaff858420482b",
+    "itw_ta_cal": "49b5d689e16ba35cc9df04292f1899e291368de2930cf17ea593ecdda2d39f7e",
+    "fzm_ta_val": "50a8e394b388b204ebb491461b8d3cdb2be2f80e61c7f05340fe643287690dfd",
+    "itw_ta_val": "3898591cde51dfec8e6ac7d07718eb31b51944df24a3dc26cd6ce6a86894153e",
+    "bund_wctp5_vdi": "b2d8e3e97dd982d97f7430517ba426cb214109c5b03efec156e4aff1949db918",
+    "fzm_6r5o_vdi": "b71db40707dbacfd267d3c8cc90b7422a30e351f5467ca11fbae03d5ca325f6b",
+    "fzm_p2_dev": "38b8b9663712a424d57cf9a1708f0c323e036fae04b8a4283560dfde9f60d612",
+    "itw21_m5_vdi": "b0d5fa5f6efb85c1fbf53d3443be0d68ef83df69ddf54db018ab648decf7b53d",
+    "i21_p2_dev": "5c11b3de1bd3f7a84c9bfdaf77720d460f49a63a64870aeda4b2323e6fcf230b"
+  },
+  "budget": 32,
+  "variants": [
+    "A0",
+    "A3a",
+    "A3b",
+    "A4a",
+    "A4b",
+    "A5",
+    "A5-lin",
+    "A5-noLR"
+  ],
+  "method_id": "ours_physres_active_v4",
+  "coverage": 0.9,
+  "epsilon_e": 0.01,
+  "epsilon_seconds": 1,
+  "confirmation": [
+    1,
+    2
+  ],
+  "focus_after": [
+    6,
+    3
+  ],
+  "focus_share": [
+    0.5,
+    0.3333333333333333
+  ],
+  "clip": 0.35,
+  "relaxed_soft_clip": null,
+  "thresholds": {
+    "rescue": 0.35,
+    "mitigation": 0.15,
+    "reduction": 0.25,
+    "peak": 0.4,
+    "duration": 90
+  },
+  "tax": "Tax-S",
+  "soft": [
+    "rolling_flow",
+    "rolling_flow_people_min",
+    "occupancy_people"
+  ],
+  "source_freeze_sha256": "21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4",
+  "simulation": false
+}

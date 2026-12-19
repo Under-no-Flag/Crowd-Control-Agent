@@ -1,0 +1,9 @@
+.obsidian/*
+!.obsidian/community-plugins.json
+!.obsidian/core-plugins.json
+!.obsidian/plugins/
+.obsidian/plugins/*
+!.obsidian/plugins/advanced-canvas/
+.obsidian/plugins/advanced-canvas/*
+!.obsidian/plugins/advanced-canvas/data.json
+.trash/

@@ -68,7 +68,7 @@ class MethodRegistry:
         return replace(result, wall_s=elapsed)
 
 
-def builtin_method_registry(*, include_v22=False, include_v3=False):
+def builtin_method_registry(*, include_v22=False, include_v3=False, include_v4=False):
     registry = MethodRegistry()
     registry.register("status_quo", _fixed(status_quo), online=False)
     registry.register("b1_smoothed_feedback", B1SmoothedFeedback, online=False)
@@ -86,6 +86,9 @@ def builtin_method_registry(*, include_v22=False, include_v3=False):
             from .physres_v3 import PhysResActiveV3
             return PhysResActiveV3(**settings)
         registry.register("ours_physres_active_v3", build_v3, online=True)
+    if include_v4:
+        from .physres_v4 import METHOD_ID as V4_ID, PhysResActiveV4
+        registry.register(V4_ID, PhysResActiveV4, online=True)
     # The offline oracle never belongs in this online registry.
     return registry
 
