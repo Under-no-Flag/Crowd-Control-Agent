@@ -1,0 +1,34 @@
+{
+  "id": "paper_b_qualification_replay",
+  "benchmark": "paper_b_qualification_replay",
+  "projection_sha256": "f79b91e3afd2fcea800bfdae0761f62d4db9b976b65b964d6771fee9c1160956",
+  "decision_ledger_sha256": "b8c3f35c0ff08e48bfaca280edcf4c51d8e5403ba033b1c2253cc655640baf75",
+  "truth_pairs_sha256": "cbd0fcb2f8c19e38699bd366e249f4ee9ce0ac8c35b4c4704dbd795fc8eb8b5b",
+  "panels": {
+    "fzm": {
+      "pool": "510f04ea14e5e298b4bd18a6b95729b4c99d1922110a763d328f55499304ce23",
+      "truth": "2d7a40a28eee23dc6f209f2077b7dab75dbe28d6e7d1200be0db69693e8e2fd5",
+      "hurdles": {"u1": 15, "u2": 15, "u3": 15, "u4": 15, "u5": 15},
+      "epsilon_loss": 0,
+      "soft": ["rolling_flow", "occupancy_people"],
+      "bridge_occupancy": ["wende", "wenyuan", "pingjiang"]
+    },
+    "itw": {
+      "pool": "a06e4bd565bdea302ce179125fd13f924e68c53ff818e953e652b9715941edb6",
+      "truth": "16bfe7bf7a7c5885fffc287bf3ff7a40bf3e3997bb28a0650f6b94b064d73fa5",
+      "hurdles": {"u1a": 240, "u1b": 360, "u2": 180, "u3": 720, "u4": 540},
+      "epsilon_loss": 0,
+      "soft": ["rolling_flow_people_min"],
+      "bridge_occupancy": []
+    }
+  },
+  "anchor": {"rescue": 0.35, "mitigation": 0.15, "reduction": 0.25, "peak": 0.40, "duration": 90},
+  "sensitivity": {
+    "rescue": [0.20, 0.35, 0.50, null],
+    "mitigation": [0.10, 0.15, 0.20],
+    "reduction": [0.15, 0.25, 0.35],
+    "peak": [0.30, 0.40, 0.50]
+  },
+  "decision_ledger": "doc/record/assets/2026-12-18_Phase3双场景方法复核.csv",
+  "truth_pairs": "doc/record/assets/2026-12-18_Phase3双场景措施配对.csv"
+}
