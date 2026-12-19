@@ -1,0 +1,56 @@
+{
+  "id": "paper_b_constrained",
+  "benchmark": "paper_b_constrained",
+  "simulation": false,
+  "base": "config/experiments/presets/paper_b_time_weight.json",
+  "reference_zip": "doc/record/assets/2026-12-19_夫子庙时间权重回放与评分.zip",
+  "reference_sha256": "06f473205393b4ad0962061a670fb4f7e156321bba94182cef19e320a730537f",
+  "budget": 32,
+  "methods": [
+    "v3-hier",
+    "v2.2",
+    "A3a",
+    "A4a",
+    "A5o"
+  ],
+  "axes": {
+    "time_cap": [
+      0,
+      30,
+      60,
+      90,
+      105,
+      120,
+      150,
+      180
+    ],
+    "exposure_floor": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+    ],
+    "weighted": [
+      1,
+      0.5,
+      0.33,
+      0.25,
+      0.2,
+      0.1,
+      0.05
+    ]
+  },
+  "constraint_unit": "seconds/person per active state",
+  "benefit": "E0 - E",
+  "burden": "T - T0",
+  "prior": "time_cap: no exposure forecast, zero; exposure_floor and weighted: original travel forecast",
+  "constrained_gate": "paid paired effective AND positive exposure reduction AND contract; original physical checks",
+  "rescue_ratio_off": 10000,
+  "terminal": "require zero on both development archives",
+  "tolerance": 1e-9,
+  "assessment": "mean per state over evaluation orders; no credit for abstention or failed contract; report unfiltered effects"
+}

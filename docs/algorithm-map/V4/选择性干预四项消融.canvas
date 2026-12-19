@@ -1,0 +1,196 @@
+{
+  "nodes": [
+    {
+      "id": "p0node01",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 590,
+      "height": 250,
+      "color": "#285369",
+      "text": "## 01　观测、计费与独立评审\n\n每种方法到底能看到哪些信息？\n\n**32 状态 × 6 选项 × 3 次序**\n\n`replay · audit`\n\n[[V4/选择性干预四项消融#01　观测、计费与独立评审|展开 L2–L4]] · [[V4/选择性干预四项消融#L0　有限查询下，什么时候值得干预|回到总览]]"
+    },
+    {
+      "id": "p0node02",
+      "type": "text",
+      "x": 0,
+      "y": 360,
+      "width": 590,
+      "height": 250,
+      "color": "#285369",
+      "text": "## 02　行程与暴露的配对判定\n\n如何把管理要求交给所有方法？\n\n**人均行程最多增加 120 秒**\n\n`PaidContract · passes`\n\n[[V4/选择性干预四项消融#02　行程与暴露的配对判定|展开 L2–L4]] · [[V4/选择性干预四项消融#L0　有限查询下，什么时候值得干预|回到总览]]"
+    },
+    {
+      "id": "p0node03",
+      "type": "text",
+      "x": -1035,
+      "y": 800,
+      "width": 590,
+      "height": 250,
+      "color": "#38776e",
+      "text": "## 03　固定措施与单一现场阈值\n\n简单的一条现场规则可以做到什么？\n\n**固定 u1，触发 23 次，达标 22 次**\n\n`spread · threshold · FixedThreshold`\n\n[[V4/选择性干预四项消融#03　固定措施与单一现场阈值|展开 L2–L4]] · [[V4/选择性干预四项消融#L0　有限查询下，什么时候值得干预|回到总览]]"
+    },
+    {
+      "id": "p0node04",
+      "type": "text",
+      "x": -345,
+      "y": 800,
+      "width": 590,
+      "height": 250,
+      "color": "#38776e",
+      "text": "## 04　主动选点与均匀抽取\n\n把主动选点换成均匀抽样，会发生什么？\n\n**均匀种子 413，32 次执行中 25 次达标**\n\n`next_query · PhysResActiveV4`\n\n[[V4/选择性干预四项消融#04　主动选点与均匀抽取|展开 L2–L4]] · [[V4/选择性干预四项消融#L0　有限查询下，什么时候值得干预|回到总览]]"
+    },
+    {
+      "id": "p0node05",
+      "type": "text",
+      "x": 345,
+      "y": 800,
+      "width": 590,
+      "height": 250,
+      "color": "#38776e",
+      "text": "## 05　直接下发与条件下发\n\n哪些客流状态可以触发同一项措施？\n\n**A4a 触发 26 个，关闭条件后 0 个**\n\n`designs · rectangle · next_query`\n\n[[V4/选择性干预四项消融#05　直接下发与条件下发|展开 L2–L4]] · [[V4/选择性干预四项消融#L0　有限查询下，什么时候值得干预|回到总览]]"
+    },
+    {
+      "id": "p0node06",
+      "type": "text",
+      "x": 1035,
+      "y": 800,
+      "width": 590,
+      "height": 250,
+      "color": "#38776e",
+      "text": "## 06　旧算法的两种准入条件\n\n原算法也允许缓解，差距还剩多少？\n\n**同一复核过程，只改变能否接受缓解**\n\n`PaidGrade · Review._confirm`\n\n[[V4/选择性干预四项消融#06　旧算法的两种准入条件|展开 L2–L4]] · [[V4/选择性干预四项消融#L0　有限查询下，什么时候值得干预|回到总览]]"
+    },
+    {
+      "id": "p0node07",
+      "type": "text",
+      "x": 0,
+      "y": 1310,
+      "width": 590,
+      "height": 250,
+      "color": "#926738",
+      "text": "## 07　独立评审与临界反例\n\n为什么零有害仍可能有超时？\n\n**23 次合格，3 次超时，0 次有害**\n\n`project · evaluate · observable_capacity`\n\n[[V4/选择性干预四项消融#07　独立评审与临界反例|展开 L2–L4]] · [[V4/选择性干预四项消融#L0　有限查询下，什么时候值得干预|回到总览]]"
+    },
+    {
+      "id": "p0node08",
+      "type": "text",
+      "x": 0,
+      "y": 1700,
+      "width": 590,
+      "height": 250,
+      "color": "#926738",
+      "text": "## 08　从同一折走到两地对照\n\n方法多抓住了哪些机会，付出多少代价？\n\n**24 组设置，按历史看差异**\n\n`choose · aggregate · paired_outcomes`\n\n[[V4/选择性干预四项消融#08　从同一折走到两地对照|展开 L2–L4]] · [[V4/选择性干预四项消融#L0　有限查询下，什么时候值得干预|回到总览]]"
+    }
+  ],
+  "edges": [
+    {
+      "id": "p0edge12",
+      "fromNode": "p0node01",
+      "fromSide": "bottom",
+      "toNode": "p0node02",
+      "toSide": "top",
+      "label": "独立次序",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "p0edge23",
+      "fromNode": "p0node02",
+      "fromSide": "bottom",
+      "toNode": "p0node03",
+      "toSide": "top",
+      "label": "单项措施",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "p0edge24",
+      "fromNode": "p0node02",
+      "fromSide": "bottom",
+      "toNode": "p0node04",
+      "toSide": "top",
+      "label": "选点策略",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "p0edge25",
+      "fromNode": "p0node02",
+      "fromSide": "bottom",
+      "toNode": "p0node05",
+      "toSide": "top",
+      "label": "核验条件",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "p0edge26",
+      "fromNode": "p0node02",
+      "fromSide": "bottom",
+      "toNode": "p0node06",
+      "toSide": "top",
+      "label": "准入等级",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "p0edge37",
+      "fromNode": "p0node03",
+      "fromSide": "bottom",
+      "toNode": "p0node07",
+      "toSide": "top",
+      "label": "单阈值",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "p0edge47",
+      "fromNode": "p0node04",
+      "fromSide": "bottom",
+      "toNode": "p0node07",
+      "toSide": "top",
+      "label": "冻结查询和决策",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "p0edge57",
+      "fromNode": "p0node05",
+      "fromSide": "bottom",
+      "toNode": "p0node07",
+      "toSide": "top",
+      "label": "覆盖状态",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "p0edge67",
+      "fromNode": "p0node06",
+      "fromSide": "bottom",
+      "toNode": "p0node07",
+      "toSide": "top",
+      "label": "独立复核结果",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "p0edge78",
+      "fromNode": "p0node07",
+      "fromSide": "bottom",
+      "toNode": "p0node08",
+      "toSide": "top",
+      "label": "集合与代价",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    }
+  ]
+}
