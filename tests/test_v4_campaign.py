@@ -108,6 +108,37 @@ def test_fixed_arm(cutoff, regime):
     assert (result.action if regime == "I" else result.conditional_thresholds["action"]) == "b"
 
 
+def test_fixed_arm_strict_adapter():
+    t = task(32, n=6)
+    paid = set()
+    predicted = set()
+
+    class StrictAdapter:
+        actions = t.actions
+        hurdles = t.hurdles
+
+        def _check(self, task):
+            if task.actions != self.actions or task.hurdles != self.hurdles:
+                raise ValueError("Expected full menu")
+
+        def verifiable_feature_hints(self, task):
+            self._check(task)
+            return HINTS
+
+        def predict_macro(self, task, world, action):
+            self._check(task)
+            predicted.add(action)
+            return row(.45 if action == "u0" else -.1)
+
+    def query(h, w, a, s):
+        paid.add(a)
+        return row(.45 if a == "u0" else -.1)
+
+    result = ab.A5oFixedArm("b", *PARAMS)(t, StrictAdapter(), PricedQueryLedger(t, query))
+    assert result.diagnostics["status"] == "pass" and result.action == "b"
+    assert predicted == paid == {"u0", "b"}
+
+
 @pytest.mark.parametrize("budget", [12, 32, 96])
 @pytest.mark.parametrize("cutoff", [0, 16, 32])
 def test_fixed_pairs(budget, cutoff):

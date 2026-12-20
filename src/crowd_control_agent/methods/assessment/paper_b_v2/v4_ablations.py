@@ -200,6 +200,32 @@ class A5oFlat(PhysResActiveV4):
                                   method_id=FLAT_ID, extra_diag={"hierarchical_relaxation": False})
 
 
+class _SubtaskAdapter:
+    """Keep the scene's full menu while the search considers only two actions."""
+
+    def __init__(self, adapter, full_task):
+        self._adapter = adapter
+        self._full_task = full_task
+
+    def __getattr__(self, name):
+        value = getattr(self._adapter, name)
+        if name in ("verifiable_feature_hints", "verifiable_features") and callable(value):
+            return lambda task: value(self._full_task)
+        return value
+
+    def predict_macro(self, task, world, action):
+        return self._adapter.predict_macro(self._full_task, world, action)
+
+    def build_verification_rule(self, task, action, eligible_world_ids):
+        return self._adapter.build_verification_rule(self._full_task, action, eligible_world_ids)
+
+    def extract_feedback_signals(self, task):
+        return self._adapter.extract_feedback_signals(self._full_task)
+
+    def task_context_features(self, task):
+        return self._adapter.task_context_features(self._full_task)
+
+
 @dataclass(frozen=True)
 class A5oFixedArm:
     action: str
@@ -217,7 +243,7 @@ class A5oFixedArm:
             raise ValueError("Invalid fixed arm")
         actions = (BASELINE, self.action)
         subtask = replace(task, actions=actions, hurdles={a: task.hurdles[a] for a in actions})
-        result = _active(self)(subtask, adapter, ledger)
+        result = _active(self)(subtask, _SubtaskAdapter(adapter, task), ledger)
         return replace(result, method_id=FIXED_ARM_ID, diagnostics=dict(result.diagnostics, fixed_arm=self.action))
 
 
