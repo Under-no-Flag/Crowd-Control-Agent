@@ -49,6 +49,16 @@
       "height": 210,
       "color": "#495E78",
       "text": "## 05　配对检验\n\n每轨 46 对。反演 Tango 得分检验，另报 McNemar 双侧概率。同步判断有害率和求解加速比。\n\n[[V4/同目标筛选#05　配对检验|公式与算例]] · [[README|目录]]"
+    },
+    {
+      "id": "v4blind03b",
+      "type": "text",
+      "x": 760,
+      "y": 550,
+      "width": 620,
+      "height": 330,
+      "color": "#286974",
+      "text": "## 03B　兰桂坊轨道 A 多预算盲搜\n\ntrack_a_v4_blind.py · lkf_ta_val_v4_search\n跨预算去重缺失键。场景 WP2、全部 WP2、全局任一超额即停止。完整结果独立封存。\n\n获准补格用 lkf_ta_val_v4_fill。Gate 5 前不评分。\n\n[[V4/同目标筛选#03B　兰桂坊轨道 A 多预算盲搜|配额与算例]] · [[V4/回放账本|测试]]"
     }
   ],
   "edges": [
@@ -74,7 +84,7 @@
       "fromSide": "bottom",
       "toNode": "s25step4",
       "toSide": "top",
-      "label": "仅完整封存"
+      "label": "阶段 2.5 完整封存"
     },
     {
       "id": "s25edge4",
@@ -83,6 +93,14 @@
       "toNode": "s25step5",
       "toSide": "top",
       "label": "按历史对齐的二元向量"
+    },
+    {
+      "id": "v4blindbranch",
+      "fromNode": "s25step3",
+      "fromSide": "right",
+      "toNode": "v4blind03b",
+      "toSide": "left",
+      "label": "V4 盲搜"
     }
   ]
 }

@@ -56,12 +56,16 @@ def main(argv=None):
             from .experiments.paper_b_p0 import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
             return
+        if preset.get("benchmark") == "paper_b_v4_blind_search":
+            from .experiments.track_a_v4_blind import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
         if preset.get("benchmark") == "paper_b_stage25_selection":
             from .experiments.stage25_selection import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
             return
         if args.stage == "collect" and args.reference is not None:
-            parser.error("--reference on collect applies only to Stage 2.5")
+            parser.error("--reference on collect applies only to Stage 2.5 and V4 blind search")
         if preset.get("benchmark") in ("budget_reference", "budget_methods") or (
             "comparison" in preset and args.stage != "report"
         ):

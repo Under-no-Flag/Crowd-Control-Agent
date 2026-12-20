@@ -42,7 +42,10 @@ def outcome(y):
         if not row["exceedance"]:
             continue
         t = row["threshold"]
-        e = max(0.0, (row["value"] - t) * (-1 if row.get("below", False) else 1) / t)
+        below = row.get("below", row["metric"] == "low_speed_m_s")
+        if type(below) is not bool:
+            raise ValueError("Bad monitor direction")
+        e = max(0.0, (t - row["value"] if below else row["value"] - t) / t)
         a, b = row["max_continuous_s"], row["cumulative_s"]
         if a is None or b is None:
             # Retain the event as a veto. The missing tag prevents approval of C2.

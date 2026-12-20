@@ -1,0 +1,251 @@
+{
+  "schema": "paper_b_v4_evaluation_and_method_freeze_v2",
+  "frozen_date": "2026-12-20",
+  "freeze_scope": "Stage 3 evaluation taxonomy, Ours-v4-hier primary method, same-target baselines, budget schedule, missing-data rules, and quota governance for prospective blind holdout evaluation (Lan Kwai Fong and Shanghai Bund) and remaining multi-budget runs",
+  "source_freeze": {
+    "path": "config/experiments/protocols/paper_b_primary_method_freeze.json",
+    "expected_sha256": "21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4",
+    "status": "immutable_retained_readonly"
+  },
+  "frozen_sources": {
+    "config/experiments/protocols/paper_b_primary_method_freeze.json": "21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4",
+    "src/crowd_control_agent/methods/assessment/paper_b_v2/rkhs_socp.py": "fd50ba0021d3e7541debf00c27dba4f34a15a880c13b62ee5c3d29efb0c8e269",
+    "src/crowd_control_agent/methods/assessment/paper_b_v2/physres_v3.py": "eb69b391067883c49cc818917f998370926e002cc498580e4e0efa297a1707be",
+    "src/crowd_control_agent/evaluation/open_scene_metrics_v3.py": "7ab40305a2993a0495f6b585bf6ff5c263a38b89954c0eea038e5201de0fda65",
+    "src/crowd_control_agent/methods/assessment/paper_b_v2/rkhs_socp_v4.py": "1592faae7eded8fb356398b2f6a481fb3569414dd03be4ac3ff102796fef324e",
+    "src/crowd_control_agent/methods/assessment/paper_b_v2/physres_v4.py": "3537353731634c3015d289ca9d4383dc780b32393df06fd601a2d4614b1c23c1",
+    "src/crowd_control_agent/methods/assessment/paper_b_v2/comparisons.py": "bcd8117a4d77a8afe81863941e4c2dffa171094dffccaa07c66c49759e90c924",
+    "src/crowd_control_agent/experiments/track_a_v4_blind.py": "69a8cd0c66951456306811bd8efc004a64eb313c2dfb922bf0bb073c55b2140d"
+  },
+  "holdout_blind_attestation": {
+    "lkf_validation_or_truth_viewed": false,
+    "bund_validation_or_truth_viewed": false,
+    "gate5_released_for_holdout": false,
+    "lkf_cal_only_radius_source": "native_banks/lkf_ta_cal (10 calibration histories, 1920 grid-complete cells, 0 missing)",
+    "lkf_archive_custody_sha256": {
+      "lkf_ta_cal_index": "094d4a2aa8debab8c25c8c41e0e6ca2faee9b4e70fb7f53cb51474745170d233",
+      "lkf_ta_val_index": "93f69ddd58dc075099addb1531564b6b4aa78db3eeb5d22d3b5c87365d0896da",
+      "lkf_ta_val_truth_index": "417581e43a67b89c24796be745e43f35e29da88bfe5d1084ea18fd9adb3c9cc2"
+    }
+  },
+  "stage25_selection_summary": {
+    "development_scenes": ["fzm", "itw"],
+    "development_histories": {"fzm": 24, "itw": 22, "total": 46},
+    "budget": 32,
+    "tracks": ["n15", "n00"],
+    "wp1_branches_used": 144,
+    "wp1_quota_limit": 4500,
+    "primary_choice": "A5o",
+    "manuscript_alignment_note": "Current Chinese manuscript Chapter 5 illustrates fixed-radius r=2.0 (A4a); Stage 2.5 selected A5o (scene cal-only Q_0.90 radius + original focus + SOCP + signed low-rank) as primary Ours-v4-hier (n15: EIR=6/46 [4 direct + 2 cond], HAIR=0/46; n00: EIR=5/46 vs A4a 4/46, HAIR=0/46; Tax-H: HAIR=0/46 vs B4-Mitig 3/46 and B3-Mitig 7/46). A4a is retained alongside A5o as the registered zero-calibration fixed-radius ablation.",
+    "simplification_decision": "RETAIN_FULL_SOCP_AND_SIGNED_LOW_RANK",
+    "simplification_evidence": {
+      "A4a-lin_vs_A4a_median_speedup_1thread": 1.09,
+      "A4a-noLR_vs_A4a_median_speedup_1thread": 1.05,
+      "A5o-lin_vs_A5o_median_speedup_1thread": 1.03,
+      "required_speedup_gate": 3.0,
+      "all_non_inferiority_passed": false
+    }
+  },
+  "evaluation_system": {
+    "primary_taxonomy": "Tax-S",
+    "sensitivity_taxonomy": "Tax-H",
+    "primary_mode": "M-Mitig",
+    "primary_delivery": "含即时条件触发",
+    "delivery_modes": ["仅直接下发", "含即时条件触发"],
+    "modes": {
+      "M-Strict-Inf": {
+        "rescue": null,
+        "mitigation": 0.15,
+        "reduction": 0.25,
+        "peak": 0.4,
+        "duration": 90,
+        "allow_relief": false
+      },
+      "M-Strict-Cap": {
+        "rescue": 0.35,
+        "mitigation": 0.15,
+        "reduction": 0.25,
+        "peak": 0.4,
+        "duration": 90,
+        "allow_relief": false
+      },
+      "M-Mitig": {
+        "rescue": 0.35,
+        "mitigation": 0.15,
+        "reduction": 0.25,
+        "peak": 0.4,
+        "duration": 90,
+        "allow_relief": true
+      }
+    },
+    "missing_and_boundary_rules": {
+      "grid_incomplete_policy": "retain_known_exceedance_as_veto_and_mark_other_channels_unknown",
+      "missing_never_certifies_safe_or_nla": true,
+      "exact_threshold_equality": "follow_archived_exceedance_flag",
+      "zero_baseline_wes_disqualifies_c2": true,
+      "zero_baseline_cost_ratio_status": "unknown",
+      "lower_bound_default_metrics": ["low_speed_m_s"],
+      "unclosed_trajectory_policy": "list_separately_never_score_as_u0_fallback"
+    }
+  },
+  "scenes": {
+    "fzm": {
+      "scene_id": "fuzimiao_qinhuai_track_a_v1",
+      "role": "retrospective_development",
+      "expected_histories": 24,
+      "actions": ["u0", "u1", "u2", "u3", "u4", "u5"],
+      "hurdles": {"u1": 15, "u2": 15, "u3": 15, "u4": 15, "u5": 15},
+      "epsilon_loss": 0,
+      "cost_unit": "equivalent seconds per born pedestrian",
+      "cost_formula": "(elapsed_trip_s + sum_{k not in buffers} exposure_k + 60 * pending) / born",
+      "soft": ["rolling_flow", "occupancy_people"],
+      "bridge_occupancy": ["wende", "wenyuan", "pingjiang"],
+      "hard_metrics": ["density_duration_s", "low_speed_duration_s", "outside_pending_people"],
+      "facility_registry": [
+        {"metric": "rolling_flow", "facilities": ["wende", "wenyuan", "pingjiang"], "direction": "above", "unit": "people/60s", "thresholds": {"wende": 75, "wenyuan": 70, "pingjiang": 68}, "tax_s": "S", "tax_h": "S"},
+        {"metric": "occupancy_people", "facilities": ["wende", "wenyuan", "pingjiang"], "direction": "above", "unit": "people", "thresholds": {"wende": 104, "wenyuan": 98, "pingjiang": 112}, "tax_s": "S", "tax_h": "H"},
+        {"metric": "occupancy_people", "facilities": ["square", "dashiba", "gongyuan"], "direction": "above", "unit": "people", "thresholds": {"square": 180, "dashiba": 260, "gongyuan": 280}, "tax_s": "S", "tax_h": "S"},
+        {"metric": "density_duration_s", "facilities": ["wende", "wenyuan", "pingjiang", "square", "dashiba", "gongyuan"], "direction": "above", "unit": "s (2m grid >=2.5 p/m^2)", "threshold": 10, "tax_s": "H", "tax_h": "H"},
+        {"metric": "low_speed_duration_s", "facilities": ["wende", "wenyuan", "pingjiang", "square", "dashiba", "gongyuan"], "direction": "above", "unit": "s (<0.5 m/s, >=6 people)", "threshold": 45, "tax_s": "H", "tax_h": "H"},
+        {"metric": "outside_pending_people", "facilities": ["west", "north", "east"], "direction": "above", "unit": "people", "threshold": 30, "tax_s": "H", "tax_h": "H"}
+      ]
+    },
+    "itw": {
+      "scene_id": "itaewon_2022_v2_1",
+      "role": "retrospective_development",
+      "expected_histories": 22,
+      "actions": ["u0", "u1a", "u1b", "u2", "u3", "u4"],
+      "hurdles": {"u1a": 240, "u1b": 360, "u2": 180, "u3": 720, "u4": 540},
+      "epsilon_loss": 0,
+      "cost_unit": "equivalent person-seconds",
+      "cost_formula": "W_B_wait + C_slowdown + C_exposure + D_paired_3D_detour + 60 * unserved_at_end",
+      "soft": ["rolling_flow_people_min"],
+      "bridge_occupancy": [],
+      "hard_metrics": ["density_people_m2", "low_speed_m_s", "spillback_people"],
+      "facility_registry": [
+        {"metric": "rolling_flow_people_min", "facilities": ["main_slope", "western_bypass", "eastern_bypass"], "direction": "above", "unit": "people/min (width*slope*dir limit, 60s window)", "tax_s": "S", "tax_h": "S"},
+        {"metric": "density_people_m2", "facilities": ["main_slope", "western_bypass", "eastern_bypass", "main_north_landing", "food_street_north_mouth"], "direction": "above", "unit": "people/m^2 (1m grid, min_duration 5s)", "thresholds": {"slope_links": 3.0, "flat_junctions": 4.0}, "tax_s": "H", "tax_h": "H"},
+        {"metric": "low_speed_m_s", "facilities": ["main_slope", "western_bypass", "eastern_bypass", "main_north_landing", "food_street_north_mouth"], "direction": "below", "unit": "m/s (min_duration 10s)", "threshold": 0.3, "tax_s": "H", "tax_h": "H"},
+        {"metric": "spillback_people", "facilities": ["main_south_landing", "station_exit_1_release"], "direction": "above", "unit": "people (min_duration 30s)", "threshold": 10, "tax_s": "H", "tax_h": "H"}
+      ]
+    },
+    "lkf": {
+      "scene_id": "lkf_mode_b_v3_track_a_v1",
+      "role": "prospective_blind_holdout",
+      "expected_histories": 24,
+      "actions": ["u0", "u1", "u2", "u3", "u4", "u5"],
+      "hurdles": {"u1": 240, "u2": 160, "u3": 360, "u4": 480, "u5": 400},
+      "epsilon_loss": 0,
+      "cost_unit": "equivalent person-seconds",
+      "cost_formula": "(1/fps) * sum_{t > 180s}(live - voluntary_dwell + outside) + 60 * terminal_unserved",
+      "exposure_decomposition_status": "not_independently_archived_in_search_cache_do_not_substitute_total_J_for_exposure",
+      "soft": ["rolling_flow_people_min_m"],
+      "bridge_occupancy": [],
+      "hard_metrics": ["density_people_m2", "low_speed_m_s", "spillback_people"],
+      "expected_monitor_count": 54,
+      "facility_registry": [
+        {"metric": "rolling_flow_people_min_m", "facilities": ["diag_s1", "diag_s2", "diag_s3", "diag_s4", "diag_s5", "lkf_low", "lkf_up", "wyndham_n2", "wingwah_1", "wingwah_2", "woon"], "direction": "above", "unit": "people/(min*m) (60s window; 40 two-way / 50 one-way * slope_factor)", "tax_s": "S", "tax_h": "S"},
+        {"metric": "density_people_m2", "facilities": ["diag_s1", "diag_s2", "diag_s3", "diag_s4", "diag_s5", "lkf_low", "lkf_up", "wyndham_n2", "wingwah_1", "wingwah_2", "woon", "diag_woon", "diag_lkf_lower", "diag_curve", "diag_lkf_upper", "lkf_turn", "wellington_diag", "queen_wyndham", "wellington_wyndham", "wyndham_onlan"], "direction": "above", "unit": "people/m^2 (1m grid, min_duration 10s)", "thresholds": {"routes_and_slope_turn_floors": 3.0, "flat_merge_floors": 3.5}, "tax_s": "H", "tax_h": "H"},
+        {"metric": "low_speed_m_s", "facilities": ["diag_s1", "diag_s2", "diag_s3", "diag_s4", "diag_s5", "lkf_low", "lkf_up", "wyndham_n2", "wingwah_1", "wingwah_2", "woon", "diag_woon", "diag_lkf_lower", "diag_curve", "diag_lkf_upper", "lkf_turn", "wellington_diag", "queen_wyndham", "wellington_wyndham", "wyndham_onlan"], "direction": "below", "unit": "m/s (>=3 moving people, min_duration 15s)", "threshold": 0.3, "tax_s": "H", "tax_h": "H"},
+        {"metric": "spillback_people", "facilities": ["wellington_w", "diag_n2", "lkf_reserve"], "direction": "above", "unit": "people (min_duration 30s)", "threshold": 10, "tax_s": "H", "tax_h": "H"}
+      ]
+    },
+    "bund": {
+      "scene_id": "bund_v2041_r4_track_a_v1",
+      "role": "prospective_blind_holdout_deferred",
+      "expected_histories": 24,
+      "actions": ["u0", "east40", "west40", "u1", "u2", "u3b"],
+      "hurdles": {"east40": 240, "west40": 240, "u1": 120, "u2": 240, "u3b": 360},
+      "epsilon_loss": 0,
+      "cost_unit": "equivalent person-seconds",
+      "cost_formula": "travel_s + 60 * (alive + outside)",
+      "soft": ["rolling_flow"],
+      "bridge_occupancy": [],
+      "hard_metrics": ["density_duration_s", "spillback_people"],
+      "expected_monitor_count": 31,
+      "facility_registry": [
+        {"metric": "rolling_flow", "facilities": ["4", "5", "6", "7", "8", "9", "N", "S"], "direction": "above", "unit": "people/60s (service_reference_60s)", "tax_s": "S", "tax_h": "S"},
+        {"metric": "density_duration_s", "facilities": ["MainPlatform", "Landing09", "PromenadeSouth", "LowerPromenade", "JN_South", "NJ_Ground", "RiverRoad"], "direction": "above", "unit": "s (4m grid >=2.0 p/m^2)", "threshold": 10, "tax_s": "H", "tax_h": "H"},
+        {"metric": "spillback_people", "facilities": ["40", "41", "50", "51", "60", "61", "70", "71", "80", "81", "90", "91", "N0", "N1", "S0", "S1"], "direction": "above", "unit": "people (tail 25m, min_duration 10s)", "threshold": 4, "tax_s": "H", "tax_h": "H"}
+      ]
+    }
+  },
+  "methods": {
+    "primary": {
+      "label": "A5o",
+      "paper_alias": "Ours-v4-hier",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A5o",
+      "confirm_orders": 1,
+      "solver_mode": "socp",
+      "enable_signed_low_rank": true,
+      "radius_source": "scene_cal_only_Q90_higher"
+    },
+    "v4_defaults": {
+      "focus_after": [6, 3],
+      "focus_share": [0.5, 0.3333333333333333],
+      "inflate_alpha": 1.15,
+      "radius_cap": 4.0,
+      "uncap_soft": true,
+      "all_cost": true,
+      "baseline_flip_witness_threshold": 0.03
+    },
+    "incremental_suite": [
+      {
+        "label": "B3-Mitig",
+        "method_id": "b3_map_crn_mitig"
+      },
+      {
+        "label": "B4-Mitig",
+        "method_id": "b4_cvar_saa_mitig"
+      },
+      {
+        "label": "A5o",
+        "method_id": "ours_physres_active_v4",
+        "variant": "A5o",
+        "confirm_orders": 1
+      },
+      {
+        "label": "A4a",
+        "method_id": "ours_physres_active_v4",
+        "variant": "A4a",
+        "confirm_orders": 1
+      }
+    ],
+    "legacy_v1_frozen_references": [
+      "u0", "B1", "B2", "B3", "B4", "B5", "B5+Cert", "B6", "B7",
+      "Ours-v1-full", "Ours-v2.2", "Ours-v3", "Ours-v3-hier",
+      "Ours-v3-hier-linear", "Ours-v3-hier-noLowRank",
+      "A1_wo_preprune", "A2_wo_physics_base", "A3_wo_active_search",
+      "A4_wo_boundary_ocba", "A5_wo_early_veto", "A6_wo_confirmation"
+    ]
+  },
+  "calibrated_radii": {
+    "fuzimiao_qinhuai_track_a_v1": 0.15918287521997718,
+    "itaewon_2022_v2_1": 1.2836139448628172,
+    "lkf_mode_b_v3_track_a_v1": 0.5937941758227137,
+    "bund_v2041_r4_track_a_v1": null
+  },
+  "budget_and_confirmation_policy": {
+    "primary_budget": 32,
+    "budget_order": [32, 24, 48, 16, 64, 12, 96],
+    "noise_tracks": ["n15", "n00"],
+    "confirm_orders": 1,
+    "search_stream_rule": "search_seeds[0] for online search, search_seeds[1:1+confirm_orders] for independent confirmation; certification and final_evaluation streams strictly isolated",
+    "budget_continuation_rule": "Proceed strictly in budget_order based only on cache closure, seed isolation, and remaining WP2/global quota; holdout performance must never influence budget expansion or method parameters"
+  },
+  "quota_governance": {
+    "wp1_quota_limit": 4500,
+    "wp1_used_stage25": 144,
+    "wp2_quota_limit": 4000,
+    "wp2_scene_cap": {
+      "lkf": 2000,
+      "bund": 2000
+    },
+    "wp3_quota_limit": 1500,
+    "wp4_quota_limit": 1500,
+    "wp5_quota_limit": 500,
+    "global_quota_limit": 12000,
+    "baseline_b5_closure_accounting": "Original baseline cache completion (lkf_ta_val_b5) is tracked separately from WP2 incremental V4/Mitig quota and also disclosed in total branch reports"
+  }
+}
