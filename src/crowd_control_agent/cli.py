@@ -40,6 +40,17 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "paper_b_fixed_failure":
+            from .experiments.fixed_failure import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
+        if preset.get("benchmark") == "paper_b_opportunity":
+            if args.stage == "report":
+                from .analysis.opportunity_figures import command
+            else:
+                from .experiments.opportunity_replay import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
         if preset.get("benchmark") == "paper_b_selective":
             from .experiments.selective_replay import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))

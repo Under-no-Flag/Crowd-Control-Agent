@@ -79,6 +79,16 @@
       "height": 250,
       "color": "#926738",
       "text": "## 08　从同一折走到两地对照\n\n方法多抓住了哪些机会，付出多少代价？\n\n**24 组设置，按历史看差异**\n\n`choose · aggregate · paired_outcomes`\n\n[[V4/选择性干预四项消融#08　从同一折走到两地对照|展开 L2–L4]] · [[V4/选择性干预四项消融#L0　有限查询下，什么时候值得干预|回到总览]]"
+    },
+    {
+      "id": "opp53fixed03a",
+      "type": "text",
+      "x": -1950,
+      "y": 800,
+      "width": 605,
+      "height": 250,
+      "color": "#285369",
+      "text": "## 03a　同一预算下的固定措施对照\n\n夫子庙 v16，先定一项措施，何时可以启用？\n\n**5 组计 10 次，48 人触发，完全达标**\n\n`shared_threshold · fit_threshold`\n\n[[V4/选择性干预四项消融#03a　抽样上限与固定措施启用条件|逐步核算]] · [[V4/选择性干预四项消融#03　固定措施与单一现场阈值|返回 03]]"
     }
   ],
   "edges": [
@@ -188,6 +198,17 @@
       "toNode": "p0node08",
       "toSide": "top",
       "label": "集合与代价",
+      "styleAttributes": {
+        "pathfindingMethod": "direct"
+      }
+    },
+    {
+      "id": "opp53edge03a",
+      "fromNode": "p0node03",
+      "fromSide": "left",
+      "toNode": "opp53fixed03a",
+      "toSide": "right",
+      "label": "单项阈值，改用同批抽样点",
       "styleAttributes": {
         "pathfindingMethod": "direct"
       }

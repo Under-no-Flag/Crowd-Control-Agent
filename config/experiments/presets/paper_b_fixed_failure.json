@@ -1,0 +1,62 @@
+{
+  "id": "paper_b_fixed_failure",
+  "benchmark": "paper_b_fixed_failure",
+  "simulation": false,
+  "readings": {
+    "mode": "drawn_in_forecast",
+    "fzm": "6b58dfa9665c7e43f9e5873245eec8c30e09c5f32cdcff32353156e35ee740aa",
+    "itw": "fb4c43bca4794da119bacd6d714835e9f1cb3bde8a26a0554b88243d8b5d733e"
+  },
+  "primary": {
+    "noise": "n15",
+    "budget": 32,
+    "tax": "Tax-S",
+    "rule": "M-Mitig",
+    "confirm_orders": 1
+  },
+  "budgets": [
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96
+  ],
+  "controls": [
+    "Fixed-sample",
+    "Fixed-pairs",
+    "Fixed-reviewed"
+  ],
+  "interpretation": "Success and harm on matched outcomes. Swap the intervention only at A5o activations. Count no action separately. Single-arm ceilings are hindsight diagnostics.",
+  "inputs": {
+    "opportunity": {
+      "path": "doc/record/assets/2026-12-20_双场景治理机会与七档预算复评.zip",
+      "sha256": "81a8cb5bf92f27c321a60577f440172348593b2059200b164bfa5806f6c7c3a1"
+    },
+    "truth": {
+      "path": "doc/record/assets/2026-12-18_Stage1双场景评分与核验数据.zip",
+      "sha256": "2d63077ed5cbc14d5c601bb8d63133fc2bb283784a93833295148f7a2833d430"
+    },
+    "selective": {
+      "path": "doc/record/assets/2026-12-19_双场景四项消融回放与评分.zip",
+      "sha256": "e7232e1f8f17c5c824e5de965367c30362a58bf4fd29867afc9134f4e89ae533"
+    },
+    "constraints": {
+      "path": "doc/record/assets/2026-12-19_夫子庙三项约束决策与核验.zip",
+      "sha256": "04ca9e11ec8eba5e5329ba7589f12f161678a4a3359143a953afb171cda5e486"
+    },
+    "cover": {
+      "path": "doc/record/assets/2026-12-20_双场景逐措施合格状态与现场规则覆盖复核.csv",
+      "sha256": "2a560558d751cfb3d378f04984b254ba4a3f2cbee4019bb91159686df1d164a9"
+    },
+    "base": {
+      "path": "config/experiments/presets/paper_b_v4_replay.json",
+      "sha256": "35d54c43c7d88d08b331973efc798277c09948a3372a9e206b49506b4ba97ce8"
+    },
+    "contracts": {
+      "path": "config/experiments/presets/paper_b_constrained.json",
+      "sha256": "a59cdc8d7a4fc2013c5bb645303deec75b0d773fb0d9644fbdcf24e8396f6714"
+    }
+  }
+}

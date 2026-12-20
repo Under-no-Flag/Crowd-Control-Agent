@@ -1,0 +1,66 @@
+{
+  "id": "paper_b_opportunity",
+  "benchmark": "paper_b_opportunity",
+  "simulation": false,
+  "budgets": [
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96
+  ],
+  "dev": [
+    "fzm_p2_dev",
+    "i21_p2_dev",
+    "itw21_m5_vdi",
+    "fzm_6r5o_vdi"
+  ],
+  "validation": [
+    "fzm_ta_val",
+    "itw_ta_val"
+  ],
+  "methods": [
+    "A5o",
+    "A4a",
+    "B4-Mitig"
+  ],
+  "dev_extra": [
+    "v3-hier",
+    "v2.2"
+  ],
+  "validation_extra": [
+    "B3-Mitig"
+  ],
+  "fixed": "fixed_arm_observable_threshold",
+  "source_stage1": "out/20261218-stage1/projection.json.gz",
+  "archive": "doc/record/assets/2026-12-20_双场景治理机会与七档预算复评.zip",
+  "cells_sha256": "729a1b897c2c0de947b88f79715394ba5f1e4aaf2d146436ba286f3547b50575",
+  "stage25_csv_sha256": "6145d39591528ff3eb8308066cbf4107d163353b1c815160085d285dbd95a9be",
+  "fixed_training": "max qualified on 10 calibration histories per scene, ties by fewer harmful or unknown, then action id",
+  "fixed_group": "apply existing one-sensor threshold to the fixed arm and status quo in the B4-Mitig paid sample, no additional confirmation",
+  "fixed_rotation": "LOHO by bank, pool size and budget via selective_replay.choose",
+  "anchor_sha256": "2cbea078da5099260017595796ad30c711c41b979e01a99ea5b502e2004ad1e6",
+  "primary_budget": 32,
+  "anchor_priority": "use archived Stage 2.5 decision and actual paid ledger at 32. Retain local deviations separately.",
+  "fixed_pairs": "Fit the same threshold using min(N,floor(B/2)) paired worlds from the original finite-pool Latin hypercube design",
+  "inputs": {
+    "config/experiments/presets/paper_b_p0.json": "fff7935d63ec690dee6653ed557dda5bc014a3b2ed848902459490b0bc3af4a8",
+    "config/experiments/presets/paper_b_stage25_selection.json": "d9c786dddb2f202f3eb3f06e075058ea593e602afe32f64bec71575aa1b4c8a3",
+    "config/experiments/presets/paper_b_qualification_replay.json": "1b58f18d6331d159e197b8b62b733322757f6d602dd74bd431766df2a2b0482c",
+    "doc/record/assets/2026-12-18_Phase3双场景方法复核.csv": "b8c3f35c0ff08e48bfaca280edcf4c51d8e5403ba033b1c2253cc655640baf75",
+    "doc/record/assets/2026-12-18_Stage1既有方法复评.csv": "4bc2c0c3f2ccfc7874e921a681097bd0eb62c1264b029ef957c990ee00c6460b",
+    "doc/record/assets/2026-12-19_Stage1_B5与B5Cert补充复评.csv": "66b64a389e06458a5fb5db6f31ee805af6a719068518310c6924e8ba2221f78b"
+  },
+  "budget_order": [
+    32,
+    24,
+    48,
+    16,
+    64,
+    12,
+    96
+  ],
+  "figures": "doc/record/assets/2026-12-20_双场景治理机会与七档预算"
+}
