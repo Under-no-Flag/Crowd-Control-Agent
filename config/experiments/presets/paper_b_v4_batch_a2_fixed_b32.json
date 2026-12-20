@@ -1,0 +1,28 @@
+{
+  "id": "paper_b_v4_batch_a2_fixed_b32",
+  "benchmark": "paper_b_v4_campaign",
+  "freeze_config": "config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json",
+  "expected_freeze_sha256": "64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981",
+  "supplement_config": "config/experiments/protocols/paper_b_v4_ablation_and_control_supplement.json",
+  "expected_supplement_sha256": "7de65834e26aa24fec0e72b31a8907951e0a6ca266b2b8f2007418eb18bf28dc",
+  "scenes": [
+    "fzm",
+    "itw",
+    "lkf"
+  ],
+  "budgets": [
+    32
+  ],
+  "tracks": [
+    "n15",
+    "n00"
+  ],
+  "methods": [
+    "Fixed-reviewed",
+    "A5o-FixedArm"
+  ],
+  "cumulative_wp1_branches": 144,
+  "cumulative_wp2_lkf_branches": 537,
+  "cumulative_wp2_total_branches": 537,
+  "cumulative_global_branches": 681
+}

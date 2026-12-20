@@ -1,0 +1,136 @@
+{
+  "schema": "paper_b_v4_ablation_and_control_supplement_v1",
+  "created_date": "2026-12-20",
+  "freeze_config": "config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json",
+  "expected_freeze_sha256": "64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981",
+  "cal_only_fixed_arms": {
+    "fzm": {
+      "action": "u1",
+      "source": "native_banks/fzm_ta_cal (10 calibration histories, 320 states)",
+      "hits": 145,
+      "c1": 123,
+      "c2": 22,
+      "harm": 175,
+      "unknown": 0
+    },
+    "itw": {
+      "action": "u3",
+      "source": "native_banks/itw_ta_cal (10 calibration histories, 320 states)",
+      "hits": 9,
+      "c1": 5,
+      "c2": 4,
+      "harm": 304,
+      "unknown": 7
+    },
+    "lkf": {
+      "action": "u3",
+      "source": "native_banks/lkf_ta_cal (10 calibration histories, 320 states)",
+      "hits": 138,
+      "c1": 138,
+      "c2": 0,
+      "harm": 182,
+      "unknown": 0
+    }
+  },
+  "methods": [
+    {
+      "label": "B3-Mitig",
+      "method_id": "b3_map_crn_mitig"
+    },
+    {
+      "label": "B4-Mitig",
+      "method_id": "b4_cvar_saa_mitig"
+    },
+    {
+      "label": "A5o",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A5o",
+      "confirm_orders": 1
+    },
+    {
+      "label": "A4a",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A4a",
+      "confirm_orders": 1
+    },
+    {
+      "label": "A5o-noLR",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A5o-noLR",
+      "confirm_orders": 1
+    },
+    {
+      "label": "A5o-direct",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A5o",
+      "confirm_orders": 1,
+      "direct_only": true
+    },
+    {
+      "label": "A5o-C1",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A5o",
+      "confirm_orders": 1,
+      "rule_mode": "M-Strict-Cap"
+    },
+    {
+      "label": "A3a",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A3a",
+      "confirm_orders": 1
+    },
+    {
+      "label": "A5o-c2",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A5o",
+      "confirm_orders": 2
+    },
+    {
+      "label": "A5o-noPrior",
+      "method_id": "ours_v4_no_prior",
+      "variant": "A5o",
+      "confirm_orders": 1
+    },
+    {
+      "label": "A5o-flat",
+      "method_id": "ours_v4_flat",
+      "variant": "A5o",
+      "confirm_orders": 1
+    },
+    {
+      "label": "Fixed-pairs",
+      "method_id": "fixed_arm_lhs_pairs",
+      "confirm_orders": 0,
+      "uses_cal_fixed_arm": true
+    },
+    {
+      "label": "Fixed-reviewed",
+      "method_id": "fixed_arm_observable_threshold",
+      "confirm_orders": 1,
+      "uses_cal_fixed_arm": true
+    },
+    {
+      "label": "A5o-FixedArm",
+      "method_id": "ours_v4_fixed_arm",
+      "variant": "A5o",
+      "confirm_orders": 1,
+      "uses_cal_fixed_arm": true
+    },
+    {
+      "label": "A5o-unif0",
+      "method_id": "ours_physres_active_v4",
+      "variant": "A5o",
+      "confirm_orders": 1,
+      "uniform_seed": 0
+    }
+  ],
+  "quota_governance": {
+    "wp1_quota_limit": 4500,
+    "wp2_scene_cap": {
+      "lkf": 2000,
+      "bund": 2000
+    },
+    "wp2_quota_limit": 4000,
+    "global_quota_limit": 12000
+  }
+}

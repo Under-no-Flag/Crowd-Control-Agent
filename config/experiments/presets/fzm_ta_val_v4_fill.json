@@ -1,0 +1,16 @@
+{
+  "id": "fzm_ta_val_v4_fill",
+  "benchmark": "paper_b_multiscene_track_a",
+  "adapter": "fzm_v3",
+  "stage_mode": "track_a_cache_fill",
+  "scene_config": "config/experiments/fuzimiao/scene_track_a_v1.json",
+  "capacity_config": "config/experiments/fuzimiao/cap_b3.json",
+  "protocol": "config/experiments/fuzimiao/protocol_track_a_v1.json",
+  "histories_file": "config/experiments/fuzimiao/histories_track_a_v1.json",
+  "active_splits": [
+    "validation"
+  ],
+  "val_bank_archive": "native_banks/fzm_ta_val",
+  "search_archive": "native_banks/fzm_ta_val_search",
+  "missing_cells_file": "native_banks/fzm_ta_val_search/v4_missing_cells.json"
+}
