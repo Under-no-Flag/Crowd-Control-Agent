@@ -1,0 +1,132 @@
+{
+  "schema": "paper_b_v4_bund_addendum_v1",
+  "frozen_date": "2026-12-22",
+  "source_freeze_v2_path": "config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json",
+  "source_freeze_v2_sha256": "64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981",
+  "source_freeze_v1_sha256": "21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4",
+  "scene": "bund",
+  "scene_id": "bund_v2041_r4_track_a_v1",
+  "calibrated_radius": 0.9911818381676094,
+  "calibration_audit": {
+    "cal_archive": "native_banks/bund_ta_cal",
+    "cal_evaluation_sha256": "2578e882546f1fe7c2f3d17b14ab9068b1d3c70a40ccb450611ad699bf0d22d1",
+    "prefix_calibration_sha256": "1a448b82aadb9c721a9e9d9fbe47b90a1b01746a36beb6cec89837ebb43ffd19",
+    "b1_calibration_sha256": "9bbd574a71b90bc67b48d14b6a80a19604fbebd20b33d2e3d174f747e76c7f1a",
+    "b5_checkpoint_sha256": "768ee016c16f952aa726ab4c83ffb092a097ae42c39c5f22558bcb5ee8c07552",
+    "histories": 10,
+    "total_cells": 1920,
+    "grid_complete_cells": 1920,
+    "missing_cells": 0,
+    "loo_covered_cells": 1719,
+    "loo_coverage_rate": 0.8953125,
+    "per_history_loo_radii": {
+      "bnd4-c01": 1.0195465596436675,
+      "bnd4-c02": 1.0195465596436675,
+      "bnd4-c03": 1.0088464833217727,
+      "bnd4-c04": 1.0137247761070234,
+      "bnd4-c05": 0.9611732252764342,
+      "bnd4-c06": 0.952877266469699,
+      "bnd4-c07": 0.9537438648141311,
+      "bnd4-c08": 1.0195465596436675,
+      "bnd4-c09": 1.0137247761070234,
+      "bnd4-c10": 1.0195465596436675
+    },
+    "quantile": 0.9,
+    "quantile_method": "higher"
+  },
+  "monitors_and_actions": {
+    "expected_monitor_count": 31,
+    "soft": [
+      "rolling_flow"
+    ],
+    "hard_metrics": [
+      "density_duration_s",
+      "spillback_people"
+    ],
+    "facility_registry": [
+      {
+        "metric": "rolling_flow",
+        "facilities": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "N",
+          "S"
+        ],
+        "direction": "above",
+        "unit": "people/60s (service_reference_60s)",
+        "tax_s": "S",
+        "tax_h": "S"
+      },
+      {
+        "metric": "density_duration_s",
+        "facilities": [
+          "MainPlatform",
+          "Landing09",
+          "PromenadeSouth",
+          "LowerPromenade",
+          "JN_South",
+          "NJ_Ground",
+          "RiverRoad"
+        ],
+        "direction": "above",
+        "unit": "s (4m grid >=2.0 p/m^2)",
+        "threshold": 10,
+        "tax_s": "H",
+        "tax_h": "H"
+      },
+      {
+        "metric": "spillback_people",
+        "facilities": [
+          "40",
+          "41",
+          "50",
+          "51",
+          "60",
+          "61",
+          "70",
+          "71",
+          "80",
+          "81",
+          "90",
+          "91",
+          "N0",
+          "N1",
+          "S0",
+          "S1"
+        ],
+        "direction": "above",
+        "unit": "people (tail 25m, min_duration 10s)",
+        "threshold": 4,
+        "tax_s": "H",
+        "tax_h": "H"
+      }
+    ],
+    "actions": [
+      "u0",
+      "east40",
+      "west40",
+      "u1",
+      "u2",
+      "u3b"
+    ],
+    "hurdles": {
+      "east40": 240,
+      "west40": 240,
+      "u1": 120,
+      "u2": 240,
+      "u3b": 360
+    },
+    "epsilon_loss": 0,
+    "cost_unit": "equivalent person-seconds",
+    "cost_formula": "travel_s + 60 * (alive + outside)"
+  },
+  "holdout_blind_attestation": {
+    "bund_validation_or_truth_viewed": false,
+    "lkf_validation_or_truth_viewed": false,
+    "gate5_released_for_holdout": false
+  }
+}
