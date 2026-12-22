@@ -1,0 +1,15 @@
+{
+  "id": "bund_ta_val_v4_search",
+  "benchmark": "paper_b_v4_blind_bund",
+  "scene": "bund",
+  "freeze_config": "config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json",
+  "expected_freeze_sha256": "64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981",
+  "addendum_config": "config/experiments/protocols/paper_b_v4_bund_addendum.json",
+  "expected_addendum_sha256": "9ca3f3ae7a00340fc3bee07a8d258e015b7794627379bd9b30a49c4bb7ae19ff",
+  "budgets": [32],
+  "tracks": ["n15", "n00"],
+  "methods": ["B3-Mitig", "B4-Mitig", "A5o", "A4a"],
+  "cumulative_wp2_scene_branches": 0,
+  "cumulative_wp2_total_branches": 795,
+  "cumulative_global_branches": 1623
+}
