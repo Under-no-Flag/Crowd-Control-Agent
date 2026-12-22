@@ -750,6 +750,11 @@ def expected_facilities(ctx):
     )
 
 
+def _forbidden_anomalies(anomalies):
+    # A control change can turn walkers back, and the horizon can cut a crossing short.
+    return {k: v for k, v in (anomalies or {}).items() if k not in ("reversals", "partial") and v}
+
+
 def verify_receipt(receipt, seed, aid, threads, roster, platform):
     core.verify_process(receipt, seed, threads, platform)
     native = receipt["receipt"]
@@ -758,9 +763,12 @@ def verify_receipt(receipt, seed, aid, threads, roster, platform):
         and native["population_sha256"] == roster
         and native["native_database_sha256"] == receipt["products"]["people.mmdb"]
         and not native["issues"]
-        and not any(native["anomalies"].values())
-        and native["failed"] == native["outside"] == native["remaining"] == native["max_mass_residual"] == 0
-        and native["born"] == native["exits"],
+        and not _forbidden_anomalies(native.get("anomalies"))
+        and native["failed"] == native["max_mass_residual"] == 0
+        and native["remaining"] >= 0
+        and native["outside"] >= 0
+        and native["born"] == native["exits"] + native["remaining"]
+        and (native["remaining"] > 0 or not (native.get("anomalies") or {}).get("partial")),
         "Invalid Bund native receipt",
     )
 
@@ -773,14 +781,22 @@ def replay_track_a_branch(folder, job, cfg):
     # in the compact receipt after the transient database is removed.
     frames = np.loadtxt(folder / "frames.csv", skiprows=1, delimiter=",", dtype=int)
     residual = int(np.abs(frames[:, 1] - frames[:, 3:6].sum(axis=1)).max())
-    clean = not (
-        result["failed"]
-        or result["alive"]
-        or result["outside"]
-        or residual
-        or any(result["anomalies"].values())
+    integrity_ok = (
+        result["failed"] == residual == 0
+        and not _forbidden_anomalies(result["anomalies"])
+        and result["alive"] >= 0
+        and result["outside"] >= 0
+        and result["exits"] + result["alive"] + result["outside"] == len(job["rows"])
+        and result["born"] + result["outside"] == len(job["rows"])
+        and (result["alive"] > 0 or not result["anomalies"].get("partial"))
     )
-    common.require(clean and result["exits"] == len(job["rows"]), f"Unclean Bund branch {folder}")
+    common.require(integrity_ok, f"Invalid Bund branch {folder}")
+    clean = (
+        integrity_ok
+        and result["alive"] == 0
+        and result["outside"] == 0
+        and not any(result["anomalies"].values())
+    )
     stats = _measure_branch(folder, job, events, raw, cfg)
     rows = _facility_rows(job, events, stats, cfg)
     common.require(len(rows) == 31, "Missing Bund facilities")
@@ -819,6 +835,9 @@ def replay_track_a_branch(folder, job, cfg):
         rows,
         dict(
             clean=clean,
+            alive=result["alive"],
+            outside=result["outside"],
+            anomalies=result["anomalies"],
             max_mass_residual=residual,
             surface=stats["surface"],
             control_counts=stats["control_counts"],

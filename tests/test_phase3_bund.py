@@ -299,6 +299,71 @@ def test_pipeline(tmp_path, inputs, monkeypatch):
         run("gate5")
 
 
+@pytest.fixture
+def u3b_branch(tmp_path, monkeypatch):
+    threads = 1 if sys.platform == "linux" else 8
+    rows = list(range(10))
+    job = dict(action="u3b", rows=rows, seed=1, simulation_threads=threads, population_sha256=digest(rows))
+    process = dict(threads=threads, exit_code=0, affinity={"cpu": 16, "last_mask": [16]})
+    products = {"people.mmdb": "db"}
+    write(tmp_path / "gate1_process.json", process)
+    write(tmp_path / "gate1_files.json", products)
+    stats = dict(surface={}, queues={}, control_counts={"S0": 1, "N1": 1, "41": 1})
+    monkeypatch.setattr(bund, "_measure_branch", lambda *args: stats)
+    monkeypatch.setattr(bund, "_facility_rows", lambda *args: [dict(exceedance=False) for _ in range(31)])
+    monkeypatch.setattr(core, "signed_archive_outcome", lambda *args: None)
+    cfg = dict(primary_terminal_s=60, persistence_s=10, resource_units={"u3b": 1}, resource_budget=1)
+
+    def prepare(alive=0, outside=0, residual=0, **changes):
+        born = len(rows) - outside
+        result = dict(born=born, exits=born - alive, alive=alive, outside=outside, failed=0,
+                      travel_s=123, anomalies=dict(reversals=2, partial=0, closed=0))
+        result.update(changes)
+        native = dict(success=True, issues=[], simulation_threads=threads, native_database_sha256="db",
+                      born=result["born"], exits=result["exits"], remaining=alive, outside=outside,
+                      failed=result["failed"], snapshots={}, states=[])
+        write(tmp_path / "gate1_receipt.json", native)
+        native.update(seed=1, action="u3b", population_sha256=digest(rows),
+                      max_mass_residual=residual, anomalies=result["anomalies"])
+        receipt = dict(receipt=native, process=process, products=products)
+        (tmp_path / "frames.csv").write_text(
+            "frame,due,born,exits,outside,live,dwell\n0,0,0,0,0,0,0\n"
+            f"1,{10 + residual},{born},{born - alive},{outside},{alive},0\n"
+        )
+        monkeypatch.setattr(bund.audit, "verify", lambda *args: (result, [], None))
+        return (
+            lambda: bund.verify_receipt(receipt, 1, "u3b", threads, digest(rows), sys.platform),
+            lambda: bund.replay_track_a_branch(tmp_path, job, cfg),
+        )
+
+    return prepare
+
+
+@pytest.mark.parametrize("alive,outside,partial,reversals", [(0, 0, 0, 2), (4, 0, 2, 3), (1, 0, 0, 0), (0, 2, 0, 0)])
+def test_u3b_terminal_accounting(u3b_branch, alive, outside, partial, reversals):
+    anomalies = dict(reversals=reversals, partial=partial, closed=0)
+    verify, replay = u3b_branch(alive, outside, anomalies=anomalies)
+    verify()
+    score, receipt, rows, summary = replay()
+    assert score["J"] == 123 + 60 * (alive + outside)
+    assert score["effective"] and len(rows) == 31
+    assert not summary["clean"]
+    assert (summary["alive"], summary["outside"]) == (alive, outside)
+    assert summary["anomalies"] == receipt["receipt"]["anomalies"] == anomalies
+
+
+@pytest.mark.parametrize("changes", [
+    *[dict(anomalies={key: 1}) for key in ("closed", "missing_goal", "missing_visit", "unexpected", "partial")],
+    dict(failed=1), dict(residual=1), dict(born=9), dict(exits=9), dict(alive=-1), dict(outside=-1),
+])
+def test_u3b_rejects_integrity_errors(u3b_branch, changes):
+    verify, replay = u3b_branch(**changes)
+    with pytest.raises(ValueError, match="Invalid Bund native receipt"):
+        verify()
+    with pytest.raises(ValueError, match="Invalid Bund branch"):
+        replay()
+
+
 @pytest.mark.parametrize("seconds", [9, 10])
 def test_replay_native_format(inputs, tmp_path, seconds, monkeypatch):
     """One crowded 5 m F-K cell for exactly nine or ten seconds."""
