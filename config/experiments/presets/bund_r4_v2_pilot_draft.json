@@ -1,0 +1,402 @@
+{
+  "id": "bund_r4_v2_pilot_draft",
+  "status": "draft_pending_approval",
+  "benchmark": "paper_b_bund_v2_pilot_draft",
+  "track": "B",
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false,
+  "retain_transient_native": false,
+  "model": "models/bund/bund_v2041_r4.mm",
+  "model_sha256": "fa39e683f72eeafbb8890f8179c1c094da32f51fdf57762f955dbbf114798c0b",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "protocol_draft": "config/experiments/waterfront/protocol_track_a_v2_draft.json",
+  "histories_draft": "config/experiments/waterfront/histories_track_a_v2_draft.json",
+  "seeds": [98122401, 98122402, 98122403],
+  "stability_extra_seeds": [98122404, 98122405],
+  "preissue_fixed": {
+    "east_crossing_rate_people_min": 45.0,
+    "west_crossing_rate_people_min": 45.0,
+    "promenade_rate_people_min": 18.0,
+    "stock_apron_slope": 0.0
+  },
+  "phase_v1_full_menu_audit": {
+    "actions": ["u0", "east40", "west40", "sym30", "u1", "u2", "u3b", "split_ns60"],
+    "cells": [
+      {
+        "id": "v1_low_u0_opt",
+        "eastbound_people": 14,
+        "westbound_people": 16,
+        "upper_blind_stock_people": 140,
+        "upper_residual_dwell_s": 140,
+        "promenade_lateral_multiplier": 1.0,
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "v1_low_onset",
+        "eastbound_people": 40,
+        "westbound_people": 44,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "v1_crit_w_270",
+        "eastbound_people": 440,
+        "westbound_people": 1060,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "v1_crit_e_270",
+        "eastbound_people": 1060,
+        "westbound_people": 440,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "v1_infeas_w_240",
+        "eastbound_people": 540,
+        "westbound_people": 1120,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 240,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "v1_infeas_e_240",
+        "eastbound_people": 1120,
+        "westbound_people": 540,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 240,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "v1_stair_coup_high",
+        "eastbound_people": 760,
+        "westbound_people": 680,
+        "upper_blind_stock_people": 400,
+        "upper_residual_dwell_s": 60,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "v1_mid_crit_240",
+        "eastbound_people": 600,
+        "westbound_people": 600,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 240,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      }
+    ],
+    "total_branches_planned": 192
+  },
+  "phase_v2_band_and_sensitivity": {
+    "actions_after_v1_lock": 6,
+    "common_bands": {
+      "band_bal_270": {
+        "eastbound_people": {
+          "point": 650,
+          "range": [507, 793]
+        },
+        "westbound_people": {
+          "point": 650,
+          "range": [507, 793]
+        }
+      },
+      "band_east_300": {
+        "eastbound_people": {
+          "point": 950,
+          "range": [741, 1159]
+        },
+        "westbound_people": {
+          "point": 500,
+          "range": [390, 610]
+        }
+      },
+      "band_west_270": {
+        "eastbound_people": {
+          "point": 500,
+          "range": [390, 610]
+        },
+        "westbound_people": {
+          "point": 950,
+          "range": [741, 1159]
+        }
+      }
+    },
+    "common_band_reversal_cells": [
+      {
+        "id": "band_bal_270_low",
+        "eastbound_people": 507,
+        "westbound_people": 507,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "band_id": "band_bal_270"
+      },
+      {
+        "id": "band_bal_270_center",
+        "eastbound_people": 650,
+        "westbound_people": 650,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "band_id": "band_bal_270"
+      },
+      {
+        "id": "band_bal_270_high",
+        "eastbound_people": 793,
+        "westbound_people": 793,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "band_id": "band_bal_270"
+      },
+      {
+        "id": "band_east_300_low",
+        "eastbound_people": 741,
+        "westbound_people": 390,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "band_id": "band_east_300"
+      },
+      {
+        "id": "band_east_300_center",
+        "eastbound_people": 950,
+        "westbound_people": 500,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "band_id": "band_east_300"
+      },
+      {
+        "id": "band_east_300_high",
+        "eastbound_people": 1159,
+        "westbound_people": 610,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "band_id": "band_east_300"
+      },
+      {
+        "id": "band_west_270_low",
+        "eastbound_people": 390,
+        "westbound_people": 741,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "band_id": "band_west_270"
+      },
+      {
+        "id": "band_west_270_center",
+        "eastbound_people": 500,
+        "westbound_people": 950,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "band_id": "band_west_270"
+      },
+      {
+        "id": "band_west_270_high",
+        "eastbound_people": 610,
+        "westbound_people": 1159,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "band_id": "band_west_270"
+      },
+      {
+        "id": "band_bal_270_skew",
+        "eastbound_people": 793,
+        "westbound_people": 507,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "band_id": "band_bal_270"
+      }
+    ],
+    "sensitivity_cells": [
+      {
+        "id": "offset_-60",
+        "eastbound_people": 650,
+        "westbound_people": 650,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": -60,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "offset_-30",
+        "eastbound_people": 650,
+        "westbound_people": 650,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": -30,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "offset_+30",
+        "eastbound_people": 650,
+        "westbound_people": 650,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 30,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "offset_+60",
+        "eastbound_people": 650,
+        "westbound_people": 650,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 60,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "lateral_high",
+        "eastbound_people": 650,
+        "westbound_people": 650,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.6,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "egress_75",
+        "eastbound_people": 650,
+        "westbound_people": 650,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.75,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "egress_85",
+        "eastbound_people": 650,
+        "westbound_people": 650,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.2,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.85,
+        "eastbound_upper_share": 0.5
+      },
+      {
+        "id": "lateral_egress_75",
+        "eastbound_people": 650,
+        "westbound_people": 650,
+        "upper_blind_stock_people": 280,
+        "upper_residual_dwell_s": 90,
+        "promenade_lateral_multiplier": 1.6,
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.75,
+        "eastbound_upper_share": 0.5
+      }
+    ],
+    "boundary_cells": ["band_east_300_center", "band_west_270_center"],
+    "paired_reference_cell": "band_bal_270_center",
+    "budget_note": "324 base branches plus 24 extra boundary branches. Draft assumption: pair the two extra seeds with all six actions on the balanced reference (12 branches).",
+    "total_branches_planned": 360
+  },
+  "phase_v3_cal_pilot": {
+    "calibration_histories": 10,
+    "states_per_history": 8,
+    "actions": 6,
+    "seeds": 3,
+    "prefix_runs": 40,
+    "total_branches_planned": 1480,
+    "blind_validation_untouched": true
+  }
+}

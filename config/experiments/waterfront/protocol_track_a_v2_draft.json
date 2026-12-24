@@ -1,0 +1,203 @@
+{
+  "schema": 2,
+  "version": "2.0-draft",
+  "id": "paper_b_bund_r4_dual_track_v2_draft",
+  "status": "draft_pending_small_scale_verification",
+  "draw_namespace": "paper_b_bund_r4_dual_track_v2",
+  "supersedes_draft_of": "paper_b_bund_r4_dual_track_v1",
+  "retired_blind_holdout": {
+    "id": "bund_v2041_r4_track_a_v1",
+    "ids": ["bnd4-v01", "bnd4-v24"],
+    "history_seeds": [920000100, 920002400],
+    "reason": "Retired from prospective blind validation after release and diagnosis."
+  },
+  "seed_blocks": {
+    "calibration": [950000100, 950001000],
+    "validation": [960000100, 960002400],
+    "ood": [970000100, 970001200],
+    "track_b_pilot": [98122401, 98122405]
+  },
+  "issue_s": 180,
+  "sample_period_s": 10,
+  "controls_s": 600,
+  "follow_up_s": 1500,
+  "pool_size": 32,
+  "tau_cond": 0.2,
+  "pool_noise_fraction": 0.15,
+  "retain_transient_native": false,
+  "stop_rule": "fixed_input_strata_zero_rejection",
+  "random_streams": {
+    "search": 8,
+    "label_certification": 5,
+    "final_evaluation": 5
+  },
+  "causal_isolation": {
+    "preissue_window_s": 180,
+    "freeze_preissue_roster": true,
+    "freeze_preissue_trajectories": true,
+    "freeze_preissue_cameras": true,
+    "forbid_future_to_past_ratio_scaling": true,
+    "decouple_post_lateral_from_crossing_window": true,
+    "post_lateral_duration_s": 600,
+    "blind_upper_deck_elevation_gt_camera_max_m": true
+  },
+  "load_strata": [
+    {
+      "name": "offpeak_promenade",
+      "feature": "total_crossing_people",
+      "min_inclusive": 20,
+      "max_exclusive": 100,
+      "description": "Low crossing, promenade viewing dominated. Targets baseline-safe optimal u0 and low-end opportunity emergence."
+    },
+    {
+      "name": "critical_west",
+      "feature": "total_crossing_people",
+      "min_inclusive": 960,
+      "max_exclusive": 1620,
+      "east_share": {
+        "min_inclusive": 0.25,
+        "max_exclusive": 0.42
+      },
+      "crossing_window_s": [240, 270, 300]
+    },
+    {
+      "name": "critical_balanced",
+      "feature": "total_crossing_people",
+      "min_inclusive": 960,
+      "max_exclusive": 1620,
+      "east_share": {
+        "min_inclusive": 0.42,
+        "max_inclusive": 0.58
+      },
+      "crossing_window_s": [240, 270, 300]
+    },
+    {
+      "name": "critical_east",
+      "feature": "total_crossing_people",
+      "min_inclusive": 960,
+      "max_exclusive": 1620,
+      "east_share": {
+        "min_exclusive": 0.58,
+        "max_inclusive": 0.75
+      },
+      "crossing_window_s": [240, 270, 300]
+    },
+    {
+      "name": "surge_compress",
+      "feature": "total_crossing_people",
+      "min_inclusive": 1380,
+      "max_inclusive": 1760,
+      "east_share": {
+        "min_inclusive": 0.25,
+        "max_inclusive": 0.75
+      },
+      "crossing_window_s": [240, 270]
+    }
+  ],
+  "track_a": {
+    "expected_split_counts": {
+      "calibration": 10,
+      "validation": 24
+    },
+    "admission_rule": "zero_rejection_on_quality_pass",
+    "mece_regimes": ["0", "I", "II", "III", "IV-a", "IV-b"],
+    "seed_boundary_policy": "flag_and_retain"
+  },
+  "track_b": {
+    "included_in_main_denominator": false,
+    "formal_benchmark_allowed": false,
+    "targets": ["full_menu_infeasibility_audit", "common_band_reversal_probe", "peak_offset_and_egress_sensitivity", "channel_retention_diagnostic_control", "stair_closure_ood"]
+  },
+  "feature_bounds": {
+    "eastbound_people": [10, 1380],
+    "westbound_people": [10, 1380],
+    "upper_blind_stock_people": [60, 480],
+    "upper_residual_dwell_s": [30, 210],
+    "promenade_lateral_multiplier": [0.6, 1.8]
+  },
+  "extended_boundary_parameters": {
+    "crossing_window_s": {
+      "options": [240, 270, 300],
+      "track_b_extra": [180]
+    },
+    "peak_offset_s": {
+      "bounds": [-60, 60],
+      "unit": "s (west_start - east_start, strictly post-issue)"
+    },
+    "downstream_egress_multiplier": {
+      "bounds": [0.7, 1.1],
+      "unit": "multiplier on post-issue downstream evacuation capacity"
+    },
+    "eastbound_upper_share": {
+      "bounds": [0.25, 0.75],
+      "unit": "share of post-issue eastbound crossers routing to upper viewing deck"
+    }
+  },
+  "forecast_band_rules": {
+    "directional_flow_max_rel_half_width": 0.25,
+    "offpeak_directional_flow_max_rel_half_width": 0.4,
+    "stock_max_rel_half_width": 0.5,
+    "dwell_max_rel_half_width": 0.75,
+    "lateral_max_rel_half_width": 0.25
+  },
+  "actions": {
+    "candidate_track_a_v2_menu": ["u0", "east40", "west40", "sym30", "split_ns60", "u1"],
+    "resource_units_draft": {
+      "u0": 0,
+      "east40": 2,
+      "west40": 2,
+      "sym30": 2,
+      "split_ns60": 2,
+      "u1": 1
+    },
+    "retired_from_main_menu": ["u2", "u3b"],
+    "v1_full_menu_audit_actions": ["u0", "east40", "west40", "sym30", "u1", "u2", "u3b", "split_ns60"],
+    "note": "Final 6-action Track A v2 menu is locked only after Phase V1 verifies split_ns60 and u1 against full-menu infeasibility."
+  },
+  "independent_diagnostics": {
+    "modify_frozen_scoring": false,
+    "crossing_ramp_geometry": {
+      "N": {
+        "width_m": 6.0,
+        "length_m": 20.3961,
+        "area_m2": 122.3765
+      },
+      "S": {
+        "width_m": 6.0,
+        "length_m": 20.3961,
+        "area_m2": 122.3765
+      }
+    },
+    "metrics": ["in_channel_occupancy_1hz", "in_channel_density_p_m2", "crossing_time_distribution_s", "rolling_60s_entry_exit_imbalance", "unfinished_at_control_end_600s"],
+    "reference_alert_thresholds_diagnostic_only": {
+      "density_warn_p_m2": 2.0,
+      "density_severe_p_m2": 2.5,
+      "density_persistence_s": 10,
+      "crossing_time_p95_warn_s": 60.0,
+      "crossing_time_max_severe_s": 120.0,
+      "unfinished_at_600s_warn_people": 20
+    }
+  },
+  "pre_bank_discrimination_gates": {
+    "u0_hard_rate_range": [0.3, 0.65],
+    "u0_safe_rate_min": 0.1,
+    "opp_rate_range": [0.45, 0.8],
+    "no_opp_rate_range": [0.2, 0.55],
+    "regime0_u0_optimal_rate_min": 0.08,
+    "infeasible_all_actions_rate_min": 0.12,
+    "within_history_opp_switch_rate_min": 0.3,
+    "within_history_feas_reversal_rate_min": 0.3,
+    "within_history_cost_reversal_rate_min": 0.2,
+    "risk_transfer_state_rate_min": 0.15,
+    "min_actions_with_exclusive_opp": 3,
+    "min_primary_actions_with_5pct_exclusive_opp": 2,
+    "max_dead_actions_zero_feas": 0,
+    "best_fixed_measure_coverage_max": 0.75,
+    "switching_coverage_gain_min": 0.25,
+    "multi_seed_exact_feas_agreement_min": 0.85,
+    "seed_boundary_state_rate_max": 0.2,
+    "per_seed_switching_gain_min": 0.2,
+    "forbid_method_ranking_selection": true,
+    "forbid_post_hoc_threshold_tuning": true
+  }
+}

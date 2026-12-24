@@ -1,0 +1,2274 @@
+{
+  "id": "bund_v2041_r4_track_a_v2_draft_histories",
+  "protocol_id": "paper_b_bund_r4_dual_track_v2_draft",
+  "status": "draft_pending_small_scale_verification",
+  "seed_isolation_note": "All seeds strictly disjoint from v1 (910M/920M/930M) and bund_r4_timing (94122401..94122403)",
+  "histories": [
+    {
+      "id": "bnd4v2-c01",
+      "replaces_v1_id": "bnd4-c01",
+      "split": "calibration",
+      "family": "bnd4v2-calibration-01",
+      "load_stratum": "offpeak_promenade",
+      "history_seed": 950000100,
+      "search_seeds": [950000101, 950000102, 950000103, 950000104, 950000105, 950000106, 950000107, 950000108],
+      "label_certification_seeds": [950000121, 950000122, 950000123, 950000124, 950000125],
+      "final_evaluation_seeds": [950000141, 950000142, 950000143, 950000144, 950000145],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "preissue": {
+          "east_crossing_rate_people_min": 4.0,
+          "west_crossing_rate_people_min": 4.0,
+          "promenade_rate_people_min": 18.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 20,
+            "range": [12, 28]
+          },
+          "westbound_people": {
+            "point": 20,
+            "range": [12, 28]
+          },
+          "upper_blind_stock_people": {
+            "point": 180,
+            "range": [100, 260]
+          },
+          "upper_residual_dwell_s": {
+            "point": 110,
+            "range": [50, 170]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.1,
+            "range": [0.9, 1.3]
+          },
+          "total_crossing_people": {
+            "point": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-c02",
+      "replaces_v1_id": "bnd4-c02",
+      "split": "calibration",
+      "family": "bnd4v2-calibration-02",
+      "load_stratum": "critical_west",
+      "history_seed": 950000200,
+      "search_seeds": [950000201, 950000202, 950000203, 950000204, 950000205, 950000206, 950000207, 950000208],
+      "label_certification_seeds": [950000221, 950000222, 950000223, 950000224, 950000225],
+      "final_evaluation_seeds": [950000241, 950000242, 950000243, 950000244, 950000245],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.45,
+        "preissue": {
+          "east_crossing_rate_people_min": 42.0,
+          "west_crossing_rate_people_min": 68.0,
+          "promenade_rate_people_min": 18.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 480,
+            "range": [370, 590]
+          },
+          "westbound_people": {
+            "point": 1020,
+            "range": [800, 1240]
+          },
+          "upper_blind_stock_people": {
+            "point": 180,
+            "range": [110, 250]
+          },
+          "upper_residual_dwell_s": {
+            "point": 90,
+            "range": [40, 160]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.05,
+            "range": [0.85, 1.25]
+          },
+          "total_crossing_people": {
+            "point": 1500
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-c03",
+      "replaces_v1_id": "bnd4-c03",
+      "split": "calibration",
+      "family": "bnd4v2-calibration-03",
+      "load_stratum": "critical_west",
+      "history_seed": 950000300,
+      "search_seeds": [950000301, 950000302, 950000303, 950000304, 950000305, 950000306, 950000307, 950000308],
+      "label_certification_seeds": [950000321, 950000322, 950000323, 950000324, 950000325],
+      "final_evaluation_seeds": [950000341, 950000342, 950000343, 950000344, 950000345],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 270,
+        "peak_offset_s": -30,
+        "downstream_egress_multiplier": 0.95,
+        "eastbound_upper_share": 0.4,
+        "preissue": {
+          "east_crossing_rate_people_min": 40.0,
+          "west_crossing_rate_people_min": 72.0,
+          "promenade_rate_people_min": 20.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 440,
+            "range": [340, 540]
+          },
+          "westbound_people": {
+            "point": 1060,
+            "range": [840, 1280]
+          },
+          "upper_blind_stock_people": {
+            "point": 220,
+            "range": [140, 300]
+          },
+          "upper_residual_dwell_s": {
+            "point": 80,
+            "range": [35, 145]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.15,
+            "range": [0.92, 1.38]
+          },
+          "total_crossing_people": {
+            "point": 1500
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-c04",
+      "replaces_v1_id": "bnd4-c04",
+      "split": "calibration",
+      "family": "bnd4v2-calibration-04",
+      "load_stratum": "critical_balanced",
+      "history_seed": 950000400,
+      "search_seeds": [950000401, 950000402, 950000403, 950000404, 950000405, 950000406, 950000407, 950000408],
+      "label_certification_seeds": [950000421, 950000422, 950000423, 950000424, 950000425],
+      "final_evaluation_seeds": [950000441, 950000442, 950000443, 950000444, 950000445],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 240,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.5,
+        "preissue": {
+          "east_crossing_rate_people_min": 52.0,
+          "west_crossing_rate_people_min": 52.0,
+          "promenade_rate_people_min": 20.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 600,
+            "range": [465, 735]
+          },
+          "westbound_people": {
+            "point": 600,
+            "range": [465, 735]
+          },
+          "upper_blind_stock_people": {
+            "point": 240,
+            "range": [150, 330]
+          },
+          "upper_residual_dwell_s": {
+            "point": 85,
+            "range": [35, 155]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.15,
+            "range": [0.92, 1.38]
+          },
+          "total_crossing_people": {
+            "point": 1200
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-c05",
+      "replaces_v1_id": "bnd4-c05",
+      "split": "calibration",
+      "family": "bnd4v2-calibration-05",
+      "load_stratum": "critical_balanced",
+      "history_seed": 950000500,
+      "search_seeds": [950000501, 950000502, 950000503, 950000504, 950000505, 950000506, 950000507, 950000508],
+      "label_certification_seeds": [950000521, 950000522, 950000523, 950000524, 950000525],
+      "final_evaluation_seeds": [950000541, 950000542, 950000543, 950000544, 950000545],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 270,
+        "peak_offset_s": 30,
+        "downstream_egress_multiplier": 0.95,
+        "eastbound_upper_share": 0.55,
+        "preissue": {
+          "east_crossing_rate_people_min": 56.0,
+          "west_crossing_rate_people_min": 60.0,
+          "promenade_rate_people_min": 22.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 680,
+            "range": [520, 840]
+          },
+          "westbound_people": {
+            "point": 760,
+            "range": [580, 940]
+          },
+          "upper_blind_stock_people": {
+            "point": 280,
+            "range": [180, 380]
+          },
+          "upper_residual_dwell_s": {
+            "point": 75,
+            "range": [30, 140]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.2,
+            "range": [0.96, 1.44]
+          },
+          "total_crossing_people": {
+            "point": 1440
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-c06",
+      "replaces_v1_id": "bnd4-c06",
+      "split": "calibration",
+      "family": "bnd4v2-calibration-06",
+      "load_stratum": "critical_balanced",
+      "history_seed": 950000600,
+      "search_seeds": [950000601, 950000602, 950000603, 950000604, 950000605, 950000606, 950000607, 950000608],
+      "label_certification_seeds": [950000621, 950000622, 950000623, 950000624, 950000625],
+      "final_evaluation_seeds": [950000641, 950000642, 950000643, 950000644, 950000645],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": -30,
+        "downstream_egress_multiplier": 0.9,
+        "eastbound_upper_share": 0.6,
+        "preissue": {
+          "east_crossing_rate_people_min": 60.0,
+          "west_crossing_rate_people_min": 56.0,
+          "promenade_rate_people_min": 22.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 760,
+            "range": [585, 935]
+          },
+          "westbound_people": {
+            "point": 680,
+            "range": [520, 840]
+          },
+          "upper_blind_stock_people": {
+            "point": 320,
+            "range": [210, 430]
+          },
+          "upper_residual_dwell_s": {
+            "point": 70,
+            "range": [30, 130]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.25,
+            "range": [1.0, 1.5]
+          },
+          "total_crossing_people": {
+            "point": 1440
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-c07",
+      "replaces_v1_id": "bnd4-c07",
+      "split": "calibration",
+      "family": "bnd4v2-calibration-07",
+      "load_stratum": "critical_east",
+      "history_seed": 950000700,
+      "search_seeds": [950000701, 950000702, 950000703, 950000704, 950000705, 950000706, 950000707, 950000708],
+      "label_certification_seeds": [950000721, 950000722, 950000723, 950000724, 950000725],
+      "final_evaluation_seeds": [950000741, 950000742, 950000743, 950000744, 950000745],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.6,
+        "preissue": {
+          "east_crossing_rate_people_min": 68.0,
+          "west_crossing_rate_people_min": 44.0,
+          "promenade_rate_people_min": 21.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 960,
+            "range": [760, 1160]
+          },
+          "westbound_people": {
+            "point": 540,
+            "range": [420, 660]
+          },
+          "upper_blind_stock_people": {
+            "point": 300,
+            "range": [200, 400]
+          },
+          "upper_residual_dwell_s": {
+            "point": 80,
+            "range": [35, 150]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.15,
+            "range": [0.92, 1.38]
+          },
+          "total_crossing_people": {
+            "point": 1500
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-c08",
+      "replaces_v1_id": "bnd4-c08",
+      "split": "calibration",
+      "family": "bnd4v2-calibration-08",
+      "load_stratum": "critical_east",
+      "history_seed": 950000800,
+      "search_seeds": [950000801, 950000802, 950000803, 950000804, 950000805, 950000806, 950000807, 950000808],
+      "label_certification_seeds": [950000821, 950000822, 950000823, 950000824, 950000825],
+      "final_evaluation_seeds": [950000841, 950000842, 950000843, 950000844, 950000845],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 270,
+        "peak_offset_s": 30,
+        "downstream_egress_multiplier": 0.92,
+        "eastbound_upper_share": 0.65,
+        "preissue": {
+          "east_crossing_rate_people_min": 72.0,
+          "west_crossing_rate_people_min": 40.0,
+          "promenade_rate_people_min": 24.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 1040,
+            "range": [820, 1260]
+          },
+          "westbound_people": {
+            "point": 480,
+            "range": [370, 590]
+          },
+          "upper_blind_stock_people": {
+            "point": 360,
+            "range": [240, 480]
+          },
+          "upper_residual_dwell_s": {
+            "point": 65,
+            "range": [30, 125]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.3,
+            "range": [1.04, 1.56]
+          },
+          "total_crossing_people": {
+            "point": 1520
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-c09",
+      "replaces_v1_id": "bnd4-c09",
+      "split": "calibration",
+      "family": "bnd4v2-calibration-09",
+      "load_stratum": "surge_compress",
+      "history_seed": 950000900,
+      "search_seeds": [950000901, 950000902, 950000903, 950000904, 950000905, 950000906, 950000907, 950000908],
+      "label_certification_seeds": [950000921, 950000922, 950000923, 950000924, 950000925],
+      "final_evaluation_seeds": [950000941, 950000942, 950000943, 950000944, 950000945],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 240,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.85,
+        "eastbound_upper_share": 0.5,
+        "preissue": {
+          "east_crossing_rate_people_min": 58.0,
+          "west_crossing_rate_people_min": 76.0,
+          "promenade_rate_people_min": 24.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 640,
+            "range": [500, 780]
+          },
+          "westbound_people": {
+            "point": 960,
+            "range": [760, 1160]
+          },
+          "upper_blind_stock_people": {
+            "point": 300,
+            "range": [200, 400]
+          },
+          "upper_residual_dwell_s": {
+            "point": 75,
+            "range": [30, 140]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.3,
+            "range": [1.04, 1.56]
+          },
+          "total_crossing_people": {
+            "point": 1600
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-c10",
+      "replaces_v1_id": "bnd4-c10",
+      "split": "calibration",
+      "family": "bnd4v2-calibration-10",
+      "load_stratum": "surge_compress",
+      "history_seed": 950001000,
+      "search_seeds": [950001001, 950001002, 950001003, 950001004, 950001005, 950001006, 950001007, 950001008],
+      "label_certification_seeds": [950001021, 950001022, 950001023, 950001024, 950001025],
+      "final_evaluation_seeds": [950001041, 950001042, 950001043, 950001044, 950001045],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 240,
+        "peak_offset_s": -30,
+        "downstream_egress_multiplier": 0.82,
+        "eastbound_upper_share": 0.65,
+        "preissue": {
+          "east_crossing_rate_people_min": 78.0,
+          "west_crossing_rate_people_min": 50.0,
+          "promenade_rate_people_min": 25.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 1020,
+            "range": [810, 1230]
+          },
+          "westbound_people": {
+            "point": 580,
+            "range": [460, 700]
+          },
+          "upper_blind_stock_people": {
+            "point": 360,
+            "range": [250, 470]
+          },
+          "upper_residual_dwell_s": {
+            "point": 60,
+            "range": [30, 120]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.35,
+            "range": [1.08, 1.62]
+          },
+          "total_crossing_people": {
+            "point": 1600
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v01",
+      "replaces_v1_id": "bnd4-v01",
+      "split": "validation",
+      "family": "bnd4v2-validation-01",
+      "load_stratum": "offpeak_promenade",
+      "history_seed": 960000100,
+      "search_seeds": [960000101, 960000102, 960000103, 960000104, 960000105, 960000106, 960000107, 960000108],
+      "label_certification_seeds": [960000121, 960000122, 960000123, 960000124, 960000125],
+      "final_evaluation_seeds": [960000141, 960000142, 960000143, 960000144, 960000145],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1,
+        "eastbound_upper_share": 0.5,
+        "preissue": {
+          "east_crossing_rate_people_min": 4.0,
+          "west_crossing_rate_people_min": 4.0,
+          "promenade_rate_people_min": 19.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 14,
+            "range": [10, 18]
+          },
+          "westbound_people": {
+            "point": 16,
+            "range": [12, 20]
+          },
+          "upper_blind_stock_people": {
+            "point": 140,
+            "range": [75, 205]
+          },
+          "upper_residual_dwell_s": {
+            "point": 140,
+            "range": [95, 185]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.05,
+            "range": [0.85, 1.25]
+          },
+          "total_crossing_people": {
+            "point": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v02",
+      "replaces_v1_id": "bnd4-v02",
+      "split": "validation",
+      "family": "bnd4v2-validation-02",
+      "load_stratum": "offpeak_promenade",
+      "history_seed": 960000200,
+      "search_seeds": [960000201, 960000202, 960000203, 960000204, 960000205, 960000206, 960000207, 960000208],
+      "label_certification_seeds": [960000221, 960000222, 960000223, 960000224, 960000225],
+      "final_evaluation_seeds": [960000241, 960000242, 960000243, 960000244, 960000245],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.98,
+        "eastbound_upper_share": 0.5,
+        "preissue": {
+          "east_crossing_rate_people_min": 4.0,
+          "west_crossing_rate_people_min": 4.0,
+          "promenade_rate_people_min": 20.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 22,
+            "range": [16, 28]
+          },
+          "westbound_people": {
+            "point": 18,
+            "range": [14, 22]
+          },
+          "upper_blind_stock_people": {
+            "point": 210,
+            "range": [110, 310]
+          },
+          "upper_residual_dwell_s": {
+            "point": 100,
+            "range": [55, 145]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.1,
+            "range": [0.9, 1.3]
+          },
+          "total_crossing_people": {
+            "point": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v03",
+      "replaces_v1_id": "bnd4-v03",
+      "split": "validation",
+      "family": "bnd4v2-validation-03",
+      "load_stratum": "offpeak_promenade",
+      "history_seed": 960000300,
+      "search_seeds": [960000301, 960000302, 960000303, 960000304, 960000305, 960000306, 960000307, 960000308],
+      "label_certification_seeds": [960000321, 960000322, 960000323, 960000324, 960000325],
+      "final_evaluation_seeds": [960000341, 960000342, 960000343, 960000344, 960000345],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.95,
+        "eastbound_upper_share": 0.55,
+        "preissue": {
+          "east_crossing_rate_people_min": 4.0,
+          "west_crossing_rate_people_min": 4.0,
+          "promenade_rate_people_min": 21.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 40,
+            "range": [30, 50]
+          },
+          "westbound_people": {
+            "point": 44,
+            "range": [33, 55]
+          },
+          "upper_blind_stock_people": {
+            "point": 280,
+            "range": [180, 380]
+          },
+          "upper_residual_dwell_s": {
+            "point": 60,
+            "range": [30, 105]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.15,
+            "range": [0.95, 1.35]
+          },
+          "total_crossing_people": {
+            "point": 84
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v04",
+      "replaces_v1_id": "bnd4-v04",
+      "split": "validation",
+      "family": "bnd4v2-validation-04",
+      "load_stratum": "critical_west",
+      "history_seed": 960000400,
+      "search_seeds": [960000401, 960000402, 960000403, 960000404, 960000405, 960000406, 960000407, 960000408],
+      "label_certification_seeds": [960000421, 960000422, 960000423, 960000424, 960000425],
+      "final_evaluation_seeds": [960000441, 960000442, 960000443, 960000444, 960000445],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.05,
+        "eastbound_upper_share": 0.4,
+        "preissue": {
+          "east_crossing_rate_people_min": 52.0,
+          "west_crossing_rate_people_min": 40.0,
+          "promenade_rate_people_min": 22.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 300,
+            "range": [237, 363]
+          },
+          "westbound_people": {
+            "point": 760,
+            "range": [600, 920]
+          },
+          "upper_blind_stock_people": {
+            "point": 160,
+            "range": [85, 235]
+          },
+          "upper_residual_dwell_s": {
+            "point": 115,
+            "range": [70, 160]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.2,
+            "range": [1.0, 1.4]
+          },
+          "total_crossing_people": {
+            "point": 1060
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v05",
+      "replaces_v1_id": "bnd4-v05",
+      "split": "validation",
+      "family": "bnd4v2-validation-05",
+      "load_stratum": "critical_west",
+      "history_seed": 960000500,
+      "search_seeds": [960000501, 960000502, 960000503, 960000504, 960000505, 960000506, 960000507, 960000508],
+      "label_certification_seeds": [960000521, 960000522, 960000523, 960000524, 960000525],
+      "final_evaluation_seeds": [960000541, 960000542, 960000543, 960000544, 960000545],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 270,
+        "peak_offset_s": -45,
+        "downstream_egress_multiplier": 1,
+        "eastbound_upper_share": 0.45,
+        "preissue": {
+          "east_crossing_rate_people_min": 36.0,
+          "west_crossing_rate_people_min": 45.0,
+          "promenade_rate_people_min": 23.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 440,
+            "range": [343, 537]
+          },
+          "westbound_people": {
+            "point": 740,
+            "range": [577, 903]
+          },
+          "upper_blind_stock_people": {
+            "point": 205,
+            "range": [105, 305]
+          },
+          "upper_residual_dwell_s": {
+            "point": 95,
+            "range": [50, 140]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.25,
+            "range": [1.05, 1.45]
+          },
+          "total_crossing_people": {
+            "point": 1180
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v06",
+      "replaces_v1_id": "bnd4-v06",
+      "split": "validation",
+      "family": "bnd4v2-validation-06",
+      "load_stratum": "critical_west",
+      "history_seed": 960000600,
+      "search_seeds": [960000601, 960000602, 960000603, 960000604, 960000605, 960000606, 960000607, 960000608],
+      "label_certification_seeds": [960000621, 960000622, 960000623, 960000624, 960000625],
+      "final_evaluation_seeds": [960000641, 960000642, 960000643, 960000644, 960000645],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 240,
+        "peak_offset_s": 30,
+        "downstream_egress_multiplier": 0.95,
+        "eastbound_upper_share": 0.5,
+        "preissue": {
+          "east_crossing_rate_people_min": 40.0,
+          "west_crossing_rate_people_min": 50.0,
+          "promenade_rate_people_min": 24.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 520,
+            "range": [416, 624]
+          },
+          "westbound_people": {
+            "point": 780,
+            "range": [624, 936]
+          },
+          "upper_blind_stock_people": {
+            "point": 250,
+            "range": [150, 350]
+          },
+          "upper_residual_dwell_s": {
+            "point": 85,
+            "range": [40, 130]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.3,
+            "range": [1.1, 1.5]
+          },
+          "total_crossing_people": {
+            "point": 1300
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v07",
+      "replaces_v1_id": "bnd4-v07",
+      "split": "validation",
+      "family": "bnd4v2-validation-07",
+      "load_stratum": "critical_west",
+      "history_seed": 960000700,
+      "search_seeds": [960000701, 960000702, 960000703, 960000704, 960000705, 960000706, 960000707, 960000708],
+      "label_certification_seeds": [960000721, 960000722, 960000723, 960000724, 960000725],
+      "final_evaluation_seeds": [960000741, 960000742, 960000743, 960000744, 960000745],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": -30,
+        "downstream_egress_multiplier": 0.92,
+        "eastbound_upper_share": 0.4,
+        "preissue": {
+          "east_crossing_rate_people_min": 44.0,
+          "west_crossing_rate_people_min": 55.0,
+          "promenade_rate_people_min": 18.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 460,
+            "range": [363, 557]
+          },
+          "westbound_people": {
+            "point": 980,
+            "range": [774, 1186]
+          },
+          "upper_blind_stock_people": {
+            "point": 300,
+            "range": [200, 400]
+          },
+          "upper_residual_dwell_s": {
+            "point": 80,
+            "range": [35, 125]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.0,
+            "range": [0.8, 1.2]
+          },
+          "total_crossing_people": {
+            "point": 1440
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v08",
+      "replaces_v1_id": "bnd4-v08",
+      "split": "validation",
+      "family": "bnd4v2-validation-08",
+      "load_stratum": "critical_west",
+      "history_seed": 960000800,
+      "search_seeds": [960000801, 960000802, 960000803, 960000804, 960000805, 960000806, 960000807, 960000808],
+      "label_certification_seeds": [960000821, 960000822, 960000823, 960000824, 960000825],
+      "final_evaluation_seeds": [960000841, 960000842, 960000843, 960000844, 960000845],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.88,
+        "eastbound_upper_share": 0.45,
+        "preissue": {
+          "east_crossing_rate_people_min": 48.0,
+          "west_crossing_rate_people_min": 40.0,
+          "promenade_rate_people_min": 19.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 500,
+            "range": [390, 610]
+          },
+          "westbound_people": {
+            "point": 1060,
+            "range": [827, 1293]
+          },
+          "upper_blind_stock_people": {
+            "point": 340,
+            "range": [240, 440]
+          },
+          "upper_residual_dwell_s": {
+            "point": 70,
+            "range": [30, 115]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.05,
+            "range": [0.85, 1.25]
+          },
+          "total_crossing_people": {
+            "point": 1560
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v09",
+      "replaces_v1_id": "bnd4-v09",
+      "split": "validation",
+      "family": "bnd4v2-validation-09",
+      "load_stratum": "critical_balanced",
+      "history_seed": 960000900,
+      "search_seeds": [960000901, 960000902, 960000903, 960000904, 960000905, 960000906, 960000907, 960000908],
+      "label_certification_seeds": [960000921, 960000922, 960000923, 960000924, 960000925],
+      "final_evaluation_seeds": [960000941, 960000942, 960000943, 960000944, 960000945],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": -60,
+        "downstream_egress_multiplier": 1.05,
+        "eastbound_upper_share": 0.45,
+        "preissue": {
+          "east_crossing_rate_people_min": 52.0,
+          "west_crossing_rate_people_min": 45.0,
+          "promenade_rate_people_min": 20.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 500,
+            "range": [400, 600]
+          },
+          "westbound_people": {
+            "point": 540,
+            "range": [432, 648]
+          },
+          "upper_blind_stock_people": {
+            "point": 180,
+            "range": [95, 265]
+          },
+          "upper_residual_dwell_s": {
+            "point": 120,
+            "range": [75, 165]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.1,
+            "range": [0.9, 1.3]
+          },
+          "total_crossing_people": {
+            "point": 1040
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v10",
+      "replaces_v1_id": "bnd4-v10",
+      "split": "validation",
+      "family": "bnd4v2-validation-10",
+      "load_stratum": "critical_balanced",
+      "history_seed": 960001000,
+      "search_seeds": [960001001, 960001002, 960001003, 960001004, 960001005, 960001006, 960001007, 960001008],
+      "label_certification_seeds": [960001021, 960001022, 960001023, 960001024, 960001025],
+      "final_evaluation_seeds": [960001041, 960001042, 960001043, 960001044, 960001045],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 270,
+        "peak_offset_s": 30,
+        "downstream_egress_multiplier": 1,
+        "eastbound_upper_share": 0.55,
+        "preissue": {
+          "east_crossing_rate_people_min": 36.0,
+          "west_crossing_rate_people_min": 50.0,
+          "promenade_rate_people_min": 21.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 620,
+            "range": [490, 750]
+          },
+          "westbound_people": {
+            "point": 500,
+            "range": [395, 605]
+          },
+          "upper_blind_stock_people": {
+            "point": 220,
+            "range": [120, 320]
+          },
+          "upper_residual_dwell_s": {
+            "point": 110,
+            "range": [65, 155]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.15,
+            "range": [0.95, 1.35]
+          },
+          "total_crossing_people": {
+            "point": 1120
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v11",
+      "replaces_v1_id": "bnd4-v11",
+      "split": "validation",
+      "family": "bnd4v2-validation-11",
+      "load_stratum": "critical_balanced",
+      "history_seed": 960001100,
+      "search_seeds": [960001101, 960001102, 960001103, 960001104, 960001105, 960001106, 960001107, 960001108],
+      "label_certification_seeds": [960001121, 960001122, 960001123, 960001124, 960001125],
+      "final_evaluation_seeds": [960001141, 960001142, 960001143, 960001144, 960001145],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 240,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.97,
+        "eastbound_upper_share": 0.5,
+        "preissue": {
+          "east_crossing_rate_people_min": 40.0,
+          "west_crossing_rate_people_min": 55.0,
+          "promenade_rate_people_min": 22.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 600,
+            "range": [468, 732]
+          },
+          "westbound_people": {
+            "point": 600,
+            "range": [468, 732]
+          },
+          "upper_blind_stock_people": {
+            "point": 260,
+            "range": [160, 360]
+          },
+          "upper_residual_dwell_s": {
+            "point": 90,
+            "range": [45, 135]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.2,
+            "range": [1.0, 1.4]
+          },
+          "total_crossing_people": {
+            "point": 1200
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v12",
+      "replaces_v1_id": "bnd4-v12",
+      "split": "validation",
+      "family": "bnd4v2-validation-12",
+      "load_stratum": "critical_balanced",
+      "history_seed": 960001200,
+      "search_seeds": [960001201, 960001202, 960001203, 960001204, 960001205, 960001206, 960001207, 960001208],
+      "label_certification_seeds": [960001221, 960001222, 960001223, 960001224, 960001225],
+      "final_evaluation_seeds": [960001241, 960001242, 960001243, 960001244, 960001245],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": 60,
+        "downstream_egress_multiplier": 0.93,
+        "eastbound_upper_share": 0.5,
+        "preissue": {
+          "east_crossing_rate_people_min": 44.0,
+          "west_crossing_rate_people_min": 40.0,
+          "promenade_rate_people_min": 23.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 590,
+            "range": [472, 708]
+          },
+          "westbound_people": {
+            "point": 750,
+            "range": [600, 900]
+          },
+          "upper_blind_stock_people": {
+            "point": 300,
+            "range": [200, 400]
+          },
+          "upper_residual_dwell_s": {
+            "point": 85,
+            "range": [40, 130]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.25,
+            "range": [1.05, 1.45]
+          },
+          "total_crossing_people": {
+            "point": 1340
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v13",
+      "replaces_v1_id": "bnd4-v13",
+      "split": "validation",
+      "family": "bnd4v2-validation-13",
+      "load_stratum": "critical_balanced",
+      "history_seed": 960001300,
+      "search_seeds": [960001301, 960001302, 960001303, 960001304, 960001305, 960001306, 960001307, 960001308],
+      "label_certification_seeds": [960001321, 960001322, 960001323, 960001324, 960001325],
+      "final_evaluation_seeds": [960001341, 960001342, 960001343, 960001344, 960001345],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 270,
+        "peak_offset_s": -30,
+        "downstream_egress_multiplier": 0.9,
+        "eastbound_upper_share": 0.55,
+        "preissue": {
+          "east_crossing_rate_people_min": 48.0,
+          "west_crossing_rate_people_min": 45.0,
+          "promenade_rate_people_min": 24.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 800,
+            "range": [632, 968]
+          },
+          "westbound_people": {
+            "point": 640,
+            "range": [506, 774]
+          },
+          "upper_blind_stock_people": {
+            "point": 340,
+            "range": [240, 440]
+          },
+          "upper_residual_dwell_s": {
+            "point": 75,
+            "range": [30, 120]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.3,
+            "range": [1.1, 1.5]
+          },
+          "total_crossing_people": {
+            "point": 1440
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v14",
+      "replaces_v1_id": "bnd4-v14",
+      "split": "validation",
+      "family": "bnd4v2-validation-14",
+      "load_stratum": "critical_balanced",
+      "history_seed": 960001400,
+      "search_seeds": [960001401, 960001402, 960001403, 960001404, 960001405, 960001406, 960001407, 960001408],
+      "label_certification_seeds": [960001421, 960001422, 960001423, 960001424, 960001425],
+      "final_evaluation_seeds": [960001441, 960001442, 960001443, 960001444, 960001445],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 240,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.85,
+        "eastbound_upper_share": 0.6,
+        "preissue": {
+          "east_crossing_rate_people_min": 52.0,
+          "west_crossing_rate_people_min": 50.0,
+          "promenade_rate_people_min": 18.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 780,
+            "range": [608, 952]
+          },
+          "westbound_people": {
+            "point": 780,
+            "range": [608, 952]
+          },
+          "upper_blind_stock_people": {
+            "point": 380,
+            "range": [280, 480]
+          },
+          "upper_residual_dwell_s": {
+            "point": 65,
+            "range": [30, 110]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.0,
+            "range": [0.8, 1.2]
+          },
+          "total_crossing_people": {
+            "point": 1560
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v15",
+      "replaces_v1_id": "bnd4-v15",
+      "split": "validation",
+      "family": "bnd4v2-validation-15",
+      "load_stratum": "critical_east",
+      "history_seed": 960001500,
+      "search_seeds": [960001501, 960001502, 960001503, 960001504, 960001505, 960001506, 960001507, 960001508],
+      "label_certification_seeds": [960001521, 960001522, 960001523, 960001524, 960001525],
+      "final_evaluation_seeds": [960001541, 960001542, 960001543, 960001544, 960001545],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.02,
+        "eastbound_upper_share": 0.55,
+        "preissue": {
+          "east_crossing_rate_people_min": 36.0,
+          "west_crossing_rate_people_min": 55.0,
+          "promenade_rate_people_min": 19.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 660,
+            "range": [528, 792]
+          },
+          "westbound_people": {
+            "point": 420,
+            "range": [336, 504]
+          },
+          "upper_blind_stock_people": {
+            "point": 240,
+            "range": [140, 340]
+          },
+          "upper_residual_dwell_s": {
+            "point": 115,
+            "range": [70, 160]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.05,
+            "range": [0.85, 1.25]
+          },
+          "total_crossing_people": {
+            "point": 1080
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v16",
+      "replaces_v1_id": "bnd4-v16",
+      "split": "validation",
+      "family": "bnd4v2-validation-16",
+      "load_stratum": "critical_east",
+      "history_seed": 960001600,
+      "search_seeds": [960001601, 960001602, 960001603, 960001604, 960001605, 960001606, 960001607, 960001608],
+      "label_certification_seeds": [960001621, 960001622, 960001623, 960001624, 960001625],
+      "final_evaluation_seeds": [960001641, 960001642, 960001643, 960001644, 960001645],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 270,
+        "peak_offset_s": 45,
+        "downstream_egress_multiplier": 1,
+        "eastbound_upper_share": 0.6,
+        "preissue": {
+          "east_crossing_rate_people_min": 40.0,
+          "west_crossing_rate_people_min": 40.0,
+          "promenade_rate_people_min": 20.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 820,
+            "range": [648, 992]
+          },
+          "westbound_people": {
+            "point": 360,
+            "range": [284, 436]
+          },
+          "upper_blind_stock_people": {
+            "point": 280,
+            "range": [180, 380]
+          },
+          "upper_residual_dwell_s": {
+            "point": 95,
+            "range": [50, 140]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.1,
+            "range": [0.9, 1.3]
+          },
+          "total_crossing_people": {
+            "point": 1180
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v17",
+      "replaces_v1_id": "bnd4-v17",
+      "split": "validation",
+      "family": "bnd4v2-validation-17",
+      "load_stratum": "critical_east",
+      "history_seed": 960001700,
+      "search_seeds": [960001701, 960001702, 960001703, 960001704, 960001705, 960001706, 960001707, 960001708],
+      "label_certification_seeds": [960001721, 960001722, 960001723, 960001724, 960001725],
+      "final_evaluation_seeds": [960001741, 960001742, 960001743, 960001744, 960001745],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 240,
+        "peak_offset_s": -30,
+        "downstream_egress_multiplier": 0.96,
+        "eastbound_upper_share": 0.65,
+        "preissue": {
+          "east_crossing_rate_people_min": 44.0,
+          "west_crossing_rate_people_min": 45.0,
+          "promenade_rate_people_min": 21.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 940,
+            "range": [733, 1147]
+          },
+          "westbound_people": {
+            "point": 360,
+            "range": [281, 439]
+          },
+          "upper_blind_stock_people": {
+            "point": 320,
+            "range": [220, 420]
+          },
+          "upper_residual_dwell_s": {
+            "point": 80,
+            "range": [35, 125]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.15,
+            "range": [0.95, 1.35]
+          },
+          "total_crossing_people": {
+            "point": 1300
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v18",
+      "replaces_v1_id": "bnd4-v18",
+      "split": "validation",
+      "family": "bnd4v2-validation-18",
+      "load_stratum": "critical_east",
+      "history_seed": 960001800,
+      "search_seeds": [960001801, 960001802, 960001803, 960001804, 960001805, 960001806, 960001807, 960001808],
+      "label_certification_seeds": [960001821, 960001822, 960001823, 960001824, 960001825],
+      "final_evaluation_seeds": [960001841, 960001842, 960001843, 960001844, 960001845],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 300,
+        "peak_offset_s": 30,
+        "downstream_egress_multiplier": 0.92,
+        "eastbound_upper_share": 0.6,
+        "preissue": {
+          "east_crossing_rate_people_min": 48.0,
+          "west_crossing_rate_people_min": 50.0,
+          "promenade_rate_people_min": 22.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 900,
+            "range": [720, 1080]
+          },
+          "westbound_people": {
+            "point": 540,
+            "range": [432, 648]
+          },
+          "upper_blind_stock_people": {
+            "point": 360,
+            "range": [260, 460]
+          },
+          "upper_residual_dwell_s": {
+            "point": 75,
+            "range": [30, 120]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.2,
+            "range": [1.0, 1.4]
+          },
+          "total_crossing_people": {
+            "point": 1440
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v19",
+      "replaces_v1_id": "bnd4-v19",
+      "split": "validation",
+      "family": "bnd4v2-validation-19",
+      "load_stratum": "critical_east",
+      "history_seed": 960001900,
+      "search_seeds": [960001901, 960001902, 960001903, 960001904, 960001905, 960001906, 960001907, 960001908],
+      "label_certification_seeds": [960001921, 960001922, 960001923, 960001924, 960001925],
+      "final_evaluation_seeds": [960001941, 960001942, 960001943, 960001944, 960001945],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.88,
+        "eastbound_upper_share": 0.7,
+        "preissue": {
+          "east_crossing_rate_people_min": 52.0,
+          "west_crossing_rate_people_min": 55.0,
+          "promenade_rate_people_min": 23.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 1060,
+            "range": [837, 1283]
+          },
+          "westbound_people": {
+            "point": 500,
+            "range": [395, 605]
+          },
+          "upper_blind_stock_people": {
+            "point": 400,
+            "range": [300, 480]
+          },
+          "upper_residual_dwell_s": {
+            "point": 60,
+            "range": [30, 105]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.25,
+            "range": [1.05, 1.45]
+          },
+          "total_crossing_people": {
+            "point": 1560
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v20",
+      "replaces_v1_id": "bnd4-v20",
+      "split": "validation",
+      "family": "bnd4v2-validation-20",
+      "load_stratum": "surge_compress",
+      "history_seed": 960002000,
+      "search_seeds": [960002001, 960002002, 960002003, 960002004, 960002005, 960002006, 960002007, 960002008],
+      "label_certification_seeds": [960002021, 960002022, 960002023, 960002024, 960002025],
+      "final_evaluation_seeds": [960002041, 960002042, 960002043, 960002044, 960002045],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 270,
+        "peak_offset_s": -45,
+        "downstream_egress_multiplier": 0.92,
+        "eastbound_upper_share": 0.45,
+        "preissue": {
+          "east_crossing_rate_people_min": 36.0,
+          "west_crossing_rate_people_min": 40.0,
+          "promenade_rate_people_min": 24.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 450,
+            "range": [351, 549]
+          },
+          "westbound_people": {
+            "point": 990,
+            "range": [772, 1208]
+          },
+          "upper_blind_stock_people": {
+            "point": 260,
+            "range": [160, 360]
+          },
+          "upper_residual_dwell_s": {
+            "point": 100,
+            "range": [55, 145]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.3,
+            "range": [1.1, 1.5]
+          },
+          "total_crossing_people": {
+            "point": 1440
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v21",
+      "replaces_v1_id": "bnd4-v21",
+      "split": "validation",
+      "family": "bnd4v2-validation-21",
+      "load_stratum": "surge_compress",
+      "history_seed": 960002100,
+      "search_seeds": [960002101, 960002102, 960002103, 960002104, 960002105, 960002106, 960002107, 960002108],
+      "label_certification_seeds": [960002121, 960002122, 960002123, 960002124, 960002125],
+      "final_evaluation_seeds": [960002141, 960002142, 960002143, 960002144, 960002145],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 240,
+        "peak_offset_s": 30,
+        "downstream_egress_multiplier": 0.88,
+        "eastbound_upper_share": 0.5,
+        "preissue": {
+          "east_crossing_rate_people_min": 40.0,
+          "west_crossing_rate_people_min": 45.0,
+          "promenade_rate_people_min": 18.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 620,
+            "range": [496, 744]
+          },
+          "westbound_people": {
+            "point": 880,
+            "range": [704, 1056]
+          },
+          "upper_blind_stock_people": {
+            "point": 290,
+            "range": [190, 390]
+          },
+          "upper_residual_dwell_s": {
+            "point": 85,
+            "range": [40, 130]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.0,
+            "range": [0.8, 1.2]
+          },
+          "total_crossing_people": {
+            "point": 1500
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v22",
+      "replaces_v1_id": "bnd4-v22",
+      "split": "validation",
+      "family": "bnd4v2-validation-22",
+      "load_stratum": "surge_compress",
+      "history_seed": 960002200,
+      "search_seeds": [960002201, 960002202, 960002203, 960002204, 960002205, 960002206, 960002207, 960002208],
+      "label_certification_seeds": [960002221, 960002222, 960002223, 960002224, 960002225],
+      "final_evaluation_seeds": [960002241, 960002242, 960002243, 960002244, 960002245],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 240,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.85,
+        "eastbound_upper_share": 0.55,
+        "preissue": {
+          "east_crossing_rate_people_min": 44.0,
+          "west_crossing_rate_people_min": 50.0,
+          "promenade_rate_people_min": 19.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 780,
+            "range": [616, 944]
+          },
+          "westbound_people": {
+            "point": 780,
+            "range": [616, 944]
+          },
+          "upper_blind_stock_people": {
+            "point": 320,
+            "range": [220, 420]
+          },
+          "upper_residual_dwell_s": {
+            "point": 75,
+            "range": [30, 120]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.05,
+            "range": [0.85, 1.25]
+          },
+          "total_crossing_people": {
+            "point": 1560
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v23",
+      "replaces_v1_id": "bnd4-v23",
+      "split": "validation",
+      "family": "bnd4v2-validation-23",
+      "load_stratum": "surge_compress",
+      "history_seed": 960002300,
+      "search_seeds": [960002301, 960002302, 960002303, 960002304, 960002305, 960002306, 960002307, 960002308],
+      "label_certification_seeds": [960002321, 960002322, 960002323, 960002324, 960002325],
+      "final_evaluation_seeds": [960002341, 960002342, 960002343, 960002344, 960002345],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 270,
+        "peak_offset_s": 60,
+        "downstream_egress_multiplier": 0.8,
+        "eastbound_upper_share": 0.6,
+        "preissue": {
+          "east_crossing_rate_people_min": 48.0,
+          "west_crossing_rate_people_min": 55.0,
+          "promenade_rate_people_min": 20.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 980,
+            "range": [764, 1196]
+          },
+          "westbound_people": {
+            "point": 640,
+            "range": [499, 781]
+          },
+          "upper_blind_stock_people": {
+            "point": 350,
+            "range": [250, 450]
+          },
+          "upper_residual_dwell_s": {
+            "point": 70,
+            "range": [30, 115]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.1,
+            "range": [0.9, 1.3]
+          },
+          "total_crossing_people": {
+            "point": 1620
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-v24",
+      "replaces_v1_id": "bnd4-v24",
+      "split": "validation",
+      "family": "bnd4v2-validation-24",
+      "load_stratum": "surge_compress",
+      "history_seed": 960002400,
+      "search_seeds": [960002401, 960002402, 960002403, 960002404, 960002405, 960002406, 960002407, 960002408],
+      "label_certification_seeds": [960002421, 960002422, 960002423, 960002424, 960002425],
+      "final_evaluation_seeds": [960002441, 960002442, 960002443, 960002444, 960002445],
+      "demand": {
+        "network_variant": "bund_v2041_r4",
+        "crossing_window_s": 240,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.75,
+        "eastbound_upper_share": 0.65,
+        "preissue": {
+          "east_crossing_rate_people_min": 52.0,
+          "west_crossing_rate_people_min": 40.0,
+          "promenade_rate_people_min": 21.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 1120,
+            "range": [896, 1344]
+          },
+          "westbound_people": {
+            "point": 560,
+            "range": [448, 672]
+          },
+          "upper_blind_stock_people": {
+            "point": 380,
+            "range": [280, 480]
+          },
+          "upper_residual_dwell_s": {
+            "point": 60,
+            "range": [30, 105]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.15,
+            "range": [0.95, 1.35]
+          },
+          "total_crossing_people": {
+            "point": 1680
+          }
+        }
+      }
+    },
+    {
+      "id": "bnd4v2-o01",
+      "replaces_v1_id": "bnd4-o01",
+      "split": "ood",
+      "family": "bnd4v2-ood-01",
+      "load_stratum": "critical_west",
+      "history_seed": 970000100,
+      "search_seeds": [970000101, 970000102, 970000103, 970000104, 970000105, 970000106, 970000107, 970000108],
+      "label_certification_seeds": [970000121, 970000122, 970000123, 970000124, 970000125],
+      "final_evaluation_seeds": [970000141, 970000142, 970000143, 970000144, 970000145],
+      "demand": {
+        "network_variant": "Stair05_closed_at_issue",
+        "crossing_window_s": 270,
+        "peak_offset_s": -30,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.6,
+        "preissue": {
+          "east_crossing_rate_people_min": 40.0,
+          "west_crossing_rate_people_min": 45.0,
+          "promenade_rate_people_min": 19.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 340,
+            "range": [269, 411]
+          },
+          "westbound_people": {
+            "point": 660,
+            "range": [521, 799]
+          },
+          "upper_blind_stock_people": {
+            "point": 240,
+            "range": [140, 340]
+          },
+          "upper_residual_dwell_s": {
+            "point": 105,
+            "range": [60, 150]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.05,
+            "range": [0.85, 1.25]
+          },
+          "total_crossing_people": {
+            "point": 1000
+          }
+        },
+        "closed_stair": "Stair05"
+      }
+    },
+    {
+      "id": "bnd4v2-o02",
+      "replaces_v1_id": "bnd4-o02",
+      "split": "ood",
+      "family": "bnd4v2-ood-02",
+      "load_stratum": "critical_balanced",
+      "history_seed": 970000200,
+      "search_seeds": [970000201, 970000202, 970000203, 970000204, 970000205, 970000206, 970000207, 970000208],
+      "label_certification_seeds": [970000221, 970000222, 970000223, 970000224, 970000225],
+      "final_evaluation_seeds": [970000241, 970000242, 970000243, 970000244, 970000245],
+      "demand": {
+        "network_variant": "Stair06_closed_at_issue",
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.97,
+        "eastbound_upper_share": 0.65,
+        "preissue": {
+          "east_crossing_rate_people_min": 44.0,
+          "west_crossing_rate_people_min": 50.0,
+          "promenade_rate_people_min": 20.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 560,
+            "range": [437, 683]
+          },
+          "westbound_people": {
+            "point": 540,
+            "range": [421, 659]
+          },
+          "upper_blind_stock_people": {
+            "point": 280,
+            "range": [180, 380]
+          },
+          "upper_residual_dwell_s": {
+            "point": 95,
+            "range": [50, 140]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.1,
+            "range": [0.9, 1.3]
+          },
+          "total_crossing_people": {
+            "point": 1100
+          }
+        },
+        "closed_stair": "Stair06"
+      }
+    },
+    {
+      "id": "bnd4v2-o03",
+      "replaces_v1_id": "bnd4-o03",
+      "split": "ood",
+      "family": "bnd4v2-ood-03",
+      "load_stratum": "critical_east",
+      "history_seed": 970000300,
+      "search_seeds": [970000301, 970000302, 970000303, 970000304, 970000305, 970000306, 970000307, 970000308],
+      "label_certification_seeds": [970000321, 970000322, 970000323, 970000324, 970000325],
+      "final_evaluation_seeds": [970000341, 970000342, 970000343, 970000344, 970000345],
+      "demand": {
+        "network_variant": "Stair08_closed_at_issue",
+        "crossing_window_s": 270,
+        "peak_offset_s": 30,
+        "downstream_egress_multiplier": 0.94,
+        "eastbound_upper_share": 0.7,
+        "preissue": {
+          "east_crossing_rate_people_min": 48.0,
+          "west_crossing_rate_people_min": 55.0,
+          "promenade_rate_people_min": 21.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 760,
+            "range": [608, 912]
+          },
+          "westbound_people": {
+            "point": 400,
+            "range": [320, 480]
+          },
+          "upper_blind_stock_people": {
+            "point": 320,
+            "range": [220, 420]
+          },
+          "upper_residual_dwell_s": {
+            "point": 85,
+            "range": [40, 130]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.15,
+            "range": [0.95, 1.35]
+          },
+          "total_crossing_people": {
+            "point": 1160
+          }
+        },
+        "closed_stair": "Stair08"
+      }
+    },
+    {
+      "id": "bnd4v2-o04",
+      "replaces_v1_id": "bnd4-o04",
+      "split": "ood",
+      "family": "bnd4v2-ood-04",
+      "load_stratum": "critical_balanced",
+      "history_seed": 970000400,
+      "search_seeds": [970000401, 970000402, 970000403, 970000404, 970000405, 970000406, 970000407, 970000408],
+      "label_certification_seeds": [970000421, 970000422, 970000423, 970000424, 970000425],
+      "final_evaluation_seeds": [970000441, 970000442, 970000443, 970000444, 970000445],
+      "demand": {
+        "network_variant": "Stair05_closed_at_issue",
+        "crossing_window_s": 300,
+        "peak_offset_s": -30,
+        "downstream_egress_multiplier": 0.91,
+        "eastbound_upper_share": 0.6,
+        "preissue": {
+          "east_crossing_rate_people_min": 52.0,
+          "west_crossing_rate_people_min": 40.0,
+          "promenade_rate_people_min": 22.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 600,
+            "range": [474, 726]
+          },
+          "westbound_people": {
+            "point": 620,
+            "range": [490, 750]
+          },
+          "upper_blind_stock_people": {
+            "point": 360,
+            "range": [260, 460]
+          },
+          "upper_residual_dwell_s": {
+            "point": 75,
+            "range": [30, 120]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.2,
+            "range": [1.0, 1.4]
+          },
+          "total_crossing_people": {
+            "point": 1220
+          }
+        },
+        "closed_stair": "Stair05"
+      }
+    },
+    {
+      "id": "bnd4v2-o05",
+      "replaces_v1_id": "bnd4-o05",
+      "split": "ood",
+      "family": "bnd4v2-ood-05",
+      "load_stratum": "critical_east",
+      "history_seed": 970000500,
+      "search_seeds": [970000501, 970000502, 970000503, 970000504, 970000505, 970000506, 970000507, 970000508],
+      "label_certification_seeds": [970000521, 970000522, 970000523, 970000524, 970000525],
+      "final_evaluation_seeds": [970000541, 970000542, 970000543, 970000544, 970000545],
+      "demand": {
+        "network_variant": "Stair06_closed_at_issue",
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.88,
+        "eastbound_upper_share": 0.65,
+        "preissue": {
+          "east_crossing_rate_people_min": 36.0,
+          "west_crossing_rate_people_min": 45.0,
+          "promenade_rate_people_min": 23.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 850,
+            "range": [663, 1037]
+          },
+          "westbound_people": {
+            "point": 430,
+            "range": [335, 525]
+          },
+          "upper_blind_stock_people": {
+            "point": 400,
+            "range": [300, 480]
+          },
+          "upper_residual_dwell_s": {
+            "point": 65,
+            "range": [30, 110]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.25,
+            "range": [1.05, 1.45]
+          },
+          "total_crossing_people": {
+            "point": 1280
+          }
+        },
+        "closed_stair": "Stair06"
+      }
+    },
+    {
+      "id": "bnd4v2-o06",
+      "replaces_v1_id": "bnd4-o06",
+      "split": "ood",
+      "family": "bnd4v2-ood-06",
+      "load_stratum": "critical_west",
+      "history_seed": 970000600,
+      "search_seeds": [970000601, 970000602, 970000603, 970000604, 970000605, 970000606, 970000607, 970000608],
+      "label_certification_seeds": [970000621, 970000622, 970000623, 970000624, 970000625],
+      "final_evaluation_seeds": [970000641, 970000642, 970000643, 970000644, 970000645],
+      "demand": {
+        "network_variant": "Stair08_closed_at_issue",
+        "crossing_window_s": 300,
+        "peak_offset_s": 30,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.7,
+        "preissue": {
+          "east_crossing_rate_people_min": 40.0,
+          "west_crossing_rate_people_min": 50.0,
+          "promenade_rate_people_min": 24.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 420,
+            "range": [336, 504]
+          },
+          "westbound_people": {
+            "point": 900,
+            "range": [720, 1080]
+          },
+          "upper_blind_stock_people": {
+            "point": 240,
+            "range": [140, 340]
+          },
+          "upper_residual_dwell_s": {
+            "point": 105,
+            "range": [60, 150]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.3,
+            "range": [1.1, 1.5]
+          },
+          "total_crossing_people": {
+            "point": 1320
+          }
+        },
+        "closed_stair": "Stair08"
+      }
+    },
+    {
+      "id": "bnd4v2-o07",
+      "replaces_v1_id": "bnd4-o07",
+      "split": "ood",
+      "family": "bnd4v2-ood-07",
+      "load_stratum": "critical_east",
+      "history_seed": 970000700,
+      "search_seeds": [970000701, 970000702, 970000703, 970000704, 970000705, 970000706, 970000707, 970000708],
+      "label_certification_seeds": [970000721, 970000722, 970000723, 970000724, 970000725],
+      "final_evaluation_seeds": [970000741, 970000742, 970000743, 970000744, 970000745],
+      "demand": {
+        "network_variant": "Stair05_closed_at_issue",
+        "crossing_window_s": 270,
+        "peak_offset_s": -30,
+        "downstream_egress_multiplier": 0.97,
+        "eastbound_upper_share": 0.6,
+        "preissue": {
+          "east_crossing_rate_people_min": 44.0,
+          "west_crossing_rate_people_min": 55.0,
+          "promenade_rate_people_min": 18.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 900,
+            "range": [711, 1089]
+          },
+          "westbound_people": {
+            "point": 460,
+            "range": [363, 557]
+          },
+          "upper_blind_stock_people": {
+            "point": 280,
+            "range": [180, 380]
+          },
+          "upper_residual_dwell_s": {
+            "point": 95,
+            "range": [50, 140]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.0,
+            "range": [0.8, 1.2]
+          },
+          "total_crossing_people": {
+            "point": 1360
+          }
+        },
+        "closed_stair": "Stair05"
+      }
+    },
+    {
+      "id": "bnd4v2-o08",
+      "replaces_v1_id": "bnd4-o08",
+      "split": "ood",
+      "family": "bnd4v2-ood-08",
+      "load_stratum": "critical_west",
+      "history_seed": 970000800,
+      "search_seeds": [970000801, 970000802, 970000803, 970000804, 970000805, 970000806, 970000807, 970000808],
+      "label_certification_seeds": [970000821, 970000822, 970000823, 970000824, 970000825],
+      "final_evaluation_seeds": [970000841, 970000842, 970000843, 970000844, 970000845],
+      "demand": {
+        "network_variant": "Stair06_closed_at_issue",
+        "crossing_window_s": 300,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 0.94,
+        "eastbound_upper_share": 0.65,
+        "preissue": {
+          "east_crossing_rate_people_min": 48.0,
+          "west_crossing_rate_people_min": 40.0,
+          "promenade_rate_people_min": 19.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 480,
+            "range": [374, 586]
+          },
+          "westbound_people": {
+            "point": 920,
+            "range": [718, 1122]
+          },
+          "upper_blind_stock_people": {
+            "point": 320,
+            "range": [220, 420]
+          },
+          "upper_residual_dwell_s": {
+            "point": 85,
+            "range": [40, 130]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.05,
+            "range": [0.85, 1.25]
+          },
+          "total_crossing_people": {
+            "point": 1400
+          }
+        },
+        "closed_stair": "Stair06"
+      }
+    },
+    {
+      "id": "bnd4v2-o09",
+      "replaces_v1_id": "bnd4-o09",
+      "split": "ood",
+      "family": "bnd4v2-ood-09",
+      "load_stratum": "critical_balanced",
+      "history_seed": 970000900,
+      "search_seeds": [970000901, 970000902, 970000903, 970000904, 970000905, 970000906, 970000907, 970000908],
+      "label_certification_seeds": [970000921, 970000922, 970000923, 970000924, 970000925],
+      "final_evaluation_seeds": [970000941, 970000942, 970000943, 970000944, 970000945],
+      "demand": {
+        "network_variant": "Stair08_closed_at_issue",
+        "crossing_window_s": 270,
+        "peak_offset_s": 30,
+        "downstream_egress_multiplier": 0.91,
+        "eastbound_upper_share": 0.7,
+        "preissue": {
+          "east_crossing_rate_people_min": 52.0,
+          "west_crossing_rate_people_min": 45.0,
+          "promenade_rate_people_min": 20.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 720,
+            "range": [576, 864]
+          },
+          "westbound_people": {
+            "point": 720,
+            "range": [576, 864]
+          },
+          "upper_blind_stock_people": {
+            "point": 360,
+            "range": [260, 460]
+          },
+          "upper_residual_dwell_s": {
+            "point": 75,
+            "range": [30, 120]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.1,
+            "range": [0.9, 1.3]
+          },
+          "total_crossing_people": {
+            "point": 1440
+          }
+        },
+        "closed_stair": "Stair08"
+      }
+    },
+    {
+      "id": "bnd4v2-o10",
+      "replaces_v1_id": "bnd4-o10",
+      "split": "ood",
+      "family": "bnd4v2-ood-10",
+      "load_stratum": "critical_west",
+      "history_seed": 970001000,
+      "search_seeds": [970001001, 970001002, 970001003, 970001004, 970001005, 970001006, 970001007, 970001008],
+      "label_certification_seeds": [970001021, 970001022, 970001023, 970001024, 970001025],
+      "final_evaluation_seeds": [970001041, 970001042, 970001043, 970001044, 970001045],
+      "demand": {
+        "network_variant": "Stair05_closed_at_issue",
+        "crossing_window_s": 300,
+        "peak_offset_s": -30,
+        "downstream_egress_multiplier": 0.88,
+        "eastbound_upper_share": 0.6,
+        "preissue": {
+          "east_crossing_rate_people_min": 36.0,
+          "west_crossing_rate_people_min": 50.0,
+          "promenade_rate_people_min": 21.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 440,
+            "range": [348, 532]
+          },
+          "westbound_people": {
+            "point": 1040,
+            "range": [822, 1258]
+          },
+          "upper_blind_stock_people": {
+            "point": 400,
+            "range": [300, 480]
+          },
+          "upper_residual_dwell_s": {
+            "point": 65,
+            "range": [30, 110]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.15,
+            "range": [0.95, 1.35]
+          },
+          "total_crossing_people": {
+            "point": 1480
+          }
+        },
+        "closed_stair": "Stair05"
+      }
+    },
+    {
+      "id": "bnd4v2-o11",
+      "replaces_v1_id": "bnd4-o11",
+      "split": "ood",
+      "family": "bnd4v2-ood-11",
+      "load_stratum": "critical_balanced",
+      "history_seed": 970001100,
+      "search_seeds": [970001101, 970001102, 970001103, 970001104, 970001105, 970001106, 970001107, 970001108],
+      "label_certification_seeds": [970001121, 970001122, 970001123, 970001124, 970001125],
+      "final_evaluation_seeds": [970001141, 970001142, 970001143, 970001144, 970001145],
+      "demand": {
+        "network_variant": "Stair06_closed_at_issue",
+        "crossing_window_s": 270,
+        "peak_offset_s": 0,
+        "downstream_egress_multiplier": 1.0,
+        "eastbound_upper_share": 0.65,
+        "preissue": {
+          "east_crossing_rate_people_min": 40.0,
+          "west_crossing_rate_people_min": 55.0,
+          "promenade_rate_people_min": 22.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 800,
+            "range": [624, 976]
+          },
+          "westbound_people": {
+            "point": 720,
+            "range": [562, 878]
+          },
+          "upper_blind_stock_people": {
+            "point": 240,
+            "range": [140, 340]
+          },
+          "upper_residual_dwell_s": {
+            "point": 105,
+            "range": [60, 150]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.2,
+            "range": [1.0, 1.4]
+          },
+          "total_crossing_people": {
+            "point": 1520
+          }
+        },
+        "closed_stair": "Stair06"
+      }
+    },
+    {
+      "id": "bnd4v2-o12",
+      "replaces_v1_id": "bnd4-o12",
+      "split": "ood",
+      "family": "bnd4v2-ood-12",
+      "load_stratum": "critical_east",
+      "history_seed": 970001200,
+      "search_seeds": [970001201, 970001202, 970001203, 970001204, 970001205, 970001206, 970001207, 970001208],
+      "label_certification_seeds": [970001221, 970001222, 970001223, 970001224, 970001225],
+      "final_evaluation_seeds": [970001241, 970001242, 970001243, 970001244, 970001245],
+      "demand": {
+        "network_variant": "Stair08_closed_at_issue",
+        "crossing_window_s": 300,
+        "peak_offset_s": 30,
+        "downstream_egress_multiplier": 0.97,
+        "eastbound_upper_share": 0.7,
+        "preissue": {
+          "east_crossing_rate_people_min": 44.0,
+          "west_crossing_rate_people_min": 40.0,
+          "promenade_rate_people_min": 23.0,
+          "stock_apron_slope": 0.0
+        },
+        "future_forecast": {
+          "eastbound_people": {
+            "point": 1080,
+            "range": [864, 1296]
+          },
+          "westbound_people": {
+            "point": 480,
+            "range": [384, 576]
+          },
+          "upper_blind_stock_people": {
+            "point": 280,
+            "range": [180, 380]
+          },
+          "upper_residual_dwell_s": {
+            "point": 95,
+            "range": [50, 140]
+          },
+          "promenade_lateral_multiplier": {
+            "point": 1.25,
+            "range": [1.05, 1.45]
+          },
+          "total_crossing_people": {
+            "point": 1560
+          }
+        },
+        "closed_stair": "Stair08"
+      }
+    }
+  ]
+}
