@@ -98,3 +98,9 @@ doc/record/assets/2026-12-18_Phase3双场景方法复核.csv text eol=lf
 doc/record/assets/2026-12-18_Phase3双场景措施配对.csv text eol=lf
 doc/record/assets/2026-12-19_Stage1_B5与B5Cert补充复评.csv text eol=lf
 doc/record/assets/2026-12-19_Stage2_v41最小修正134折复核.json text eol=lf
+
+# Match the archived R4 timing inputs and spreadsheet across Windows and Unix.
+config/experiments/presets/bund_r4_timing*.json text eol=lf
+config/experiments/protocols/paper_b_reporting_contract.json text eol=lf
+doc/record/assets/2026-12-24_外滩R4配时逐工况.csv text eol=crlf
+doc/record/assets/2026-12-24_外滩R4配时原生评分与回执.zip binary

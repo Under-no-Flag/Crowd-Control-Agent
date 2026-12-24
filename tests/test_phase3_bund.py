@@ -159,7 +159,9 @@ def test_pipeline(tmp_path, inputs, monkeypatch):
     pro, splits, geo = inputs
     net, polys, targets, model = geo
     monkeypatch.setattr(sys, "platform", "linux")
+    # This synthetic Linux fixture never starts a Windows process. Mock both parts of the worker API.
     monkeypatch.setattr(core.deep_ens, "_AlphaposeWorker", Worker)
+    monkeypatch.setattr(core.deep_ens, "alphapose_python", lambda: Path(core.deep_ens.DEFAULT_ALPHAPOSE))
     args = SimpleNamespace(stage="run", workspace=ROOT, out=tmp_path, workers=48)
     calls, batches = Counter(), []
     adapter = bund.BundSceneAdapter(ROOT, scene_id=bund.TRACK_A)

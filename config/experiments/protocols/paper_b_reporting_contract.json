@@ -1,0 +1,525 @@
+{
+  "schema": "paper_b_reporting_contract_v1",
+  "version": "1.0.0",
+  "created_date": "2026-12-20",
+  "purpose": "Single source of truth mapping SHA-256 frozen Paper B execution/scoring identifiers to standardized academic scene metadata, method names, evaluation metrics, and manuscript terminology across agents.",
+  "freeze_protocol": {
+    "path": "config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json",
+    "policy": "read_only_above_frozen_core",
+    "note": "Never modify the 8 SHA-256 frozen execution/scoring files listed in freeze_protocol. All manuscript tables, figures, and future holdout evaluation summaries project raw frozen outputs through this contract."
+  },
+  "scenes": {
+    "fzm": {
+      "scene_id": "fuzimiao_qinhuai_track_a_v1",
+      "role": "development_primary",
+      "included_in_primary_tables": true,
+      "paper_name_zh": "南京夫子庙—内秦淮河",
+      "paper_name_en": "Nanjing Fuzimiao–Qinhuai",
+      "topology_type_zh": "平坡跨河双古桥环网",
+      "topology_type_en": "Flat twin-bridge riverside historic network",
+      "latent_dim": 5,
+      "walkable_area_m2": 24220.67,
+      "issue_s": 300,
+      "control_duration_s": 990,
+      "eval_after_issue_s": 2500,
+      "sample_period_s": 15,
+      "base_latency_s": [0, 2, 5],
+      "actions": ["u0", "u1", "u2", "u3", "u4", "u5"],
+      "verifiable_features": {
+        "square_blind_stock_people": {"name_zh": "广场盲区人数", "unit": "人"},
+        "crossing_people_min": {"name_zh": "过桥来流", "unit": "人/min"}
+      }
+    },
+    "itw": {
+      "scene_id": "itaewon_2022_v2_1",
+      "role": "development_primary",
+      "included_in_primary_tables": true,
+      "paper_name_zh": "首尔梨泰院坡巷",
+      "paper_name_en": "Seoul Itaewon Sloped Alley",
+      "topology_type_zh": "陡坡窄巷与并行绕行街网",
+      "topology_type_en": "Steep narrow alley with parallel bypass network",
+      "latent_dim": 5,
+      "walkable_area_m2": 5288.02,
+      "issue_s": 180,
+      "control_duration_s": 360,
+      "eval_after_issue_s": 900,
+      "sample_period_s": 2,
+      "base_latency_s": [2, 3],
+      "actions": ["u0", "u1a", "u1b", "u2", "u3", "u4"],
+      "verifiable_features": {
+        "north_blind_stock_people": {"name_zh": "北街盲区人数", "unit": "人"},
+        "station_pulse_people": {"name_zh": "地铁站单波到达人数", "unit": "人/波"}
+      }
+    },
+    "lkf": {
+      "scene_id": "lkf_mode_b_v3_track_a_v1",
+      "role": "prospective_blind_holdout",
+      "included_in_primary_tables": true,
+      "paper_name_zh": "香港中环兰桂坊",
+      "paper_name_en": "Hong Kong Lan Kwai Fong",
+      "topology_type_zh": "坡道单向环线娱乐街区",
+      "topology_type_en": "Sloped one-way loop entertainment district",
+      "latent_dim": 5,
+      "walkable_area_m2": 8987.56,
+      "issue_s": 180,
+      "control_duration_s": 540,
+      "eval_after_issue_s": 1140,
+      "sample_period_s": 5,
+      "base_latency_s": [2, 3],
+      "actions": ["u0", "u1", "u2", "u3", "u4", "u5"],
+      "verifiable_features": {
+        "core_stock_people": {"name_zh": "核心区盲区人数", "unit": "人"},
+        "entry_surge_multiplier": {"name_zh": "核心进场倍率", "unit": "倍率"},
+        "uphill_lkf_share": {"name_zh": "上坡进场比例", "unit": "比例"},
+        "queen_lateral_multiplier": {"name_zh": "皇后大道中横向来流倍率", "unit": "倍率"}
+      }
+    },
+    "bund": {
+      "scene_id": "bund_v2041_r4_track_a_v1",
+      "role": "prospective_blind_holdout",
+      "included_in_primary_tables": true,
+      "paper_name_zh": "上海外滩滨水路网",
+      "paper_name_en": "Shanghai Bund Waterfront",
+      "topology_type_zh": "多层观景平台与跨层通道网络",
+      "topology_type_en": "Multi-level waterfront promenade and cross-level stairs",
+      "latent_dim": 5,
+      "walkable_area_m2": null,
+      "issue_s": 180,
+      "control_duration_s": 600,
+      "eval_after_issue_s": 1500,
+      "sample_period_s": 10,
+      "base_latency_s": null,
+      "actions": ["u0", "east40", "west40", "u1", "u2", "u3b"],
+      "verifiable_features": {
+        "upper_blind_stock_people": {"name_zh": "上层平台盲区人数", "unit": "人"},
+        "eastbound_people": {"name_zh": "东向进场人数", "unit": "人"},
+        "westbound_people": {"name_zh": "西向离场人数", "unit": "人"}
+      }
+    },
+    "fzm_2d": {
+      "scene_id": "fuzimiao_qinhuai_v3_b3",
+      "role": "supplementary_controlled_2d",
+      "included_in_primary_tables": false,
+      "paper_name_zh": "南京夫子庙二维简化对照",
+      "paper_name_en": "Fuzimiao 2D Controlled Variant",
+      "topology_type_zh": "受控二维需求简化对照（非主场景）",
+      "topology_type_en": "Controlled 2D demand variant (supplementary only)",
+      "latent_dim": 2,
+      "walkable_area_m2": 24220.67,
+      "issue_s": 300,
+      "control_duration_s": 990,
+      "eval_after_issue_s": 2500,
+      "sample_period_s": 15,
+      "base_latency_s": [0, 2, 5],
+      "actions": ["u0", "u1", "u2", "u3", "u4", "u5"],
+      "verifiable_features": {
+        "crossing_people_min": {"name_zh": "过桥来流", "unit": "人/min"},
+        "south_share": {"name_zh": "南向比例", "unit": "比例"}
+      }
+    }
+  },
+  "methods": {
+    "u0": {
+      "category": "reference",
+      "paper_en": "Status Quo",
+      "paper_zh": "维持现状（Status Quo）",
+      "aliases": ["status_quo", "Status Quo"]
+    },
+    "Oracle": {
+      "category": "reference",
+      "paper_en": "Omniscient Oracle",
+      "paper_zh": "事后全知参照（Omniscient Oracle）",
+      "aliases": ["oracle", "Omniscient Oracle"]
+    },
+    "A5o": {
+      "category": "primary",
+      "paper_en": "PhysRes-Active",
+      "paper_zh": "本文方法（PhysRes-Active）",
+      "aliases": ["Ours-v4-hier", "ours_physres_active_v4:A5o", "标定半径"]
+    },
+    "B1": {
+      "category": "external_baseline",
+      "baseline_group": "feedback_and_macro",
+      "paper_en": "Smoothed-Feedback",
+      "paper_zh": "平滑反馈控制（Smoothed-Feedback）",
+      "aliases": ["b1_smoothed_feedback", "Smoothed-Feedback"]
+    },
+    "B2": {
+      "category": "external_baseline",
+      "baseline_group": "feedback_and_macro",
+      "paper_en": "Macro-RMPC",
+      "paper_zh": "宏观鲁棒预测控制（Macro-RMPC）",
+      "aliases": ["b2_macro_rmpc", "Macro-RMPC"]
+    },
+    "B3": {
+      "category": "external_baseline",
+      "baseline_group": "state_estimation_and_stochastic_programming",
+      "paper_en": "MAP-CRN",
+      "paper_zh": "最大后验配对优化（MAP-CRN）",
+      "aliases": ["b3_map_crn", "MAP-CRN"]
+    },
+    "B3-Mitig": {
+      "category": "fair_criterion_baseline",
+      "baseline_group": "state_estimation_and_stochastic_programming",
+      "paper_en": "MAP-CRN (Tiered)",
+      "paper_zh": "分级适配 MAP-CRN",
+      "aliases": ["b3_map_crn_mitig", "分级单情景配对"]
+    },
+    "B4": {
+      "category": "external_baseline",
+      "baseline_group": "state_estimation_and_stochastic_programming",
+      "paper_en": "CVaR-SAA",
+      "paper_zh": "条件风险价值样本近似（CVaR-SAA）",
+      "aliases": ["b4_cvar_saa", "CVaR-SAA"]
+    },
+    "B4-Mitig": {
+      "category": "fair_criterion_baseline",
+      "baseline_group": "state_estimation_and_stochastic_programming",
+      "paper_en": "CVaR-SAA (Tiered)",
+      "paper_zh": "分级适配 CVaR-SAA",
+      "aliases": ["b4_cvar_saa_mitig", "分级成组抽样"]
+    },
+    "B5": {
+      "category": "external_baseline",
+      "baseline_group": "learning_and_surrogate",
+      "paper_en": "Pretrained-DeepEns",
+      "paper_zh": "预训练深度集成（Pretrained-DeepEns）",
+      "aliases": ["b5_pretrained_deepens", "Pretrained-DeepEns"]
+    },
+    "B5+Cert": {
+      "category": "fair_criterion_baseline",
+      "baseline_group": "learning_and_surrogate",
+      "paper_en": "Pretrained-DeepEns (+Verify)",
+      "paper_zh": "预训练深度集成加独立复核",
+      "aliases": ["B5-Cert", "预训练深度集成加复核"]
+    },
+    "B6": {
+      "category": "external_baseline",
+      "baseline_group": "learning_and_surrogate",
+      "paper_en": "Pure-cBO/SK",
+      "paper_zh": "约束贝叶斯优化与随机克里金（Pure-cBO/SK）",
+      "aliases": ["b6_pure_cbo_sk", "Pure-cBO/SK"]
+    },
+    "B7": {
+      "category": "external_baseline",
+      "baseline_group": "simulation_budget_allocation",
+      "paper_en": "cOCBA-CRN",
+      "paper_zh": "受约束最优计算预算分配（cOCBA-CRN）",
+      "aliases": ["b7_cocba_crn", "cOCBA-CRN"]
+    },
+    "Static-Always": {
+      "category": "simple_heuristic",
+      "paper_en": "Static-Measure (Always-On)",
+      "paper_zh": "静态固定措施（常开）",
+      "aliases": ["固定措施始终启用"]
+    },
+    "Static-1D-5": {
+      "category": "simple_heuristic",
+      "paper_en": "Static-Measure + 1D-Rule (5 pairs)",
+      "paper_zh": "静态措施加单变量阈值（5 组）",
+      "aliases": ["固定措施加阈值，5 组", "固定措施加阈值，同批抽样"]
+    },
+    "Static-1D-16": {
+      "category": "simple_heuristic",
+      "paper_en": "Static-Measure + 1D-Rule (16 pairs)",
+      "paper_zh": "静态措施加单变量阈值（16 组）",
+      "aliases": ["固定措施加阈值，16 组"]
+    },
+    "Static-1D-LOO": {
+      "category": "simple_heuristic",
+      "paper_en": "Static-Measure + 1D-Rule (Verified)",
+      "paper_zh": "静态措施加单变量阈值（独立复核）",
+      "aliases": ["留一固定", "独立复核的固定阈值对照"]
+    },
+    "A4a": {
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (Fixed-R)",
+      "paper_zh": "本文方法（固定半径）",
+      "aliases": ["ours_physres_active_v4:A4a", "固定半径"]
+    },
+    "A3a": {
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (Fixed-Reserve)",
+      "paper_zh": "本文方法（固定复核预留）",
+      "aliases": ["固定预留"]
+    },
+    "Ours-v2.2": {
+      "category": "ablation",
+      "paper_en": "Single-Index SK",
+      "paper_zh": "单一超限指标随机克里金",
+      "aliases": ["单指标 SK"]
+    },
+    "Ours-v3-hier": {
+      "category": "ablation",
+      "paper_en": "Single-Index Hier-RKHS",
+      "paper_zh": "单一超限指标分层 RKHS",
+      "aliases": ["单指标分层 RKHS"]
+    },
+    "A5o-noLR": {
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (No Signed Low Rank)",
+      "paper_zh": "去除带符号低秩项",
+      "aliases": []
+    },
+    "A5o-direct": {
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (Direct Only)",
+      "paper_zh": "仅直接下发",
+      "aliases": []
+    },
+    "A5o-C1": {
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (C1 Only)",
+      "paper_zh": "仅接受一级可行干预",
+      "aliases": []
+    },
+    "A5o-c2": {
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (Two Confirmations)",
+      "paper_zh": "两个独立复核次序",
+      "aliases": []
+    },
+    "A5o-noPrior": {
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (No Physical Prior)",
+      "paper_zh": "去除物理先验",
+      "aliases": []
+    },
+    "A5o-flat": {
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (Joint Screening)",
+      "paper_zh": "联合筛选",
+      "aliases": []
+    },
+    "Fixed-pairs": {
+      "category": "ablation",
+      "paper_en": "Fixed Action (Paired Samples)",
+      "paper_zh": "固定措施配对抽样",
+      "aliases": []
+    },
+    "Fixed-reviewed": {
+      "category": "ablation",
+      "paper_en": "Fixed Action (Independent Verification)",
+      "paper_zh": "固定措施独立复核",
+      "aliases": []
+    },
+    "A5o-FixedArm": {
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (Fixed Action)",
+      "paper_zh": "固定措施主动查询",
+      "aliases": []
+    },
+    "Ours-v3": {
+      "category": "ablation",
+      "paper_en": "Single-Index RKHS",
+      "paper_zh": "单指标核方法",
+      "aliases": []
+    },
+    "Ours-v3-hier-linear": {
+      "category": "ablation",
+      "paper_en": "Single-Index Hier-RKHS (Linear)",
+      "paper_zh": "分层单指标线性求解",
+      "aliases": []
+    },
+    "Ours-v3-hier-noLowRank": {
+      "category": "ablation",
+      "paper_en": "Single-Index Hier-RKHS (No Low Rank)",
+      "paper_zh": "分层单指标去低秩项",
+      "aliases": []
+    },
+    "Ours-v1-full": {
+      "category": "ablation",
+      "paper_en": "Original Physical Residual Model",
+      "paper_zh": "初始物理残差模型",
+      "aliases": []
+    },
+    "A1_wo_preprune": {
+      "category": "ablation",
+      "paper_en": "Original Model (No Prepruning)",
+      "paper_zh": "初始模型去除预筛选",
+      "aliases": []
+    },
+    "A2_wo_physics_base": {
+      "category": "ablation",
+      "paper_en": "Original Model (No Physical Prior)",
+      "paper_zh": "初始模型去除物理先验",
+      "aliases": []
+    },
+    "A3_wo_active_search": {
+      "category": "ablation",
+      "paper_en": "Original Model (No Active Search)",
+      "paper_zh": "初始模型去除主动搜索",
+      "aliases": []
+    },
+    "A4_wo_boundary_ocba": {
+      "category": "ablation",
+      "paper_en": "Original Model (No Boundary OCBA)",
+      "paper_zh": "初始模型去除边界预算分配",
+      "aliases": []
+    },
+    "A5_wo_early_veto": {
+      "category": "ablation",
+      "paper_en": "Original Model (No Early Veto)",
+      "paper_zh": "初始模型去除提前否决",
+      "aliases": []
+    },
+    "A6_wo_confirmation": {
+      "category": "ablation",
+      "paper_en": "Original Model (No Confirmation)",
+      "paper_zh": "初始模型去除独立复核",
+      "aliases": []
+    }
+  },
+  "metrics": {
+    "physical_outcomes": {
+      "hard_violation_rate": {
+        "paper_en": "Hard-Constraint Exceedance Rate",
+        "paper_zh": "硬约束超限率",
+        "unit": "%",
+        "direction": "lower_better",
+        "denominator": "n_evaluated",
+        "literature_basis": "Constrained stochastic control & pedestrian LOS/critical density limits (Fruin, 1971; Helbing et al., 2007)"
+      },
+      "any_violation_rate": {
+        "paper_en": "Overall Facility Exceedance Rate",
+        "paper_zh": "总超限率",
+        "unit": "%",
+        "direction": "lower_better",
+        "denominator": "n_evaluated",
+        "legacy_code_key": "svr",
+        "literature_basis": "Capacity and LOS compliance in pedestrian network control (HCM; Molyneaux & Bierlaire, 2022)"
+      },
+      "max_exceedance_ratio": {
+        "paper_en": "Maximum Capacity Exceedance Ratio",
+        "paper_zh": "最大容量超限比",
+        "unit": "%",
+        "direction": "lower_better",
+        "denominator": "n_evaluated",
+        "legacy_code_key": "wes",
+        "literature_basis": "Normalized demand-to-capacity excess (v/c - 1) across monitored facilities"
+      },
+      "exposure_reduction_s": {
+        "paper_en": "Over-Capacity Exposure Reduction (G)",
+        "paper_zh": "高密度超限暴露削减",
+        "unit": "s/ped",
+        "direction": "higher_better",
+        "denominator": "n_evaluated",
+        "literature_basis": "Time-space congestion exposure reduction (Molyneaux & Bierlaire, 2022)"
+      },
+      "mean_delay_increase_s": {
+        "paper_en": "Control-Induced Mean Delay (Delta TT)",
+        "paper_zh": "人均附加行程时间",
+        "unit": "s/ped",
+        "direction": "lower_better",
+        "denominator": "n_evaluated",
+        "literature_basis": "Control-induced travel time / out-of-station delay (Levinson & Zhang, 2006; Yoo et al., 2022; Zhu et al., 2022)"
+      },
+      "relative_cost_change_pct": {
+        "paper_en": "Relative Generalized Cost Change vs. Status Quo",
+        "paper_zh": "相对现状综合代价变化率",
+        "unit": "%",
+        "direction": "lower_better",
+        "denominator": "n_positive_baseline_cost",
+        "aggregation_rule": "per_instance_mean_fixed_across_experiments",
+        "literature_basis": "Generalized travel cost change relative to no-control baseline"
+      }
+    },
+    "decision_quality": {
+      "intervention_recall": {
+        "paper_en": "Feasible Intervention Recall",
+        "paper_zh": "可行干预召回率",
+        "unit": "%",
+        "direction": "higher_better",
+        "formula": "100 * n_feasible_acted / n_feasible_opportunity",
+        "denominator": "n_feasible_opportunity",
+        "legacy_aliases": ["合格机会覆盖率"],
+        "literature_basis": "True positive rate / Recall in binary decision detection; Probability of Feasible Selection (Lee et al., 2012)"
+      },
+      "intervention_precision": {
+        "paper_en": "Intervention Precision",
+        "paper_zh": "干预精确率",
+        "unit": "%",
+        "direction": "higher_better",
+        "formula": "100 * n_feasible_acted / n_acted",
+        "denominator": "n_acted",
+        "legacy_aliases": ["执行合格率"],
+        "literature_basis": "Precision / Selective accuracy (1 - Selective Risk) in classification & policy learning with abstention (Geifman & El-Yaniv, 2017; Sawarni et al., 2026)"
+      },
+      "false_intervention_rate": {
+        "paper_en": "False Intervention Rate (FPR)",
+        "paper_zh": "误干预率",
+        "unit": "%",
+        "direction": "lower_better",
+        "formula": "100 * n_acted_without_opportunity / n_no_opportunity",
+        "denominator": "n_no_opportunity",
+        "legacy_aliases": ["无合格机会时的干预率"],
+        "literature_basis": "False positive rate (Type-I error) under no-feasible-intervention episodes"
+      },
+      "baseline_degradation_rate": {
+        "paper_en": "Baseline Degradation Rate",
+        "paper_zh": "相对现状恶化率",
+        "unit": "%",
+        "direction": "lower_better",
+        "formula": "100 * n_degraded_vs_baseline / n_evaluated",
+        "denominator": "n_evaluated",
+        "separation_note": "Counts only active interventions that introduce new exceedances, worsen existing exceedances, or increase cost above tolerance when Status Quo is safe. Strictly separated from hard_violation_rate so partial mitigation reducing severity without worsening is never mislabeled as degradation.",
+        "literature_basis": "Safe Policy Improvement degradation probability relative to baseline policy (Petrik et al., 2016; Laroche et al., 2019)"
+      },
+      "rule_coverage": {
+        "paper_en": "Scenario Discovery Rule Coverage",
+        "paper_zh": "条件规则覆盖率",
+        "unit": "%",
+        "direction": "higher_better",
+        "denominator": "n_feasible_scenarios_in_pool",
+        "literature_basis": "Scenario Discovery Coverage (Bryant & Lempert, 2010)"
+      },
+      "rule_density": {
+        "paper_en": "Scenario Discovery Rule Density",
+        "paper_zh": "条件规则纯度",
+        "unit": "%",
+        "direction": "higher_better",
+        "denominator": "n_triggered_scenarios",
+        "legacy_aliases": ["条件触发后合格率"],
+        "literature_basis": "Scenario Discovery Density (Bryant & Lempert, 2010)"
+      }
+    },
+    "computation": {
+      "mean_sim_queries": {
+        "paper_en": "Mean Online Microsimulation Evaluations",
+        "paper_zh": "平均在线微观仿真调用次数",
+        "unit": "evals/instance",
+        "direction": "lower_better",
+        "denominator": "n_evaluated",
+        "literature_basis": "Simulation optimization evaluation budget (Ankenman et al., 2010; Lee et al., 2012)"
+      }
+    },
+    "legacy_audit_only": {
+      "paper_display": false,
+      "fields": {
+        "legacy_eir": {
+          "old_name": "EIR (有效治理率)",
+          "formula": "100 * n_feasible_acted / n_evaluated",
+          "replacement": ["intervention_recall", "intervention_precision"]
+        },
+        "legacy_hair": {
+          "old_name": "HAIR (有害干预率)",
+          "formula": "100 * n_legacy_harm / n_evaluated",
+          "replacement": ["hard_violation_rate", "baseline_degradation_rate"]
+        }
+      }
+    }
+  },
+  "terminology_map": {
+    "评审次序": "留出评估随机重复（held-out evaluation replications）",
+    "随机次序": "独立仿真随机重复（independent simulation replications）",
+    "三次序数据 / 五次序数据": "3 组 / 5 组独立随机重复数据",
+    "轮换决策 / 轮换实验": "基于随机重复的交叉轮换验证（replication-wise cross-validation）",
+    "一段历史 / 历史段": "测试算例 / 观测情景实例（decision instance）",
+    "质量拒收": "模型失配拒收（model-mismatch rejection）",
+    "完全达标 C1": "严格可行（strictly feasible, C1）",
+    "合规缓解 C2": "有界软约束缓解（bounded soft-constraint mitigation, C2）",
+    "越限 / 约束违背": "超限（exceedance）",
+    "开发分析阶段 / 开发场景": "内部基准验证 / 基准主场景（internal benchmark validation / primary benchmark scenes）",
+    "同等管控代价 / 同等风险改善": "ε-约束权衡：延迟受限下的暴露削减 / 目标暴露削减下的延误最小化"
+  }
+}

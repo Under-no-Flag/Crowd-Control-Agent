@@ -725,7 +725,7 @@ def _effective(aid, stats, events, anomalies, cfg):
     if anomalies.get("closed") or cfg["resource_units"][aid] > cfg["resource_budget"]:
         return False
     counts = stats["control_counts"]
-    if aid in ("east40", "west40"):
+    if aid in ("east40", "west40", "sym30"):
         # Actual passage during the extra green of the second 60 s half-cycle.
         return any(
             ch in ("N", "S")

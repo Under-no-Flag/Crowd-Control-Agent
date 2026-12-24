@@ -1,0 +1,23 @@
+{
+  "id": "bund_r4_timing_skew",
+  "benchmark": "paper_b_bund_timing",
+  "model": "models/bund/bund_v2041_r4.mm",
+  "model_sha256": "fa39e683f72eeafbb8890f8179c1c094da32f51fdf57762f955dbbf114798c0b",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "track": "B",
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false,
+  "retain_transient_native": false,
+  "actions": ["u0", "east40", "west40", "sym30"],
+  "seeds": [94122401, 94122402, 94122403],
+  "direction_pairs": [[400, 1200], [1200, 400]],
+  "windows_s": [300, 270],
+  "stock_people": 160,
+  "dwell_s": 90,
+  "preissue": {
+    "east_crossing_rate_people_min": 45,
+    "west_crossing_rate_people_min": 45,
+    "promenade_rate_people_min": 15,
+    "stock_apron_slope": 0.06
+  }
+}

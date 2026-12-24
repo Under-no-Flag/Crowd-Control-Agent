@@ -5,6 +5,8 @@ SPLIT = ("u3a","u3b","u4")
 
 
 def admission(action, ch, side, second):
+    if action == "sym30":
+        return ch not in ("N", "S") or not 0 <= second < 600 or second % 60 < 30
     if action in ("east40", "west40"):
         if ch not in ("N","S") or not 0 <= second < 600:
             return True
