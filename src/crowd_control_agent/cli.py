@@ -40,6 +40,10 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "paper_b_bund_v2_pilot_draft":
+            from .experiments.waterfront.pilot_v2 import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
         if preset.get("benchmark") == "paper_b_bund_timing":
             if args.stage == "report":
                 from .analysis.waterfront_timing import command
