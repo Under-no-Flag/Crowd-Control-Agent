@@ -208,19 +208,26 @@ def _screen(net, polys, targets, samples):
                 raise ValueError(f"Unreachable {aid} {key}")
             if aid == "u0":
                 routes[key]["open"] = route
-            blocked_open = aid != "u0" and any(
-                ch and not ever_open(ch, s) for ch, s, _ in routes[key]["open"]["crossings"]
-            )
             routes[key]["actions"][aid] = dict(wait_permitted=route)
+            if aid == "u0":
+                continue
+            blocked_open = any(not ever_open(ch, s) for ch, s, _ in routes[key]["open"]["crossings"])
+            # Northern B1 walkers can approach closed Stair04 even when the centroid uses Stair05.
+            near_closed_down = aid in ("u2", "u4") and origin == "up_B1" and goal == "WT_west"
+            if not (blocked_open or guided or near_closed_down):
+                continue
             for ch, side, _ in route["crossings"]:
-                if ch in GUIDE_CHANNELS and (
-                        blocked_open or not rules_v3.admission(aid, ch, 1-side, 0)):
-                    # Approach the open entrance on the current floor before crossing.
-                    turns = orders[aid].setdefault(key, [])
-                    for end in ("ab" if side == 0 else "ba"):
-                        turn = "WG_" + end + ch
-                        if not turns or turns[-1] != turn:
-                            turns.append(turn)
+                if ch not in GUIDE_CHANNELS:
+                    continue
+                turns = orders[aid].setdefault(key, [])
+                ends = "ab" if side == 0 else "ba"
+                if ch == "3" and side == 1:
+                    # WG_a3 would force a U-turn on LowerPromenade after descent.
+                    ends = "b"
+                for end in ends:
+                    turn = "WG_" + end + ch
+                    if not turns or turns[-1] != turn:
+                        turns.append(turn)
     lag = {}
     for name in crossing.STRIPS:
         legs = [v["open"]["crossings"][0][2] for k, v in routes.items() if k.startswith(name+">")]

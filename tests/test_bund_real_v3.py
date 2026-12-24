@@ -50,7 +50,7 @@ def test_endpoints_and_clock():
                     assert rules.admission(aid, ch, d, k/5) == expected
 
 
-@pytest.fixture(scope="module", params=["l0", "l1"])
+@pytest.fixture(scope="module", params=["l0", "l1", "l1c"])
 def matrix(request):
     ctx, screen = v3.prepare(ROOT, config(request.param))
     return request.param, ctx, screen, dict(v3.jobs(ctx))
@@ -171,9 +171,9 @@ def test_replay_widened_exit(tmp_path, declared, visited, missing):
 
 def test_matrix(matrix):
     stage, ctx, screen, work = matrix
-    assert len(work) == ctx.preset["total_branches_planned"] == (12 if stage == "l0" else 36)
-    if stage == "l1":
-        assert ctx.histories["l1_low_u0"]["west_exit_scale"] == 0.12
+    assert len(work) == ctx.preset["total_branches_planned"] == {"l0": 12, "l1": 36, "l1c": 18}[stage]
+    if stage in ("l1", "l1c"):
+        assert ctx.histories[f"{stage}_low_u0"]["west_exit_scale"] == (0.12 if stage == "l1" else 0.08)
         assert ctx.preset["seeds"] == [99000101]
         assert (ctx.preset["default_workers"], ctx.preset["simulation_threads"]) == (1, 4)
     assert ctx.adapter.capacity["resource_units"] == v3.UNITS == dict(u0=0, u1=1, u2=2, u3=2, u4=3, u5=3)
@@ -184,17 +184,24 @@ def test_matrix(matrix):
         for aid, plan in route["actions"].items():
             blocked = any(not any(rules.admission(aid, ch, d, t) for t in range(120))
                           for ch, d, _ in route["open"]["crossings"])
+            guided = aid in ("u2", "u3", "u4", "u5") and key in v3.GUIDE_6
+            near_closed_down = aid in ("u2", "u4") and key == "up_B1>WT_west"
+            orders = ctx.geometry["orders"][aid]
+            if not (blocked or guided or near_closed_down):
+                assert key not in orders
             turns = []
             for ch, d, _ in plan["wait_permitted"]["crossings"]:
                 assert any(rules.admission(aid, ch, d, t) for t in range(120))
                 if aid not in ("u0", "u1"):
                     assert (ch, d) not in (("5", 0), ("6", 0))
-                if ch in "3456789" and (blocked or not rules.admission(aid, ch, 1-d, 0)):
+                if ch in "3456789" and (blocked or guided or near_closed_down):
                     for side in ("ba" if d else "ab"):
+                        if (ch, d, side) == ("3", 1, "a"):
+                            continue
                         turn = "WG_" + side + ch
                         if not turns or turns[-1] != turn:
                             turns.append(turn)
-            assert ctx.geometry["orders"][aid].get(key, []) == turns
+            assert orders.get(key, []) == turns
             assert all(t in ctx.geometry["guide_portals"] for t in turns)
     assert ctx.geometry["orders"]["u0"] == ctx.geometry["orders"]["u1"] == {}
     assert ctx.geometry["targets"]["WT_a6"]["floor"] == geometry.LOW
@@ -204,9 +211,12 @@ def test_matrix(matrix):
     for aid in ("u2", "u3", "u4", "u5"):
         orders = ctx.geometry["orders"][aid]
         if aid in ("u2", "u4"):
-            assert orders["up_V1>WT_north"] == orders["up_B1>WT_north"] == ["WG_b3", "WG_a3"]
+            assert orders["up_V1>WT_north"] == orders["up_B1>WT_north"] == ["WG_b3"]
+            assert orders["up_B1>WT_west"] == orders["up_V1>WT_west"] == ["WG_b5", "WG_a5"]
         else:
+            assert "up_B1>WT_north" not in orders
             assert orders["east>WT_b4"] == ["WG_a3", "WG_b3"]
+        assert "up_V2>WT_west" not in orders
         assert "up_B2>WT_south" not in orders
         south = screen["paths"]["up_B2>WT_south"]["actions"][aid]["wait_permitted"]
         assert south["crossings"][0][:2] == ("8", 1)
@@ -234,7 +244,8 @@ def test_matrix(matrix):
         rows = job["rows"]
         assert len(rows) == {"l0_cy_vert": 3050, "l0_surge_meter": 3800, "l1_low_u0": 638,
                              "l1_cross_only": 2400, "l1_meter_crit": 3120, "l1_north_blind": 3750,
-                             "l1_outer_meter": 3050, "l1_dual_surge": 4650}[hid]
+                             "l1_outer_meter": 3050, "l1_dual_surge": 4650,
+                             "l1c_low_u0": 472, "l1c_north_u2": 3500, "l1c_meter_u5": 3100}[hid]
         arrivals = [r for r in rows if r["group"].startswith("lo_up_")]
         assert len(arrivals) == cell["lower_to_upper_people"]
         assert all(900 <= r["at"] < 900 + cell["crossing_window_s"] * v3.FPS for r in arrivals)
@@ -248,7 +259,7 @@ def test_matrix(matrix):
         assert len(east) == cell["eastbound_people"]
         assert all(r["goal"] != "WT_b4" and r["at"] < 900 + cell["crossing_window_s"]*5 for r in east)
         assert sum(r["goal"] in v3.UPPER_GOALS for r in east) == int(len(east)*cell["eastbound_upper_share"])
-        if hid != "l1_low_u0":
+        if hid not in ("l1_low_u0", "l1c_low_u0"):
             ground.add(job["preissue_ground_digest"])
             visible.add(digest([(r["group"], r["xyz"]) for r in upper if r["group"].startswith("up_V")]))
             assert sum(r["kind"] != "upper" and r["at"] < 900 for r in rows) == 150
@@ -293,7 +304,7 @@ def test_prefix_scope(matrix):
                    receipt={"receipt": {"prefix_sha256": hid}})
         v3._check_prefixes(prefixes, ctx, key, job, rec)
         assert prefixes["packets"][hid + "/" + seed] == hid
-    assert len(prefixes["ground"]) == (2 if stage == "l1" else 1)
+    assert len(prefixes["ground"]) == (2 if stage in ("l1", "l1c") else 1)
     assert len(prefixes["packets"]) == len(ctx.histories)
     with pytest.raises(ValueError, match="camera packet"):
         v3._check_prefixes(prefixes, ctx, key, job, dict(rec, packet_sha256="changed"))
@@ -302,7 +313,7 @@ def test_prefix_scope(matrix):
                            dict(rec, preissue_ground_digest="changed"))
 
 
-@pytest.mark.parametrize("stage,count", [("l0", 12), ("l1", 36)])
+@pytest.mark.parametrize("stage,count", [("l0", 12), ("l1", 36), ("l1c", 18)])
 def test_cli(stage, count, tmp_path):
     result = subprocess.run([sys.executable, "-m", "crowd_control_agent.cli", "plan", "--preset",
                              "bund_r4_real_v3_"+stage, "--out", str(tmp_path)],
