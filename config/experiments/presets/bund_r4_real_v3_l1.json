@@ -1,0 +1,168 @@
+{
+  "id": "bund_r4_real_v3_l1",
+  "benchmark": "paper_b_bund_real_v3_probe",
+  "track": "B",
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false,
+  "retain_transient_native": false,
+  "default_workers": 1,
+  "simulation_threads": 4,
+  "dt_s": 0.2,
+  "fps": 5,
+  "issue_s": 180,
+  "controls_s": 600,
+  "follow_up_s": 900,
+  "model": "models/bund/bund_v2041_r4.mm",
+  "model_sha256": "fa39e683f72eeafbb8890f8179c1c094da32f51fdf57762f955dbbf114798c0b",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "actions": [
+    "u0",
+    "u1",
+    "u2",
+    "u3",
+    "u4",
+    "u5"
+  ],
+  "seeds": [
+    99000101
+  ],
+  "preissue_fixed": {
+    "east_crossing_rate_people_min": 20.0,
+    "west_crossing_rate_people_min": 15.0,
+    "promenade_rate_people_min": 15.0
+  },
+  "total_branches_planned": 36,
+  "cells": [
+    {
+      "id": "l1_low_u0",
+      "visible_upper_stock": {
+        "V1": 50,
+        "V2": 70,
+        "V3": 50
+      },
+      "blind_upper_stock": {
+        "B1": 60,
+        "B2": 70,
+        "B3": 70
+      },
+      "upper_residual_dwell_s": 180.0,
+      "west_exit_scale": 0.12,
+      "eastbound_people": 16,
+      "crossing_window_s": 300,
+      "eastbound_upper_share": 0.6,
+      "westbound_extra_people": 10,
+      "lower_to_upper_people": 0,
+      "promenade_lateral_people": 200,
+      "preissue": {
+        "east_crossing_rate_people_min": 2.0,
+        "west_crossing_rate_people_min": 2.0,
+        "promenade_rate_people_min": 10.0
+      }
+    },
+    {
+      "id": "l1_cross_only",
+      "visible_upper_stock": {
+        "V1": 150,
+        "V2": 200,
+        "V3": 150
+      },
+      "blind_upper_stock": {
+        "B1": 100,
+        "B2": 120,
+        "B3": 120
+      },
+      "upper_residual_dwell_s": 180.0,
+      "west_exit_scale": 0.3,
+      "eastbound_people": 480,
+      "crossing_window_s": 270,
+      "eastbound_upper_share": 0.5,
+      "westbound_extra_people": 480,
+      "lower_to_upper_people": 100,
+      "promenade_lateral_people": 350
+    },
+    {
+      "id": "l1_meter_crit",
+      "visible_upper_stock": {
+        "V1": 150,
+        "V2": 200,
+        "V3": 150
+      },
+      "blind_upper_stock": {
+        "B1": 350,
+        "B2": 400,
+        "B3": 250
+      },
+      "upper_residual_dwell_s": 112.0,
+      "west_exit_scale": 0.78,
+      "eastbound_people": 620,
+      "crossing_window_s": 285,
+      "eastbound_upper_share": 0.72,
+      "westbound_extra_people": 160,
+      "lower_to_upper_people": 200,
+      "promenade_lateral_people": 490
+    },
+    {
+      "id": "l1_north_blind",
+      "visible_upper_stock": {
+        "V1": 150,
+        "V2": 200,
+        "V3": 150
+      },
+      "blind_upper_stock": {
+        "B1": 820,
+        "B2": 620,
+        "B3": 180
+      },
+      "upper_residual_dwell_s": 65.0,
+      "west_exit_scale": 0.32,
+      "eastbound_people": 440,
+      "crossing_window_s": 270,
+      "eastbound_upper_share": 0.75,
+      "westbound_extra_people": 300,
+      "lower_to_upper_people": 300,
+      "promenade_lateral_people": 440
+    },
+    {
+      "id": "l1_outer_meter",
+      "visible_upper_stock": {
+        "V1": 150,
+        "V2": 200,
+        "V3": 150
+      },
+      "blind_upper_stock": {
+        "B1": 350,
+        "B2": 400,
+        "B3": 250
+      },
+      "upper_residual_dwell_s": 115.0,
+      "west_exit_scale": 0.7,
+      "eastbound_people": 560,
+      "crossing_window_s": 280,
+      "eastbound_upper_share": 0.72,
+      "westbound_extra_people": 180,
+      "lower_to_upper_people": 200,
+      "promenade_lateral_people": 460
+    },
+    {
+      "id": "l1_dual_surge",
+      "visible_upper_stock": {
+        "V1": 150,
+        "V2": 200,
+        "V3": 150
+      },
+      "blind_upper_stock": {
+        "B1": 800,
+        "B2": 750,
+        "B3": 500
+      },
+      "upper_residual_dwell_s": 60.0,
+      "west_exit_scale": 0.8,
+      "eastbound_people": 1100,
+      "crossing_window_s": 240,
+      "eastbound_upper_share": 0.75,
+      "westbound_extra_people": 200,
+      "lower_to_upper_people": 250,
+      "promenade_lateral_people": 400
+    }
+  ]
+}

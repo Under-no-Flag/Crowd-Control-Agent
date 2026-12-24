@@ -1,0 +1,79 @@
+{
+  "id": "bund_r4_real_v3_l0",
+  "benchmark": "paper_b_bund_real_v3_probe",
+  "track": "B",
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false,
+  "retain_transient_native": false,
+  "default_workers": 1,
+  "simulation_threads": 4,
+  "dt_s": 0.2,
+  "fps": 5,
+  "issue_s": 180,
+  "controls_s": 600,
+  "follow_up_s": 900,
+  "model": "models/bund/bund_v2041_r4.mm",
+  "model_sha256": "fa39e683f72eeafbb8890f8179c1c094da32f51fdf57762f955dbbf114798c0b",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "actions": [
+    "u0",
+    "u1",
+    "u2",
+    "u3",
+    "u4",
+    "u5"
+  ],
+  "seeds": [
+    99000101
+  ],
+  "preissue_fixed": {
+    "east_crossing_rate_people_min": 20.0,
+    "west_crossing_rate_people_min": 15.0,
+    "promenade_rate_people_min": 15.0
+  },
+  "total_branches_planned": 12,
+  "cells": [
+    {
+      "id": "l0_cy_vert",
+      "visible_upper_stock": {
+        "V1": 150,
+        "V2": 200,
+        "V3": 150
+      },
+      "blind_upper_stock": {
+        "B1": 350,
+        "B2": 400,
+        "B3": 250
+      },
+      "upper_residual_dwell_s": 110.0,
+      "west_exit_scale": 0.85,
+      "eastbound_people": 650,
+      "crossing_window_s": 300,
+      "eastbound_upper_share": 0.72,
+      "westbound_extra_people": 150,
+      "lower_to_upper_people": 250,
+      "promenade_lateral_people": 350
+    },
+    {
+      "id": "l0_surge_meter",
+      "visible_upper_stock": {
+        "V1": 150,
+        "V2": 200,
+        "V3": 150
+      },
+      "blind_upper_stock": {
+        "B1": 650,
+        "B2": 550,
+        "B3": 250
+      },
+      "upper_residual_dwell_s": 85.0,
+      "west_exit_scale": 0.65,
+      "eastbound_people": 950,
+      "crossing_window_s": 250,
+      "eastbound_upper_share": 0.72,
+      "westbound_extra_people": 150,
+      "lower_to_upper_people": 200,
+      "promenade_lateral_people": 400
+    }
+  ]
+}
