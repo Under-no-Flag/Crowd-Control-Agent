@@ -1,0 +1,82 @@
+\documentclass{article}
+\def\pageht{165}
+\input{common.tex}
+\tikzset{idle/.style={point,draw=grayA,fill=white,line width=.55pt},
+ rankdot/.style={point,draw=tealA,fill=white,line width=.7pt},
+ inbox/.style={rectangle,fill=tealA,draw=white,minimum size=1.68mm,line width=.32pt},
+ paid/.style={point,draw=ink,minimum size=2.8mm,line width=.75pt},
+ test/.style={diamond,minimum size=2.33mm,draw=white,fill=amber,line width=.3pt}}
+\newcommand{\score}[4]{%
+ \ifdim #3pt=0pt
+    \node[idle] at (#1,#2,-1){};
+ \else\ifnum #4=1
+    \draw[amber,line width=1.1pt] (#1,#2,-1)--(#1,#2,1)node[query]{};
+ \else
+    \draw[tealA!72,line width=.6pt] (#1,#2,-1)--(#1,#2,{2*#3-1})node[rankdot]{};
+ \fi\fi}
+\newcommand{\activation}[4]{\filldraw[fill=tealA!12,draw=tealA,line width=.72pt] (#1,#2) rectangle (#3,#4);}
+\newcommand{\band}[2]{\fill[tealA!12] (43,#1) rectangle (134,#2);
+ \foreach \h in {#1,#2}{\draw[tealA,line width=.72pt] (43,\h)--(134,\h);}}
+\newcommand{\reading}[5]{%
+ \ifnum #3=1 \node[inbox] at (#1,#2){};\else\node[idle] at (#1,#2){};\fi
+ \ifnum #4=1 \node[paid] at (#1,#2){};\fi
+ \ifnum #5=1 \node[test] at (#1,#2){};\fi}
+\newcommand{\cover}[3]{%
+ \ifnum #3=0 \node[idle,minimum size=1.15mm] at (#2,0){};
+ \else \draw[#1,line width=1.1pt](#2,0)--(#2,#3)node[point,fill=#1,minimum size=1.7mm]{};\fi}
+\begin{document}
+\begin{plate}
+\panel{3}{6}{a}{Query value over the remaining scenarios}
+\node[anchor=east,note] at (180,5.3){Fuzimiao v14 \quad/\quad A5o};
+\node[idle] at (35,12){};
+\node[tick,anchor=west] at (37,12){No candidate};
+\node[rankdot] at (62,12){};
+\node[tick,anchor=west] at (64,12){Best score per scenario, scaled to the step maximum};
+\node[query] at (133,12){};
+\node[tick,anchor=west] at (136,12){Next query};
+\foreach \n/\xpos/\pairs/\w/\u/\gain in {8/30/149/3/1/10.74,14/90/40/2/1/2.43,17/150/37/2/3/1.70}{
+ \node[subhead] at (\xpos,19){\n\ simulations \enspace\textperiodcentered\enspace \pairs\ pairs};
+ \begin{scope}[shift={(\xpos,42.3)},smallspace]
+  % Stock in [43,134], inflow in [91,135]. Scores 0 to 1 map to z=-1 to 1.
+  \boxaxes{-.84615/50,.03297/90,.91209/130}{-.81818/95,-.13636/110,.77273/130}{-1/0,0/0.5,1/1}
+  \node[rotate=-11,yshift=-6mm] at (0,-1,-1){Stock};
+  \node[rotate=36.5,yshift=-7.2mm] at (1,0,-1){Inflow};
+  \input{data/scores\n.tex}
+ \end{scope}
+ \node[subhead,text=amber] at (\xpos,68){Next \enspace \(w_{\w}, u_{\u}\) \quad/\quad score \gain};}
+\panel{3}{75}{b}{Leading rule in the two observable coordinates}
+\node[idle] at (39,81){};
+\node[tick,anchor=west] at (41,81){Outside};
+\node[inbox] at (61,81){};
+\node[tick,anchor=west] at (63,81){Covered};
+\node[paid] at (84,81){};
+\node[tick,anchor=west] at (86.5,81){Tested for this action};
+\node[test] at (122,81){};
+\node[tick,anchor=west] at (124.5,81){Proposed checks};
+\foreach \n/\xx/\u/\gr/\nc in {8/13/4/2/9,14/72/4/2/17,17/131/2/1/19}{
+ \node[subhead,text=blueA] at ({\xx+23.66},88){\(u_{\u}\) \quad\textperiodcentered\quad \(C_{\gr}\) \quad\textperiodcentered\quad \nc/32 covered};
+ \begin{scope}[shift={({\xx-22.36},174.42)},x=.52mm,y=.62mm]
+  \draw[axisline] (43,135)--(43,91)--(134,91);
+  \foreach \k in {50,70,90,110,130}{\draw[axisline] (\k,91)--++(0,-.85mm)node[tick,below=.65mm]{\k};}
+  \foreach \k in {95,105,115,125,135}{\draw[axisline] (43,\k)--++(-.85mm,0)node[tick,left=.7mm]{\k};}
+  \input{data/rule\n.tex}
+ \end{scope}
+ \node at ({\xx+23.66},126){Blind-area stock (people)};}
+\node[rotate=90] at (3,104.4){Inflow (people/min)};
+\panel{3}{134}{c}{Candidate coverage through search}
+\begin{scope}[shift={(9,153)},x=3.78mm,y=.55mm]
+ \draw[axisline] (1,27)--(1,-2)--(29,-2);
+ \foreach \k in {2,8,14,17,22,28}{\draw[axisline] (\k,-2)--++(0,-.9mm)node[tick,below=.6mm]{\k};}
+ \foreach \h in {0,10,20}{\draw[axisline] (1,\h)--++(-.9mm,0)node[tick,left=.7mm]{\h};}
+ \input{data/coverage.tex}
+ \foreach \x/\u/\col in {10/4/blueA,16/5/amber,24/2/tealA}{
+    \node[text=\col,subhead] at (\x,25){\(u_{\u}\)};}
+\end{scope}
+\node[rotate=90] at (3,146.5){Scenarios};
+\node at (65.7,162){Search simulations used};
+\node[anchor=west,subhead] at (125,139){Independent confirmation};
+\node[anchor=west,body] at (125,146){\(w_{13}\) and \(w_8\) \enspace\textperiodcentered\enspace 4 simulations};
+\node[anchor=west,subhead,text=tealA] at (125,152.5){Rule passed \enspace\textperiodcentered\enspace 19/32 covered};
+\node[anchor=west,note] at (125,159){Held-out reading outside the rule};
+\end{plate}
+\end{document}

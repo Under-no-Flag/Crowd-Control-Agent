@@ -1,0 +1,61 @@
+\documentclass{article}
+\def\pageht{158}
+\input{common.tex}
+\definecolor{hullBlue}{HTML}{145782}
+\definecolor{hullTeal}{HTML}{00846C}
+\tikzset{wire/.style={draw=blueA,line width=.31pt,opacity=.46},wireB/.style={draw=blueA,line width=.39pt,opacity=.52}}
+\newcommand\interval[4]{\draw[#1,line width=1.82pt] (#3,#2)--(#4,#2);
+ \foreach \val in {#3,#4}{\draw[#1,line width=.65pt] (\val,#2)++(0,-.7mm)--++(0,1.4mm);}}
+\begin{document}
+\begin{plate}
+\panel{3}{6}{a}{Joint residual set after 6 queries}
+\panel{94}{6}{b}{Local recovery after query 7}
+\node[note,anchor=west] at (8,11.8){Scenario 17 \quad/\quad three actions};
+\node[note,anchor=west] at (99,11.8){Action \(u_5\) \quad/\quad three scenarios};
+% Same vertical coordinate in both projections. Coordinates are scaled by 0.17 and 0.85 respectively.
+\begin{scope}[shift={(42,44)},space]
+ \boxaxes{-.88235/-0.15,0/0,.88235/0.15}{-.88235/-0.15,0/0,.88235/0.15}{-.88235/-0.15,0/0,.88235/0.15}
+ \names{\(f(17,u_2)\)}{\(f(17,u_4)\)}{\(f(17,u_5)\)}
+ \input{data/joint.tex}
+\end{scope}
+\begin{scope}[shift={(133,44)},space]
+ \boxaxes{-.94118/-0.8,0/0,.94118/0.8}{-.94118/-0.8,0/0,.94118/0.8}{-.94118/-0.8,0/0,.94118/0.8}
+ \names{\(f(0,u_5)\)}{\(f(4,u_5)\)}{\(f(17,u_5)\)}
+ \input{data/local.tex}
+\end{scope}
+\node[subhead,anchor=west,text=blueA] at (8,81){Solid \enspace\textperiodcentered\enspace six sample constraints};
+\node[note,anchor=west] at (8,85.6){Mesh \enspace\textperiodcentered\enspace initial RKHS ball};
+\node[subhead,anchor=west,text=tealA] at (99,81){Green cap \enspace\textperiodcentered\enspace feasible above the sample lower bound};
+\node[note,anchor=west] at (99,85.6){Blue \enspace\textperiodcentered\enspace original ball \qquad Mesh \enspace\textperiodcentered\enspace expanded ball};
+\panel{3}{95}{c}{Hard-channel residual at scenario 17}
+\panel{97}{95}{d}{Radius by action}
+\foreach \n/\c/\x in {6/blueA/15,7/tealA/42}{
+ \draw[\c,line width=1.8pt] (\x,101)--++(6.6,0)node[anchor=west,xshift=1.4mm,tick]{\n\ queries};}
+\begin{scope}[shift={(25.5,135.3)},x=68.8mm,y=5.28mm]
+ \fill[amber!15] (.689257,-.5) rectangle (.844077,5.6);
+ \draw[amber,dashed,line width=.7pt] (.689257,-.5)--(.689257,5.6);
+ \node[tick,text=amber] at (.767,6.1){New sample};
+ \draw[axisline] (-.21,5.6)--(-.21,-.5)--(.9,-.5);
+ \draw[axisline] (0,-.5)--(0,5.6);
+ \foreach \k in {0,1,...,5}{\draw[axisline] (-.21,\k)--++(-.9mm,0)node[tick,left=.7mm]{\(u_{\k}\)};}
+ \foreach \k in {-0.2,0,0.2,0.4,0.6,0.8}{\draw[axisline] (\k,-.5)--++(0,-.9mm)node[tick,below=.7mm]{\(\k\)};}
+ \input{data/ranges.tex}
+ \draw[amber,{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]},line width=.65pt] (.158045,5)--(.689257,5)node[midway,below=1.7mm,text=amber,tick]{Gap \ 0.531};
+\end{scope}
+\node at (49.2,146.5){Admissible residual};
+\begin{scope}[shift={(104.6,138)},x=2.62mm,y=33.8mm]
+ \draw[axisline] (2,.95)--(2,0)--(28,0);
+ \draw[amber,dashed,line width=.7pt] (7,0)--(7,.95);
+ \foreach \n in {2,7,12,16,20,24,28}{\draw[axisline] (\n,0)--++(0,-.9mm)node[tick,below=.7mm]{\n};}
+ \foreach \r in {0,0.2,0.4,0.6,0.8}{\draw[axisline] (2,\r)--++(-.9mm,0)node[tick,left=.7mm]{\(\r\)};}
+ \input{data/radii.tex}
+ \fill[tealA] (7,.797389) circle (1.9pt);
+ \node[subhead,anchor=west,text=tealA] at (8,.678){\(u_5\) \enspace 0.7974 at query 7};
+ \node[subhead,anchor=west,text=blueA] at (9,.24){\(u_0\)--\(u_4\) \enspace 0.1592};
+\end{scope}
+\node[rotate=90] at (100.5,122){RKHS radius};
+\node at (144,146.5){Search simulations used};
+\node[note,anchor=west] at (3,154){Fuzimiao v09 \quad/\quad Hard-constraint residuals in transformed units};
+\node[note,anchor=east] at (180,154){A5o \enspace\textperiodcentered\enspace 28 search + 4 confirmation runs};
+\end{plate}
+\end{document}

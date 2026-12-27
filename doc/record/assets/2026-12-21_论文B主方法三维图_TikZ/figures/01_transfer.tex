@@ -1,0 +1,78 @@
+\documentclass{article}
+\def\pageht{177}
+\input{common.tex}
+\usepackage{amssymb}
+\definecolor{foldBlue}{HTML}{689BC7}
+\definecolor{foldGreen}{HTML}{62C3B4}
+\definecolor{d0}{HTML}{1D2E88}\definecolor{d1}{HTML}{2052D3}
+\definecolor{d2}{HTML}{148BEF}\definecolor{d3}{HTML}{05C7E6}
+\definecolor{d4}{HTML}{12D4A0}\definecolor{d5}{HTML}{7ADD59}
+\definecolor{d6}{HTML}{F0E43B}\definecolor{d7}{HTML}{FF9926}
+\definecolor{d8}{HTML}{F33B1C}\definecolor{d9}{HTML}{DB0B19}
+\definecolor{d10}{HTML}{8E0017}
+\newcommand\mapframe[6]{%
+ \node at (#1,#2){\includegraphics[width=56.5mm]{maps/w5_#3_#4.png}};
+ \node[fill=white,fill opacity=.92,text opacity=1,inner sep=.6mm,subhead] at ({#1+#6},#2){#5 crossings};}
+\newcommand\scatteraxes[4]{%
+ \draw[axisline] (#1,#4)--(#1,#3)--(#2,#3);
+ \draw[gridline] (0,#3)--(0,#4);
+ \draw[axisline,dashed] (#1,0)--(#2,0);}
+\newcommand\xtickat[3]{\draw[axisline] (#1,#2)--++(0,-.9mm)node[tick,below=.6mm]{\(#3\)};}
+\newcommand\ytickat[3]{\draw[axisline] (#1,#2)--++(-.9mm,0)node[tick,left=.7mm]{\(#3\)};}
+\begin{document}
+\begin{plate}
+\panel{3}{6}{a}{Bottleneck switching}
+\node[anchor=west] at (8,12){\(z=\max(-x,y^\prime)\)};
+\begin{scope}[shift={(36,42)},x={(19mm,-4mm)},y={(9.5mm,6.7mm)},z={(0mm,15.5mm)}]
+ \boxaxes{-1/-1,0/0,1/1}{-1/-1,0/0,1/1}{-1/-1,0/0,1/1}
+ \names{Relief \(x\)}{Other load \(y^\prime\)}{Net change \(z\)}
+ % Exact faces where the two terms in the maximum dominate.
+ \fill[foldBlue] (-1,-1,1)--(1,-1,-1)--(-1,1,1)--cycle;
+ \fill[foldGreen] (1,1,1)--(1,-1,-1)--(-1,1,1)--cycle;
+ \foreach \t in {-1,-.875,...,1}{
+    \draw[white,line width=.27pt] (\t,-1,-\t)--(\t,-\t,-\t)--(\t,1,1);
+    \draw[white,line width=.27pt] (-1,\t,1)--(-\t,\t,\t)--(1,\t,\t);}
+ \draw[ink,line width=1.1pt] (-1,1,1)--(1,-1,-1);
+\end{scope}
+\node[subhead,text=blueA,anchor=west] at (8,78){Original bottleneck};
+\node[subhead,text=tealA,anchor=west] at (43,78){New bottleneck};
+\node[note,anchor=west] at (8,83){The two planes meet where the loads tie.};
+\panel{84}{6}{b}{Fuzimiao \enspace\textperiodcentered\enspace 3,840 macro predictions}
+\panel{84}{50}{c}{Itaewon \enspace\textperiodcentered\enspace 3,520 macro predictions}
+\foreach \h/\switches/\losses in {11/1{,}988/87,55/1{,}714/3}{
+ \node[subhead,text=tealA,anchor=west] at (98,\h){\switches\ switches};
+ \node[anchor=east,text=amber,tick] at (179,\h){\(\blacktriangle\)\enspace\losses\ local gains with net loss};
+ \node[rotate=90,lab] at (87,{\h+14}){Net change \(z\)};}
+\begin{scope}[shift={(100.199,27.536)},x=36.65158mm,y=5.48628mm]
+ \scatteraxes{-.06}{2.15}{-1.65}{2.36}
+ \foreach \x in {0,.25,.5,.75,1,1.25,1.5,1.75,2}{\xtickat{\x}{-1.65}{\pgfmathprintnumber[fixed,precision=2,fixed zerofill]{\x}}}
+ \foreach \y in {-1,0,1,2}{\ytickat{-.06}{\y}{\y}}
+ \input{data/fzm-transfer.tex}
+\end{scope}
+\node at (138.5,44.2){Original bottleneck relief \(x\)};
+% The Itaewon panel uses asinh(value/0.4), ticks report the original quantities.
+\begin{scope}[shift={(133.497,68.7)},x=6.8732mm,y=1.85804mm]
+ \scatteraxes{-5.16482}{6.62007}{-6.62007}{5.22039}
+ \foreach \p/\k in {-3.91242/-10,-1.64723/-1,0/0,1.64723/1,3.91242/10,6.21461/100}{\xtickat{\p}{-6.62007}{\k}}
+ \foreach \p/\k in {-6.21461/-100,-3.91242/-10,-1.64723/-1,0/0,1.64723/1,3.91242/10}{\ytickat{-5.16482}{\p}{\k}}
+ \input{data/itw-transfer.tex}
+\end{scope}
+\node at (138.5,88.7){Original bottleneck relief \(x\) \quad (asinh axes)};
+\panel{3}{95}{d}{MassMotion replay \enspace\textperiodcentered\enspace Fuzimiao v09, scenario 5}
+\node[note,anchor=east] at (179,94){60 s means \quad/\quad \(390\times210\) m};
+\node[subhead] at (59,100){Wende Bridge \quad 550--610 s};
+\node[subhead] at (139,100){Wenyuan Bridge \quad 711--771 s};
+\node[subhead,align=center] at (11.7,118.5){Status quo\\[1mm]\(u_0\)};
+\node[subhead,align=center] at (11.7,151.5){Southbound\\Wende \(u_4\)};
+\mapframe{59}{118.5}{u0}{610}{85}{-7}
+\mapframe{59}{151.5}{u4}{610}{50}{-7}
+\mapframe{139}{118.5}{u0}{771}{0}{8}
+\mapframe{139}{151.5}{u4}{771}{31}{8}
+\node[anchor=west] at (24,170.5){Mean density (people/m\(^{2}\))};
+\foreach \a/\b/\ca/\cb in {0/.075/d0/d1,.075/.17/d1/d2,.17/.26/d2/d3,.26/.35/d3/d4,.35/.43/d4/d5,.43/.52/d5/d6,.52/.60/d6/d7,.60/.70/d7/d8,.70/.81/d8/d9,.81/1/d9/d10}{
+ \shade[left color=\ca,right color=\cb] ({76+92*\a},169.2) rectangle ({76+92*\b+.05},171.5);}
+\draw[axisline] (76,169.2) rectangle (168,171.5);
+\foreach \v in {0,.05,.10,.15,.20,.25}{
+ \draw[axisline] ({76+368*\v},171.5)--++(0,.75) node[tick,below=.6mm]{\pgfmathprintnumber[fixed,precision=2,fixed zerofill]{\v}};}
+\end{plate}
+\end{document}
