@@ -1,0 +1,1858 @@
+{
+  "schema_version": 1,
+  "math_font_package": "newtxmath",
+  "fonts": {
+    "title": {
+      "size_pt": 8.32,
+      "weight": "bold",
+      "face": "Arial",
+      "color": "#111318",
+      "leading": 1.06
+    },
+    "head": {
+      "size_pt": 7.4,
+      "weight": "bold",
+      "face": "Arial",
+      "color": "#111318",
+      "leading": 1.06
+    },
+    "sub": {
+      "size_pt": 6.8,
+      "weight": "bold",
+      "face": "Arial",
+      "color": "#111318",
+      "leading": 1.06
+    },
+    "body": {
+      "size_pt": 6.05,
+      "weight": "normal",
+      "face": "Arial",
+      "color": "#111318",
+      "leading": 1.06
+    },
+    "label": {
+      "size_pt": 5.86,
+      "weight": "bold",
+      "face": "Arial",
+      "color": "#111318",
+      "leading": 1.06
+    },
+    "small": {
+      "size_pt": 5.44,
+      "weight": "normal",
+      "face": "Arial",
+      "color": "#111318",
+      "leading": 1.06
+    },
+    "tiny": {
+      "size_pt": 5.07,
+      "weight": "bold",
+      "face": "Arial",
+      "color": "#111318",
+      "leading": 1.06
+    },
+    "formula": {
+      "size_pt": 7.16,
+      "weight": "normal",
+      "face": "Arial",
+      "color": "#111318",
+      "leading": 1.06
+    },
+    "math": {
+      "size_pt": 8.23,
+      "weight": "normal",
+      "face": "Arial",
+      "color": "#111318",
+      "leading": 1.06
+    },
+    "tag": {
+      "size_pt": 5.2,
+      "weight": "bold",
+      "face": "Arial",
+      "color": "#111318",
+      "leading": 1.06
+    },
+    "blue": {
+      "size_pt": 6,
+      "weight": "bold",
+      "face": "Arial",
+      "color": "#1137C5",
+      "leading": 1.06
+    },
+    "footer": {
+      "size_pt": 7.68,
+      "weight": "bold",
+      "face": "Arial",
+      "color": "#111318",
+      "leading": 1.06
+    }
+  },
+  "node_styles": {
+    "title": {
+      "shape": "text",
+      "line": "box",
+      "font": "title",
+      "padding_mm": 0
+    },
+    "head": {
+      "shape": "text",
+      "line": "box",
+      "font": "head",
+      "padding_mm": 0
+    },
+    "sub": {
+      "shape": "text",
+      "line": "box",
+      "font": "sub",
+      "padding_mm": 0
+    },
+    "body": {
+      "shape": "text",
+      "line": "box",
+      "font": "body",
+      "padding_mm": 0
+    },
+    "label": {
+      "shape": "text",
+      "line": "box",
+      "font": "label",
+      "padding_mm": 0
+    },
+    "small": {
+      "shape": "text",
+      "line": "box",
+      "font": "small",
+      "padding_mm": 0
+    },
+    "tiny": {
+      "shape": "text",
+      "line": "box",
+      "font": "tiny",
+      "padding_mm": 0
+    },
+    "formula": {
+      "shape": "text",
+      "line": "box",
+      "font": "formula",
+      "padding_mm": 0
+    },
+    "math": {
+      "shape": "text",
+      "line": "box",
+      "font": "math",
+      "padding_mm": 0
+    },
+    "tag": {
+      "shape": "text",
+      "line": "box",
+      "font": "tiny",
+      "padding_mm": 0
+    },
+    "blue": {
+      "shape": "text",
+      "line": "box",
+      "font": "blue",
+      "padding_mm": 0
+    },
+    "footer": {
+      "shape": "text",
+      "line": "box",
+      "font": "footer",
+      "padding_mm": 0
+    },
+    "frame": {
+      "shape": "rectangle",
+      "line": "box",
+      "font": "body",
+      "padding_mm": 0,
+      "fill": "#FFFFFF"
+    },
+    "soft": {
+      "shape": "rectangle",
+      "line": "hair",
+      "font": "body",
+      "padding_mm": 0,
+      "fill": "#FFFFFF"
+    },
+    "bar": {
+      "shape": "rectangle",
+      "line": "banner",
+      "font": "title",
+      "padding_mm": 0,
+      "fill": "#FFFFFF",
+      "gradient": {
+        "from": "#58C5FF",
+        "to": "#1993FA",
+        "angle_deg": 90
+      }
+    },
+    "action": {
+      "shape": "rectangle",
+      "line": "box",
+      "font": "sub",
+      "padding_mm": 0,
+      "fill": "#FFFFFF"
+    },
+    "bar-sub": {
+      "shape": "rectangle",
+      "line": "banner",
+      "font": "sub",
+      "padding_mm": 0,
+      "fill": "#FFFFFF",
+      "gradient": {
+        "from": "#58C5FF",
+        "to": "#1993FA",
+        "angle_deg": 90
+      }
+    },
+    "bar-title": {
+      "shape": "rectangle",
+      "line": "banner",
+      "font": "head",
+      "padding_mm": 0,
+      "fill": "#FFFFFF",
+      "gradient": {
+        "from": "#58C5FF",
+        "to": "#1993FA",
+        "angle_deg": 90
+      }
+    }
+  },
+  "line_styles": {
+    "box": {
+      "width_pt": 0.49,
+      "color": "#14161A",
+      "arrow": "none"
+    },
+    "hair": {
+      "width_pt": 0.35,
+      "color": "#8DB4D7",
+      "arrow": "none"
+    },
+    "flow": {
+      "width_pt": 0.56,
+      "color": "#14161A",
+      "arrow": "end",
+      "arrow_tip": "Triangle",
+      "tip_length_mm": 1.24842,
+      "tip_width_mm": 1.06116
+    },
+    "update": {
+      "width_pt": 0.72,
+      "color": "#153ED3",
+      "arrow": "end",
+      "arrow_tip": "Triangle",
+      "tip_length_mm": 1.36192,
+      "tip_width_mm": 1.15763
+    },
+    "grey": {
+      "width_pt": 0.53,
+      "color": "#9299A1",
+      "arrow": "end",
+      "arrow_tip": "Triangle",
+      "tip_length_mm": 1.24842,
+      "tip_width_mm": 1.06116
+    },
+    "banner": {
+      "width_pt": 0.34,
+      "color": "#1789F3",
+      "arrow": "none"
+    }
+  },
+  "sizes": {
+    "dim-observations": [
+      44.2623,
+      90.11349
+    ],
+    "dim-input": [
+      44.37579,
+      4.31274
+    ],
+    "dim-wende-sequence": [
+      15.09458,
+      17.9319
+    ],
+    "dim-sensors": [
+      9.98739,
+      12.48424
+    ],
+    "dim-divider": [
+      44.1488,
+      0.34048
+    ],
+    "dim-key": [
+      43.46784,
+      3.40479
+    ],
+    "dim-control-0": [
+      20.42875,
+      15.32156
+    ],
+    "dim-caption-0": [
+      21.2232,
+      3.17781
+    ],
+    "dim-output": [
+      45.39723,
+      5.67465
+    ],
+    "dim-generation": [
+      42.90038,
+      32.23203
+    ],
+    "dim-history": [
+      22.13115,
+      4.53972
+    ],
+    "dim-decision-time": [
+      20.42875,
+      4.53972
+    ],
+    "dim-history-axis": [
+      44.2623,
+      12.48424
+    ],
+    "dim-generate": [
+      41.87894,
+      4.19924
+    ],
+    "dim-matching": [
+      42.10593,
+      2.95082
+    ],
+    "dim-sample": [
+      22.35813,
+      4.31274
+    ],
+    "dim-project": [
+      17.70492,
+      4.31274
+    ],
+    "dim-scenario-plot": [
+      41.53846,
+      15.88903
+    ],
+    "dim-mapping": [
+      41.99243,
+      3.40479
+    ],
+    "dim-decision": [
+      42.90038,
+      29.96217
+    ],
+    "dim-hierarchy": [
+      41.99243,
+      3.63178
+    ],
+    "dim-cross": [
+      42.10593,
+      3.06431
+    ],
+    "dim-scenarios": [
+      41.42497,
+      2.38335
+    ],
+    "dim-query-grid": [
+      39.49559,
+      11.57629
+    ],
+    "dim-score-legend": [
+      40.63052,
+      6.4691
+    ],
+    "dim-timeline": [
+      45.17024,
+      8.51198
+    ],
+    "dim-shared-budget": [
+      44.37579,
+      4.42623
+    ],
+    "dim-caption-a": [
+      44.48928,
+      5.22068
+    ],
+    "dim-modelling": [
+      86.93569,
+      104.98108
+    ],
+    "dim-caption-b": [
+      84.89281,
+      5.22068
+    ],
+    "dim-macro": [
+      34.27491,
+      4.42623
+    ],
+    "dim-transfer": [
+      39.15511,
+      20.76923
+    ],
+    "dim-risk": [
+      37.45271,
+      2.95082
+    ],
+    "dim-base": [
+      18.49937,
+      2.49685
+    ],
+    "dim-baseline-bridges": [
+      16.343,
+      10.21438
+    ],
+    "dim-feature": [
+      38.24716,
+      3.63178
+    ],
+    "dim-residual": [
+      39.15511,
+      20.42875
+    ],
+    "dim-prior": [
+      38.36066,
+      2.61034
+    ],
+    "dim-residuals": [
+      36.20429,
+      10.10088
+    ],
+    "dim-residual-legend": [
+      37.22573,
+      2.38335
+    ],
+    "dim-residual-math": [
+      38.02018,
+      3.40479
+    ],
+    "dim-rkhs": [
+      39.15511,
+      20.20177
+    ],
+    "dim-rkhs-title": [
+      38.81463,
+      3.17781
+    ],
+    "dim-kernels": [
+      37.6797,
+      8.85246
+    ],
+    "dim-kernel-labels": [
+      38.70113,
+      2.95082
+    ],
+    "dim-norm": [
+      38.58764,
+      3.2913
+    ],
+    "dim-refresh": [
+      31.32409,
+      3.40479
+    ],
+    "dim-selection": [
+      31.32409,
+      6.24212
+    ],
+    "dim-choose": [
+      30.64313,
+      2.49685
+    ],
+    "dim-argmax": [
+      30.75662,
+      2.83733
+    ],
+    "dim-simulator": [
+      34.95586,
+      3.97226
+    ],
+    "dim-shot-0": [
+      12.48424,
+      10.44136
+    ],
+    "dim-loop-label": [
+      2.72383,
+      10.55485
+    ],
+    "dim-scope-arrow": [
+      1.81589,
+      5.78815
+    ],
+    "dim-score": [
+      33.36696,
+      4.53972
+    ],
+    "dim-sensitivity": [
+      39.94956,
+      23.94704
+    ],
+    "dim-sens-title": [
+      39.04161,
+      3.40479
+    ],
+    "dim-triangle": [
+      37.79319,
+      13.95965
+    ],
+    "dim-sensitivity-definition": [
+      38.58764,
+      3.97226
+    ],
+    "dim-related": [
+      39.94956,
+      19.18033
+    ],
+    "dim-related-title": [
+      39.2686,
+      4.19924
+    ],
+    "dim-variance-0": [
+      27.35183,
+      3.17781
+    ],
+    "dim-var-label-0": [
+      10.55485,
+      4.53972
+    ],
+    "dim-uncertainty": [
+      38.58764,
+      3.40479
+    ],
+    "dim-gain": [
+      39.94956,
+      21.90416
+    ],
+    "dim-gain-title": [
+      38.92812,
+      4.31274
+    ],
+    "dim-utility": [
+      39.04161,
+      7.49054
+    ],
+    "dim-baseline-0": [
+      24.96847,
+      3.17781
+    ],
+    "dim-price-0": [
+      9.53342,
+      3.17781
+    ],
+    "dim-budget": [
+      39.94956,
+      10.55485
+    ],
+    "dim-limit": [
+      38.02018,
+      3.85876
+    ],
+    "dim-balance": [
+      38.58764,
+      4.08575
+    ],
+    "dim-scenario-header": [
+      41.53846,
+      2.38335
+    ],
+    "dim-budget-port": [
+      0.22699,
+      0.22699
+    ],
+    "space-generate": [
+      41.99243,
+      3.74527
+    ],
+    "space-matching": [
+      42.10593,
+      2.61034
+    ],
+    "space-sample": [
+      22.35813,
+      4.19924
+    ],
+    "space-project": [
+      17.70492,
+      4.19924
+    ],
+    "space-scenario-plot": [
+      41.53846,
+      16.00252
+    ]
+  },
+  "layout_tokens_mm": {
+    "action-pitch": 21.67718,
+    "row-pitch": 20.42875,
+    "frame-pitch": 13.39218
+  },
+  "nodes": [
+    {
+      "id": "observations",
+      "size": "dim-observations",
+      "style": "soft",
+      "at_mm": [
+        22.9256,
+        54.13619
+      ],
+      "role": "group",
+      "ocr_ids": [
+        "crop-inputs-ocr-001"
+      ],
+      "text": ""
+    },
+    {
+      "id": "input",
+      "size": "dim-input",
+      "style": "head",
+      "relative": {
+        "of": "observations",
+        "dx": 0.0,
+        "dy": -48.91551
+      },
+      "latex": "\\resizebox{42.33291mm}{!}{Input: Local crowd observation sequence}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "wende-sequence",
+      "size": "dim-wende-sequence",
+      "style": "body",
+      "relative": {
+        "of": "observations",
+        "dx": -13.50567,
+        "dy": -33.70744
+      },
+      "latex": "\\resizebox{15.05485mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\foreach \\i in {0,...,4}{\n \\draw[fill=white] (2+4*\\i,25-5*\\i) rectangle ++(111,130);\n}\n\\node at (75,74) {\\includegraphics[width=12.71122mm,height=14.12989mm]{assets/wende.png}};\n\\draw (19,11.75) rectangle ++(112,124.5);\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (133,158);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "wenyuan-sequence",
+      "size": "dim-wende-sequence",
+      "style": "body",
+      "relative": {
+        "of": "observations",
+        "dx": 2.61034,
+        "dy": -33.70744
+      },
+      "latex": "\\resizebox{15.05485mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\foreach \\i in {0,...,4}{\n \\draw[fill=white] (2+4*\\i,25-5*\\i) rectangle ++(111,130);\n}\n\\node at (75,74) {\\includegraphics[width=12.71122mm,height=14.12989mm]{assets/wenyuan.png}};\n\\draw (19,11.75) rectangle ++(112,124.5);\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (133,158);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "sensors",
+      "size": "dim-sensors",
+      "style": "label",
+      "relative": {
+        "of": "observations",
+        "dx": 16.68348,
+        "dy": -33.70744
+      },
+      "latex": "\\resizebox{9.94767mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\foreach \\i in {0,1,2}{\\shade[bottom color=deep,top color=cyan!45!white] (1+8*\\i,24-10*\\i) rectangle ++(70,79);}\n\\node at (52,43) {Counts};\n\\node at (52,65) {Flows};\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (88,110);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "divider",
+      "size": "dim-divider",
+      "style": "body",
+      "relative": {
+        "of": "observations",
+        "dx": 0.0,
+        "dy": -21.67718
+      },
+      "latex": "\\resizebox{44.10908mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\draw[blue!25!gray,line width=.32pt] (0,1.5)--(389,1.5);\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (389,3);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "key",
+      "size": "dim-key",
+      "style": "tiny",
+      "relative": {
+        "of": "observations",
+        "dx": 0.0,
+        "dy": -19.18033
+      },
+      "text": "Bridge controls: Wende (left), Wenyuan (right)"
+    },
+    {
+      "id": "control-0",
+      "size": "dim-control-0",
+      "style": "tag",
+      "relative": {
+        "of": "observations",
+        "dx": -10.78184,
+        "dy": -8.85246
+      },
+      "latex": "\\resizebox{20.38903mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\node at (90,67.5) {\\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\n\\draw[white,line width=1.32pt] (18.8,101.8)--(28.2,113);\n\\draw[deep,line width=.68pt,arrows={{Triangle[length=.65mm,width=.58mm]}-{Triangle[length=.65mm,width=.58mm]}}] (18.8,101.8)--(28.2,113);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (53,98){Both};\n\\draw[white,line width=1.32pt] (150.55,24.9)--(163.1,32.6);\n\\draw[deep,line width=.68pt,arrows={{Triangle[length=.65mm,width=.58mm]}-{Triangle[length=.65mm,width=.58mm]}}] (150.55,24.9)--(163.1,32.6);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (128,37){Both};\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (180,135);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "caption-0",
+      "size": "dim-caption-0",
+      "style": "tiny",
+      "relative": {
+        "of": "control-0",
+        "dx": 0,
+        "dy": 9.53342
+      },
+      "latex": "$u_0$\\enspace Status quo",
+      "latex_reviewed": true
+    },
+    {
+      "id": "control-1",
+      "size": "dim-control-0",
+      "style": "tag",
+      "relative": {
+        "of": "control-0",
+        "dx": "action-pitch",
+        "dy": 0
+      },
+      "latex": "\\resizebox{20.38903mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\node at (90,67.5) {\\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\n\\draw[white,line width=1.32pt] (18.8,101.8)--(28.2,113);\n\\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (18.8,101.8)--(28.2,113);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (53,98){S};\n\\draw[white,line width=1.32pt] (163.1,32.6)--(150.55,24.9);\n\\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (163.1,32.6)--(150.55,24.9);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (128,37){N};\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (180,135);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "caption-1",
+      "size": "dim-caption-0",
+      "style": "tiny",
+      "relative": {
+        "of": "control-1",
+        "dx": 0,
+        "dy": 9.53342
+      },
+      "latex": "$u_1$\\enspace South / north",
+      "latex_reviewed": true
+    },
+    {
+      "id": "control-2",
+      "size": "dim-control-0",
+      "style": "tag",
+      "relative": {
+        "of": "control-0",
+        "dx": 0,
+        "dy": "row-pitch"
+      },
+      "latex": "\\resizebox{20.38903mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\node at (90,67.5) {\\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\n\\draw[white,line width=1.32pt] (28.2,113)--(18.8,101.8);\n\\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (28.2,113)--(18.8,101.8);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (53,98){N};\n\\draw[white,line width=1.32pt] (150.55,24.9)--(163.1,32.6);\n\\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (150.55,24.9)--(163.1,32.6);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (128,37){S};\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (180,135);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "caption-2",
+      "size": "dim-caption-0",
+      "style": "tiny",
+      "relative": {
+        "of": "control-2",
+        "dx": 0,
+        "dy": 9.53342
+      },
+      "latex": "$u_2$\\enspace North / south",
+      "latex_reviewed": true
+    },
+    {
+      "id": "control-3",
+      "size": "dim-control-0",
+      "style": "tag",
+      "relative": {
+        "of": "control-2",
+        "dx": "action-pitch",
+        "dy": 0
+      },
+      "latex": "\\resizebox{20.38903mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\node at (90,67.5) {\\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\n\\draw[white,line width=1.32pt] (18.8,101.8)--(28.2,113);\n\\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (18.8,101.8)--(28.2,113);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (53,98){S};\n\\draw[white,line width=1.32pt] (150.55,24.9)--(163.1,32.6);\n\\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (150.55,24.9)--(163.1,32.6);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (128,37){S};\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (180,135);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "caption-3",
+      "size": "dim-caption-0",
+      "style": "tiny",
+      "relative": {
+        "of": "control-3",
+        "dx": 0,
+        "dy": 9.53342
+      },
+      "latex": "$u_3$\\enspace Both south",
+      "latex_reviewed": true
+    },
+    {
+      "id": "control-4",
+      "size": "dim-control-0",
+      "style": "tag",
+      "relative": {
+        "of": "control-2",
+        "dx": 0,
+        "dy": "row-pitch"
+      },
+      "latex": "\\resizebox{20.38903mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\node at (90,67.5) {\\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\n\\draw[white,line width=1.32pt] (18.8,101.8)--(28.2,113);\n\\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (18.8,101.8)--(28.2,113);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (53,98){S};\n\\draw[white,line width=1.32pt] (150.55,24.9)--(163.1,32.6);\n\\draw[deep,line width=.68pt,arrows={{Triangle[length=.65mm,width=.58mm]}-{Triangle[length=.65mm,width=.58mm]}}] (150.55,24.9)--(163.1,32.6);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (128,37){Both};\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (180,135);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "caption-4",
+      "size": "dim-caption-0",
+      "style": "tiny",
+      "relative": {
+        "of": "control-4",
+        "dx": 0,
+        "dy": 9.53342
+      },
+      "latex": "$u_4$\\enspace Wende south",
+      "latex_reviewed": true
+    },
+    {
+      "id": "control-5",
+      "size": "dim-control-0",
+      "style": "tag",
+      "relative": {
+        "of": "control-4",
+        "dx": "action-pitch",
+        "dy": 0
+      },
+      "latex": "\\resizebox{20.38903mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\node at (90,67.5) {\\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\n\\draw[white,line width=1.32pt] (18.8,101.8)--(28.2,113);\n\\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (18.8,101.8)--(28.2,113);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (53,98){S};\n\\draw[white,line width=1.32pt] (150.55,24.9)--(163.1,32.6);\n\\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (150.55,24.9)--(163.1,32.6);\n\\node[fill=white,inner xsep=1pt,inner ysep=.52pt] at (128,37){S};\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (180,135);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "caption-5",
+      "size": "dim-caption-0",
+      "style": "tiny",
+      "relative": {
+        "of": "control-5",
+        "dx": 0,
+        "dy": 9.53342
+      },
+      "latex": "$u_5$\\enspace One-way + metering",
+      "latex_reviewed": true
+    },
+    {
+      "id": "output",
+      "size": "dim-output",
+      "style": "sub",
+      "relative": {
+        "of": "observations",
+        "dx": 0.0,
+        "dy": 54.81715
+      },
+      "ocr_ids": [
+        "ocr-001"
+      ],
+      "latex": "\\resizebox{42.33291mm}{!}{Output: Control and activation criteria}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "generation",
+      "size": "dim-generation",
+      "style": "frame",
+      "relative": {
+        "of": "observations",
+        "dx": 45.7377,
+        "dy": -16.45649
+      },
+      "role": "group",
+      "ocr_ids": [
+        "crop-scenarios-ocr-001"
+      ],
+      "text": ""
+    },
+    {
+      "id": "history",
+      "size": "dim-history",
+      "style": "sub",
+      "relative": {
+        "of": "generation",
+        "dx": -9.98739,
+        "dy": -32.00504
+      },
+      "text": "Past observations"
+    },
+    {
+      "id": "decision-time",
+      "size": "dim-decision-time",
+      "style": "sub",
+      "relative": {
+        "of": "generation",
+        "dx": 11.80328,
+        "dy": -32.00504
+      },
+      "text": "Decision time"
+    },
+    {
+      "id": "history-axis",
+      "size": "dim-history-axis",
+      "style": "formula",
+      "relative": {
+        "of": "generation",
+        "dx": 0.22699,
+        "dy": -23.49306
+      },
+      "latex": "\\resizebox{44.22257mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\draw[arr] (8,38)--(389,38);\n\\draw (8,38)--(8,73)--(378,73);\n\\foreach \\x in {80,152}{\\draw (\\x,38)--(\\x,73);}\n\\draw[arr,dash pattern=on 1.13mm off .42mm] (206,10)--(206,106);\n\\draw (30,23) .. controls (30,13) and (36,13) .. (42,13) -- (101,13) .. controls (111,13) and (113,7) .. (114,3) .. controls (115,7) and (117,13) .. (127,13) --(184,13) .. controls (193,13) and (196,16) .. (196,23);\n\\foreach \\x/\\t in {44/t-2,116/t-1,179/t}{\\node at (\\x,55){$\\t$};}\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (390,110);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "generate",
+      "size": "space-generate",
+      "style": "head",
+      "relative": {
+        "of": "generation",
+        "dx": 0.0,
+        "dy": -13.84615
+      },
+      "text": "Generate compatible scenarios"
+    },
+    {
+      "id": "matching",
+      "size": "space-matching",
+      "style": "body",
+      "relative": {
+        "of": "generation",
+        "dx": 0.0,
+        "dy": -10.21438
+      },
+      "latex": "Counts and flows $\\longrightarrow$ Mahalanobis test",
+      "latex_reviewed": true
+    },
+    {
+      "id": "sample",
+      "size": "space-sample",
+      "style": "tiny",
+      "relative": {
+        "of": "generation",
+        "dx": -9.64691,
+        "dy": -6.4691
+      },
+      "text": "Boundary points and\nstratified sampling"
+    },
+    {
+      "id": "project",
+      "size": "space-project",
+      "style": "tiny",
+      "relative": {
+        "of": "generation",
+        "dx": 11.00883,
+        "dy": -6.4691
+      },
+      "text": "Projection and\ndeduplication"
+    },
+    {
+      "id": "scenario-plot",
+      "size": "space-scenario-plot",
+      "style": "small",
+      "relative": {
+        "of": "generation",
+        "dx": 0.0,
+        "dy": 3.97226
+      },
+      "latex": "\\resizebox{41.49874mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\foreach \\x in {31,227}{\n\\begin{scope}[shift={(\\x,12)}]\n\\draw (0,0) rectangle (135,98);\n\\node at (67,114){\\resizebox{16.2mm}{!}{$x_1$ (blind-zone count)}};\n\\node[rotate=90] at (-17,49){\\resizebox{14.6mm}{!}{$x_2$ (dwell time left)}};\n\\end{scope}}\n\\begin{scope}[shift={(31,12)}]\n\\foreach \\j in {1,...,4}{\\draw[gray!65,thin,densely dotted] (27*\\j,0)--(27*\\j,98) (0,19.6*\\j)--(135,19.6*\\j);}\n\\filldraw[draw=deep,fill=ice,fill opacity=.73,rotate around={26:(68,52)}] (68,52) ellipse [x radius=66,y radius=24];\n\\foreach \\x/\\y in {0/0,70/0,135/0,0/47,135/47,0/98,70/98,135/98} \\fill (\\x,\\y) circle[radius=.33mm];\n\\foreach \\x/\\y in {10/37,7/59,21/11,21/75,36/75,34/58,40/65,44/37,54/25,61/11,62/58,53/65,62/77,74/41,81/55,86/72,92/11,93/23,101/33,105/58,111/16,116/36,123/59,121/81,97/80,80/90,54/92,73/77,34/47,106/54,17/74} \\fill (\\x,\\y) circle[radius=.214mm];\n\\end{scope}\n\\draw[arr] (175,63)--(195,63);\n\\begin{scope}[shift={(227,12)}]\n\\filldraw[draw=deep,fill=ice,fill opacity=.78,rotate around={25:(68,49)}] (68,49) ellipse [x radius=67,y radius=25];\n\\foreach \\x/\\y in {8/63,10/80,29/84,26/64,29/48,44/32,53/65,56/52,65/36,75/59,83/44,82/17,98/62,99/29,111/13,111/51,114/30,75/75} \\fill[deep] (\\x,\\y) circle[radius=.38mm];\n\\draw[arr] (22,15)--(41,31);\\draw[arr] (111,86)--(85,77);\n\\draw[fill=white] (19,11) circle[radius=.53mm] (114,87) circle[radius=.53mm];\n\\end{scope}\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (366,140);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "mapping",
+      "size": "dim-mapping",
+      "style": "tiny",
+      "relative": {
+        "of": "generation",
+        "dx": 0.0,
+        "dy": 13.61917
+      },
+      "text": "Each blue dot maps to one column below."
+    },
+    {
+      "id": "decision",
+      "size": "dim-decision",
+      "style": "frame",
+      "relative": {
+        "of": "generation",
+        "dx": 0.0,
+        "dy": 34.84237
+      },
+      "role": "group",
+      "text": ""
+    },
+    {
+      "id": "hierarchy",
+      "size": "dim-hierarchy",
+      "style": "head",
+      "relative": {
+        "of": "decision",
+        "dx": 0.0,
+        "dy": -12.82472
+      },
+      "text": "Hierarchical control decisions"
+    },
+    {
+      "id": "cross",
+      "size": "dim-cross",
+      "style": "body",
+      "relative": {
+        "of": "decision",
+        "dx": 0.0,
+        "dy": -9.30643
+      },
+      "latex": "Compatible scenarios $\\times$ candidate controls",
+      "latex_reviewed": true
+    },
+    {
+      "id": "query-grid",
+      "size": "dim-query-grid",
+      "style": "body",
+      "relative": {
+        "of": "decision",
+        "dx": 0.0,
+        "dy": 0.90794
+      },
+      "latex": "\\resizebox{39.45586mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\node at (19,9.0) {$u_0$};\n\\fill[sea!20!white] (42.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!37!white] (54.5,1.0) rectangle ++(12,15.9);\n\\fill[sea!36!white] (67.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!24!white] (79.5,1.0) rectangle ++(12,15.9);\n\\fill[sea!37!white] (92.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!43!white] (104.5,1.0) rectangle ++(12,15.9);\n\\fill[sea!39!white] (117.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!50!white] (129.5,1.0) rectangle ++(12,15.9);\n\\fill[sea!29!white] (142.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!39!white] (154.5,1.0) rectangle ++(12,15.9);\n\\fill[sea!47!white] (167.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!49!white] (179.5,1.0) rectangle ++(12,15.9);\n\\fill[sea!26!white] (192.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!40!white] (204.5,1.0) rectangle ++(12,15.9);\n\\fill[sea!44!white] (217.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!27!white] (229.5,1.0) rectangle ++(12,15.9);\n\\fill[sea!36!white] (242.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!41!white] (254.5,1.0) rectangle ++(12,15.9);\n\\fill[sea!23!white] (267.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!33!white] (279.5,1.0) rectangle ++(12,15.9);\n\\fill[sea!46!white] (292.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!26!white] (304.5,1.0) rectangle ++(12,15.9);\n\\fill[sea!29!white] (317.0,1.0) rectangle ++(12,15.9);\n\\fill[sea!24!white] (329.5,1.0) rectangle ++(12,15.9);\n\\node at (19,25.5) {$u_1$};\n\\fill[sea!26!white] (42.0,17.5) rectangle ++(12,15.9);\n\\fill[sea!31!white] (54.5,17.5) rectangle ++(12,15.9);\n\\fill[sea!24!white] (67.0,17.5) rectangle ++(12,15.9);\n\\fill[sea!34!white] (79.5,17.5) rectangle ++(12,15.9);\n\\fill[sea!37!white] (92.0,17.5) rectangle ++(12,15.9);\n\\fill[sea!61!white] (104.5,17.5) rectangle ++(12,15.9);\n\\fill[sea!67!white] (117.0,17.5) rectangle ++(12,15.9);\n\\fill[sea!74!white] (129.5,17.5) rectangle ++(12,15.9);\n\\fill[deep!10!sea] (142.0,17.5) rectangle ++(12,15.9);\n\\fill[deep!37!sea] (154.5,17.5) rectangle ++(12,15.9);\n\\fill[deep!17!sea] (167.0,17.5) rectangle ++(12,15.9);\n\\fill[deep!43!sea] (179.5,17.5) rectangle ++(12,15.9);\n\\fill[sea!93!white] (192.0,17.5) rectangle ++(12,15.9);\n\\fill[sea!69!white] (204.5,17.5) rectangle ++(12,15.9);\n\\fill[sea!49!white] (217.0,17.5) rectangle ++(12,15.9);\n\\fill[sea!41!white] (229.5,17.5) rectangle ++(12,15.9);\n\\fill[sea!36!white] (242.0,17.5) rectangle ++(12,15.9);\n\\fill[sea!53!white] (254.5,17.5) rectangle ++(12,15.9);\n\\fill[sea!60!white] (267.0,17.5) rectangle ++(12,15.9);\n\\fill[sea!82!white] (279.5,17.5) rectangle ++(12,15.9);\n\\fill[sea!61!white] (292.0,17.5) rectangle ++(12,15.9);\n\\fill[sea!41!white] (304.5,17.5) rectangle ++(12,15.9);\n\\fill[sea!49!white] (317.0,17.5) rectangle ++(12,15.9);\n\\fill[sea!21!white] (329.5,17.5) rectangle ++(12,15.9);\n\\node at (19,42.0) {$u_2$};\n\\fill[sea!41!white] (42.0,34.0) rectangle ++(12,15.9);\n\\fill[sea!44!white] (54.5,34.0) rectangle ++(12,15.9);\n\\fill[sea!23!white] (67.0,34.0) rectangle ++(12,15.9);\n\\fill[sea!23!white] (79.5,34.0) rectangle ++(12,15.9);\n\\fill[sea!27!white] (92.0,34.0) rectangle ++(12,15.9);\n\\fill[sea!26!white] (104.5,34.0) rectangle ++(12,15.9);\n\\fill[sea!13!white] (117.0,34.0) rectangle ++(12,15.9);\n\\fill[sea!21!white] (129.5,34.0) rectangle ++(12,15.9);\n\\fill[sea!19!white] (142.0,34.0) rectangle ++(12,15.9);\n\\fill[sea!34!white] (154.5,34.0) rectangle ++(12,15.9);\n\\fill[sea!59!white] (167.0,34.0) rectangle ++(12,15.9);\n\\fill[sea!80!white] (179.5,34.0) rectangle ++(12,15.9);\n\\fill[deep!3!sea] (192.0,34.0) rectangle ++(12,15.9);\n\\fill[deep!33!sea] (204.5,34.0) rectangle ++(12,15.9);\n\\fill[deep!50!sea] (217.0,34.0) rectangle ++(12,15.9);\n\\fill[deep!0!sea] (229.5,34.0) rectangle ++(12,15.9);\n\\fill[sea!89!white] (242.0,34.0) rectangle ++(12,15.9);\n\\fill[sea!76!white] (254.5,34.0) rectangle ++(12,15.9);\n\\fill[sea!41!white] (267.0,34.0) rectangle ++(12,15.9);\n\\fill[sea!33!white] (279.5,34.0) rectangle ++(12,15.9);\n\\fill[sea!34!white] (292.0,34.0) rectangle ++(12,15.9);\n\\fill[sea!54!white] (304.5,34.0) rectangle ++(12,15.9);\n\\fill[sea!37!white] (317.0,34.0) rectangle ++(12,15.9);\n\\fill[sea!40!white] (329.5,34.0) rectangle ++(12,15.9);\n\\node at (19,58.5) {$u_3$};\n\\fill[sea!30!white] (42.0,50.5) rectangle ++(12,15.9);\n\\fill[sea!21!white] (54.5,50.5) rectangle ++(12,15.9);\n\\fill[sea!24!white] (67.0,50.5) rectangle ++(12,15.9);\n\\fill[sea!46!white] (79.5,50.5) rectangle ++(12,15.9);\n\\fill[sea!73!white] (92.0,50.5) rectangle ++(12,15.9);\n\\fill[sea!60!white] (104.5,50.5) rectangle ++(12,15.9);\n\\fill[sea!56!white] (117.0,50.5) rectangle ++(12,15.9);\n\\fill[sea!73!white] (129.5,50.5) rectangle ++(12,15.9);\n\\fill[sea!66!white] (142.0,50.5) rectangle ++(12,15.9);\n\\fill[sea!67!white] (154.5,50.5) rectangle ++(12,15.9);\n\\fill[sea!86!white] (167.0,50.5) rectangle ++(12,15.9);\n\\fill[deep!27!sea] (179.5,50.5) rectangle ++(12,15.9);\n\\fill[deep!46!sea] (192.0,50.5) rectangle ++(12,15.9);\n\\fill[deep!83!sea] (204.5,50.5) rectangle ++(12,15.9);\n\\fill[deep!90!sea] (217.0,50.5) rectangle ++(12,15.9);\n\\fill[deep!53!sea] (229.5,50.5) rectangle ++(12,15.9);\n\\fill[deep!70!sea] (242.0,50.5) rectangle ++(12,15.9);\n\\fill[deep!50!sea] (254.5,50.5) rectangle ++(12,15.9);\n\\fill[deep!0!sea] (267.0,50.5) rectangle ++(12,15.9);\n\\fill[sea!80!white] (279.5,50.5) rectangle ++(12,15.9);\n\\fill[sea!61!white] (292.0,50.5) rectangle ++(12,15.9);\n\\fill[sea!43!white] (304.5,50.5) rectangle ++(12,15.9);\n\\fill[sea!30!white] (317.0,50.5) rectangle ++(12,15.9);\n\\fill[sea!39!white] (329.5,50.5) rectangle ++(12,15.9);\n\\node at (19,75.0) {$u_4$};\n\\fill[sea!26!white] (42.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!31!white] (54.5,67.0) rectangle ++(12,15.9);\n\\fill[sea!56!white] (67.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!64!white] (79.5,67.0) rectangle ++(12,15.9);\n\\fill[sea!73!white] (92.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!86!white] (104.5,67.0) rectangle ++(12,15.9);\n\\fill[sea!89!white] (117.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!92!white] (129.5,67.0) rectangle ++(12,15.9);\n\\fill[deep!20!sea] (142.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!97!white] (154.5,67.0) rectangle ++(12,15.9);\n\\fill[deep!17!sea] (167.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!76!white] (179.5,67.0) rectangle ++(12,15.9);\n\\fill[sea!61!white] (192.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!31!white] (204.5,67.0) rectangle ++(12,15.9);\n\\fill[sea!21!white] (217.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!19!white] (229.5,67.0) rectangle ++(12,15.9);\n\\fill[sea!24!white] (242.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!36!white] (254.5,67.0) rectangle ++(12,15.9);\n\\fill[sea!40!white] (267.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!24!white] (279.5,67.0) rectangle ++(12,15.9);\n\\fill[sea!29!white] (292.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!27!white] (304.5,67.0) rectangle ++(12,15.9);\n\\fill[sea!34!white] (317.0,67.0) rectangle ++(12,15.9);\n\\fill[sea!49!white] (329.5,67.0) rectangle ++(12,15.9);\n\\node at (19,91.5) {$u_5$};\n\\fill[sea!49!white] (42.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!60!white] (54.5,83.5) rectangle ++(12,15.9);\n\\fill[sea!64!white] (67.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!57!white] (79.5,83.5) rectangle ++(12,15.9);\n\\fill[sea!76!white] (92.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!87!white] (104.5,83.5) rectangle ++(12,15.9);\n\\fill[sea!86!white] (117.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!82!white] (129.5,83.5) rectangle ++(12,15.9);\n\\fill[sea!53!white] (142.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!40!white] (154.5,83.5) rectangle ++(12,15.9);\n\\fill[sea!40!white] (167.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!24!white] (179.5,83.5) rectangle ++(12,15.9);\n\\fill[sea!27!white] (192.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!17!white] (204.5,83.5) rectangle ++(12,15.9);\n\\fill[sea!11!white] (217.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!11!white] (229.5,83.5) rectangle ++(12,15.9);\n\\fill[sea!21!white] (242.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!31!white] (254.5,83.5) rectangle ++(12,15.9);\n\\fill[sea!49!white] (267.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!67!white] (279.5,83.5) rectangle ++(12,15.9);\n\\fill[sea!77!white] (292.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!82!white] (304.5,83.5) rectangle ++(12,15.9);\n\\fill[sea!69!white] (317.0,83.5) rectangle ++(12,15.9);\n\\fill[sea!61!white] (329.5,83.5) rectangle ++(12,15.9);\n\\fill[black] (48.2,9.0) circle[radius=.37mm];\n\\fill[black] (60.7,9.0) circle[radius=.37mm];\n\\fill[black] (73.2,9.0) circle[radius=.37mm];\n\\fill[black] (85.7,9.0) circle[radius=.37mm];\n\\fill[black] (98.2,9.0) circle[radius=.37mm];\n\\fill[black] (110.7,9.0) circle[radius=.37mm];\n\\fill[black] (123.2,9.0) circle[radius=.37mm];\n\\fill[black] (135.7,9.0) circle[radius=.37mm];\n\\fill[black] (148.2,9.0) circle[radius=.37mm];\n\\fill[black] (160.7,9.0) circle[radius=.37mm];\n\\fill[black] (173.2,9.0) circle[radius=.37mm];\n\\fill[black] (185.7,9.0) circle[radius=.37mm];\n\\fill[black] (198.2,9.0) circle[radius=.37mm];\n\\fill[black] (210.7,9.0) circle[radius=.37mm];\n\\fill[black] (223.2,9.0) circle[radius=.37mm];\n\\fill[black] (235.7,9.0) circle[radius=.37mm];\n\\fill[black] (248.2,9.0) circle[radius=.37mm];\n\\fill[black] (260.7,9.0) circle[radius=.37mm];\n\\fill[black] (273.2,9.0) circle[radius=.37mm];\n\\fill[black] (285.7,9.0) circle[radius=.37mm];\n\\fill[black] (298.2,9.0) circle[radius=.37mm];\n\\fill[black] (310.7,9.0) circle[radius=.37mm];\n\\fill[black] (323.2,9.0) circle[radius=.37mm];\n\\fill[black] (335.7,9.0) circle[radius=.37mm];\n\\fill[black] (73.2,25.5) circle[radius=.37mm];\n\\fill[black] (210.7,25.5) circle[radius=.37mm];\n\\fill[black] (235.7,25.5) circle[radius=.37mm];\n\\fill[black] (110.7,42.0) circle[radius=.37mm];\n\\fill[black] (198.2,42.0) circle[radius=.37mm];\n\\fill[black] (298.2,42.0) circle[radius=.37mm];\n\\fill[black] (285.7,58.5) circle[radius=.37mm];\n\\fill[black] (323.2,58.5) circle[radius=.37mm];\n\\fill[black] (198.2,75.0) circle[radius=.37mm];\n\\fill[black] (310.7,75.0) circle[radius=.37mm];\n\\fill[black] (148.2,91.5) circle[radius=.37mm];\n\\fill[black] (235.7,91.5) circle[radius=.37mm];\n\\draw[fill=white,draw=gold,line width=.73pt] (178,50) rectangle ++(16,17);\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (348,102);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "score-legend",
+      "size": "dim-score-legend",
+      "style": "small",
+      "relative": {
+        "of": "decision",
+        "dx": 0.0,
+        "dy": 11.00883
+      },
+      "latex": "\\resizebox{40.59079mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\node at (58,13){Query score};\\node at (139,13){Low};\\node at (331,13){High};\n\\shade[left color=ice,middle color=cyan!95!sea,right color=deep] (163,6) rectangle (302,20);\n\\fill (17,43) circle[radius=.63mm];\\node at (68,43){Queried};\n\\draw[gold,line width=.68pt] (131,35) rectangle ++(16,16);\n\\node at (204,43){Next query};\\node at (307,43){(schematic)};\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (358,57);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "timeline",
+      "size": "dim-timeline",
+      "style": "label",
+      "relative": {
+        "of": "decision",
+        "dx": 0.11349,
+        "dy": 22.58512
+      },
+      "latex": "\\resizebox{45.13052mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\shade[left color=cyan!70!sea,right color=sea!50] (155,6) rectangle (265,40);\n\\fill[ice] (265,6) rectangle (372,40);\n\\draw[arr] (7,6)--(396,6);\\draw (7,40)--(390,40);\n\\draw[densely dashed] (155,6)--(155,72);\\draw (372,6)--(372,72);\n\\node at (210,23){Control};\\node at (319,23){Recovery};\n\\draw[{Triangle[length=1mm,width=.9mm]}-{Triangle[length=1mm,width=.9mm]}] (156,59)--(372,59);\n\\node[fill=white,inner xsep=.6mm] at (264,59){Evaluation window};\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (398,75);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "shared-budget",
+      "size": "dim-shared-budget",
+      "style": "label",
+      "relative": {
+        "of": "decision",
+        "dx": 0.0,
+        "dy": 29.62169
+      },
+      "latex": "Shared search and verification budget $B$",
+      "latex_reviewed": true
+    },
+    {
+      "id": "caption-a",
+      "size": "dim-caption-a",
+      "style": "sub",
+      "relative": {
+        "of": "decision",
+        "dx": 0.0,
+        "dy": 36.43127
+      },
+      "ocr_ids": [
+        "ocr-002"
+      ],
+      "latex": "\\resizebox{41.19798mm}{!}{(a) Observation and decision timeline}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "modelling",
+      "size": "dim-modelling",
+      "style": "frame",
+      "relative": {
+        "of": "generation",
+        "dx": 67.0744,
+        "dy": 15.94578
+      },
+      "role": "group",
+      "text": ""
+    },
+    {
+      "id": "caption-b",
+      "size": "dim-caption-b",
+      "style": "footer",
+      "relative": {
+        "of": "modelling",
+        "dx": 0.0,
+        "dy": 55.32787
+      },
+      "ocr_ids": [
+        "ocr-003"
+      ],
+      "latex": "\\resizebox{81.03405mm}{!}{(b) Hierarchical residual modeling and active paired simulation}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "macro",
+      "size": "dim-macro",
+      "style": "bar-sub",
+      "relative": {
+        "of": "modelling",
+        "dx": -22.24464,
+        "dy": -48.51828
+      },
+      "ocr_ids": [
+        "crop-residual-ocr-001"
+      ],
+      "latex": "\\resizebox{31.21059mm}{!}{Macroscopic flow prediction}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "transfer",
+      "size": "dim-transfer",
+      "style": "frame",
+      "relative": {
+        "of": "macro",
+        "dx": 0.0,
+        "dy": 13.50567
+      },
+      "role": "group",
+      "text": ""
+    },
+    {
+      "id": "risk",
+      "size": "dim-risk",
+      "style": "sub",
+      "relative": {
+        "of": "transfer",
+        "dx": 0.0,
+        "dy": -8.73897
+      },
+      "text": "Risk transfer"
+    },
+    {
+      "id": "base",
+      "size": "dim-base",
+      "style": "label",
+      "relative": {
+        "of": "transfer",
+        "dx": -10.21438,
+        "dy": -6.01513
+      },
+      "latex": "Status quo $u_0$",
+      "latex_reviewed": true
+    },
+    {
+      "id": "controlled",
+      "size": "dim-base",
+      "style": "label",
+      "relative": {
+        "of": "transfer",
+        "dx": 10.21438,
+        "dy": -6.01513
+      },
+      "latex": "Control $u$",
+      "latex_reviewed": true
+    },
+    {
+      "id": "baseline-bridges",
+      "size": "dim-baseline-bridges",
+      "style": "body",
+      "relative": {
+        "of": "transfer",
+        "dx": -10.21438,
+        "dy": 0.68096
+      },
+      "latex": "\\resizebox{16.30328mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\shade[top color=ice,bottom color=cyan!50] (1,22) rectangle (143,69);\n\\foreach \\x in {33,94}{\\draw[fill=white] (\\x,2) rectangle ++(22,86);}\n\\draw (1,2) rectangle (143,88);\n\\fill[deep] (39,9.0) circle[radius=.275mm];\n\\fill[deep] (47,13.4) circle[radius=.275mm];\n\\fill[deep] (39,17.8) circle[radius=.275mm];\n\\fill[deep] (47,22.200000000000003) circle[radius=.275mm];\n\\fill[deep] (39,26.6) circle[radius=.275mm];\n\\fill[deep] (47,31.0) circle[radius=.275mm];\n\\fill[deep] (39,35.400000000000006) circle[radius=.275mm];\n\\fill[deep] (47,39.800000000000004) circle[radius=.275mm];\n\\fill[deep] (39,44.2) circle[radius=.275mm];\n\\fill[deep] (47,48.6) circle[radius=.275mm];\n\\fill[deep] (39,53.0) circle[radius=.275mm];\n\\fill[deep] (47,57.400000000000006) circle[radius=.275mm];\n\\fill[deep] (39,61.800000000000004) circle[radius=.275mm];\n\\fill[deep] (47,66.2) circle[radius=.275mm];\n\\fill[deep] (39,70.60000000000001) circle[radius=.275mm];\n\\fill[deep] (47,75.0) circle[radius=.275mm];\n\\fill[deep] (39,79.4) circle[radius=.275mm];\n\\fill[deep] (51,14) circle[radius=.275mm];\n\\fill[deep] (51,24) circle[radius=.275mm];\n\\fill[deep] (51,34) circle[radius=.275mm];\n\\fill[deep] (51,44) circle[radius=.275mm];\n\\fill[deep] (51,54) circle[radius=.275mm];\n\\fill[deep] (51,64) circle[radius=.275mm];\n\\fill[deep] (51,74) circle[radius=.275mm];\n\\fill[deep] (100,30) circle[radius=.275mm];\n\\fill[deep] (108,43) circle[radius=.275mm];\n\\fill[deep] (105,56) circle[radius=.275mm];\n\\fill[deep] (102,68) circle[radius=.275mm];\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (144,90);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "control-bridges",
+      "size": "dim-baseline-bridges",
+      "style": "body",
+      "relative": {
+        "of": "transfer",
+        "dx": 10.21438,
+        "dy": 0.68096
+      },
+      "latex": "\\resizebox{16.30328mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\shade[top color=ice,bottom color=cyan!50] (1,22) rectangle (143,69);\n\\foreach \\x in {33,94}{\\draw[fill=white] (\\x,2) rectangle ++(22,86);}\n\\draw (1,2) rectangle (143,88);\n\\draw[draw=deep,fill=white] (94,62)--(87,88)--(123,88)--(116,62);\\fill[deep] (40,23) circle[radius=.275mm];\n\\fill[deep] (48,34) circle[radius=.275mm];\n\\fill[deep] (39,43) circle[radius=.275mm];\n\\fill[deep] (48,49) circle[radius=.275mm];\n\\fill[deep] (40,60) circle[radius=.275mm];\n\\fill[deep] (43,75) circle[radius=.275mm];\n\\fill[deep] (105,23) circle[radius=.275mm];\n\\fill[deep] (109,37) circle[radius=.275mm];\n\\fill[deep] (101,48) circle[radius=.275mm];\n\\fill[deep] (108,52) circle[radius=.275mm];\n\\fill[deep] (105,60) circle[radius=.275mm];\n\\fill[deep] (99.0,63.0) circle[radius=.275mm];\n\\fill[deep] (105.0,63.0) circle[radius=.275mm];\n\\fill[deep] (111.0,63.0) circle[radius=.275mm];\n\\fill[deep] (99.0,69.7) circle[radius=.275mm];\n\\fill[deep] (105.0,69.7) circle[radius=.275mm];\n\\fill[deep] (111.0,69.7) circle[radius=.275mm];\n\\fill[deep] (96.0,76.4) circle[radius=.275mm];\n\\fill[deep] (102.0,76.4) circle[radius=.275mm];\n\\fill[deep] (108.0,76.4) circle[radius=.275mm];\n\\fill[deep] (114.0,76.4) circle[radius=.275mm];\n\\fill[deep] (93.0,83.1) circle[radius=.275mm];\n\\fill[deep] (99.0,83.1) circle[radius=.275mm];\n\\fill[deep] (105.0,83.1) circle[radius=.275mm];\n\\fill[deep] (111.0,83.1) circle[radius=.275mm];\n\\fill[deep] (117.0,83.1) circle[radius=.275mm];\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (144,90);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "feature",
+      "size": "dim-feature",
+      "style": "label",
+      "relative": {
+        "of": "transfer",
+        "dx": 0.0,
+        "dy": 8.05801
+      },
+      "latex": "\\resizebox{35.75032mm}{!}{Bottleneck $\\downarrow$\\quad Other bridge $\\uparrow$\\quad $\\phi^{\\mathsf T}\\phi^\\prime$}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "residual",
+      "size": "dim-residual",
+      "style": "frame",
+      "relative": {
+        "of": "transfer",
+        "dx": 0.0,
+        "dy": 21.56368
+      },
+      "role": "group",
+      "text": ""
+    },
+    {
+      "id": "prior",
+      "size": "dim-prior",
+      "style": "sub",
+      "relative": {
+        "of": "residual",
+        "dx": 0.0,
+        "dy": -8.51198
+      },
+      "text": "Physical prior and residuals"
+    },
+    {
+      "id": "residuals",
+      "size": "dim-residuals",
+      "style": "math",
+      "relative": {
+        "of": "residual",
+        "dx": 0.0,
+        "dy": -1.7024
+      },
+      "latex": "\\resizebox{36.16456mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\draw[arr] (13,89)--(13,2);\\draw[arr] (13,89)--(297,89);\\node at (309,85){$x$};\n\\draw[black!63,dash pattern=on 0.83mm off 0.42mm] (13,61)..controls (45,69) and (85,46)..(139,50)..controls (167,51) and (190,60)..(211,56)..controls (238,56) and (260,43)..(295,52);\n\\foreach \\x/\\a/\\b in {38/63/75,69/59/45,108/51/65,156/51/39,212/56/12,269/50/43}{\n \\draw[deep,line width=.65pt] (\\x,\\a)--(\\x,\\b);\\fill[deep] (\\x,\\b) circle[radius=.51mm];}\n\\node at (232,28){$y$};\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (319,93);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "residual-legend",
+      "size": "dim-residual-legend",
+      "style": "body",
+      "relative": {
+        "of": "residual",
+        "dx": 0.0,
+        "dy": 4.76671
+      },
+      "latex": "\\resizebox{37.186mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\draw[dashed,black!70] (10,11)--(42,11);\\node at (81,11){Prior $p$};\n\\fill[deep] (151,11) circle[radius=.54mm];\\node at (240,11){Microsimulation};\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (328,21);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "residual-math",
+      "size": "dim-residual-math",
+      "style": "formula",
+      "relative": {
+        "of": "residual",
+        "dx": 0.0,
+        "dy": 8.05801
+      },
+      "latex": "\\resizebox{35.18285mm}{!}{$p=\\psi(m^{\\mathrm{mac}})\\quad y=\\psi(m^{\\mathrm{mic}})-p$}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "rkhs",
+      "size": "dim-rkhs",
+      "style": "frame",
+      "relative": {
+        "of": "residual",
+        "dx": 0.0,
+        "dy": 21.79067
+      },
+      "role": "group",
+      "text": ""
+    },
+    {
+      "id": "rkhs-title",
+      "size": "dim-rkhs-title",
+      "style": "label",
+      "relative": {
+        "of": "rkhs",
+        "dx": 0.0,
+        "dy": -8.28499
+      },
+      "text": "Hierarchical RKHS residual bounds"
+    },
+    {
+      "id": "kernels",
+      "size": "dim-kernels",
+      "style": "tiny",
+      "relative": {
+        "of": "rkhs",
+        "dx": 0.0,
+        "dy": -2.04288
+      },
+      "latex": "\\resizebox{37.63997mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\begin{scope}[shift={(0,4)}]\\foreach \\i in {0,...,5}{\\foreach \\j in {0,...,5}{\n \\pgfmathtruncatemacro{\\tone}{ifthenelse(\\i==\\j,100,12+mod(\\i*7+\\j*7,27))}\n \\fill[deep!\\tone!ice] (4+10.6*\\i,3+10.6*\\j) rectangle ++(10.2,10.2);}}\n\\foreach \\x in {134,263}{\\foreach \\i in {0,1,2}{\\shade[bottom color=deep,top color=sea] (\\x+21.2*\\i,3+21.2*\\i) rectangle ++(20.8,20.8);}}\n\\foreach \\x in {4,134,263}{\\draw (\\x,3) rectangle ++(63.6,63.6);}\n\\draw[gold,line width=.82pt] (305.4,45.4) rectangle ++(21.2,21.2);\n\\draw[arr] (73,46)--(129,46);\\draw[arr] (203,46)--(258,46);\n\\node at (101,19){Empty\\\\set};\\node at (231,19){Still\\\\empty};\n\\end{scope}\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (332,78);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "kernel-labels",
+      "size": "dim-kernel-labels",
+      "style": "tiny",
+      "relative": {
+        "of": "rkhs",
+        "dx": 0.0,
+        "dy": 4.31274
+      },
+      "latex": "\\resizebox{36.54477mm}{!}{Shared\\qquad Per control\\qquad Local relaxation}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "norm",
+      "size": "dim-norm",
+      "style": "formula",
+      "relative": {
+        "of": "rkhs",
+        "dx": 0.0,
+        "dy": 7.71753
+      },
+      "latex": "\\resizebox{35.52333mm}{!}{$\\|f\\|_{\\mathcal H}\\le R\\quad R_u=\\max\\{R_0,\\omega R_{\\min,u}\\}$}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "refresh",
+      "size": "dim-refresh",
+      "style": "action",
+      "relative": {
+        "of": "rkhs",
+        "dx": 0.0,
+        "dy": 14.52711
+      },
+      "text": "Update candidate set"
+    },
+    {
+      "id": "selection",
+      "size": "dim-selection",
+      "style": "frame",
+      "relative": {
+        "of": "refresh",
+        "dx": 0.0,
+        "dy": 7.20681
+      },
+      "role": "group",
+      "text": ""
+    },
+    {
+      "id": "choose",
+      "size": "dim-choose",
+      "style": "label",
+      "relative": {
+        "of": "selection",
+        "dx": 0.0,
+        "dy": -1.53216
+      },
+      "text": "Select the next query"
+    },
+    {
+      "id": "argmax",
+      "size": "dim-argmax",
+      "style": "formula",
+      "relative": {
+        "of": "selection",
+        "dx": 0.0,
+        "dy": 1.41866
+      },
+      "latex": "$c^*=\\arg\\max\\,\\mathcal S(c)$",
+      "latex_reviewed": true
+    },
+    {
+      "id": "simulator",
+      "size": "dim-simulator",
+      "style": "bar",
+      "relative": {
+        "of": "selection",
+        "dx": 0.0,
+        "dy": 7.60404
+      },
+      "text": "MassMotion"
+    },
+    {
+      "id": "shot-0",
+      "size": "dim-shot-0",
+      "style": "frame",
+      "relative": {
+        "of": "simulator",
+        "dx": -13.39218,
+        "dy": 8.45523
+      },
+      "latex": "\\includegraphics[width=12.37074mm,height=10.30858mm]{assets/wende-entry.png}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "shot-1",
+      "size": "dim-shot-0",
+      "style": "frame",
+      "relative": {
+        "of": "shot-0",
+        "dx": "frame-pitch",
+        "dy": 0
+      },
+      "latex": "\\includegraphics[width=12.37074mm,height=10.30858mm]{assets/wende-deck.png}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "shot-2",
+      "size": "dim-shot-0",
+      "style": "frame",
+      "relative": {
+        "of": "shot-1",
+        "dx": "frame-pitch",
+        "dy": 0
+      },
+      "latex": "\\includegraphics[width=12.37074mm,height=10.30858mm]{assets/wenyuan-entry.png}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "loop-label",
+      "size": "dim-loop-label",
+      "style": "blue",
+      "relative": {
+        "of": "residual",
+        "dx": 21.45019,
+        "dy": 12.14376
+      },
+      "latex": "\\rotatebox{90}{Update}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "scope-arrow",
+      "size": "dim-scope-arrow",
+      "style": "body",
+      "relative": {
+        "of": "generation",
+        "dx": 22.58512,
+        "dy": 9.7604
+      },
+      "latex": "\\resizebox{1.77617mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\fill[black!31] (0,18)--(6,18)--(6,1)--(16,26)--(6,50)--(6,33)--(0,33)--cycle;\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (16,51);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "score",
+      "size": "dim-score",
+      "style": "bar-title",
+      "relative": {
+        "of": "modelling",
+        "dx": 22.47163,
+        "dy": -48.2913
+      },
+      "ocr_ids": [
+        "crop-query-ocr-001"
+      ],
+      "text": "Active query score"
+    },
+    {
+      "id": "sensitivity",
+      "size": "dim-sensitivity",
+      "style": "frame",
+      "relative": {
+        "of": "score",
+        "dx": 0.0,
+        "dy": 16.00252
+      },
+      "role": "group",
+      "text": ""
+    },
+    {
+      "id": "sens-title",
+      "size": "dim-sens-title",
+      "style": "head",
+      "relative": {
+        "of": "sensitivity",
+        "dx": 0.0,
+        "dy": -9.7604
+      },
+      "text": "Boundary sensitivity"
+    },
+    {
+      "id": "triangle",
+      "size": "dim-triangle",
+      "style": "formula",
+      "relative": {
+        "of": "sensitivity",
+        "dx": 0.0,
+        "dy": -0.56747
+      },
+      "latex": "\\resizebox{37.75347mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\draw[arr] (46,92)--(46,3);\\draw[arr] (46,92)--(306,92);\n\\fill[ice] (89,92)--(170,24)--(251,92)--cycle;\n\\draw[deep,line width=.68pt] (46,92)--(89,92)--(170,24)--(251,92)--(295,92);\n\\draw[dashed] (170,24)--(170,92);\n\\node at (32,25){$1$};\\node at (32,91){$0$};\\node at (59,8){$a$};\n\\node at (320,91){$x$};\n\\foreach \\x/\\v in {89/-b,170/0,251/b}{\\node at (\\x,108){$\\v$};}\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (333,123);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "sensitivity-definition",
+      "size": "dim-sensitivity-definition",
+      "style": "math",
+      "relative": {
+        "of": "sensitivity",
+        "dx": 0.0,
+        "dy": 8.62547
+      },
+      "latex": "$a(x,b)=[1-|x|/b]_+$",
+      "latex_reviewed": true
+    },
+    {
+      "id": "related",
+      "size": "dim-related",
+      "style": "frame",
+      "relative": {
+        "of": "sensitivity",
+        "dx": 0.0,
+        "dy": 24.45776
+      },
+      "role": "group",
+      "text": ""
+    },
+    {
+      "id": "related-title",
+      "size": "dim-related-title",
+      "style": "label",
+      "relative": {
+        "of": "related",
+        "dx": 0.0,
+        "dy": -6.97982
+      },
+      "text": "Related scenarios for one control"
+    },
+    {
+      "id": "variance-0",
+      "size": "dim-variance-0",
+      "style": "body",
+      "relative": {
+        "of": "related",
+        "dx": 5.22068,
+        "dy": -2.32661
+      },
+      "latex": "\\resizebox{27.23834mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\fill[sea!26!white] (0,2) rectangle ++(15.5,24);\n\\fill[sea!56!white] (16,2) rectangle ++(15.5,24);\n\\fill[sea!80!white] (32,2) rectangle ++(15.5,24);\n\\fill[deep!0!sea] (48,2) rectangle ++(15.5,24);\n\\fill[deep!40!sea] (64,2) rectangle ++(15.5,24);\n\\fill[deep!80!sea] (80,2) rectangle ++(15.5,24);\n\\fill[deep!100!sea] (96,2) rectangle ++(15.5,24);\n\\fill[deep!96!sea] (112,2) rectangle ++(15.5,24);\n\\fill[deep!86!sea] (128,2) rectangle ++(15.5,24);\n\\fill[deep!53!sea] (144,2) rectangle ++(15.5,24);\n\\fill[deep!20!sea] (160,2) rectangle ++(15.5,24);\n\\fill[sea!89!white] (176,2) rectangle ++(15.5,24);\n\\fill[sea!50!white] (192,2) rectangle ++(15.5,24);\n\\fill[sea!82!white] (208,2) rectangle ++(15.5,24);\n\\fill[sea!92!white] (224,2) rectangle ++(15.5,24);\n\\fill[deep!3!sea] (240,2) rectangle ++(15.5,24);\n\\draw[gold,fill=white,line width=.72pt] (95,1) rectangle ++(18,26);\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (256,28);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "var-label-0",
+      "size": "dim-var-label-0",
+      "style": "tiny",
+      "relative": {
+        "of": "related",
+        "dx": -14.41362,
+        "dy": -2.32661
+      },
+      "text": "Before\nquery"
+    },
+    {
+      "id": "variance-1",
+      "size": "dim-variance-0",
+      "style": "body",
+      "relative": {
+        "of": "related",
+        "dx": 5.22068,
+        "dy": 2.55359
+      },
+      "latex": "\\resizebox{27.23834mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\fill[sea!20!white] (0,2) rectangle ++(15.5,24);\n\\fill[sea!70!white] (16,2) rectangle ++(15.5,24);\n\\fill[sea!87!white] (32,2) rectangle ++(15.5,24);\n\\fill[sea!50!white] (48,2) rectangle ++(15.5,24);\n\\fill[sea!24!white] (64,2) rectangle ++(15.5,24);\n\\fill[sea!11!white] (80,2) rectangle ++(15.5,24);\n\\fill[sea!4!white] (96,2) rectangle ++(15.5,24);\n\\fill[sea!9!white] (112,2) rectangle ++(15.5,24);\n\\fill[sea!14!white] (128,2) rectangle ++(15.5,24);\n\\fill[sea!21!white] (144,2) rectangle ++(15.5,24);\n\\fill[sea!30!white] (160,2) rectangle ++(15.5,24);\n\\fill[sea!46!white] (176,2) rectangle ++(15.5,24);\n\\fill[sea!87!white] (192,2) rectangle ++(15.5,24);\n\\fill[sea!96!white] (208,2) rectangle ++(15.5,24);\n\\fill[sea!74!white] (224,2) rectangle ++(15.5,24);\n\\fill[sea!86!white] (240,2) rectangle ++(15.5,24);\n\\fill (104,14) circle[radius=.5mm];\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (256,28);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "var-label-1",
+      "size": "dim-var-label-0",
+      "style": "tiny",
+      "relative": {
+        "of": "related",
+        "dx": -14.41362,
+        "dy": 2.55359
+      },
+      "text": "After query\n(predicted)"
+    },
+    {
+      "id": "uncertainty",
+      "size": "dim-uncertainty",
+      "style": "tiny",
+      "relative": {
+        "of": "related",
+        "dx": 0.0,
+        "dy": 7.09332
+      },
+      "text": "Darker blue indicates greater uncertainty."
+    },
+    {
+      "id": "gain",
+      "size": "dim-gain",
+      "style": "frame",
+      "relative": {
+        "of": "related",
+        "dx": 0.0,
+        "dy": 23.37957
+      },
+      "role": "group",
+      "text": ""
+    },
+    {
+      "id": "gain-title",
+      "size": "dim-gain-title",
+      "style": "label",
+      "relative": {
+        "of": "gain",
+        "dx": 0.0,
+        "dy": -8.22825
+      },
+      "text": "Weighted variance reduction per run"
+    },
+    {
+      "id": "utility",
+      "size": "dim-utility",
+      "style": "formula",
+      "relative": {
+        "of": "gain",
+        "dx": 0.0,
+        "dy": -1.75914
+      },
+      "latex": "\\resizebox{37.5662mm}{!}{$\\displaystyle \\mathcal S(c)=\\frac{\\sum_{\\nu\\in\\{H,S,\\Delta\\}}\\sum_{c^\\prime\\in\\mathcal C_u}\\omega_{c^\\prime}\\,\\Delta V^\\nu(c^\\prime\\mid c)}{q_c}$}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "baseline-0",
+      "size": "dim-baseline-0",
+      "style": "body",
+      "relative": {
+        "of": "gain",
+        "dx": -4.99369,
+        "dy": 4.25599
+      },
+      "text": "Baseline available"
+    },
+    {
+      "id": "price-0",
+      "size": "dim-price-0",
+      "style": "formula",
+      "relative": {
+        "of": "gain",
+        "dx": 12.37074,
+        "dy": 4.25599
+      },
+      "latex": "$q_c=1$",
+      "latex_reviewed": true
+    },
+    {
+      "id": "baseline-1",
+      "size": "dim-baseline-0",
+      "style": "body",
+      "relative": {
+        "of": "gain",
+        "dx": -4.99369,
+        "dy": 7.88777
+      },
+      "text": "Baseline required"
+    },
+    {
+      "id": "price-1",
+      "size": "dim-price-0",
+      "style": "formula",
+      "relative": {
+        "of": "gain",
+        "dx": 12.37074,
+        "dy": 7.88777
+      },
+      "latex": "$q_c=2$",
+      "latex_reviewed": true
+    },
+    {
+      "id": "budget",
+      "size": "dim-budget",
+      "style": "frame",
+      "relative": {
+        "of": "gain",
+        "dx": 0.0,
+        "dy": 19.23707
+      },
+      "role": "group",
+      "text": ""
+    },
+    {
+      "id": "limit",
+      "size": "dim-limit",
+      "style": "head",
+      "relative": {
+        "of": "budget",
+        "dx": 0.0,
+        "dy": -2.38335
+      },
+      "text": "Budget constraint"
+    },
+    {
+      "id": "balance",
+      "size": "dim-balance",
+      "style": "math",
+      "relative": {
+        "of": "budget",
+        "dx": 0.0,
+        "dy": 2.15637
+      },
+      "latex": "$b_{\\mathrm{used}}+q_c+b_{\\mathrm{res}}\\le B$",
+      "latex_reviewed": true
+    },
+    {
+      "id": "scenario-header",
+      "size": "dim-scenario-header",
+      "style": "tiny",
+      "relative": {
+        "of": "decision",
+        "dx": 0.0,
+        "dy": -6.35561
+      },
+      "latex": "\\resizebox{41.49874mm}{!}{\\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]\n\\definecolor{sea}{HTML}{0671EC}\n\\definecolor{deep}{HTML}{0736D6}\n\\definecolor{ice}{HTML}{D9F1FF}\n\\definecolor{gold}{HTML}{C76705}\n\\node at (24,10){\\resizebox{5.3mm}{!}{Scenario}};\n\\foreach \\x/\\i in {57.25/1,69.75/2,82.25/3,201/\\cdots,344.75/N}{\\node at (\\x,10){$\\i$};}\n\\pgfresetboundingbox\\path[use as bounding box] (0,0) rectangle (366,21);\\end{tikzpicture}}",
+      "latex_reviewed": true
+    },
+    {
+      "id": "budget-port",
+      "size": "dim-budget-port",
+      "style": "tiny",
+      "relative": {
+        "of": "budget",
+        "dx": -19.86129,
+        "dy": -4.70996
+      },
+      "text": ""
+    }
+  ],
+  "edges": [
+    {
+      "id": "generate-to-decision",
+      "from": "generation.south",
+      "to": "decision.north",
+      "style": "flow",
+      "route": "straight"
+    },
+    {
+      "id": "to-window",
+      "from": "decision.south",
+      "to": "timeline.north",
+      "style": "grey",
+      "route": "straight"
+    },
+    {
+      "id": "redistribute",
+      "from": "baseline-bridges.east",
+      "to": "control-bridges.west",
+      "style": "flow",
+      "route": "straight"
+    },
+    {
+      "id": "rkhs-to-refresh",
+      "from": "rkhs.south",
+      "to": "refresh.north",
+      "style": "flow",
+      "route": "straight"
+    },
+    {
+      "id": "refresh-to-selection",
+      "from": "refresh.south",
+      "to": "selection.north",
+      "style": "flow",
+      "route": "straight"
+    },
+    {
+      "id": "selection-to-simulator",
+      "from": "selection.south",
+      "to": "simulator.north",
+      "style": "flow",
+      "route": "straight"
+    },
+    {
+      "id": "feedback",
+      "from": "simulator.east",
+      "to": "residual.east",
+      "style": "update",
+      "route": "polyline",
+      "via": [
+        {
+          "of": "simulator.east",
+          "dx": 5.78815,
+          "dy": 0
+        },
+        {
+          "of": "residual.east",
+          "dx": 3.68852,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "id": "sensitivity-to-related",
+      "from": "sensitivity.south",
+      "to": "related.north",
+      "style": "flow",
+      "route": "straight"
+    },
+    {
+      "id": "related-to-gain",
+      "from": "related.south",
+      "to": "gain.north",
+      "style": "flow",
+      "route": "straight"
+    },
+    {
+      "id": "gain-to-budget",
+      "from": "gain.south",
+      "to": "budget.north",
+      "style": "flow",
+      "route": "straight"
+    },
+    {
+      "id": "cost-to-query",
+      "from": "budget-port.west",
+      "to": "selection.east",
+      "style": "flow",
+      "route": "straight"
+    }
+  ],
+  "containers": [],
+  "alignments": [
+    {
+      "axis": "x",
+      "nodes": [
+        "control-0",
+        "control-2",
+        "control-4"
+      ]
+    },
+    {
+      "axis": "x",
+      "nodes": [
+        "control-1",
+        "control-3",
+        "control-5"
+      ]
+    },
+    {
+      "axis": "y",
+      "nodes": [
+        "shot-0",
+        "shot-1",
+        "shot-2"
+      ]
+    },
+    {
+      "axis": "x",
+      "nodes": [
+        "generation",
+        "decision",
+        "shared-budget",
+        "caption-a"
+      ]
+    },
+    {
+      "axis": "x",
+      "nodes": [
+        "macro",
+        "transfer",
+        "residual",
+        "rkhs",
+        "refresh",
+        "selection",
+        "simulator"
+      ]
+    },
+    {
+      "axis": "x",
+      "nodes": [
+        "score",
+        "sensitivity",
+        "related",
+        "gain",
+        "budget"
+      ]
+    },
+    {
+      "axis": "y",
+      "nodes": [
+        "caption-a",
+        "caption-b",
+        "output"
+      ]
+    }
+  ],
+  "allowed_overlaps": [],
+  "ocr_exclusions": [],
+  "unresolved": [],
+  "evidence": {
+    "ocr_reconciliation": "PaddleOCR-VL returned three captions and four aggregate panel transcriptions. All labels translated to English. Restored missing axes, legend, evaluation window and residual equations by inspection. Corrected nu, C_u and conditioning bar in score using the image and Eq. 4.17. Directions cross-checked against scene_track_a_v1. Scatter, risk transfer, heatmaps and variance values are illustrative.",
+    "raster_inputs": "Only scene photographs replaced by Fuzimiao v3 Blender renders. Static pedestrians, no measured series.",
+    "asset_sha256": {
+      "twin-empty.png": "14a19e6c6d9890eda955a14506491eda8959a00163a0e5e06b84c7671d1e5401",
+      "wende-deck.png": "7c887d104369876b3310f24b19fb477037a43918b256aba8d8633b134eec9cc7",
+      "wende-entry.png": "9301b421508275e8d4bb66057256891397b22a85cc2cccb799b28bcc7e2a0859",
+      "wende.png": "92a9809e1f46b9d65437f9c9b95bf17b7576ee27c07768eff3099ac44695a2bf",
+      "wenyuan-entry.png": "6b93219f136123ade5c0114c5822e73b1bb7d67b3ddff0e31439e17dc9fb042b",
+      "wenyuan.png": "daee19ed323174e3b0d9d30d22dbb7841b6cf5c214c29e7db9a197e8dc23e45b"
+    }
+  }
+}

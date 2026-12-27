@@ -1,0 +1,11 @@
+{
+  "dpi": 600,
+  "dimensions_px": [
+    4368,
+    2729
+  ],
+  "pdf_sha256": "1b39f5d344f6981eefac032e6b69101957440b2da39510f570cb688cfbe4410c",
+  "png_sha256": "c855700cef295f71b9a016ed38f978ad11274dd0be2feeeaddeb5a5e086b7d7f",
+  "possible_page_clipping": false,
+  "method": "direct-vector-pdf-rasterization"
+}

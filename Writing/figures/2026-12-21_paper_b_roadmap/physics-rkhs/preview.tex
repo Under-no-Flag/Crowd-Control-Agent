@@ -1,0 +1,17 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[paperwidth=208.979mm,paperheight=145.656mm,margin=5mm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxmath}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{PingFang SC}{\setCJKmainfont{PingFang SC}}{\IfFontExistsTF{Noto Sans CJK SC}{\setCJKmainfont{Noto Sans CJK SC}}{\IfFontExistsTF{Heiti SC}{\setCJKmainfont{Heiti SC}}{\setCJKmainfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}}}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds,shapes.geometric,decorations.markings}
+\pagestyle{empty}
+\newcommand{\CaptureTikZPositions}{}
+\input{styles.tex}
+\begin{document}
+\noindent\input{figure.tex}
+\end{document}

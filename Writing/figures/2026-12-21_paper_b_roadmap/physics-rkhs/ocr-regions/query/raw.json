@@ -1,0 +1,45 @@
+{
+  "backend": "paddleocr-vl",
+  "model": "PaddleOCR-VL-1.6",
+  "job_id": "128323602795204608",
+  "layout_detection_requested": false,
+  "page": {
+    "page_count": null,
+    "width": 366,
+    "height": 815,
+    "model_settings": {
+      "use_doc_preprocessor": false,
+      "use_layout_detection": false,
+      "use_chart_recognition": false,
+      "use_seal_recognition": false,
+      "use_ocr_for_image_block": false,
+      "format_block_content": false,
+      "merge_layout_blocks": true,
+      "markdown_ignore_labels": [
+        "number",
+        "footnote",
+        "header",
+        "header_image",
+        "footer",
+        "footer_image",
+        "aside_text"
+      ],
+      "return_layout_polygon_points": true
+    },
+    "parsing_res_list": [
+      {
+        "block_label": "ocr",
+        "block_content": "主动查询得分\n\n边界敏感性\n\n1\n\n0\n-b\n0\nb\nx\n $ a(x, b) = [1 - |x|/b]_{+} $\n\n同一措施下的关联情景\n\n查询前\n预让\n查询后\n蓝色越深，不确定性越大\n\n单位仿真的加权方差削减\n\n $ \\mathcal{S}(c) = \\frac{\\sum_{v \\in \\{H, S, \\Delta\\}} \\sum_{c' \\in \\mathcal{c}_{cu}} \\omega_{c'} \\Delta V^v(c')|c|}{q_c} $\n\n已有现状对照  $ q_c = 1 $\n\n需补现状对照  $ q_c = 2 $\n\n预算约束\n\n $ b_{\\text{used}} + q_c + b_{\\text{res}} \\leq B $",
+        "block_bbox": [
+          0,
+          0,
+          366,
+          815
+        ],
+        "block_id": 0,
+        "block_order": 1,
+        "group_id": 0
+      }
+    ]
+  }
+}

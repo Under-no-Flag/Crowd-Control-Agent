@@ -1,0 +1,38 @@
+{
+  "signature": {
+    "source.png": "ee77479e0117c63b08b085a0e3e2dca62cb50459984ef095d58b8dcc2780c7e3",
+    "scene.json": "d6c44588f0f3f1accfbd9df7d28cbf067a233394f7896f2ccb69b536d6cc4cb4",
+    "ocr.json": "8b339f0b34687a0b134665c0a0083f118f0e0f34ccb2f69d8dc77c692219b4c0",
+    "styles.tex": "bb1cbee26f402e0ab2b2a3aca6fdd82c72ad007e67dfe0b7749b7b1876b1af7c",
+    "figure.tex": "0c0f48cbdff86ff9106e9f3704fb5d1cf3d5b3368d744271ae3e00223254e0e3",
+    "preview.tex": "d5b45fbf25ecc7bef9b12a2346fc105ddc75b23a11dd1fe88e8bc2f45fb9c529",
+    "preview.png": "b84a42cc280b32c07e461745be95806a7f08327933bce5f46cf0a165ffd7399b"
+  },
+  "checks": {
+    "text_and_formulas": {
+      "passed": false,
+      "evidence": ""
+    },
+    "topology_and_arrows": {
+      "passed": false,
+      "evidence": ""
+    },
+    "groups_and_containment": {
+      "passed": false,
+      "evidence": ""
+    },
+    "alignment_and_spacing": {
+      "passed": false,
+      "evidence": ""
+    },
+    "fonts_borders_and_lines": {
+      "passed": false,
+      "evidence": ""
+    },
+    "no_clipping_or_overlap": {
+      "passed": false,
+      "evidence": ""
+    }
+  },
+  "notes": "Inspect source.png, ocr-overlay.png, preview.png and comparison.png. Save completed assessment as review.json; do not mark unchecked items passed."
+}

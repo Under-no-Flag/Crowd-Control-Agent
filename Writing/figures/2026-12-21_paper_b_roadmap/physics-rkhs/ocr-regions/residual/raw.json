@@ -1,0 +1,45 @@
+{
+  "backend": "paddleocr-vl",
+  "model": "PaddleOCR-VL-1.6",
+  "job_id": "128323553191403520",
+  "layout_detection_requested": false,
+  "page": {
+    "page_count": null,
+    "width": 394,
+    "height": 916,
+    "model_settings": {
+      "use_doc_preprocessor": false,
+      "use_layout_detection": false,
+      "use_chart_recognition": false,
+      "use_seal_recognition": false,
+      "use_ocr_for_image_block": false,
+      "format_block_content": false,
+      "merge_layout_blocks": true,
+      "markdown_ignore_labels": [
+        "number",
+        "footnote",
+        "header",
+        "header_image",
+        "footer",
+        "footer_image",
+        "aside_text"
+      ],
+      "return_layout_polygon_points": true
+    },
+    "parsing_res_list": [
+      {
+        "block_label": "ocr",
+        "block_content": "宏观客流推演\n\n风险转移\n现状  $ u_0 $\n管控  $ u $\n\n原瓶颈  $ \\downarrow $\n邻桥  $ \\uparrow $\n物理先验与残差\n\n物理先验与残差\n\n分层 RKHS 残差约束\n失配\n仍失配\n\n跨措施共享 按措施拆分 局部松弛\n $  \\| f \\|_{H} \\leq R  $\n $  R_u = \\max \\{ R_0, \\omega R_{\\min,u} \\}  $\n\n更新候选范围\n选择下一组查询\n $  c^* = \\arg \\max \\mathcal{S}(c)  $\n\nMassMotion",
+        "block_bbox": [
+          0,
+          0,
+          394,
+          916
+        ],
+        "block_id": 0,
+        "block_order": 1,
+        "group_id": 0
+      }
+    ]
+  }
+}

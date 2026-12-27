@@ -1,0 +1,20 @@
+% Paper B. Compile from this directory with XeLaTeX.
+% Map geometry © OpenStreetMap contributors (ODbL).
+% Alt text: Local pedestrian counts and flows constrain crowd scenarios.
+% Each candidate control is paired with compatible scenarios. Macroscopic
+% predictions guide the residual model and a budgeted active query selects
+% paired microsimulations. Their results update the residuals.
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[paperwidth=181mm,paperheight=113.25mm,top=1.25mm,bottom=0mm,left=0mm,right=0mm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxmath}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds,shapes.geometric,decorations.markings}
+\pagestyle{empty}
+\input{styles.tex}
+\begin{document}
+\noindent\makebox[\linewidth][c]{\input{figure.tex}}
+\end{document}

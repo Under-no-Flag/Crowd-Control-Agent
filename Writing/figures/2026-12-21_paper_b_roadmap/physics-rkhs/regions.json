@@ -1,0 +1,1 @@
+[{"id":"inputs","box_xyxy":[0,15,406,885],"layout_detection":false},{"id":"scenarios","box_xyxy":[410,23,809,922],"layout_detection":false},{"id":"residual","box_xyxy":[818,14,1212,930],"layout_detection":false},{"id":"query","box_xyxy":[1213,17,1579,832],"layout_detection":false}]

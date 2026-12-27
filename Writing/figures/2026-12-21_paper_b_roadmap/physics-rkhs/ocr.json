@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "backend": "paddleocr-vl",
+  "source_px": [
+    1586,
+    992
+  ],
+  "target_width_mm": 180.0,
+  "lines": [
+    {
+      "text": "输出管控措施与启用条件",
+      "aggregate": false,
+      "box_px": [
+        33.0,
+        940.0,
+        321.0,
+        37.0
+      ],
+      "font_pt_estimate": 9.96,
+      "font_source": "bbox-estimate",
+      "confidence": null,
+      "kind": "vision_footnote",
+      "needs_review": true,
+      "suggested_size_group": "size-1",
+      "id": "ocr-001"
+    },
+    {
+      "text": "a）观测与决策时序",
+      "aggregate": false,
+      "box_px": [
+        473.0,
+        941.0,
+        243.0,
+        39.0
+      ],
+      "font_pt_estimate": 10.49,
+      "font_source": "bbox-estimate",
+      "confidence": null,
+      "kind": "figure_title",
+      "needs_review": true,
+      "suggested_size_group": "size-1",
+      "id": "ocr-002"
+    },
+    {
+      "text": "b）分层残差建模与主动配对仿真",
+      "aggregate": false,
+      "box_px": [
+        983.0,
+        941.0,
+        409.0,
+        38.0
+      ],
+      "font_pt_estimate": 10.23,
+      "font_source": "bbox-estimate",
+      "confidence": null,
+      "kind": "figure_title",
+      "needs_review": true,
+      "suggested_size_group": "size-1",
+      "id": "ocr-003"
+    },
+    {
+      "text": "输入 局部客流观测序列\n人数流量\n场景示意\n双向 北\n双向 南\n $ u_{0} $ 维持现状  $ u_{1} $ 一南一北\n南 南\n北 南\n $ u_{2} $ 一北一南  $ u_{3} $ 双桥向南\n双向 南\n南\n $ u_{4} $ 文德桥向南  $ u_{5} $ 单向+限流",
+      "aggregate": true,
+      "box_px": [
+        0,
+        15,
+        406,
+        870
+      ],
+      "font_pt_estimate": 19.51,
+      "font_source": "unreliable-aggregate",
+      "confidence": null,
+      "kind": "ocr",
+      "needs_review": true,
+      "id": "crop-inputs-ocr-001",
+      "region": "inputs"
+    },
+    {
+      "text": "历史观测 决策时刻\nt-2 t-1 t\n相容场景生成\n人数与流量观测 → 马氏距离检验\n边界点与分层采样 → 投影与去重\n每个蓝点对应下方矩阵的一列（示意）\n分层管控决策\n相容情景 × 候选措施\n情景 1 2 3 N\n查询得分 低 高\n已查询 下一查询 示意\n管控期 恢复期\n搜索与复核共享预算 B",
+      "aggregate": true,
+      "box_px": [
+        410,
+        23,
+        399,
+        899
+      ],
+      "font_pt_estimate": 18.61,
+      "font_source": "unreliable-aggregate",
+      "confidence": null,
+      "kind": "ocr",
+      "needs_review": true,
+      "id": "crop-scenarios-ocr-001",
+      "region": "scenarios"
+    },
+    {
+      "text": "宏观客流推演\n\n风险转移\n现状  $ u_0 $\n管控  $ u $\n\n原瓶颈  $ \\downarrow $\n邻桥  $ \\uparrow $\n物理先验与残差\n\n物理先验与残差\n\n分层 RKHS 残差约束\n失配\n仍失配\n\n跨措施共享 按措施拆分 局部松弛\n $  \\| f \\|_{H} \\leq R  $\n $  R_u = \\max \\{ R_0, \\omega R_{\\min,u} \\}  $\n\n更新候选范围\n选择下一组查询\n $  c^* = \\arg \\max \\mathcal{S}(c)  $\n\nMassMotion",
+      "aggregate": true,
+      "box_px": [
+        818,
+        14,
+        394,
+        916
+      ],
+      "font_pt_estimate": 9.86,
+      "font_source": "unreliable-aggregate",
+      "confidence": null,
+      "kind": "ocr",
+      "needs_review": true,
+      "id": "crop-residual-ocr-001",
+      "region": "residual"
+    },
+    {
+      "text": "主动查询得分\n\n边界敏感性\n\n1\n\n0\n-b\n0\nb\nx\n $ a(x, b) = [1 - |x|/b]_{+} $\n\n同一措施下的关联情景\n\n查询前\n预让\n查询后\n蓝色越深，不确定性越大\n\n单位仿真的加权方差削减\n\n $ \\mathcal{S}(c) = \\frac{\\sum_{v \\in \\{H, S, \\Delta\\}} \\sum_{c' \\in \\mathcal{c}_{cu}} \\omega_{c'} \\Delta V^v(c')|c|}{q_c} $\n\n已有现状对照  $ q_c = 1 $\n\n需补现状对照  $ q_c = 2 $\n\n预算约束\n\n $ b_{\\text{used}} + q_c + b_{\\text{res}} \\leq B $",
+      "aggregate": true,
+      "box_px": [
+        1213,
+        17,
+        366,
+        815
+      ],
+      "font_pt_estimate": 7.07,
+      "font_source": "unreliable-aggregate",
+      "confidence": null,
+      "kind": "ocr",
+      "needs_review": true,
+      "id": "crop-query-ocr-001",
+      "region": "query"
+    }
+  ],
+  "suggested_size_groups_pt": {
+    "size-1": 10.23
+  },
+  "note": "Estimated from OCR boxes, not measured font metrics. Check source; reconcile semantic levels and formulas. OCR does not recover nodes or topology.",
+  "source_sha256": "ee77479e0117c63b08b085a0e3e2dca62cb50459984ef095d58b8dcc2780c7e3",
+  "provenance": "paddleocr-vl-api-with-cached-regions",
+  "regions": [
+    {
+      "id": "inputs",
+      "box_xyxy": [
+        0,
+        15,
+        406,
+        885
+      ],
+      "blocks": 1,
+      "layout_detection": false,
+      "job_id": "128323456778719232",
+      "crop_sha256": "797e0bf34784f8040f4c3218621b8eb514fc0eefc7a39ed22a03f5301bc8e07d"
+    },
+    {
+      "id": "scenarios",
+      "box_xyxy": [
+        410,
+        23,
+        809,
+        922
+      ],
+      "blocks": 1,
+      "layout_detection": false,
+      "job_id": "128323506299867136",
+      "crop_sha256": "6365b68413896dfd3279de42eae5cdcdcbc9f519270470fa76e1a471fe6f2e8b"
+    },
+    {
+      "id": "residual",
+      "box_xyxy": [
+        818,
+        14,
+        1212,
+        930
+      ],
+      "blocks": 1,
+      "layout_detection": false,
+      "job_id": "128323553191403520",
+      "crop_sha256": "696915f11706154f524430e3a3de0d9d2a5def94056162cf611a583bbce0b8f2"
+    },
+    {
+      "id": "query",
+      "box_xyxy": [
+        1213,
+        17,
+        1579,
+        832
+      ],
+      "blocks": 1,
+      "layout_detection": false,
+      "job_id": "128323602795204608",
+      "crop_sha256": "44c702915485021aba265da65d5b069c2b82f9cd387c36eb1b2aa29bab755b81"
+    }
+  ]
+}

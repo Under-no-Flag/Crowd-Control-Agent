@@ -1,0 +1,45 @@
+{
+  "backend": "paddleocr-vl",
+  "model": "PaddleOCR-VL-1.6",
+  "job_id": "128323506299867136",
+  "layout_detection_requested": false,
+  "page": {
+    "page_count": null,
+    "width": 399,
+    "height": 899,
+    "model_settings": {
+      "use_doc_preprocessor": false,
+      "use_layout_detection": false,
+      "use_chart_recognition": false,
+      "use_seal_recognition": false,
+      "use_ocr_for_image_block": false,
+      "format_block_content": false,
+      "merge_layout_blocks": true,
+      "markdown_ignore_labels": [
+        "number",
+        "footnote",
+        "header",
+        "header_image",
+        "footer",
+        "footer_image",
+        "aside_text"
+      ],
+      "return_layout_polygon_points": true
+    },
+    "parsing_res_list": [
+      {
+        "block_label": "ocr",
+        "block_content": "历史观测 决策时刻\nt-2 t-1 t\n相容场景生成\n人数与流量观测 → 马氏距离检验\n边界点与分层采样 → 投影与去重\n每个蓝点对应下方矩阵的一列（示意）\n分层管控决策\n相容情景 × 候选措施\n情景 1 2 3 N\n查询得分 低 高\n已查询 下一查询 示意\n管控期 恢复期\n搜索与复核共享预算 B",
+        "block_bbox": [
+          0,
+          0,
+          399,
+          899
+        ],
+        "block_id": 0,
+        "block_order": 1,
+        "group_id": 0
+      }
+    ]
+  }
+}
