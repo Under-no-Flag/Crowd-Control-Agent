@@ -1,0 +1,38 @@
+{
+  "signature": {
+    "source.png": "ee77479e0117c63b08b085a0e3e2dca62cb50459984ef095d58b8dcc2780c7e3",
+    "scene.json": "d6c44588f0f3f1accfbd9df7d28cbf067a233394f7896f2ccb69b536d6cc4cb4",
+    "ocr.json": "8b339f0b34687a0b134665c0a0083f118f0e0f34ccb2f69d8dc77c692219b4c0",
+    "styles.tex": "bb1cbee26f402e0ab2b2a3aca6fdd82c72ad007e67dfe0b7749b7b1876b1af7c",
+    "figure.tex": "0c0f48cbdff86ff9106e9f3704fb5d1cf3d5b3368d744271ae3e00223254e0e3",
+    "preview.tex": "d5b45fbf25ecc7bef9b12a2346fc105ddc75b23a11dd1fe88e8bc2f45fb9c529",
+    "preview.png": "b84a42cc280b32c07e461745be95806a7f08327933bce5f46cf0a165ffd7399b"
+  },
+  "checks": {
+    "text_and_formulas": {
+      "passed": true,
+      "evidence": "Reconciled the three original captions and four regional OCR blocks against the image in English. Reviewed N/S assignments, residual sign, norm subscripts, the score with nu in H,S,Delta, conditional variance reduction, q=1 and 2 and the budget relation."
+    },
+    "topology_and_arrows": {
+      "passed": true,
+      "evidence": "Inspected at 500 and 600 dpi. Three down arrows lead from the RKHS panel to MassMotion. The budget line reaches the selection box from the right, crossing the blue feedback without a junction. The latter points left at the prior/residual plot."
+    },
+    "groups_and_containment": {
+      "passed": true,
+      "evidence": "Compared source, regional OCR overlay and rendered comparison. Six controls in two columns, the history and evaluation axes, three kernel views, three lower thumbnails and four query panels retain the original grouping."
+    },
+    "alignment_and_spacing": {
+      "passed": true,
+      "evidence": "Checked the enlarged sampling and decision panels. The two-line labels clear both plot axes. First three indices and N sit directly over the corresponding heatmap cells. The three lower images share a baseline."
+    },
+    "fonts_borders_and_lines": {
+      "passed": true,
+      "evidence": "Reviewed Arial text, newtxmath superscripts, thin frames, dashed prior and decision markers at publication size. Darker labels, blue feedback and ochre outlines are visually distinct."
+    },
+    "no_clipping_or_overlap": {
+      "passed": true,
+      "evidence": "Inspected the entire print page and workflow preview including perimeter, footer, local-relaxation block, variance fraction and update label. No visible overlaps or clipped content. Both XeLaTeX logs lack overfull and missing-glyph warnings."
+    }
+  },
+  "notes": "English reconstruction with staged Fuzimiao renders. Plots and heatmaps are schematic. Six independent raster assets verified against the SHA-256 values recorded in scene.json."
+}

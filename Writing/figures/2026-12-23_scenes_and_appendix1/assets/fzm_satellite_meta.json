@@ -1,0 +1,13 @@
+{
+  "scene": "fzm",
+  "image": "fzm_satellite.png",
+  "width_px": 1512,
+  "height_px": 970,
+  "bounds_local_m": [
+    -236.02903769654222,
+    -184.77220500539988,
+    247.0430182501441,
+    135.00022949231789
+  ],
+  "attribution": "Imagery: Maxar / Mapbox / OpenStreetMap"
+}

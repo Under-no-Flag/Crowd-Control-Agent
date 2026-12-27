@@ -10,6 +10,15 @@ from crowd_control_agent.methods.policies import FixedPanel
 from crowd_control_agent.provenance import sha
 
 
+# Offline readers are intentionally outside the native runner registry.
+STEP0_PRESETS = {
+    "paper_b_step0_v4_audit": "v4_audit",
+    "paper_b_step0_v5_sandbox": "v5_sandbox",
+    "paper_b_step0_v5_gate": "v5_gate",
+    "paper_b_v5_champion_eval": "v5_gate",
+}
+
+
 @dataclass(frozen=True)
 class ModuleSpec:
     role: str
@@ -31,6 +40,16 @@ class SceneAdapter:
     version: str
     load: Callable
     runner: Callable
+
+
+@dataclass(frozen=True)
+class TrackAAssessment:
+    """Load priced-ledger methods only when selected, keeping panel runners lightweight."""
+
+    name: str
+    version: str
+    load: Callable[[], Callable]
+    role = "assessment"
 
 
 class Registry:
@@ -56,9 +75,20 @@ class Registry:
 
     def resolve(self, role, name, scene):
         spec = self.modules.get((role, name))
+        if isinstance(spec, TrackAAssessment):
+            # These native panel adapters call assess(task, results). Track A
+            # has its own scene registry and supplies a priced query ledger.
+            if scene in self.scenes:
+                raise ValueError(f"Assessment '{name}' requires a Track A ledger")
+            return ModuleSpec(role, name, spec.version, spec.load())
         if spec is None or (spec.scenes and scene not in spec.scenes):
             raise ValueError(f"Incompatible or unknown {role} '{name}' for {scene}")
         return spec
+
+
+def _load_physres_v5():
+    from crowd_control_agent.methods.assessment.paper_b_v2.physres_v5 import PhysResActiveV5
+    return PhysResActiveV5
 
 
 def builtins():
@@ -73,6 +103,7 @@ def builtins():
         registry.register_scene(SceneAdapter(name, "1", load_street, StreetRunner))
     registry.register(ModuleSpec("assessment", "paired_all_worlds", "1", PairedServiceScreen, streets))
     registry.register(ModuleSpec("assessment", "first_world", "1", lambda: PairedServiceScreen(True), streets))
+    registry.register(TrackAAssessment("ours_physres_active_v5", "5", _load_physres_v5))
     registry.register_scene(SceneAdapter("bund_waterfront", "2", load_bund, BundRunner))
     registry.register(ModuleSpec("assessment", "bund_wait_and_service", "1", BundAssessment, ("bund_waterfront",)))
     return registry

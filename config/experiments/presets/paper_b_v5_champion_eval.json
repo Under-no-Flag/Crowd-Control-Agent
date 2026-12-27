@@ -1,0 +1,9 @@
+{
+  "id": "paper_b_v5_champion_eval",
+  "benchmark": "paper_b_step0",
+  "mode": "v5_gate",
+  "bank_root": "native_banks",
+  "seal_root": "out",
+  "default_out": "artifacts/unified/paper_b_v5_champion_eval",
+  "variants": ["V5a", "V5"]
+}

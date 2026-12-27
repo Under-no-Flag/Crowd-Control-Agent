@@ -1,0 +1,7 @@
+{
+  "id": "paper_b_step0_v4_audit",
+  "benchmark": "paper_b_step0",
+  "mode": "v4_audit",
+  "bank_root": "native_banks",
+  "seal_root": "out"
+}

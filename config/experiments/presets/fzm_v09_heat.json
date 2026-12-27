@@ -1,0 +1,11 @@
+{
+  "id": "fzm_v09_heat",
+  "benchmark": "paper_b_multiscene_track_a",
+  "adapter": "fzm_v3",
+  "stage_mode": "trajectory_replay",
+  "source_preset": "fzm_ta_val",
+  "history": "fzm1-v09",
+  "order": 0,
+  "worlds": [0, 5],
+  "actions": ["u0", "u4"]
+}

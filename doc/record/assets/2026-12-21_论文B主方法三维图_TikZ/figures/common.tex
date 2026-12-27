@@ -1,0 +1,54 @@
+\usepackage{fix-cm}
+% Shared styles. Positions on the page are in mm from its upper left.
+\usepackage[paperwidth=183mm,paperheight=\pageht mm,margin=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,sansmath,tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,plotmarks,calc}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{182F41}
+\definecolor{blueA}{HTML}{215883}
+\definecolor{tealA}{HTML}{008778}
+\definecolor{amber}{HTML}{CA601B}
+\definecolor{grayA}{HTML}{53697B}
+\definecolor{pale}{HTML}{D5E1E6}
+\definecolor{pane}{HTML}{F5F9FA}
+\definecolor{arm1}{HTML}{386597}
+\definecolor{arm2}{HTML}{298C99}
+\definecolor{arm3}{HTML}{C36522}
+\definecolor{arm4}{HTML}{7166A3}
+\definecolor{arm5}{HTML}{698030}
+\newcommand\fs[1]{\fontsize{#1}{\fpeval{1.2*#1}}\selectfont}
+\tikzset{axisline/.style={draw=grayA,line width=.44pt},gridline/.style={draw=pale,line width=.32pt},
+ lab/.style={font=\fs{7.5}},tick/.style={font=\fs{6.8}},note/.style={font=\fs{7.1},text=grayA},
+ subhead/.style={font=\fs{7.6}\bfseries},body/.style={font=\fs{7.5}},
+ point/.style={circle,inner sep=0pt,minimum size=1.35mm},
+ query/.style={star,star points=5,star point ratio=2.25,minimum size=3.7mm,inner sep=0pt,fill=amber,draw=white,line width=.4pt},
+ space/.style={x={(21mm,-4.4mm)},y={(11mm,7.8mm)},z={(0mm,17mm)}},
+ smallspace/.style={x={(15.7mm,-3.1mm)},y={(7.3mm,5.4mm)},z={(0mm,10.5mm)}}}
+\newcommand\panel[4]{\node[anchor=base west,font=\fs{10}\bfseries] at (#1,#2){#3};
+ \node[anchor=base west,font=\fs{8.8}\bfseries] at ({#1+5},#2){#4};}
+\newenvironment{plate}{\sansmath\noindent\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\fs{7.5}},line join=round,line cap=round]}{\end{tikzpicture}}
+% Normalized orthographic axes span [-1,1]^3. Supply three tick lists as value/label pairs.
+\newcommand{\boxaxes}[3]{%
+ \filldraw[fill=pane,gridline] (-1,-1,-1)--(1,-1,-1)--(1,1,-1)--(-1,1,-1)--cycle;
+ \filldraw[fill=pane,gridline] (-1,-1,-1)--(-1,-1,1)--(-1,1,1)--(-1,1,-1)--cycle;
+ \filldraw[fill=pane,gridline] (-1,1,-1)--(-1,1,1)--(1,1,1)--(1,1,-1)--cycle;
+ \foreach \v/\lbl in {#1}{
+  \draw[gridline] (\v,-1,-1)--(\v,1,-1)--(\v,1,1);
+  \node[tick,anchor=north,yshift=-1.1mm,xshift=-.65mm] at (\v,-1,-1){\(\lbl\)};}
+ \foreach \v/\lbl in {#2}{
+  \draw[gridline] (1,\v,-1)--(-1,\v,-1)--(-1,\v,1);
+  \node[tick,anchor=north west,xshift=1.1mm,yshift=-1.45mm] at (1,\v,-1){\(\lbl\)};}
+ \foreach \v/\lbl in {#3}{
+  \draw[gridline] (-1,-1,\v)--(-1,1,\v)--(1,1,\v);
+  \node[tick,anchor=west,xshift=1.2mm] at (1,1,\v){\(\lbl\)};}
+ \draw[axisline] (-1,-1,-1)--(1,-1,-1)--(1,1,-1)--(1,1,1);}
+\newcommand{\names}[3]{%
+ \node[rotate=-11.8,yshift=-6.7mm] at (0,-1,-1){#1};
+ \node[rotate=35.3,yshift=-7.5mm] at (1,0,-1){#2};
+ \node[rotate=90,yshift=-10.4mm] at (1,1,0){#3};}
+\newcommand\cloud[4]{\path[color=#1,opacity=#2] plot[only marks,mark=*,mark size=#3] coordinates {#4};}
+\newcommand\losscloud[1]{\path[color=amber,opacity=.84] plot[only marks,mark=triangle*,mark size=1.46pt] coordinates {#1};}

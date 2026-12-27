@@ -1,0 +1,81 @@
+{
+  "settings": {
+    "subdivisions": 8,
+    "bandwidth_m": 2.4,
+    "rotation_deg": -37,
+    "overview_m": [
+      -240,
+      150,
+      -132,
+      78
+    ]
+  },
+  "checks": {
+    "w0_u0_610": {
+      "mean_people": 265.24,
+      "integrated_mean_people": 265.24,
+      "edge_cells": 0,
+      "edge_people": 0.0,
+      "maximum": 0.18529859647537775,
+      "peak_xy": [
+        -153.125,
+        -91.625
+      ]
+    },
+    "w0_u4_610": {
+      "mean_people": 267.8833333333333,
+      "integrated_mean_people": 267.8833333333334,
+      "edge_cells": 0,
+      "edge_people": 0.0,
+      "maximum": 0.17215570756418735,
+      "peak_xy": [
+        -153.125,
+        -91.625
+      ]
+    },
+    "w5_u0_610": {
+      "mean_people": 292.10999999999996,
+      "integrated_mean_people": 292.11000000000007,
+      "edge_cells": 0,
+      "edge_people": 0.0,
+      "maximum": 0.2399695867996093,
+      "peak_xy": [
+        -152.875,
+        -91.375
+      ]
+    },
+    "w5_u4_610": {
+      "mean_people": 295.3933333333333,
+      "integrated_mean_people": 295.39333333333343,
+      "edge_cells": 0,
+      "edge_people": 0.0,
+      "maximum": 0.24353962926994832,
+      "peak_xy": [
+        -152.875,
+        -91.375
+      ]
+    },
+    "w5_u0_771": {
+      "mean_people": 149.30666666666667,
+      "integrated_mean_people": 149.3066666666667,
+      "edge_cells": 0,
+      "edge_people": 0.0,
+      "maximum": 0.13115343297722035,
+      "peak_xy": [
+        -177.625,
+        -246.375
+      ]
+    },
+    "w5_u4_771": {
+      "mean_people": 210.08666666666664,
+      "integrated_mean_people": 210.0866666666667,
+      "edge_cells": 0,
+      "edge_people": 0.0,
+      "maximum": 0.12849830052986141,
+      "peak_xy": [
+        -177.875,
+        -246.125
+      ]
+    }
+  }
+}

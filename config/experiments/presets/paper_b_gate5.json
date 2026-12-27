@@ -1,0 +1,12 @@
+{
+  "id": "paper_b_gate5",
+  "benchmark": "paper_b_gate5",
+  "scenes": {
+    "lkf": "doc/record/assets/2026-12-20_兰桂坊轨道A_B5与V4盲测补洞账本.json",
+    "bund": "doc/record/assets/2026-12-24_外滩轨道A_B5与V4盲测补洞账本.json"
+  },
+  "campaigns": ["paper_b_v4_batch_b_ablations", "paper_b_v4_batch_a2_fixed_pairs", "paper_b_v4_batch_a2_fixed_b32"],
+  "freeze_config": "config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json",
+  "expected_freeze_sha256": "64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981",
+  "proxy_sample_counts": [0,8,16,24]
+}

@@ -1,0 +1,33 @@
+% Compile with pdflatex from the roadmap directory.
+% Alt text: Projected northern and southern ends and midpoints of Wende
+% Bridge (west) and Wenyuan Bridge (east) over the Qinhuai River.
+\documentclass{article}
+\usepackage[paperwidth=106mm,paperheight=127mm,margin=0pt]{geometry}
+\usepackage{tikz,graphicx}
+\pagestyle{empty}
+\definecolor{bridge}{HTML}{093E60}
+\newcommand{\checkview}[1]{%
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0pt,outer sep=0pt] (photo) at (0,0)
+      {\includegraphics[width=100mm]{assets/fuzimiao/#1-empty.png}};
+    \begin{scope}[x={(photo.south east)},y={(photo.north west)}]
+      \input{tikz/#1.tex}
+      \foreach \b in {wende,wenyuan}{
+        \draw[bridge,line width=0.65pt,preaction={draw=white,line width=1.3pt}]
+          (\b N) -- (\b C) -- (\b S);
+        \foreach \p in {N,C,S}
+          \filldraw[fill=bridge,draw=white,line width=0.35pt] (\b\p) circle[radius=0.55mm];
+      }
+    \end{scope}
+  \end{tikzpicture}%
+}
+\newsavebox{\mainview}
+\newsavebox{\wideview}
+\begin{document}
+\sbox{\mainview}{\checkview{twin}}
+\sbox{\wideview}{\checkview{panorama}}
+\noindent\begin{tikzpicture}[remember picture,overlay]
+  \node at ([yshift=22mm]current page.center) {\usebox{\mainview}};
+  \node at ([yshift=-39.5mm]current page.center) {\usebox{\wideview}};
+\end{tikzpicture}
+\end{document}

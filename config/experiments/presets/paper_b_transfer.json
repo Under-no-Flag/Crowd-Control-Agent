@@ -1,0 +1,11 @@
+{
+  "id": "paper_b_transfer",
+  "benchmark": "paper_b_transfer",
+  "parent": "paper_b_relaxation",
+  "cache": "out/20261221-relaxation",
+  "budget": 32,
+  "simulation": false,
+  "seed": 20261221,
+  "bootstrap": 10000,
+  "archive": "doc/record/assets/2026-12-21_论文B负荷转移特征与带符号核验证.zip"
+}

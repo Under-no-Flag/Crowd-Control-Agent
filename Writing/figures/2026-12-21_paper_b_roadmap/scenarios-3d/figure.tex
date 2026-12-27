@@ -1,0 +1,290 @@
+% Editable native TikZ. Positive scene y points down.
+\begin{tikzpicture}[>=Latex]
+\node[node-soft,roadAnchor,minimum width=\WidthA,minimum height=\HeightA,text width=\dimexpr\WidthA*1000/1000-0mm\relax] (observations) at (22.9256mm,-54.13619mm) {};
+\node[roadAnchor,inner sep=0pt,outer sep=0pt,minimum width=\WidthA,minimum height=96.48mm]
+ (siteframe) at ($(observations)+(0mm,3.18325mm)$) {};
+\RoadPanel{siteframe}{siteLine}{siteWash}{5.04mm}
+\node[node-head,minimum width=\WidthB,minimum height=\HeightB,text width=\dimexpr\WidthB*1000/1000-0mm\relax] (input) at ($(observations)+(0mm,48.91551mm)$) {Fuzimiao satellite view};
+\node[node-body,minimum width=\WidthC,minimum height=\HeightC,text width=\dimexpr\WidthC*1000/1000-0mm\relax] (satellite) at ($(observations)+(0mm,33.36mm)$) {\begin{tikzpicture}[x=0.027910053mm,y=-0.027910053mm,inner sep=0pt,outer sep=0pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontE},
+ bridgeLabel/.style={fill=white,inner xsep=.45mm,inner ysep=.23mm},
+ callout/.style={draw=white,line width=.48pt,preaction={draw=black!65,line width=.92pt}}]
+% Coordinates in source pixels. North is up. Keep the original imagery attribution visible.
+\begin{scope}
+\clip[rounded corners=\RoadSmallRadius] (0,205) rectangle (1512,970);
+\node at (756,485){\includegraphics[width=42.2mm]{assets/fuzimiao-satellite.jpg}};
+\end{scope}
+\draw[callout] (359,806)--(520,728);
+\draw[callout] (1006,332)--(802,324);
+\foreach \p in {(359,806),(1006,332)}{\filldraw[fill=ink1,draw=white,line width=.45pt] \p circle[radius=.51mm];}
+\node[bridgeLabel] at (605,722){Wende};
+\node[bridgeLabel] at (713,324){Wenyuan};
+\draw[draw=siteLine,rounded corners=\RoadSmallRadius,line width=.27pt] (0,205) rectangle (1512,970);
+\pgfresetboundingbox\path[use as bounding box] (0,205) rectangle (1512,970);
+\end{tikzpicture}};
+\node[node-body,minimum width=\WidthE,minimum height=\HeightE,text width=\dimexpr\WidthE*1000/1000-0mm\relax] (divider) at ($(observations)+(0mm,21.67718mm)$) {\resizebox{44.10908mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{sea}{HTML}{0671EC}
+\definecolor{deep}{HTML}{0736D6}
+\definecolor{ice}{HTML}{D9F1FF}
+\definecolor{gold}{HTML}{C76705}
+\path (0,1.5)--(389,1.5);
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (389,3);\end{tikzpicture}}};
+\node[node-tiny,rounded corners=1.45mm,fill=siteWash,minimum width=\WidthF,minimum height=\HeightF,text width=\dimexpr\WidthF*1000/1000-0mm\relax] (key) at ($(observations)+(0mm,19.18033mm)$) {Bridge controls: Wende (left), Wenyuan (right)};
+\node[node-tag,minimum width=\WidthG,minimum height=\HeightG,text width=\dimexpr\WidthG*1000/1000-0mm\relax] (control-0) at ($(observations)+(-10.78184mm,8.85246mm)$) {\resizebox{20.38903mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{sea}{HTML}{0671EC}
+\definecolor{deep}{HTML}{0736D6}
+\definecolor{ice}{HTML}{D9F1FF}
+\definecolor{gold}{HTML}{C76705}
+\begin{scope}\clip[rounded corners=.42mm] (0,0) rectangle (180,135);
+\node at (90,67.5) {\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\end{scope}
+\draw[white,line width=1.32pt] (18.8,101.8)--(28.2,113);
+\draw[deep,line width=.68pt,arrows={{Triangle[length=.65mm,width=.58mm]}-{Triangle[length=.65mm,width=.58mm]}}] (18.8,101.8)--(28.2,113);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (53,98){Both};
+\draw[white,line width=1.32pt] (150.55,24.9)--(163.1,32.6);
+\draw[deep,line width=.68pt,arrows={{Triangle[length=.65mm,width=.58mm]}-{Triangle[length=.65mm,width=.58mm]}}] (150.55,24.9)--(163.1,32.6);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (128,37){Both};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (180,135);\end{tikzpicture}}};
+\node[node-tiny,minimum width=\WidthH,minimum height=\HeightH,text width=\dimexpr\WidthH*1000/1000-0mm\relax] (caption-0) at ($(control-0)+(0mm,-9.53342mm)$) {$u_0$\enspace Status quo};
+\node[node-tag,minimum width=\WidthG,minimum height=\HeightG,text width=\dimexpr\WidthG*1000/1000-0mm\relax] (control-1) at ($(control-0)+(\GapA,0mm)$) {\resizebox{20.38903mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{sea}{HTML}{0671EC}
+\definecolor{deep}{HTML}{0736D6}
+\definecolor{ice}{HTML}{D9F1FF}
+\definecolor{gold}{HTML}{C76705}
+\begin{scope}\clip[rounded corners=.42mm] (0,0) rectangle (180,135);
+\node at (90,67.5) {\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\end{scope}
+\draw[white,line width=1.32pt] (18.8,101.8)--(28.2,113);
+\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (18.8,101.8)--(28.2,113);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (53,98){S};
+\draw[white,line width=1.32pt] (163.1,32.6)--(150.55,24.9);
+\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (163.1,32.6)--(150.55,24.9);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (128,37){N};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (180,135);\end{tikzpicture}}};
+\node[node-tiny,minimum width=\WidthH,minimum height=\HeightH,text width=\dimexpr\WidthH*1000/1000-0mm\relax] (caption-1) at ($(control-1)+(0mm,-9.53342mm)$) {$u_1$\enspace South / north};
+\node[node-tag,minimum width=\WidthG,minimum height=\HeightG,text width=\dimexpr\WidthG*1000/1000-0mm\relax] (control-2) at ($(control-0)+(0mm,-\GapB)$) {\resizebox{20.38903mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{sea}{HTML}{0671EC}
+\definecolor{deep}{HTML}{0736D6}
+\definecolor{ice}{HTML}{D9F1FF}
+\definecolor{gold}{HTML}{C76705}
+\begin{scope}\clip[rounded corners=.42mm] (0,0) rectangle (180,135);
+\node at (90,67.5) {\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\end{scope}
+\draw[white,line width=1.32pt] (28.2,113)--(18.8,101.8);
+\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (28.2,113)--(18.8,101.8);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (53,98){N};
+\draw[white,line width=1.32pt] (150.55,24.9)--(163.1,32.6);
+\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (150.55,24.9)--(163.1,32.6);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (128,37){S};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (180,135);\end{tikzpicture}}};
+\node[node-tiny,minimum width=\WidthH,minimum height=\HeightH,text width=\dimexpr\WidthH*1000/1000-0mm\relax] (caption-2) at ($(control-2)+(0mm,-9.53342mm)$) {$u_2$\enspace North / south};
+\node[node-tag,minimum width=\WidthG,minimum height=\HeightG,text width=\dimexpr\WidthG*1000/1000-0mm\relax] (control-3) at ($(control-2)+(\GapA,0mm)$) {\resizebox{20.38903mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{sea}{HTML}{0671EC}
+\definecolor{deep}{HTML}{0736D6}
+\definecolor{ice}{HTML}{D9F1FF}
+\definecolor{gold}{HTML}{C76705}
+\begin{scope}\clip[rounded corners=.42mm] (0,0) rectangle (180,135);
+\node at (90,67.5) {\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\end{scope}
+\draw[white,line width=1.32pt] (18.8,101.8)--(28.2,113);
+\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (18.8,101.8)--(28.2,113);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (53,98){S};
+\draw[white,line width=1.32pt] (150.55,24.9)--(163.1,32.6);
+\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (150.55,24.9)--(163.1,32.6);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (128,37){S};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (180,135);\end{tikzpicture}}};
+\node[node-tiny,minimum width=\WidthH,minimum height=\HeightH,text width=\dimexpr\WidthH*1000/1000-0mm\relax] (caption-3) at ($(control-3)+(0mm,-9.53342mm)$) {$u_3$\enspace Both south};
+\node[node-tag,minimum width=\WidthG,minimum height=\HeightG,text width=\dimexpr\WidthG*1000/1000-0mm\relax] (control-4) at ($(control-2)+(0mm,-\GapB)$) {\resizebox{20.38903mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{sea}{HTML}{0671EC}
+\definecolor{deep}{HTML}{0736D6}
+\definecolor{ice}{HTML}{D9F1FF}
+\definecolor{gold}{HTML}{C76705}
+\begin{scope}\clip[rounded corners=.42mm] (0,0) rectangle (180,135);
+\node at (90,67.5) {\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\end{scope}
+\draw[white,line width=1.32pt] (18.8,101.8)--(28.2,113);
+\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (18.8,101.8)--(28.2,113);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (53,98){S};
+\draw[white,line width=1.32pt] (150.55,24.9)--(163.1,32.6);
+\draw[deep,line width=.68pt,arrows={{Triangle[length=.65mm,width=.58mm]}-{Triangle[length=.65mm,width=.58mm]}}] (150.55,24.9)--(163.1,32.6);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (128,37){Both};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (180,135);\end{tikzpicture}}};
+\node[node-tiny,minimum width=\WidthH,minimum height=\HeightH,text width=\dimexpr\WidthH*1000/1000-0mm\relax] (caption-4) at ($(control-4)+(0mm,-9.53342mm)$) {$u_4$\enspace Wende south};
+\node[node-tag,minimum width=\WidthG,minimum height=\HeightG,text width=\dimexpr\WidthG*1000/1000-0mm\relax] (control-5) at ($(control-4)+(\GapA,0mm)$) {\resizebox{20.38903mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{sea}{HTML}{0671EC}
+\definecolor{deep}{HTML}{0736D6}
+\definecolor{ice}{HTML}{D9F1FF}
+\definecolor{gold}{HTML}{C76705}
+\begin{scope}\clip[rounded corners=.42mm] (0,0) rectangle (180,135);
+\node at (90,67.5) {\includegraphics[width=20.42875mm,height=15.32156mm]{assets/twin-empty.png}};\end{scope}
+\draw[white,line width=1.32pt] (18.8,101.8)--(28.2,113);
+\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (18.8,101.8)--(28.2,113);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (53,98){S};
+\draw[white,line width=1.32pt] (150.55,24.9)--(163.1,32.6);
+\draw[deep,line width=.68pt,arrows={-{Triangle[length=.65mm,width=.58mm]}}] (150.55,24.9)--(163.1,32.6);
+\node[fill=white,rounded corners=.30mm,inner xsep=1pt,inner ysep=.52pt] at (128,37){S};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (180,135);\end{tikzpicture}}};
+\node[node-tiny,minimum width=\WidthH,minimum height=\HeightH,text width=\dimexpr\WidthH*1000/1000-0mm\relax] (caption-5) at ($(control-5)+(0mm,-9.53342mm)$) {$u_5$\enspace One-way + metering};
+\node[node-sub,minimum width=\WidthI,minimum height=\HeightI,text width=\dimexpr\WidthI*1000/1000-0mm\relax] (output) at ($(observations)+(0mm,-54.81715mm)$) {\resizebox{42.33291mm}{!}{Output: Control and activation criteria}};
+\input{scenario-panel.tex}
+\node[node-sub,minimum width=\WidthK,minimum height=\HeightK,text width=\dimexpr\WidthK*1000/1000-0mm\relax] (history) at ($(generation)+(-9.98739mm,32.00504mm)$) {\color{scenarioText}Past observations};
+\node[node-sub,minimum width=\WidthL,minimum height=\HeightL,text width=\dimexpr\WidthL*1000/1000-0mm\relax] (decision-time) at ($(generation)+(11.80328mm,32.00504mm)$) {\color{scenarioText}Decision time};
+\node[node-formula,minimum width=\WidthM,minimum height=\HeightM,text width=\dimexpr\WidthM*1000/1000-0mm\relax] (history-axis) at ($(generation)+(0.22699mm,23.49306mm)$) {\resizebox{44.22257mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{sea}{HTML}{0671EC}
+\definecolor{deep}{HTML}{0736D6}
+\definecolor{ice}{HTML}{D9F1FF}
+\definecolor{gold}{HTML}{C76705}
+\draw[arr] (8,38)--(389,38);
+\draw[rounded corners=.42mm] (13,38)--(8,38)--(8,73)--(378,73);
+\foreach \x in {80,152}{\draw (\x,38)--(\x,73);}
+\draw[arr,dash pattern=on 1.13mm off .42mm] (206,10)--(206,106);
+\draw (30,23) .. controls (30,13) and (36,13) .. (42,13) -- (101,13) .. controls (111,13) and (113,7) .. (114,3) .. controls (115,7) and (117,13) .. (127,13) --(184,13) .. controls (193,13) and (196,16) .. (196,23);
+\foreach \x/\t in {44/t-2,116/t-1,179/t}{\node at (\x,55){$\t$};}
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (390,110);\end{tikzpicture}}};
+
+
+
+
+
+
+\input{selection-panel.tex}
+\node[node-label,minimum width=\WidthZ,minimum height=\HeightZ,text width=\dimexpr\WidthZ*1000/1000-0mm\relax] (timeline) at ($(decision)+(0.11349mm,-22.58512mm)$) {\resizebox{45.13052mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{sea}{HTML}{0671EC}
+\definecolor{deep}{HTML}{0736D6}
+\definecolor{ice}{HTML}{D9F1FF}
+\definecolor{gold}{HTML}{C76705}
+\fill[sea!48!ice,rounded corners=.38mm] (155,6) rectangle (265,40);
+\fill[ice,rounded corners=.38mm] (265,6) rectangle (372,40);
+\draw[arr] (7,6)--(396,6);\draw (7,40)--(390,40);
+\draw[densely dashed] (155,6)--(155,72);\draw (372,6)--(372,72);
+\node at (210,23){Control};\node at (319,23){Recovery};
+\draw[{Triangle[length=1mm,width=.9mm]}-{Triangle[length=1mm,width=.9mm]}] (156,59)--(372,59);
+\node[fill=white,inner xsep=.6mm] at (264,59){Evaluation window};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (398,75);\end{tikzpicture}}};
+\node[node-label,minimum width=\WidthAA,minimum height=\HeightAA,text width=\dimexpr\WidthAA*1000/1000-0mm\relax] (shared-budget) at ($(decision)+(0mm,-29.62169mm)$) {Shared search and verification budget $B$};
+\node[node-sub,minimum width=\WidthAB,minimum height=\HeightAB,text width=\dimexpr\WidthAB*1000/1000-0mm\relax] (caption-a) at ($(decision)+(0mm,-36.43127mm)$) {\resizebox{41.19798mm}{!}{(a) Observation and decision timeline}};
+\node[node-frame,roadAnchor,minimum width=\WidthAC,minimum height=\HeightAC,text width=\dimexpr\WidthAC*1000/1000-0mm\relax] (modelling) at ($(generation)+(67.0744mm,-15.94578mm)$) {};
+% The teal group contains only the surrogate and simulation feedback loop.
+\draw[draw=modelLine,rounded corners=\RoadRadius,line width=\RoadStroke]
+ ($(modelling)+(-42.77464mm,50.77mm)$) rectangle ($(modelling)+(-1.71464mm,-52.23mm)$);
+\node[node-footer,minimum width=\WidthAD,minimum height=\HeightAD,text width=\dimexpr\WidthAD*1000/1000-0mm\relax] (caption-b) at ($(modelling)+(0mm,-55.32787mm)$) {\resizebox{81.03405mm}{!}{(b) Hierarchical residual modeling and active paired simulation}};
+\input{surrogate-panel.tex}
+\node[node-action,roadAction,minimum width=\WidthAU,minimum height=\HeightAU,text width=\dimexpr\WidthAU*1000/1000-0mm\relax] (refresh) at ($(rkhs)+(0mm,-14.52711mm)$) {Update candidate set};
+\node[node-frame,roadAnchor,minimum width=\WidthAV,minimum height=\HeightAV,text width=\dimexpr\WidthAV*1000/1000-0mm\relax] (selection) at ($(refresh)+(0mm,-7.20681mm)$) {};
+\RoadBand{selection}{modelLine}{modelWash}{3.03mm}{\RoadSmallRadius}
+\node[node-label,minimum width=\WidthAW,minimum height=\HeightAW,text width=\dimexpr\WidthAW*1000/1000-0mm\relax] (choose) at ($(selection)+(0mm,1.53216mm)$) {Select the next query};
+\node[node-formula,minimum width=\WidthAX,minimum height=\HeightAX,text width=\dimexpr\WidthAX*1000/1000-0mm\relax] (argmax) at ($(selection)+(0mm,-1.41866mm)$) {$c^*=\arg\max\,\mathcal S(c)$};
+\node[node-bar,roadMajor=modelDark,minimum width=\WidthAY,minimum height=\HeightAY,text width=\dimexpr\WidthAY*1000/1000-0mm\relax] (simulator) at ($(selection)+(0mm,-7.60404mm)$) {\color{white}MassMotion};
+\node[node-frame,roadPicture,minimum width=\WidthAZ,minimum height=\HeightAZ,text width=\dimexpr\WidthAZ*1000/1000-0mm\relax] (shot-0) at ($(simulator)+(-13.39218mm,-8.45523mm)$) {\RoadShot{assets/wende-entry.png}};
+\node[node-frame,roadPicture,minimum width=\WidthAZ,minimum height=\HeightAZ,text width=\dimexpr\WidthAZ*1000/1000-0mm\relax] (shot-1) at ($(shot-0)+(\GapC,0mm)$) {\RoadShot{assets/wende-deck.png}};
+\node[node-frame,roadPicture,minimum width=\WidthAZ,minimum height=\HeightAZ,text width=\dimexpr\WidthAZ*1000/1000-0mm\relax] (shot-2) at ($(shot-1)+(\GapC,0mm)$) {\RoadShot{assets/wenyuan-entry.png}};
+\node[node-blue,minimum width=\WidthBA,minimum height=\HeightBA,text width=\dimexpr\WidthBA*1000/1000-0mm\relax] (loop-label) at ($(residual)+(21.98mm,-12.14376mm)$) {\color{modelDark}\rotatebox{90}{Update}};
+\node[node-body,minimum width=\WidthBB,minimum height=\HeightBB,text width=\dimexpr\WidthBB*1000/1000-0mm\relax] (scope-arrow) at ($(generation)+(22.58512mm,-9.7604mm)$) {\resizebox{1.77617mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{sea}{HTML}{0671EC}
+\definecolor{deep}{HTML}{0736D6}
+\definecolor{ice}{HTML}{D9F1FF}
+\definecolor{gold}{HTML}{C76705}
+\fill[black!31] (0,18)--(6,18)--(6,1)--(16,26)--(6,50)--(6,33)--(0,33)--cycle;
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (16,51);\end{tikzpicture}}};
+\input{score-panel.tex}
+\node[node-tiny,minimum width=\WidthBV,minimum height=\HeightBV,text width=\dimexpr\WidthBV*1000/1000-0mm\relax] (budget-port) at ($(budget)+(-19.86129mm,2.35304mm)$) {};
+
+\draw[edge-flow] (generation.south) -- (decision.north); % generate-to-decision
+\draw[edge-grey] (decision.south) -- (timeline.north); % to-window
+\draw[edge-flow] (rkhs.south) -- (refresh.north); % rkhs-to-refresh
+\draw[edge-flow] (refresh.south) -- (selection.north); % refresh-to-selection
+\draw[edge-flow] (selection.south) -- (simulator.north); % selection-to-simulator
+\draw[edge-update] (simulator.east) -- ($(simulator.east)+(4.43mm,0mm)$) -- ($(residual.east)+(4.20245mm,0mm)$) -- (residual.east); % feedback
+\draw[edge-flow,draw=modelDark,preaction={draw=white,line width=1.45pt,-}] (budget-port.west) -- (selection.east); % cost-to-query
+\ifdefined\CaptureTikZPositions
+\newwrite\positions
+\immediate\openout\positions=figure.positions
+\path let \p1=(observations.west),\p2=(observations.north),\p3=(observations.east),\p4=(observations.south) in \pgfextra{\immediate\write\positions{observations,\x1,\y2,\x3,\y4}};
+\path let \p1=(input.west),\p2=(input.north),\p3=(input.east),\p4=(input.south) in \pgfextra{\immediate\write\positions{input,\x1,\y2,\x3,\y4}};
+\path let \p1=(satellite.west),\p2=(satellite.north),\p3=(satellite.east),\p4=(satellite.south) in \pgfextra{\immediate\write\positions{satellite,\x1,\y2,\x3,\y4}};
+\path let \p1=(divider.west),\p2=(divider.north),\p3=(divider.east),\p4=(divider.south) in \pgfextra{\immediate\write\positions{divider,\x1,\y2,\x3,\y4}};
+\path let \p1=(key.west),\p2=(key.north),\p3=(key.east),\p4=(key.south) in \pgfextra{\immediate\write\positions{key,\x1,\y2,\x3,\y4}};
+\path let \p1=(control-0.west),\p2=(control-0.north),\p3=(control-0.east),\p4=(control-0.south) in \pgfextra{\immediate\write\positions{control-0,\x1,\y2,\x3,\y4}};
+\path let \p1=(caption-0.west),\p2=(caption-0.north),\p3=(caption-0.east),\p4=(caption-0.south) in \pgfextra{\immediate\write\positions{caption-0,\x1,\y2,\x3,\y4}};
+\path let \p1=(control-1.west),\p2=(control-1.north),\p3=(control-1.east),\p4=(control-1.south) in \pgfextra{\immediate\write\positions{control-1,\x1,\y2,\x3,\y4}};
+\path let \p1=(caption-1.west),\p2=(caption-1.north),\p3=(caption-1.east),\p4=(caption-1.south) in \pgfextra{\immediate\write\positions{caption-1,\x1,\y2,\x3,\y4}};
+\path let \p1=(control-2.west),\p2=(control-2.north),\p3=(control-2.east),\p4=(control-2.south) in \pgfextra{\immediate\write\positions{control-2,\x1,\y2,\x3,\y4}};
+\path let \p1=(caption-2.west),\p2=(caption-2.north),\p3=(caption-2.east),\p4=(caption-2.south) in \pgfextra{\immediate\write\positions{caption-2,\x1,\y2,\x3,\y4}};
+\path let \p1=(control-3.west),\p2=(control-3.north),\p3=(control-3.east),\p4=(control-3.south) in \pgfextra{\immediate\write\positions{control-3,\x1,\y2,\x3,\y4}};
+\path let \p1=(caption-3.west),\p2=(caption-3.north),\p3=(caption-3.east),\p4=(caption-3.south) in \pgfextra{\immediate\write\positions{caption-3,\x1,\y2,\x3,\y4}};
+\path let \p1=(control-4.west),\p2=(control-4.north),\p3=(control-4.east),\p4=(control-4.south) in \pgfextra{\immediate\write\positions{control-4,\x1,\y2,\x3,\y4}};
+\path let \p1=(caption-4.west),\p2=(caption-4.north),\p3=(caption-4.east),\p4=(caption-4.south) in \pgfextra{\immediate\write\positions{caption-4,\x1,\y2,\x3,\y4}};
+\path let \p1=(control-5.west),\p2=(control-5.north),\p3=(control-5.east),\p4=(control-5.south) in \pgfextra{\immediate\write\positions{control-5,\x1,\y2,\x3,\y4}};
+\path let \p1=(caption-5.west),\p2=(caption-5.north),\p3=(caption-5.east),\p4=(caption-5.south) in \pgfextra{\immediate\write\positions{caption-5,\x1,\y2,\x3,\y4}};
+\path let \p1=(output.west),\p2=(output.north),\p3=(output.east),\p4=(output.south) in \pgfextra{\immediate\write\positions{output,\x1,\y2,\x3,\y4}};
+\path let \p1=(generation.west),\p2=(generation.north),\p3=(generation.east),\p4=(generation.south) in \pgfextra{\immediate\write\positions{generation,\x1,\y2,\x3,\y4}};
+\path let \p1=(history.west),\p2=(history.north),\p3=(history.east),\p4=(history.south) in \pgfextra{\immediate\write\positions{history,\x1,\y2,\x3,\y4}};
+\path let \p1=(decision-time.west),\p2=(decision-time.north),\p3=(decision-time.east),\p4=(decision-time.south) in \pgfextra{\immediate\write\positions{decision-time,\x1,\y2,\x3,\y4}};
+\path let \p1=(history-axis.west),\p2=(history-axis.north),\p3=(history-axis.east),\p4=(history-axis.south) in \pgfextra{\immediate\write\positions{history-axis,\x1,\y2,\x3,\y4}};
+\path let \p1=(generate.west),\p2=(generate.north),\p3=(generate.east),\p4=(generate.south) in \pgfextra{\immediate\write\positions{generate,\x1,\y2,\x3,\y4}};
+\path let \p1=(matching.west),\p2=(matching.north),\p3=(matching.east),\p4=(matching.south) in \pgfextra{\immediate\write\positions{matching,\x1,\y2,\x3,\y4}};
+\path let \p1=(sample.west),\p2=(sample.north),\p3=(sample.east),\p4=(sample.south) in \pgfextra{\immediate\write\positions{sample,\x1,\y2,\x3,\y4}};
+\path let \p1=(project.west),\p2=(project.north),\p3=(project.east),\p4=(project.south) in \pgfextra{\immediate\write\positions{project,\x1,\y2,\x3,\y4}};
+\path let \p1=(scenario-plot.west),\p2=(scenario-plot.north),\p3=(scenario-plot.east),\p4=(scenario-plot.south) in \pgfextra{\immediate\write\positions{scenario-plot,\x1,\y2,\x3,\y4}};
+\path let \p1=(mapping.west),\p2=(mapping.north),\p3=(mapping.east),\p4=(mapping.south) in \pgfextra{\immediate\write\positions{mapping,\x1,\y2,\x3,\y4}};
+\path let \p1=(decision.west),\p2=(decision.north),\p3=(decision.east),\p4=(decision.south) in \pgfextra{\immediate\write\positions{decision,\x1,\y2,\x3,\y4}};
+\path let \p1=(hierarchy.west),\p2=(hierarchy.north),\p3=(hierarchy.east),\p4=(hierarchy.south) in \pgfextra{\immediate\write\positions{hierarchy,\x1,\y2,\x3,\y4}};
+\path let \p1=(cross.west),\p2=(cross.north),\p3=(cross.east),\p4=(cross.south) in \pgfextra{\immediate\write\positions{cross,\x1,\y2,\x3,\y4}};
+\path let \p1=(query-grid.west),\p2=(query-grid.north),\p3=(query-grid.east),\p4=(query-grid.south) in \pgfextra{\immediate\write\positions{query-grid,\x1,\y2,\x3,\y4}};
+\path let \p1=(score-legend.west),\p2=(score-legend.north),\p3=(score-legend.east),\p4=(score-legend.south) in \pgfextra{\immediate\write\positions{score-legend,\x1,\y2,\x3,\y4}};
+\path let \p1=(timeline.west),\p2=(timeline.north),\p3=(timeline.east),\p4=(timeline.south) in \pgfextra{\immediate\write\positions{timeline,\x1,\y2,\x3,\y4}};
+\path let \p1=(shared-budget.west),\p2=(shared-budget.north),\p3=(shared-budget.east),\p4=(shared-budget.south) in \pgfextra{\immediate\write\positions{shared-budget,\x1,\y2,\x3,\y4}};
+\path let \p1=(caption-a.west),\p2=(caption-a.north),\p3=(caption-a.east),\p4=(caption-a.south) in \pgfextra{\immediate\write\positions{caption-a,\x1,\y2,\x3,\y4}};
+\path let \p1=(modelling.west),\p2=(modelling.north),\p3=(modelling.east),\p4=(modelling.south) in \pgfextra{\immediate\write\positions{modelling,\x1,\y2,\x3,\y4}};
+\path let \p1=(caption-b.west),\p2=(caption-b.north),\p3=(caption-b.east),\p4=(caption-b.south) in \pgfextra{\immediate\write\positions{caption-b,\x1,\y2,\x3,\y4}};
+\path let \p1=(macro.west),\p2=(macro.north),\p3=(macro.east),\p4=(macro.south) in \pgfextra{\immediate\write\positions{macro,\x1,\y2,\x3,\y4}};
+\path let \p1=(transfer.west),\p2=(transfer.north),\p3=(transfer.east),\p4=(transfer.south) in \pgfextra{\immediate\write\positions{transfer,\x1,\y2,\x3,\y4}};
+\path let \p1=(risk.west),\p2=(risk.north),\p3=(risk.east),\p4=(risk.south) in \pgfextra{\immediate\write\positions{risk,\x1,\y2,\x3,\y4}};
+\path let \p1=(base.west),\p2=(base.north),\p3=(base.east),\p4=(base.south) in \pgfextra{\immediate\write\positions{base,\x1,\y2,\x3,\y4}};
+\path let \p1=(controlled.west),\p2=(controlled.north),\p3=(controlled.east),\p4=(controlled.south) in \pgfextra{\immediate\write\positions{controlled,\x1,\y2,\x3,\y4}};
+\path let \p1=(baseline-bridges.west),\p2=(baseline-bridges.north),\p3=(baseline-bridges.east),\p4=(baseline-bridges.south) in \pgfextra{\immediate\write\positions{baseline-bridges,\x1,\y2,\x3,\y4}};
+\path let \p1=(control-bridges.west),\p2=(control-bridges.north),\p3=(control-bridges.east),\p4=(control-bridges.south) in \pgfextra{\immediate\write\positions{control-bridges,\x1,\y2,\x3,\y4}};
+\path let \p1=(feature.west),\p2=(feature.north),\p3=(feature.east),\p4=(feature.south) in \pgfextra{\immediate\write\positions{feature,\x1,\y2,\x3,\y4}};
+\path let \p1=(residual.west),\p2=(residual.north),\p3=(residual.east),\p4=(residual.south) in \pgfextra{\immediate\write\positions{residual,\x1,\y2,\x3,\y4}};
+\path let \p1=(prior.west),\p2=(prior.north),\p3=(prior.east),\p4=(prior.south) in \pgfextra{\immediate\write\positions{prior,\x1,\y2,\x3,\y4}};
+\path let \p1=(residuals.west),\p2=(residuals.north),\p3=(residuals.east),\p4=(residuals.south) in \pgfextra{\immediate\write\positions{residuals,\x1,\y2,\x3,\y4}};
+\path let \p1=(residual-legend.west),\p2=(residual-legend.north),\p3=(residual-legend.east),\p4=(residual-legend.south) in \pgfextra{\immediate\write\positions{residual-legend,\x1,\y2,\x3,\y4}};
+\path let \p1=(residual-math.west),\p2=(residual-math.north),\p3=(residual-math.east),\p4=(residual-math.south) in \pgfextra{\immediate\write\positions{residual-math,\x1,\y2,\x3,\y4}};
+\path let \p1=(rkhs.west),\p2=(rkhs.north),\p3=(rkhs.east),\p4=(rkhs.south) in \pgfextra{\immediate\write\positions{rkhs,\x1,\y2,\x3,\y4}};
+\path let \p1=(rkhs-title.west),\p2=(rkhs-title.north),\p3=(rkhs-title.east),\p4=(rkhs-title.south) in \pgfextra{\immediate\write\positions{rkhs-title,\x1,\y2,\x3,\y4}};
+\path let \p1=(kernels.west),\p2=(kernels.north),\p3=(kernels.east),\p4=(kernels.south) in \pgfextra{\immediate\write\positions{kernels,\x1,\y2,\x3,\y4}};
+\path let \p1=(kernel-labels.west),\p2=(kernel-labels.north),\p3=(kernel-labels.east),\p4=(kernel-labels.south) in \pgfextra{\immediate\write\positions{kernel-labels,\x1,\y2,\x3,\y4}};
+\path let \p1=(norm.west),\p2=(norm.north),\p3=(norm.east),\p4=(norm.south) in \pgfextra{\immediate\write\positions{norm,\x1,\y2,\x3,\y4}};
+\path let \p1=(refresh.west),\p2=(refresh.north),\p3=(refresh.east),\p4=(refresh.south) in \pgfextra{\immediate\write\positions{refresh,\x1,\y2,\x3,\y4}};
+\path let \p1=(selection.west),\p2=(selection.north),\p3=(selection.east),\p4=(selection.south) in \pgfextra{\immediate\write\positions{selection,\x1,\y2,\x3,\y4}};
+\path let \p1=(choose.west),\p2=(choose.north),\p3=(choose.east),\p4=(choose.south) in \pgfextra{\immediate\write\positions{choose,\x1,\y2,\x3,\y4}};
+\path let \p1=(argmax.west),\p2=(argmax.north),\p3=(argmax.east),\p4=(argmax.south) in \pgfextra{\immediate\write\positions{argmax,\x1,\y2,\x3,\y4}};
+\path let \p1=(simulator.west),\p2=(simulator.north),\p3=(simulator.east),\p4=(simulator.south) in \pgfextra{\immediate\write\positions{simulator,\x1,\y2,\x3,\y4}};
+\path let \p1=(shot-0.west),\p2=(shot-0.north),\p3=(shot-0.east),\p4=(shot-0.south) in \pgfextra{\immediate\write\positions{shot-0,\x1,\y2,\x3,\y4}};
+\path let \p1=(shot-1.west),\p2=(shot-1.north),\p3=(shot-1.east),\p4=(shot-1.south) in \pgfextra{\immediate\write\positions{shot-1,\x1,\y2,\x3,\y4}};
+\path let \p1=(shot-2.west),\p2=(shot-2.north),\p3=(shot-2.east),\p4=(shot-2.south) in \pgfextra{\immediate\write\positions{shot-2,\x1,\y2,\x3,\y4}};
+\path let \p1=(loop-label.west),\p2=(loop-label.north),\p3=(loop-label.east),\p4=(loop-label.south) in \pgfextra{\immediate\write\positions{loop-label,\x1,\y2,\x3,\y4}};
+\path let \p1=(scope-arrow.west),\p2=(scope-arrow.north),\p3=(scope-arrow.east),\p4=(scope-arrow.south) in \pgfextra{\immediate\write\positions{scope-arrow,\x1,\y2,\x3,\y4}};
+\path let \p1=(score.west),\p2=(score.north),\p3=(score.east),\p4=(score.south) in \pgfextra{\immediate\write\positions{score,\x1,\y2,\x3,\y4}};
+\path let \p1=(sensitivity.west),\p2=(sensitivity.north),\p3=(sensitivity.east),\p4=(sensitivity.south) in \pgfextra{\immediate\write\positions{sensitivity,\x1,\y2,\x3,\y4}};
+\path let \p1=(sens-title.west),\p2=(sens-title.north),\p3=(sens-title.east),\p4=(sens-title.south) in \pgfextra{\immediate\write\positions{sens-title,\x1,\y2,\x3,\y4}};
+\path let \p1=(triangle.west),\p2=(triangle.north),\p3=(triangle.east),\p4=(triangle.south) in \pgfextra{\immediate\write\positions{triangle,\x1,\y2,\x3,\y4}};
+\path let \p1=(sensitivity-definition.west),\p2=(sensitivity-definition.north),\p3=(sensitivity-definition.east),\p4=(sensitivity-definition.south) in \pgfextra{\immediate\write\positions{sensitivity-definition,\x1,\y2,\x3,\y4}};
+\path let \p1=(related.west),\p2=(related.north),\p3=(related.east),\p4=(related.south) in \pgfextra{\immediate\write\positions{related,\x1,\y2,\x3,\y4}};
+\path let \p1=(related-title.west),\p2=(related-title.north),\p3=(related-title.east),\p4=(related-title.south) in \pgfextra{\immediate\write\positions{related-title,\x1,\y2,\x3,\y4}};
+\path let \p1=(variance-0.west),\p2=(variance-0.north),\p3=(variance-0.east),\p4=(variance-0.south) in \pgfextra{\immediate\write\positions{variance-0,\x1,\y2,\x3,\y4}};
+\path let \p1=(var-label-0.west),\p2=(var-label-0.north),\p3=(var-label-0.east),\p4=(var-label-0.south) in \pgfextra{\immediate\write\positions{var-label-0,\x1,\y2,\x3,\y4}};
+\path let \p1=(variance-1.west),\p2=(variance-1.north),\p3=(variance-1.east),\p4=(variance-1.south) in \pgfextra{\immediate\write\positions{variance-1,\x1,\y2,\x3,\y4}};
+\path let \p1=(var-label-1.west),\p2=(var-label-1.north),\p3=(var-label-1.east),\p4=(var-label-1.south) in \pgfextra{\immediate\write\positions{var-label-1,\x1,\y2,\x3,\y4}};
+\path let \p1=(uncertainty.west),\p2=(uncertainty.north),\p3=(uncertainty.east),\p4=(uncertainty.south) in \pgfextra{\immediate\write\positions{uncertainty,\x1,\y2,\x3,\y4}};
+\path let \p1=(gain.west),\p2=(gain.north),\p3=(gain.east),\p4=(gain.south) in \pgfextra{\immediate\write\positions{gain,\x1,\y2,\x3,\y4}};
+\path let \p1=(gain-title.west),\p2=(gain-title.north),\p3=(gain-title.east),\p4=(gain-title.south) in \pgfextra{\immediate\write\positions{gain-title,\x1,\y2,\x3,\y4}};
+\path let \p1=(utility.west),\p2=(utility.north),\p3=(utility.east),\p4=(utility.south) in \pgfextra{\immediate\write\positions{utility,\x1,\y2,\x3,\y4}};
+\path let \p1=(baseline-0.west),\p2=(baseline-0.north),\p3=(baseline-0.east),\p4=(baseline-0.south) in \pgfextra{\immediate\write\positions{baseline-0,\x1,\y2,\x3,\y4}};
+\path let \p1=(price-0.west),\p2=(price-0.north),\p3=(price-0.east),\p4=(price-0.south) in \pgfextra{\immediate\write\positions{price-0,\x1,\y2,\x3,\y4}};
+\path let \p1=(baseline-1.west),\p2=(baseline-1.north),\p3=(baseline-1.east),\p4=(baseline-1.south) in \pgfextra{\immediate\write\positions{baseline-1,\x1,\y2,\x3,\y4}};
+\path let \p1=(price-1.west),\p2=(price-1.north),\p3=(price-1.east),\p4=(price-1.south) in \pgfextra{\immediate\write\positions{price-1,\x1,\y2,\x3,\y4}};
+\path let \p1=(budget.west),\p2=(budget.north),\p3=(budget.east),\p4=(budget.south) in \pgfextra{\immediate\write\positions{budget,\x1,\y2,\x3,\y4}};
+\path let \p1=(limit.west),\p2=(limit.north),\p3=(limit.east),\p4=(limit.south) in \pgfextra{\immediate\write\positions{limit,\x1,\y2,\x3,\y4}};
+\path let \p1=(balance.west),\p2=(balance.north),\p3=(balance.east),\p4=(balance.south) in \pgfextra{\immediate\write\positions{balance,\x1,\y2,\x3,\y4}};
+\path let \p1=(scenario-header.west),\p2=(scenario-header.north),\p3=(scenario-header.east),\p4=(scenario-header.south) in \pgfextra{\immediate\write\positions{scenario-header,\x1,\y2,\x3,\y4}};
+\path let \p1=(budget-port.west),\p2=(budget-port.north),\p3=(budget-port.east),\p4=(budget-port.south) in \pgfextra{\immediate\write\positions{budget-port,\x1,\y2,\x3,\y4}};
+\path let \p1=(axes.west),\p2=(axes.north),\p3=(axes.east),\p4=(axes.south) in \pgfextra{\immediate\write\positions{axes,\x1,\y2,\x3,\y4}};
+\immediate\closeout\positions
+\fi
+\end{tikzpicture}

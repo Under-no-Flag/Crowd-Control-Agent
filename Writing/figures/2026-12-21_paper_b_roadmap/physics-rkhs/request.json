@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "input": "/Users/weibingyu/Development/Crowd-Control-Agent/doc/assets/2026-12-21_论文B人群管控方法框架图_物理先验与分层松弛版.png",
+  "input_sha256": "8398a25fd81e708f170e9417b360c72a1674fa90fb83ac268cb924f3c19102b0",
+  "source_sha256": "ee77479e0117c63b08b085a0e3e2dca62cb50459984ef095d58b8dcc2780c7e3",
+  "source_px": [
+    1586,
+    992
+  ],
+  "target_width_mm": 180.0,
+  "note": "One selected image only. OCR and semantic scene recovery are separate steps."
+}

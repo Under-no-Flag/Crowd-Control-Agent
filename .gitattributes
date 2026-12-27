@@ -93,6 +93,8 @@ config/geometry/bund_v2041_surfaces.json text eol=lf
 # These replay inputs are registered by raw SHA-256 across all checkouts.
 config/experiments/presets/paper_b_qualification_replay.json text eol=lf
 config/experiments/presets/paper_b_v4_replay.json text eol=lf
+config/experiments/presets/paper_b_v5_champion_eval.json text eol=lf
+config/experiments/protocols/paper_b_v5_freeze.json text eol=lf
 config/experiments/presets/paper_b_p0.json text eol=lf
 doc/record/assets/2026-12-18_Phase3双场景方法复核.csv text eol=lf
 doc/record/assets/2026-12-18_Phase3双场景措施配对.csv text eol=lf

@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">PhysRes-Active v5　局部观测下的人群管控</title>
+<desc id="desc">从左上顺时针阅读。对观测相容的客流情景和候选管控措施进行宏观推演，以现状微观仿真锚定分层残差代理。搜索阶段按单位仿真的加权方差削减主动选点并配对仿真。检查点或搜索收束时提取规则，对两处临界情景独立复核，仅同化相容的复核样本。复核失败屏蔽失配组合，保留既有已确认方案。终止后直接启用、按现场核验条件启用或维持现状。所有图形均为方法示意。</desc>
+<defs><style>text{font-family:"Helvetica Neue","Arial","Heiti SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linecap:butt;stroke-linejoin:round} .person path{stroke-linecap:round;stroke-linejoin:round} .rule{shape-rendering:geometricPrecision}</style>
+<marker id="flow-arrow" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 12 12" orient="auto" refX="11.8" refY="6"><path fill="#3B5561" d="M0 0 L12 6 0 12Z"/></marker>
+<marker id="back-arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" viewBox="0 0 12 12" orient="auto" refX="11.8" refY="6"><path fill="#146897" d="M0 0 L12 6 0 12Z"/></marker>
+<marker id="chk-arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" viewBox="0 0 12 12" orient="auto" refX="11.8" refY="6"><path fill="#98651F" d="M0 0 L12 6 0 12Z"/></marker>
+<marker id="ass-arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" viewBox="0 0 12 12" orient="auto" refX="11.8" refY="6"><path fill="#0E6965" d="M0 0 L12 6 0 12Z"/></marker>
+<marker id="tick-arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" viewBox="0 0 12 12" orient="auto" refX="11.8" refY="6"><path fill="#466272" d="M0 0 L12 6 0 12Z"/></marker>
+<marker id="small-arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" viewBox="0 0 12 12" orient="auto" refX="11.8" refY="6"><path fill="#146897" d="M0 0 L12 6 0 12Z"/></marker>
+<marker id="walk-arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" viewBox="0 0 12 12" orient="auto" refX="11.8" refY="6"><path fill="#0E6965" d="M0 0 L12 6 0 12Z"/></marker>
+<g id="ped-standing" class="person">
+<circle cx="0" cy="-23.1" r="3.3"/><path d="M-5.7 -9.4L-5.1 -15.5Q-4.7 -19.1 0 -18.9Q4.8 -19.1 5.1 -15.5L5.7 -9.4Q5.7 -8.1 4.6 -8.1L3.4 -14.3L3.3 -1.5Q3.2 0 1.7 0Q.65 0 .65 -1.2L0 -8L-.65 -1.2Q-.65 0 -1.9 0Q-3.2 0 -3.3 -1.5L-3.4 -14.3L-4.6 -8Q-5.7 -7.9 -5.7 -9.4Z"/>
+</g>
+<g id="ped-moving" class="person">
+<circle cx="1.5" cy="-23.1" r="3.35"/><path d="M-1.7 -18.6Q1.8 -19.9 3.4 -17.7L5.2 -13.8L8.1 -11.2Q9.2 -9.4 7.3 -9.3L3.8 -11.4L2.6 -13.8L2.2 -9.6L4.2 -5.4L7.5 -1.4Q8 .7 5.4 .1L1.5 -3.8L-.7 -7.6L-2 -4L-6.4 .1Q-9.2 .5 -8 -1.9L-4.9 -5.7L-3.9 -10.7L-3.4 -14.9L-5.6 -13L-6.7 -9.3Q-8.6 -8.2 -8.6 -10.4L-7.7 -14.1L-4.1 -17.5Z"/>
+</g>
+<g id="ped-stride" class="person">
+<circle cx="1.1" cy="-23.4" r="3.2"/><path d="M-4.8 -16Q-2.9 -19.3 1.1 -19Q3.3 -19 4.3 -16.1L6.5 -10.9Q6.5 -8.8 4.8 -9.7L3.1 -13.2L2.2 -8.8L4.5 -5.4L6.2 -1.2Q6.5 .3 4.3 .1L1.9 -4L-.5 -7.6L-2.1 -1Q-2.7 1 -4.9 -.4L-3.5 -10.1L-3.1 -15L-5 -12.8L-6.2 -9.1Q-8.6 -8.5 -7.9 -10.7L-6.8 -14.1Z"/>
+</g>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="#FFFFFF" stroke="none" stroke-width="0" />
+<g id="method-name" >
+<text x="23" y="48" font-size="35" font-weight="700" fill="#123F5A" text-anchor="start" style="font-family:Georgia,Times New Roman,serif">PhysRes-Active v5</text>
+<text x="375" y="47" font-size="31" font-weight="700" fill="#152F3F" text-anchor="start" >局部观测下的人群管控</text>
+</g>
+<g id="a-prior" >
+<text x="23" y="99" font-size="32" font-weight="700" fill="#154B69" text-anchor="start" font-family="Helvetica Neue, Arial, sans-serif">a</text>
+<text x="57" y="98" font-size="29" font-weight="700" fill="#154B69" text-anchor="start" >局部观测与物理先验</text>
+<path d="M23 112 L473 112" fill="none" stroke="#154B69" stroke-width="2.1" />
+<g id="a-pedestrian-network" transform="translate(27 122)">
+<path d="M0 103L42 70L203 83L212 91L261 91L274 75L437 33L446 63L332 109L425 176L341 211L263 141L220 141L207 157L99 157L0 195Z" fill="#F2F6F8" stroke="none" stroke-width="0" />
+<path d="M0 76L39 43L209 56L216 64L257 64L268 48L437 6V33L274 75L261 91H212L203 83L42 70L0 103Z" fill="#DFE8ED" stroke="#6B8490" stroke-width="1.5" />
+<path d="M0 76L39 43L209 56L216 64L257 64L268 48L437 6L444 9L274 53L262 69H212L204 61L42 48L6 81Z" fill="#F8FBFC" stroke="#6B8490" stroke-width="1.25" />
+<path d="M6 81V98M42 48V70M204 61L203 83M212 69V91M262 69V91M274 53V75M348 34V56M113 54V76" fill="none" stroke="#6B8490" stroke-width="1.15" />
+<path d="M444 9V29L437 33V11M443 62L329 107L420 175L429 171L343 108L446 68Z" fill="#F8FAFB" stroke="#6B8490" stroke-width="1.2" />
+<path d="M329 107L420 175V195L322 124Z" fill="#DFE8ED" stroke="#6B8490" stroke-width="1.4" />
+<path d="M429 171V190L420 195V175Z" fill="#D0DEE5" stroke="#6B8490" stroke-width="1.4" />
+<path d="M446 68V86L343 126L333 117L343 108Z" fill="#D0DEE5" stroke="#6B8490" stroke-width="1.25" />
+<path d="M342 108L343 127M386 91L386 109M374 141V158" fill="none" stroke="#6B8490" stroke-width="1.1" />
+<path d="M0 163L98 125L204 126L214 114L265 114L349 182L341 187L261 121H217L208 134L101 134L0 171Z" fill="#F7FAFB" stroke="#6B8490" stroke-width="1.4" />
+<path d="M0 171L101 134L208 134L217 121H261L341 187V211L259 144H220L208 157H101L0 195Z" fill="#D0DEE5" stroke="#6B8490" stroke-width="1.45" />
+<path d="M207 134V157M217 121V147M261 122V145M101 134V157M341 187L349 182V205L341 211M143 134V157M53 153V175" fill="none" stroke="#6B8490" stroke-width="1.17" />
+<path d="M349 182V205L341 211V187Z" fill="#BACBD5" stroke="#6B8490" stroke-width="1.3" />
+<g id="a-visibility" >
+<path d="M82 25L214 91Q169 136 57 122Z" fill="#A0E1DE" stroke="none" stroke-width="0" opacity=".62"/>
+<path d="M82 25L214 91M82 25L57 122" fill="none" stroke="#6BBFBF" stroke-width="1.15" stroke-dasharray="4 3"/>
+<path d="M44 80V25Q44 19 51 19H65" fill="none" stroke="#466272" stroke-width="3.5" />
+<path d="M45 75L52 77L52 83L40 81V76Z" fill="#B9CAD0" stroke="#466272" stroke-width="1.25" />
+<path d="M54 9L62 6L89 17L79 23L74 33L49 23Z" fill="#DFE7EB" stroke="#152F3F" stroke-width="1.55" />
+<path d="M54 9L80 20L89 17M80 20L74 33M57 26L61 27L60 32L52 29Z" fill="none" stroke="#152F3F" stroke-width="1.35" />
+<path d="M79 21L89 17L85 29L74 33Z" fill="#5F7F8F" stroke="#152F3F" stroke-width="1.6" />
+<circle cx="82" cy="25" r="3.7" fill="#152F3F" stroke="none" stroke-width="0" />
+<circle cx="82.5" cy="24" r="1.3" fill="#B4DBE0" stroke="none" stroke-width="0" />
+</g>
+<g id="a-pedestrians" >
+<ellipse cx="417" cy="48.4" rx="4.62" ry="1.309" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(418 48) scale(0.77)" fill="#94A6AD" />
+<ellipse cx="428" cy="55.4" rx="4.74" ry="1.343" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(429 55) scale(0.79)" fill="#94A6AD" />
+<ellipse cx="381" cy="57.4" rx="5.04" ry="1.428" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(382 57) scale(0.84)" fill="#5C8B9D" />
+<ellipse cx="401" cy="59.4" rx="4.800000000000001" ry="1.36" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-moving" transform="translate(402 59) scale(0.8)" fill="#5C8B9D" />
+<ellipse cx="350" cy="69.4" rx="4.800000000000001" ry="1.36" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(351 69) scale(0.8)" fill="#28678A" />
+<ellipse cx="386" cy="69.4" rx="4.9799999999999995" ry="1.4109999999999998" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(387 69) scale(0.83)" fill="#28678A" />
+<ellipse cx="366" cy="73.4" rx="5.04" ry="1.428" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(367 73) scale(0.84)" fill="#28678A" />
+<ellipse cx="345" cy="83.4" rx="5.34" ry="1.513" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(346 83) scale(0.89)" fill="#133E5A" />
+<ellipse cx="326" cy="88.4" rx="5.28" ry="1.496" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-moving" transform="translate(327 88) scale(0.88)" fill="#133E5A" />
+<ellipse cx="202" cy="100.4" rx="5.58" ry="1.581" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(203 100) scale(0.93)" fill="#133E5A" />
+<ellipse cx="75" cy="103.4" rx="5.46" ry="1.547" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(76 103) scale(0.91)" fill="#28678A" />
+<ellipse cx="258" cy="104.4" rx="5.5200000000000005" ry="1.564" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(259 104) scale(0.92)" fill="#133E5A" />
+<ellipse cx="118" cy="105.4" rx="5.34" ry="1.513" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(119 105) scale(0.89)" fill="#28678A" />
+<ellipse cx="185" cy="105.4" rx="5.5200000000000005" ry="1.564" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(186 105) scale(0.92)" fill="#133E5A" />
+<ellipse cx="225" cy="105.4" rx="5.64" ry="1.5979999999999999" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(226 105) scale(0.94)" fill="#133E5A" />
+<ellipse cx="56" cy="106.4" rx="5.16" ry="1.462" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(57 106) scale(0.86)" fill="#5C8B9D" />
+<ellipse cx="96" cy="106.4" rx="5.34" ry="1.513" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-moving" transform="translate(97 106) scale(0.89)" fill="#28678A" />
+<ellipse cx="138" cy="109.4" rx="5.64" ry="1.5979999999999999" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(139 109) scale(0.94)" fill="#28678A" />
+<ellipse cx="153" cy="110.4" rx="5.76" ry="1.632" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(154 110) scale(0.96)" fill="#28678A" />
+<ellipse cx="241" cy="110.4" rx="5.82" ry="1.649" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(242 110) scale(0.97)" fill="#133E5A" />
+<ellipse cx="169" cy="111.4" rx="5.76" ry="1.632" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(170 111) scale(0.96)" fill="#133E5A" />
+<ellipse cx="209" cy="115.4" rx="5.699999999999999" ry="1.615" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(210 115) scale(0.95)" fill="#133E5A" />
+<ellipse cx="91" cy="119.4" rx="5.58" ry="1.581" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(92 119) scale(0.93)" fill="#28678A" />
+<ellipse cx="40" cy="122.4" rx="5.4" ry="1.53" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(41 122) scale(0.9)" fill="#94A6AD" />
+<ellipse cx="131" cy="122.4" rx="5.76" ry="1.632" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(132 122) scale(0.96)" fill="#133E5A" />
+<ellipse cx="110" cy="123.4" rx="6" ry="1.7" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(111 123) scale(1)" fill="#28678A" />
+<ellipse cx="147" cy="123.4" rx="5.9399999999999995" ry="1.683" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(148 123) scale(0.99)" fill="#28678A" />
+<ellipse cx="162" cy="124.4" rx="6" ry="1.7" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(163 124) scale(1)" fill="#133E5A" />
+<ellipse cx="178" cy="124.4" rx="6" ry="1.7" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(179 124) scale(1)" fill="#133E5A" />
+<ellipse cx="194" cy="124.4" rx="6" ry="1.7" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(195 124) scale(1)" fill="#133E5A" />
+<ellipse cx="70" cy="126.4" rx="5.699999999999999" ry="1.615" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(71 126) scale(0.95)" fill="#5C8B9D" />
+<ellipse cx="23" cy="131.4" rx="5.46" ry="1.547" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-moving" transform="translate(24 131) scale(0.91)" fill="#94A6AD" />
+<ellipse cx="59" cy="131.4" rx="5.699999999999999" ry="1.615" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(60 131) scale(0.95)" fill="#94A6AD" />
+<ellipse cx="306" cy="137.4" rx="5.5200000000000005" ry="1.564" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-moving" transform="translate(307 137) scale(0.92)" fill="#133E5A" />
+<ellipse cx="47" cy="142.4" rx="5.699999999999999" ry="1.615" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(48 142) scale(0.95)" fill="#94A6AD" />
+<ellipse cx="14" cy="148.4" rx="5.88" ry="1.666" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-standing" transform="translate(15 148) scale(0.98)" fill="#94A6AD" />
+<ellipse cx="324" cy="151.4" rx="5.76" ry="1.632" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(325 151) scale(0.96)" fill="#28678A" />
+<ellipse cx="343" cy="166.4" rx="5.82" ry="1.649" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-moving" transform="translate(344 166) scale(0.97)" fill="#133E5A" />
+<ellipse cx="363" cy="179.4" rx="5.82" ry="1.649" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-stride" transform="translate(364 179) scale(0.97)" fill="#28678A" />
+<ellipse cx="381" cy="191.4" rx="5.699999999999999" ry="1.615" fill="#819DA8" opacity=".21"/>
+<use xlink:href="#ped-moving" transform="translate(382 191) scale(0.95)" fill="#28678A" />
+</g>
+<path d="M273 101L308 86" fill="none" stroke="#146897" stroke-width="3" marker-end="url(#small-arrow)" />
+<path d="M273 107L295 124" fill="none" stroke="#146897" stroke-width="3" marker-end="url(#small-arrow)" />
+</g>
+<text x="248" y="366" font-size="24" font-weight="500" fill="#152F3F" text-anchor="middle" >观测相容情景与候选措施</text>
+<text x="248" y="401" font-size="23" font-weight="300" fill="#466272" text-anchor="middle" >宏观守恒推演与现状仿真锚定</text>
+</g>
+<g id="b-surrogate" >
+<text x="548" y="99" font-size="32" font-weight="700" fill="#154B69" text-anchor="start" font-family="Helvetica Neue, Arial, sans-serif">b</text>
+<text x="582" y="98" font-size="29" font-weight="700" fill="#154B69" text-anchor="start" >分层 RKHS 残差代理</text>
+<path d="M548 112 L1045 112" fill="none" stroke="#154B69" stroke-width="2.1" />
+<g id="b-legend" >
+<path d="M555 145 L586 145" fill="none" stroke="#5E7C8D" stroke-width="2.4" stroke-dasharray="7 4"/>
+<text x="594" y="152" font-size="21" font-weight="300" fill="#152F3F" text-anchor="start" >宏观先验 <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="23">p</tspan></text>
+<circle cx="757" cy="145" r="5.4" fill="#146897" stroke="none" stroke-width="0" />
+<text x="770" y="152" font-size="21" font-weight="300" fill="#152F3F" text-anchor="start" >微观样本</text>
+<rect x="910" y="137" width="27" height="16" fill="#BFDFEE" stroke="none" stroke-width="0" />
+<path d="M910 145 L937 145" fill="none" stroke="#146897" stroke-width="2.4" />
+<text x="946" y="152" font-size="21" font-weight="300" fill="#152F3F" text-anchor="start" >预测区间</text>
+</g>
+<g id="b-interval" >
+<path d="M565 326V171" fill="none" stroke="#466272" stroke-width="1.9" marker-end="url(#tick-arrow)" />
+<path d="M564 325H1037" fill="none" stroke="#466272" stroke-width="1.9" marker-end="url(#tick-arrow)" />
+<path d="M567 273 C590.01 267.05 602.99 273.27 626 268 C657.2 243.43 674.8 220.06 706 217 C731.35 188.76 745.65 178.76 771 198 C812.73 187.34 836.27 224.6 878 239 C907.64 225.87 924.36 194.86 954 191 C979.74 173.22 994.26 169.92 1020 163 L1020 207 C994.26 212.56 979.74 205.94 954 211 C924.36 233.44 907.64 267.22 878 257 C836.27 275.51 812.73 242.37 771 222 C745.65 235.35 731.35 243.81 706 239 C674.8 264.77 657.2 282.29 626 286 C602.99 301.59 590.01 304.03 567 309 Z" fill="#C4E4F4" stroke="none" stroke-width="0" />
+<path d="M567 258 C620 237 635 231 687 236 S791 252 850 235 S965 204 1020 219" fill="none" stroke="#5E7F8F" stroke-width="2.5" stroke-dasharray="8 5"/>
+<path d="M567 291 C590.01 285.54 602.99 287.43 626 277 C657.2 262.86 674.8 242.42 706 228 C731.35 216.29 745.65 207.05 771 210 C812.73 214.85 836.27 250.05 878 248 C907.64 246.54 924.36 214.15 954 201 C979.74 189.58 994.26 191.24 1020 185" fill="none" stroke="#146897" stroke-width="3.15" />
+<circle cx="626" cy="279" r="6.1" fill="#0B5078" stroke="#fff" stroke-width="1.4" />
+<circle cx="706" cy="226" r="6.1" fill="#0B5078" stroke="#fff" stroke-width="1.4" />
+<circle cx="771" cy="210" r="6.1" fill="#0B5078" stroke="#fff" stroke-width="1.4" />
+<circle cx="878" cy="250" r="6.1" fill="#0B5078" stroke="#fff" stroke-width="1.4" />
+<circle cx="954" cy="199" r="6.1" fill="#0B5078" stroke="#fff" stroke-width="1.4" />
+<text x="579" y="189" font-size="22" font-weight="300" fill="#152F3F" text-anchor="start" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="23">y</tspan> = <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="23">ψ</tspan>(<tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">m<tspan dy="-8.879999999999999" font-size="17.28" font-style="normal">mic</tspan><tspan dy="8.879999999999999">&#8203;</tspan></tspan> ) − <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">p</tspan></text>
+<text x="928" y="314" font-size="20" font-weight="300" fill="#466272" text-anchor="start" >情景切片</text>
+</g>
+<text x="796.5" y="366" font-size="24" font-weight="500" fill="#152F3F" text-anchor="middle" >硬安全 <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="25">H</tspan> 与软负荷 <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="25">S</tspan> 分开建模</text>
+<text x="796.5" y="401" font-size="23" font-weight="300" fill="#466272" text-anchor="middle" >带符号负荷转移核与分层松弛</text>
+</g>
+<g id="c-acquisition" >
+<text x="1119" y="99" font-size="32" font-weight="700" fill="#154B69" text-anchor="start" font-family="Helvetica Neue, Arial, sans-serif">c</text>
+<text x="1153" y="98" font-size="29" font-weight="700" fill="#154B69" text-anchor="start" >多边界主动选点</text>
+<path d="M1119 112 L1576 112" fill="none" stroke="#154B69" stroke-width="2.1" />
+<g id="c-score-matrix" >
+<text x="1121" y="148" font-size="21" font-weight="300" fill="#466272" text-anchor="start" >情景</text>
+<path d="M1170 140H1571" fill="none" stroke="#466272" stroke-width="1.6" marker-end="url(#tick-arrow)" />
+<text x="1140" y="184" font-size="23" font-weight="300" fill="#152F3F" text-anchor="middle" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">u<tspan dy="5.76" font-size="17.28" font-style="normal">0</tspan><tspan dy="-5.76">&#8203;</tspan></tspan></text>
+<rect x="1167" y="161" width="40.5" height="34" fill="#E0E9EE" stroke="#fff" stroke-width="1.45" data-row="0" data-col="1" data-score=""/>
+<circle cx="1187.25" cy="178" r="5.7" fill="#142E3E" stroke="none" stroke-width="0" data-queried="0,1"/>
+<rect x="1207.5" y="161" width="40.5" height="34" fill="#E0E9EE" stroke="#fff" stroke-width="1.45" data-row="0" data-col="2" data-score=""/>
+<rect x="1248" y="161" width="40.5" height="34" fill="#E0E9EE" stroke="#fff" stroke-width="1.45" data-row="0" data-col="3" data-score=""/>
+<circle cx="1268.25" cy="178" r="5.7" fill="#142E3E" stroke="none" stroke-width="0" data-queried="0,3"/>
+<rect x="1288.5" y="161" width="40.5" height="34" fill="#E0E9EE" stroke="#fff" stroke-width="1.45" data-row="0" data-col="4" data-score=""/>
+<rect x="1329" y="161" width="40.5" height="34" fill="#E0E9EE" stroke="#fff" stroke-width="1.45" data-row="0" data-col="5" data-score=""/>
+<circle cx="1349.25" cy="178" r="5.7" fill="#142E3E" stroke="none" stroke-width="0" data-queried="0,5"/>
+<rect x="1369.5" y="161" width="40.5" height="34" fill="#E0E9EE" stroke="#fff" stroke-width="1.45" data-row="0" data-col="6" data-score=""/>
+<rect x="1410" y="161" width="40.5" height="34" fill="#E0E9EE" stroke="#fff" stroke-width="1.45" data-row="0" data-col="7" data-score=""/>
+<circle cx="1430.25" cy="178" r="5.7" fill="#142E3E" stroke="none" stroke-width="0" data-queried="0,7"/>
+<rect x="1450.5" y="161" width="40.5" height="34" fill="#E0E9EE" stroke="#fff" stroke-width="1.45" data-row="0" data-col="8" data-score=""/>
+<circle cx="1470.75" cy="178" r="5.7" fill="#142E3E" stroke="none" stroke-width="0" data-queried="0,8"/>
+<rect x="1491" y="161" width="40.5" height="34" fill="#E0E9EE" stroke="#fff" stroke-width="1.45" data-row="0" data-col="9" data-score=""/>
+<rect x="1531.5" y="161" width="40.5" height="34" fill="#E0E9EE" stroke="#fff" stroke-width="1.45" data-row="0" data-col="10" data-score=""/>
+<circle cx="1551.75" cy="178" r="5.7" fill="#142E3E" stroke="none" stroke-width="0" data-queried="0,10"/>
+<text x="1140" y="218" font-size="23" font-weight="300" fill="#152F3F" text-anchor="middle" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">u<tspan dy="5.76" font-size="17.28" font-style="normal">1</tspan><tspan dy="-5.76">&#8203;</tspan></tspan></text>
+<rect x="1167" y="195" width="40.5" height="34" fill="#F0F5F7" stroke="#fff" stroke-width="1.45" data-row="1" data-col="1" data-score=""/>
+<circle cx="1187.25" cy="212" r="5.7" fill="#142E3E" stroke="none" stroke-width="0" data-queried="1,1"/>
+<rect x="1207.5" y="195" width="40.5" height="34" fill="#C9E5F3" stroke="#fff" stroke-width="1.45" data-row="1" data-col="2" data-score="2"/>
+<rect x="1248" y="195" width="40.5" height="34" fill="#72B0D0" stroke="#fff" stroke-width="1.45" data-row="1" data-col="3" data-score="4"/>
+<rect x="1288.5" y="195" width="40.5" height="34" fill="#C9E5F3" stroke="#fff" stroke-width="1.45" data-row="1" data-col="4" data-score="2"/>
+<rect x="1329" y="195" width="40.5" height="34" fill="#F0F5F7" stroke="#fff" stroke-width="1.45" data-row="1" data-col="5" data-score=""/>
+<circle cx="1349.25" cy="212" r="5.7" fill="#142E3E" stroke="none" stroke-width="0" data-queried="1,5"/>
+<rect x="1369.5" y="195" width="40.5" height="34" fill="#A1CDE2" stroke="#fff" stroke-width="1.45" data-row="1" data-col="6" data-score="3"/>
+<rect x="1410" y="195" width="40.5" height="34" fill="#E3F1F8" stroke="#fff" stroke-width="1.45" data-row="1" data-col="7" data-score="1"/>
+<rect x="1450.5" y="195" width="40.5" height="34" fill="#72B0D0" stroke="#fff" stroke-width="1.45" data-row="1" data-col="8" data-score="4"/>
+<rect x="1491" y="195" width="40.5" height="34" fill="#A1CDE2" stroke="#fff" stroke-width="1.45" data-row="1" data-col="9" data-score="3"/>
+<rect x="1531.5" y="195" width="40.5" height="34" fill="#C9E5F3" stroke="#fff" stroke-width="1.45" data-row="1" data-col="10" data-score="2"/>
+<text x="1140" y="252" font-size="23" font-weight="300" fill="#152F3F" text-anchor="middle" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">u<tspan dy="5.76" font-size="17.28" font-style="normal">2</tspan><tspan dy="-5.76">&#8203;</tspan></tspan></text>
+<rect x="1167" y="229" width="40.5" height="34" fill="#C9E5F3" stroke="#fff" stroke-width="1.45" data-row="2" data-col="1" data-score="2"/>
+<rect x="1207.5" y="229" width="40.5" height="34" fill="#72B0D0" stroke="#fff" stroke-width="1.45" data-row="2" data-col="2" data-score="4"/>
+<rect x="1248" y="229" width="40.5" height="34" fill="#F0F5F7" stroke="#fff" stroke-width="1.45" data-row="2" data-col="3" data-score=""/>
+<circle cx="1268.25" cy="246" r="5.7" fill="#142E3E" stroke="none" stroke-width="0" data-queried="2,3"/>
+<rect x="1288.5" y="229" width="40.5" height="34" fill="#A1CDE2" stroke="#fff" stroke-width="1.45" data-row="2" data-col="4" data-score="3"/>
+<rect x="1329" y="229" width="40.5" height="34" fill="#72B0D0" stroke="#fff" stroke-width="1.45" data-row="2" data-col="5" data-score="4"/>
+<rect x="1369.5" y="229" width="40.5" height="34" fill="#C9E5F3" stroke="#fff" stroke-width="1.45" data-row="2" data-col="6" data-score="2"/>
+<rect x="1410" y="229" width="40.5" height="34" fill="#468FB5" stroke="#fff" stroke-width="1.45" data-row="2" data-col="7" data-score="5"/>
+<rect x="1450.5" y="229" width="40.5" height="34" fill="#0C446C" stroke="#fff" stroke-width="1.45" data-row="2" data-col="8" data-score="7"/>
+<rect x="1491" y="229" width="40.5" height="34" fill="#256D9A" stroke="#fff" stroke-width="1.45" data-row="2" data-col="9" data-score="6"/>
+<rect x="1531.5" y="229" width="40.5" height="34" fill="#A1CDE2" stroke="#fff" stroke-width="1.45" data-row="2" data-col="10" data-score="3"/>
+<text x="1140" y="286" font-size="23" font-weight="300" fill="#152F3F" text-anchor="middle" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">u<tspan dy="5.76" font-size="17.28" font-style="normal">3</tspan><tspan dy="-5.76">&#8203;</tspan></tspan></text>
+<rect x="1167" y="263" width="40.5" height="34" fill="#E3F1F8" stroke="#fff" stroke-width="1.45" data-row="3" data-col="1" data-score="1"/>
+<rect x="1207.5" y="263" width="40.5" height="34" fill="#A1CDE2" stroke="#fff" stroke-width="1.45" data-row="3" data-col="2" data-score="3"/>
+<rect x="1248" y="263" width="40.5" height="34" fill="#C9E5F3" stroke="#fff" stroke-width="1.45" data-row="3" data-col="3" data-score="2"/>
+<rect x="1288.5" y="263" width="40.5" height="34" fill="#E3F1F8" stroke="#fff" stroke-width="1.45" data-row="3" data-col="4" data-score="1"/>
+<rect x="1329" y="263" width="40.5" height="34" fill="#A1CDE2" stroke="#fff" stroke-width="1.45" data-row="3" data-col="5" data-score="3"/>
+<rect x="1369.5" y="263" width="40.5" height="34" fill="#468FB5" stroke="#fff" stroke-width="1.45" data-row="3" data-col="6" data-score="5"/>
+<rect x="1410" y="263" width="40.5" height="34" fill="#F0F5F7" stroke="#fff" stroke-width="1.45" data-row="3" data-col="7" data-score=""/>
+<circle cx="1430.25" cy="280" r="5.7" fill="#142E3E" stroke="none" stroke-width="0" data-queried="3,7"/>
+<rect x="1450.5" y="263" width="40.5" height="34" fill="#72B0D0" stroke="#fff" stroke-width="1.45" data-row="3" data-col="8" data-score="4"/>
+<rect x="1491" y="263" width="40.5" height="34" fill="#468FB5" stroke="#fff" stroke-width="1.45" data-row="3" data-col="9" data-score="5"/>
+<rect x="1531.5" y="263" width="40.5" height="34" fill="#F0F5F7" stroke="#fff" stroke-width="1.45" data-row="3" data-col="10" data-score=""/>
+<circle cx="1551.75" cy="280" r="5.7" fill="#142E3E" stroke="none" stroke-width="0" data-queried="3,10"/>
+<path d="M1166 195 L1573 195" fill="none" stroke="#7B98A6" stroke-width="1.4" />
+<rect x="1451.1" y="229.6" width="39.3" height="32.8" fill="none" stroke="#E2A23B" stroke-width="4.3" id="c-next-query" data-selected="2,8"/>
+</g>
+<g id="c-matrix-key" >
+<circle cx="1133" cy="323" r="5.6" fill="#142E3E" stroke="none" stroke-width="0" />
+<text x="1147" y="330" font-size="20" font-weight="300" fill="#152F3F" text-anchor="start" >已查询</text>
+<rect x="1240" y="315" width="19" height="16" fill="none" stroke="#E2A23B" stroke-width="3.1" />
+<text x="1269" y="330" font-size="20" font-weight="300" fill="#152F3F" text-anchor="start" >下一查询</text>
+<text x="1380" y="330" font-size="20" font-weight="300" fill="#152F3F" text-anchor="start" >得分</text>
+<text x="1433" y="330" font-size="19" font-weight="300" fill="#466272" text-anchor="start" >低</text>
+<rect x="1458" y="315" width="12" height="15" fill="#E3F1F8" stroke="none" stroke-width="0" />
+<rect x="1470" y="315" width="12" height="15" fill="#C9E5F3" stroke="none" stroke-width="0" />
+<rect x="1482" y="315" width="12" height="15" fill="#A1CDE2" stroke="none" stroke-width="0" />
+<rect x="1494" y="315" width="12" height="15" fill="#72B0D0" stroke="none" stroke-width="0" />
+<rect x="1506" y="315" width="12" height="15" fill="#468FB5" stroke="none" stroke-width="0" />
+<rect x="1518" y="315" width="12" height="15" fill="#256D9A" stroke="none" stroke-width="0" />
+<rect x="1530" y="315" width="12" height="15" fill="#0C446C" stroke="none" stroke-width="0" />
+<text x="1550" y="330" font-size="19" font-weight="300" fill="#466272" text-anchor="start" >高</text>
+</g>
+<text x="1347.5" y="366" font-size="24" font-weight="500" fill="#152F3F" text-anchor="middle" >按单位仿真的加权方差削减选点</text>
+<text x="1347.5" y="401" font-size="23" font-weight="300" fill="#466272" text-anchor="middle" >多次实测均不可行时，降低选点得分</text>
+</g>
+<g id="d-rules" >
+<text x="1119" y="525" font-size="32" font-weight="700" fill="#885918" text-anchor="start" font-family="Helvetica Neue, Arial, sans-serif">d</text>
+<text x="1153" y="524" font-size="29" font-weight="700" fill="#885918" text-anchor="start" >现场核验规则提取</text>
+<path d="M1119 538 L1576 538" fill="none" stroke="#885918" stroke-width="2.1" />
+<g id="d-verifiable-plane" >
+<path d="M1156 775V557" fill="none" stroke="#466272" stroke-width="1.9" marker-end="url(#tick-arrow)" />
+<path d="M1155 774H1550" fill="none" stroke="#466272" stroke-width="1.9" marker-end="url(#tick-arrow)" />
+<text x="1119" y="578" font-size="24" font-weight="300" fill="#152F3F" text-anchor="start" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="25">z<tspan dy="6" font-size="18" font-style="normal">2</tspan><tspan dy="-6">&#8203;</tspan></tspan></text>
+<text x="1550" y="787" font-size="23" font-weight="300" fill="#152F3F" text-anchor="start" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="25">z<tspan dy="6" font-size="18" font-style="normal">1</tspan><tspan dy="-6">&#8203;</tspan></tspan></text>
+<rect x="1237" y="608" width="221" height="123" fill="#FCF4E5" stroke="#98651F" stroke-width="2.35" id="d-trigger-region"/>
+<circle cx="1183" cy="582" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1209" cy="623" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1223" cy="570" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1268" cy="589" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1295" cy="565" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1443" cy="580" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1504" cy="571" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1525" cy="599" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1488" cy="620" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1179" cy="646" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1210" cy="684" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1190" cy="717" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1208" cy="754" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1253" cy="750" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1300" cy="759" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1351" cy="747" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1398" cy="753" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1435" cy="757" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1493" cy="743" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1518" cy="719" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1529" cy="664" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1497" cy="653" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1479" cy="696" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1174" cy="683" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1221" cy="711" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1506" cy="683" r="4.45" fill="white" stroke="#8295A0" stroke-width="1.75" data-zone="excluded"/>
+<circle cx="1237" cy="650" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<circle cx="1283" cy="628" r="10.3" fill="white" stroke="#E2A23B" stroke-width="3.3" data-critical="i"/>
+<circle cx="1283" cy="628" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<circle cx="1307" cy="685" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<circle cx="1343" cy="608" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<circle cx="1443" cy="673" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<circle cx="1377" cy="692" r="10.3" fill="white" stroke="#E2A23B" stroke-width="3.3" data-critical="j"/>
+<circle cx="1377" cy="692" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<circle cx="1407" cy="714" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<circle cx="1458" cy="698" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<circle cx="1260" cy="706" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<circle cx="1313" cy="731" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<circle cx="1358" cy="652" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<circle cx="1406" cy="647" r="5.7" fill="#146897" stroke="#fff" stroke-width="0.9" data-zone="eligible"/>
+<text x="1299" y="639" font-size="22" font-weight="300" fill="#885918" text-anchor="start" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="23">i</tspan></text>
+<text x="1396" y="694" font-size="22" font-weight="300" fill="#885918" text-anchor="start" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="23">j</tspan></text>
+<text x="1418" y="637" font-size="26" font-weight="300" fill="#885918" text-anchor="start" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="28">Ω</tspan></text>
+<text x="1318" y="578" font-size="21" font-weight="500" fill="#152F3F" text-anchor="start" >临界情景</text>
+<path d="M1344 584L1292 619" fill="none" stroke="#466272" stroke-width="1.85" marker-end="url(#tick-arrow)" />
+</g>
+<text x="1347.5" y="823" font-size="24" font-weight="500" fill="#152F3F" text-anchor="middle" >提取全情景规则或条件规则 (<tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="25">u</tspan>, <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="25">Ω</tspan>)</text>
+<text x="1347.5" y="860" font-size="23" font-weight="300" fill="#466272" text-anchor="middle" >在实测支持下提取最大覆盖区间或矩形</text>
+</g>
+<g id="e-check" >
+<text x="548" y="525" font-size="32" font-weight="700" fill="#885918" text-anchor="start" font-family="Helvetica Neue, Arial, sans-serif">e</text>
+<text x="582" y="524" font-size="29" font-weight="700" fill="#885918" text-anchor="start" >临界情景独立复核</text>
+<path d="M548 538 L1045 538" fill="none" stroke="#885918" stroke-width="2.1" />
+<g id="e-pair-comparison" >
+<text x="681" y="575" font-size="22" font-weight="500" fill="#152F3F" text-anchor="middle" >现状 <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">u<tspan dy="5.76" font-size="17.28" font-style="normal">0</tspan><tspan dy="-5.76">&#8203;</tspan></tspan></text>
+<text x="822" y="575" font-size="22" font-weight="500" fill="#152F3F" text-anchor="middle" >干预 <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">u</tspan></text>
+<text x="575" y="643" font-size="21" font-weight="300" fill="#152F3F" text-anchor="middle" >情景 <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">i</tspan></text>
+<text x="575" y="744" font-size="21" font-weight="300" fill="#152F3F" text-anchor="middle" >情景 <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">j</tspan></text>
+<g id="e-i-base" transform="translate(618 592)">
+<rect x="0" y="0" width="127" height="85" fill="#F2F6F8" stroke="#ACBFCA" stroke-width="1.5" />
+<path d="M0 17H39L51 30H70L108 0H126V10L90 41L127 72V85H107L70 54H51L39 67H0Z" fill="#fff" stroke="none" stroke-width="0" />
+<path d="M0 17H39L51 30H70L108 0M127 10L90 41L127 72M0 67H39L51 54H70L107 85" fill="none" stroke="#7E95A3" stroke-width="1.75" />
+<circle cx="8" cy="30" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="12" cy="42" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="8" cy="55" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="21" cy="31" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="22" cy="53" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="25" cy="41" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="34" cy="27" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="36" cy="55" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="36" cy="41" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="44" cy="36" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="45" cy="48" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="55" cy="42" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="65" cy="42" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="75" cy="42" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="82" cy="32" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="90" cy="25" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="98" cy="19" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="106" cy="12" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="114" cy="6" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="82" cy="51" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="90" cy="57" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+</g>
+<g id="e-i-intervention" transform="translate(758 592)">
+<rect x="0" y="0" width="127" height="85" fill="#F2F6F8" stroke="#ACBFCA" stroke-width="1.5" />
+<path d="M0 17H39L51 30H70L108 0H126V10L90 41L127 72V85H107L70 54H51L39 67H0Z" fill="#fff" stroke="none" stroke-width="0" />
+<path d="M0 17H39L51 30H70L108 0M127 10L90 41L127 72M0 67H39L51 54H70L107 85" fill="none" stroke="#7E95A3" stroke-width="1.75" />
+<circle cx="21" cy="31" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="22" cy="53" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="25" cy="41" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="34" cy="27" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="36" cy="55" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="36" cy="41" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="44" cy="36" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="45" cy="48" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="55" cy="42" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="65" cy="42" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="75" cy="42" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="82" cy="32" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="90" cy="25" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="98" cy="19" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="106" cy="12" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="114" cy="6" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="82" cy="51" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="90" cy="57" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="98" cy="64" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="106" cy="70" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="114" cy="77" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<path d="M44 23V31 M44 54V61" fill="none" stroke="#98651F" stroke-width="3.7" />
+<path d="M43 31 L48 31" fill="none" stroke="#98651F" stroke-width="2.3" />
+<path d="M43 54 L48 54" fill="none" stroke="#98651F" stroke-width="2.3" />
+</g>
+<g id="e-j-base" transform="translate(618 692)">
+<rect x="0" y="0" width="127" height="85" fill="#F2F6F8" stroke="#ACBFCA" stroke-width="1.5" />
+<path d="M0 17H39L51 30H70L108 0H126V10L90 41L127 72V85H107L70 54H51L39 67H0Z" fill="#fff" stroke="none" stroke-width="0" />
+<path d="M0 17H39L51 30H70L108 0M127 10L90 41L127 72M0 67H39L51 54H70L107 85" fill="none" stroke="#7E95A3" stroke-width="1.75" />
+<circle cx="12" cy="42" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="8" cy="55" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="21" cy="31" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="22" cy="53" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="25" cy="41" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="34" cy="27" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="36" cy="55" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="36" cy="41" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="44" cy="36" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="45" cy="48" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="55" cy="42" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="65" cy="42" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="75" cy="42" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="82" cy="32" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="90" cy="25" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="98" cy="19" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="82" cy="51" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="90" cy="57" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="98" cy="64" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="106" cy="70" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+<circle cx="114" cy="77" r="3.05" fill="#426E86" stroke="none" stroke-width="0" />
+</g>
+<g id="e-j-intervention" transform="translate(758 692)">
+<rect x="0" y="0" width="127" height="85" fill="#F2F6F8" stroke="#ACBFCA" stroke-width="1.5" />
+<path d="M0 17H39L51 30H70L108 0H126V10L90 41L127 72V85H107L70 54H51L39 67H0Z" fill="#fff" stroke="none" stroke-width="0" />
+<path d="M0 17H39L51 30H70L108 0M127 10L90 41L127 72M0 67H39L51 54H70L107 85" fill="none" stroke="#7E95A3" stroke-width="1.75" />
+<circle cx="12" cy="42" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="8" cy="55" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="21" cy="31" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="22" cy="53" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="25" cy="41" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="34" cy="27" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="36" cy="55" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="36" cy="41" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="44" cy="36" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="45" cy="48" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="55" cy="42" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="65" cy="42" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="75" cy="42" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="82" cy="32" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="90" cy="25" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="98" cy="19" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="106" cy="12" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="114" cy="6" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="82" cy="51" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="90" cy="57" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<circle cx="98" cy="64" r="3.05" fill="#146897" stroke="none" stroke-width="0" />
+<path d="M44 23V31 M44 54V61" fill="none" stroke="#98651F" stroke-width="3.7" />
+<path d="M43 31 L48 31" fill="none" stroke="#98651F" stroke-width="2.3" />
+<path d="M43 54 L48 54" fill="none" stroke="#98651F" stroke-width="2.3" />
+</g>
+<path d="M900 583 L900 777" fill="none" stroke="#ACBFCA" stroke-width="1.2" />
+<text x="977" y="618" font-size="22" font-weight="700" fill="#885918" text-anchor="middle" >SOCP</text>
+<text x="977" y="648" font-size="22" font-weight="500" fill="#152F3F" text-anchor="middle" >上界排序</text>
+<path d="M977 661V687" fill="none" stroke="#466272" stroke-width="1.9" marker-end="url(#tick-arrow)" />
+<text x="977" y="717" font-size="21" font-weight="500" fill="#152F3F" text-anchor="middle" >独立随机流</text>
+<text x="977" y="747" font-size="22" font-weight="500" fill="#152F3F" text-anchor="middle" >配对复核</text>
+</g>
+<text x="796.5" y="823" font-size="24" font-weight="500" fill="#152F3F" text-anchor="middle" >两处均通过，更新已确认方案</text>
+<text x="796.5" y="860" font-size="23" font-weight="300" fill="#466272" text-anchor="middle" >否则屏蔽失配组合，保留已有方案</text>
+</g>
+<g id="f-decisions" >
+<text x="23" y="525" font-size="32" font-weight="700" fill="#0E6965" text-anchor="start" font-family="Helvetica Neue, Arial, sans-serif">f</text>
+<text x="57" y="524" font-size="29" font-weight="700" fill="#0E6965" text-anchor="start" >现场管控决策</text>
+<path d="M23 538 L473 538" fill="none" stroke="#0E6965" stroke-width="2.1" />
+<text x="472" y="522" font-size="20" font-weight="500" fill="#0E6965" text-anchor="end" >全情景 <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="23">C<tspan dy="5.52" font-size="16.56" font-style="normal">1</tspan><tspan dy="-5.52">&#8203;</tspan></tspan> 复核通过即停</text>
+<g id="f-activate" >
+<path d="M30 625 L136 582 L182 595 L75 638Z" fill="#EAF3F3" stroke="none" stroke-width="0" />
+<path d="M29 625 L138 581" fill="none" stroke="#7E95A3" stroke-width="1.4" />
+<path d="M76 638 L181 595" fill="none" stroke="#7E95A3" stroke-width="1.4" />
+<use xlink:href="#ped-stride" transform="translate(47 615) scale(0.99)" fill="#123F5A" />
+<use xlink:href="#ped-standing" transform="translate(65 607) scale(1.12)" fill="#123F5A" />
+<use xlink:href="#ped-stride" transform="translate(80 601) scale(1.1)" fill="#123F5A" />
+<use xlink:href="#ped-standing" transform="translate(94 596) scale(1.14)" fill="#123F5A" />
+<use xlink:href="#ped-standing" transform="translate(111 589) scale(1.04)" fill="#123F5A" />
+<path d="M122 591V558L135 552L145 556V588L132 594Z" fill="#DBE7EA" stroke="#466272" stroke-width="1.7" />
+<path d="M122 558L132 562L145 556M132 562V594" fill="none" stroke="#466272" stroke-width="1.6" />
+<path d="M80 631V610L122 592M84 631V613L122 597" fill="none" stroke="#466272" stroke-width="1.7" />
+<path d="M163 604V573L176 567L185 571V601L172 607Z" fill="#DBE7EA" stroke="#466272" stroke-width="1.7" />
+<path d="M163 573L172 577L185 571M172 577V607" fill="none" stroke="#466272" stroke-width="1.6" />
+<path d="M119 615L153 601" fill="none" stroke="#0E6965" stroke-width="3.4" marker-end="url(#walk-arrow)" />
+<text x="199" y="578" font-size="26" font-weight="700" fill="#0E6965" text-anchor="start" >直接启用</text>
+<text x="199" y="616" font-size="21.8" font-weight="300" fill="#152F3F" text-anchor="start" >点位、措施、强度与时长</text>
+</g>
+<path d="M24 652 L472 652" fill="none" stroke="#ACBFCA" stroke-width="1.25" />
+<g id="f-conditional" >
+<rect x="63" y="699" width="80" height="18" fill="#C2E3E0" stroke="none" stroke-width="0" />
+<path d="M33 716 L182 716" fill="none" stroke="#466272" stroke-width="2.2" />
+<path d="M36 710 L36 721" fill="none" stroke="#466272" stroke-width="1.45" />
+<path d="M50.5 710 L50.5 721" fill="none" stroke="#466272" stroke-width="1.45" />
+<path d="M65 710 L65 721" fill="none" stroke="#466272" stroke-width="1.45" />
+<path d="M79.5 710 L79.5 721" fill="none" stroke="#466272" stroke-width="1.45" />
+<path d="M94 710 L94 721" fill="none" stroke="#466272" stroke-width="1.45" />
+<path d="M108.5 710 L108.5 721" fill="none" stroke="#466272" stroke-width="1.45" />
+<path d="M123 710 L123 721" fill="none" stroke="#466272" stroke-width="1.45" />
+<path d="M137.5 710 L137.5 721" fill="none" stroke="#466272" stroke-width="1.45" />
+<path d="M152 710 L152 721" fill="none" stroke="#466272" stroke-width="1.45" />
+<path d="M166.5 710 L166.5 721" fill="none" stroke="#466272" stroke-width="1.45" />
+<path d="M181 710 L181 721" fill="none" stroke="#466272" stroke-width="1.45" />
+<path d="M63 716 L143 716" fill="none" stroke="#0E6965" stroke-width="3.5" />
+<circle cx="63" cy="716" r="5.7" fill="#0E6965" stroke="none" stroke-width="0" />
+<circle cx="143" cy="716" r="5.7" fill="#0E6965" stroke="none" stroke-width="0" />
+<text x="63" y="746" font-size="22" font-weight="300" fill="#466272" text-anchor="middle" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">l<tspan dy="5.76" font-size="17.28" font-style="italic">q</tspan><tspan dy="-5.76">&#8203;</tspan></tspan></text>
+<text x="143" y="746" font-size="22" font-weight="300" fill="#466272" text-anchor="middle" ><tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">r<tspan dy="5.76" font-size="17.28" font-style="italic">q</tspan><tspan dy="-5.76">&#8203;</tspan></tspan></text>
+<text x="199" y="693" font-size="26" font-weight="700" fill="#0E6965" text-anchor="start" >条件启用</text>
+<text x="199" y="731" font-size="22" font-weight="300" fill="#152F3F" text-anchor="start" >现场读数满足 <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">z</tspan> ∈ <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">Ω</tspan></text>
+</g>
+<path d="M24 762 L472 762" fill="none" stroke="#ACBFCA" stroke-width="1.25" />
+<g id="f-status-quo" >
+<path d="M27 849L167 815L187 829L48 865Z" fill="#EAF3F3" stroke="none" stroke-width="0" />
+<path d="M26 849 L166 815" fill="none" stroke="#7E95A3" stroke-width="1.4" />
+<path d="M48 865 L187 829" fill="none" stroke="#7E95A3" stroke-width="1.4" />
+<use xlink:href="#ped-moving" transform="translate(45 847) scale(1.24)" fill="#123F5A" />
+<use xlink:href="#ped-stride" transform="translate(71 843) scale(1.29)" fill="#123F5A" />
+<use xlink:href="#ped-moving" transform="translate(98 835) scale(1.27)" fill="#123F5A" />
+<use xlink:href="#ped-stride" transform="translate(120 828) scale(1.22)" fill="#123F5A" />
+<path d="M139 831L175 822" fill="none" stroke="#0E6965" stroke-width="3.4" marker-end="url(#walk-arrow)" />
+<text x="199" y="804" font-size="26" font-weight="700" fill="#0E6965" text-anchor="start" >维持现状 <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="26">u<tspan dy="6.24" font-size="18.72" font-style="normal">0</tspan><tspan dy="-6.24">&#8203;</tspan></tspan></text>
+<text x="199" y="842" font-size="21.6" font-weight="300" fill="#152F3F" text-anchor="start" >无已确认方案或条件不满足</text>
+</g>
+</g>
+<g id="control-flow" >
+<g id="baseline-to-model" >
+<path d="M484 250H534" fill="none" stroke="#3B5561" stroke-width="3.2" marker-end="url(#flow-arrow)" />
+</g>
+<g id="model-to-acquisition" >
+<path d="M1056 250H1105" fill="none" stroke="#3B5561" stroke-width="3.2" marker-end="url(#flow-arrow)" />
+</g>
+<g id="update-from-search" >
+<path d="M1351 66V45H796V66" fill="none" stroke="#146897" stroke-width="3.1" marker-end="url(#back-arrow)" />
+<text x="1074" y="31" font-size="23" font-weight="500" fill="#146897" text-anchor="middle" >同情景配对仿真，更新残差代理</text>
+</g>
+<g id="budget-guard" >
+<path d="M24 431 L473 431" fill="none" stroke="#A9C1CA" stroke-width="1.2" />
+<path d="M24 480 L473 480" fill="none" stroke="#A9C1CA" stroke-width="1.2" />
+<text x="248.5" y="463" font-size="22" font-weight="500" fill="#123F5A" text-anchor="middle" >从总预算 <tspan font-family="Times New Roman, STIX Two Text, serif" font-style="italic" font-size="24">B</tspan> 中预留独立复核所需次数</text>
+</g>
+<g id="checkpoint" >
+<path d="M1200 419V489" fill="none" stroke="#98651F" stroke-width="3.2" marker-end="url(#chk-arrow)" />
+<text x="1362" y="463" font-size="23" font-weight="500" fill="#885918" text-anchor="middle" >到达检查点或搜索结束</text>
+</g>
+<g id="assimilation" >
+<path d="M648 490V419" fill="none" stroke="#0E6965" stroke-width="3.1" marker-end="url(#ass-arrow)" stroke-dasharray="9 5"/>
+<text x="806" y="463" font-size="23" font-weight="500" fill="#0E6965" text-anchor="middle" >仅同化相容的复核样本</text>
+</g>
+<g id="candidate-to-verification" >
+<path d="M1105 706H1057" fill="none" stroke="#3B5561" stroke-width="3.2" marker-end="url(#flow-arrow)" />
+</g>
+<g id="stop-and-deliver" >
+<path d="M534 706H484" fill="none" stroke="#3B5561" stroke-width="3.2" marker-end="url(#flow-arrow)" />
+<text x="509" y="690" font-size="18.5" font-weight="500" fill="#152F3F" text-anchor="middle" >终止时</text>
+</g>
+</g>
+</svg>

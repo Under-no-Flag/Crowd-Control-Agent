@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from .config.experiment import resolve
-from .config.registry import builtins
+from .config.registry import STEP0_PRESETS, builtins
 from .orchestration.experiment import Workflow
 from .orchestration.panel import validate_plan
 from .provenance import read
@@ -61,6 +61,22 @@ def main(argv=None):
                 from .analysis.waterfront_timing import command
             else:
                 from .experiments.waterfront.timing import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
+        if args.preset in STEP0_PRESETS or preset.get("benchmark") == "paper_b_step0":
+            from .evaluation.paper_b_step0 import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
+        if preset.get("benchmark") == "paper_b_gate5":
+            from .evaluation.paper_b_gate5 import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
+        if preset.get("benchmark") == "paper_b_transfer":
+            from .experiments.transfer_study import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
+        if preset.get("benchmark") == "paper_b_relaxation":
+            from .experiments.relaxation import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
             return
         if preset.get("benchmark") == "paper_b_fixed_failure":

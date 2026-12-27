@@ -1,0 +1,99 @@
+% Standalone, XeLaTeX. Measured ledger projected by v4_geometry.py
+\documentclass{article}
+\usepackage[paperwidth=183mm,paperheight=210mm,margin=0mm]{geometry}
+\usepackage{amsmath,fix-cm,tikz,fontspec}
+\usetikzlibrary{arrows.meta,calc}
+\ifdefined\Chinese
+\usepackage{xeCJK}
+\setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\newcommand\lang[2]{#1}
+\else
+\newcommand\lang[2]{#2}
+\fi
+\IfFontExistsTF{Helvetica Neue}{\setmainfont{Helvetica Neue}}{\setmainfont{Latin Modern Sans}}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{123047}
+\definecolor{gray}{HTML}{4F687A}
+\definecolor{pale}{HTML}{D4E0E8}
+\definecolor{ocean}{HTML}{18568F}
+\definecolor{sea}{HTML}{007C70}
+\definecolor{warm}{HTML}{B9641B}
+\newcommand\sz[1]{\fontsize{#1}{\fpeval{1.2*#1}}\selectfont}
+\tikzset{
+ old/.style={draw=gray!58,dash pattern=on 1.2pt off 1pt,line width=.42pt},
+ comparison/.style={draw=warm,line width=.72pt,dash pattern=on 3.5pt off 1.4pt},
+ other/.style={draw=gray,line width=.68pt},
+ ax/.style={draw=gray!85,line width=.42pt,-{Stealth[length=1.1mm]}},
+ labeltxt/.style={font=\sz{7.1},text=gray},
+ heading/.style={font=\sz{9.3}\bfseries},
+ tinylabel/.style={font=\sz{6.5},text=gray}}
+\newcommand\facet[3]{\path[fill=#1!#2,draw=#1!#2,line width=.15pt,line join=round] #3--cycle;}
+\newcommand\widthbars[3]{
+  \foreach \value/\off/\clr in {#2/-32.7/#1,#3/-35.9/warm}{
+  \draw[gray!10,line width=1.5mm] (-16,\off)--(13,\off);
+  \draw[\clr,line width=1.5mm] (-16,\off)--({-16+98*\value},\off);
+  \node[text=\clr,font=\sz{7.1},anchor=west] at (14,\off){\value};}
+  \node[tinylabel,anchor=east] at (-17,-32.7){\lang{分层}{Hier.}};
+  \node[tinylabel,anchor=east] at (-17,-35.9){\lang{全局}{Joint}};}
+\newcommand\panel[5]{
+\begin{scope}[shift={(#1,#2)}]
+ \fill[gray!4] (-23.2,-19.36)--(5.92,-28)--(23.2,-14.24)--(-5.92,-5.6)--cycle;
+ \foreach \i in {-2,-1,0,1,2}{
+  \draw[pale,line width=.26pt] ({7.28*\i-8.64},{-2.16*\i-23.68})--++(17.28,13.76);
+  \draw[pale,line width=.26pt] ({-14.56+4.32*\i},{-12.48+3.44*\i})--++(29.12,-8.64);}
+ \draw[ax] (-23.2,-19.36)--++(0,37.1) node[above,tinylabel]{$z$};
+ \draw[ax] (-23.2,-19.36)--++(30.8,-9.14) node[right,tinylabel]{$x$};
+ \draw[ax] (5.92,-28)--++(18.8,14.97) node[right,tinylabel]{$y$};
+ \node[heading,anchor=west] at (-26,23){\textbf{#3}\quad #5};
+ \input{data/#4.tex}
+\end{scope}}
+\newcommand\trace[3]{
+ \begin{scope}[shift={(#1,9)},x=2.37mm,y=46mm]
+  \foreach \v in {.1592,.30,.45}{
+   \draw[pale,line width=.3pt] (0,\v)--(28,\v);
+   \node[tinylabel,anchor=east] at (-.25,\v){\pgfmathprintnumber[fixed,precision=3]{\v}};}
+  \foreach \x in {0,7,14,21,28}{
+   \draw[pale,line width=.3pt] (\x,.136)--(\x,.475);
+   \node[tinylabel] at (\x,.093){\x};}
+  \input{data/#2trace.tex}
+  \node[anchor=west,font=\sz{7.6}\bfseries] at (-3,.561){#3};
+ \end{scope}}
+\begin{document}
+\noindent\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm,text=ink,every node/.style={inner sep=.3pt}]
+\begin{scope}[shift={(current page.south west)}]
+ \begin{scope}[shift={(0,18)}]
+ \node[anchor=west,font=\sz{12.2}\bfseries] at (5,186){\lang{V4-hier 分层 RKHS 不确定集的几何演化}{Evolution of hierarchical RKHS sets in V4-hier}};
+ \node[labeltxt,anchor=east] at (178,186){\lang{夫子庙}{Fuzimiao} v07\quad A5o\quad n15\quad $B=32$};
+ \node[labeltxt,anchor=west] at (5,180.2){\lang{同一措施 $u_2$（文德向北、文源向南）在三个情景上的残差}{Residuals of the same measure $u_2$ across three scenarios}\quad $x=f(9,u_2),\ \ y=f(13,u_2),\ \ z=f(19,u_2)$};
+ \draw[old] (5,174.8)--(13,174.8);
+ \node[labeltxt,anchor=west] at (14,174.8){\lang{上一列轮廓（首列为初始集）}{Previous column (initial set at left)}};
+ \draw[comparison] (64,174.8)--(72,174.8);
+ \node[labeltxt,anchor=west] at (73,174.8){\lang{全局松弛对照}{Joint relaxation}};
+ \node[labeltxt,anchor=east] at (178,174.8){\lang{条形为搜索结束时仍未查的 28 个情景的平均残差区间宽度}{Bars show mean interval width across 28 unqueried scenarios}};
+ \draw[pale] (5,171.5)--(178,171.5);
+ \node[heading,text=ocean,anchor=west] at (5,167.5){\lang{硬约束 $H$}{Hard constraints $H$}};
+ \node[labeltxt,anchor=east] at (178,167.5){\lang{第 7 次查询使联合集为空，仅扩大 $u_5$ 的半径，$u_2$ 仍保留初始半径 $0.159$}{Query 7 breaks joint feasibility through $u_5$. The radius of $u_2$ stays at $0.159$.}};
+ \panel{32}{138}{a}{H7}{\lang{第 7 次 · 按措施拆分}{7 queries · split by action}}
+ \panel{91.5}{138}{b}{H14}{\lang{第 14 次 · 约束 $z$}{14 queries · constrain $z$}}
+ \panel{151}{138}{c}{H28}{\lang{第 28 次 · 搜索结束}{28 queries · end of search}}
+ \end{scope}\begin{scope}[shift={(0,9)}]
+ \draw[pale] (5,105)--(178,105);
+ \node[heading,text=sea,anchor=west] at (5,101){\lang{软约束 $S$}{Soft constraints $S$}};
+ \node[labeltxt,anchor=east] at (178,101){\lang{第 14 次查询的残差下界 $0.094$ 超过原上界 $0.071$，仅 $u_2$ 扩至 $0.194$}{At query 14 the new lower bound $0.094$ exceeds $0.071$. Only $u_2$ expands to $0.194$.}};
+ \panel{32}{71.5}{d}{S7}{\lang{第 7 次 · 联合可行}{7 queries · joint set feasible}}
+ \panel{91.5}{71.5}{e}{S14}{\lang{第 14 次 · 放宽半径}{14 queries · expand $u_2$}}
+ \panel{151}{71.5}{f}{S28}{\lang{第 28 次 · 搜索结束}{28 queries · end of search}}
+ \end{scope}
+ \draw[pale] (5,38.5)--(178,38.5);
+ \trace{14}{H}{\lang{硬约束半径}{Hard-channel radius}}
+ \trace{106}{S}{\lang{软约束半径}{Soft-channel radius}}
+ \node[font=\sz{7},text=warm,anchor=west] at (82,29.9){\lang{全局}{Joint}};
+ \node[font=\sz{7},text=gray,anchor=west] at (82,26.3){$u_5$};
+ \node[font=\sz{7},text=ocean,anchor=west] at (82,16.3){$u_2$};
+ \node[font=\sz{7},text=warm,anchor=west] at (174,21.6){\lang{全局}{Joint}};
+ \node[font=\sz{7},text=sea,anchor=west] at (174,17.3){$u_2$};
+ \node[labeltxt] at (91.5,8.6){\lang{累计搜索查询次数}{Cumulative search queries}};
+ \node[anchor=west,font=\sz{7.35}] at (5,3.2){\lang{独立复核\quad 情景 1、13 各查一次现状和 $u_2$，共 4 次。最终规则在 32 个相容情景中覆盖 24 个。}{Independent review used four queries for the baseline and $u_2$ in scenarios 1 and 13. The final rule covers 24 of 32 scenarios.}};
+\end{scope}
+\end{tikzpicture}
+\end{document}

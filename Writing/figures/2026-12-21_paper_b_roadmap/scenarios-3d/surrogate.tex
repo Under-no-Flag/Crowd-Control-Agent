@@ -1,0 +1,20 @@
+% Paper B. Compile from this directory with XeLaTeX.
+% Map geometry © OpenStreetMap contributors (ODbL).
+% Load redistribution, residual learning and hierarchical RKHS relaxation.
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[paperwidth=126mm,paperheight=215mm,top=2.4mm,bottom=0mm,left=0mm,right=0mm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxmath}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds,shapes.geometric,decorations.markings}
+\pagestyle{empty}
+\input{styles.tex}
+\begin{document}
+\noindent\makebox[\linewidth][c]{\resizebox{120mm}{!}{\begin{tikzpicture}[>=Latex]
+\path[overlay] (0,0) coordinate (modelling);
+\input{surrogate-panel.tex}
+\end{tikzpicture}}}
+\end{document}

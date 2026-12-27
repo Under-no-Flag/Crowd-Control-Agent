@@ -1,0 +1,148 @@
+% Compile rkhs-zh.tex or rkhs-en.tex twice. All coordinates in data/ are vector paths.
+\documentclass{article}
+\usepackage[paperwidth=183mm,paperheight=198mm,margin=0mm]{geometry}
+\usepackage{fix-cm,amsmath,amssymb,tikz,fontspec}
+\usetikzlibrary{arrows.meta,calc}
+\ifdefined\Chinese
+  \usepackage{xeCJK}
+  \setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+  \newcommand\lang[2]{#1}
+\else
+  \newcommand\lang[2]{#2}
+\fi
+\IfFontExistsTF{Helvetica Neue}{\setmainfont{Helvetica Neue}}{\setmainfont{Latin Modern Sans}}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{122E42}
+\definecolor{gray}{HTML}{526B7D}
+\definecolor{pale}{HTML}{D4E0E8}
+\definecolor{ocean}{HTML}{174F82}
+\definecolor{sea}{HTML}{00796E}
+\definecolor{rust}{HTML}{B35218}
+\definecolor{cyanFace}{HTML}{38ACB4}
+\definecolor{goldFace}{HTML}{E4A34B}
+\newcommand\size[1]{\fontsize{#1}{\fpeval{1.22*#1}}\selectfont}
+\tikzset{
+  lab/.style={font=\size{7.1}},tinylabel/.style={font=\size{6.4},text=gray},
+  bold/.style={font=\size{7.7}\bfseries},head/.style={font=\size{9}\bfseries},
+  ghost/.style={draw=gray!80,dash pattern=on 1.5pt off 1.35pt,line width=.42pt},
+  axes/.style={draw=gray!82,line width=.38pt},grid/.style={draw=pale,line width=.35pt},
+  upper/.style={x={(14mm,-3mm)},y={(7mm,5.3mm)},z={(0mm,12mm)}},
+  lower/.style={x={(17mm,-3.5mm)},y={(9mm,6.5mm)},z={(0mm,11mm)}}}
+\newcommand{\facet}[3]{\filldraw[fill=#1!#2!white,draw=#1!#2!white,line width=.21pt] #3--cycle;}
+\newcommand{\cutface}[2]{\filldraw[fill=#1!85,draw=#1!70!ink,line width=.52pt] #2--cycle;}
+\newcommand{\footprint}[1]{\path[foot] #1--cycle;}
+\newcommand{\panel}[4]{\node[anchor=base west,head] at (#1,#2){#3};
+ \node[anchor=base west,bold] at ({#1+4.7},#2){#4};}
+\newcommand{\floorgrid}{%
+  \fill[gray!4] (-1,-1,-1)--(1,-1,-1)--(1,1,-1)--(-1,1,-1)--cycle;
+  \foreach \i in {-1,-.5,0,.5,1}{
+    \draw[grid] (\i,-1,-1)--(\i,1,-1);
+    \draw[grid] (-1,\i,-1)--(1,\i,-1);}
+  \draw[axes,-{Latex[length=1.35mm]}] (-1,-1,-1)--(1.05,-1,-1)node[anchor=west,xshift=.5mm,tinylabel]{\(x\)};
+  \draw[axes,-{Latex[length=1.35mm]}] (1,-1,-1)--(1,1.05,-1)node[anchor=west,xshift=.4mm,tinylabel]{\(y\)};
+  \draw[axes,-{Latex[length=1.35mm]}] (-1,-1,-1)--(-1,-1,1.03)node[above=.75mm,tinylabel]{\(z\)};}
+\newcommand{\planaxes}{%
+  \filldraw[fill=gray!3,grid] (-1,-1) rectangle (1,1);
+  \draw[grid] (-1,0)--(1,0) (0,-1)--(0,1);
+  \node[tinylabel,right=.6mm] at (1,0){\(x\)};
+  \node[tinylabel,above=.4mm] at (0,1){\(y\)};}
+\newcommand{\volume}[3]{\node[tinylabel,anchor=west] at ({#1-16},93){\lang{投影体积}{Volume}};
+  \fill[pale!65] ({#1-4},92.2) rectangle ++(10,1.6);
+  \fill[ocean] ({#1-4},92.2) rectangle ++({10*#2},1.6);
+  \node[anchor=west,bold,text=ocean] at ({#1+7.5},93){#3};}
+\begin{document}
+\noindent\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm,
+ every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\size{7.4}},line join=round,line cap=round]
+\node[anchor=west,head] at (3,4.7){\lang{硬约束残差集如何随仿真收缩，直到第 7 次查询失配}{The hard-constraint residual set contracts until query 7 makes it empty}};
+\node[anchor=east,tinylabel] at (180,4.7){\lang{夫子庙}{Fuzimiao} v09 \enspace / \enspace A5o \enspace / \enspace n15};
+\node[anchor=west,lab,text=gray] at (3,10.2){\lang{固定情景 17，三个坐标分别为}{Scenario 17 throughout a--d.}
+ \(x=f(17,u_2),\ y=f(17,u_4),\ z=f(17,u_5)\)\quad
+ \lang{图 b、c 虚线为初始轮廓，图 d 虚线为失配前轮廓。}{Dashed outline: initial in b and c, previous in d.}};
+\panel{3}{17.2}{a}{\lang{初始不确定集}{Initial uncertainty}}
+\panel{48}{17.2}{b}{\lang{第 3 次查询后}{After query 3}}
+\panel{93}{17.2}{c}{\lang{第 6 次查询后}{After query 6}}
+\panel{138}{17.2}{d}{\lang{第 7 次查询后}{After query 7}}
+\foreach \xpos/\part in {24/a,69/b,114/c,159/d}{
+  \begin{scope}[shift={(\xpos,44.7)},yscale=.89,upper]
+   \floorgrid
+   \ifnum\strcmp{\part}{d}=0
+     \input{data/c-outline.tex}
+     \node[anchor=center,text=rust,font=\size{15}] at (0,0,0){\(\varnothing\)};
+     % The lower sample plane lies beyond the displayed z-axis. Double slash denotes a break.
+     \filldraw[fill=rust!18,draw=rust,line width=.5pt]
+       (-.83,-.75,1.86)--(.83,-.75,1.86)--(.83,.75,1.86)--(-.83,.75,1.86)--cycle;
+     \node[font=\size{6.8}\bfseries,text=rust] at (0,0,1.86){\(z\ge 0.689\)};
+     \draw[draw=rust,line width=.65pt,densely dashed] (0,0,1.76)--(0,0,1.0);
+     \node[rotate=65,fill=white,text=rust,inner sep=.3mm] at (0,0,1.35){\(\parallel\)};
+   \else
+     \input{data/\part-body.tex}
+     \ifnum\strcmp{\part}{a}=0\else\input{data/a-outline.tex}\fi
+   \fi
+  \end{scope}}
+\node[lab,text=ocean] at (24,23.5){\(R_0=0.1592\)};
+\node[lab,text=sea] at (69,23.5){\(\lvert y\rvert\le0.107\)};
+\node[lab,text=rust] at (114,23.5){\(\lvert x\rvert\le0.080\)};
+\foreach \x in {46.5,91.5,136.5}{
+ \draw[gray!68,line width=.78pt,-{Stealth[length=2mm]}] ({\x-3.3},26)--({\x+3.3},26);}
+\foreach \xpos/\part in {24/a,69/b,114/c}{
+ \begin{scope}[shift={(\xpos,77.5)},x=10.6mm,y=10.6mm]
+   \planaxes
+   \tikzset{foot/.style={fill=ocean!22,draw=ocean,line width=.55pt}}
+   \input{data/\part-foot.tex}
+   \ifnum\strcmp{\part}{a}=0\else
+     \tikzset{foot/.style={ghost}}\input{data/a-foot.tex}
+     \foreach \y in {-.630101,.630101}{\draw[sea,line width=.9pt] (-1,\y)--(1,\y);}
+   \fi
+   \ifnum\strcmp{\part}{c}=0
+     \foreach \x in {-.471082,.471082}{\draw[rust,line width=.9pt] (\x,-1)--(\x,1);}
+   \fi
+ \end{scope}}
+\volume{24}{1}{100\%}\volume{69}{.8667}{86.7\%}\volume{114}{.6159}{61.6\%}
+% Linear z cross-check without a break.
+\node[lab,text=rust] at (159,68){\lang{新下界超出原范围（上图断轴）}{No overlap (broken axis above)}};
+\begin{scope}[shift={(147,78)},x=35mm,y=-1mm]
+  \draw[axes] (-.18,0)--(.866,0);
+  \draw[gray,line width=2.6pt] (-.158,0)--(.158,0);
+  \draw[rust,line width=2.6pt] (.689,0)--(.844,0);
+  \draw[rust,line width=.46pt,{Stealth[length=1mm]}-{Stealth[length=1mm]}](.158,-2.2)--(.689,-2.2)node[midway,above=.5mm,tinylabel,text=rust]{0.531};
+  \node[tinylabel,below=1.5mm] at (.158,0){0.158};
+  \node[tinylabel,below=1.5mm] at (.689,0){0.689};
+\end{scope}
+\node[bold,text=rust] at (159,93){\lang{可行集为空}{Empty set}};
+\draw[grid,line width=.65pt] (3,98)--(180,98);
+\node[anchor=west,head] at (3,103){\lang{同样保留七条样本约束，失配会波及其他措施吗？}{How far does the effect of query 7 spread?}};
+\node[anchor=west,text=gray,lab] at (3,108.6){\lang{比较未查询的情景 0，}{Untested scenario 0: }
+ \(x=f(0,u_2),\ y=f(0,u_4)\)\lang{，保留}{; keep }
+ \(z=f(17,u_5)\)\quad\lang{两图同尺度，俯视图虚线为第 6 次后的范围。}{Same scale. Dashes show the plan view after query 6.}};
+\panel{3}{115.6}{e}{\lang{全局松弛（对照）}{Global relaxation (comparison)}}
+\panel{94}{115.6}{f}{\lang{分层松弛（A5o）}{Hierarchical relaxation (A5o)}}
+\node[anchor=west,lab,text=rust] at (8,121){\lang{联合半径}{Joint radius} \(0.1592\rightarrow0.9560\)};
+\node[anchor=west,lab,text=sea] at (99,121){\(u_5:\ 0.7974\)\qquad \(u_0\)--\(u_4:\ 0.1592\)};
+\foreach \xpos/\part/\col in {31/e/rust,122/f/sea}{
+  \begin{scope}[shift={(\xpos,142)},lower]
+    \floorgrid
+    \input{data/\part-body.tex}
+  \end{scope}
+  \begin{scope}[shift={({\xpos+42},143)},x=13.6mm,y=13.6mm]
+    \planaxes
+    \tikzset{foot/.style={fill=\col!25,draw=\col,line width=.69pt}}
+    \input{data/\part-foot.tex}
+    \tikzset{foot/.style={draw=ink,dash pattern=on 1.5pt off 1.2pt,line width=.65pt}}
+    \input{data/reference-foot.tex}
+    \foreach \v/\lab in {-1/-0.5,0/0,1/0.5}{
+     \node[tinylabel,below=.8mm] at (\v,-1){\(\lab\)};}
+  \end{scope}}
+\node[bold,text=rust] at (47,168){\lang{区间宽度}{Widths}\quad \(x:\ 0.711\qquad y:\ 0.720\qquad z:\ 0.093\)};
+\node[bold,text=sea] at (138,168){\lang{区间宽度}{Widths}\quad \(x:\ 0.308\qquad y:\ 0.313\qquad z:\ 0.103\)};
+\draw[grid] (3,173)--(180,173);
+\node[anchor=west,bold] at (3,178.5){\lang{其余四项主动措施}{Other actions} \(u_1\)--\(u_4\)};
+\node[anchor=west,lab] at (3,184){\lang{124 个未查询组合的平均区间宽度}{Mean width over 124 untested pairs}};
+\node[anchor=west,lab,text=sea] at (3,190){\lang{分层松弛下，124 个区间均更窄。}{All 124 intervals are narrower.}};
+\foreach \yy/\val/\col/\zh/\en in {178.5/0.303/gray/第 6 次查询后/Before query 7,184.2/0.618/rust/全局松弛/Global,189.9/0.303/sea/分层松弛/Hierarchical}{
+  \node[anchor=east,lab,text=\col] at (88,\yy){\lang{\zh}{\en}};
+  \fill[\col] (91,{\yy-1.25}) rectangle ++({75*\val},2.5);
+  \node[anchor=west,lab,text=\col] at ({93+75*\val},\yy){\val};}
+\node[font=\size{12}\bfseries,text=sea] at (165,182){\(-50.9\%\)};
+\node[tinylabel] at (165,188){\lang{相对全局松弛}{vs.\ global}};
+\end{tikzpicture}
+\end{document}

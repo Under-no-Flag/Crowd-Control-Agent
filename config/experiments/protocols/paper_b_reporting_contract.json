@@ -368,6 +368,26 @@
       "paper_en": "Original Model (No Confirmation)",
       "paper_zh": "初始模型去除独立复核",
       "aliases": []
+    },
+    "V5": {
+      "method_id": "ours_physres_active_v5",
+      "category": "primary_v5",
+      "paper_en": "PhysRes-Active",
+      "paper_zh": "本文方法（PhysRes-Active）",
+      "aliases": ["ours_physres_active_v5", "ours_physres_active_v5:V5"]
+    },
+    "V5a": {
+      "method_id": "ours_physres_active_v5",
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (No Dead-Arm)",
+      "paper_zh": "去除死臂降权",
+      "aliases": ["ours_physres_active_v5:V5a"]
+    },
+    "V4-OneShot": {
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (One-Shot Confirmation)",
+      "paper_zh": "单次终审（无闭环同化）",
+      "aliases": []
     }
   },
   "metrics": {
