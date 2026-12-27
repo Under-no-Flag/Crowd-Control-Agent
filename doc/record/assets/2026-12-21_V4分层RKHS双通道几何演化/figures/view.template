@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V4-hier · 夫子庙 v07 分层 RKHS 不确定集</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.55 system-ui,sans-serif;color:#143248;background:white;margin:0}main{max-width:1110px;margin:auto;padding:20px}h1{font-size:clamp(19px,2.2vw,28px);margin:0 0 4px;letter-spacing:.01em}p{margin:5px 0 9px}small,aside,.hint{color:#506a7c;font-size:14px}button{background:white;color:#13334c;cursor:pointer;font:inherit;line-height:1.45;padding:5px 11px;border:1px solid #bed0db;border-radius:4px}button:hover,button[aria-pressed=true]{background:#e6f4f3;color:#00695f;border-color:#028177}button:disabled{opacity:.38}input{accent-color:#007970;cursor:pointer;margin:0}.bar,.tools,.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar{border-top:1px solid #b9cbd5;padding:12px 0 7px}.nav{margin:6px 0 12px}.bar input{flex:1;min-width:120px}.nav b{margin-right:8px}.tools{justify-content:space-between;font-size:14px}.tools label{display:flex;gap:5px;align-items:center}article{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;margin-top:14px}section{border-top:2px solid currentColor;padding-top:7px;min-width:0}#H{color:#18568f}#S{color:#007c70}h2{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin:0}h2 span{font-size:14px}.plot{display:block;width:100%;height:clamp(245px,35vh,380px);touch-action:none;cursor:grab}.plot:active{cursor:grabbing}table{font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;text-align:right}td,th{padding:3px 1px;border-top:1px solid #dce5eb}th{font-weight:500;color:#506a7c}td:first-child,th:first-child{text-align:left}.g{color:#a55719}.event{background:#f2f6f8;padding:8px 12px;min-height:43px}footer{border-top:1px solid #bed0db;margin-top:17px;padding-top:10px}summary{cursor:pointer;font-weight:600}#counter{min-width:104px;font-variant-numeric:tabular-nums}.key{font-size:14px;margin:4px 0}#query{font-weight:650}#H .key,#S .key{color:#304f62}strong{font-weight:650}@media(max-width:720px){article{grid-template-columns:1fr;row-gap:18px}main{padding:13px}button{padding:4px 8px}.nav,.tools{gap:6px}#counter{min-width:auto}.bar input{order:4;flex-basis:100%;margin:10px 0}.plot{height:280px}}
+</style>
+<main>
+<h1>V4-hier 分层 RKHS 不确定集的几何演化</h1>
+<aside>夫子庙 v07　·　A5o　·　n15　·　28 次搜索 + 4 次独立复核</aside>
+<p>跟踪双桥单向措施 <b>u₂</b>（文德向北、文源向南）。三个坐标分别表示情景 <b>9、13、19</b> 的残差，实体为三者能同时取到的值。</p>
+<div class="bar"><button id="prev" aria-label="上一次">←</button><b id="counter"></b><button id="next" aria-label="下一次">→</button><input type="range" id="step" min="0" max="28" value="14" aria-label="累计查询次数"><button id="play">播放</button></div>
+<div class="nav"><button data-k="0">初始</button><button data-k="6">第 6 次</button><button data-k="7">第 7 次 · 硬约束失配</button><button data-k="13">第 13 次</button><button data-k="14">第 14 次 · 软约束失配</button><button data-k="24">第 24 次</button><button data-k="28">搜索结束</button></div>
+<p class="event" aria-live="polite"><span id="query"></span>　<span id="note"></span></p>
+<div class="tools"><label class="g"><input id="compare" type="checkbox" checked>赭色虚线　同一批观测下的全局松弛</label><label class="hint"><input type="checkbox" id="past" checked>灰色虚线　上一次查询</label><button id="reset">复位视角</button><button id="xz">正看 x–z</button><button id="xy">俯看 x–y</button></div>
+<article><section id="H"></section><section id="S"></section></article>
+<footer>
+<aside>拖动任一实体可同步旋转。两图共用尺度。平均宽度取自搜索结束时仍未查的 28 个 u₂ 情景，固定样本，不含观测噪声余量。</aside>
+<details open><summary>从搜索到现场启用</summary><p>搜索结束后，对情景 1 和 13 分别复核维持现状与 u₂。两组中现状均有软约束越限，u₂ 均未越限。最终规则在广场盲区人数为 28.36 至 86.29 人时启用 u₂，覆盖相容池 24/32 个情景。数字为模型阈值的两位小数显示值。</p></details>
+<details><summary>如何读图</summary><p>第 0 层允许跨措施共享同一个残差函数。联合可行集为空时，第 1 层按措施拆分。若某项措施仍不可行，第 2 层仅扩大该项的范数半径。半径放宽后仍保留全部对应的观测约束。不同通道各自判定。</p><p>每个画面均以实际查询序列的前缀重建。赭色轮廓固定同一查询记录，仅修改松弛规则。两种投影一致时只显示实体。搜索与复核分开计算。查询序列内部的中间前缀用于展示几何变化，部分前缀位于配对查询中间。</p><p>数值由二阶锥规划求解，实体采用有限方向支持点的凸包近似。坐标是压缩后的无量纲残差。区间缩窄与预测覆盖率、最终治理成效需分别评估。</p></details>
+</footer></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const el=id=>document.getElementById(id),D=JSON.parse(el('data').textContent),M=D.surfaces,F=D.frames,fmt=x=>x.toFixed(3),U=x=>'u'+'₀₁₂₃₄₅'[Number(x[1])];
+let az=.54,tilt=.45,timer=0;
+for(const g of 'HS'){
+ el(g).innerHTML='<h2>'+(g==='H'?'H　硬约束':'S　软约束')+'<span></span></h2><canvas class="plot" aria-label="可旋转的残差集投影"></canvas><div class="key"></div><table><thead><tr><th>松弛方式</th><th>u₂ 半径</th><th>平均宽度</th><th>z 的可行区间</th></tr></thead><tbody></tbody></table>';
+ const c=el(g).querySelector('canvas');let old;
+ c.onpointerdown=e=>{old=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!old)return;az+=(e.clientX-old[0])*.011;tilt=Math.min(1.571,Math.max(-1.57,tilt+(e.clientY-old[1])*.011));old=[e.clientX,e.clientY];draw()};
+ c.onlostpointercapture=()=>old=null;
+}
+function hull(pts){
+ pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ function half(a){const u=[];for(let p of a){while(u.length>1){let x=u.at(-2),y=u.at(-1);if((y[0]-x[0])*(p[1]-x[1])>(p[0]-x[0])*(y[1]-x[1]))break;u.pop()}u.push(p)}return u.slice(0,-1)}
+ return half(pts).concat(half(pts.reverse()))
+}
+function plot(g,i){
+ const m=F[i][g],e=M[m.h],canvas=el(g).querySelector('canvas'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,d=Math.max(2,devicePixelRatio);
+ canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);ctx.lineJoin='round';
+ const s=Math.min(w/0.61,h/.524),a=Math.cos(az),b=Math.sin(az),c=Math.cos(tilt),t=Math.sin(tilt);
+ const project=([x,y,z])=>[w/2+s*(x*a+y*b),h/2-s*((y*a-x*b)*t+z*c)];
+ const view=[b*c,-a*c,t],dot=n=>n.reduce((q,v,i)=>q+view[i]*v,0);
+ function path(p,color,l=1,fill=false,dash=[]){ctx.beginPath();p.forEach(x=>ctx.lineTo(...x));if(p.length>2)ctx.closePath();ctx.lineWidth=l;ctx.setLineDash(dash);ctx.strokeStyle=color;if(fill){ctx.fillStyle=color;ctx.fill()}ctx.stroke()}
+ const line=(x,y,col)=>path([project(x),project(y)],col);
+ for(let k=-2;k<=2;k++){line([k*.08,-.16,-.16],[k*.08,.16,-.16],'#dae4ea');line([-.16,k*.08,-.16],[.16,k*.08,-.16],'#dae4ea')}
+ const base=[-.16,-.16,-.16];ctx.fillStyle='#375670';ctx.font='13px system-ui';ctx.textAlign='center';
+ for(let k=0;k<3;k++){if(Math.abs(view[k])>.995)continue;let origin=k===1?[.16,-.16,-.16]:base;let end=origin.slice();end[k]=.18;line(origin,end,'#5e7889');let [x,y]=project(end);ctx.fillText('xyz'[k],Math.max(9,Math.min(w-10,x)),Math.max(13,Math.min(h-3,y-4)))}
+ const pts=e.pts.map(project),rgb=g==='H'?[24,86,143]:[0,124,112];
+ for(let j=0;j<e.faces.length;j++){const v=e.normals[j];if(dot(v)<0)continue;const q=.64+.36*(-v[0]*.48-v[1]*.30+v[2]*.82);path(e.faces[j].map(k=>pts[k]),'rgb('+rgb.map(x=>Math.round(255-(255-x)*q))+')',.6,true)}
+ path(hull(pts),g==='H'?'#164776':'#006457',1.3);
+ if(i>0&&el('past').checked&&F[i-1][g].h!==m.h)path(hull(M[F[i-1][g].h].pts.map(project)),'#687985',1.3,false,[3,4]);
+ if(el('compare').checked&&m.g!==m.h)path(hull(M[m.g].pts.map(project)),'#b35b13',2,false,[7,4]);
+}
+function draw(){for(let g of 'HS')plot(g,+el('step').value)}
+function show(k){
+ k=Math.max(0,Math.min(28,k));el('step').value=k;
+ const f=F[k];el('prev').disabled=k===0;el('next').disabled=k===28;
+ el('counter').textContent=k+' / 28 次查询';
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+ el('query').textContent=k?'情景 '+f.key[0]+'   ·   '+U(f.key[1]):'尚未查询';
+ el('note').textContent=({0:'两个通道从同一初始半径出发。',6:'两个通道仍能联合拟合所有措施。',7:'H 的新下界 0.278 超出原上界 0.151。仅 u₅ 扩大半径，u₂ 保持原值。',13:'S 仍联合可行。留意下一次查询后实体沿 z 轴的移动。',14:'S 的新下界 0.094 超出原上界 0.071。u₂ 扩大半径，同时观测约束把 z 限定在较高的窄区间。',24:'本次直接测量 x 对应的情景 9，进一步限制 x。',28:'搜索结束。余下 4 次预算用于独立复核，复核结果不回填搜索模型。'})[k]|| (k<7?'新观测限制联合残差函数的可行范围。':k<14?'H 已按措施拆分，S 仍在跨措施联合拟合。':'两个通道分别按措施拟合。其他措施的查询可能只改变全局对照。');
+ for(let g of 'HS'){
+ const m=f[g];el(g).querySelector('span').textContent=['第 0 层 · 联合','第 1 层 · 拆分','第 2 层 · 局部放宽'][m.tier];
+ el(g).querySelector('.key').textContent=m.expanded.length?'放宽半径的措施　'+m.expanded.map(u=>U(u)+'  →  '+fmt(m.radii[u])).join('、'):'全部措施共用初始半径 0.159';
+ el(g).querySelector('tbody').innerHTML=['h','g'].map(side=>{let s=M[m[side]];return '<tr class="'+side+'"><td>'+(side==='h'?'分层':'全局')+'</td><td>'+fmt(side==='h'?m.radii.u2:m.shared)+'</td><td>'+fmt(s.mean)+'</td><td>['+s.bounds[2].map(fmt).join(', ')+']</td></tr>'}).join('')}
+ draw()
+}
+function pause(){clearInterval(timer);timer=0;el('play').textContent='播放'}
+function seek(k){pause();show(k)}
+el('step').oninput=e=>seek(+e.target.value);
+el('prev').onclick=()=>seek(+el('step').value-1);el('next').onclick=()=>seek(+el('step').value+1);
+document.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>seek(+x.dataset.k));
+el('play').onclick=()=>{if(timer)return pause();if(+el('step').value===28)show(0);el('play').textContent='暂停';timer=setInterval(()=>{show(+el('step').value+1);if(+el('step').value===28)pause()},1000)};
+for(const [k,a,t] of [['reset',.54,.45],['xz',0,0],['xy',0,Math.PI/2]])el(k).onclick=()=>{az=a;tilt=t;draw()};
+el('compare').onchange=el('past').onchange=window.onresize=draw;show(14);
+</script></html>
