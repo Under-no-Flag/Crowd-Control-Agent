@@ -138,7 +138,7 @@ def test_macro_feedback_and_rectangles():
 
 def test_cli_plans(capsys):
     files = sorted(P.glob("bund_v4_*.json"))
-    assert len(files) == 12
+    assert len(files) == 14
     for file in files:
         cfg = read(file)
         assert cfg["model_sha256"] == sha(ROOT / cfg["model"]) == v.MODEL_SHA
@@ -146,10 +146,14 @@ def test_cli_plans(capsys):
         plan = json.loads(capsys.readouterr().out)
         if file.stem.endswith("_p1"):
             assert plan["total_prefixes"] == 40
-        if file.stem.endswith("_v4_search"):
+        if file.stem.endswith(("_v4_search", "_v5_search")):
             expected = sha(CONFIG / "protocols/paper_b_v4_bund_v4_addendum.json")
             assert plan["preset"]["expected_addendum_sha256"] == plan["addendum_sha256"] == expected
-            assert plan["preset"]["addendum_pending"] is False
+            if file.stem.endswith("_v4_search"):
+                assert plan["preset"]["addendum_pending"] is False
+            else:
+                assert plan["variants"] == ["V5", "V5a"]
+                assert plan["longest_mmdb_path"] == 0
             assert plan["calibrated_radius"] == pytest.approx(0.3984301633908934)
             assert plan["cache_only"] and plan["native_runs"] == 0
         else:

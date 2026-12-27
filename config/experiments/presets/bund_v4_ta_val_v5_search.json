@@ -1,0 +1,20 @@
+{
+  "id": "bund_v4_ta_val_v5_search",
+  "benchmark": "paper_b_v5_blind_bund_v4",
+  "scene": "bund_v4",
+  "scene_id": "bund_v2041_v4_track_a_v1",
+  "freeze_config": "config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json",
+  "expected_freeze_sha256": "64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981",
+  "v5_freeze_config": "config/experiments/protocols/paper_b_v5_freeze.json",
+  "expected_v5_freeze_sha256": "57139b545857741cb10186396db874c937f0aec689d12696679b04a82866d261",
+  "addendum_config": "config/experiments/protocols/paper_b_v4_bund_v4_addendum.json",
+  "expected_addendum_sha256": "08dde457d659a61b6e6510398fcb651a0bcaa7b35f8c4b0207461b8afa094e4b",
+  "budgets": [32],
+  "tracks": ["n15", "n00"],
+  "variants": ["V5", "V5a"],
+  "cumulative_wp2_scene_branches": 0,
+  "cumulative_wp2_total_branches": 537,
+  "cumulative_global_branches": 681,
+  "model": "models/bund/bund_v2041_v4.mm",
+  "model_sha256": "90b7e03fe78abd72b5b66456dd6b894922df0d99043e8de975a52b50fec3ba25"
+}

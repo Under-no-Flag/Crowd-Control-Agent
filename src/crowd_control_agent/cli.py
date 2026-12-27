@@ -110,6 +110,9 @@ def main(argv=None):
             from .experiments.track_a_v4_blind import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
             return
+        if preset.get("benchmark") == "paper_b_v5_blind_bund_v4":
+            from .experiments.track_a_v5_blind_bund_v4 import command
+            return print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
         if preset.get("benchmark") == "paper_b_v4_blind_bund_v4":
             from .experiments.track_a_v4_blind_bund_v4 import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
