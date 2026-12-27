@@ -1,0 +1,4157 @@
+{
+  "version": "1.0",
+  "histories": [
+    {
+      "id": "bnd4v4-c01",
+      "split": "calibration",
+      "family": "bnd4v4-calibration-01",
+      "history_seed": 954000100,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 30,
+          "V2": 40,
+          "V3": 30
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 5.0,
+          "west_crossing_rate_people_min": 5.0,
+          "promenade_rate_people_min": 10.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 190
+          },
+          "blind_b1_stock_people": {
+            "point": 40,
+            "range": [
+              25,
+              55
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 90,
+            "range": [
+              60,
+              120
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 180.0,
+            "range": [
+              155.0,
+              195.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.1,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          "eastbound_people": {
+            "point": 40,
+            "range": [
+              24,
+              56
+            ]
+          }
+        },
+        "crossing_window_s": 300,
+        "westbound_extra_people": 20,
+        "lower_to_upper_people": 20,
+        "promenade_lateral_people": 180,
+        "eastbound_upper_share": 0.65
+      },
+      "search_seeds": [
+        954000110,
+        954000111,
+        954000112,
+        954000113,
+        954000114,
+        954000115,
+        954000116,
+        954000117
+      ],
+      "label_certification_seeds": [
+        954000120,
+        954000121,
+        954000122,
+        954000123,
+        954000124
+      ],
+      "final_evaluation_seeds": [
+        954000130,
+        954000131,
+        954000132,
+        954000133,
+        954000134
+      ]
+    },
+    {
+      "id": "bnd4v4-c02",
+      "split": "calibration",
+      "family": "bnd4v4-calibration-02",
+      "history_seed": 954000200,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 80,
+          "V2": 110,
+          "V3": 80
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 12.0,
+          "west_crossing_rate_people_min": 10.0,
+          "promenade_rate_people_min": 12.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 820
+          },
+          "blind_b1_stock_people": {
+            "point": 180,
+            "range": [
+              125,
+              235
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 280,
+            "range": [
+              200,
+              360
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 140.0,
+            "range": [
+              110.0,
+              170.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.24,
+            "range": [
+              0.14,
+              0.34
+            ]
+          },
+          "eastbound_people": {
+            "point": 260,
+            "range": [
+              200,
+              320
+            ]
+          }
+        },
+        "crossing_window_s": 300,
+        "westbound_extra_people": 80,
+        "lower_to_upper_people": 100,
+        "promenade_lateral_people": 260,
+        "eastbound_upper_share": 0.7
+      },
+      "search_seeds": [
+        954000210,
+        954000211,
+        954000212,
+        954000213,
+        954000214,
+        954000215,
+        954000216,
+        954000217
+      ],
+      "label_certification_seeds": [
+        954000220,
+        954000221,
+        954000222,
+        954000223,
+        954000224
+      ],
+      "final_evaluation_seeds": [
+        954000230,
+        954000231,
+        954000232,
+        954000233,
+        954000234
+      ]
+    },
+    {
+      "id": "bnd4v4-c03",
+      "split": "calibration",
+      "family": "bnd4v4-calibration-03",
+      "history_seed": 954000300,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 19.6,
+          "west_crossing_rate_people_min": 14.8,
+          "promenade_rate_people_min": 14.8,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 1700
+          },
+          "blind_b1_stock_people": {
+            "point": 680,
+            "range": [
+              530,
+              830
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 440,
+            "range": [
+              340,
+              540
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 54.0,
+            "range": [
+              42.0,
+              66.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.44,
+            "range": [
+              0.32,
+              0.56
+            ]
+          },
+          "eastbound_people": {
+            "point": 380,
+            "range": [
+              300,
+              460
+            ]
+          }
+        },
+        "crossing_window_s": 285,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 200,
+        "promenade_lateral_people": 340,
+        "eastbound_upper_share": 0.75
+      },
+      "search_seeds": [
+        954000310,
+        954000311,
+        954000312,
+        954000313,
+        954000314,
+        954000315,
+        954000316,
+        954000317
+      ],
+      "label_certification_seeds": [
+        954000320,
+        954000321,
+        954000322,
+        954000323,
+        954000324
+      ],
+      "final_evaluation_seeds": [
+        954000330,
+        954000331,
+        954000332,
+        954000333,
+        954000334
+      ]
+    },
+    {
+      "id": "bnd4v4-c04",
+      "split": "calibration",
+      "family": "bnd4v4-calibration-04",
+      "history_seed": 954000400,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.0,
+          "west_crossing_rate_people_min": 15.0,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2100
+          },
+          "blind_b1_stock_people": {
+            "point": 840,
+            "range": [
+              740,
+              930
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 560,
+            "range": [
+              450,
+              670
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 44.0,
+            "range": [
+              38.0,
+              54.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.5,
+            "range": [
+              0.38,
+              0.62
+            ]
+          },
+          "eastbound_people": {
+            "point": 440,
+            "range": [
+              352,
+              528
+            ]
+          }
+        },
+        "crossing_window_s": 270,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 260,
+        "promenade_lateral_people": 360,
+        "eastbound_upper_share": 0.75
+      },
+      "search_seeds": [
+        954000410,
+        954000411,
+        954000412,
+        954000413,
+        954000414,
+        954000415,
+        954000416,
+        954000417
+      ],
+      "label_certification_seeds": [
+        954000420,
+        954000421,
+        954000422,
+        954000423,
+        954000424
+      ],
+      "final_evaluation_seeds": [
+        954000430,
+        954000431,
+        954000432,
+        954000433,
+        954000434
+      ]
+    },
+    {
+      "id": "bnd4v4-c05",
+      "split": "calibration",
+      "family": "bnd4v4-calibration-05",
+      "history_seed": 954000500,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.2,
+          "west_crossing_rate_people_min": 15.1,
+          "promenade_rate_people_min": 14.9,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2200
+          },
+          "blind_b1_stock_people": {
+            "point": 600,
+            "range": [
+              420,
+              780
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 640,
+            "range": [
+              500,
+              780
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 52.0,
+            "range": [
+              40.0,
+              64.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.48,
+            "range": [
+              0.36,
+              0.6
+            ]
+          },
+          "eastbound_people": {
+            "point": 640,
+            "range": [
+              500,
+              780
+            ]
+          }
+        },
+        "crossing_window_s": 255,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 320,
+        "promenade_lateral_people": 380,
+        "eastbound_upper_share": 0.76
+      },
+      "search_seeds": [
+        954000510,
+        954000511,
+        954000512,
+        954000513,
+        954000514,
+        954000515,
+        954000516,
+        954000517
+      ],
+      "label_certification_seeds": [
+        954000520,
+        954000521,
+        954000522,
+        954000523,
+        954000524
+      ],
+      "final_evaluation_seeds": [
+        954000530,
+        954000531,
+        954000532,
+        954000533,
+        954000534
+      ]
+    },
+    {
+      "id": "bnd4v4-c06",
+      "split": "calibration",
+      "family": "bnd4v4-calibration-06",
+      "history_seed": 954000600,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.1,
+          "west_crossing_rate_people_min": 14.9,
+          "promenade_rate_people_min": 15.1,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2300
+          },
+          "blind_b1_stock_people": {
+            "point": 260,
+            "range": [
+              182,
+              338
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 900,
+            "range": [
+              740,
+              1060
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 55.0,
+            "range": [
+              44.0,
+              66.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.48,
+            "range": [
+              0.37,
+              0.59
+            ]
+          },
+          "eastbound_people": {
+            "point": 920,
+            "range": [
+              760,
+              1080
+            ]
+          }
+        },
+        "crossing_window_s": 235,
+        "westbound_extra_people": 150,
+        "lower_to_upper_people": 220,
+        "promenade_lateral_people": 400,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        954000610,
+        954000611,
+        954000612,
+        954000613,
+        954000614,
+        954000615,
+        954000616,
+        954000617
+      ],
+      "label_certification_seeds": [
+        954000620,
+        954000621,
+        954000622,
+        954000623,
+        954000624
+      ],
+      "final_evaluation_seeds": [
+        954000630,
+        954000631,
+        954000632,
+        954000633,
+        954000634
+      ]
+    },
+    {
+      "id": "bnd4v4-c07",
+      "split": "calibration",
+      "family": "bnd4v4-calibration-07",
+      "history_seed": 954000700,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 19.9,
+          "west_crossing_rate_people_min": 15.2,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2440
+          },
+          "blind_b1_stock_people": {
+            "point": 480,
+            "range": [
+              340,
+              620
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 840,
+            "range": [
+              680,
+              1000
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 50.0,
+            "range": [
+              38.0,
+              62.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.46,
+            "range": [
+              0.34,
+              0.58
+            ]
+          },
+          "eastbound_people": {
+            "point": 860,
+            "range": [
+              700,
+              1020
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 150,
+        "lower_to_upper_people": 260,
+        "promenade_lateral_people": 400,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        954000710,
+        954000711,
+        954000712,
+        954000713,
+        954000714,
+        954000715,
+        954000716,
+        954000717
+      ],
+      "label_certification_seeds": [
+        954000720,
+        954000721,
+        954000722,
+        954000723,
+        954000724
+      ],
+      "final_evaluation_seeds": [
+        954000730,
+        954000731,
+        954000732,
+        954000733,
+        954000734
+      ]
+    },
+    {
+      "id": "bnd4v4-c08",
+      "split": "calibration",
+      "family": "bnd4v4-calibration-08",
+      "history_seed": 954000800,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.3,
+          "west_crossing_rate_people_min": 14.7,
+          "promenade_rate_people_min": 15.2,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2480
+          },
+          "blind_b1_stock_people": {
+            "point": 260,
+            "range": [
+              182,
+              338
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 1000,
+            "range": [
+              840,
+              1160
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 56.0,
+            "range": [
+              44.0,
+              68.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.46,
+            "range": [
+              0.35,
+              0.57
+            ]
+          },
+          "eastbound_people": {
+            "point": 1020,
+            "range": [
+              860,
+              1180
+            ]
+          }
+        },
+        "crossing_window_s": 235,
+        "westbound_extra_people": 150,
+        "lower_to_upper_people": 200,
+        "promenade_lateral_people": 390,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        954000810,
+        954000811,
+        954000812,
+        954000813,
+        954000814,
+        954000815,
+        954000816,
+        954000817
+      ],
+      "label_certification_seeds": [
+        954000820,
+        954000821,
+        954000822,
+        954000823,
+        954000824
+      ],
+      "final_evaluation_seeds": [
+        954000830,
+        954000831,
+        954000832,
+        954000833,
+        954000834
+      ]
+    },
+    {
+      "id": "bnd4v4-c09",
+      "split": "calibration",
+      "family": "bnd4v4-calibration-09",
+      "history_seed": 954000900,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.4,
+          "west_crossing_rate_people_min": 15.3,
+          "promenade_rate_people_min": 15.1,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2920
+          },
+          "blind_b1_stock_people": {
+            "point": 690,
+            "range": [
+              550,
+              830
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 960,
+            "range": [
+              780,
+              1140
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 48.0,
+            "range": [
+              38.0,
+              60.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.62,
+            "range": [
+              0.5,
+              0.74
+            ]
+          },
+          "eastbound_people": {
+            "point": 950,
+            "range": [
+              770,
+              1130
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 200,
+        "lower_to_upper_people": 320,
+        "promenade_lateral_people": 420,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        954000910,
+        954000911,
+        954000912,
+        954000913,
+        954000914,
+        954000915,
+        954000916,
+        954000917
+      ],
+      "label_certification_seeds": [
+        954000920,
+        954000921,
+        954000922,
+        954000923,
+        954000924
+      ],
+      "final_evaluation_seeds": [
+        954000930,
+        954000931,
+        954000932,
+        954000933,
+        954000934
+      ]
+    },
+    {
+      "id": "bnd4v4-c10",
+      "split": "calibration",
+      "family": "bnd4v4-calibration-10",
+      "history_seed": 954001000,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 180,
+          "V2": 240,
+          "V3": 180
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 24.0,
+          "west_crossing_rate_people_min": 18.0,
+          "promenade_rate_people_min": 16.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 3540
+          },
+          "blind_b1_stock_people": {
+            "point": 860,
+            "range": [
+              780,
+              930
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 1120,
+            "range": [
+              1000,
+              1240
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 45.0,
+            "range": [
+              38.0,
+              54.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.74,
+            "range": [
+              0.64,
+              0.84
+            ]
+          },
+          "eastbound_people": {
+            "point": 1140,
+            "range": [
+              1020,
+              1220
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 260,
+        "lower_to_upper_people": 420,
+        "promenade_lateral_people": 450,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        954001010,
+        954001011,
+        954001012,
+        954001013,
+        954001014,
+        954001015,
+        954001016,
+        954001017
+      ],
+      "label_certification_seeds": [
+        954001020,
+        954001021,
+        954001022,
+        954001023,
+        954001024
+      ],
+      "final_evaluation_seeds": [
+        954001030,
+        954001031,
+        954001032,
+        954001033,
+        954001034
+      ]
+    },
+    {
+      "id": "bnd4v4-v01",
+      "split": "validation",
+      "family": "bnd4v4-validation-01",
+      "history_seed": 964000100,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 28,
+          "V2": 38,
+          "V3": 28
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 4.6,
+          "west_crossing_rate_people_min": 4.6,
+          "promenade_rate_people_min": 9.8,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 170
+          },
+          "blind_b1_stock_people": {
+            "point": 36,
+            "range": [
+              22,
+              50
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 82,
+            "range": [
+              54,
+              110
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 182.0,
+            "range": [
+              158.0,
+              195.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.09,
+            "range": [
+              0.05,
+              0.14
+            ]
+          },
+          "eastbound_people": {
+            "point": 36,
+            "range": [
+              22,
+              50
+            ]
+          }
+        },
+        "crossing_window_s": 300,
+        "westbound_extra_people": 18,
+        "lower_to_upper_people": 16,
+        "promenade_lateral_people": 170,
+        "eastbound_upper_share": 0.65
+      },
+      "search_seeds": [
+        964000110,
+        964000111,
+        964000112,
+        964000113,
+        964000114,
+        964000115,
+        964000116,
+        964000117
+      ],
+      "label_certification_seeds": [
+        964000120,
+        964000121,
+        964000122,
+        964000123,
+        964000124
+      ],
+      "final_evaluation_seeds": [
+        964000130,
+        964000131,
+        964000132,
+        964000133,
+        964000134
+      ]
+    },
+    {
+      "id": "bnd4v4-v02",
+      "split": "validation",
+      "family": "bnd4v4-validation-02",
+      "history_seed": 964000200,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 36,
+          "V2": 48,
+          "V3": 36
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 5.4,
+          "west_crossing_rate_people_min": 5.2,
+          "promenade_rate_people_min": 10.2,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 246
+          },
+          "blind_b1_stock_people": {
+            "point": 52,
+            "range": [
+              34,
+              70
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 110,
+            "range": [
+              76,
+              144
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 175.0,
+            "range": [
+              150.0,
+              195.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.12,
+            "range": [
+              0.06,
+              0.18
+            ]
+          },
+          "eastbound_people": {
+            "point": 56,
+            "range": [
+              36,
+              76
+            ]
+          }
+        },
+        "crossing_window_s": 300,
+        "westbound_extra_people": 26,
+        "lower_to_upper_people": 28,
+        "promenade_lateral_people": 195,
+        "eastbound_upper_share": 0.66
+      },
+      "search_seeds": [
+        964000210,
+        964000211,
+        964000212,
+        964000213,
+        964000214,
+        964000215,
+        964000216,
+        964000217
+      ],
+      "label_certification_seeds": [
+        964000220,
+        964000221,
+        964000222,
+        964000223,
+        964000224
+      ],
+      "final_evaluation_seeds": [
+        964000230,
+        964000231,
+        964000232,
+        964000233,
+        964000234
+      ]
+    },
+    {
+      "id": "bnd4v4-v03",
+      "split": "validation",
+      "family": "bnd4v4-validation-03",
+      "history_seed": 964000300,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 60,
+          "V2": 80,
+          "V3": 60
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 8.5,
+          "west_crossing_rate_people_min": 7.5,
+          "promenade_rate_people_min": 11.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 540
+          },
+          "blind_b1_stock_people": {
+            "point": 120,
+            "range": [
+              84,
+              156
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 200,
+            "range": [
+              140,
+              260
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 158.0,
+            "range": [
+              128.0,
+              188.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.18,
+            "range": [
+              0.1,
+              0.26
+            ]
+          },
+          "eastbound_people": {
+            "point": 160,
+            "range": [
+              116,
+              204
+            ]
+          }
+        },
+        "crossing_window_s": 300,
+        "westbound_extra_people": 50,
+        "lower_to_upper_people": 60,
+        "promenade_lateral_people": 230,
+        "eastbound_upper_share": 0.68
+      },
+      "search_seeds": [
+        964000310,
+        964000311,
+        964000312,
+        964000313,
+        964000314,
+        964000315,
+        964000316,
+        964000317
+      ],
+      "label_certification_seeds": [
+        964000320,
+        964000321,
+        964000322,
+        964000323,
+        964000324
+      ],
+      "final_evaluation_seeds": [
+        964000330,
+        964000331,
+        964000332,
+        964000333,
+        964000334
+      ]
+    },
+    {
+      "id": "bnd4v4-v04",
+      "split": "validation",
+      "family": "bnd4v4-validation-04",
+      "history_seed": 964000400,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 90,
+          "V2": 120,
+          "V3": 90
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 13.5,
+          "west_crossing_rate_people_min": 11.0,
+          "promenade_rate_people_min": 12.5,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 970
+          },
+          "blind_b1_stock_people": {
+            "point": 220,
+            "range": [
+              154,
+              286
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 320,
+            "range": [
+              230,
+              410
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 128.0,
+            "range": [
+              98.0,
+              158.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.28,
+            "range": [
+              0.18,
+              0.38
+            ]
+          },
+          "eastbound_people": {
+            "point": 310,
+            "range": [
+              240,
+              380
+            ]
+          }
+        },
+        "crossing_window_s": 285,
+        "westbound_extra_people": 90,
+        "lower_to_upper_people": 120,
+        "promenade_lateral_people": 280,
+        "eastbound_upper_share": 0.72
+      },
+      "search_seeds": [
+        964000410,
+        964000411,
+        964000412,
+        964000413,
+        964000414,
+        964000415,
+        964000416,
+        964000417
+      ],
+      "label_certification_seeds": [
+        964000420,
+        964000421,
+        964000422,
+        964000423,
+        964000424
+      ],
+      "final_evaluation_seeds": [
+        964000430,
+        964000431,
+        964000432,
+        964000433,
+        964000434
+      ]
+    },
+    {
+      "id": "bnd4v4-v05",
+      "split": "validation",
+      "family": "bnd4v4-validation-05",
+      "history_seed": 964000500,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 19.5,
+          "west_crossing_rate_people_min": 14.6,
+          "promenade_rate_people_min": 14.9,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 1590
+          },
+          "blind_b1_stock_people": {
+            "point": 620,
+            "range": [
+              480,
+              760
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 420,
+            "range": [
+              320,
+              520
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 58.0,
+            "range": [
+              44.0,
+              72.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.42,
+            "range": [
+              0.3,
+              0.54
+            ]
+          },
+          "eastbound_people": {
+            "point": 360,
+            "range": [
+              288,
+              432
+            ]
+          }
+        },
+        "crossing_window_s": 285,
+        "westbound_extra_people": 130,
+        "lower_to_upper_people": 190,
+        "promenade_lateral_people": 340,
+        "eastbound_upper_share": 0.74
+      },
+      "search_seeds": [
+        964000510,
+        964000511,
+        964000512,
+        964000513,
+        964000514,
+        964000515,
+        964000516,
+        964000517
+      ],
+      "label_certification_seeds": [
+        964000520,
+        964000521,
+        964000522,
+        964000523,
+        964000524
+      ],
+      "final_evaluation_seeds": [
+        964000530,
+        964000531,
+        964000532,
+        964000533,
+        964000534
+      ]
+    },
+    {
+      "id": "bnd4v4-v06",
+      "split": "validation",
+      "family": "bnd4v4-validation-06",
+      "history_seed": 964000600,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 19.7,
+          "west_crossing_rate_people_min": 14.9,
+          "promenade_rate_people_min": 14.7,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 1860
+          },
+          "blind_b1_stock_people": {
+            "point": 760,
+            "range": [
+              620,
+              900
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 480,
+            "range": [
+              380,
+              580
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 48.0,
+            "range": [
+              38.0,
+              60.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.46,
+            "range": [
+              0.34,
+              0.58
+            ]
+          },
+          "eastbound_people": {
+            "point": 400,
+            "range": [
+              320,
+              480
+            ]
+          }
+        },
+        "crossing_window_s": 270,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 220,
+        "promenade_lateral_people": 350,
+        "eastbound_upper_share": 0.75
+      },
+      "search_seeds": [
+        964000610,
+        964000611,
+        964000612,
+        964000613,
+        964000614,
+        964000615,
+        964000616,
+        964000617
+      ],
+      "label_certification_seeds": [
+        964000620,
+        964000621,
+        964000622,
+        964000623,
+        964000624
+      ],
+      "final_evaluation_seeds": [
+        964000630,
+        964000631,
+        964000632,
+        964000633,
+        964000634
+      ]
+    },
+    {
+      "id": "bnd4v4-v07",
+      "split": "validation",
+      "family": "bnd4v4-validation-07",
+      "history_seed": 964000700,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 19.8,
+          "west_crossing_rate_people_min": 15.0,
+          "promenade_rate_people_min": 15.2,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2070
+          },
+          "blind_b1_stock_people": {
+            "point": 860,
+            "range": [
+              760,
+              930
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 540,
+            "range": [
+              432,
+              648
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 43.0,
+            "range": [
+              38.0,
+              52.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.5,
+            "range": [
+              0.38,
+              0.62
+            ]
+          },
+          "eastbound_people": {
+            "point": 420,
+            "range": [
+              336,
+              504
+            ]
+          }
+        },
+        "crossing_window_s": 270,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 250,
+        "promenade_lateral_people": 360,
+        "eastbound_upper_share": 0.75
+      },
+      "search_seeds": [
+        964000710,
+        964000711,
+        964000712,
+        964000713,
+        964000714,
+        964000715,
+        964000716,
+        964000717
+      ],
+      "label_certification_seeds": [
+        964000720,
+        964000721,
+        964000722,
+        964000723,
+        964000724
+      ],
+      "final_evaluation_seeds": [
+        964000730,
+        964000731,
+        964000732,
+        964000733,
+        964000734
+      ]
+    },
+    {
+      "id": "bnd4v4-v08",
+      "split": "validation",
+      "family": "bnd4v4-validation-08",
+      "history_seed": 964000800,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.0,
+          "west_crossing_rate_people_min": 14.8,
+          "promenade_rate_people_min": 15.3,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2120
+          },
+          "blind_b1_stock_people": {
+            "point": 820,
+            "range": [
+              700,
+              930
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 580,
+            "range": [
+              464,
+              696
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 45.0,
+            "range": [
+              38.0,
+              55.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.54,
+            "range": [
+              0.42,
+              0.66
+            ]
+          },
+          "eastbound_people": {
+            "point": 460,
+            "range": [
+              368,
+              552
+            ]
+          }
+        },
+        "crossing_window_s": 265,
+        "westbound_extra_people": 150,
+        "lower_to_upper_people": 260,
+        "promenade_lateral_people": 360,
+        "eastbound_upper_share": 0.75
+      },
+      "search_seeds": [
+        964000810,
+        964000811,
+        964000812,
+        964000813,
+        964000814,
+        964000815,
+        964000816,
+        964000817
+      ],
+      "label_certification_seeds": [
+        964000820,
+        964000821,
+        964000822,
+        964000823,
+        964000824
+      ],
+      "final_evaluation_seeds": [
+        964000830,
+        964000831,
+        964000832,
+        964000833,
+        964000834
+      ]
+    },
+    {
+      "id": "bnd4v4-v09",
+      "split": "validation",
+      "family": "bnd4v4-validation-09",
+      "history_seed": 964000900,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.1,
+          "west_crossing_rate_people_min": 15.2,
+          "promenade_rate_people_min": 14.8,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2150
+          },
+          "blind_b1_stock_people": {
+            "point": 680,
+            "range": [
+              510,
+              850
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 600,
+            "range": [
+              470,
+              730
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 49.0,
+            "range": [
+              38.0,
+              61.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.48,
+            "range": [
+              0.36,
+              0.6
+            ]
+          },
+          "eastbound_people": {
+            "point": 580,
+            "range": [
+              450,
+              710
+            ]
+          }
+        },
+        "crossing_window_s": 260,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 290,
+        "promenade_lateral_people": 370,
+        "eastbound_upper_share": 0.76
+      },
+      "search_seeds": [
+        964000910,
+        964000911,
+        964000912,
+        964000913,
+        964000914,
+        964000915,
+        964000916,
+        964000917
+      ],
+      "label_certification_seeds": [
+        964000920,
+        964000921,
+        964000922,
+        964000923,
+        964000924
+      ],
+      "final_evaluation_seeds": [
+        964000930,
+        964000931,
+        964000932,
+        964000933,
+        964000934
+      ]
+    },
+    {
+      "id": "bnd4v4-v10",
+      "split": "validation",
+      "family": "bnd4v4-validation-10",
+      "history_seed": 964001000,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.2,
+          "west_crossing_rate_people_min": 14.7,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2190
+          },
+          "blind_b1_stock_people": {
+            "point": 580,
+            "range": [
+              410,
+              750
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 640,
+            "range": [
+              500,
+              780
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 52.0,
+            "range": [
+              40.0,
+              64.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.46,
+            "range": [
+              0.34,
+              0.58
+            ]
+          },
+          "eastbound_people": {
+            "point": 650,
+            "range": [
+              510,
+              790
+            ]
+          }
+        },
+        "crossing_window_s": 255,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 320,
+        "promenade_lateral_people": 380,
+        "eastbound_upper_share": 0.76
+      },
+      "search_seeds": [
+        964001010,
+        964001011,
+        964001012,
+        964001013,
+        964001014,
+        964001015,
+        964001016,
+        964001017
+      ],
+      "label_certification_seeds": [
+        964001020,
+        964001021,
+        964001022,
+        964001023,
+        964001024
+      ],
+      "final_evaluation_seeds": [
+        964001030,
+        964001031,
+        964001032,
+        964001033,
+        964001034
+      ]
+    },
+    {
+      "id": "bnd4v4-v11",
+      "split": "validation",
+      "family": "bnd4v4-validation-11",
+      "history_seed": 964001100,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 19.6,
+          "west_crossing_rate_people_min": 15.3,
+          "promenade_rate_people_min": 15.1,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2230
+          },
+          "blind_b1_stock_people": {
+            "point": 520,
+            "range": [
+              360,
+              680
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 680,
+            "range": [
+              540,
+              820
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 54.0,
+            "range": [
+              42.0,
+              66.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.45,
+            "range": [
+              0.33,
+              0.57
+            ]
+          },
+          "eastbound_people": {
+            "point": 700,
+            "range": [
+              550,
+              850
+            ]
+          }
+        },
+        "crossing_window_s": 250,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 330,
+        "promenade_lateral_people": 390,
+        "eastbound_upper_share": 0.77
+      },
+      "search_seeds": [
+        964001110,
+        964001111,
+        964001112,
+        964001113,
+        964001114,
+        964001115,
+        964001116,
+        964001117
+      ],
+      "label_certification_seeds": [
+        964001120,
+        964001121,
+        964001122,
+        964001123,
+        964001124
+      ],
+      "final_evaluation_seeds": [
+        964001130,
+        964001131,
+        964001132,
+        964001133,
+        964001134
+      ]
+    },
+    {
+      "id": "bnd4v4-v12",
+      "split": "validation",
+      "family": "bnd4v4-validation-12",
+      "history_seed": 964001200,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.3,
+          "west_crossing_rate_people_min": 15.0,
+          "promenade_rate_people_min": 14.8,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2260
+          },
+          "blind_b1_stock_people": {
+            "point": 340,
+            "range": [
+              238,
+              442
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 860,
+            "range": [
+              700,
+              1020
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 55.0,
+            "range": [
+              43.0,
+              67.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.45,
+            "range": [
+              0.33,
+              0.57
+            ]
+          },
+          "eastbound_people": {
+            "point": 820,
+            "range": [
+              660,
+              980
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 145,
+        "lower_to_upper_people": 240,
+        "promenade_lateral_people": 390,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964001210,
+        964001211,
+        964001212,
+        964001213,
+        964001214,
+        964001215,
+        964001216,
+        964001217
+      ],
+      "label_certification_seeds": [
+        964001220,
+        964001221,
+        964001222,
+        964001223,
+        964001224
+      ],
+      "final_evaluation_seeds": [
+        964001230,
+        964001231,
+        964001232,
+        964001233,
+        964001234
+      ]
+    },
+    {
+      "id": "bnd4v4-v13",
+      "split": "validation",
+      "family": "bnd4v4-validation-13",
+      "history_seed": 964001300,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 19.9,
+          "west_crossing_rate_people_min": 14.8,
+          "promenade_rate_people_min": 15.2,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2300
+          },
+          "blind_b1_stock_people": {
+            "point": 250,
+            "range": [
+              175,
+              325
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 900,
+            "range": [
+              740,
+              1060
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 54.0,
+            "range": [
+              43.0,
+              65.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.48,
+            "range": [
+              0.37,
+              0.59
+            ]
+          },
+          "eastbound_people": {
+            "point": 930,
+            "range": [
+              770,
+              1090
+            ]
+          }
+        },
+        "crossing_window_s": 235,
+        "westbound_extra_people": 150,
+        "lower_to_upper_people": 220,
+        "promenade_lateral_people": 400,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964001310,
+        964001311,
+        964001312,
+        964001313,
+        964001314,
+        964001315,
+        964001316,
+        964001317
+      ],
+      "label_certification_seeds": [
+        964001320,
+        964001321,
+        964001322,
+        964001323,
+        964001324
+      ],
+      "final_evaluation_seeds": [
+        964001330,
+        964001331,
+        964001332,
+        964001333,
+        964001334
+      ]
+    },
+    {
+      "id": "bnd4v4-v14",
+      "split": "validation",
+      "family": "bnd4v4-validation-14",
+      "history_seed": 964001400,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.4,
+          "west_crossing_rate_people_min": 15.1,
+          "promenade_rate_people_min": 14.9,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2360
+          },
+          "blind_b1_stock_people": {
+            "point": 240,
+            "range": [
+              168,
+              312
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 940,
+            "range": [
+              780,
+              1100
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 56.0,
+            "range": [
+              44.0,
+              68.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.47,
+            "range": [
+              0.36,
+              0.58
+            ]
+          },
+          "eastbound_people": {
+            "point": 970,
+            "range": [
+              810,
+              1130
+            ]
+          }
+        },
+        "crossing_window_s": 235,
+        "westbound_extra_people": 150,
+        "lower_to_upper_people": 210,
+        "promenade_lateral_people": 400,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964001410,
+        964001411,
+        964001412,
+        964001413,
+        964001414,
+        964001415,
+        964001416,
+        964001417
+      ],
+      "label_certification_seeds": [
+        964001420,
+        964001421,
+        964001422,
+        964001423,
+        964001424
+      ],
+      "final_evaluation_seeds": [
+        964001430,
+        964001431,
+        964001432,
+        964001433,
+        964001434
+      ]
+    },
+    {
+      "id": "bnd4v4-v15",
+      "split": "validation",
+      "family": "bnd4v4-validation-15",
+      "history_seed": 964001500,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 19.7,
+          "west_crossing_rate_people_min": 15.1,
+          "promenade_rate_people_min": 15.3,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2450
+          },
+          "blind_b1_stock_people": {
+            "point": 460,
+            "range": [
+              322,
+              598
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 860,
+            "range": [
+              700,
+              1020
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 51.0,
+            "range": [
+              39.0,
+              63.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.47,
+            "range": [
+              0.35,
+              0.59
+            ]
+          },
+          "eastbound_people": {
+            "point": 870,
+            "range": [
+              710,
+              1030
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 150,
+        "lower_to_upper_people": 260,
+        "promenade_lateral_people": 400,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964001510,
+        964001511,
+        964001512,
+        964001513,
+        964001514,
+        964001515,
+        964001516,
+        964001517
+      ],
+      "label_certification_seeds": [
+        964001520,
+        964001521,
+        964001522,
+        964001523,
+        964001524
+      ],
+      "final_evaluation_seeds": [
+        964001530,
+        964001531,
+        964001532,
+        964001533,
+        964001534
+      ]
+    },
+    {
+      "id": "bnd4v4-v16",
+      "split": "validation",
+      "family": "bnd4v4-validation-16",
+      "history_seed": 964001600,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.5,
+          "west_crossing_rate_people_min": 14.9,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2490
+          },
+          "blind_b1_stock_people": {
+            "point": 320,
+            "range": [
+              224,
+              416
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 960,
+            "range": [
+              800,
+              1120
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 54.0,
+            "range": [
+              42.0,
+              66.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.48,
+            "range": [
+              0.36,
+              0.6
+            ]
+          },
+          "eastbound_people": {
+            "point": 980,
+            "range": [
+              820,
+              1140
+            ]
+          }
+        },
+        "crossing_window_s": 235,
+        "westbound_extra_people": 155,
+        "lower_to_upper_people": 230,
+        "promenade_lateral_people": 410,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964001610,
+        964001611,
+        964001612,
+        964001613,
+        964001614,
+        964001615,
+        964001616,
+        964001617
+      ],
+      "label_certification_seeds": [
+        964001620,
+        964001621,
+        964001622,
+        964001623,
+        964001624
+      ],
+      "final_evaluation_seeds": [
+        964001630,
+        964001631,
+        964001632,
+        964001633,
+        964001634
+      ]
+    },
+    {
+      "id": "bnd4v4-v17",
+      "split": "validation",
+      "family": "bnd4v4-validation-17",
+      "history_seed": 964001700,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 19.8,
+          "west_crossing_rate_people_min": 15.4,
+          "promenade_rate_people_min": 14.7,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2580
+          },
+          "blind_b1_stock_people": {
+            "point": 580,
+            "range": [
+              420,
+              740
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 840,
+            "range": [
+              680,
+              1000
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 47.0,
+            "range": [
+              38.0,
+              58.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.53,
+            "range": [
+              0.41,
+              0.65
+            ]
+          },
+          "eastbound_people": {
+            "point": 880,
+            "range": [
+              720,
+              1040
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 170,
+        "lower_to_upper_people": 280,
+        "promenade_lateral_people": 410,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964001710,
+        964001711,
+        964001712,
+        964001713,
+        964001714,
+        964001715,
+        964001716,
+        964001717
+      ],
+      "label_certification_seeds": [
+        964001720,
+        964001721,
+        964001722,
+        964001723,
+        964001724
+      ],
+      "final_evaluation_seeds": [
+        964001730,
+        964001731,
+        964001732,
+        964001733,
+        964001734
+      ]
+    },
+    {
+      "id": "bnd4v4-v18",
+      "split": "validation",
+      "family": "bnd4v4-validation-18",
+      "history_seed": 964001800,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.1,
+          "west_crossing_rate_people_min": 14.6,
+          "promenade_rate_people_min": 15.4,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2540
+          },
+          "blind_b1_stock_people": {
+            "point": 260,
+            "range": [
+              182,
+              338
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 1040,
+            "range": [
+              880,
+              1200
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 56.0,
+            "range": [
+              44.0,
+              68.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.46,
+            "range": [
+              0.35,
+              0.57
+            ]
+          },
+          "eastbound_people": {
+            "point": 1030,
+            "range": [
+              870,
+              1190
+            ]
+          }
+        },
+        "crossing_window_s": 235,
+        "westbound_extra_people": 155,
+        "lower_to_upper_people": 210,
+        "promenade_lateral_people": 390,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964001810,
+        964001811,
+        964001812,
+        964001813,
+        964001814,
+        964001815,
+        964001816,
+        964001817
+      ],
+      "label_certification_seeds": [
+        964001820,
+        964001821,
+        964001822,
+        964001823,
+        964001824
+      ],
+      "final_evaluation_seeds": [
+        964001830,
+        964001831,
+        964001832,
+        964001833,
+        964001834
+      ]
+    },
+    {
+      "id": "bnd4v4-v19",
+      "split": "validation",
+      "family": "bnd4v4-validation-19",
+      "history_seed": 964001900,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.2,
+          "west_crossing_rate_people_min": 15.3,
+          "promenade_rate_people_min": 15.2,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2740
+          },
+          "blind_b1_stock_people": {
+            "point": 540,
+            "range": [
+              400,
+              680
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 960,
+            "range": [
+              800,
+              1120
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 48.0,
+            "range": [
+              38.0,
+              60.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.56,
+            "range": [
+              0.44,
+              0.68
+            ]
+          },
+          "eastbound_people": {
+            "point": 940,
+            "range": [
+              770,
+              1110
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 180,
+        "lower_to_upper_people": 300,
+        "promenade_lateral_people": 420,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964001910,
+        964001911,
+        964001912,
+        964001913,
+        964001914,
+        964001915,
+        964001916,
+        964001917
+      ],
+      "label_certification_seeds": [
+        964001920,
+        964001921,
+        964001922,
+        964001923,
+        964001924
+      ],
+      "final_evaluation_seeds": [
+        964001930,
+        964001931,
+        964001932,
+        964001933,
+        964001934
+      ]
+    },
+    {
+      "id": "bnd4v4-v20",
+      "split": "validation",
+      "family": "bnd4v4-validation-20",
+      "history_seed": 964002000,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.3,
+          "west_crossing_rate_people_min": 15.2,
+          "promenade_rate_people_min": 15.3,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2900
+          },
+          "blind_b1_stock_people": {
+            "point": 680,
+            "range": [
+              540,
+              820
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 960,
+            "range": [
+              790,
+              1130
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 48.0,
+            "range": [
+              38.0,
+              60.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.61,
+            "range": [
+              0.49,
+              0.73
+            ]
+          },
+          "eastbound_people": {
+            "point": 940,
+            "range": [
+              770,
+              1110
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 190,
+        "lower_to_upper_people": 320,
+        "promenade_lateral_people": 420,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964002010,
+        964002011,
+        964002012,
+        964002013,
+        964002014,
+        964002015,
+        964002016,
+        964002017
+      ],
+      "label_certification_seeds": [
+        964002020,
+        964002021,
+        964002022,
+        964002023,
+        964002024
+      ],
+      "final_evaluation_seeds": [
+        964002030,
+        964002031,
+        964002032,
+        964002033,
+        964002034
+      ]
+    },
+    {
+      "id": "bnd4v4-v21",
+      "split": "validation",
+      "family": "bnd4v4-validation-21",
+      "history_seed": 964002100,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.4,
+          "west_crossing_rate_people_min": 15.4,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 3210
+          },
+          "blind_b1_stock_people": {
+            "point": 760,
+            "range": [
+              630,
+              890
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 1020,
+            "range": [
+              860,
+              1180
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 46.0,
+            "range": [
+              38.0,
+              56.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.68,
+            "range": [
+              0.56,
+              0.8
+            ]
+          },
+          "eastbound_people": {
+            "point": 1020,
+            "range": [
+              860,
+              1180
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 220,
+        "lower_to_upper_people": 410,
+        "promenade_lateral_people": 430,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964002110,
+        964002111,
+        964002112,
+        964002113,
+        964002114,
+        964002115,
+        964002116,
+        964002117
+      ],
+      "label_certification_seeds": [
+        964002120,
+        964002121,
+        964002122,
+        964002123,
+        964002124
+      ],
+      "final_evaluation_seeds": [
+        964002130,
+        964002131,
+        964002132,
+        964002133,
+        964002134
+      ]
+    },
+    {
+      "id": "bnd4v4-v22",
+      "split": "validation",
+      "family": "bnd4v4-validation-22",
+      "history_seed": 964002200,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.5,
+          "west_crossing_rate_people_min": 15.3,
+          "promenade_rate_people_min": 15.4,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 3440
+          },
+          "blind_b1_stock_people": {
+            "point": 840,
+            "range": [
+              740,
+              930
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 1080,
+            "range": [
+              940,
+              1220
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 45.0,
+            "range": [
+              38.0,
+              54.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.72,
+            "range": [
+              0.62,
+              0.82
+            ]
+          },
+          "eastbound_people": {
+            "point": 1100,
+            "range": [
+              960,
+              1220
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 250,
+        "lower_to_upper_people": 420,
+        "promenade_lateral_people": 440,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964002210,
+        964002211,
+        964002212,
+        964002213,
+        964002214,
+        964002215,
+        964002216,
+        964002217
+      ],
+      "label_certification_seeds": [
+        964002220,
+        964002221,
+        964002222,
+        964002223,
+        964002224
+      ],
+      "final_evaluation_seeds": [
+        964002230,
+        964002231,
+        964002232,
+        964002233,
+        964002234
+      ]
+    },
+    {
+      "id": "bnd4v4-v23",
+      "split": "validation",
+      "family": "bnd4v4-validation-23",
+      "history_seed": 964002300,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 175,
+          "V2": 230,
+          "V3": 175
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 23.2,
+          "west_crossing_rate_people_min": 17.5,
+          "promenade_rate_people_min": 15.8,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 3510
+          },
+          "blind_b1_stock_people": {
+            "point": 850,
+            "range": [
+              760,
+              930
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 1110,
+            "range": [
+              980,
+              1240
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 44.0,
+            "range": [
+              38.0,
+              53.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.75,
+            "range": [
+              0.65,
+              0.85
+            ]
+          },
+          "eastbound_people": {
+            "point": 1130,
+            "range": [
+              1000,
+              1220
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 260,
+        "lower_to_upper_people": 420,
+        "promenade_lateral_people": 440,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964002310,
+        964002311,
+        964002312,
+        964002313,
+        964002314,
+        964002315,
+        964002316,
+        964002317
+      ],
+      "label_certification_seeds": [
+        964002320,
+        964002321,
+        964002322,
+        964002323,
+        964002324
+      ],
+      "final_evaluation_seeds": [
+        964002330,
+        964002331,
+        964002332,
+        964002333,
+        964002334
+      ]
+    },
+    {
+      "id": "bnd4v4-v24",
+      "split": "validation",
+      "family": "bnd4v4-validation-24",
+      "history_seed": 964002400,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 185,
+          "V2": 245,
+          "V3": 185
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 24.5,
+          "west_crossing_rate_people_min": 18.5,
+          "promenade_rate_people_min": 16.2,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 3620
+          },
+          "blind_b1_stock_people": {
+            "point": 880,
+            "range": [
+              800,
+              930
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 1150,
+            "range": [
+              1040,
+              1240
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 43.0,
+            "range": [
+              38.0,
+              52.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.77,
+            "range": [
+              0.68,
+              0.85
+            ]
+          },
+          "eastbound_people": {
+            "point": 1160,
+            "range": [
+              1040,
+              1220
+            ]
+          }
+        },
+        "crossing_window_s": 235,
+        "westbound_extra_people": 270,
+        "lower_to_upper_people": 430,
+        "promenade_lateral_people": 450,
+        "eastbound_upper_share": 0.78
+      },
+      "search_seeds": [
+        964002410,
+        964002411,
+        964002412,
+        964002413,
+        964002414,
+        964002415,
+        964002416,
+        964002417
+      ],
+      "label_certification_seeds": [
+        964002420,
+        964002421,
+        964002422,
+        964002423,
+        964002424
+      ],
+      "final_evaluation_seeds": [
+        964002430,
+        964002431,
+        964002432,
+        964002433,
+        964002434
+      ]
+    },
+    {
+      "id": "bnd4v4-o01",
+      "split": "ood",
+      "family": "bnd4v4-ood-01",
+      "history_seed": 974000100,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.6,
+          "west_crossing_rate_people_min": 14.9,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2100
+          },
+          "blind_b1_stock_people": {
+            "point": 840,
+            "range": [
+              740,
+              930
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 560,
+            "range": [
+              450,
+              670
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 44.0,
+            "range": [
+              38.0,
+              54.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.5,
+            "range": [
+              0.38,
+              0.62
+            ]
+          },
+          "eastbound_people": {
+            "point": 440,
+            "range": [
+              352,
+              528
+            ]
+          }
+        },
+        "crossing_window_s": 270,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 260,
+        "promenade_lateral_people": 360,
+        "eastbound_upper_share": 0.75,
+        "closed_stair": "Stair05"
+      },
+      "search_seeds": [
+        974000110,
+        974000111,
+        974000112,
+        974000113,
+        974000114,
+        974000115,
+        974000116,
+        974000117
+      ],
+      "label_certification_seeds": [
+        974000120,
+        974000121,
+        974000122,
+        974000123,
+        974000124
+      ],
+      "final_evaluation_seeds": [
+        974000130,
+        974000131,
+        974000132,
+        974000133,
+        974000134
+      ]
+    },
+    {
+      "id": "bnd4v4-o02",
+      "split": "ood",
+      "family": "bnd4v4-ood-02",
+      "history_seed": 974000200,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.6,
+          "west_crossing_rate_people_min": 15.0,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2100
+          },
+          "blind_b1_stock_people": {
+            "point": 840,
+            "range": [
+              740,
+              930
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 560,
+            "range": [
+              450,
+              670
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 44.0,
+            "range": [
+              38.0,
+              54.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.5,
+            "range": [
+              0.38,
+              0.62
+            ]
+          },
+          "eastbound_people": {
+            "point": 440,
+            "range": [
+              352,
+              528
+            ]
+          }
+        },
+        "crossing_window_s": 270,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 260,
+        "promenade_lateral_people": 360,
+        "eastbound_upper_share": 0.75,
+        "closed_stair": "Stair06"
+      },
+      "search_seeds": [
+        974000210,
+        974000211,
+        974000212,
+        974000213,
+        974000214,
+        974000215,
+        974000216,
+        974000217
+      ],
+      "label_certification_seeds": [
+        974000220,
+        974000221,
+        974000222,
+        974000223,
+        974000224
+      ],
+      "final_evaluation_seeds": [
+        974000230,
+        974000231,
+        974000232,
+        974000233,
+        974000234
+      ]
+    },
+    {
+      "id": "bnd4v4-o03",
+      "split": "ood",
+      "family": "bnd4v4-ood-03",
+      "history_seed": 974000300,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.6,
+          "west_crossing_rate_people_min": 15.1,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2100
+          },
+          "blind_b1_stock_people": {
+            "point": 840,
+            "range": [
+              740,
+              930
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 560,
+            "range": [
+              450,
+              670
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 44.0,
+            "range": [
+              38.0,
+              54.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.5,
+            "range": [
+              0.38,
+              0.62
+            ]
+          },
+          "eastbound_people": {
+            "point": 440,
+            "range": [
+              352,
+              528
+            ]
+          }
+        },
+        "crossing_window_s": 270,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 260,
+        "promenade_lateral_people": 360,
+        "eastbound_upper_share": 0.75,
+        "closed_stair": "Stair08"
+      },
+      "search_seeds": [
+        974000310,
+        974000311,
+        974000312,
+        974000313,
+        974000314,
+        974000315,
+        974000316,
+        974000317
+      ],
+      "label_certification_seeds": [
+        974000320,
+        974000321,
+        974000322,
+        974000323,
+        974000324
+      ],
+      "final_evaluation_seeds": [
+        974000330,
+        974000331,
+        974000332,
+        974000333,
+        974000334
+      ]
+    },
+    {
+      "id": "bnd4v4-o04",
+      "split": "ood",
+      "family": "bnd4v4-ood-04",
+      "history_seed": 974000400,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.7,
+          "west_crossing_rate_people_min": 14.9,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2200
+          },
+          "blind_b1_stock_people": {
+            "point": 600,
+            "range": [
+              420,
+              780
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 640,
+            "range": [
+              500,
+              780
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 52.0,
+            "range": [
+              40.0,
+              64.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.48,
+            "range": [
+              0.36,
+              0.6
+            ]
+          },
+          "eastbound_people": {
+            "point": 640,
+            "range": [
+              500,
+              780
+            ]
+          }
+        },
+        "crossing_window_s": 255,
+        "westbound_extra_people": 140,
+        "lower_to_upper_people": 320,
+        "promenade_lateral_people": 380,
+        "eastbound_upper_share": 0.76,
+        "closed_stair": "Stair05"
+      },
+      "search_seeds": [
+        974000410,
+        974000411,
+        974000412,
+        974000413,
+        974000414,
+        974000415,
+        974000416,
+        974000417
+      ],
+      "label_certification_seeds": [
+        974000420,
+        974000421,
+        974000422,
+        974000423,
+        974000424
+      ],
+      "final_evaluation_seeds": [
+        974000430,
+        974000431,
+        974000432,
+        974000433,
+        974000434
+      ]
+    },
+    {
+      "id": "bnd4v4-o05",
+      "split": "ood",
+      "family": "bnd4v4-ood-05",
+      "history_seed": 974000500,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.7,
+          "west_crossing_rate_people_min": 15.0,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2300
+          },
+          "blind_b1_stock_people": {
+            "point": 260,
+            "range": [
+              182,
+              338
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 900,
+            "range": [
+              740,
+              1060
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 55.0,
+            "range": [
+              44.0,
+              66.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.48,
+            "range": [
+              0.37,
+              0.59
+            ]
+          },
+          "eastbound_people": {
+            "point": 920,
+            "range": [
+              760,
+              1080
+            ]
+          }
+        },
+        "crossing_window_s": 235,
+        "westbound_extra_people": 150,
+        "lower_to_upper_people": 220,
+        "promenade_lateral_people": 400,
+        "eastbound_upper_share": 0.78,
+        "closed_stair": "Stair05"
+      },
+      "search_seeds": [
+        974000510,
+        974000511,
+        974000512,
+        974000513,
+        974000514,
+        974000515,
+        974000516,
+        974000517
+      ],
+      "label_certification_seeds": [
+        974000520,
+        974000521,
+        974000522,
+        974000523,
+        974000524
+      ],
+      "final_evaluation_seeds": [
+        974000530,
+        974000531,
+        974000532,
+        974000533,
+        974000534
+      ]
+    },
+    {
+      "id": "bnd4v4-o06",
+      "split": "ood",
+      "family": "bnd4v4-ood-06",
+      "history_seed": 974000600,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.7,
+          "west_crossing_rate_people_min": 15.1,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2300
+          },
+          "blind_b1_stock_people": {
+            "point": 260,
+            "range": [
+              182,
+              338
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 900,
+            "range": [
+              740,
+              1060
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 55.0,
+            "range": [
+              44.0,
+              66.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.48,
+            "range": [
+              0.37,
+              0.59
+            ]
+          },
+          "eastbound_people": {
+            "point": 920,
+            "range": [
+              760,
+              1080
+            ]
+          }
+        },
+        "crossing_window_s": 235,
+        "westbound_extra_people": 150,
+        "lower_to_upper_people": 220,
+        "promenade_lateral_people": 400,
+        "eastbound_upper_share": 0.78,
+        "closed_stair": "Stair06"
+      },
+      "search_seeds": [
+        974000610,
+        974000611,
+        974000612,
+        974000613,
+        974000614,
+        974000615,
+        974000616,
+        974000617
+      ],
+      "label_certification_seeds": [
+        974000620,
+        974000621,
+        974000622,
+        974000623,
+        974000624
+      ],
+      "final_evaluation_seeds": [
+        974000630,
+        974000631,
+        974000632,
+        974000633,
+        974000634
+      ]
+    },
+    {
+      "id": "bnd4v4-o07",
+      "split": "ood",
+      "family": "bnd4v4-ood-07",
+      "history_seed": 974000700,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.8,
+          "west_crossing_rate_people_min": 14.9,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2300
+          },
+          "blind_b1_stock_people": {
+            "point": 260,
+            "range": [
+              182,
+              338
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 900,
+            "range": [
+              740,
+              1060
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 55.0,
+            "range": [
+              44.0,
+              66.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.48,
+            "range": [
+              0.37,
+              0.59
+            ]
+          },
+          "eastbound_people": {
+            "point": 920,
+            "range": [
+              760,
+              1080
+            ]
+          }
+        },
+        "crossing_window_s": 235,
+        "westbound_extra_people": 150,
+        "lower_to_upper_people": 220,
+        "promenade_lateral_people": 400,
+        "eastbound_upper_share": 0.78,
+        "closed_stair": "Stair08"
+      },
+      "search_seeds": [
+        974000710,
+        974000711,
+        974000712,
+        974000713,
+        974000714,
+        974000715,
+        974000716,
+        974000717
+      ],
+      "label_certification_seeds": [
+        974000720,
+        974000721,
+        974000722,
+        974000723,
+        974000724
+      ],
+      "final_evaluation_seeds": [
+        974000730,
+        974000731,
+        974000732,
+        974000733,
+        974000734
+      ]
+    },
+    {
+      "id": "bnd4v4-o08",
+      "split": "ood",
+      "family": "bnd4v4-ood-08",
+      "history_seed": 974000800,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.8,
+          "west_crossing_rate_people_min": 15.0,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2440
+          },
+          "blind_b1_stock_people": {
+            "point": 480,
+            "range": [
+              340,
+              620
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 840,
+            "range": [
+              680,
+              1000
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 50.0,
+            "range": [
+              38.0,
+              62.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.46,
+            "range": [
+              0.34,
+              0.58
+            ]
+          },
+          "eastbound_people": {
+            "point": 860,
+            "range": [
+              700,
+              1020
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 150,
+        "lower_to_upper_people": 260,
+        "promenade_lateral_people": 400,
+        "eastbound_upper_share": 0.78,
+        "closed_stair": "Stair06"
+      },
+      "search_seeds": [
+        974000810,
+        974000811,
+        974000812,
+        974000813,
+        974000814,
+        974000815,
+        974000816,
+        974000817
+      ],
+      "label_certification_seeds": [
+        974000820,
+        974000821,
+        974000822,
+        974000823,
+        974000824
+      ],
+      "final_evaluation_seeds": [
+        974000830,
+        974000831,
+        974000832,
+        974000833,
+        974000834
+      ]
+    },
+    {
+      "id": "bnd4v4-o09",
+      "split": "ood",
+      "family": "bnd4v4-ood-09",
+      "history_seed": 974000900,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.8,
+          "west_crossing_rate_people_min": 15.1,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2920
+          },
+          "blind_b1_stock_people": {
+            "point": 690,
+            "range": [
+              550,
+              830
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 960,
+            "range": [
+              780,
+              1140
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 48.0,
+            "range": [
+              38.0,
+              60.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.62,
+            "range": [
+              0.5,
+              0.74
+            ]
+          },
+          "eastbound_people": {
+            "point": 950,
+            "range": [
+              770,
+              1130
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 200,
+        "lower_to_upper_people": 320,
+        "promenade_lateral_people": 420,
+        "eastbound_upper_share": 0.78,
+        "closed_stair": "Stair05"
+      },
+      "search_seeds": [
+        974000910,
+        974000911,
+        974000912,
+        974000913,
+        974000914,
+        974000915,
+        974000916,
+        974000917
+      ],
+      "label_certification_seeds": [
+        974000920,
+        974000921,
+        974000922,
+        974000923,
+        974000924
+      ],
+      "final_evaluation_seeds": [
+        974000930,
+        974000931,
+        974000932,
+        974000933,
+        974000934
+      ]
+    },
+    {
+      "id": "bnd4v4-o10",
+      "split": "ood",
+      "family": "bnd4v4-ood-10",
+      "history_seed": 974001000,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.9,
+          "west_crossing_rate_people_min": 14.9,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2920
+          },
+          "blind_b1_stock_people": {
+            "point": 690,
+            "range": [
+              550,
+              830
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 960,
+            "range": [
+              780,
+              1140
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 48.0,
+            "range": [
+              38.0,
+              60.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.62,
+            "range": [
+              0.5,
+              0.74
+            ]
+          },
+          "eastbound_people": {
+            "point": 950,
+            "range": [
+              770,
+              1130
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 200,
+        "lower_to_upper_people": 320,
+        "promenade_lateral_people": 420,
+        "eastbound_upper_share": 0.78,
+        "closed_stair": "Stair06"
+      },
+      "search_seeds": [
+        974001010,
+        974001011,
+        974001012,
+        974001013,
+        974001014,
+        974001015,
+        974001016,
+        974001017
+      ],
+      "label_certification_seeds": [
+        974001020,
+        974001021,
+        974001022,
+        974001023,
+        974001024
+      ],
+      "final_evaluation_seeds": [
+        974001030,
+        974001031,
+        974001032,
+        974001033,
+        974001034
+      ]
+    },
+    {
+      "id": "bnd4v4-o11",
+      "split": "ood",
+      "family": "bnd4v4-ood-11",
+      "history_seed": 974001100,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 150,
+          "V2": 200,
+          "V3": 150
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 20.9,
+          "west_crossing_rate_people_min": 15.0,
+          "promenade_rate_people_min": 15.0,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 2920
+          },
+          "blind_b1_stock_people": {
+            "point": 690,
+            "range": [
+              550,
+              830
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 960,
+            "range": [
+              780,
+              1140
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 48.0,
+            "range": [
+              38.0,
+              60.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.62,
+            "range": [
+              0.5,
+              0.74
+            ]
+          },
+          "eastbound_people": {
+            "point": 950,
+            "range": [
+              770,
+              1130
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 200,
+        "lower_to_upper_people": 320,
+        "promenade_lateral_people": 420,
+        "eastbound_upper_share": 0.78,
+        "closed_stair": "Stair08"
+      },
+      "search_seeds": [
+        974001110,
+        974001111,
+        974001112,
+        974001113,
+        974001114,
+        974001115,
+        974001116,
+        974001117
+      ],
+      "label_certification_seeds": [
+        974001120,
+        974001121,
+        974001122,
+        974001123,
+        974001124
+      ],
+      "final_evaluation_seeds": [
+        974001130,
+        974001131,
+        974001132,
+        974001133,
+        974001134
+      ]
+    },
+    {
+      "id": "bnd4v4-o12",
+      "split": "ood",
+      "family": "bnd4v4-ood-12",
+      "history_seed": 974001200,
+      "demand": {
+        "network_variant": "bund_v2041_v4",
+        "visible_upper_stock": {
+          "V1": 180,
+          "V2": 240,
+          "V3": 180
+        },
+        "preissue": {
+          "east_crossing_rate_people_min": 24.2,
+          "west_crossing_rate_people_min": 18.2,
+          "promenade_rate_people_min": 16.1,
+          "stock_b1_slope": 0.02,
+          "stock_b23_slope": 0.015
+        },
+        "future_forecast": {
+          "core_surge_load_people": {
+            "point": 3540
+          },
+          "blind_b1_stock_people": {
+            "point": 860,
+            "range": [
+              780,
+              930
+            ]
+          },
+          "blind_b23_stock_people": {
+            "point": 1120,
+            "range": [
+              1000,
+              1240
+            ]
+          },
+          "upper_residual_dwell_s": {
+            "point": 45.0,
+            "range": [
+              38.0,
+              54.0
+            ]
+          },
+          "west_exit_scale": {
+            "point": 0.74,
+            "range": [
+              0.64,
+              0.84
+            ]
+          },
+          "eastbound_people": {
+            "point": 1140,
+            "range": [
+              1020,
+              1220
+            ]
+          }
+        },
+        "crossing_window_s": 240,
+        "westbound_extra_people": 260,
+        "lower_to_upper_people": 420,
+        "promenade_lateral_people": 450,
+        "eastbound_upper_share": 0.78,
+        "closed_stair": "Stair08"
+      },
+      "search_seeds": [
+        974001210,
+        974001211,
+        974001212,
+        974001213,
+        974001214,
+        974001215,
+        974001216,
+        974001217
+      ],
+      "label_certification_seeds": [
+        974001220,
+        974001221,
+        974001222,
+        974001223,
+        974001224
+      ],
+      "final_evaluation_seeds": [
+        974001230,
+        974001231,
+        974001232,
+        974001233,
+        974001234
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "bund_r4_real_v4_l2b",
+  "benchmark": "paper_b_bund_real_v4_probe",
+  "track": "B",
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false,
+  "retain_transient_native": true,
+  "default_workers": 1,
+  "simulation_threads": 4,
+  "dt_s": 0.2,
+  "fps": 5,
+  "issue_s": 180,
+  "controls_s": 600,
+  "follow_up_s": 900,
+  "model": "models/bund/bund_v2041_v4.mm",
+  "model_sha256": "90b7e03fe78abd72b5b66456dd6b894922df0d99043e8de975a52b50fec3ba25",
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef",
+  "actions": [
+    "u0",
+    "u1",
+    "u2",
+    "u3",
+    "u4",
+    "u5"
+  ],
+  "seeds": [
+    99000101
+  ],
+  "preissue_fixed": {
+    "east_crossing_rate_people_min": 20.0,
+    "west_crossing_rate_people_min": 15.0,
+    "promenade_rate_people_min": 15.0
+  },
+  "total_branches_planned": 18,
+  "cells": [
+    {
+      "id": "v4_l2b_u0_stay",
+      "visible_upper_stock": {
+        "V1": 30,
+        "V2": 40,
+        "V3": 30
+      },
+      "blind_upper_stock": {
+        "B1": 40,
+        "B2": 50,
+        "B3": 40
+      },
+      "upper_residual_dwell_s": 180.0,
+      "west_exit_scale": 0.1,
+      "eastbound_people": 40,
+      "crossing_window_s": 300,
+      "eastbound_upper_share": 0.65,
+      "westbound_extra_people": 20,
+      "lower_to_upper_people": 20,
+      "promenade_lateral_people": 180,
+      "preissue": {
+        "east_crossing_rate_people_min": 5.0,
+        "west_crossing_rate_people_min": 5.0,
+        "promenade_rate_people_min": 10.0
+      }
+    },
+    {
+      "id": "v4_l2b_north_u3",
+      "visible_upper_stock": {
+        "V1": 150,
+        "V2": 200,
+        "V3": 150
+      },
+      "blind_upper_stock": {
+        "B1": 900,
+        "B2": 440,
+        "B3": 180
+      },
+      "upper_residual_dwell_s": 45.0,
+      "west_exit_scale": 0.55,
+      "eastbound_people": 420,
+      "crossing_window_s": 260,
+      "eastbound_upper_share": 0.75,
+      "westbound_extra_people": 180,
+      "lower_to_upper_people": 220,
+      "promenade_lateral_people": 360
+    },
+    {
+      "id": "v4_l2b_climb_u2",
+      "visible_upper_stock": {
+        "V1": 150,
+        "V2": 200,
+        "V3": 150
+      },
+      "blind_upper_stock": {
+        "B1": 320,
+        "B2": 760,
+        "B3": 240
+      },
+      "upper_residual_dwell_s": 50.0,
+      "west_exit_scale": 0.5,
+      "eastbound_people": 920,
+      "crossing_window_s": 220,
+      "eastbound_upper_share": 0.78,
+      "westbound_extra_people": 140,
+      "lower_to_upper_people": 400,
+      "promenade_lateral_people": 400
+    }
+  ]
+}

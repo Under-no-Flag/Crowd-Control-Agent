@@ -40,6 +40,14 @@ def main(argv=None):
     try:
         from .config.experiment import identifier
         preset = read(args.workspace/"config/experiments/presets"/(identifier(args.preset)+".json"))
+        if preset.get("benchmark") == "paper_b_bund_v4_geometry":
+            from .experiments.waterfront.compile_v4 import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
+        if preset.get("benchmark") == "paper_b_bund_real_v4_probe":
+            from .experiments.waterfront.real_v4 import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
         if preset.get("benchmark") == "paper_b_bund_real_v3_probe":
             from .experiments.waterfront.real_v3 import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
@@ -84,6 +92,10 @@ def main(argv=None):
             return
         if preset.get("benchmark") == "paper_b_v4_blind_search":
             from .experiments.track_a_v4_blind import command
+            print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
+            return
+        if preset.get("benchmark") == "paper_b_v4_blind_bund_v4":
+            from .experiments.track_a_v4_blind_bund_v4 import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
             return
         if preset.get("benchmark") == "paper_b_v4_blind_bund":
