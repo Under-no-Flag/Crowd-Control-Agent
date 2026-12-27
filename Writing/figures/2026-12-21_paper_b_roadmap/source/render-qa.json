@@ -1,0 +1,463 @@
+{
+  "route_wende_deck_n": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "floor_wende_top: duplicate verts=1 loose verts=0",
+      "hidden back-to-back faces: wende | Stone parapets (3 pairs) - delete to save tris",
+      "asset lowest point z=-0.7397 (not resting on ground plane z=0)"
+    ],
+    "ground_z": -0.7397,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+      {
+        "where": "wende | Stone parapets",
+        "tri_pairs": 3
+      }
+    ],
+    "enclosed": [],
+    "objects": {
+      "route_wende_deck_n": {
+        "verts": 4,
+        "faces": 2,
+        "tris": 2,
+        "ngons": 0,
+        "boundary_edges": 4,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1
+      },
+      "floor_wende_top": {
+        "verts": 10,
+        "faces": 8,
+        "tris": 8,
+        "ngons": 0,
+        "boundary_edges": 10,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 1,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1
+      },
+      "route_wende_deck_s": {
+        "verts": 4,
+        "faces": 2,
+        "tris": 2,
+        "ngons": 0,
+        "boundary_edges": 4,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1
+      },
+      "wende | Stone parapets": {
+        "verts": 1592,
+        "faces": 1546,
+        "tris": 2452,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 183,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 2
+      }
+    }
+  },
+  "route_wenyuan_deck_n": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "asset lowest point z=-0.7391 (not resting on ground plane z=0)"
+    ],
+    "ground_z": -0.7391,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "route_wenyuan_deck_n": {
+        "verts": 4,
+        "faces": 2,
+        "tris": 2,
+        "ngons": 0,
+        "boundary_edges": 4,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1
+      },
+      "floor_wenyuan_top": {
+        "verts": 6,
+        "faces": 4,
+        "tris": 4,
+        "ngons": 0,
+        "boundary_edges": 6,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1
+      },
+      "route_wenyuan_deck_s": {
+        "verts": 4,
+        "faces": 2,
+        "tris": 2,
+        "ngons": 0,
+        "boundary_edges": 4,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1
+      },
+      "wenyuan | Stone parapets": {
+        "verts": 1592,
+        "faces": 1546,
+        "tris": 2452,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 183,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 2
+      }
+    }
+  },
+  "Quays": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "Ground outside river: duplicate verts=60 loose verts=0",
+      "hidden back-to-back faces: Quays (6 pairs) - delete to save tris",
+      "asset lowest point z=-2.78 (not resting on ground plane z=0)"
+    ],
+    "ground_z": -2.78,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+      {
+        "where": "Quays",
+        "tri_pairs": 6
+      }
+    ],
+    "enclosed": [],
+    "objects": {
+      "Quays": {
+        "verts": 6680,
+        "faces": 5010,
+        "tris": 10020,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 835,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 3
+      },
+      "Ground outside river": {
+        "verts": 129,
+        "faces": 43,
+        "tris": 43,
+        "ngons": 0,
+        "boundary_edges": 129,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 60,
+        "islands": 43,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1
+      },
+      "water_qinhuai_1": {
+        "verts": 78,
+        "faces": 152,
+        "tris": 152,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1
+      }
+    }
+  },
+  "Slate roofs and timber bays": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "Slate roofs and timber bays: 66 closed parts with normals pointing inward",
+      "Slate roofs and timber bays: duplicate verts=11171 loose verts=0",
+      "769474 tris > max_tris 300000: z-fighting/floating checks skipped"
+    ],
+    "ground_z": -0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "Slate roofs and timber bays": {
+        "verts": 528118,
+        "faces": 384810,
+        "tris": 769474,
+        "ngons": 0,
+        "boundary_edges": 22630,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 11171,
+        "islands": 68880,
+        "inside_out_islands": 66,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 5
+      }
+    }
+  },
+  "Plane trees": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "486420 tris > max_tris 300000: z-fighting/floating checks skipped",
+      "asset lowest point z=-0.07 (not resting on ground plane z=0)"
+    ],
+    "ground_z": -0.07,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "Plane trees": {
+        "verts": 290780,
+        "faces": 446220,
+        "tris": 486420,
+        "ngons": 5360,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 23785,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 6
+      }
+    }
+  },
+  "People wende": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "People wende: 28 closed parts with normals pointing inward",
+      "People street: 33 closed parts with normals pointing inward",
+      "771312 tris > max_tris 300000: z-fighting/floating checks skipped"
+    ],
+    "ground_z": -0.0011,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "People wende": {
+        "verts": 40452,
+        "faces": 38492,
+        "tris": 68444,
+        "ngons": 3456,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 3115,
+        "inside_out_islands": 28,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 15
+      },
+      "People wenyuan": {
+        "verts": 25576,
+        "faces": 24396,
+        "tris": 43272,
+        "ngons": 2178,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1970,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 15
+      },
+      "People street": {
+        "verts": 389844,
+        "faces": 371308,
+        "tris": 659596,
+        "ngons": 33264,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 30023,
+        "inside_out_islands": 33,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 15
+      }
+    }
+  }
+}

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compatible scenarios · Fuzimiao</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182d42;background:#f7f9fb;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1180px;margin:auto;padding:32px 4%}header,nav,.legend,footer,.steps{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #b6c7d6;padding-bottom:18px}small{color:#246291;font-weight:650;letter-spacing:.12em;font-size:12px}h1{font-size:clamp(25px,3.5vw,39px);margin:5px 0;line-height:1.15;letter-spacing:-.035em}button,select{font:inherit;font-size:14px;border:1px solid #bccee1;background:white;color:inherit;padding:8px 13px;border-radius:5px;cursor:pointer}button:hover{background:#e0eefc}button.active,.go{background:#094cb0;color:white;border-color:#094cb0}.go:hover{background:#003a8c}.layout{display:grid;grid-template-columns:1.7fr 1fr;background:white;border:1px solid #d5e0ea;margin-top:20px}section,aside{min-width:0;padding:20px}aside{border-left:1px solid #d5e0ea}svg{display:block;width:100%;touch-action:none;cursor:grab;user-select:none}svg:active{cursor:grabbing}.legend{font-size:13px;color:#36556d;justify-content:center;gap:22px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.steps{gap:5px;justify-content:flex-start}.steps button{flex:1;font-weight:600;white-space:nowrap;padding:8px}input{width:100%;accent-color:#094cb0;margin:15px 0 6px}p,footer{color:#4c6377;font-size:14px}h2{font-size:21px;font-weight:650;letter-spacing:-.015em;margin:15px 0 0}p{margin:6px 0 15px}nav{font-size:14px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;margin-top:10px}td,th{border-bottom:1px solid #dae4ec;padding:9px 0;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:12px;font-weight:500;color:#506477}td:last-child{color:#084eaf;font-weight:600}.formula{font-family:Georgia,serif;font-size:18px;padding:12px 0}footer{padding:16px 0}#detail{font-size:14px;color:#805218;min-height:42px}#stage{min-height:62px} @media(max-width:850px){.layout{grid-template-columns:1fr}aside{border:none;border-top:1px solid #d5e0ea}main{padding:16px 3%}section,aside{padding:12px}#stage{min-height:0}svg{max-height:420px}.legend{gap:10px}}
+</style>
+<main>
+<header><div><small>FUZIMIAO &nbsp; / &nbsp; 3D SCENARIO SLICE</small><h1>Generate compatible scenarios</h1></div><button id="reset">Reset view</button></header>
+<div class="layout"><section>
+<nav><b id="count"></b><span>Drag to rotate · Select a point</span></nav>
+<svg id="view" viewBox="0 0 620 475" tabindex="0" role="img" aria-label="Rotatable state space. Arrow keys rotate the view. Use the sample menu to select a point."></svg>
+<div class="legend"><span><i style="background:#273d53"></i>Outside</span><span><i style="background:#095fce"></i>Compatible</span><span><i style="background:#c47613"></i>Selected</span></div>
+</section><aside>
+<div class="steps"><button id="start">1 Sample</button><button id="end">2 Project</button><button id="replay" class="go">▶ Replay</button></div>
+<input aria-label="Projection progress" type="range" id="slide" min="0" max="100" value="100">
+<h2 id="heading"></h2><p id="stage"></p>
+<nav><label for="sample">Follow a sample</label><select id="sample"></select></nav>
+<table><thead><tr><th>State variable</th><th>Initial</th><th>Final</th></tr></thead><tbody id="values"></tbody></table>
+<div class="formula">z′ = z / max(1, d) &nbsp; · &nbsp; d = ‖A⁻¹z‖₂</div>
+<div id="detail"></div>
+</aside></div>
+<footer>Illustrative slice of a five-dimensional state. Southbound share = 55% · Secondary inflow multiplier = 1.05.</footer>
+<details><summary>How to read the plot</summary>
+<p>The box uses the Fuzimiao parameter bounds. The count, remaining dwell time and incoming pedestrian flow across both bridges are each scaled to [−1, 1]. The synthetic ellipsoid d ≤ 1 illustrates a Mahalanobis test, with the best fit at z = 0. A point outside moves toward the center until it reaches the boundary. The slider shows the motion, not a change in the observation threshold.</p>
+<p>Six face centers and 18 Latin hypercube samples give 24 distinct scenarios. An extra point (#25) on the ray of #03 demonstrates duplicate removal. The final states are continuous parameters before any rounding for simulation. This illustration uses synthetic observations and no measured outcomes.</p></details></main>
+<script>
+const data={
+  "note": "Illustrative 3D slice of five state variables, synthetic observation operator",
+  "bounds": [
+    [
+      16,
+      128
+    ],
+    [
+      60,
+      260
+    ],
+    [
+      24,
+      200
+    ]
+  ],
+  "fixed": [
+    0.55,
+    1.05
+  ],
+  "seed": 4236,
+  "A": [
+    [
+      0.78,
+      -0.28,
+      0.1
+    ],
+    [
+      0.51,
+      0.22,
+      -0.58
+    ],
+    [
+      0.65,
+      0.4,
+      0.27
+    ]
+  ],
+  "P": [
+    [
+      46,
+      20,
+      0
+    ],
+    [
+      9,
+      -20,
+      -36
+    ]
+  ],
+  "samples": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      -1.0,
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0,
+      -1.0
+    ],
+    [
+      0.8750079896777687,
+      0.9310533850131364,
+      -0.7054413350689617
+    ],
+    [
+      0.9118985554814616,
+      -0.9114920293117345,
+      -0.45697257511989076
+    ],
+    [
+      0.16000627636713372,
+      0.3459802699238599,
+      -0.4376773661060205
+    ],
+    [
+      0.3243329253980223,
+      -0.603593390838433,
+      0.8367753291051396
+    ],
+    [
+      -0.5550431744747908,
+      -0.1796815717144663,
+      -0.03877653818103155
+    ],
+    [
+      -0.7131959198814894,
+      0.7832213758929276,
+      0.9290227363332422
+    ],
+    [
+      -0.22810467118906963,
+      -0.35981806980369,
+      0.10155429335869104
+    ],
+    [
+      0.5677457174239509,
+      0.08904193197554955,
+      0.38628783591988736
+    ],
+    [
+      -0.12224852003685915,
+      0.5703754790864095,
+      0.5800499976910358
+    ],
+    [
+      -0.5740508495290757,
+      0.12611213787495035,
+      -0.11317234369861306
+    ],
+    [
+      -0.9197922483015295,
+      0.2916824486167746,
+      0.46129619283364254
+    ],
+    [
+      0.6708526309351432,
+      0.7268134384770655,
+      -0.8066067337887812
+    ],
+    [
+      0.021640869733370982,
+      -0.5016403732176353,
+      -0.9860824745445519
+    ],
+    [
+      -0.8596708942175239,
+      0.4989615959993303,
+      0.7582524849620369
+    ],
+    [
+      -0.3925125691382949,
+      -0.8858811622918326,
+      0.17972730870409515
+    ],
+    [
+      -0.02850427062505212,
+      -0.7413952339922532,
+      -0.5771002230702359
+    ],
+    [
+      0.3989723107719265,
+      -0.3046719673982944,
+      0.2329625676025897
+    ],
+    [
+      0.4747590732449949,
+      -0.03878290944642715,
+      -0.3268463757814737
+    ],
+    [
+      0.0,
+      0.0,
+      0.96
+    ]
+  ],
+  "projected": [
+    [
+      0.6348923494190502,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.715214978363,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.6189728095775728
+    ],
+    [
+      -0.6348923494190502,
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.715214978363,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0,
+      -0.6189728095775728
+    ],
+    [
+      0.34568472056870214,
+      0.36782627476502866,
+      -0.27869493040941307
+    ],
+    [
+      0.3772111629552758,
+      -0.37704300147686054,
+      -0.1890288732924146
+    ],
+    [
+      0.15414819323806883,
+      0.3333133844225697,
+      -0.42165330472185164
+    ],
+    [
+      0.197191588261279,
+      -0.3669795142055821,
+      0.5087520977452482
+    ],
+    [
+      -0.5550431744747908,
+      -0.1796815717144663,
+      -0.03877653818103155
+    ],
+    [
+      -0.28077406126213483,
+      0.308341986327286,
+      0.36574169791729894
+    ],
+    [
+      -0.22810467118906963,
+      -0.35981806980369,
+      0.10155429335869104
+    ],
+    [
+      0.5677457174239509,
+      0.08904193197554955,
+      0.38628783591988736
+    ],
+    [
+      -0.09936302015193738,
+      0.4635984975977296,
+      0.47146190066209337
+    ],
+    [
+      -0.5740508495290757,
+      0.12611213787495035,
+      -0.11317234369861306
+    ],
+    [
+      -0.4515007686149435,
+      0.14317890804705916,
+      0.2264376395953917
+    ],
+    [
+      0.2883850484363424,
+      0.31244139024574685,
+      -0.3467428035103677
+    ],
+    [
+      0.013306875452704094,
+      -0.3084564553411445,
+      -0.6063377690696286
+    ],
+    [
+      -0.3593913687183647,
+      0.20859434945429803,
+      0.31699270062254103
+    ],
+    [
+      -0.27780063836870594,
+      -0.626982093704046,
+      0.12720194209295685
+    ],
+    [
+      -0.02340111452591803,
+      -0.6086622951290054,
+      -0.4737812305616481
+    ],
+    [
+      0.3989723107719265,
+      -0.3046719673982944,
+      0.2329625676025897
+    ],
+    [
+      0.41945665614879957,
+      -0.034265273543756386,
+      -0.28877360241391925
+    ],
+    [
+      0.0,
+      0.0,
+      0.6189728095775727
+    ]
+  ],
+  "distance": [
+    1.5750701688483675,
+    1.3981810088608915,
+    1.615579851855633,
+    1.5750701688483675,
+    1.3981810088608915,
+    1.615579851855633,
+    2.5312313145870378,
+    2.417474998187106,
+    1.0380029308550998,
+    1.644760449762598,
+    0.8153908964370379,
+    2.5401061503884406,
+    0.652155690980896,
+    0.7139476773109237,
+    1.230322104238853,
+    0.88674045435624,
+    2.0371886655324,
+    2.326239292128996,
+    1.6262923486650154,
+    2.392018754605097,
+    1.412928967489771,
+    1.2180732073030993,
+    0.8035821859645309,
+    1.1318429837398436,
+    1.5509566577814078
+  ],
+  "rays": [
+    19,
+    7
+  ]
+}
+,{A,samples,projected,distance}=data;
+const el=id=>document.getElementById(id),svg=el('view'),slider=el('slide'),sel=el('sample'),{sin,cos,PI}=Math;
+let az=.414,tilt=.456,t=1,chosen=data.rays[0],frame=0,drag=null;
+samples.forEach((p,i)=>sel.add(new Option('#'+String(i+1).padStart(2,'0')+' · '+(i===24?'Extra':i<6?'Boundary':'LHS'),i)));
+let scale=144;
+const tr=p=>[310+scale*(cos(az)*p[0]+sin(az)*p[1]),234+scale*(sin(tilt)*(sin(az)*p[0]-cos(az)*p[1])-cos(tilt)*p[2]),cos(tilt)*(sin(az)*p[0]-cos(az)*p[1])+sin(tilt)*p[2]];
+function pos(p){return tr(p).slice(0,2).map(x=>x.toFixed(2)).join(',')}
+function ell(p){return A.map(row=>row.reduce((a,u,i)=>a+u*p[i],0))}
+function draw(){
+ scale=Math.min(144,209/(Math.abs(sin(tilt))*(Math.abs(sin(az))+Math.abs(cos(az)))+cos(tilt)));
+ let g='';
+ function path(pts,c,w=1,more=''){g+='<polyline points="'+pts.map(pos).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+more+'/>'}
+ function dot(p,r,c,edge,id){const [x,y]=tr(p);g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+edge+'" stroke-width="1.7" data-i="'+id+'"/>'}
+ for(let i=0;i<3;i++)for(let a of [-1,1])for(let b of [-1,1]){
+ let p=[a,b];p.splice(i,0,-1);let q=p.slice();q[i]=1;path([p,q],'#b3c5d3',1.3)}
+ const ring=(f,col='#368ed8',w=1)=>path(Array.from({length:81},(_,j)=>ell(f(j*PI/40))),col,w,'opacity=".55"');
+ let v=A[0].map((_,i)=>tr(A.map(row=>row[i]))),u=v.map(x=>x[0]-310),b=v.map(x=>x[1]-234);
+ let l=Math.hypot(...u),m=u.reduce((s,x,i)=>s+x*b[i],0)/l,n=Math.sqrt(b.reduce((s,x)=>s+x*x,0)-m*m);
+ g+='<circle transform="matrix('+[l,m,0,n,310,234].join(' ')+')" r="1" fill="#d9eeff"/>';
+ for(let a of [-.8,-.55,-.28,0,.28,.55,.8])ring(r=>[a,Math.sqrt(1-a*a)*cos(r),Math.sqrt(1-a*a)*sin(r)]);
+ for(let a of [0,.8,1.6,2.4])ring(r=>[cos(r),sin(r)*cos(a),sin(r)*sin(a)]);
+ for(const [a,p,txt] of [[[-1,-1,-1],[1,-1,-1],'x₁'],[[1,-1,-1],[1,1,-1],'x₂'],[[-1,-1,-1],[-1,-1,1],'x₃']]){
+ path([a,p],'#2b475f',2);let [x,y]=tr(a.map((r,i)=>(r+p[i])*.55));g+='<text x="'+x+'" y="'+y+'" font-size="20" font-style="italic" text-anchor="middle" fill="#19344a" stroke="white" stroke-width="4" paint-order="stroke">'+txt+'</text>'}
+ let pts=samples.map((p,i)=>({i,p:p.map((a,j)=>a+(projected[i][j]-a)*t)}));
+ if(t===1)pts.splice(chosen===24?2:24,1);
+ if(distance[chosen]>1){path([samples[chosen],projected[chosen]],'#af6305',2.2,'stroke-dasharray="5 3"');dot(samples[chosen],6.5,'white','#b9700f',chosen)}
+ pts.sort((a,b)=>tr(a.p)[2]-tr(b.p)[2]);for(let {p,i} of pts)if(i!==chosen)dot(p,5.6+tr(p)[2]*.8,distance[i]<=1||t>=1?'#095fce':'#273d53','white',i);
+ dot(pts.find(a=>a.i===chosen).p,8.2,'#c47613','white',chosen);svg.innerHTML=g;
+}
+function update(){
+ slider.value=Math.floor(t*100);sel.value=chosen;
+ el('count').textContent=t===1?'24 unique scenarios':'25 candidate points';
+ el('heading').textContent=t===1?'Project and deduplicate':t===0?'Sample the state space':'Move toward the best fit';
+ el('stage').textContent=t===1?'Each retained point represents one column of the control matrix. Samples #03 and #25 reach the same boundary point.':t===0?'Combine boundary points and Latin hypercube samples. The light blue ellipsoid marks states consistent with the observations.':'Only candidates outside the ellipsoid move. The dashed line shows the path of the selected exterior sample.';
+ const val=(x,i)=>{let [a,b]=data.bounds[i];return ((a+b+x*(b-a))/2).toFixed(1)};
+ el('values').innerHTML=['x₁  Blind-zone count','x₂  Dwell time left (s)','x₃  Bridge inflow (people/min)'].map((m,i)=>'<tr><td>'+m+'</td><td>'+val(samples[chosen][i],i)+'</td><td>'+val(projected[chosen][i],i)+'</td></tr>').join('')+'<tr><td>Normalized distance</td><td>'+distance[chosen].toFixed(3)+'</td><td>'+Math.min(1,distance[chosen]).toFixed(3)+'</td></tr>';
+ el('detail').textContent=(chosen===24||chosen===2)?'Same ray as '+(chosen===24?'#03':'#25')+'. The two projections form a single scenario.':distance[chosen]>1?'Initially outside. The boundary is at d = 1.':'Already compatible. This scenario stays in place.';
+ el('start').classList.toggle('active',t===0);el('end').classList.toggle('active',t===1);draw()
+}
+function set(x){cancelAnimationFrame(frame);t=x;update()}
+el('start').onclick=()=>set(0);el('end').onclick=()=>set(1);slider.oninput=()=>set(+slider.value/100);sel.onchange=()=>{chosen=+sel.value;update()};
+el('replay').onclick=()=>{set(0);let at=performance.now();function tick(now){t=Math.max(0,Math.min(1,(now-at-420)/2300));update();if(t<1)frame=requestAnimationFrame(tick)} frame=requestAnimationFrame(tick)};
+el('reset').onclick=()=>{az=.414;tilt=.456;draw()};
+function rotate(a,b){az+=a;tilt=Math.max(-.94,Math.min(.94,tilt+b));draw()}
+svg.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,i:e.target.dataset.i,move:0};svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{if(!drag)return;let a=e.clientX-drag.x,b=e.clientY-drag.y;drag.move+=Math.abs(a)+Math.abs(b);drag.x=e.clientX;drag.y=e.clientY;rotate(a*.009,b*.008)};
+svg.onpointerup=()=>{if(drag&&drag.move<5&&drag.i!=null){chosen=+drag.i;update()}drag=null};
+svg.onpointercancel=()=>drag=null;
+svg.onkeydown=e=>{let m={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(m){e.preventDefault();rotate(...m)}};update();
+</script></html>

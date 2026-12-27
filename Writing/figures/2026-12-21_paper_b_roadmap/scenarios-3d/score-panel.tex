@@ -1,0 +1,218 @@
+% Shared by roadmap.tex and score.tex
+\node[node-bar-title,roadMajor=queryDark,minimum width=\WidthBC,minimum height=\HeightBC,text width=\dimexpr\WidthBC*1000/1000-0mm\relax] (score) at ($(modelling)+(22.47163mm,48.2913mm)$) {\color{white}Active query score};
+\node[node-frame,roadAnchor,minimum width=\WidthBD,minimum height=\HeightBD,text width=\dimexpr\WidthBD*1000/1000-0mm\relax] (sensitivity) at ($(score)+(0mm,-14.779mm)$) {};
+\RoadPanel{sensitivity}{queryLine}{queryWash}{4.15mm}
+\node[node-sub,minimum width=\WidthBE,minimum height=\HeightBE,text width=\dimexpr\WidthBE*1000/1000-0mm\relax] (sens-title) at ($(sensitivity)+(0mm,8.53mm)$) {\color{queryText}Boundary weighting};
+\node[node-formula,minimum width=\WidthBF,minimum height=\HeightBF,text width=\dimexpr\WidthBF*1000/1000-0mm\relax] (triangle) at ($(sensitivity)+(0mm,1.17mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\colorlet{ocean}{queryPoint}
+\colorlet{marine}{queryPoint}
+\colorlet{pale}{queryWash}
+\colorlet{amber}{selectionGold}
+\definecolor{slate}{HTML}{475C70}
+
+% Three candidates on one component of the boundary sensitivity.
+\fill[queryWash!85] (69,76)--(187,12)--(305,76)--cycle;
+\draw[slate!75,dash pattern=on .65pt off .55pt,line width=.3pt] (24,12)--(187,12)--(187,76);
+\draw[direction] (24,77)--(24,1);
+\draw[direction] (24,76)--(344,76);
+\draw[flowline] (25,76)--(69,76)--(187,12)--(305,76)--(332,76);
+\foreach \x/\y in {98.5/60,175.2/18.4,234.2/37.6}{
+ \draw[slate!85,line width=.29pt] (\x,76)--(\x,\y);
+ \filldraw[fill=marine,draw=white,line width=.28pt] (\x,\y) circle[radius=.55mm];}
+\node[font=\FontD] at (72,28){$a(x,b)$};
+\node[font=\FontD] at (10,12){$1$};
+\node[font=\FontD] at (10,76){$0$};
+\foreach \x/\v in {69/-b,187/0,305/b}{\node[font=\FontD] at (\x,91){$\v$};}
+\node[font=\FontD] at (356,76){$x$};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (367,102);\end{tikzpicture}};
+\node[node-formula,minimum width=\WidthBG,minimum height=\HeightBG,text width=\dimexpr\WidthBG*1000/1000-0mm\relax] (sensitivity-definition) at ($(sensitivity)+(0mm,-7.36mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\colorlet{ocean}{queryPoint}
+\colorlet{marine}{queryPoint}
+\colorlet{pale}{queryWash}
+\colorlet{amber}{selectionGold}
+\definecolor{slate}{HTML}{475C70}
+
+\node[font=\FontH] at (66,11){$A_c$};
+\node[font=\FontH] at (175,11){$P_c^{\rm s}$};
+\node[font=\FontH] at (313,11){$\omega_c$};
+\node at (66,39){Sensitivity};
+\node at (175,39){Feasibility};
+\node at (313,39){Weight};
+\draw[direction] (239,23)--(274,23);
+
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (374,50);\end{tikzpicture}};
+\node[node-frame,roadAnchor,minimum width=\WidthBH,minimum height=\HeightBH,text width=\dimexpr\WidthBH*1000/1000-0mm\relax] (related) at ($(sensitivity)+(0mm,-22.551mm)$) {};
+\RoadPanel{related}{queryLine}{queryWash}{3.82mm}
+\node[node-sub,minimum width=\WidthBI,minimum height=\HeightBI,text width=\dimexpr\WidthBI*1000/1000-0mm\relax] (related-title) at ($(related)+(0mm,6.78mm)$) {\color{queryText}Variance reduction};
+\node[node-body,minimum width=\WidthBJ,minimum height=\HeightBJ,text width=\dimexpr\WidthBJ*1000/1000-0mm\relax] (variance-0) at ($(related)+(5.22068mm,1.33mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\colorlet{ocean}{queryPoint}
+\colorlet{marine}{queryPoint}
+\colorlet{pale}{queryWash}
+\colorlet{amber}{selectionGold}
+\definecolor{slate}{HTML}{475C70}
+\colorlet{vlow}{queryLight}
+\colorlet{vhigh}{queryPoint}
+% A common 0--1 scale across the two rows, in the same scenario order.
+\fill[vhigh!16!vlow] (0.0,1) rectangle ++(11.95,25);
+\fill[vhigh!34!vlow] (12.4,1) rectangle ++(11.95,25);
+\fill[vhigh!62!vlow] (24.8,1) rectangle ++(11.95,25);
+\fill[vhigh!43!vlow] (37.2,1) rectangle ++(11.95,25);
+\fill[vhigh!25!vlow] (49.6,1) rectangle ++(11.95,25);
+\fill[vhigh!32!vlow] (62.0,1) rectangle ++(11.95,25);
+\fill[vhigh!49!vlow] (74.4,1) rectangle ++(11.95,25);
+\fill[vhigh!68!vlow] (86.8,1) rectangle ++(11.95,25);
+\fill[vhigh!52!vlow] (99.2,1) rectangle ++(11.95,25);
+\fill[vhigh!77!vlow] (111.60000000000001,1) rectangle ++(11.95,25);
+\fill[vhigh!90!vlow] (124.0,1) rectangle ++(11.95,25);
+\fill[vhigh!99!vlow] (136.4,1) rectangle ++(11.95,25);
+\fill[vhigh!87!vlow] (148.8,1) rectangle ++(11.95,25);
+\fill[vhigh!72!vlow] (161.20000000000002,1) rectangle ++(11.95,25);
+\fill[vhigh!64!vlow] (173.6,1) rectangle ++(11.95,25);
+\fill[vhigh!50!vlow] (186.0,1) rectangle ++(11.95,25);
+\fill[vhigh!37!vlow] (198.4,1) rectangle ++(11.95,25);
+\fill[vhigh!19!vlow] (210.8,1) rectangle ++(11.95,25);
+\fill[vhigh!32!vlow] (223.20000000000002,1) rectangle ++(11.95,25);
+\fill[vhigh!57!vlow] (235.6,1) rectangle ++(11.95,25);
+\fill[vhigh!74!vlow] (248.0,1) rectangle ++(11.95,25);
+\fill[vhigh!41!vlow] (260.40000000000003,1) rectangle ++(11.95,25);
+\draw[draw=amber,line width=.66pt,-{Triangle[length=1mm,width=1.03mm]}] (142.4,-20)--(142.4,-1);
+\node[anchor=west,font=\FontD] at (153,-10.5){\color{amber}$c=(12,u_3)$};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (273,27);\end{tikzpicture}};
+\node[node-small,minimum width=\WidthBK,minimum height=\HeightBK,text width=\dimexpr\WidthBK*1000/1000-0mm\relax] (var-label-0) at ($(related)+(-14.41362mm,1.33mm)$) {Before};
+\node[node-body,minimum width=\WidthBJ,minimum height=\HeightBJ,text width=\dimexpr\WidthBJ*1000/1000-0mm\relax] (variance-1) at ($(related)+(5.22068mm,-2.04mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\colorlet{ocean}{queryPoint}
+\colorlet{marine}{queryPoint}
+\colorlet{pale}{queryWash}
+\colorlet{amber}{selectionGold}
+\definecolor{slate}{HTML}{475C70}
+\colorlet{vlow}{queryLight}
+\colorlet{vhigh}{queryPoint}
+% A common 0--1 scale across the two rows, in the same scenario order.
+\fill[vhigh!16!vlow] (0.0,1) rectangle ++(11.95,25);
+\fill[vhigh!34!vlow] (12.4,1) rectangle ++(11.95,25);
+\fill[vhigh!62!vlow] (24.8,1) rectangle ++(11.95,25);
+\fill[vhigh!43!vlow] (37.2,1) rectangle ++(11.95,25);
+\fill[vhigh!25!vlow] (49.6,1) rectangle ++(11.95,25);
+\fill[vhigh!31!vlow] (62.0,1) rectangle ++(11.95,25);
+\fill[vhigh!44!vlow] (74.4,1) rectangle ++(11.95,25);
+\fill[vhigh!52!vlow] (86.8,1) rectangle ++(11.95,25);
+\fill[vhigh!30!vlow] (99.2,1) rectangle ++(11.95,25);
+\fill[vhigh!25!vlow] (111.60000000000001,1) rectangle ++(11.95,25);
+\fill[vhigh!11!vlow] (124.0,1) rectangle ++(11.95,25);
+\fill[vhigh!4!vlow] (136.4,1) rectangle ++(11.95,25);
+\fill[vhigh!11!vlow] (148.8,1) rectangle ++(11.95,25);
+\fill[vhigh!24!vlow] (161.20000000000002,1) rectangle ++(11.95,25);
+\fill[vhigh!36!vlow] (173.6,1) rectangle ++(11.95,25);
+\fill[vhigh!38!vlow] (186.0,1) rectangle ++(11.95,25);
+\fill[vhigh!33!vlow] (198.4,1) rectangle ++(11.95,25);
+\fill[vhigh!18!vlow] (210.8,1) rectangle ++(11.95,25);
+\fill[vhigh!32!vlow] (223.20000000000002,1) rectangle ++(11.95,25);
+\fill[vhigh!57!vlow] (235.6,1) rectangle ++(11.95,25);
+\fill[vhigh!74!vlow] (248.0,1) rectangle ++(11.95,25);
+\fill[vhigh!41!vlow] (260.40000000000003,1) rectangle ++(11.95,25);
+
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (273,27);\end{tikzpicture}};
+\node[node-small,minimum width=\WidthBK,minimum height=\HeightBK,text width=\dimexpr\WidthBK*1000/1000-0mm\relax] (var-label-1) at ($(related)+(-14.41362mm,-2.04mm)$) {After (est.)};
+\node[node-formula,minimum width=\WidthBL,minimum height=\HeightBL,text width=\dimexpr\WidthBL*1000/1000-0mm\relax] (uncertainty) at ($(related)+(0mm,-6.06mm)$) {$\Delta V^\nu(c^\prime\mid c),\qquad c^\prime\in\mathcal C_u$};
+\node[node-frame,roadAnchor,minimum width=\WidthBM,minimum height=\HeightBM,text width=\dimexpr\WidthBM*1000/1000-0mm\relax] (gain) at ($(related)+(0mm,-22.5mm)$) {};
+\RoadPanel{gain}{queryLine}{queryWash}{3.97mm}
+\node[node-sub,minimum width=\WidthBN,minimum height=\HeightBN,text width=\dimexpr\WidthBN*1000/1000-0mm\relax] (gain-title) at ($(gain)+(0mm,8.52mm)$) {\color{queryText}Query efficiency};
+\node[node-formula,minimum width=\WidthBO,minimum height=\HeightBO,text width=\dimexpr\WidthBO*1000/1000-0mm\relax] (utility) at ($(gain)+(0mm,1.77mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\colorlet{ocean}{queryPoint}
+\colorlet{marine}{queryPoint}
+\colorlet{pale}{queryWash}
+\colorlet{amber}{selectionGold}
+\definecolor{slate}{HTML}{475C70}
+
+\node[font=\FontH] at (104,28){$\displaystyle\mathcal S(c)=\frac{G(c)}{q_c}$};
+\draw[slate!70,line width=.3pt] (193,12)--(224,12) (182,44)--(224,44);
+\node[anchor=west] at (233,12){Weighted gain};
+\node[anchor=west] at (233,44){New runs};
+\foreach \x/\t in {65/Baseline,193/Intervention,314/Cost}{\node[font=\FontG] at (\x,77){\t};}
+\draw[slate!45,line width=.28pt] (13,91)--(367,91);
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (380,92);\end{tikzpicture}};
+\node[node-body,minimum width=\WidthBP,minimum height=\HeightBP,text width=\dimexpr\WidthBP*1000/1000-0mm\relax] (baseline-0) at ($(gain)+(-4.99369mm,-4.75mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\colorlet{ocean}{queryPoint}
+\colorlet{marine}{queryPoint}
+\colorlet{pale}{queryWash}
+\colorlet{amber}{selectionGold}
+\definecolor{slate}{HTML}{475C70}
+
+\definecolor{simulated}{HTML}{CACED2}
+\fill[simulated] (13,5) rectangle ++(16,16);
+\node[anchor=west] at (37,13){Reuse};
+\fill[ocean] (150,5) rectangle ++(16,16);
+\node[anchor=west] at (174,13){New};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (248,26);\end{tikzpicture}};
+\node[node-body,minimum width=\WidthBQ,minimum height=\HeightBQ,text width=\dimexpr\WidthBQ*1000/1000-0mm\relax] (price-0) at ($(gain)+(12.37074mm,-4.75mm)$) {$q_c=1$};
+\node[node-body,minimum width=\WidthBP,minimum height=\HeightBP,text width=\dimexpr\WidthBP*1000/1000-0mm\relax] (baseline-1) at ($(gain)+(-4.99369mm,-8.02mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\colorlet{ocean}{queryPoint}
+\colorlet{marine}{queryPoint}
+\colorlet{pale}{queryWash}
+\colorlet{amber}{selectionGold}
+\definecolor{slate}{HTML}{475C70}
+
+\definecolor{simulated}{HTML}{CACED2}
+\fill[ocean] (13,5) rectangle ++(16,16);
+\node[anchor=west] at (37,13){New};
+\fill[ocean] (150,5) rectangle ++(16,16);
+\node[anchor=west] at (174,13){New};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (248,26);\end{tikzpicture}};
+\node[node-body,minimum width=\WidthBQ,minimum height=\HeightBQ,text width=\dimexpr\WidthBQ*1000/1000-0mm\relax] (price-1) at ($(gain)+(12.37074mm,-8.02mm)$) {$q_c=2$};
+\node[node-frame,roadAnchor,minimum width=\WidthBR,minimum height=\HeightBR,text width=\dimexpr\WidthBR*1000/1000-0mm\relax] (budget) at ($(gain)+(0mm,-20.89mm)$) {};
+\RoadPanel{budget}{queryLine}{queryWash}{4.18mm}
+\node[node-sub,minimum width=\WidthBS,minimum height=\HeightBS,text width=\dimexpr\WidthBS*1000/1000-0mm\relax] (limit) at ($(budget)+(0mm,4.93mm)$) {\color{queryText}Budget allocation};
+\node[node-math,minimum width=\WidthBT,minimum height=\HeightBT,text width=\dimexpr\WidthBT*1000/1000-0mm\relax] (balance) at ($(budget)+(0mm,-1.86mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\colorlet{ocean}{queryPoint}
+\colorlet{marine}{queryPoint}
+\colorlet{pale}{queryWash}
+\colorlet{amber}{selectionGold}
+\definecolor{slate}{HTML}{475C70}
+
+% A schematic partition. Segment widths are not estimates of the run counts.
+\begin{scope}\clip[rounded corners=.45mm] (4,2) rectangle (376,35);
+\fill[black!14] (4,2) rectangle (113,35);
+\fill[queryDark] (114,2) rectangle (190,35);
+\fill[queryFree] (191,2) rectangle (271,35);
+\fill[queryReserve] (272,2) rectangle (376,35);\end{scope}
+\node at (58.5,18.5){Used};
+\node at (152,18.5){\color{white}Query};
+\node at (231,18.5){Free};
+\node at (324,18.5){Reserved};
+\node[font=\FontH] at (190,64){$b_{\mathrm{used}}+q_c+b_{\mathrm{res}}\le B$};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (380,88);\end{tikzpicture}};
+\draw[edge-flow] (sensitivity.south) -- (related.north); % sensitivity-to-related
+\draw[edge-flow] (related.south) -- (gain.north); % related-to-gain
+\draw[edge-flow] (gain.south) -- (budget.north); % gain-to-budget

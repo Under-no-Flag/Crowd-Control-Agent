@@ -1,0 +1,193 @@
+% Shared by roadmap.tex and selection.tex
+\node[node-frame,roadAnchor,minimum width=\WidthT,minimum height=\HeightT,text width=\dimexpr\WidthT*1000/1000-0mm\relax] (decision) at ($(generation)+(0mm,-34.84237mm)$) {};
+\RoadPanel{decision}{scenarioLine}{scenarioWash}{4.16mm}
+\node[node-head,minimum width=\WidthU,minimum height=\HeightU,text width=\dimexpr\WidthU*1000/1000-0mm\relax] (hierarchy) at ($(decision)+(0mm,12.82472mm)$) {\color{scenarioText}Active simulation selection};
+\node[node-body,minimum width=\WidthV,minimum height=\HeightV,text width=\dimexpr\WidthV*1000/1000-0mm\relax] (cross) at ($(decision)+(0mm,9.30643mm)$) {Controls $\times$ compatible scenarios};
+\node[node-body,minimum width=\WidthX,minimum height=\HeightX,text width=\dimexpr\WidthX*1000/1000-0mm\relax] (query-grid) at ($(decision)+(0mm,-0.90794mm)$) {\resizebox{39.45586mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{simulated}{HTML}{CACED2}
+\definecolor{low}{HTML}{DBF2FF}
+\definecolor{mid}{HTML}{47ADF2}
+\definecolor{high}{HTML}{0056B5}
+\definecolor{picked}{HTML}{DF7906}
+% Rows u0 through u5. Columns 1 through 24. Gray denotes completed runs.
+\node at (19,9.0) {$u_0$};
+\fill[simulated] (42.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (54.5,1.0) rectangle ++(12,15.9);
+\fill[simulated] (67.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (79.5,1.0) rectangle ++(12,15.9);
+\fill[simulated] (92.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (104.5,1.0) rectangle ++(12,15.9);
+\fill[simulated] (117.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (129.5,1.0) rectangle ++(12,15.9);
+\fill[simulated] (142.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (154.5,1.0) rectangle ++(12,15.9);
+\fill[simulated] (167.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (179.5,1.0) rectangle ++(12,15.9);
+\fill[simulated] (192.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (204.5,1.0) rectangle ++(12,15.9);
+\fill[simulated] (217.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (229.5,1.0) rectangle ++(12,15.9);
+\fill[simulated] (242.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (254.5,1.0) rectangle ++(12,15.9);
+\fill[simulated] (267.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (279.5,1.0) rectangle ++(12,15.9);
+\fill[simulated] (292.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (304.5,1.0) rectangle ++(12,15.9);
+\fill[simulated] (317.0,1.0) rectangle ++(12,15.9);
+\fill[simulated] (329.5,1.0) rectangle ++(12,15.9);
+\node at (19,25.5) {$u_1$};
+\fill[mid!26!low] (42.0,17.5) rectangle ++(12,15.9);
+\fill[mid!31!low] (54.5,17.5) rectangle ++(12,15.9);
+\fill[simulated] (67.0,17.5) rectangle ++(12,15.9);
+\fill[mid!34!low] (79.5,17.5) rectangle ++(12,15.9);
+\fill[mid!37!low] (92.0,17.5) rectangle ++(12,15.9);
+\fill[mid!61!low] (104.5,17.5) rectangle ++(12,15.9);
+\fill[mid!67!low] (117.0,17.5) rectangle ++(12,15.9);
+\fill[mid!74!low] (129.5,17.5) rectangle ++(12,15.9);
+\fill[high!8!mid] (142.0,17.5) rectangle ++(12,15.9);
+\fill[high!30!mid] (154.5,17.5) rectangle ++(12,15.9);
+\fill[high!14!mid] (167.0,17.5) rectangle ++(12,15.9);
+\fill[high!34!mid] (179.5,17.5) rectangle ++(12,15.9);
+\fill[mid!93!low] (192.0,17.5) rectangle ++(12,15.9);
+\fill[simulated] (204.5,17.5) rectangle ++(12,15.9);
+\fill[mid!49!low] (217.0,17.5) rectangle ++(12,15.9);
+\fill[simulated] (229.5,17.5) rectangle ++(12,15.9);
+\fill[mid!36!low] (242.0,17.5) rectangle ++(12,15.9);
+\fill[mid!53!low] (254.5,17.5) rectangle ++(12,15.9);
+\fill[mid!60!low] (267.0,17.5) rectangle ++(12,15.9);
+\fill[mid!82!low] (279.5,17.5) rectangle ++(12,15.9);
+\fill[mid!61!low] (292.0,17.5) rectangle ++(12,15.9);
+\fill[mid!41!low] (304.5,17.5) rectangle ++(12,15.9);
+\fill[mid!49!low] (317.0,17.5) rectangle ++(12,15.9);
+\fill[mid!21!low] (329.5,17.5) rectangle ++(12,15.9);
+\node at (19,42.0) {$u_2$};
+\fill[mid!41!low] (42.0,34.0) rectangle ++(12,15.9);
+\fill[mid!44!low] (54.5,34.0) rectangle ++(12,15.9);
+\fill[mid!23!low] (67.0,34.0) rectangle ++(12,15.9);
+\fill[mid!23!low] (79.5,34.0) rectangle ++(12,15.9);
+\fill[mid!27!low] (92.0,34.0) rectangle ++(12,15.9);
+\fill[simulated] (104.5,34.0) rectangle ++(12,15.9);
+\fill[mid!13!low] (117.0,34.0) rectangle ++(12,15.9);
+\fill[mid!21!low] (129.5,34.0) rectangle ++(12,15.9);
+\fill[mid!19!low] (142.0,34.0) rectangle ++(12,15.9);
+\fill[mid!34!low] (154.5,34.0) rectangle ++(12,15.9);
+\fill[mid!59!low] (167.0,34.0) rectangle ++(12,15.9);
+\fill[mid!80!low] (179.5,34.0) rectangle ++(12,15.9);
+\fill[simulated] (192.0,34.0) rectangle ++(12,15.9);
+\fill[high!26!mid] (204.5,34.0) rectangle ++(12,15.9);
+\fill[high!40!mid] (217.0,34.0) rectangle ++(12,15.9);
+\fill[high!0!mid] (229.5,34.0) rectangle ++(12,15.9);
+\fill[mid!89!low] (242.0,34.0) rectangle ++(12,15.9);
+\fill[mid!76!low] (254.5,34.0) rectangle ++(12,15.9);
+\fill[mid!41!low] (267.0,34.0) rectangle ++(12,15.9);
+\fill[mid!33!low] (279.5,34.0) rectangle ++(12,15.9);
+\fill[simulated] (292.0,34.0) rectangle ++(12,15.9);
+\fill[mid!54!low] (304.5,34.0) rectangle ++(12,15.9);
+\fill[mid!37!low] (317.0,34.0) rectangle ++(12,15.9);
+\fill[mid!40!low] (329.5,34.0) rectangle ++(12,15.9);
+\node at (19,58.5) {$u_3$};
+\fill[mid!30!low] (42.0,50.5) rectangle ++(12,15.9);
+\fill[mid!21!low] (54.5,50.5) rectangle ++(12,15.9);
+\fill[mid!24!low] (67.0,50.5) rectangle ++(12,15.9);
+\fill[mid!46!low] (79.5,50.5) rectangle ++(12,15.9);
+\fill[mid!73!low] (92.0,50.5) rectangle ++(12,15.9);
+\fill[mid!60!low] (104.5,50.5) rectangle ++(12,15.9);
+\fill[mid!56!low] (117.0,50.5) rectangle ++(12,15.9);
+\fill[mid!73!low] (129.5,50.5) rectangle ++(12,15.9);
+\fill[mid!66!low] (142.0,50.5) rectangle ++(12,15.9);
+\fill[mid!67!low] (154.5,50.5) rectangle ++(12,15.9);
+\fill[mid!86!low] (167.0,50.5) rectangle ++(12,15.9);
+\fill[high] (179.5,50.5) rectangle ++(12,15.9);
+\fill[high!37!mid] (192.0,50.5) rectangle ++(12,15.9);
+\fill[high!66!mid] (204.5,50.5) rectangle ++(12,15.9);
+\fill[high!72!mid] (217.0,50.5) rectangle ++(12,15.9);
+\fill[high!42!mid] (229.5,50.5) rectangle ++(12,15.9);
+\fill[high!56!mid] (242.0,50.5) rectangle ++(12,15.9);
+\fill[high!40!mid] (254.5,50.5) rectangle ++(12,15.9);
+\fill[high!0!mid] (267.0,50.5) rectangle ++(12,15.9);
+\fill[simulated] (279.5,50.5) rectangle ++(12,15.9);
+\fill[mid!61!low] (292.0,50.5) rectangle ++(12,15.9);
+\fill[mid!43!low] (304.5,50.5) rectangle ++(12,15.9);
+\fill[simulated] (317.0,50.5) rectangle ++(12,15.9);
+\fill[mid!39!low] (329.5,50.5) rectangle ++(12,15.9);
+\node at (19,75.0) {$u_4$};
+\fill[mid!26!low] (42.0,67.0) rectangle ++(12,15.9);
+\fill[mid!31!low] (54.5,67.0) rectangle ++(12,15.9);
+\fill[mid!56!low] (67.0,67.0) rectangle ++(12,15.9);
+\fill[mid!64!low] (79.5,67.0) rectangle ++(12,15.9);
+\fill[mid!73!low] (92.0,67.0) rectangle ++(12,15.9);
+\fill[mid!86!low] (104.5,67.0) rectangle ++(12,15.9);
+\fill[mid!89!low] (117.0,67.0) rectangle ++(12,15.9);
+\fill[mid!92!low] (129.5,67.0) rectangle ++(12,15.9);
+\fill[high!16!mid] (142.0,67.0) rectangle ++(12,15.9);
+\fill[mid!97!low] (154.5,67.0) rectangle ++(12,15.9);
+\fill[high!14!mid] (167.0,67.0) rectangle ++(12,15.9);
+\fill[mid!76!low] (179.5,67.0) rectangle ++(12,15.9);
+\fill[simulated] (192.0,67.0) rectangle ++(12,15.9);
+\fill[mid!31!low] (204.5,67.0) rectangle ++(12,15.9);
+\fill[mid!21!low] (217.0,67.0) rectangle ++(12,15.9);
+\fill[mid!19!low] (229.5,67.0) rectangle ++(12,15.9);
+\fill[mid!24!low] (242.0,67.0) rectangle ++(12,15.9);
+\fill[mid!36!low] (254.5,67.0) rectangle ++(12,15.9);
+\fill[mid!40!low] (267.0,67.0) rectangle ++(12,15.9);
+\fill[mid!24!low] (279.5,67.0) rectangle ++(12,15.9);
+\fill[mid!29!low] (292.0,67.0) rectangle ++(12,15.9);
+\fill[simulated] (304.5,67.0) rectangle ++(12,15.9);
+\fill[mid!34!low] (317.0,67.0) rectangle ++(12,15.9);
+\fill[mid!49!low] (329.5,67.0) rectangle ++(12,15.9);
+\node at (19,91.5) {$u_5$};
+\fill[mid!49!low] (42.0,83.5) rectangle ++(12,15.9);
+\fill[mid!60!low] (54.5,83.5) rectangle ++(12,15.9);
+\fill[mid!64!low] (67.0,83.5) rectangle ++(12,15.9);
+\fill[mid!57!low] (79.5,83.5) rectangle ++(12,15.9);
+\fill[mid!76!low] (92.0,83.5) rectangle ++(12,15.9);
+\fill[mid!87!low] (104.5,83.5) rectangle ++(12,15.9);
+\fill[mid!86!low] (117.0,83.5) rectangle ++(12,15.9);
+\fill[mid!82!low] (129.5,83.5) rectangle ++(12,15.9);
+\fill[simulated] (142.0,83.5) rectangle ++(12,15.9);
+\fill[mid!40!low] (154.5,83.5) rectangle ++(12,15.9);
+\fill[mid!40!low] (167.0,83.5) rectangle ++(12,15.9);
+\fill[mid!24!low] (179.5,83.5) rectangle ++(12,15.9);
+\fill[mid!27!low] (192.0,83.5) rectangle ++(12,15.9);
+\fill[mid!17!low] (204.5,83.5) rectangle ++(12,15.9);
+\fill[mid!11!low] (217.0,83.5) rectangle ++(12,15.9);
+\fill[simulated] (229.5,83.5) rectangle ++(12,15.9);
+\fill[mid!21!low] (242.0,83.5) rectangle ++(12,15.9);
+\fill[mid!31!low] (254.5,83.5) rectangle ++(12,15.9);
+\fill[mid!49!low] (267.0,83.5) rectangle ++(12,15.9);
+\fill[mid!67!low] (279.5,83.5) rectangle ++(12,15.9);
+\fill[mid!77!low] (292.0,83.5) rectangle ++(12,15.9);
+\fill[mid!82!low] (304.5,83.5) rectangle ++(12,15.9);
+\fill[mid!69!low] (317.0,83.5) rectangle ++(12,15.9);
+\fill[mid!61!low] (329.5,83.5) rectangle ++(12,15.9);
+% Reuse the baseline in scenario 12. Only the intervention needs a run.
+\draw[draw=picked,line width=.53pt] (179.5,1) rectangle ++(12,15.9);
+\draw[draw=picked,line width=.66pt,dash pattern=on 1.1pt off .68pt,preaction={draw=white,solid,line width=1.08pt}] (185.5,16.9) -- (185.5,50.5);
+\draw[draw=picked,line width=.83pt] (179.5,50.5) rectangle ++(12,15.9);
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (348,102);\end{tikzpicture}}};
+\node[node-small,minimum width=\WidthY,minimum height=\HeightY,text width=\dimexpr\WidthY*1000/1000-0mm\relax] (score-legend) at ($(decision)+(0mm,-11.00883mm)$) {\resizebox{40.59079mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{simulated}{HTML}{CACED2}
+\definecolor{low}{HTML}{DBF2FF}
+\definecolor{mid}{HTML}{47ADF2}
+\definecolor{high}{HTML}{0056B5}
+\definecolor{picked}{HTML}{DF7906}
+\fill[simulated] (3,6) rectangle ++(14,14);
+\node[anchor=west] at (22,13){Simulated};
+\node at (158,13){Query score};
+\node at (229,13){Low};
+\shade[left color=low,right color=high,middle color=mid] (250,7) rectangle (312,19);
+\node at (336,13){High};
+\node[anchor=west] at (3,43){\textbf{Selected pair}};
+\node at (202,43){\resizebox{16.4mm}{!}{$(12,u_0)\ \textcolor{picked}{\longleftrightarrow}\ (12,u_3)$}};
+\node at (328,43){$q_c=1$};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (358,57);\end{tikzpicture}}};
+\node[node-tiny,minimum width=\WidthBU,minimum height=\HeightBU,text width=\dimexpr\WidthBU*1000/1000-0mm\relax] (scenario-header) at ($(decision)+(0mm,6.35561mm)$) {\resizebox{41.49874mm}{!}{\begin{tikzpicture}[x=0.113493mm,y=-0.113493mm,draw=black,line width=.42pt,inner sep=0pt,outer sep=0pt,>=Triangle,every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=black},arr/.style={-{Triangle[length=1mm,width=.82mm]},line width=.51pt},pt/.style={fill=blue!85!cyan,draw=none}]
+\definecolor{simulated}{HTML}{CACED2}
+\definecolor{low}{HTML}{DBF2FF}
+\definecolor{mid}{HTML}{47ADF2}
+\definecolor{high}{HTML}{0056B5}
+\definecolor{picked}{HTML}{DF7906}
+\node at (24,10){\resizebox{5.3mm}{!}{Scenario}};
+\foreach \x/\i in {57/1,69.5/2,82/3,137/\cdots,268/\cdots,344.5/N}{\node at (\x,10){$\i$};}
+\node at (194.5,10){\color{picked}\bfseries 12};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (366,21);\end{tikzpicture}}};

@@ -1,0 +1,188 @@
+% Shared by roadmap.tex and surrogate.tex
+\node[node-bar-sub,roadMajor=modelDark,minimum width=\WidthAE,minimum height=\HeightAE,text width=\dimexpr\WidthAE*1000/1000-0mm\relax] (macro) at ($(modelling)+(-22.24464mm,48.51828mm)$) {\color{white}\resizebox{36.2mm}{!}{Physics-guided surrogate modeling}};
+\node[node-frame,roadAnchor,minimum width=\WidthAF,minimum height=\HeightAF,text width=\dimexpr\WidthAF*1000/1000-0mm\relax] (transfer) at ($(macro)+(0mm,-13.50567mm)$) {};
+\RoadPanel{transfer}{modelLine}{modelWash}{3.08mm}
+\node[node-sub,minimum width=\WidthAG,minimum height=\HeightAG,text width=\dimexpr\WidthAG*1000/1000-0mm\relax] (risk) at ($(transfer)+(0mm,8.73897mm)$) {Load redistribution};
+\node[node-label,minimum width=\WidthAH,minimum height=\HeightAH,text width=\dimexpr\WidthAH*1000/1000-0mm\relax] (base) at ($(transfer)+(-10.21438mm,6.01513mm)$) {Status quo $u_0$};
+\node[node-label,minimum width=\WidthAH,minimum height=\HeightAH,text width=\dimexpr\WidthAH*1000/1000-0mm\relax] (controlled) at ($(transfer)+(10.21438mm,6.01513mm)$) {Control $u_1$};
+\node[node-body,minimum width=\WidthAI,minimum height=\HeightAI,text width=\dimexpr\WidthAI*1000/1000-0mm\relax] (baseline-bridges) at ($(transfer)+(-10.21438mm,1.51mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\definecolor{ocean}{HTML}{0059C9}
+\definecolor{marine}{HTML}{063D83}
+\definecolor{pale}{HTML}{B7E2FF}
+\definecolor{amber}{HTML}{D37506}
+\definecolor{slate}{HTML}{475C70}
+% North is up. Wende is on the left, Wenyuan on the right.
+\fill[slate!6] (0,0) rectangle (162,66);
+\fill[pale!68] (0,14) rectangle (162,47);
+\draw[slate!65,line width=.26pt] (0,14)--(162,14) (0,47)--(162,47);
+\foreach \a in {32,130}{
+ \fill[white] (\a-26,14) rectangle (\a+26,47);
+ \draw[slate,line width=.39pt] (\a-26,13)--(\a-26,48) (\a+26,13)--(\a+26,48);}
+\draw[slate!80,line width=.33pt] (0,0) rectangle (162,66);
+
+\foreach \a in {32,130}{
+ \draw[direction] (\a-21,17)--(\a-21,44);
+ \draw[direction] (\a+21,44)--(\a+21,17);}
+\foreach \a in {23,32,41}{\foreach \b in {11,20,29,38,47,56}{\fill[ocean] (\a,\b) circle[radius=.285mm];}}
+\foreach \a/\b in {125/10,134/18,125/27,134/36,125/45,134/55}{\fill[ocean] (\a,\b) circle[radius=.285mm];}
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (162,66);\end{tikzpicture}};
+\node[node-body,minimum width=\WidthAI,minimum height=\HeightAI,text width=\dimexpr\WidthAI*1000/1000-0mm\relax] (control-bridges) at ($(transfer)+(10.21438mm,1.51mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\definecolor{ocean}{HTML}{0059C9}
+\definecolor{marine}{HTML}{063D83}
+\definecolor{pale}{HTML}{B7E2FF}
+\definecolor{amber}{HTML}{D37506}
+\definecolor{slate}{HTML}{475C70}
+% North is up. Wende is on the left, Wenyuan on the right.
+\fill[slate!6] (0,0) rectangle (162,66);
+\fill[pale!68] (0,14) rectangle (162,47);
+\draw[slate!65,line width=.26pt] (0,14)--(162,14) (0,47)--(162,47);
+\foreach \a in {32,130}{
+ \fill[white] (\a-26,14) rectangle (\a+26,47);
+ \draw[slate,line width=.39pt] (\a-26,13)--(\a-26,48) (\a+26,13)--(\a+26,48);}
+\draw[slate!80,line width=.33pt] (0,0) rectangle (162,66);
+
+\draw[direction] (11,17)--(11,44);
+\draw[direction] (151,44)--(151,17);
+\foreach \a/\b in {28/9,36/18,28/27,36/36,28/45,36/55}{\fill[ocean] (\a,\b) circle[radius=.285mm];}
+\foreach \a in {125,135}{\foreach \b in {7,16,25,34,43}{\fill[ocean] (\a,\b) circle[radius=.285mm];}}
+\filldraw[fill=amber!12,draw=amber,line width=.38pt] (110,48) rectangle (150,65);
+\foreach \a in {115,125,135,145}{\foreach \b in {52.5,60.5}{\fill[marine] (\a,\b) circle[radius=.275mm];}}
+\node[font=\FontF] at (81,32){\resizebox{4.02mm}{!}{Queue}};
+\draw[amber,line width=.39pt] (81,41)--(81,56)--(110,56);
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (162,66);\end{tikzpicture}};
+\node[node-label,minimum width=\WidthAJ,minimum height=\HeightAJ,text width=\dimexpr\WidthAJ*1000/1000-0mm\relax] (feature) at ($(transfer)+(0mm,-5.95mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\definecolor{ocean}{HTML}{0059C9}
+\definecolor{marine}{HTML}{063D83}
+\definecolor{pale}{HTML}{B7E2FF}
+\definecolor{amber}{HTML}{D37506}
+\definecolor{slate}{HTML}{475C70}
+
+\node[anchor=west] at (1,10){Bottleneck relief};
+\node[anchor=west] at (1,32.5){Peak increase elsewhere};
+\node[anchor=west] at (1,55){Net peak deviation change};
+\foreach \a in {10,32.5,55}{\draw[slate!20,line width=.25pt] (254,\a)--(342,\a);}
+\fill[modelPoint!70!cyan] (293,4) rectangle (338,16);
+\fill[modelPoint!70!cyan] (293,26.5) rectangle (327,38.5);
+\fill[teal!85!black] (293,49) rectangle (270,61);
+\draw[slate,line width=.37pt] (293,0)--(293,65);
+\node[font=\FontH] at (359,32.5){$\phi_c$};
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (371,65);\end{tikzpicture}};
+\node[node-frame,roadAnchor,minimum width=\WidthAK,minimum height=\HeightAK,text width=\dimexpr\WidthAK*1000/1000-0mm\relax] (residual) at ($(transfer)+(0mm,-21.56368mm)$) {};
+\RoadPanel{residual}{modelLine}{modelWash}{3.18mm}
+\node[node-sub,minimum width=\WidthAL,minimum height=\HeightAL,text width=\dimexpr\WidthAL*1000/1000-0mm\relax] (prior) at ($(residual)+(0mm,8.51198mm)$) {Residual learning};
+\node[node-math,minimum width=\WidthAM,minimum height=\HeightAM,text width=\dimexpr\WidthAM*1000/1000-0mm\relax] (residuals) at ($(residual)+(0mm,1.7024mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\colorlet{ocean}{modelCurve}
+\colorlet{marine}{modelPoint}
+\colorlet{pale}{modelBounds}
+\definecolor{amber}{HTML}{D37506}
+\definecolor{slate}{HTML}{475C70}
+
+% Illustrative one-dimensional slice. Positive transformed deviations are above zero.
+\node[rotate=90] at (9,40){$\psi_\nu(m)$};
+\begin{scope}[shift={(19,0)},xscale=.92]
+\draw[ink0,line width=.32pt] (22,2)--(22,79)--(247,79);
+\draw[slate!65,line width=.34pt] (22,41)--(247,41);
+\node at (11,41){$0$};
+\node[font=\FontF] at (134,92){Blind-zone count $x_1$};
+\fill[pale!92] (23,46) .. controls (50,56) and (67,33) .. (90,36)
+ .. controls (111,39) and (125,52) .. (143,39)
+ .. controls (167,24) and (176,5) .. (194,7)
+ .. controls (212,9) and (226,4) .. (245,3)
+ -- (245,32) .. controls (226,24) and (212,19) .. (194,22)
+ .. controls (176,25) and (167,49) .. (143,55)
+ .. controls (125,68) and (111,55) .. (90,52)
+ .. controls (67,49) and (50,62) .. (23,75) -- cycle;
+\draw[slate!65,line width=.28pt] (22,41)--(247,41);
+\draw[slate,dash pattern=on 1.25pt off .78pt,line width=.48pt] (23,50)
+ .. controls (50,55) and (67,56) .. (90,57)
+ .. controls (111,58) and (125,45) .. (143,42)
+ .. controls (167,38) and (176,40) .. (194,41)
+ .. controls (212,42) and (226,33) .. (245,29);
+\draw[flowline] (23,61) .. controls (50,59) and (67,41) .. (90,44)
+ .. controls (111,47) and (125,60) .. (143,47)
+ .. controls (167,37) and (176,15) .. (194,14)
+ .. controls (212,13) and (226,12) .. (245,17);
+\foreach \x/\p/\q in {44/53/59,90/57/42,143/42/50,194/41/13,226/35/16}{
+ \draw[marine,line width=.43pt] (\x,\p)--(\x,\q);
+ \filldraw[fill=marine,draw=white,line width=.21pt] (\x,\q) circle[radius=.465mm];}
+\node[font=\FontD] at (207,29){$y$};
+\end{scope}
+\draw[slate,dash pattern=on 1.25pt off .78pt,line width=.48pt] (252,12)--(276,12);
+\fill[marine] (264,37) circle[radius=.465mm];
+\draw[flowline] (252,62)--(276,62);
+\fill[pale!92] (252,81) rectangle (276,93);
+\foreach \a/\b in {12/Prior,37/Micro sim.,62/Corrected,87/Bounds}{\node[anchor=west] at (282,\a){\b};}
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (373,101);\end{tikzpicture}};
+\node[node-formula,minimum width=\WidthAN,minimum height=\HeightAN,text width=\dimexpr\WidthAN*1000/1000-0mm\relax] (residual-legend) at ($(residual)+(0mm,-4.63mm)$) {\resizebox{34.8mm}{!}{$y_{\nu,c}=\psi_\nu(m^{\mathrm{mic}}_{\nu,c})-p_{\nu,c},\quad \nu\in\{H,S\}$}};
+\node[node-formula,minimum width=\WidthAO,minimum height=\HeightAO,text width=\dimexpr\WidthAO*1000/1000-0mm\relax] (residual-math) at ($(residual)+(0mm,-7.82mm)$) {$\widehat m_{\nu,c}=p_{\nu,c}+\widehat f_\nu(c)$};
+\node[node-frame,roadAnchor,minimum width=\WidthAP,minimum height=\HeightAP,text width=\dimexpr\WidthAP*1000/1000-0mm\relax] (rkhs) at ($(residual)+(0mm,-21.79067mm)$) {};
+\RoadPanel{rkhs}{modelLine}{modelWash}{3.39mm}
+\node[node-sub,minimum width=\WidthAQ,minimum height=\HeightAQ,text width=\dimexpr\WidthAQ*1000/1000-0mm\relax] (rkhs-title) at ($(rkhs)+(0mm,8.28499mm)$) {Hierarchical RKHS relaxation};
+\node[node-tiny,minimum width=\WidthAR,minimum height=\HeightAR,text width=\dimexpr\WidthAR*1000/1000-0mm\relax] (kernels) at ($(rkhs)+(0mm,2.04288mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\definecolor{ocean}{HTML}{0059C9}
+\definecolor{marine}{HTML}{063D83}
+\definecolor{pale}{HTML}{B7E2FF}
+\definecolor{amber}{HTML}{D37506}
+\definecolor{slate}{HTML}{475C70}
+
+% Matrices have the same three groups of two samples.
+\foreach \a in {4,152}{
+ \foreach \i in {0,...,5}{\foreach \j in {0,...,5}{
+  \pgfmathtruncatemacro{\same}{int(floor(\i/2)==floor(\j/2))}
+  \pgfmathtruncatemacro{\tone}{ifthenelse(\i==\j,96,ifthenelse(\same,61,ifthenelse(\a>100,0,34-4*abs(\i-\j))))}
+  \fill[ocean!\tone!white] (\a+9.8*\i,14+9.8*\j) rectangle ++(9.4,9.4);}}
+ \draw[slate,line width=.33pt] (\a,14) rectangle ++(58.8,58.8);}
+\foreach \x in {107.5,255}{
+ \node[font=\FontF] at (\x,11){If};
+ \node[font=\FontF] at (\x,31){\resizebox{7.52mm}{!}{infeasible}};
+ \draw[direction] (\x-26,52)--(\x+26,52);}
+% Two-dimensional slice of the residual function space.
+\begin{scope}[shift={(335,43)},rotate=25]
+ \fill[slate!13] (20,-32) rectangle (30,32);
+ \begin{scope}\clip (0,0) circle[radius=3.57mm];\fill[teal!78!black] (20,-32) rectangle (30,32);\end{scope}
+ \draw[slate,line width=.31pt] (20,-32)--(20,32) (30,-32)--(30,32);
+ \filldraw[fill=pale,draw=ocean,line width=.39pt] (0,0) circle[radius=1.68mm];
+ \draw[limit] (0,0) circle[radius=3.57mm];
+\end{scope}
+\node at (335,43){$R_0$};
+\node at (279,75){$R_u$};
+\draw[amber,line width=.28pt] (295,72)--(310,68);
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (375,87);\end{tikzpicture}};
+\node[node-tiny,minimum width=\WidthAS,minimum height=\HeightAS,text width=\dimexpr\WidthAS*1000/1000-0mm\relax] (kernel-labels) at ($(rkhs)+(0mm,-4.31274mm)$) {\begin{tikzpicture}[x=.1mm,y=-.1mm,inner sep=0pt,outer sep=0pt,line width=.4pt,
+ every node/.style={minimum size=0pt,inner sep=0pt,outer sep=0pt,draw=none,fill=none,text width=,align=center,text=ink0,font=\FontF},
+ direction/.style={draw=ink0,-{Triangle[length=.83mm,width=.7mm]},line width=.48pt},
+ flowline/.style={draw=ocean,line width=.55pt,line cap=round},
+ limit/.style={draw=amber,dash pattern=on .8pt off .55pt,line width=.48pt}]
+\definecolor{ocean}{HTML}{0059C9}
+\definecolor{marine}{HTML}{063D83}
+\definecolor{pale}{HTML}{B7E2FF}
+\definecolor{amber}{HTML}{D37506}
+\definecolor{slate}{HTML}{475C70}
+
+\foreach \a/\b in {40/Joint fit,182/Per control,327/Expand $R$}{
+ \node[font=\FontG] at (\a,12){\b};}
+\pgfresetboundingbox\path[use as bounding box] (0,0) rectangle (376,25);\end{tikzpicture}};
+\node[node-formula,minimum width=\WidthAT,minimum height=\HeightAT,text width=\dimexpr\WidthAT*1000/1000-0mm\relax] (norm) at ($(rkhs)+(0mm,-7.71753mm)$) {\resizebox{36.4mm}{!}{$\phi_c^{\mathsf T}\phi_{c^\prime}\qquad R_u=\max\{R_0,\omega R_{\min,u}\}$}};
+\draw[edge-flow] (baseline-bridges.east) -- (control-bridges.west); % redistribute
+\draw[edge-flow,-{Triangle[length=.73mm,width=.88mm]}] (transfer.south) -- (residual.north);
+\draw[edge-flow,-{Triangle[length=.73mm,width=.88mm]}] (residual.south) -- (rkhs.north);
