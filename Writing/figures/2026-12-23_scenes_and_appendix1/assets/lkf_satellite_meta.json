@@ -1,0 +1,13 @@
+{
+  "scene": "lkf",
+  "image": "lkf_satellite.png",
+  "width_px": 1807,
+  "height_px": 1707,
+  "bounds_local_m": [
+    -75,
+    -90,
+    178,
+    149
+  ],
+  "attribution": "Aerial Photo: Lands Dept CSDI, HKSAR Gov."
+}

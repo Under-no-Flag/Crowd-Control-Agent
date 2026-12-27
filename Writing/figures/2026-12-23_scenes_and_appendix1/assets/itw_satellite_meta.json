@@ -1,0 +1,13 @@
+{
+  "scene": "itw",
+  "image": "itw_satellite.png",
+  "width_px": 1800,
+  "height_px": 1382,
+  "bounds_local_m": [
+    -120.0,
+    -90.0,
+    160.0,
+    125.0
+  ],
+  "attribution": "Imagery: Maxar / Mapbox"
+}
