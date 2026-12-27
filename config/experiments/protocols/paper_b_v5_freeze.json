@@ -1,0 +1,81 @@
+{
+  "schema": "paper_b_v5_evaluation_and_method_freeze_v1",
+  "frozen_date": "2026-12-25",
+  "method_id": "ours_physres_active_v5",
+  "upstream_v4_freeze": {
+    "path": "config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json",
+    "sha256": "64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981",
+    "status": "immutable_retained_readonly"
+  },
+  "frozen_v5_sources": {
+    "src/crowd_control_agent/methods/assessment/paper_b_v2/physres_v5.py": "467d76b3f55a30fc27654b3777eea1768786e7a25331af41680333217aba9329",
+    "src/crowd_control_agent/methods/assessment/paper_b_v2/v5_gate.py": "9b75617c0a131c7da99afb22ebe4b9b0a3ea690da68734822b3cebd6dbc8becd",
+    "src/crowd_control_agent/methods/assessment/paper_b_v2/step0_sandbox.py": "4140823f6ec50a1aa28d89b814e741f64f57638e897aeae5c8f2ea6e062001ab",
+    "config/experiments/presets/paper_b_v5_champion_eval.json": "796c42f5c17f6af71b639418ead553ce162d6b123890cf123088395d8644e176"
+  },
+  "reporting_methods_sha256": "b9e47e144caa1d638c60d183ba77ac3a74613405b9f00e340e33850a4fa0c8e7",
+  "champion_spec": {
+    "variant": "V5",
+    "min_box_support": 7,
+    "dead_arm": true,
+    "dead_arm_min_seed0_rejections": 2,
+    "dead_arm_acquisition_factor": 0.25,
+    "checkpoints_b32": [
+      24
+    ],
+    "checkpoints_b_gt_32": [
+      24,
+      36,
+      48,
+      60,
+      76
+    ],
+    "fwer_guard": false,
+    "lock_c1": "none",
+    "closed_loop_rkhs_assimilation": "feasibility_preserving"
+  },
+  "validation_scope_70h": {
+    "scenes": {
+      "fzm": 24,
+      "itw": 22,
+      "lkf": 24
+    },
+    "total_histories": 70,
+    "budgets": [
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96
+    ],
+    "tracks": [
+      "n15",
+      "n00"
+    ],
+    "taxonomies": [
+      "Tax-S",
+      "Tax-H"
+    ],
+    "deliveries": [
+      "仅直接下发",
+      "含即时条件触发"
+    ],
+    "variants": [
+      "V5",
+      "V5a"
+    ],
+    "mode": "M-Mitig",
+    "cache_misses": 0,
+    "missing_histories": 0,
+    "sealed_archive_manifest": "out/paper_b_v5_sealed_70h/manifest.json",
+    "sealed_archive_manifest_sha256": "000ae6878271f4e64d64bc1d20b9adc70eeef9b31a8cd859a8910219390db7b4"
+  },
+  "prospective_blind_holdout": {
+    "scene": "bund_v2",
+    "status": "unopened_pending_rebuild",
+    "truth_viewed": false,
+    "calibration_or_validation_touched": false
+  }
+}

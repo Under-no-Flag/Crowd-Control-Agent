@@ -1529,56 +1529,62 @@ def fidelity(truth, prediction):
     return result
 
 
-def deep_proxy(ctx, worker, task, cells, samples):
+def proxy_requests(ctx, task, cells, samples):
     adapter = ctx.adapter
     bounds = adapter.feature_bounds
     features = [deep_ens._encode(task, w, a, bounds, deep_ens._context(adapter, task)) for w, a in cells]
-    loaded = worker.request(
-        "load",
-        path=str(ctx.path("b5_checkpoint").resolve()),
-        binding=deep_ens._binding(adapter, bounds),
-        inputs=len(features[0]),
-    )
+    yield "load", dict(path=str(ctx.path("b5_checkpoint").resolve()),
+                       binding=deep_ens._binding(adapter, bounds), inputs=len(features[0]))
+    if samples:
+        yield "update", dict(records=[(features[i], deep_ens._target(row)) for i, row in samples],
+                             epochs=12, lr=0.001)
+    yield "predict", dict(features=features, arms=len(task.actions))
+
+
+def deep_proxy(ctx, worker, task, cells, samples):
+    requests = proxy_requests(ctx, task, cells, samples)
+    command, data = next(requests)
+    loaded = worker.request(command, **data)
     meta = loaded["metadata"]
     require(
         meta["split"] == "calibration" and task.history_id not in meta["calibration_histories"],
         "Checkpoint overlap",
     )
-    if samples:
-        worker.request(
-            "update",
-            records=[(features[i], deep_ens._target(row)) for i, row in samples],
-            epochs=12,
-            lr=0.001,
-        )
-    posterior = worker.request("predict", features=features, arms=len(task.actions))
+    for command, data in requests:
+        posterior = worker.request(command, **data)
     return [v[0] for arms in posterior["mean"] for v in arms]
 
 
-def proxy_table(ctx, backend):
+def proxy_design(ctx, backend, hid, counts):
+    task = replace(backend.tasks["n15", hid], certification_seeds=())
+    cells = list(product(task.pool, task.actions))
+    available = []
+    # B4 buys this whole design at the largest budget. Restrict sampling to
+    # these cells so adaptive purchases and B5 miss-fills cannot affect selection.
+    design = maximin_latin_hypercube_worlds(task, max(ctx.budgets) // len(task.actions))
+    candidates = [
+        w.world_id * len(task.actions) + j for w in design for j in range(len(task.actions))
+    ]
+    for i in sorted(candidates, key=lambda i: digest([hid, i]))[: max(counts)]:
+        w, a = cells[i]
+        key = ("n15", hid, w.world_id, a, task.search_seeds[0])
+        doc = backend.load(key)
+        require(doc is not None, f"Missing B4 design cell: {key}")
+        available.append((i, cache_result(doc)))
+    require(len(available) == max(counts), f"{hid}: need 24 first-search cells for proxy")
+    return task, cells, available
+
+
+def proxy_table(ctx, backend, *, proxy_worker=None):
     truth, predictions, sample_keys = [], defaultdict(list), {}
     use_b5 = ctx.preset.get("include_b5_proxy") and ctx.preset.get("b5_checkpoint")
     counts = (8, 16, 24)
-    with deep_ens._AlphaposeWorker() if use_b5 else nullcontext() as worker:
+    with (proxy_worker if proxy_worker is not None else
+          deep_ens._AlphaposeWorker() if use_b5 else nullcontext()) as worker:
         for hid in ctx.histories:
             if ("n15", hid) not in backend.tasks:
                 continue
-            task = replace(backend.tasks["n15", hid], certification_seeds=())
-            cells = list(product(task.pool, task.actions))
-            available = []
-            # B4 buys this whole design at the largest budget. Restrict sampling to
-            # these cells so adaptive purchases and B5 miss-fills cannot affect selection.
-            design = maximin_latin_hypercube_worlds(task, max(ctx.budgets) // len(task.actions))
-            candidates = [
-                w.world_id * len(task.actions) + j for w in design for j in range(len(task.actions))
-            ]
-            for i in sorted(candidates, key=lambda i: digest([hid, i]))[: max(counts)]:
-                w, a = cells[i]
-                key = ("n15", hid, w.world_id, a, task.search_seeds[0])
-                doc = backend.load(key)
-                require(doc is not None, f"Missing B4 design cell: {key}")
-                available.append((i, cache_result(doc)))
-            require(len(available) == max(counts), f"{hid}: need 24 first-search cells for proxy")
+            task, cells, available = proxy_design(ctx, backend, hid, counts)
             sample_keys[hid] = [i for i, _ in available]
             features = [
                 normalize_features(w.features, task.observation.feature_bounds)
@@ -1862,7 +1868,7 @@ def audit_inputs(ctx, backend):
     return decisions, validation["results"], states, provenance_map
 
 
-def release(ctx, tasks):
+def release(ctx, tasks, *, proxy_worker=None):
     search = ctx.path("search_archive")
     with exclusive(search):
         backend = CacheOnlyBackend(replace(ctx, out=search), tasks)
@@ -1955,7 +1961,7 @@ def release(ctx, tasks):
                 "primary_budget": ctx.preset["primary_budget"],
                 "bootstrap_seed": ctx.preset["bootstrap_seed"],
                 "bootstrap_resamples": ctx.preset["bootstrap_resamples"],
-                "proxy_fidelity": proxy_table(ctx, backend),
+                "proxy_fidelity": proxy_table(ctx, backend, proxy_worker=proxy_worker),
             }
         )
         if any(skipped.values()):

@@ -1,0 +1,19 @@
+{
+  "id": "paper_b_relaxation",
+  "benchmark": "paper_b_relaxation",
+  "reference": "out/20261218-stage2",
+  "source": "out/20261220-opportunity",
+  "parent": "paper_b_opportunity",
+  "budget": 32,
+  "bootstrap_seed": 20261221,
+  "simulation": false,
+  "prefixes": [
+    7,
+    16,
+    24
+  ],
+  "held_sha256": "b0c0defe17ef005555d6a48cd3156e94a939f0134c72b77b61ae8b27f71ab578",
+  "archive": "doc/record/assets/2026-12-21_论文B双场景分层与全局松弛配对验证.zip",
+  "native_sha256": "9989177b5db2d04ed73dd9fca7071cb4ea63f75444b1d11ab0f1bc6fa60aab82",
+  "extra_sha256": "4213ec0c7c88c21701d1bdd2c69d20adb28ad61c01b7e44ae0a473c7fdb8df59"
+}

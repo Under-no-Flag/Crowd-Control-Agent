@@ -227,6 +227,10 @@ def budget(summary, rotations, style):
 
 
 def command(args, p):
+    if args.config is not None:
+        from .decision_geometry import command as geometry_report
+
+        return geometry_report(args, p)
     if p["simulation"] is not False or any(
         getattr(args, k, None) is not None
         for k in (

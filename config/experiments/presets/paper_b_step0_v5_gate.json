@@ -1,0 +1,8 @@
+{
+  "id": "paper_b_step0_v5_gate",
+  "benchmark": "paper_b_step0",
+  "mode": "v5_gate",
+  "bank_root": "native_banks",
+  "seal_root": "out",
+  "variants": ["V5a", "V5b", "V5c", "V5d", "V5e"]
+}

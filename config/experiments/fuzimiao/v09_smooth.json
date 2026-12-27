@@ -1,0 +1,17 @@
+{
+  "source_sha256": "4669b4384e39e8cc07ddd754b852b3bdecccc86f9ad0117914ab213f75684f8c",
+  "geometry_sha256": "59a382d5533ed3cc1ddb4ae422d436f93ac1fb0b6315aa4f1893eecc94d156c8",
+  "panels": [
+    {"world": 0, "bridge": "wende", "end_s": 610},
+    {"world": 5, "bridge": "wende", "end_s": 610},
+    {"world": 5, "bridge": "wenyuan", "end_s": 771}
+  ],
+  "density_max": 0.25,
+  "time_limits_s": [360, 960],
+  "smooth": {
+    "subdivisions": 8,
+    "bandwidth_m": 2.4,
+    "rotation_deg": -37,
+    "overview_m": [-240, 150, -132, 78]
+  }
+}

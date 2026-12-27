@@ -1,0 +1,9 @@
+{
+  "report": "v4_geometry",
+  "history": "fzm1-v07",
+  "track": "n15",
+  "cache": "out/20261218-stage2",
+  "replay": "out/20261220-opportunity",
+  "worlds": [9,13,19],
+  "action": "u2"
+}

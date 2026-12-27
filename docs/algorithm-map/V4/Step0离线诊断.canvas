@@ -1,0 +1,141 @@
+{
+  "nodes": [
+    {
+      "id": "d0",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 520,
+      "height": 175,
+      "text": "## D0　如何复现\n\nscene_rows · 每轨 70 段，先分场景\n\n[[V4/Step0离线诊断#D0　如何复现|公式与算例]] · [[README|目录]]"
+    },
+    {
+      "id": "d1",
+      "type": "text",
+      "x": 0,
+      "y": 280,
+      "width": 520,
+      "height": 175,
+      "text": "## D1　哪些措施值得查询\n\ndominated · M4 物理先验筛选\n\n[[V4/Step0离线诊断#D1　哪些措施值得查询|公式与算例]] · [[README|目录]]"
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "x": 0,
+      "y": 560,
+      "width": 520,
+      "height": 175,
+      "text": "## D2　现场可核验范围有多大\n\ndecide · M3 支持数 7、5、4、3\n\n[[V4/Step0离线诊断#D2　现场可核验范围有多大|公式与算例]] · [[README|目录]]"
+    },
+    {
+      "id": "d3",
+      "type": "text",
+      "x": 0,
+      "y": 840,
+      "width": 520,
+      "height": 175,
+      "text": "## D3　复核失败在哪里\n\nconfirm · M1 排除失败见证，M2 复查收益\n\n[[V4/Step0离线诊断#D3　复核失败在哪里|公式与算例]] · [[README|目录]]"
+    },
+    {
+      "id": "d4",
+      "type": "text",
+      "x": 0,
+      "y": 1120,
+      "width": 520,
+      "height": 175,
+      "text": "## D4　哪些历史进入比较\n\naggregate · 配对评分与缺失清单\n\n[[V4/Step0离线诊断#D4　哪些历史进入比较|公式与算例]] · [[README|目录]]"
+    },
+    {
+      "id": "d5",
+      "type": "text",
+      "x": 850,
+      "y": 420,
+      "width": 540,
+      "height": 230,
+      "text": "## D5　动态搜索与复核\n\nPhysResActiveV5 → v5_gate.decide\n\nV5 与 V5a 共用闭环复核，V5 对死臂降权\n\n[[V4/Step0离线诊断#D5　动态搜索与复核|规则、临界算例与其余诊断变体]]"
+    },
+    {
+      "id": "d6",
+      "type": "text",
+      "x": 0,
+      "y": 1400,
+      "width": 520,
+      "height": 215,
+      "text": "## D6　V5 正式冻结与归档核验\n\nvalidate_v5_freeze_alignment\n\n70 段历史全部闭合，1,960 次决策，6 个归档文件\n\n[[V4/Step0离线诊断#D6　V5 正式冻结与归档核验|冻结协议、清单与核验命令]] · [[README|目录]]"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "fromNode": "d0",
+      "toNode": "d1",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "公开状态与搜索种子"
+    },
+    {
+      "id": "e1",
+      "fromNode": "d1",
+      "toNode": "d2",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "可选措施"
+    },
+    {
+      "id": "e2",
+      "fromNode": "d2",
+      "toNode": "d3",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "候选条件与两个见证"
+    },
+    {
+      "id": "e3",
+      "fromNode": "d3",
+      "toNode": "d4",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "决定固定后读取留出结果"
+    },
+    {
+      "id": "e32",
+      "fromNode": "d3",
+      "toNode": "d2",
+      "fromSide": "right",
+      "toSide": "right",
+      "label": "仍有预算，排除失败状态再选"
+    },
+    {
+      "id": "e14",
+      "fromNode": "d1",
+      "toNode": "d4",
+      "fromSide": "left",
+      "toSide": "left",
+      "label": "缺失即停，单列缺失键"
+    },
+    {
+      "id": "gate0",
+      "fromNode": "d0",
+      "toNode": "d5",
+      "fromSide": "right",
+      "toSide": "top",
+      "label": "V5 公开状态"
+    },
+    {
+      "id": "gate1",
+      "fromNode": "d5",
+      "toNode": "d4",
+      "fromSide": "bottom",
+      "toSide": "right",
+      "label": "已确认方案或首次缺键"
+    },
+    {
+      "id": "e46",
+      "fromNode": "d4",
+      "toNode": "d6",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "两变体、两轨、七档预算全部闭合"
+    }
+  ]
+}

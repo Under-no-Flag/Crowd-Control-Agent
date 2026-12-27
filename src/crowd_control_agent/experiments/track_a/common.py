@@ -239,7 +239,9 @@ def fit_and_audit_prefixes(
 def command(args, preset: dict) -> dict:
     """Dispatch unified Track A stages to the scene-specific implementation."""
     adapter = preset.get("adapter")
-    if adapter == "fzm_v3":
+    if preset.get("stage_mode") == "trajectory_replay":
+        from . import trajectory_replay as impl
+    elif adapter == "fzm_v3":
         from . import fuzimiao as impl
     elif adapter == "itaewon_v2_1":
         from . import itaewon as impl

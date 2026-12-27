@@ -17,11 +17,15 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-from ..provenance import read, sha
+from ..provenance import digest, read, sha
 from .open_scene_metrics_v3 import Pair, Rule
 
 CONTRACT_RELPATH = Path("config/experiments/protocols/paper_b_reporting_contract.json")
 FREEZE_RELPATH = Path("config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json")
+V5_FREEZE_RELPATH = Path("config/experiments/protocols/paper_b_v5_freeze.json")
+# Pin the protocol independently, including the champion settings and blind attestation.
+V5_FREEZE_SHA256 = "57139b545857741cb10186396db874c937f0aec689d12696679b04a82866d261"
+V5_REPORTING_LABELS = ("A5o", "V5", "V5a", "V4-OneShot")
 
 
 def _default_workspace() -> Path:
@@ -42,9 +46,14 @@ def canonical_method_id(name: str, contract: dict[str, Any] | None = None) -> st
     methods = doc["methods"]
     if name in methods:
         return name
-    for key, spec in methods.items():
-        if name in (spec.get("paper_en"), spec.get("paper_zh")) or name in spec.get("aliases", ()):
-            return key
+    matches = [
+        key for key, spec in methods.items()
+        if name in (spec.get("paper_en"), spec.get("paper_zh")) or name in spec.get("aliases", ())
+    ]
+    if matches:
+        # The unversioned paper name remains the original primary, even if
+        # the JSON members are reordered. V5 has explicit versioned aliases.
+        return next((k for k in matches if methods[k].get("category") == "primary"), matches[0])
     raise KeyError(f"Unregistered Paper B method identifier or alias: {name!r}")
 
 
@@ -312,4 +321,67 @@ def validate_freeze_alignment(workspace: Path | None = None) -> dict[str, Any]:
             "paper_en": method_display_name(primary_label, lang="en", contract=contract),
             "paper_zh": method_display_name(primary_label, lang="zh", contract=contract),
         },
+    }
+
+
+def _verify_sha256(path: Path, expected: str) -> str:
+    actual = sha(path) if not path.is_symlink() and path.is_file() else "<missing or linked>"
+    if actual != expected:
+        raise AssertionError(f"Frozen SHA-256 mismatch for {path}: expected {expected}, got {actual}")
+    return actual
+
+
+def validate_v5_freeze_alignment(workspace: Path | None = None) -> dict[str, Any]:
+    """Verify the V4 chain, the V5 release and any locally supplied 70-history archive."""
+    v4 = validate_freeze_alignment(workspace)
+    if v4["freeze_sources_verified"] != 8 or v4["primary_method"]["internal_label"] != "A5o":
+        raise AssertionError("Expected the eight-source V4 freeze with primary A5o")
+
+    from .paper_b_v5_freeze import ARCHIVE, FILES, MANIFEST
+
+    root = _default_workspace() if workspace is None else Path(workspace)
+    protocol = root / V5_FREEZE_RELPATH
+    protocol_sha = _verify_sha256(protocol, V5_FREEZE_SHA256)
+    freeze = read(protocol)
+    upstream = freeze["upstream_v4_freeze"]
+    v4_sha = _verify_sha256(root / FREEZE_RELPATH, upstream["sha256"])
+    for rel, expected in freeze["frozen_v5_sources"].items():
+        _verify_sha256(root / rel, expected)
+
+    contract = load_contract(root)
+    registered = {key: contract["methods"].get(key) for key in V5_REPORTING_LABELS}
+    if digest(registered) != freeze["reporting_methods_sha256"]:
+        raise AssertionError("V5 reporting contract registration mismatch")
+    method_id = freeze["method_id"]
+    for alias, key in (("PhysRes-Active", "A5o"), (method_id, "V5"), (f"{method_id}:V5a", "V5a")):
+        if canonical_method_id(alias, contract) != key:
+            raise AssertionError(f"Incorrect reporting alias for {key}")
+
+    # A source-only checkout is valid. A partial local archive must fail closed.
+    scope = freeze["validation_scope_70h"]
+    manifest_sha = None
+    if (root / ARCHIVE).is_symlink():
+        raise AssertionError("Linked V5 archive directory")
+    if (root / ARCHIVE).exists():
+        manifest_sha = _verify_sha256(root / MANIFEST, scope["sealed_archive_manifest_sha256"])
+        manifest = read(root / MANIFEST)
+        if set(manifest["files"]) != set(FILES):
+            raise AssertionError("Incomplete V5 archive manifest")
+        for name in FILES:
+            _verify_sha256(root / ARCHIVE / name, manifest["files"][name])
+
+    return {
+        "upstream_v4": v4,
+        "upstream_v4_sha256": v4_sha,
+        "v5_freeze_sha256": protocol_sha,
+        "v5_sources_verified": len(freeze["frozen_v5_sources"]),
+        "primary_method": {
+            "internal_label": freeze["champion_spec"]["variant"],
+            "method_id": method_id,
+            "paper_en": method_display_name("V5", lang="en", contract=contract),
+            "paper_zh": method_display_name("V5", lang="zh", contract=contract),
+        },
+        "sealed_archive_verified": manifest_sha is not None,
+        "sealed_archive_manifest_sha256": manifest_sha,
+        "sealed_files_verified": len(FILES) if manifest_sha else 0,
     }

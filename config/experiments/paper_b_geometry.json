@@ -1,0 +1,10 @@
+{
+  "report": "decision_geometry",
+  "cache": "out/20261218-stage2",
+  "replay": "out/20261220-opportunity",
+  "maps": "doc/record/assets/2026-12-21_夫子庙v09广角平滑热力图/panels.zip",
+  "flows": "doc/record/assets/2026-12-21_夫子庙v09配对热力图/flow.csv",
+  "track": "n15",
+  "slice": "fzm1-v09",
+  "active": "fzm1-v14"
+}

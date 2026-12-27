@@ -12,6 +12,7 @@ __pycache__/
 .dev.env
 .env
 .env.*
+node_modules/
 config/dispatch/**/*.local.json
 
 # Local files >= 10 MiB; keep large assets out of Git.
@@ -31,3 +32,8 @@ config/dispatch/**/*.local.json
 /doc/record/assets/2026-12-13_physres_v22.json
 /doc/record/assets/2026-12-14_three_scene_m5_eval.json
 /doc/record/assets/2026-12-14_three_scene_m5_v3_eval.json
+/Writing/figures/2026-12-21_paper_b_roadmap/source/fuzimiao.blend
+/Writing/figures/2026-12-21_paper_b_roadmap/PaperB-roadmap-EN-3D.zip
+/Writing/figures/2026-12-23_scenes_and_appendix1/fig5_1_four_scenes.svg
+/Writing/figures/2026-12-20_ch5_sec52/fig5_1_benchmark_scenes.svg
+/Writing/figures/2026-12-23_scenes_and_appendix1/figA1_10_bund_context_zones.svg

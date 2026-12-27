@@ -1,41 +1,54 @@
-\documentclass[preprint,review,12pt,authoryear]{elsarticle}
+% CAS uses unnumbered title-page footnotes without hyperlink targets.
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\documentclass[a4paper,fleqn]{cas-sc}
 
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
+\usepackage[authoryear,longnamesfirst]{natbib}
+% Keep the CAS text and math fonts, with scalable running heads and email.
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\ttdefault}{lmtt}
 
-\journal{Transportation Research Part C: Emerging Technologies}
+% Target journal: Transportation Research Part C: Emerging Technologies
 
 \begin{document}
-\begin{frontmatter}
 
-\title{Reliable Evaluation and Actionable Plan Generation for Rigid Crowd
+\shorttitle{Rigid Crowd Control under Partial Video Observations}
+\shortauthors{First Author}
+
+\title[mode=title]{Reliable Evaluation and Actionable Plan Generation for Rigid Crowd
 Control under Partial Video Observations and Unidentifiable Pedestrian
 Internal States}
 
-\author[aff1]{First Author\corref{cor1}}
+\author[1]{First Author}
+\cormark[1]
 \ead{corresponding.author@example.com}
-\cortext[cor1]{Corresponding author}
-% Add other authors with \author[aff1]{Given Name Family Name}.
-\affiliation[aff1]{organization={Department, University},
+% Add other authors with \author[1]{Given Name Family Name}.
+\affiliation[1]{organization={Department, University},
                    addressline={Street address},
                    city={City},
                    postcode={Postal code},
                    country={Country}}
+\cortext[1]{Corresponding author}
 
-\begin{abstract}
+% Replace the placeholder and its extra space together when adding the abstract.
+\begin{abstract}[]
 [State the crowd control problem under partial video observations, summarize
 the proposed method, and report the main verified results and their
 operational implications.]
+\par\vspace{4\baselineskip}
 \end{abstract}
 
-\begin{keyword}
+\begin{keywords}
 Pedestrian crowd control \sep Partial video observations \sep
 Observation-consistent scenario set \sep Queue spillback \sep
 Pedestrian simulation
-\end{keyword}
+\end{keywords}
 
-\end{frontmatter}
+% CAS 2.4 overlays the keyword box at zero width alongside the abstract.
+\ExplSyntaxOn
+\box_set_wd:Nn \g_stm_key_box { 0pt }
+\seq_if_empty:NT \g_stm_orcid_seq { \let\printorcid\relax }
+\ExplSyntaxOff
+\maketitle
 
 \section{Introduction}
 [Introduce the operational problem, research gap, proposed approach, and
@@ -78,7 +91,7 @@ conclusions.]
 % Add acknowledgements and any applicable disclosures before the references.
 % For appendices, use \appendix followed by \section{Appendix title}.
 
-\bibliographystyle{elsarticle-harv}
+\bibliographystyle{cas-model2-names}
 \bibliography{references}
 
 \end{document}
