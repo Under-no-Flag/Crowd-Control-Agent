@@ -31,7 +31,8 @@ def main(argv=None):
     parser.add_argument("--reference", type=Path, help="Committed input for the offline evaluation stage")
     parser.add_argument("--dispatch-config", type=Path, help="MassMotion dispatch center config JSON for distributed native runs")
     args = parser.parse_args(argv)
-    if args.reference is not None and args.stage not in ("evaluate", "bank", "score", "verify", "collect"):
+    if (args.reference is not None and args.stage not in ("evaluate", "bank", "score", "verify", "collect")
+            and not (args.preset == "paper_b_gate5_bund_v4" and args.stage in ("plan", "report"))):
         parser.error("--reference is required for evaluate, verify, score and bank, and only applies to those stages")
     if args.bank_dir is not None and args.stage != "bank":
         parser.error("--bank-dir applies to the bank stage")
@@ -67,6 +68,9 @@ def main(argv=None):
             from .evaluation.paper_b_step0 import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
             return
+        if preset.get("benchmark") == "paper_b_gate5_bund_v4":
+            from .evaluation.paper_b_gate5_bund_v4 import command
+            return print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
         if preset.get("benchmark") == "paper_b_gate5":
             from .evaluation.paper_b_gate5 import command
             print(json.dumps(command(args, preset), ensure_ascii=False, indent=2, allow_nan=False))
