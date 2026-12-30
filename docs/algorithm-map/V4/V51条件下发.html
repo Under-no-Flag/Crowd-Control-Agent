@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V5.1 · 两条规则如何下发</title>
+<style>
+*{box-sizing:border-box}body{--line:#ccd8da;--teal:#00695f;--ink:#183647;--muted:#526e77;background:#f6f9f9;margin:0;color:var(--ink);font:15px/1.63 system-ui,"PingFang SC",sans-serif}button,input,select{font:inherit;color:inherit;background:white;border:1px solid var(--line);padding:5px 11px;border-radius:5px;cursor:pointer}button:hover,button.on{background:#e1f2ee;color:var(--teal);border-color:#429387}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:3px solid #ac7637}header,nav,footer,.tools,.act,.row{display:flex;align-items:center;gap:9px}header{height:66px;padding:0 22px;background:#183647;color:white;gap:14px}header strong{font:600 19px/1.2 ui-monospace,monospace;letter-spacing:-.7px}header span{font-size:14px;color:#c5e4e6}header button{margin-left:auto;color:#183647;border:none}main{height:calc(100dvh - 66px);display:grid;grid-template-columns:minmax(400px,37%) minmax(0,1fr)}aside{border-right:1px solid var(--line);display:flex;min-height:0;flex-direction:column}.tools{flex-wrap:wrap;padding:12px 14px;background:#fff;border-bottom:1px solid var(--line);font-size:13px}.tools input{width:100%;cursor:text;background:#f6f9fa}#results{display:grid;width:100%;max-height:128px;overflow:auto;gap:4px}#results:empty{display:none}#results button{text-align:left}#viewport{position:relative;overflow:hidden;flex:1;touch-action:none;cursor:grab;background-image:radial-gradient(#cfdbdd .88px,transparent 1px);background-size:18px 18px}#diagram{position:absolute;left:0;top:0;width:398px;transform-origin:0 0}#diagram button{position:absolute;left:6px;width:356px;border-radius:4px;text-align:left}#diagram .stage{height:30px;background:#e1ebee;border:none;font-size:13px;line-height:20px;font-weight:650;letter-spacing:.6px}.node{height:70px;font-size:15px;line-height:1.55;padding:7px 13px}.node b{font:600 13px ui-monospace,monospace;color:var(--teal);margin-right:10px}.node small{font-size:12px;display:block;color:#415f69;padding-left:25px}.node.on{border:2px solid var(--teal);background:#ebf8f4;font-weight:600}.node.on small{font-weight:430}.arrow{position:absolute;left:44px;height:27px;font-size:12px;color:#526e77;padding:3px 16px;border-left:1.5px solid #557781}.arrow:before{content:"";position:absolute;left:-4.8px;bottom:0;border:4px solid transparent;border-bottom:0;border-top:6px solid #557781}#diagram svg{position:absolute;top:0;left:0;pointer-events:none}.hint{padding:8px 15px;font-size:12px;color:#486772;border-top:1px solid var(--line)}article{display:flex;flex-direction:column;min-height:0;min-width:0;background:white}nav,footer{border-bottom:1px solid var(--line);padding:10px 24px;flex-wrap:wrap;font-size:13px}nav span,footer span{margin-right:auto;color:var(--muted)}footer{border-top:1px solid var(--line);border-bottom:0;justify-content:space-between}#page{padding:24px clamp(18px,3vw,52px) 36px;overflow:auto;flex:1;overflow-wrap:anywhere}#page>*{max-width:900px;margin-left:auto;margin-right:auto}h1{font-size:clamp(21px,2.2vw,31px);line-height:1.4;letter-spacing:-.5px;margin:6px 0 14px}h3{font-size:16px;margin:22px 0 7px}.over{color:var(--teal);letter-spacing:1.3px;font-size:12px;font-weight:bold}.lede{font-size:17px;color:var(--teal);margin:8px 0 18px}.formula{background:#f1f6f7;padding:17px;overflow:auto;margin:18px 0}math{font-size:1.15em;width:max-content;text-align:center;margin:0 auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;text-align:left;vertical-align:top;border-bottom:1px solid #dce5e7}th{color:#496571;font-weight:500;background:#f5f8f9}td:first-child{white-space:nowrap;font-weight:600}td:nth-child(2){width:27%}td button{font-size:13px;padding:2px 5px}.src{font:12px/1.7 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}details{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:10px 14px}summary{font-weight:600;cursor:pointer;color:#225676}.aside{font-size:13px;color:var(--muted)}.challenge{background:#eef8f4;border:1px solid #b7dcd1;border-radius:6px;padding:16px 18px;margin-top:18px}.challenge h3{margin:0}.challenge input{width:100%;accent-color:var(--teal);margin:10px 0}#number{font-size:22px;font-weight:650;color:var(--teal)}.row{flex-wrap:wrap}.row button{font-size:13px}#states{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:14px 0 8px}#states button{font:13px ui-monospace,monospace;min-width:0;letter-spacing:-.03em;padding:7px 0;background:#e4ebed;border-color:transparent}#states .good{background:#17695c;color:white}#states .bad{background:#b97325;color:white}#states .pick{outline:2px solid #183647;outline-offset:1px}#more{font-size:14px;min-height:3em}.onlysmall{display:none}
+@media(max-width:840px){header{padding:0 12px;gap:8px;height:56px}header strong{font-size:16px}header span{display:none}main{display:block;height:calc(100dvh - 56px)}aside,article{height:100%}aside{display:none}body.flow aside,.onlysmall{display:flex}body.flow article{display:none}nav,footer{padding:8px 12px}#page{padding:18px 14px}#states{grid-template-columns:repeat(8,1fr)}button{font-size:13px}th,td{font-size:13px;padding:6px}#position{display:none}.challenge{padding:10px}.tools{padding:10px}math{font-size:1em}#diagram button{font-size:15px}#diagram small{font-size:12px}details{padding:8px 10px}}
+math{display:block}#diagram .node small{padding-left:0}.src{font-size:13px}#page .challenge input[type=checkbox]{width:auto}#page .challenge label{display:block}td:first-child{white-space:normal}</style><header><strong>PhysRes-Active V5.1</strong><span>合成闸口　/　12 个状态　/　48 次查询</span><button id="try">试调人数</button><button id="toggle" class="onlysmall" style="margin-left:0">流程图</button></header>
+<main><aside><div class="tools"><input id="q" type="search" placeholder="搜索步骤、函数或数学概念" aria-label="搜索步骤、函数或数学概念"><div id="results"></div><button id="less">−</button><button id="moreZoom">＋</button><button id="center">定位当前</button><button id="fit">全图</button><button id="expand">展开阶段</button></div><div id="viewport"><div id="diagram"></div></div><div class="hint">拖动画布平移　·　滚轮移动　·　⌘ 或 Ctrl + 滚轮缩放</div></aside>
+<article><nav><span id="position"></span><button id="open">展开推导</button><button id="close">收起</button></nav><section id="page"></section><footer><button id="prev">← 上一步</button><span id="foot"></span><button id="next">下一步 →</button></footer></article></main>
+<script>
+const titles=["记录通过复核的候选", "按确认时间倒序去重", "用同一组现场读数依次判定"]
+const D=[
+ ['D7.1',titles[0],'1　搜索与复核','decide · b、c 通过，共 48 次查询',
+ '为什么第二条规则不增加查询次数？',
+ ['任务池 N','合成任务 T','12 个状态，每个状态含两个数值特征，闸口人数为 0 至 11 人'],
+ '<mi>B</mi><mo>=</mo><mn>40</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>48</mn>',
+ ['通过序列','D7.2','两条候选记录，按确认时间先 b 后 c'],
+ 'V5 会在搜索间隙复核候选。记录已经通过的候选即可保留两种现场选择。',
+ '使用种子 11 搜索，22 复核，33 预留。每条规则用两个见证，每个见证购买现状和措施各一个键。复核结果继续反馈给原模型。',
+ '累计搜索 24 次后复核 b 的状态 9 和 8，累计搜索 40 次后复核 c 的状态 4 和 1。两次各付 4 个键。将 c 的复核结果改为越限后重跑，只保留 b。',
+ 'physres_v5_1.decide → v5_gate.verify'],
+ ['D7.2',titles[1],'2　组装下发条件','ordered_rules · c 优先，b 备用',
+ '同一条规则通过两次，要占几个位置？',
+ ['确认序列','D7.1','p 条记录，本例为 b、c，各覆盖 7 个状态'],
+ '<mi>R</mi><mo>=</mo><msub><mtext>取前</mtext><mn>2</mn></msub><mo>(</mo><mtext>按键去重</mtext><mo>(</mo><mtext>倒序</mtext><mo>(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>)</mo><mo>)</mo><mo>)</mo>',
+ ['有序规则 R','D7.3','至多两条记录，c 对应 [0,6] 人，b 对应 [5,11] 人'],
+ '同一措施、同一条件框只留最近的记录。无条件措施通过复核时直接下发。',
+ '先从新到旧扫描。去重键由措施和按特征名排序的闭区间组成。未通过的候选不参与排序。没有通过记录时维持现状。',
+ '两条规则各覆盖 7/12。状态 5、6 重叠。若再确认一次相同的 c，倒序为 c、c、b，去重后仍是 c、b。',
+ 'physres_v5_1.ordered_rules → deliver'],
+ ['D7.3',titles[2],'3　现场判定','_action · 先试 c，再试 b',
+ '闸口从 6 人变成 7 人时会下发哪项措施？',
+ ['R 和 x','D7.2','有序列表长度 2，现场读数 x 为标量，单位为人'],
+ '<msub><mi>l</mi><mi>i</mi></msub><mo>≤</mo><mi>x</mi><mo>≤</mo><msub><mi>h</mi><mi>i</mi></msub><mspace width="1em"/><mtext>取首个满足条件的 i</mtext>',
+ ['行动与触发标记','配对评分','字符串与布尔值，当前结果见上方'],
+ '现场只执行第一个命中的动作。两框重叠时，主规则优先。',
+ '每个受约束的传感器读数区间都要包含在对应条件内。这里读数半宽为零，等于上下界时也满足条件。仅直接下发时跳过条件。',
+ '6 人落入两框，优先选择 c。7 人超出 c 的上限，命中 b。12 人时两者均不触发。本页只重算触发判定。',
+ 'stage25_selection._action → ObservationModel.guaranteed_triggers']
+]
+const $=id=>document.getElementById(id), diagram=$('diagram'),vp=$('viewport'),P=$('page'),small=()=>innerWidth<=840
+let idx=0,x=0,y=0,z=1,H=0,coords=[],fold=new Set(),pan,reading=7,direct=false
+const labels=['通过序列 b → c','无条件措施直接下发，条件规则按序判定']
+function flow(){
+let last='',s='',h=0; coords=[]
+D.forEach(([code,title,g,result],i)=>{
+ if(last!==g){s+='<button class="stage" data-fold="'+i+'" style="top:'+h+'px">'+(fold.has(g)?'＋ ':'− ')+g+(fold.has(g)&&D[idx][2]===g?'　· 当前':'')+'</button>';h+=38;last=g}
+ coords.push(h+35)
+ if(fold.has(g))return
+ s+='<button data-i="'+i+'" class="node '+(idx===i?'on':'')+'" style="top:'+h+'px"><b>'+code+'</b>'+title+'<small>'+result+'</small></button>'
+ h+=70
+ if(i<2){s+='<div class="arrow" style="top:'+h+'px">'+labels[i]+'</div>';h+=28}
+})
+diagram.innerHTML=s; H=h;move()}
+function move(){diagram.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'}
+function locate(){if(!vp.clientWidth)return;x=(vp.clientWidth-398*z)/2;y=Math.max(vp.clientHeight-H*z-18,Math.min(18,vp.clientHeight*.44-coords[idx]*z));move()}
+function restore(){z=Math.min(1.18,(vp.clientWidth-12)/398)||1;locate()}
+function zoom(f,px=vp.clientWidth/2,py=vp.clientHeight/2){let n=Math.max(.42,Math.min(2.6,z*f));x=px+(x-px)*n/z;y=py+(y-py)*n/z;z=n;move()}
+vp.onpointerdown=e=>{if(e.target.closest('button'))return;pan=[e.clientX-x,e.clientY-y];vp.setPointerCapture(e.pointerId)}
+vp.onpointermove=e=>{if(pan){x=e.clientX-pan[0];y=e.clientY-pan[1];move()}}
+vp.onpointerup=vp.onpointercancel=()=>pan=null
+vp.onwheel=e=>{e.preventDefault();if(e.ctrlKey||e.metaKey){let b=vp.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.005),e.clientX-b.left,e.clientY-b.top)}else{y-=e.deltaY;x-=e.deltaX;move()}}
+$('less').onclick=()=>zoom(.85);$('moreZoom').onclick=()=>zoom(1.18);$('center').onclick=()=>{fold.delete(D[idx][2]);flow();restore()}
+$('expand').onclick=()=>{fold.clear();flow();restore()}
+$('fit').onclick=()=>{z=Math.min((vp.clientHeight-24)/H,(vp.clientWidth-18)/398);x=(vp.clientWidth-398*z)/2;y=12;move()}
+function mobile(flag){document.body.classList.toggle('flow',flag);$('toggle').textContent=flag?'详情':'流程图';if(flag)restore()}
+$('toggle').onclick=()=>mobile(!document.body.classList.contains('flow'))
+
+function table([symbol,from,text],destination){
+ const target=D.findIndex(d=>d[0]===from)
+ const cell=target<0 ? from : '<button data-i="'+target+'">'+from+' ↗</button>'
+ return '<table><tr><th>变量</th><th>'+(destination?'去向':'来源')+'</th><th>形状与单位</th></tr><tr><td>'+symbol+'</td><td>'+cell+'</td><td>'+text+'</td></tr></table>'
+}
+function trial(){
+ const hit=direct?null:[['c',0,6],['b',5,11]].find(([,l,h])=>l<=reading&&reading<=h)
+ $('number').textContent=reading+' 人 → '+(hit?hit[0]+' · 条件触发':'u0 · 维持现状')
+}
+function jump(i){
+ if(!D[i])return
+ idx=i;fold.delete(D[i][2]);flow();if(small())mobile(false);locate()
+ $('results').innerHTML='';$('q').value=''
+ const [id,title,group,result,ask,input,eq,output,why,derive,example,fn]=D[i]
+ $('position').textContent='合成实测　/　预算 48'
+ $('foot').textContent=id+'　/　D7.3'
+ $('prev').disabled=i===0;$('next').disabled=i===D.length-1
+ const controls='<section class="challenge"><div id="number" aria-live="polite"></div><input type="range" id="slider" min="0" max="12" value="'+reading+'" aria-label="闸口人数"><label><input type="checkbox" id="direct" '+(direct?'checked':'')+'> 仅直接下发</label><p>主规则 c 为 0–6 人，备用规则 b 为 5–11 人。</p></section>'
+ P.innerHTML='<div class="over">'+group+'　/　'+id+'</div><h1>'+ask+'</h1><p class="lede">'+result+'</p>'+
+ (i===2?controls:'')+'<h3>输入</h3>'+table(input,false)+'<div class="formula"><math display="block">'+eq+'</math></div><h3>输出</h3>'+table(output,true)+
+ '<details open><summary>现场含义</summary><p>'+why+'</p><details><summary>判定依据</summary><p>'+derive+'</p><details><summary>代入与复算</summary><p>'+example+'</p></details></details></details>'+
+ '<h3>复现位置</h3><p class="src">'+fn+'<br>tests/test_paper_b_v5_1_freeze.py · 2026-12-27<br>test_search_and_ledger_parity · test_failed_upgrade_never_enters_the_rule_list</p>'
+ if(i===2){trial();$('slider').oninput=e=>{reading=+e.target.value;trial()};$('direct').onchange=e=>{direct=e.target.checked;trial()}}
+ P.scrollTop=0
+}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.i!==undefined)jump(+d.i);if(d.fold!==undefined){let g=D[+d.fold][2];fold.has(g)?fold.delete(g):fold.add(g);flow();locate()}})
+$('prev').onclick=()=>jump(idx-1);$('next').onclick=()=>jump(idx+1);$('try').onclick=()=>jump(2)
+$('open').onclick=()=>P.querySelectorAll('details').forEach(d=>d.open=true)
+$('close').onclick=()=>P.querySelectorAll('details').forEach(d=>d.open=false)
+$('q').oninput=e=>{let k=e.target.value.trim().toLowerCase();$('results').innerHTML=k?D.map((d,i)=>JSON.stringify(d).toLowerCase().includes(k)?'<button data-i="'+i+'">'+d[0]+' '+d[1]+'</button>':'').join('')||'未找到对应节点':''}
+window.addEventListener('resize',()=>{if(!small())mobile(false);if(vp.clientWidth)restore()})
+jump(0);if(!small())restore()
+</script></html>

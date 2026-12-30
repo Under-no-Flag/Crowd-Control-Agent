@@ -14,11 +14,12 @@ from math import comb
 
 from . import paper_b_gate5 as gate, paper_b_reporting as report
 from .open_scene_metrics_v3 import Rule
+from .paper_b_v5_1_freeze import SOURCE as V51_SOURCE
 from ..experiments import track_a_v4_blind as blind, track_a_v4_campaign as campaign
 from ..experiments.stage25_selection import _HistoryMacro, AUDIT
 from ..experiments.track_a import phase3_core as core
 from ..experiments.qualification_replay import require
-from ..methods.assessment.paper_b_v2 import v5_gate
+from ..methods.assessment.paper_b_v2 import physres_v5_1 as v51, v5_gate
 from ..methods.assessment.paper_b_v2.physres_v5 import ACTIVE as V5_ACTIVE
 from ..methods.assessment.paper_b_v2.step0_sandbox import Variant, replay
 from ..config.registry import STEP0_PRESETS
@@ -277,7 +278,9 @@ def _history(key, adapter, backend, tasks, settings, variants, budgets, dynamic=
     macro = _HistoryMacro(adapter, replace(task, certification_seeds=()))
     # Share verified reads within a history, never the billed ledger.
     load = cache(backend.load) if dynamic else backend.load
-    runner = v5_gate.replay if dynamic else replay
+    runner = replay
+    if dynamic:
+        runner = v51.replay if set(variants).issubset(v51.ACTIVE) else v5_gate.replay
     rows = []
     for b, (name, variant) in product(budgets, variants.items()):
         row, diag = runner(replace(task, budget=b), macro, tag, load, settings, variant)
@@ -385,7 +388,7 @@ def scene_rows(
             for b, name, row, diag in rows:
                 groups.setdefault((tag, b, name), {})[h] = row
                 diagnostics[tag, b, name, h] = diag
-        if dynamic:
+        if dynamic and not set(variants).issubset(v51.ACTIVE):
             manifests[scene] = _fill_keys(diagnostics, backend)
     # The held-out reader is reached only after every decision in this scene is fixed.
     vault = banks / f"{scene}_ta_val_truth"
@@ -587,6 +590,8 @@ def missing_keys(details):
 
 def export(folder, plan, summary, tests, details, manifests=None):
     folder.mkdir(parents=True, exist_ok=False)
+    mode = STEP0_PRESETS.get(plan.get("preset"))
+    ordered = mode == "v5_1_gate"
 
     def encode(x):
         return json.dumps(x, ensure_ascii=False, allow_nan=False)
@@ -599,7 +604,8 @@ def export(folder, plan, summary, tests, details, manifests=None):
     ):
         if not rows:
             continue
-        (folder / f"{name}.json").write_text(encode(rows), encoding="utf8")
+        if not ordered:
+            (folder / f"{name}.json").write_text(encode(rows), encoding="utf8")
         with (folder / f"{name}.csv").open("w", encoding="utf8", newline="") as f:
             writer = csv.DictWriter(
                 f, fieldnames=list(dict.fromkeys(k for r in rows for k in r))
@@ -620,18 +626,19 @@ def export(folder, plan, summary, tests, details, manifests=None):
         f"Two-sided exact McNemar vs {ref}. The table shows recall p-values. See mcnemar.csv for all endpoints.",
         "Oracle is unranked. Rates and relative cost changes are percentages.",
     ]
-    dynamic = STEP0_PRESETS.get(plan.get("preset")) == "v5_gate"
+    dynamic = mode in ("v5_gate", "v5_1_gate")
     if dynamic:
         # Standalone report exports have no backend to verify baseline availability.
-        for scene, cells in (manifests or {}).items():
+        for scene, cells in ({} if ordered else manifests or {}).items():
             (folder / f"missing_cells_{scene}.json").write_text(
                 encode(cells), encoding="utf8"
             )
         (folder / "missing_keys.json").write_text(
             encode(missing_keys(details)), encoding="utf8"
         )
+        version = "V5.1" if ordered else "V5"
         lines += [
-            "Each rate shows V5 / paired V4 (%). Unique missing keys are first misses only. Recheck after filling them."
+            f"Each rate shows {version} / paired V4 (%). Unique missing keys are first misses only. Recheck after filling them."
         ]
     if plan.get("skipped_baseline_seals"):
         lines += [
@@ -741,7 +748,9 @@ def command(args, cfg):
         "Step 0 accepts only offline plan/evaluate",
     )
     root = args.workspace.resolve()
-    dynamic = cfg["mode"] == "v5_gate"
+    ordered = STEP0_PRESETS.get(args.preset) == "v5_1_gate"
+    dynamic = ordered or cfg["mode"] == "v5_gate"
+    active = v51.ACTIVE if ordered else V5_ACTIVE
     workers = 1 if args.workers is None else args.workers
     require(
         workers > 0 and (dynamic or workers == 1),
@@ -760,10 +769,11 @@ def command(args, cfg):
     banks = (root / cfg["bank_root"]).resolve()
     ref = (args.reference or root / cfg["seal_root"]).resolve()
     if dynamic:
+        policies = v51.VARIANTS if ordered else v5_gate.VARIANTS
         names = cfg["variants"]
         budgets = cfg.get("budgets", list(core.BUDGETS))
         for label, values, registry, kind in (
-            ("variants", names, v5_gate.VARIANTS, str),
+            ("variants", names, policies, str),
             ("budgets", budgets, core.BUDGETS, int),
         ):
             require(
@@ -773,18 +783,24 @@ def command(args, cfg):
                 and len(set(values)) == len(values),
                 f"Invalid V5 {label}",
             )
-        variants = {n: v5_gate.VARIANTS[n] for n in names}
+        variants = {n: policies[n] for n in names}
     else:
         variants = {
             name: Variant(**params) for name, params in cfg.get("variants", {}).items()
         }
         budgets = [32] if variants else core.BUDGETS
     release = None
-    if args.preset == "paper_b_v5_champion_eval":
+    if ordered or args.preset == "paper_b_v5_champion_eval":
+        validate = (
+            report.validate_v5_1_freeze_alignment
+            if ordered
+            else report.validate_v5_freeze_alignment
+        )
         try:
-            release = report.validate_v5_freeze_alignment(root)
+            release = validate(root)
         except AssertionError as exc:
-            raise ValueError(f"V5 freeze check failed: {exc}") from exc
+            version = "V5.1" if ordered else "V5"
+            raise ValueError(f"{version} freeze check failed: {exc}") from exc
         alignment = release["upstream_v4"]
     else:
         alignment = report.validate_freeze_alignment(root)
@@ -794,7 +810,7 @@ def command(args, cfg):
         and cfg["mode"] == STEP0_PRESETS.get(args.preset)
         and bool(variants) == (dynamic or cfg["mode"] == "v5_sandbox")
         and all(
-            n and (n not in contract["methods"] or (dynamic and n in V5_ACTIVE))
+            n and (n not in contract["methods"] or (dynamic and n in active))
             for n in variants
         ),
         "Invalid diagnostic variants",
@@ -821,6 +837,11 @@ def command(args, cfg):
         verified=alignment["freeze_sources_verified"],
     )
     if release is not None:
+        if ordered:
+            plan["v5_1_freeze_sha256"] = release["v5_1_freeze_sha256"]
+            plan["v5_1_sources_verified"] = release["v5_1_sources_verified"]
+            plan["fallback_rule_limit"] = v51.FALLBACK_RULE_LIMIT
+            release = release["upstream_v5"]
         plan["v5_freeze_sha256"] = release["v5_freeze_sha256"]
         plan["v5_sources_verified"] = release["v5_sources_verified"]
     if args.stage == "plan":
@@ -830,9 +851,12 @@ def command(args, cfg):
         "Supply --out for a new report directory",
     )
     folder = (args.out or root / cfg["default_out"]).resolve()
+    # Only the designated, new V5.1 staging directory may sit alongside seals.
+    staging = ordered and folder == root / V51_SOURCE and ref == root / "out"
     require(
         not folder.exists()
-        and all(not folder.is_relative_to(path) for path in (banks, ref)),
+        and not folder.is_relative_to(banks)
+        and (staging or not folder.is_relative_to(ref)),
         "Use a new output directory outside the input roots",
     )
     skipped = plan["skipped_baseline_seals"] = []

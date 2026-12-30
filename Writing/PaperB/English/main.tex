@@ -1,97 +1,58 @@
-% CAS uses unnumbered title-page footnotes without hyperlink targets.
+% Transportation Research Part C: Emerging Technologies
+% Supply the author block, affiliations and corresponding author before submission.
 \PassOptionsToPackage{hyperfootnotes=false}{hyperref}
 \documentclass[a4paper,fleqn]{cas-sc}
-
-\usepackage[authoryear,longnamesfirst]{natbib}
-% Keep the CAS text and math fonts, with scalable running heads and email.
+\usepackage[authoryear,round]{natbib}
+\usepackage{tabularx}
+\numberwithin{equation}{section}
 \renewcommand{\sfdefault}{lmss}
 \renewcommand{\ttdefault}{lmtt}
-
-% Target journal: Transportation Research Part C: Emerging Technologies
-
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\plotfig}[3][1]{\begin{figure}[pos=!htbp]\centering
+\includegraphics[width=#1\linewidth,height=.78\textheight,keepaspectratio]{figures/fig#2.pdf}
+\caption{#3}\label{fig:#2}\end{figure}}
+\newcommand{\tabnote}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright #1\end{minipage}}
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{.96}\renewcommand{\bottomfraction}{.92}
+\renewcommand{\textfraction}{.04}\renewcommand{\floatpagefraction}{.65}
+\setlength{\emergencystretch}{2em}
 \begin{document}
-
-\shorttitle{Rigid Crowd Control under Partial Video Observations}
-\shortauthors{First Author}
-
-\title[mode=title]{Reliable Evaluation and Actionable Plan Generation for Rigid Crowd
-Control under Partial Video Observations and Unidentifiable Pedestrian
-Internal States}
-
-\author[1]{First Author}
-\cormark[1]
-\ead{corresponding.author@example.com}
-% Add other authors with \author[1]{Given Name Family Name}.
-\affiliation[1]{organization={Department, University},
-                   addressline={Street address},
-                   city={City},
-                   postcode={Postal code},
-                   country={Country}}
-\cortext[1]{Corresponding author}
-
-% Replace the placeholder and its extra space together when adding the abstract.
+\shorttitle{Verifiable crowd control under partial observation}
+\shortauthors{Manuscript}
+\title[mode=title]{Evaluating pedestrian crowd control and verifiable hierarchical decisions under partial observation}
+% \author[1]{...}\cormark[1]\ead{...}
+% \affiliation[1]{organization={...}, city={...}, country={...}}
+% \cortext[1]{Corresponding author}
 \begin{abstract}[]
-[State the crowd control problem under partial video observations, summarize
-the proposed method, and report the main verified results and their
-operational implications.]
-\par\vspace{4\baselineskip}
+In large open urban pedestrian spaces experiencing high-density gatherings, using microscopic pedestrian simulation to support online crowd control is critical for safeguarding public safety and mobility. However, state unidentifiability caused by incomplete sensor coverage and the high computational cost of three-dimensional microscopic simulation prevent existing methods from reliably delineating safety-feasible boundaries within limited simulation budgets, leading to false interventions or congestion deterioration. To address these challenges, we formulate crowd control under partial observation and limited simulation budgets as a three-state hierarchical decision problem encompassing direct activation, conditional activation upon on-site verification, and prudent continuation of status quo operations, and propose a physics-guided active hierarchical decision method (\textit{PhysRes-Active}). Using a macroscopic flow-conserving queue model as a physical prior, the method captures microscopic deviations through hierarchical reproducing kernel Hilbert space residual uncertainty sets, extracts low-dimensional on-site verification rules online, and integrates multi-boundary active budget allocation with independent verification of critical scenarios to suppress overfitting. We construct a three-dimensional microscopic simulation benchmark across four real open urban pedestrian networks and perform cross-budget closed-loop comparisons against seven external baseline families over 70 independent cases across Nanjing Fuzimiao--Qinhuai, Seoul Itaewon, and Hong Kong Lan Kwai Fong (with Shanghai Bund reserved for prospective multilevel validation). Under a standard online budget of 48 simulations, PhysRes-Active achieves 100.0\% intervention precision (12/12 feasible actions), 0.0\% baseline degradation, and 0.0\% false intervention rate, reducing hard-constraint exceedances from 52.9\% to 44.3\%. Across high budgets (48, 64, and 96 runs), its mean feasible intervention recall (52.0\%) reaches 2.29 times that of the tiered stochastic programming baseline, leading all comparators on risk-adjusted F1 (while simpler allocation baselines lead at 12--32 runs), and achieves zero baseline degradation in external cross-topology validation at Lan Kwai Fong. Moreover, PhysRes-Active adapts online across multi-objective constraint switches with zero hard-constraint exceedances, approaches the theoretical single-rule coverage ceiling on rule-amenable networks, and maintains prudent abstention on highly constrained steep-alley networks, offering a verifiable and risk-controlled framework for online crowd management under partial observation.
 \end{abstract}
-
 \begin{keywords}
-Pedestrian crowd control \sep Partial video observations \sep
-Observation-consistent scenario set \sep Queue spillback \sep
-Pedestrian simulation
+Crowd control \sep Partial observation \sep Verifiable hierarchical decisions \sep
+Microscopic pedestrian simulation \sep Active budget allocation \sep Reproducing kernel Hilbert space
 \end{keywords}
-
-% CAS 2.4 overlays the keyword box at zero width alongside the abstract.
 \ExplSyntaxOn
+\cs_set:Npn \__first_footerline: {\small\itshape Transportation~Research~Part~C:~Emerging~Technologies~\textperiodcentered{}~Manuscript~draft}
 \box_set_wd:Nn \g_stm_key_box { 0pt }
 \seq_if_empty:NT \g_stm_orcid_seq { \let\printorcid\relax }
 \ExplSyntaxOff
 \maketitle
-
-\section{Introduction}
-[Introduce the operational problem, research gap, proposed approach, and
-main contributions.]
-
-\section{Literature Review}
-[Review related pedestrian flow control studies, such as
-\citet{molyneaux2022moving}, and explain the gap addressed in this study.]
-
-\section{Overall Framework and System Modeling}
-[Define the observation-consistent scenario set, the pedestrian network,
-queue and flow conservation, and the evaluation criteria.]
-
-\section{Methodology}
-[Describe the conservation-based screening, paired simulation, allocation of
-the simulation budget, and selection of control measures.]
-
-\section{Controlled Experiments and Algorithmic Evaluation}
-[Describe the experimental protocol, baselines, metrics, and verified results.]
-
-\section{Case Study of the Shanghai Waterfront Pedestrian Network}
-[Describe the multi-camera case study and present the verified findings.]
-
-\section{Discussion and Conclusions}
-[Discuss practical implications and limitations, and summarize the main
-conclusions.]
-
-\section*{CRediT authorship contribution statement}
-[List each author's contributions using the CRediT roles.]
-
-\section*{Funding}
-[Provide funding sources and grant numbers, as applicable.]
-
-\section*{Declaration of competing interest}
-[Provide the authors' competing interest declaration.]
-
-\section*{Data and code availability}
-[State how to access the data and code, or explain applicable restrictions.]
-
-% Add acknowledgements and any applicable disclosures before the references.
-% For appendices, use \appendix followed by \section{Appendix title}.
-
+\input{background}
+\input{problem}
+\input{method}
+\input{evaluation}
+\input{analysis}
+\input{discussion}
+\clearpage
+\appendix
+\input{sites}
+\clearpage
+\input{implementation}
+\section*{Data availability}
+The experiments use simulated pedestrian flows on reconstructed urban networks. The appendices specify the site configurations, scenario construction and evaluation procedures. Reproducing the microscopic runs requires access to the simulation software and site models.
+% Authors: add the verified data/code access route and any licensing restrictions.
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+Generative AI tools were used to assist with English translation, linguistic editing, and manuscript formatting from the authors' Chinese draft. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
+% Authors: review and finalize this statement before submission.
 \bibliographystyle{cas-model2-names}
 \bibliography{references}
-
 \end{document}

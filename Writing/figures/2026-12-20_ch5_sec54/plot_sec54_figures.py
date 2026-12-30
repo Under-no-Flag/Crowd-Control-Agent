@@ -26,6 +26,8 @@ from experiment_style import (  # noqa: E402
     FILL_PALETTE,
     FONT,
     INK,
+    JOURNAL_FILL,
+    JOURNAL_STROKE,
     PALETTE,
     add_panel_label,
     apply_style,
@@ -60,47 +62,47 @@ def plot_fig5_7(data: dict) -> None:
     eff_list = data["cost_peak_efficiency_5d"]
     overview = data["main_5d_overview"]
 
-    fig = plt.figure(figsize=figure_size("full", height_mm=76))
+    fig = plt.figure(figsize=figure_size("full", height_mm=72))
     gs = fig.add_gridspec(
         nrows=1,
         ncols=2,
-        width_ratios=[1.12, 1.0],
-        left=0.078,
+        width_ratios=[1.14, 1.0],
+        left=0.075,
         right=0.985,
-        top=0.880,
-        bottom=0.165,
+        top=0.875,
+        bottom=0.175,
         wspace=0.38,
     )
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
 
     # ---- Panel a: Net cost saving (%) across 7 travel-time weights (pool=96) ----
-    add_panel_label(ax_a, "a", x=-0.15, y=1.08)
+    add_panel_label(ax_a, "a", x=-0.15, y=1.09)
     ax_a.set_title(r"Net cost saving vs. $\alpha$ (96-sc.)", loc="left", pad=6)
 
     alphas = [1.0, 0.5, 0.33, 0.25, 0.2, 0.1, 0.05]
     x_a = np.arange(len(alphas))
 
-    ax_a.axhline(0.0, color=INK["zero"], lw=0.6, ls="--", zorder=1)
+    ax_a.axhline(0.0, color=INK["zero"], lw=0.55, ls="--", zorder=1)
 
     specs_a = [
-        ("V5", "PhysRes-Active (Ours)", PALETTE["navy"], "-", "o", 1.55, 4.4, 8),
-        ("v2.2", "Single-Index SK", PALETTE["ochre"], "--", "s", 1.25, 3.8, 5),
-        ("v3-hier", "Single-Index Hier-RKHS", PALETTE["slate_mid"], "-.", "^", 1.1, 3.5, 4),
+        ("V5", "PhysRes-Active (Ours)", JOURNAL_STROKE["blue"], "-", "o", 1.45, 4.0, 8),
+        ("v2.2", "Single-Index SK", JOURNAL_STROKE["terracotta"], "--", "s", 1.20, 3.4, 5),
+        ("v3-hier", "Single-Index Hier-RKHS", JOURNAL_STROKE["charcoal"], "-.", "^", 1.10, 3.3, 4),
     ]
     for mkey, lbl, col, ls, mk, lw, ms, zo in specs_a:
         ys = [_find_scan_block(w_scan, 96, a)["methods"][mkey]["saving_pct"] for a in alphas]
         ax_a.plot(
             x_a, ys, color=col, ls=ls, lw=lw, marker=mk, ms=ms,
-            mfc=col, mec="white", mew=0.4, label=lbl, zorder=zo,
+            mfc=col, mec=col, mew=0.0, label=lbl, zorder=zo,
         )
 
-    # Static + 1D-Rule (Verified) archived markers at alpha=1.00 and 0.10
+    # Static + 1D-Rule (Verified) archived markers at alpha=1.00 and 0.10 (zero white halo)
     st_x = [0, 5]
     st_y = [_find_overview(overview, 96, "weighted", a)["methods"]["fixed-LOHO"]["saving_pct"] for a in (1.0, 0.1)]
     ax_a.scatter(
-        st_x, st_y, marker="D", s=34, facecolor=PALETTE["teal"],
-        edgecolor="white", lw=0.5, label="Static + 1D (Verified)", zorder=9,
+        st_x, st_y, marker="D", s=28, facecolor=JOURNAL_STROKE["sage"],
+        edgecolor="none", lw=0.0, label="Static + 1D (Verified)", zorder=9,
     )
 
     ax_a.annotate(
@@ -169,8 +171,8 @@ def plot_fig5_7(data: dict) -> None:
         r32 = eff_32[mkey]["efficiency_ratio_pp_per_pct"] or 0.0
         r96 = eff_96[mkey]["efficiency_ratio_pp_per_pct"] or 0.0
         is_ours = mkey == "V5"
-        c32 = FILL_PALETTE["navy"] if is_ours else FILL_PALETTE["navy_tint"]
-        c96 = FILL_PALETTE["teal"] if is_ours else FILL_PALETTE["teal_tint"]
+        c32 = JOURNAL_FILL["blue"] if is_ours else JOURNAL_FILL["blue_light"]
+        c96 = JOURNAL_FILL["sage"] if is_ours else JOURNAL_FILL["slate_light"]
         ax_b.barh(i + h_b / 2, r32, height=h_b, color=c32, edgecolor="none", label="32-sc. pool" if i == len(eff_items) - 1 else None)
         ax_b.barh(i - h_b / 2, r96, height=h_b, color=c96, edgecolor="none", label="96-sc. pool" if i == len(eff_items) - 1 else None)
         ax_b.text(r32 + 0.05, i + h_b / 2, f"{r32:.2f}", ha="left", va="center", fontsize=5.8, weight="normal", color="#000000")
@@ -204,7 +206,7 @@ def plot_fig5_8(data: dict) -> None:
     replan = data["replanning_vs_frozen"]
     overview = data["main_5d_overview"]
 
-    fig = plt.figure(figsize=figure_size("full", height_mm=78))
+    fig = plt.figure(figsize=figure_size("full", height_mm=74))
     gs = fig.add_gridspec(
         nrows=1,
         ncols=3,
@@ -212,7 +214,7 @@ def plot_fig5_8(data: dict) -> None:
         left=0.068,
         right=0.985,
         top=0.790,
-        bottom=0.165,
+        bottom=0.175,
         wspace=0.35,
     )
     ax_a = fig.add_subplot(gs[0, 0])
@@ -220,28 +222,28 @@ def plot_fig5_8(data: dict) -> None:
     ax_c = fig.add_subplot(gs[0, 2])
 
     # ---- Panel a: Delay-capped exposure reduction scan (L_T = 60..180 s, pool=96) ----
-    add_panel_label(ax_a, "a", x=-0.20, y=1.12)
+    add_panel_label(ax_a, "a", x=-0.20, y=1.13)
     ax_a.set_title("Exposure reduction vs. delay cap", loc="left", pad=6)
 
     caps = [60, 90, 105, 120, 150, 180]
     x_t = np.arange(len(caps))
     specs = [
-        ("V5", "PhysRes-Active (Ours)", PALETTE["navy"], "-", "o", 1.55, 4.3, 8),
-        ("v2.2", "Single-Index SK", PALETTE["ochre"], "--", "s", 1.25, 3.7, 5),
-        ("v3-hier", "Single-Index Hier-RKHS", PALETTE["slate_mid"], "-.", "^", 1.1, 3.4, 4),
+        ("V5", "PhysRes-Active (Ours)", JOURNAL_STROKE["blue"], "-", "o", 1.45, 4.0, 8),
+        ("v2.2", "Single-Index SK", JOURNAL_STROKE["terracotta"], "--", "s", 1.20, 3.4, 5),
+        ("v3-hier", "Single-Index Hier-RKHS", JOURNAL_STROKE["charcoal"], "-.", "^", 1.10, 3.3, 4),
     ]
     for mkey, lbl, col, ls, mk, lw, ms, zo in specs:
         ys = [_find_scan_block(t_scan, 96, c)["methods"][mkey]["saved_E"] for c in caps]
         ax_a.plot(
             x_t, ys, color=col, ls=ls, lw=lw, marker=mk, ms=ms,
-            mfc=col, mec="white", mew=0.4, label=lbl, zorder=zo,
+            mfc=col, mec=col, mew=0.0, label=lbl, zorder=zo,
         )
 
     st_tx = [3, 5]
     st_ty = [_find_overview(overview, 96, "time_cap", c)["methods"]["fixed-LOHO"]["saved_E"] for c in (120, 180)]
     ax_a.scatter(
-        st_tx, st_ty, marker="D", s=34, facecolor=PALETTE["teal"],
-        edgecolor="white", lw=0.5, label="Static + 1D (Verified)", zorder=9,
+        st_tx, st_ty, marker="D", s=28, facecolor=JOURNAL_STROKE["sage"],
+        edgecolor="none", lw=0.0, label="Static + 1D (Verified)", zorder=9,
     )
 
     v5_e120 = _find_scan_block(t_scan, 96, 120)["methods"]["V5"]["saved_E"]
@@ -254,7 +256,7 @@ def plot_fig5_8(data: dict) -> None:
         fontsize=5.5,
         weight="normal",
         color="#000000",
-        arrowprops=dict(arrowstyle="-|>", color="#000000", lw=0.6, shrinkA=1, shrinkB=3),
+        arrowprops=dict(arrowstyle="-|>", color="#000000", lw=0.55, shrinkA=1, shrinkB=3),
         zorder=10,
     )
     ax_a.set_xticks(x_t)
@@ -264,7 +266,7 @@ def plot_fig5_8(data: dict) -> None:
     ax_a.set_ylabel("Mean exposure reduction (s/ped)", fontsize=FONT["axis"])
 
     # ---- Panel b: Target-aware online re-planning vs. frozen equal-weight decision ----
-    add_panel_label(ax_b, "b", x=-0.20, y=1.12)
+    add_panel_label(ax_b, "b", x=-0.20, y=1.13)
     ax_b.set_title(r"Online re-planning vs. frozen $\alpha = 1$", loc="left", pad=6)
 
     rp_caps = [90, 105, 120, 150, 180]
@@ -277,8 +279,8 @@ def plot_fig5_8(data: dict) -> None:
     fr_ok = [r["frozen_ok"] for r in rp_rows]
     rp_ok = [r["replanned_ok"] for r in rp_rows]
 
-    ax_b.bar(x_rp - w_rp / 2, fr_ok, width=w_rp, color=PALETTE["slate_light"], edgecolor="none", label=r"Frozen $\alpha=1$")
-    ax_b.bar(x_rp + w_rp / 2, rp_ok, width=w_rp, color=PALETTE["navy"], label="Re-planned")
+    ax_b.bar(x_rp - w_rp / 2, fr_ok, width=w_rp, color=JOURNAL_FILL["slate_light"], edgecolor="none", label=r"Frozen $\alpha=1$")
+    ax_b.bar(x_rp + w_rp / 2, rp_ok, width=w_rp, color=JOURNAL_FILL["blue"], edgecolor="none", label="Re-planned")
 
     for i, r in enumerate(rp_rows):
         ax_b.text(i - w_rp / 2, r["frozen_ok"] + 10, str(r["frozen_ok"]), ha="center", va="bottom", fontsize=5.4, color="#000000", weight="normal")
@@ -300,20 +302,27 @@ def plot_fig5_8(data: dict) -> None:
     ax_b.set_ylim(0, 680)
     ax_b.set_xlabel(r"Target delay cap $L_T$ (s/ped)", fontsize=FONT["axis"])
     ax_b.set_ylabel("Feasible hits (of 576)", fontsize=FONT["axis"])
-    ax_b.legend(loc="upper left", fontsize=5.4, handlelength=1.2, frameon=False)
+    ax_b.legend(loc="upper left", fontsize=5.4, handlelength=1.1, frameon=False)
 
     # ---- Panel c: Exposure-floor scan across L_E = 5..30 s (pool=96) ----
-    add_panel_label(ax_c, "c", x=-0.20, y=1.12)
+    add_panel_label(ax_c, "c", x=-0.20, y=1.13)
     ax_c.set_title("Recall vs. exposure floor", loc="left", pad=6)
 
     floors = [5, 10, 15, 20, 25, 30]
     x_e = np.arange(len(floors))
     for mkey, lbl, col, ls, mk, lw, ms, zo in specs:
         ys = [_find_scan_block(e_scan, 96, f)["methods"][mkey]["recall_pct"] for f in floors]
-        ax_c.plot(x_e, ys, color=col, ls=ls, lw=lw, marker=mk, ms=ms, mfc=col, mec="white", mew=0.4, zorder=zo)
+        ax_c.plot(
+            x_e, ys, color=col, ls=ls, lw=lw, marker=mk, ms=ms,
+            mfc=col, mec=col, mew=0.0, zorder=zo,
+        )
 
     sk_e20 = _find_overview(overview, 96, "exposure_floor", 20)["methods"]["v2.2-C12"]
-    ax_c.scatter([3], [sk_e20["recall_pct"]], marker="^", s=36, facecolor="white", edgecolor=PALETTE["ochre"], lw=1.2, label="Tiered-SK (at 20 s)", zorder=9)
+    ax_c.scatter(
+        [3], [sk_e20["recall_pct"]], marker="^", s=34,
+        facecolor="white", edgecolor=JOURNAL_STROKE["terracotta"], lw=0.95,
+        label="Tiered-SK (at 20 s)", zorder=9,
+    )
     ax_c.annotate(
         "Tiered-SK\n(50.5% FPR)",
         xy=(3.05, sk_e20["recall_pct"]),
@@ -323,7 +332,7 @@ def plot_fig5_8(data: dict) -> None:
         fontsize=5.3,
         color="#000000",
         weight="normal",
-        arrowprops=dict(arrowstyle="-|>", color="#000000", lw=0.6, shrinkA=1, shrinkB=3),
+        arrowprops=dict(arrowstyle="-|>", color="#000000", lw=0.55, shrinkA=1, shrinkB=3),
         zorder=10,
     )
 
@@ -334,7 +343,12 @@ def plot_fig5_8(data: dict) -> None:
     ax_c.set_ylabel("Feasible-intervention recall (%)", fontsize=FONT["axis"])
 
     handles_ac, labels_ac = ax_a.get_legend_handles_labels()
-    handles_ac.append(Line2D([0], [0], marker="^", color="none", mfc="white", mec=PALETTE["ochre"], mew=1.15, ms=5.0, label="Tiered-SK (20 s)"))
+    handles_ac.append(
+        Line2D(
+            [0], [0], marker="^", color="none", mfc="white",
+            mec=JOURNAL_STROKE["terracotta"], mew=0.95, ms=4.6, label="Tiered-SK (20 s)",
+        )
+    )
     labels_ac.append("Tiered-SK (20 s)")
     fig.legend(
         handles_ac,

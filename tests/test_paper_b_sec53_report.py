@@ -2,6 +2,7 @@
 
 import json
 from collections import Counter
+from fractions import Fraction
 from zipfile import ZipFile
 
 import pytest
@@ -245,3 +246,73 @@ def test_cross_check_rejects_missing_record_even_if_other_rows_match():
         panels = {(r["scene"], r["history"]) for r in rows}
         with pytest.raises(ValueError, match="Unaccounted history"):
             sec53._coverage(archive, panels, rows[1:])
+
+
+@pytest.fixture(scope="module")
+def intervention_comparison():
+    for source in ("out/step0-20261224/step0-v4/summary.csv", "out/paper_b_v5_1_sealed_70h/histories.csv"):
+        if not (sec53.ROOT / source).is_file():
+            pytest.skip(f"Local three-scene evaluation unavailable: {source}")
+    return sec53.intervention_comparison()
+
+
+def test_opportunity_outcomes_by_budget(intervention_comparison):
+    outcomes = intervention_comparison["opportunity_outcomes"]
+    keys = ("direct_c1", "conditional_c1", "feasible_c2",
+            "nondegrading_miss", "degraded", "status_quo")
+    assert {b: tuple(row[k] for k in keys) for b, row in outcomes.items()} == {
+        12: (3, 2, 1, 1, 0, 18),
+        16: (4, 1, 1, 0, 0, 19),
+        24: (3, 5, 1, 0, 0, 16),
+        32: (3, 5, 1, 0, 0, 16),
+        48: (4, 8, 0, 0, 0, 13),
+        64: (4, 10, 0, 0, 1, 10),
+        96: (4, 9, 0, 1, 1, 10),
+    }
+
+
+def test_risk_adjusted_f1_table_and_pooled_winners(intervention_comparison):
+    result = intervention_comparison
+    assert len(result["counts"]) == 14 * 7
+    assert "B3" not in result["names"]
+    assert result["names"]["B3-Mitig"] == "MAP-CRN (Tiered)"
+    assert result["primary"] == "V5.1"
+    assert sec53.DEGRADATION_PENALTY == 1
+    for key, c in result["counts"].items():
+        expected = 2 * c["n_feasible_acted"] / (
+            c["n_acted"] + c["n_opportunity"] + c["n_degraded_vs_baseline"]
+        )
+        assert float(result["scores"][key]) == pytest.approx(expected)
+    for b in sec53.BUDGETS:
+        winner = "B7" if b <= 24 else "B3-Mitig" if b == 32 else "V5.1"
+        assert result["winners"][b] == (winner,)
+        assert result["counts"]["lkf", "B5+Cert", b]["n_evaluated"] == 24
+    assert float(result["scores"]["pooled", "V5.1", 64]) == pytest.approx(28 / 41)
+    assert float(result["scores"]["lkf", "B3-Mitig", 64]) == pytest.approx(12 / 21)
+    manuscript = sec53.ROOT / "Writing/PaperB/Chinese/06_实验设计与结果分析.md"
+    assert sec53.intervention_table(result) in manuscript.read_text(encoding="utf-8")
+
+
+def test_penalty_sensitivity_matches_table_and_winner_switch(intervention_comparison):
+    result = intervention_comparison
+    data = sec53.penalty_sensitivity(result)
+    methods = (*sec53.COMPARATORS, result["primary"])
+    reference = data["weights"].index(sec53.DEGRADATION_PENALTY)
+    for (method, budget), series in data["curves"].items():
+        assert series[reference] == result["scores"]["pooled", method, budget]
+        assert all(a >= b for a, b in zip(series, series[1:]))
+    switch = Fraction(11, 9)
+    for b in sec53.BUDGETS:
+        spans = data["intervals"][b]
+        if b == 32:
+            assert spans == [(0, switch, "B3-Mitig"), (switch, 2, "V5.1")]
+            for m in ("B3-Mitig", "V5.1"):
+                row = result["counts"]["pooled", m, b]
+                assert sec53.reporting.risk_adjusted_intervention_f1(row, switch) == Fraction(9, 17)
+        else:
+            assert spans == [(0, 2, "B7" if b < 32 else "V5.1")]
+        for i, weight in enumerate(data["weights"]):
+            best = max(data["curves"][m, b][i] for m in methods)
+            assert all(data["curves"][m, b][i] == best for lo, hi, m in spans if lo <= weight <= hi)
+    assert float(data["crossover"]) == pytest.approx(0.95274965, abs=1e-7)
+    assert float(data["level"]) == pytest.approx(0.54116596, abs=1e-7)

@@ -16,6 +16,7 @@ STEP0_PRESETS = {
     "paper_b_step0_v5_sandbox": "v5_sandbox",
     "paper_b_step0_v5_gate": "v5_gate",
     "paper_b_v5_champion_eval": "v5_gate",
+    "paper_b_v5_1_champion_eval": "v5_1_gate",
 }
 
 
@@ -91,6 +92,11 @@ def _load_physres_v5():
     return PhysResActiveV5
 
 
+def _load_physres_v5_1():
+    from crowd_control_agent.methods.assessment.paper_b_v2.physres_v5_1 import PhysResActiveV51
+    return PhysResActiveV51
+
+
 def builtins():
     from crowd_control_agent.methods.assessment.bund import BundAssessment
     from crowd_control_agent.simulation.bund import BundRunner, load_bund
@@ -104,6 +110,7 @@ def builtins():
     registry.register(ModuleSpec("assessment", "paired_all_worlds", "1", PairedServiceScreen, streets))
     registry.register(ModuleSpec("assessment", "first_world", "1", lambda: PairedServiceScreen(True), streets))
     registry.register(TrackAAssessment("ours_physres_active_v5", "5", _load_physres_v5))
+    registry.register(TrackAAssessment("ours_physres_active_v5_1", "5.1", _load_physres_v5_1))
     registry.register_scene(SceneAdapter("bund_waterfront", "2", load_bund, BundRunner))
     registry.register(ModuleSpec("assessment", "bund_wait_and_service", "1", BundAssessment, ("bund_waterfront",)))
     return registry

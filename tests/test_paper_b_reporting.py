@@ -316,3 +316,38 @@ def test_local_calibration(scene):
         )
         for key, value in result.items():
             assert audit[key] == value
+
+
+def test_intervention_f1_counts_and_empty_denominators():
+    from crowd_control_agent.evaluation.paper_b_reporting import intervention_f1
+
+    def counts(acted, ok, degraded, opp=25):
+        return dict(n_evaluated=70, n_opportunity=opp, n_opportunity_unknown=0,
+                    n_acted=acted, n_feasible_acted=ok, n_degraded_vs_baseline=degraded)
+
+    assert intervention_f1(counts(0, 0, 0)) == 0
+    assert intervention_f1(counts(0, 0, 0, opp=0)) is None
+    assert intervention_f1(counts(3, 0, 1, opp=0)) == 0
+    assert intervention_f1(dict(counts(5, 1, 0), n_opportunity_unknown=1)) is None
+
+
+def test_risk_adjusted_f1_extra_cost_and_boundary_cases():
+    from fractions import Fraction
+    from crowd_control_agent.evaluation.paper_b_reporting import (
+        intervention_f1, risk_adjusted_intervention_f1 as score,
+    )
+
+    row = dict(n_evaluated=70, n_acted=15, n_feasible_acted=14,
+               n_opportunity=25, n_opportunity_unknown=0, n_degraded_vs_baseline=1)
+    assert score(row, 0) == score(dict(row, n_degraded_vs_baseline=0)) == intervention_f1(row)
+    assert score(row) == Fraction(28, 41)
+    assert score(row, 2) == Fraction(2, 3)
+    assert score(row, 0) > score(row, Fraction(1, 2)) > score(row) > score(row, 2)
+    assert score(dict(row, n_opportunity_unknown=1)) is None
+    empty = dict(row, n_acted=0, n_feasible_acted=0, n_degraded_vs_baseline=0)
+    assert score(empty) == 0
+    assert score(dict(empty, n_opportunity=0)) is None
+    with pytest.raises(ValueError, match="penalty"):
+        score(row, -1)
+    with pytest.raises(ValueError, match="degraded"):
+        score(dict(row, n_degraded_vs_baseline=16))

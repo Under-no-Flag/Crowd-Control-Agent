@@ -39,29 +39,34 @@ COMMON_NATURE_TEX = r"""\usepackage{fix-cm}
 \usetikzlibrary{arrows.meta,shapes.geometric,plotmarks,calc}
 \pagestyle{empty}
 \definecolor{ink}{HTML}{000000}
-\definecolor{blueA}{HTML}{0B4F8A}
-\definecolor{tealA}{HTML}{2E8B75}
-\definecolor{amber}{HTML}{D99B26}
-\definecolor{rust}{HTML}{C45A28}
-\definecolor{grayA}{HTML}{555555}
-\definecolor{pale}{HTML}{DCE1E4}
+\definecolor{blueA}{HTML}{2C5E8A}
+\definecolor{blueFill}{HTML}{6C94BC}
+\definecolor{ruleFill}{HTML}{EAF0F6}
+\definecolor{tealA}{HTML}{4D7C6F}
+\definecolor{sageFill}{HTML}{96B5A3}
+\definecolor{amber}{HTML}{C4882E}
+\definecolor{sandFill}{HTML}{F4ECE0}
+\definecolor{rust}{HTML}{B84A3E}
+\definecolor{roseFill}{HTML}{D88D84}
+\definecolor{grayA}{HTML}{4E555B}
+\definecolor{pale}{HTML}{D5DCE1}
 \definecolor{pane}{HTML}{F7F9FA}
-\definecolor{arm1}{HTML}{0B4F8A}
-\definecolor{arm2}{HTML}{2E8B75}
-\definecolor{arm3}{HTML}{E0632A}
-\definecolor{arm4}{HTML}{D99B26}
-\definecolor{arm5}{HTML}{4D6B3C}
+\definecolor{arm1}{HTML}{2C5E8A}
+\definecolor{arm2}{HTML}{4D7C6F}
+\definecolor{arm3}{HTML}{CC7043}
+\definecolor{arm4}{HTML}{C4882E}
+\definecolor{arm5}{HTML}{6B8CAE}
 \newcommand\fs[1]{\fontsize{#1}{\fpeval{1.2*#1}}\selectfont}
 \tikzset{
   axisline/.style={draw=ink,line width=.50pt},
   gridline/.style={draw=pale,line width=.32pt},
   lab/.style={font=\fs{6.8},text=ink},
   tick/.style={font=\fs{6.3},text=ink},
-  note/.style={font=\fs{6.2},text=grayA},
+  note/.style={font=\fs{6.2},text=ink},
   subhead/.style={font=\fs{6.8},text=ink},
   body/.style={font=\fs{6.7},text=ink},
   point/.style={circle,inner sep=0pt,minimum size=1.35mm},
-  query/.style={star,star points=5,star point ratio=2.25,minimum size=3.5mm,inner sep=0pt,fill=amber,draw=white,line width=.38pt},
+  query/.style={star,star points=5,star point ratio=2.25,minimum size=3.4mm,inner sep=0pt,fill=amber,draw=ink,line width=.32pt},
   space/.style={x={(21mm,-4.4mm)},y={(11mm,7.8mm)},z={(0mm,17mm)}},
   smallspace/.style={x={(15.7mm,-3.1mm)},y={(7.3mm,5.4mm)},z={(0mm,10.5mm)}}
 }
@@ -166,7 +171,7 @@ def _write_rule_tex(
             f"{{{b2['crossing_people_min'][1]:.6f}}}"
         )
         lines.append(
-            f"\\draw[blueA,dashed,line width=.78pt] "
+            f"\\draw[grayA,dashed,line width=.75pt] "
             f"({b1['square_blind_stock_people'][0]:.6f},{b1['crossing_people_min'][0]:.6f}) "
             f"rectangle ({b1['square_blind_stock_people'][1]:.6f},{b1['crossing_people_min'][1]:.6f});"
         )
@@ -224,16 +229,15 @@ def _build_fig5_12(work: Path) -> None:
     tex = r"""\documentclass{article}
 \def\pageht{154}
 \input{common.tex}
-\definecolor{neg}{HTML}{C45A28}
-\definecolor{mid}{HTML}{FAFAF9}
-\definecolor{pos}{HTML}{1B4970}
+\definecolor{neg}{HTML}{D88D84}
+\definecolor{mid}{HTML}{FAFBFC}
+\definecolor{pos}{HTML}{6C94BC}
 \newcommand{\matrixcolor}[1]{%
   \pgfmathsetmacro{\pct}{100*abs(#1)}
   \ifdim #1pt<0pt \colorlet{cellcolor}{neg!\pct!mid}\else\colorlet{cellcolor}{pos!\pct!mid}\fi}
 \newcommand{\entry}[3]{\matrixcolor{#3}
- \fill[cellcolor] (#1,#2) rectangle ++(1,1);
- \ifdim #3pt>.65pt \colorlet{num}{white}\else\colorlet{num}{ink}\fi
- \node[tick,text=num] at (#1+.5,#2+.5){\(#3\)};}
+ \filldraw[fill=cellcolor,draw=white,line width=.40pt] (#1,#2) rectangle ++(1,1);
+ \node[tick,text=ink] at (#1+.5,#2+.5){\(#3\)};}
 \newcommand{\armname}[2]{%
  \node[anchor=east,xshift=-1.5mm,text=ink] at (0,#1+.5){\(u_{\mathrm{#2}}\)};
  \node[anchor=north,yshift=-1.5mm,text=ink] at (#1+.5,5){\(u_{\mathrm{#2}}\)};}
@@ -293,20 +297,24 @@ def _build_fig5_13(work: Path) -> None:
 \IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{Helvetica Neue}}
 \pagestyle{empty}
 \definecolor{ink}{HTML}{000000}
-\definecolor{gray}{HTML}{555555}
-\definecolor{pale}{HTML}{DCE1E4}
-\definecolor{ocean}{HTML}{1B4970}
-\definecolor{sea}{HTML}{2E8B75}
-\definecolor{rust}{HTML}{C45A28}
-\definecolor{cyanFace}{HTML}{4A9A92}
-\definecolor{goldFace}{HTML}{D9A44A}
+\definecolor{gray}{HTML}{4E555B}
+\definecolor{grayFill}{HTML}{B0B8BF}
+\definecolor{pale}{HTML}{D5DCE1}
+\definecolor{ocean}{HTML}{4C78A4}
+\definecolor{oceanFill}{HTML}{6C94BC}
+\definecolor{sea}{HTML}{4D7C6F}
+\definecolor{sageFill}{HTML}{96B5A3}
+\definecolor{rust}{HTML}{B84A3E}
+\definecolor{roseFill}{HTML}{D88D84}
+\definecolor{cyanFace}{HTML}{7DA89A}
+\definecolor{goldFace}{HTML}{DFBA72}
 \newcommand\size[1]{\fontsize{#1}{\fpeval{1.20*#1}}\selectfont}
 \tikzset{
   lab/.style={font=\size{6.6},text=ink},
-  tinylabel/.style={font=\size{6.1},text=gray},
+  tinylabel/.style={font=\size{6.1},text=ink},
   axislabel/.style={font=\size{6.2},text=ink},
   ghost/.style={draw=gray!75,dash pattern=on 1.5pt off 1.35pt,line width=.42pt},
-  axes/.style={draw=ink,line width=.45pt},
+  axes/.style={draw=ink,line width=.48pt},
   grid/.style={draw=pale,line width=.35pt},
   upper/.style={x={(14mm,-3mm)},y={(7mm,5.3mm)},z={(0mm,12mm)}},
   lower/.style={x={(17mm,-3.5mm)},y={(9mm,6.5mm)},z={(0mm,11mm)}}
@@ -332,8 +340,8 @@ def _build_fig5_13(work: Path) -> None:
   \node[tinylabel,above=.4mm] at (0,1){\(y\)};}
 \newcommand{\volume}[3]{%
   \node[tinylabel,anchor=west] at ({#1-16},81.5){Volume};
-  \fill[pale!75] ({#1-4},80.7) rectangle ++(10,1.6);
-  \fill[ocean] ({#1-4},80.7) rectangle ++({10*#2},1.6);
+  \fill[pale!70] ({#1-4},80.7) rectangle ++(10,1.6);
+  \fill[oceanFill] ({#1-4},80.7) rectangle ++({10*#2},1.6);
   \node[anchor=west,lab] at ({#1+7.3},81.5){#3};}
 \begin{document}
 \noindent\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm,
@@ -409,7 +417,7 @@ def _build_fig5_13(work: Path) -> None:
 \node[lab] at (138,144.2){Widths\quad \(x:\ 0.308\qquad y:\ 0.313\qquad z:\ 0.103\)};
 \node[anchor=west,lab] at (3,154.5){Untested pairs (\(u_1\)--\(u_4,\ n=124\))};
 \node[anchor=west,tinylabel] at (3,160.2){Mean interval width};
-\foreach \yy/\val/\col/\lbl in {151.6/0.303/gray/Before query 7,156.9/0.618/rust/Global,162.2/0.303/sea/Hierarchical}{
+\foreach \yy/\val/\col/\lbl in {151.6/0.303/grayFill/Before query 7,156.9/0.618/roseFill/Global,162.2/0.303/oceanFill/Hierarchical}{
   \node[anchor=east,lab] at (88,\yy){\lbl};
   \fill[\col] (91,{\yy-1.2}) rectangle ++({75*\val},2.4);
   \node[anchor=west,lab] at ({93+75*\val},\yy){\val};}
@@ -436,11 +444,11 @@ def _build_fig5_14(v14: dict, work: Path) -> None:
 \input{common.tex}
 \usetikzlibrary{shapes.geometric}
 \tikzset{
-  idle/.style={point,draw=grayA,fill=white,line width=.55pt},
-  rankdot/.style={point,draw=tealA,fill=white,line width=.65pt},
-  inbox/.style={rectangle,fill=tealA,draw=white,minimum size=1.68mm,line width=.32pt},
-  paid/.style={point,draw=ink,minimum size=2.8mm,line width=.72pt},
-  test/.style={diamond,minimum size=2.33mm,draw=white,fill=amber,line width=.3pt}
+  idle/.style={point,draw=grayA,fill=white,line width=.52pt},
+  rankdot/.style={point,draw=blueA,fill=blueA,line width=.0pt},
+  inbox/.style={rectangle,fill=blueA,draw=none,minimum size=1.55mm},
+  paid/.style={point,draw=ink,fill=none,minimum size=2.65mm,line width=.68pt},
+  test/.style={diamond,minimum size=2.25mm,draw=ink,fill=amber,line width=.30pt}
 }
 \newcommand{\score}[4]{%
  \ifdim #3pt=0pt
@@ -448,11 +456,11 @@ def _build_fig5_14(v14: dict, work: Path) -> None:
  \else\ifnum #4=1
     \draw[amber,line width=1.1pt] (#1,#2,-1)--(#1,#2,1)node[query]{};
  \else
-    \draw[tealA!72,line width=.6pt] (#1,#2,-1)--(#1,#2,{2*#3-1})node[rankdot]{};
+    \draw[blueA!70,line width=.6pt] (#1,#2,-1)--(#1,#2,{2*#3-1})node[rankdot]{};
  \fi\fi}
-\newcommand{\activation}[4]{\filldraw[fill=tealA!12,draw=tealA,line width=.72pt] (#1,#2) rectangle (#3,#4);}
-\newcommand{\band}[2]{\fill[tealA!12] (43,#1) rectangle (134,#2);
- \foreach \h in {#1,#2}{\draw[tealA,line width=.72pt] (43,\h)--(134,\h);}}
+\newcommand{\activation}[4]{\filldraw[fill=ruleFill,draw=blueA,line width=.70pt] (#1,#2) rectangle (#3,#4);}
+\newcommand{\band}[2]{\fill[ruleFill] (43,#1) rectangle (134,#2);
+ \foreach \h in {#1,#2}{\draw[blueA,line width=.70pt] (43,\h)--(134,\h);}}
 \newcommand{\reading}[5]{%
  \ifnum #3=1 \node[inbox] at (#1,#2){};\else\node[idle] at (#1,#2){};\fi
  \ifnum #4=1 \node[paid] at (#1,#2){};\fi
@@ -488,7 +496,7 @@ def _build_fig5_14(v14: dict, work: Path) -> None:
 \node[tick,anchor=west] at (57.5,79.5){Tested};
 \node[test] at (75,79.5){};
 \node[tick,anchor=west] at (77.5,79.5){Witness};
-\draw[blueA,dashed,line width=.75pt] (98,79.5)--(104,79.5);
+\draw[grayA,dashed,line width=.72pt] (98,79.5)--(104,79.5);
 \node[tick,anchor=west] at (105.5,79.5){Pre-assim.\ (12/32)};
 \node[star,star points=5,star point ratio=2.2,fill=amber,draw=ink,line width=.35pt,minimum size=2.3mm,inner sep=0pt] at (141,79.5){};
 \node[tick,anchor=west] at (143.5,79.5){Held-out};
@@ -544,8 +552,8 @@ def _build_figA2_1(v09: dict, work: Path) -> None:
     tex = r"""\documentclass{article}
 \def\pageht{154}
 \input{common.tex}
-\definecolor{hullBlue}{HTML}{1B4970}
-\definecolor{hullTeal}{HTML}{2E8B75}
+\definecolor{hullBlue}{HTML}{4C78A4}
+\definecolor{hullTeal}{HTML}{4D7C6F}
 \tikzset{wire/.style={draw=blueA,line width=.31pt,opacity=.46},wireB/.style={draw=blueA,line width=.39pt,opacity=.52}}
 \newcommand\interval[4]{\draw[#1,line width=1.82pt] (#3,#2)--(#4,#2);
  \foreach \val in {#3,#4}{\draw[#1,line width=.65pt] (\val,#2)++(0,-.7mm)--++(0,1.4mm);}}
@@ -574,7 +582,7 @@ def _build_figA2_1(v09: dict, work: Path) -> None:
 \foreach \n/\c/\x in {6/blueA/15,7/tealA/42}{
  \draw[\c,line width=1.8pt] (\x,99)--++(6.6,0)node[anchor=west,xshift=1.4mm,tick,text=ink]{\n\ queries};}
 \begin{scope}[shift={(25.5,133.3)},x=68.8mm,y=5.28mm]
- \fill[amber!18] (.689257,-.5) rectangle (.844077,5.6);
+ \fill[sandFill] (.689257,-.5) rectangle (.844077,5.6);
  \draw[rust,dashed,line width=.65pt] (.689257,-.5)--(.689257,5.6);
  \node[tick,text=ink] at (.767,6.1){New sample};
  \draw[axisline] (-.21,5.6)--(-.21,-.5)--(.9,-.5);

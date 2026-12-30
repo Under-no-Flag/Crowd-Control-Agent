@@ -1,0 +1,157 @@
+\section{Implementation details, hyperparameters, and supplementary comparisons}
+
+This appendix documents the numerical parameters, site-specific signed margin encodings, adaptive residual error scales, baseline implementation details, surrogate screening rules, boundary assessment conventions, scenario-pool construction, and supplementary comparisons moved out of Sections~3--5 for readability.
+
+\subsection{Surrogate, kernel, and active search parameters}
+
+Across all sites, the minimum conditional support ratio is \(\tau=0.20\), giving minimum covered scenario counts \(m=3,7,20\) for pool sizes \(N=12,32,96\). PhysRes-Active sets its initial RKHS radius \(R_0\) to the empirical 90th percentile of residual norms estimated from ten independent calibration cases per site (taking the higher order statistic when falling between two adjacent observations): \(0.15918\) for Fuzimiao, \(1.28361\) for Itaewon, and \(0.59379\) for Lan Kwai Fong. For the two Fuzimiao five-dimensional rotation histories, leave-one-history-out calibration yields \(0.13711\) and \(0.13686\); the reduced two-dimensional Fuzimiao control (no dedicated calibration pool) and the controlled fixed-radius rotation architecture both use the default radius \(R_0=2\) (radius sensitivity appears in Section~B.8). Both calibrated and fixed-radius architectures share the exact SOCP support solver, signed load-transfer kernel, and exploration prefix narrowing, with local radius expansion factor \(\omega=1.15\) and exceedance radius cap \(4.0\). Data-driven dead-arm soft discounting (\(n_{\rm dead}=2,\ \gamma_{\rm dead}=0.25\)) contributes \(+6.7\)~pp mean recall (45.3\% to 52.0\%) and \(+5.34\)~pp mean risk-adjusted F1 (60.18\% to 65.52\%) at \(B\ge 48\) on the 70-case benchmark (Section~5.5.1), and eliminates the lone clean-track degradation at \(B=24\). Table~\ref{tab:params} lists all remaining numerical settings.
+
+\begin{table}[pos=!htbp]\centering
+\caption{Numerical hyperparameters for residual modeling, active search, and anytime checkpoint verification.}\label{tab:params}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Component & Parameters and values\\\midrule
+Transformations and scaling & \(\kappa=0.15,\ b_H=0.35,\ b_L=2,\ b_{\rm inv}=1.5,\ s_\phi=0.25\); cost normalization floor \(\max(1,h_u)\) in matching units\\
+Kernels and regularization & \((\beta_0,\beta_1,\beta_2)=(0.20,0.35,0.45)\), \((\lambda_1,\lambda_2)=(0.85,0.55)\), \(\lambda_0=10^{-5}\)\\
+Acquisition weights and floors & \(\omega_0=0.05,\ \omega_1=0.01,\ \epsilon_a=\epsilon_V=10^{-10},\ \epsilon_p=10^{-6}\)\\
+Dead-arm soft discounting & \(n_{\rm dead}=2\) (counted only on search-stream infeasible pairs with zero successes), \(\gamma_{\rm dead}=0.25\)\\
+Checkpoints and verification & \(b_{\rm flip}=0.03\), 2 critical scenarios per candidate, default \(r=1\) independent replication; milestones at search end for \(B<32\), \(\{24\}\) for \(B=32\), and \(\{24,36,48,60,76\}\) for \(B>32\) (at most 2 candidates checked per checkpoint); delivery retains up to the 2 most recent distinct confirmed conditional rules in reverse order (direct activation supersedes all conditional rules)\\
+Search cost allowances \((\eta_1^{\rm s},\eta_2^{\rm s})\) & \((0.35,0.15)\) for weighted generalized cost, \((0,0)\) for delay caps, and \((10^4,10^4)\) for exposure-reduction targets\\\bottomrule
+\end{tabularx}
+\end{table}
+
+When \(N>16\), an action has more than \(\max(4,B_{\rm rem})\) untested combinations (\(B_{\rm rem}\) denoting remaining search budget), and either at least six feasible pairs have been observed or half of the search budget has been spent, prefix narrowing (Section~B.4) applies binary search starting from prefix length \(\lceil 0.30N\rceil\).
+
+\subsection{Site-specific microscopic signed margins and adaptive error scales}
+
+For the dimensionless signed deviations entering \eqref{eq:4.1}, let \(r_j=\sigma_j(v_j-\theta_j)/\theta_j\). At Fuzimiao, density and low-speed monitors directly record exceedance durations in seconds compared against duration limits; for these monitors, rolling flows at both internal sites, and Fuzimiao occupancies and external gate queues, the signed microscopic margin is \(\max\{r_j,10^{-6}\}\) when \(b_j=1\) and \(\min\{r_j,0\}\) when \(b_j=0\).
+
+At Itaewon, density, low-speed, and queue spillback monitors jointly record physical intensity and continuous duration. Letting \(d_j^{\min}>0\) be the required duration, \(r_j^\ell=\ell_j/d_j^{\min}-1\), and \(\epsilon_m=10^{-4}\), the microscopic signed margin passed to the surrogate is
+\begin{equation}
+m_j^{\rm mic}=
+\begin{cases}
+\max\{r_j^\ell,r_j,\epsilon_m\},& b_j=1,\\
+\min\{r_j^\ell,-\epsilon_m\},& b_j=0,\ \ell_j>0,\\
+-\tfrac12+\tfrac12\max\{-1,\min(r_j,0)\},& b_j=0,\ \ell_j=0 .
+\end{cases}
+\label{eq:B.1}
+\end{equation}
+For incomplete grid monitoring without a confirmed event, the fitting margin is floored at \(-\epsilon_m\), while formal feasibility evaluation retains the missing-data rules of Section~B.6.
+
+Residual error scales adapt to the macroscopic load level. Defining \(v_c=\operatorname{clip}_{[0,1]}((a_c+0.25)/0.35)\) and letting \(n_c^{\rm near}\) count monitors with macroscopic margin at least \(a_c-0.05\), the transformed-scale error scales are
+\begin{equation}
+\begin{aligned}
+\varepsilon_{H,c}=\varepsilon_{S,c}
+ &=0.035+0.09v_c+0.0075\big(\mathbf1\{u\ne u_0\}+\mathbf1\{n_c^{\rm near}>1\}\big),\\
+\varepsilon_{L,c}&=0.02+0.06v_c,\\
+\varepsilon_{\Delta,c}&=\min\{0.025,\ 0.015+0.04\max(v_c,v_{c^0})\}.
+\end{aligned}
+\label{eq:B.2}
+\end{equation}
+The execution-status component uses a fixed error scale of \(0.01\).
+
+\subsection{Static engineering baselines and ablation variants}
+
+In the cross-instance benchmark, static baselines preselect a single action maximizing feasible counts across the 320 scenarios of the ten calibration cases per site (breaking ties by fewest degraded plus unresolved outcomes, then action ID), selecting \(u_1\) at Fuzimiao (145 successes), \(u_3\) at Itaewon (9), and \(u_3\) at Lan Kwai Fong (138). In rotations, the target history and all its rotations are excluded before selecting the action. Unverified 1D-rule variants fit the largest feasible closed interval on one normalized reading using \(\min\{N,\lfloor B/6\rfloor\}\) pairs (matching CVaR-SAA (Tiered) batch size) or \(\min\{N,\lfloor B/2\rfloor\}\) pairs; Static-Measure + 1D-Rule (Verified) greedily queries farthest points in the two normalized readings for up to \(\min\{N,\lfloor(B-4r)/2\rfloor\}\) search pairs and independently verifies both measured interval endpoints.
+
+For Section~5.5 ablations: uniform sampling preserves baseline initialization, surrogate fitting, verification reserves, and rule extraction, drawing affordable untested combinations uniformly without replacement across ten fixed random seeds; strict-only variants disable \(C_2\) during both search and verification; Single-Index SK and Single-Index Hier-RKHS model a single worst-case exceedance response without proportional cost allowances under baseline overload, whereas their tiered adaptations map eligible positive \(C_2\) residuals to zero during search and apply full two-tier evaluation during verification.
+
+\subsection{Cost transformations, surrogate screening, budget guards, and tie-breaking}
+
+Search cost \(L_c\) (site generalized cost or travel-time equivalent under weighted cost; exposure \(E_u\) with zero macroscopic prior under delay caps; travel time \(T_u\) under exposure targets) and paired difference \(\Delta_c=L_c-L_{c^0}\) are divided by action-specific medians \(s_{L,u},s_{\Delta,u}>0\) of absolute macroscopic magnitudes (floored at \(\max(1,h_u)\)) and transformed by
+\begin{equation}
+\chi(v)=\operatorname{sgn}(v)
+\left[\min\{|v|,b_L\}+b_L\log\!\left(1+\frac{[|v|-b_L]_+}{b_L}\right)\right]
+\label{eq:B.3}
+\end{equation}
+before forming microscopic-minus-macroscopic residuals. Execution status is coded \(+1/-1\); under \(\varepsilon\)-constraints \eqref{eq:3.8}, search-stage execution merges physical activation with constraint satisfaction while final evaluation checks each criterion individually. Missing macroscopic monitors substitute the combination's maximum margin; if no other monitor exists, the second coordinate of \eqref{eq:4.2} is zero. Search cost uses kernel \(K_{cc'}\mathbf 1\{u=v\}\); paired cost difference concatenates \(\tilde x_i/\sqrt d\) with half the transformed macroscopic cost-difference prior into a \((d+1)\)-dimensional vector under a unit-lengthscale Mat\'ern-3/2 kernel, computing residuals from raw paired differences including exceeded scenarios.
+
+Letting \(L_i^+=\max(1,\widehat L_{c^0})\), untested combinations are excluded if a macroscopic conservation lower bound already violates entrance queue limits, the surrogate is unavailable, execution is predicted to fail, or \(\widehat H_c>0\). Remaining combinations are screened via
+\begin{equation}
+\begin{aligned}
+C_1:\ &\widehat S_c\le0,\quad
+\begin{cases}
+\widehat D_c\ge-\eta_1^{\rm s} L_i^+,&\widehat B_i>0,\\
+\widehat D_c>h_u,&\widehat B_i\le0 ,
+\end{cases}\\[2pt]
+C_2:\ &\widehat B_i>0,\quad
+0<\widehat S_c\le
+\min\!\left\{\psi(\bar w),
+\psi\!\left((1-\rho)\psi^{-1}\!\left(\min\{\widehat B_i,b_{\rm inv}\}\right)\right)\right\},\\
+&\widehat D_c\ge-\eta_2^{\rm s} L_i^+ .
+\end{aligned}
+\label{eq:B.4}
+\end{equation}
+In fast linear updates \eqref{eq:4.6}, missing upper endpoints of one-sided hard samples are temporarily substituted by \(R\sqrt{K_{jj}}\); with zero samples, center and half-width default to \(p_c\) and \(R\sqrt{K_{cc}}+\varepsilon_c\). Any infeasible component contributes zero to \eqref{eq:4.13}. Measured pairs failing solely due to worsened magnitude or duration of an existing exceedance are excluded from \eqref{eq:4.8} yet retained in the exploration domain. Actions retaining direct-activation potential keep all untested scenarios; otherwise, under the trigger conditions of Section~B.1, candidates are sorted by predicted feasibility and increasing \(\max(\widehat H_c+b_{H,c},\widehat S_c+b_{S,c})\), and binary search identifies the shortest prefix admitting a valid verification box. Each search step enforces \(b_{\rm used}+q_c+b_{\rm res}\le B\), reserving \(b_{\rm res}=4r\) once a candidate exists and \(4\) otherwise, with actual remaining budget rechecked prior to verification.
+
+For tied support in \eqref{eq:4.10}, 1D rules precede 2D rectangles, followed by larger sum of normalized interval widths (constant dimensions contribute zero). Search uses \eqref{eq:4.6} center-plus-half-width bounds; checkpoints evaluate exact SOCP bounds \eqref{eq:4.7} on \(\mathcal T\). After selecting the first boundary scenario by \eqref{eq:4.15} (ties broken by larger \(b_{H,c}+b_{S,c}\)), any other covered scenario satisfying \(\widehat B_i<b_{\rm flip}\) and \(\widehat D_c<-\eta_2^{\rm s}L_i^+\) replaces the second slot using the smallest \(\widehat B_i\) (ties broken by smaller \(\widehat D_c\)) to guard against baseline safety flips triggering \eqref{eq:3.6}. Before spending verification budget, removing the first boundary scenario and rescanning yields at most one strictly nested same-action sub-candidate co-ranked with the primary candidate; remaining lexicographic ties follow action order. Each checkpoint tests at most two untested candidates strictly improving on the incumbent (never re-testing an identical action--support--tier tuple). During conflict resolution in \eqref{eq:4.17}, observations on unseen combinations precede repeated triples, ordered lexicographically, checking nonemptiness across \(H,S,L,\Delta\). Posterior screening uses assimilated predictions, search-stream labels for measured pairs, and excludes both unavailable combinations and \(\mathcal X_{\rm forb}\).
+
+\subsection{Local recovery geometry and radius trajectories at Fuzimiao}
+
+Figure~\ref{fig:A21} supplements Fig.~\ref{fig:513} for Fuzimiao v09 across the full pre-checkpoint search horizon (search queries 2--24 plus 7 independent verification runs at checkpoint~24, totaling 31 runs). After query~7 empties the joint ball, action \(u_5\) decouples and expands its radius from 0.1592 to 0.7974 (edging to 0.8111 by query~24), leaving a green feasible crown above the one-sided lower bound, while \(u_0\)--\(u_4\) retain their calibrated radius 0.1592 throughout. At unqueried scenario~0, local recovery keeps interval widths for \(u_2\) and \(u_4\) at 0.308 and 0.313 versus 0.711 and 0.720 under global expansion.
+
+\plotfig[.85]{A21}{Local recovery ball geometry and per-action RKHS radius trajectories in Fuzimiao v09. (a) Joint hard-component residual uncertainty set after query~6. (b) Action-specific recovery ball for \(u_5\) over scenarios \((0,4,17)\) after query~7 (orange plane: new lower bound; green crown: feasible region under \(R_{u_5}=0.7974\)). (c) Scenario~17 residual intervals across actions after queries 6 and 7 (gap 0.531). (d) Radius trajectories across all 24 search + 7 verification runs (\(u_5\): 0.7974 to 0.8111; \(u_0\)--\(u_4\) constant at 0.1592).}
+
+\subsection{Single-scenario assessment conventions and boundary cases}
+
+An exceedance event requires meeting its direction, continuous duration, and spatial criteria; brief spikes do not trigger events, while threshold-exact crossings can register zero relative excess. Feasibility compares durations (\(\ell_j,d_j\)) only on triggered events, while sub-threshold margins feed the surrogate of Section~4.1; complete monitoring with zero events yields \(W_u=0\). Active plans must physically take effect across every evaluated replication. When monitoring records are partially missing, any confirmed hard exceedance, newly exceeded monitor, or worsened exceedance establishes infeasibility (\(\times\)), whereas outcomes depending on missing entries are labeled unresolved (\(?\)). In \eqref{eq:3.6}, proportional cost tests require \(J_0>0\); if \(J_0=0\) without other disqualifiers, the verdict is unresolved. Where \(h_u\) is defined in travel-time seconds, weighted costs enter \eqref{eq:3.6} as \(J_{\alpha,u}/\alpha\) for dimensional consistency. Multiple simultaneous violations inside one facility at a single sampling step count once toward \(I_{ufk}\in\{0,1\}\) in \eqref{eq:3.7}. In the coverage ceiling decomposition \eqref{eq:3.11}--\eqref{eq:3.13}, counting only confirmed feasible entries versus also treating unresolved entries as feasible yields lower and upper coverage bounds.
+
+\subsection{Observation-consistent scenario construction and rotation protocols}
+
+Pre-decision records satisfying \eqref{eq:3.1} under the active perturbation level are aggregated by minute into mean occupancies and total directional crossings. For the \(p_h\) valid observation summaries \(y_h\in\mathbb R^{p_h}\), let \(\mathbf a_h+\mathbf B_h x\) be the affine predictor fitted on ten calibration cases per site and \(\boldsymbol\Sigma_h\in\mathbb R^{p_h\times p_h}\) the positive definite covariance submatrix summing measurement noise, model structural discrepancy, and microscopic stochastic covariance. Subject to physical bounds and linear site constraints, the Mahalanobis distance is
+\begin{equation}
+d_h(x)=\left\|\boldsymbol\Sigma_h^{-1/2}
+(y_h-\mathbf a_h-\mathbf B_h x)\right\|_2 .
+\label{eq:B.5}
+\end{equation}
+With \(r_h=\sqrt{\chi^2_{p_h,0.95}}\) and minimum relaxation factor \(\lambda_h=\max(1,\min_x d_h(x)/r_h)\), states satisfying \(d_h(x)\le r_h\) are accepted when \(\lambda_h=1\), expanded to \(1.1\lambda_h r_h\) when \(1<\lambda_h\le 1.5\), and rejected as model-mismatch rejections when \(\lambda_h>1.5\). Coordinate boundary points and LHS samples are contracted along segments toward the minimum-distance state until inside the accepted ellipsoid and deduplicated to form \(\mathcal W_h\). Offline replay queries precomputed simulation archives strictly in online order, withholding evaluation streams until rule delivery completes.
+
+In the rotation analysis sets, the main five-dimensional group uses two histories per internal site with nested pools (\(N=32\) taken as the prefix of \(N=96\)), rotating three independent replications (1 search / 1 check / 1 held-out eval) to generate 192 and 576 scenario records per site. The small-pool supplement uses four Itaewon histories (12 scenarios, five-replication rotation: 1 search / 1 or 2 check / 2 jointly scored held-out streams; 240 records) and six two-dimensional Fuzimiao control histories (360 records). Because histories recur across rotations and objectives, formal paired hypothesis tests are restricted to the 46- and 70-case primary evaluation sets.
+
+\subsection{Paired common-success comparisons, solver verification, radius sensitivity, and 2D supplementary control}
+
+Table~\ref{tab:paired} details paired \(\Delta T\) and \(\Delta G\) differences on common feasible records for Fuzimiao \(\varepsilon\)-constraint objectives (Section~5.4.2). Under \(L_T\le 120\) and \(180\)~s/ped, PhysRes-Active adds 145 and 209 unique feasible executions over Static-Measure + 1D-Rule (Verified) (vs.\ 2 each in reverse) and saves 44.96~s/ped across 286 shared successes at \(L_T\le 180\)~s/ped.
+
+\input{table-paired}
+
+Table~\ref{tab:solver} evaluates exact SOCP bounds versus linear approximation and signed-kernel removal on the controlled one-shot base (46 internal cases, \(B=32\), fixed verification attempts to isolate operator latency) alongside matched-radius Fuzimiao 5D rotations. On 16 threads, the controlled base averages 1.82--2.48~s per decision (full PhysRes-Active clean single-thread pure solver averages 0.078~s). Linear approximation yields only \(1.03\times\text{--}1.09\times\) median single-thread speedup while cutting 32-pool calibrated feasible hits from 150 to 122; removing the signed low-rank term at matched calibrated radii raises degradations from 3/2 to 4/5 while nudging hits from 150/421 to 153/432, and increases fixed-radius 16-thread runtime to 8.28~s (14.75~s at Itaewon).
+
+\begin{table}[pos=!htbp]\centering
+\caption{SOCP solver simplification and kernel-structure ablations on the controlled 46-case base (\(B=32\)) and matched-radius Fuzimiao 5D rotations.}\label{tab:solver}
+\scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lrrrrY@{}}\toprule
+Solver and kernel variant & 46-case R (\%) & Tango 95\% LB (pp) & Mean time (s, 16T) & 1T speedup & 5D rotations (32 / 96): feasible hits, deg.\\\midrule
+Exact SOCP + signed kernel (cal. \(R_0\)) & 46.2 & Ref. & 2.48 & \(1.00\times\) & 150 / 421 hits, 3 / 2 deg.\\
+Linear approx.\ (cal. \(R_0\)) & 46.2 & \(-5.55\) & --- & \(1.03\times\) & 122 / 421 hits, 3 / 2 deg.\\
+No signed low-rank term (cal. \(R_0\)) & --- & --- & --- & --- & 153 / 432 hits, 4 / 5 deg.\\
+Exact SOCP + signed kernel (fixed \(R_0=2\)) & 46.2 & Ref. & 1.82 & \(1.00\times\) & 172 / 344 hits, 2 / 2 deg.\\
+Linear approx.\ (fixed \(R_0=2\)) & 46.2 & \(-5.55\) & 2.93 & \(1.09\times\) & ---\\
+No signed low-rank term (fixed \(R_0=2\)) & 46.2 & \(-5.55\) & 8.28 (Itaewon 14.75) & \(1.05\times\) & ---\\\bottomrule
+\end{tabularx}
+\tabnote{Tango 95\% LB denotes the one-sided 95\% paired non-inferiority lower bound in percentage points on the 46 internal cases.}
+\end{table}
+
+Table~\ref{tab:radii} compares empirical calibrated radii (Section~5.4) against fixed \(R_0=2\) (Section~5.5.2) across five representative Fuzimiao rotation settings, confirming that radius sensitivity reverses direction across objectives.
+
+\input{table-radii}
+
+Finally, strictly separated from the primary five-dimensional benchmark, the reduced two-dimensional Fuzimiao controlled variant fixes blind square occupancy and dwell time while varying only bridge inflow and southbound share (six histories, 12 scenarios, 360 records, \(R_0=2\)). Under equal weights (\(\alpha=1.00\)), PhysRes-Active achieves 96.8\% recall (179/185 opportunities) with zero degradation under both single- and two-replication verification (vs.\ 62.7\% for Static-Measure + 1D-Rule (Verified)). Under relaxed targets where single action \(u_4\) is nearly universal (\(L_T\le 180\)~s/ped or \(\alpha=0.10\) two-rep verification), fixed-arm rules incur lower delay without cross-action exploration, and 87.0\% of 300 two-dimensional decisions remain at Level~0 joint fit (99.0\% for the hard component). This confirms that conditional rules, multi-boundary active search, and hierarchical decoupling yield their strongest gains in high-dimensional partially observed urban networks.
+
+\subsection{Underlying 70-case execution and exceedance counts}
+
+Table~\ref{tab:counts} supplements Table~\ref{tab:main} and Table~\ref{tab:risk} with raw execution, feasible-hit, final-exceedance, degradation, and query counts for PhysRes-Active across all seven budgets.
+
+\begin{table}[pos=!htbp]\centering
+\caption{Raw execution, exceedance, degradation, and query counts for PhysRes-Active across 70 cases (25 opportunities; perturbation 0.15, Tax-S).}\label{tab:counts}
+\small\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrrrrr@{}}\toprule
+Budget \(B\) & Acted & Feasible & Final hard excess & Final any excess & Degraded & Mean evals\\\midrule
+12 & 7 & 6 & 36 & 51 & 0 & 9.2\\
+16 & 6 & 6 & 36 & 51 & 0 & 13.3\\
+24 & 9 & 9 & 34 & 48 & 0 & 21.3\\
+32 & 9 & 9 & 33 & 48 & 0 & 28.8\\
+48 & 12 & 12 & 31 & 44 & 0 & 43.8\\
+64 & 15 & 14 & 30 & 42 & 1 & 58.6\\
+96 & 15 & 13 & 31 & 43 & 1 & 81.7\\\bottomrule
+\end{tabular*}
+\tabnote{Final hard and any excess include retained Status Quo outcomes (baseline counts: 37 hard excess and 56 any excess out of 70 cases). An intervention may fail feasibility criteria without meeting the definition of baseline degradation.}
+\end{table}

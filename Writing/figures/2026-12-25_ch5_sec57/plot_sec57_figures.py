@@ -26,6 +26,8 @@ from experiment_style import (  # noqa: E402
     FILL_PALETTE,
     FONT,
     INK,
+    JOURNAL_FILL,
+    JOURNAL_STROKE,
     NATURE_2025,
     add_panel_label,
     apply_style,
@@ -34,10 +36,11 @@ from experiment_style import (  # noqa: E402
 )
 
 V5_DIR = (
-    ROOT / "out/paper_b_v5_sealed_70h"
-    if (ROOT / "out/paper_b_v5_sealed_70h/summary.csv").exists()
-    else ROOT / "out/step0-20261224/v5-champ-closed"
+    ROOT / "out/paper_b_v5_1_sealed_70h"
+    if (ROOT / "out/paper_b_v5_1_sealed_70h/summary.csv").exists()
+    else ROOT / "out/paper_b_v5_sealed_70h"
 )
+CHAMP = "V5.1" if V5_DIR.name == "paper_b_v5_1_sealed_70h" else "V5"
 V4_DIR = ROOT / "out/step0-20261224/step0-v4"
 BUDGETS = [12, 16, 24, 32, 48, 64, 96]
 
@@ -83,16 +86,16 @@ def plot_fig5_15() -> None:
     add_panel_label(ax_a, "a", x=-0.19, y=1.12)
     ax_a.set_title("Direct vs. conditional (n15)", loc="left", pad=8)
 
-    dir_rec = [float(get_row(v5_s, "n15", b, "仅直接下发", "V5", True)["intervention_recall_pct"]) for b in BUDGETS]
-    tot_rec = [float(get_row(v5_s, "n15", b, "含即时条件触发", "V5", True)["intervention_recall_pct"]) for b in BUDGETS]
+    dir_rec = [float(get_row(v5_s, "n15", b, "仅直接下发", CHAMP, True)["intervention_recall_pct"]) for b in BUDGETS]
+    tot_rec = [float(get_row(v5_s, "n15", b, "含即时条件触发", CHAMP, True)["intervention_recall_pct"]) for b in BUDGETS]
     cond_lift = [t - d for t, d in zip(tot_rec, dir_rec)]
 
     w_a = 0.62
-    ax_a.bar(x_b, dir_rec, width=w_a, color=FILL_PALETTE["navy"], label="Direct-only")
-    ax_a.bar(x_b, cond_lift, bottom=dir_rec, width=w_a, color=FILL_PALETTE["teal"], label="+Conditional trigger")
+    ax_a.bar(x_b, dir_rec, width=w_a, color=JOURNAL_FILL["blue"], edgecolor="white", lw=0.45, label="Direct-only")
+    ax_a.bar(x_b, cond_lift, bottom=dir_rec, width=w_a, color=JOURNAL_FILL["sage"], edgecolor="white", lw=0.45, label="+Conditional trigger")
 
     for xi, (d, c, t) in enumerate(zip(dir_rec, cond_lift, tot_rec)):
-        ax_a.text(xi, d / 2, f"{d:.0f}", ha="center", va="center", fontsize=5.3, weight="normal", color="white")
+        ax_a.text(xi, d / 2, f"{d:.0f}", ha="center", va="center", fontsize=5.3, weight="normal", color="#000000")
         if c >= 10:
             ax_a.text(xi, d + c / 2, f"+{c:.0f}", ha="center", va="center", fontsize=5.3, weight="normal", color="#000000")
         ax_a.text(xi, t + 1.5, f"{t:.0f}%", ha="center", va="bottom", fontsize=5.4,
@@ -114,7 +117,7 @@ def plot_fig5_15() -> None:
     ax_b.set_title("Noise robustness (B = 48)", loc="left", pad=8)
 
     comp_methods = [
-        ("V5", True, "PhysRes-Active"),
+        (CHAMP, True, "PhysRes-Active"),
         ("MAP-CRN (Tiered)", False, "MAP-CRN (T)"),
         ("CVaR-SAA", False, "CVaR-SAA"),
         ("CVaR-SAA (Tiered)", False, "CVaR-SAA (T)"),
@@ -132,10 +135,10 @@ def plot_fig5_15() -> None:
         fpr15 = float(r15["false_intervention_rate_pct"])
         fpr00 = float(r00["false_intervention_rate_pct"])
 
-        col = NATURE_2025["navy"] if is_v else (NATURE_2025["crimson"] if deg00 > 2.0 else NATURE_2025["charcoal"])
-        ax_b.plot([rec15, rec00], [yi, yi], color=FILL_PALETTE["slate_light"] if not is_v else FILL_PALETTE["navy_tint"], lw=3.0, solid_capstyle="round", zorder=2)
-        ax_b.scatter([rec15], [yi], marker="o", s=38 if is_v else 28, facecolor=col, edgecolor="white", lw=0.45, zorder=5)
-        ax_b.scatter([rec00], [yi], marker="o", s=38 if is_v else 28, facecolor="white", edgecolor=col, lw=1.15, zorder=6)
+        col = JOURNAL_STROKE["blue"] if is_v else (JOURNAL_STROKE["terracotta"] if deg00 > 2.0 else JOURNAL_STROKE["charcoal"])
+        ax_b.plot([rec15, rec00], [yi, yi], color=JOURNAL_FILL["slate_light"] if not is_v else JOURNAL_FILL["blue_light"], lw=2.8, solid_capstyle="round", zorder=2)
+        ax_b.scatter([rec15], [yi], marker="o", s=34 if is_v else 25, facecolor=col, edgecolor="none", lw=0.0, zorder=5)
+        ax_b.scatter([rec00], [yi], marker="o", s=34 if is_v else 25, facecolor="white", edgecolor=col, lw=1.0, zorder=6)
 
         if deg15 == 0 and deg00 == 0 and fpr15 == 0 and fpr00 == 0:
             badge = "0/0% deg\n0/0% FPR"
@@ -144,7 +147,7 @@ def plot_fig5_15() -> None:
         ax_b.text(68.5, yi, badge, ha="left", va="center", fontsize=4.95, color="#000000", weight="normal", linespacing=1.15)
 
     ax_b.axvline(65.5, color=INK["rule"], lw=0.55)
-    ax_b.text(68.5, -0.45, "n15 / n00 risk", ha="left", va="bottom", fontsize=5.2, weight="normal", color="#555555")
+    ax_b.text(68.5, -0.45, "n15 / n00 risk", ha="left", va="bottom", fontsize=5.2, weight="normal", color="#000000")
     ax_b.set_yticks(y_m)
     ax_b.set_yticklabels([x[2] for x in comp_methods], fontsize=5.6, color="#000000")
     ax_b.set_ylim(4.55, -0.92)
@@ -154,8 +157,8 @@ def plot_fig5_15() -> None:
     ax_b.tick_params(axis="y", length=0)
     ax_b.legend(
         handles=[
-            Line2D([0], [0], marker="o", color="none", mfc=NATURE_2025["navy"], mec="white", ms=5.0, label="Noise 0.15"),
-            Line2D([0], [0], marker="o", color="none", mfc="white", mec=NATURE_2025["navy"], mew=1.1, ms=5.0, label="Noise 0.00"),
+            Line2D([0], [0], marker="o", color="none", mfc=JOURNAL_STROKE["blue"], mec="none", ms=4.8, label="Noise 0.15"),
+            Line2D([0], [0], marker="o", color="none", mfc="white", mec=JOURNAL_STROKE["blue"], mew=1.0, ms=4.8, label="Noise 0.00"),
         ],
         loc="upper left", ncol=2, fontsize=5.1, frameon=False,
         columnspacing=0.8, handlelength=0.8, bbox_to_anchor=(-0.03, 1.03),
@@ -169,7 +172,7 @@ def plot_fig5_15() -> None:
     for b in BUDGETS:
         hs = [
             h for h in v5_h
-            if h["variant"] == "V5" and h["track"] == "n15"
+            if h["variant"] == CHAMP and h["track"] == "n15"
             and int(h["budget"]) == b and h["taxonomy"] == "Tax-S"
             and h["delivery"] == "含即时条件触发"
         ]
@@ -180,11 +183,11 @@ def plot_fig5_15() -> None:
         save_q.append(max(0.0, b - tot))
 
     w_c = 0.62
-    ax_c.bar(x_b, srch_q, width=w_c, color=FILL_PALETTE["navy_soft"], label="Search")
-    ax_c.bar(x_b, conf_q, bottom=srch_q, width=w_c, color=FILL_PALETTE["teal"], label="Confirmation")
+    ax_c.bar(x_b, srch_q, width=w_c, color=JOURNAL_FILL["blue"], edgecolor="none", label="Search")
+    ax_c.bar(x_b, conf_q, bottom=srch_q, width=w_c, color=JOURNAL_FILL["sand"], edgecolor="none", label="Confirmation")
     ax_c.bar(
         x_b, save_q, bottom=[s + c for s, c in zip(srch_q, conf_q)], width=w_c,
-        color=FILL_PALETTE["slate_pale"], edgecolor=FILL_PALETTE["bar_edge"], lw=0.45, ls="--",
+        color=JOURNAL_FILL["slate_pale"], edgecolor=JOURNAL_STROKE["charcoal"], lw=0.45, ls="--",
         label="Early-stop saved",
     )
 

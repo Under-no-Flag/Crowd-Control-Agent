@@ -383,6 +383,20 @@
       "paper_zh": "去除死臂降权",
       "aliases": ["ours_physres_active_v5:V5a"]
     },
+    "V5.1": {
+      "method_id": "ours_physres_active_v5_1",
+      "category": "primary_v5_1",
+      "paper_en": "PhysRes-Active",
+      "paper_zh": "本文方法（PhysRes-Active）",
+      "aliases": ["ours_physres_active_v5_1", "ours_physres_active_v5_1:V5.1"]
+    },
+    "V5.1a": {
+      "method_id": "ours_physres_active_v5_1",
+      "category": "ablation",
+      "paper_en": "PhysRes-Active (No Dead-Arm)",
+      "paper_zh": "去除死臂降权",
+      "aliases": ["ours_physres_active_v5_1:V5.1a"]
+    },
     "V4-OneShot": {
       "category": "ablation",
       "paper_en": "PhysRes-Active (One-Shot Confirmation)",

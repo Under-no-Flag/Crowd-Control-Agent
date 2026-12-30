@@ -1,0 +1,23 @@
+\begin{table}[pos=!htbp]\centering
+\caption{Three-site intervention quality, safety consequences, and query overhead (observation perturbation 0.15, Tax-S).}\label{tab:main}
+\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrrr@{}}\toprule
+Method & \(B=32\): P/D/R & \(B=48\): P/D/FPR/R & \(B=64\): P/D/R & Mean P & Mean D/Max FPR & \(B\ge 48\) Mean R & Mean evals\\\midrule
+Status Quo & ---/0.0/0.0 & ---/0.0/0.0/0.0 & ---/0.0/0.0 & --- & 0.00/0.0 & 0.0 & 0.0\\
+\midrule
+Smoothed-Feedback & 30.0/48.6/84.0 & 30.0/48.6/100.0/84.0 & 30.0/48.6/84.0 & 30.0 & 48.57/100.0 & 84.0 & 0.0\\
+Macro-RMPC & 20.0/27.1/20.0 & 20.0/27.1/35.6/20.0 & 20.0/27.1/20.0 & 20.0 & 27.14/35.6 & 20.0 & 0.0\\
+MAP-CRN (Tiered) & 60.9/5.7/56.0 & 63.6/5.7/8.9/56.0 & 63.6/5.7/56.0 & 62.4 & 5.51/11.1 & 56.0 & 32.6\\
+CVaR-SAA & 64.7/5.7/44.0 & 59.1/8.6/15.6/52.0 & 70.6/4.3/48.0 & 61.4 & 6.33/15.6 & 49.3 & 40.3\\
+CVaR-SAA (Tiered) & 90.0/0.0/36.0 & 75.0/0.0/2.2/24.0 & 85.7/0.0/24.0 & 80.4 & 0.41/6.7 & 22.7 & 40.3\\
+Pretrained-DeepEns* & ---/0.0/0.0 & ---/0.0/0.0/0.0 & ---/0.0/0.0 & --- & 0.00/0.0 & 0.0 & 41.7\\
+Pretrained-DeepEns (+Verify)* & ---/0.0/0.0 & 100.0/0.0/0.0/8.3 & 100.0/0.0/25.0 & 93.3 & 0.00/0.0 & 22.2 & 33.6\\
+Pure-cBO/SK & ---/0.0/0.0 & ---/0.0/0.0/0.0 & ---/0.0/0.0 & --- & 0.00/0.0 & 0.0 & 31.1\\
+cOCBA-CRN & 75.0/1.4/24.0 & 80.0/1.4/0.0/32.0 & 87.5/1.4/28.0 & 80.3 & 2.45/2.2 & 26.7 & 27.6\\
+\midrule
+\textbf{PhysRes-Active} & \textbf{100.0/0.0/36.0} & \textbf{100.0/0.0/0.0/48.0} & \textbf{93.3/1.4/56.0} & \textbf{95.1} & \textbf{0.41/0.0} & \textbf{52.0} & \textbf{36.7}\\
+\midrule
+\textit{Omniscient Oracle} & \textit{92.0/0.0/92.0} & \textit{92.0/0.0/4.4/92.0} & \textit{92.0/0.0/92.0} & \textit{92.0} & \textit{0.00/4.4} & \textit{92.0} & \textit{0.0}\\
+\bottomrule\end{tabular*}
+\tabnote{All rates are percentages. P, D, FPR, and R denote Intervention Precision, Baseline Degradation Rate, False Intervention Rate, and Feasible Intervention Recall (pooled denominators: 25 opportunities, 45 no-opportunity cases, 70 cases total). Mean P, Mean D, Max FPR, and Mean evals average all seven budgets; \(B\ge 48\) Mean R averages \(B\in\{48,64,96\}\). Dashes denote undefined precision. *Evaluated on Hong Kong Lan Kwai Fong only (24 cases, 12 opportunities). Status Quo and Omniscient Oracle are excluded from rankings.}
+\end{table}

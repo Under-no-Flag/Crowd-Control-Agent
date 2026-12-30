@@ -295,8 +295,12 @@ def _action(decision, features, delivery):
     if delivery == CONDITIONAL and rule:
         rect = rule["thresholds"]
         world = WorldState(0, features, tuple(features.values()), 0.)
-        if ObservationModel(tuple(features)).guaranteed_triggers([world], rect):
+        model = ObservationModel(tuple(features))
+        if model.guaranteed_triggers([world], rect):
             return rule["action"], True
+        for fb in rule.get("fallback_rules") or ():
+            if model.guaranteed_triggers([world], fb["thresholds"]):
+                return fb["action"], True
     return decision["action"], False
 
 

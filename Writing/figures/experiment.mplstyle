@@ -47,8 +47,8 @@ grid.color: ebebeb
 grid.linewidth: 0.35
 grid.alpha: 1
 lines.linewidth: 1.25
-lines.markersize: 3.2
-lines.markeredgewidth: 0.45
+lines.markersize: 3.4
+lines.markeredgewidth: 0.0
 patch.edgecolor: none
 legend.fontsize: 6.3
 legend.frameon: False

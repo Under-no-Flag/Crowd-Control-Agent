@@ -1,0 +1,13 @@
+\begin{table}[pos=!htbp]\centering
+\caption{Sensitivity to initial RKHS radius (calibrated vs.\ fixed \(R_0=2\)) across five Fuzimiao 5D rotations (\(B=32\)).}\label{tab:radii}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{}rl@{\extracolsep{\fill}}rrrr@{}}\toprule
+Pool & Objective & Opportunities & Calibrated: R / \(F_{1,\mathrm{risk}}(1)\) & Fixed: R / \(F_{1,\mathrm{risk}}(1)\) & Deg.\ (cal./fixed)\\\midrule
+32 & \(\alpha=1.00\) & 187 & 65.2 / 78.21 & 94.7 / 96.20 & 1 / 2\\
+96 & \(\alpha=1.00\) & 571 & 45.9 / 62.53 & 84.9 / 90.49 & 0 / 6\\
+96 & \(\alpha=0.10\) & 571 & 63.2 / 76.97 & 97.9 / 98.59 & 2 / 2\\
+96 & \(L_T\le 120\) & 571 & 75.3 / 85.32 & 78.6 / 87.78 & 2 / 0\\
+96 & \(L_T\le 180\) & 571 & 86.7 / 92.01 & 84.8 / 91.75 & 5 / 0\\
+\bottomrule\end{tabular*}
+\tabnote{Recall (R) and risk-adjusted F1 scores are percentages. The final column gives degradation counts under calibrated and fixed initial radii.}
+\end{table}

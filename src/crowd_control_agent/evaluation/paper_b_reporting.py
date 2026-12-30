@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from fractions import Fraction
 from math import isfinite
 from pathlib import Path
 from statistics import mean
@@ -26,6 +27,9 @@ V5_FREEZE_RELPATH = Path("config/experiments/protocols/paper_b_v5_freeze.json")
 # Pin the protocol independently, including the champion settings and blind attestation.
 V5_FREEZE_SHA256 = "57139b545857741cb10186396db874c937f0aec689d12696679b04a82866d261"
 V5_REPORTING_LABELS = ("A5o", "V5", "V5a", "V4-OneShot")
+V5_1_FREEZE_RELPATH = Path("config/experiments/protocols/paper_b_v5_1_freeze.json")
+V5_1_FREEZE_SHA256 = "03c1d887c4cd6bc67c84b115f39f506e918d295b3442519294cf49111bef613b"
+V5_1_REPORTING_LABELS = ("A5o", "V5", "V5a", "V5.1", "V5.1a", "V4-OneShot")
 
 
 def _default_workspace() -> Path:
@@ -275,6 +279,41 @@ def summarize_decisions(records: Sequence[DecisionRecord]) -> dict[str, Any]:
     }
 
 
+def intervention_f1(counts: dict[str, int]) -> Fraction | None:
+    """Exact fraction from summarize_decisions, independent of displayed precision.
+
+    Keep derived comparisons outside the frozen CSV schema. An unsuitable
+    action on an opportunity consumes an action and leaves the opportunity unmet.
+    """
+    acted, opp = counts["n_acted"], counts["n_opportunity"]
+    ok = counts["n_feasible_acted"]
+    if counts["n_opportunity_unknown"]:
+        return None
+    if not 0 <= ok <= min(acted, opp) or max(acted, opp) > counts["n_evaluated"]:
+        raise ValueError("Inconsistent intervention counts")
+    return Fraction(2 * ok, acted + opp) if acted + opp else None
+
+
+def risk_adjusted_intervention_f1(
+    counts: dict[str, int], penalty: int | Fraction = 1,
+) -> Fraction | None:
+    """Risk-adjusted F1 on complete decisions, adding penalty per degraded case.
+
+    The extra penalty is in units of one unsuitable action or one missed
+    opportunity.
+    """
+    if not isinstance(penalty, (int, Fraction)) or penalty < 0:
+        raise ValueError("Expected a nonnegative integer or rational penalty")
+    base = intervention_f1(counts)
+    if base is None or not penalty:
+        return base
+    degraded = counts["n_degraded_vs_baseline"]
+    if not 0 <= degraded <= counts["n_acted"]:
+        raise ValueError("Invalid number of degraded interventions")
+    denominator = counts["n_acted"] + counts["n_opportunity"] + penalty * degraded
+    return Fraction(2 * counts["n_feasible_acted"], denominator)
+
+
 def validate_freeze_alignment(workspace: Path | None = None) -> dict[str, Any]:
     """Verify SHA-256 freeze integrity and 1-to-1 coverage in reporting contract."""
     root = _default_workspace() if workspace is None else Path(workspace)
@@ -380,6 +419,69 @@ def validate_v5_freeze_alignment(workspace: Path | None = None) -> dict[str, Any
             "method_id": method_id,
             "paper_en": method_display_name("V5", lang="en", contract=contract),
             "paper_zh": method_display_name("V5", lang="zh", contract=contract),
+        },
+        "sealed_archive_verified": manifest_sha is not None,
+        "sealed_archive_manifest_sha256": manifest_sha,
+        "sealed_files_verified": len(FILES) if manifest_sha else 0,
+    }
+
+
+def validate_v5_1_freeze_alignment(workspace: Path | None = None) -> dict[str, Any]:
+    """Check both upstream releases and reject any unpinned local V5.1 archive."""
+    from .paper_b_v5_1_freeze import ARCHIVE, FILES, MANIFEST
+
+    root = _default_workspace() if workspace is None else Path(workspace)
+    protocol = root / V5_1_FREEZE_RELPATH
+    protocol_sha = _verify_sha256(protocol, V5_1_FREEZE_SHA256)
+    freeze = read(protocol)
+    v5 = validate_v5_freeze_alignment(root)
+    for version, path, actual in (
+        ("v4", FREEZE_RELPATH, v5["upstream_v4_sha256"]),
+        ("v5", V5_FREEZE_RELPATH, v5["v5_freeze_sha256"]),
+    ):
+        link = freeze[f"upstream_{version}_freeze"]
+        if link["path"] != path.as_posix() or link["sha256"] != actual:
+            raise AssertionError(f"V5.1 upstream {version} freeze mismatch")
+    for rel, expected in freeze["frozen_v5_1_sources"].items():
+        _verify_sha256(root / rel, expected)
+
+    contract = load_contract(root)
+    registered = {key: contract["methods"].get(key) for key in V5_1_REPORTING_LABELS}
+    if digest(registered) != freeze["reporting_methods_sha256"]:
+        raise AssertionError("V5.1 reporting contract registration mismatch")
+    for key in ("V5.1", "V5.1a"):
+        for alias in registered[key]["aliases"]:
+            if canonical_method_id(alias, contract) != key:
+                raise AssertionError(f"Incorrect reporting alias for {key}")
+
+    scope = freeze["validation_scope_70h"]
+    manifest_sha = None
+    archive = root / ARCHIVE
+    if archive.is_symlink():
+        raise AssertionError("Linked V5.1 archive directory")
+    if archive.exists():
+        expected = scope["sealed_archive_manifest_sha256"]
+        if not expected:
+            raise AssertionError("Unpinned V5.1 archive: manifest.json SHA-256 is pending")
+        manifest_sha = _verify_sha256(root / MANIFEST, expected)
+        files = read(root / MANIFEST)["files"]
+        if set(files) != set(FILES) or {p.name for p in archive.iterdir()} != {*FILES, MANIFEST.name}:
+            raise AssertionError("Unexpected V5.1 archive file set")
+        for name in FILES:
+            _verify_sha256(archive / name, files[name])
+
+    return {
+        "upstream_v4": v5["upstream_v4"],
+        "upstream_v4_sha256": v5["upstream_v4_sha256"],
+        "upstream_v5": v5,
+        "upstream_v5_sha256": v5["v5_freeze_sha256"],
+        "v5_1_freeze_sha256": protocol_sha,
+        "v5_1_sources_verified": len(freeze["frozen_v5_1_sources"]),
+        "primary_method": {
+            "internal_label": freeze["champion_spec"]["variant"],
+            "method_id": freeze["method_id"],
+            "paper_en": method_display_name("V5.1", lang="en", contract=contract),
+            "paper_zh": method_display_name("V5.1", lang="zh", contract=contract),
         },
         "sealed_archive_verified": manifest_sha is not None,
         "sealed_archive_manifest_sha256": manifest_sha,

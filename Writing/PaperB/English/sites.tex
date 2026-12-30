@@ -1,0 +1,213 @@
+\section{Site models, routes, control libraries, and operating limits}
+
+This appendix supplements Section~5.1.1 with three-dimensional geographic alignment, origin--destination (OD) streams and detour paths, candidate rigid control specifications, and three-class spatial risk thresholds for all four open urban networks reconstructed in MassMotion~11.0: Nanjing Fuzimiao--Qinhuai and Seoul Itaewon Sloped Alley (internal benchmark validation), and Hong Kong Lan Kwai Fong and Shanghai Bund Waterfront (external cross-scene validation).
+
+All four sites adhere to unified physical modeling principles. First, pedestrians choose routes naturally across portals and activity zones; under one-way routing or periodic metering, blocked pedestrians queue on existing walkable surfaces or holding buffers or reroute via connected bypass corridors without agent deletion, and every simulation branch passes frame-by-frame network person-conservation checks. Second, all walkable surfaces are partitioned into three disjoint risk zones: Class~A core protection zones (narrow bridge decks, steep throats, core turns, or elevated viewing decks, where sustained high density or low-speed locking triggers hard exceedance); Class~B controlled holding buffers (entrance aprons, crossing waiting areas, or temporary receiving corridors, where orderly queueing contributes to operating cost and queue tails crossing protection lines trigger spillback hard exceedance); and Class~C peripheral circulation and diversion areas (carrying through traffic, detours, and network-wide conservation accounting). Third, street geometries reference OpenStreetMap data (\textcopyright~OpenStreetMap contributors, ODbL); satellite and aerial imagery are credited to Maxar, Mapbox, and OpenStreetMap contributors (Fuzimiao), Maxar and Mapbox (Itaewon), the Hong Kong Lands Department via the CSDI Portal (Lan Kwai Fong), and Mapbox (Bund). Demand profiles, dwell distributions, and safety thresholds are synthetic experimental settings designed for algorithm evaluation. Main simulation timelines appear in Table~\ref{tab:sites}.
+
+\subsection{Nanjing Fuzimiao--Qinhuai}
+
+\subsubsection{Geography and 3D topology}
+The Fuzimiao historic pedestrian district stretches east--west along the Inner Qinhuai River, linking Dacheng Hall Square and Gongyuan Street on the north bank with Dashiba Street, Wuyi Lane, and Laomendong on the south bank via Wende Bridge, Wenyuan Bridge, and peripheral Pingjiang Bridge to the east. The 3D model spans approximately \(470\times 617\)~m with 24,220.67~m\(^2\) of walkable area, 44 nodes, 48 links, six boundary portals, 121 simplified building footprints, and the river channel. Wende Bridge is 26.2~m long, 6.2~m wide, and sloped at 3.4\% (0.45~m rise); Wenyuan Bridge is 24.6~m long, 5.6~m wide, and sloped at 6.5\% (0.80~m rise); peripheral Pingjiang Bridge is 46.6~m long with 5.5~m clear width. The twin-bridge central loop has a perimeter of 478.07~m; closing both central bridges northbound diverts south-bank returning flows via Pingjiang Bridge and the east gate, extending the path to 961.88~m (Fig.~\ref{fig:A11}).
+
+\plotfig{A11}{Geographic alignment and 3D risk zoning of Nanjing Fuzimiao--Qinhuai. (a) North-up satellite imagery showing modeled boundaries, Inner Qinhuai River, Wende/Wenyuan/Pingjiang bridges, and outer portals (Maxar / Mapbox / OpenStreetMap). (b) Oblique 3D building model showing Class~A core zones, Class~B three-gate holding buffers, Class~C peripheral diversion areas, the Dacheng Hall Square blind zone, the west-gate spillback protection line, and public/verification sensors.}
+
+\subsubsection{OD streams, candidate controls, and risk thresholds}
+Eight coupled demand streams interact around decision time \(t_0=300\)~s (Table~\ref{tab:a1_fzm_od}, Fig.~\ref{fig:A12}), with high-frequency arrivals truncated ahead of control release according to outer-gate-to-bridge walking lags to allow post-control recovery. Six candidate plans (Table~\ref{tab:a1_fzm_ctrl}, Fig.~\ref{fig:A13}) activate at \(t_0=300\)~s for 990~s within a 2,500~s post-decision evaluation window. Public sensors sit at \texttt{west\_staging}, \texttt{east\_perimeter\_n}, \texttt{north\_staging}, and \texttt{wende\_deck\_n} (15~s sampling, 0--5~s delays); supplementary verification cross-sections cover northern Wenyuan Bridge, Pingjiang Bridge, mid Dashiba Street, and the west square entrance. Latent state ranges and risk thresholds appear in Table~\ref{tab:a1_fzm_thresh}.
+
+\begin{table}[pos=!htbp]\centering
+\caption{Simulated pedestrian OD streams, voluntary stays, and physical roles at Nanjing Fuzimiao--Qinhuai.}\label{tab:a1_fzm_od}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Demand group & Origin, activity, and destination & Dwell behavior and physical role\\\midrule
+Cross-river bidirectional main (\texttt{southbound}/\texttt{northbound}) & Between west outer gate and southwest Laiyan Rd via Wende Bridge in both directions & Generates sustained bidirectional counterflow on Wende Bridge controlled by bridge inflow and southbound share\\
+North/east gate square-visiting (\texttt{north\_square}/\texttt{east\_west}) & North gate to Wuyi Lane; east gate to west gate, both traversing Dacheng Hall Square & Voluntary stays of 14~s and 18~s in the blind square, merging with pre-existing square stock at the north bridgehead\\
+Eastern river crossings (\texttt{east\_river}/\texttt{east\_south}) & East gate southward over Wenyuan Bridge toward Wuyi Lane and Laiyan Rd & Drives southbound Wenyuan Bridge load, coupling cross-river diversion with Wende Bridge\\
+South-bank return (\texttt{wuyi\_return}/\texttt{south\_visit}) & Wuyi Lane via Wende Bridge to west gate; southeast Pipa St via Wenyuan Bridge to west gate & Diverts around Pingjiang Bridge and east gate when both central bridges are southbound-only, lengthening detours\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\plotfig[.91]{A12}{Main OD streams and control-induced detours in the 3D oblique view of Nanjing Fuzimiao. (a) Bidirectional cross-river streams on Wende and Wenyuan bridges; (b) north/east gate inflows with voluntary stays in Dacheng Hall Square; (c) south-bank return flows from Wuyi Lane and Pipa Street; (d) central twin-bridge loop (478.1~m) versus Pingjiang Bridge peripheral bypass (961.9~m).}
+
+\begin{table}[pos=!htbp]\centering
+\caption{Candidate rigid control library at Nanjing Fuzimiao--Qinhuai (activation hurdle \(h_u=15\) equivalent person-s for active plans).}\label{tab:a1_fzm_ctrl}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}\toprule
+Plan & Directional organization and release parameters & \(h_u\)\\\midrule
+\(u_0\) Two-way baseline & Wende, Wenyuan, Pingjiang bridges and all three outer gates open two-way & 0\\
+\(u_1\) Wende S, Wenyuan N & Wende southbound only, Wenyuan northbound only (counterclockwise twin-bridge loop) & 15\\
+\(u_2\) Wende N, Wenyuan S & Wende northbound only, Wenyuan southbound only (clockwise twin-bridge loop) & 15\\
+\(u_3\) Both bridges S & Both Wende and Wenyuan southbound only; northbound returns detour via Pingjiang Bridge & 15\\
+\(u_4\) Wende S only & Wende southbound only; Wenyuan remains free two-way & 15\\
+\(u_5\) Both S + E/N inbound + W metered & Both bridges southbound; east and north gates inbound only; west gate inbound metered on a 60~s cycle (36~s open, 45~ped/cycle; nominal 1.25~ped/s) & 15\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\plotfig{A13}{Spatial layout of the six candidate control plans at Nanjing Fuzimiao: (a) \(u_0\), (b) \(u_1\), (c) \(u_2\), (d) \(u_3\), (e) \(u_4\), and (f) \(u_5\). Deep blue arrows show permitted directions, crimson barred dashed lines show blocked directions, green dashed lines show bypass routes, and orange bars mark the west-gate metering cross-section.}
+
+\begin{table}[pos=!htbp]\centering
+\caption{Latent state bounds and three-class spatial risk thresholds at Nanjing Fuzimiao--Qinhuai.}\label{tab:a1_fzm_thresh}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Configuration category & Specification and threshold values\\\midrule
+5D latent state bounds & Square blind occupancy 16--128~ped; square remaining dwell 60--260~s; bidirectional bridge inflow 24--200~ped/min; southbound share 0.35--0.75; peripheral secondary inflow multiplier 0.60--1.50\\
+Hard limits \(\mathcal J_H\) (Class A/B) & Bridges and core (Class~A): 2~m cell density \(>2.5\)~ped/m\(^2\) for \(\ge 10\)~s, or \(\ge 6\) moving pedestrians (excluding voluntary stays) below 0.50~m/s in every frame for 45~s; outer gates (Class~B): unentered external accumulation \(>30\)~ped\\
+Soft limits \(\mathcal J_S\) (Class A/B/C) & 60~s rolling flows on Wende/Wenyuan/Pingjiang \(>75/70/68\)~ped; bridge occupancies \(>104/98/112\)~ped (tested as hard limits under Tax-H in Sec.~5.3.2); square, Dashiba St, and Gongyuan St occupancies \(>180/260/280\)~ped; west/north/east gate holding buffers \(>55/60/56\)~ped\\
+Class C & Pingjiang Bridge, riverside walkways, and south-bank alleys for detour tracking and frame-by-frame person conservation (terminal unserved cap 0)\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Seoul Itaewon Sloped Alley}
+
+\subsubsection{Geography and 3D topology}
+Adjacent to Itaewon Station Exit~1 in Yongsan-gu, Seoul, a compact grid links wide Itaewon Road on the south to World Food Street elevated 6.3~m to the north via a short, steep, narrow main alley west of the Hamilton Hotel flanked by two parallel public bypass alleys. The 3D model contains 14 nodes, 15 links, five boundary portals, and 47 building footprints over 5,288.02~m\(^2\) of walkable area. The main alley has a 40.0~m horizontal run, 6.335~m rise (\(9.0^\circ\) mean slope), 4.77~m body width, and 3.20~m narrowest throat width; the west and east bypasses have effective widths of 3.7 and 4.8~m over the same elevation gain. Centerline distances from Exit~1 to western World Food Street are 95.74~m (main alley), 165.22~m (west bypass, +69.5~m), and 239.64~m (east bypass, +143.9~m; Fig.~\ref{fig:A14}).
+
+\plotfig{A14}{Geographic alignment and 3D risk zoning of Seoul Itaewon Sloped Alley. (a) North-up satellite imagery showing modeled boundaries, Hamilton Hotel, main sloped alley, and five portals (Maxar / Mapbox). (b) Oblique 3D model showing Class~A steep alley and bypass throat protection zones, Class~B southern mouth and Exit~1 buffers (with protection lines and 3.5~m temporary extension), Class~C street segments, northern blind zone, and sensors.}
+
+\subsubsection{OD streams, candidate controls, and risk thresholds}
+Eight dynamic streams (Q1--Q6, splitting Q3a/Q3b and Q4a/Q4b) couple Exit~1 metro pulses with northern downhill departures and bilateral cross-traffic (Table~\ref{tab:a1_itw_od}, Fig.~\ref{fig:A15}). Six v2.1 control plans activate at \(t_0=180\)~s for 360~s within a 900~s post-decision window under a 12-position staffing cap (Table~\ref{tab:a1_itw_ctrl}, Fig.~\ref{fig:A16}). Public sensors at \texttt{south\_street} and \texttt{south\_slope\_mouth} sample every 2~s with 2--3~s delays; supplementary verification stations sit at \texttt{north\_blind\_approach} and \texttt{station\_upstream}. Latent state bounds and risk thresholds appear in Table~\ref{tab:a1_itw_thresh}.
+
+\begin{table}[pos=!htbp]\centering
+\caption{Simulated pedestrian OD streams and physical roles at Seoul Itaewon Sloped Alley.}\label{tab:a1_itw_od}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Stream ID & Origin, activity, and destination & Physical role\\\midrule
+South lateral Q1, Q2 & Bidirectional east--west pedestrians along Itaewon Road sidewalk & Competes for apron width at the south alley mouth and Exit~1 frontage\\
+Metro uphill Q3a, Q3b & Exit~1 uphill to west/east World Food Street activity zones (30\% chance of 15--75~s stay) then exit & Arrives in discrete train pulses; diverts naturally onto west/east bypasses when uphill alley entry closes\\
+North downhill return Q4a, Q4b & Initial residents on west/east World Food Street departing downhill by remaining dwell time to Exit~1 and south ends & Blind stock and release timing govern downhill counterflow; diverts via bypasses when downhill entry closes\\
+North lateral Q5, Q6 & Bidirectional east--west walkers traversing World Food Street & Creates lateral friction at the northern T-junction interacting with uphill discharges\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\plotfig{A15}{Native MassMotion 3D trajectories at Seoul Itaewon. (a) South lateral Q1--Q2; (b) north lateral Q5--Q6; (c) Exit~1 uphill pulses Q3a--Q3b; (d) northern downhill returns Q4a--Q4b; (e) natural west-bypass diversion (+69.5~m) for Q3a under uphill closure; (f) east-bypass diversion (+143.9~m).}
+
+\begin{table}[pos=!htbp]\centering
+\caption{Candidate rigid control library at Seoul Itaewon Sloped Alley (staffing cap 12 positions; \(h_u\) in equivalent person-s).}\label{tab:a1_itw_ctrl}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}\toprule
+Plan & Directional organization and release parameters & Staff / \(h_u\)\\\midrule
+\(u_0\) Two-way baseline & Main alley and east/west bypasses free two-way & 0 / 0\\
+\(u_{1a}\) Alley downhill only & Main alley downhill only; south mouth closed to uphill entry, diverting uphill via bypasses & 4 / 240\\
+\(u_{1b}\) Alley uphill only & Main alley uphill only; north mouth closed to downhill entry, diverting downhill via bypasses & 6 / 360\\
+\(u_2\) South-mouth metering & Main alley stays two-way; south mouth inbound metered 24 of 30~s at 2.0~ped/s & 3 / 180\\
+\(u_3\) Downhill + 3.5~m extension + Exit~1 metered & Main alley downhill only; 3.5~m temporary south-street pedestrian extension expanding station buffer; Exit~1 metered 25 of 30~s at 2.4~ped/s & 12 / 720\\
+\(u_4\) Uphill + Exit~1 metered & Main alley uphill only; Exit~1 metered 25 of 30~s at 2.4~ped/s & 9 / 540\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\plotfig{A16}{Spatial layout of the six candidate controls at Seoul Itaewon: (a) \(u_0\), (b) \(u_{1a}\), (c) \(u_{1b}\), (d) \(u_2\), (e) \(u_3\), and (f) \(u_4\).}
+
+\begin{table}[pos=!htbp]\centering
+\caption{Latent state bounds and three-class spatial risk thresholds at Seoul Itaewon Sloped Alley.}\label{tab:a1_itw_thresh}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Configuration category & Specification and threshold values\\\midrule
+5D latent state bounds & Northern blind occupancy 12--180~ped; northern remaining dwell 15--150~s; Exit~1 metro pulse 18--160~ped/pulse; western destination share 0.30--0.85; southern lateral demand multiplier 0.65--1.45\\
+Hard limits \(\mathcal J_H\) (Class A/B) & Main alley throat (10--26~m) and bypasses: 1~m cell density \(>3.0\)~ped/m\(^2\) (north junction \(>4.0\)) for \(\ge 5\)~s, or speed \(<0.30\)~m/s for \(\ge 10\)~s; south mouth and Exit~1 buffers (Class~B, nominal storage 2.0~ped/m\(^2\), 3.5~m extension under \(u_3\)): \(>10\)~ped upstream of protection line for \(\ge 30\)~s\\
+Soft limits \(\mathcal J_S\) (Corridors) & 60~s rolling unit-width flow exceeding 50 (one-way) or 40 (two-way) ped/(min\(\cdot\)m) scaled by slope factors 0.80 (main alley) and 0.90 (bypasses)\\
+Class C & Remaining north/south street walkways for total travel/waiting person-seconds and full person conservation\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Hong Kong Lan Kwai Fong}
+
+\subsubsection{Geography and 3D topology}
+In Central, Hong Kong, L-shaped Lan Kwai Fong joins sloped D'Aguilar Street at both ends, Wing Wah Lane and Wo On Lane enter from the west, and Wyndham Street descends east to Queen's Road Central. During holiday road closures, the carriageway and sidewalks merge into an 8.4~m equivalent pedestrian cross-section. The 3D model spans \(216\times 208\)~m with 20 nodes, 22 links, four portals (P1: east Queen's Road Central toward MTR Central Exit~D2; P2: northwest Queen's Road Central; P3: west Stanley Street; P4: west Wellington Street), and 78 simplified buildings over 8,987.56~m\(^2\) of walkable area. The D'Aguilar core slope runs 137.55~m with a 15.53~m rise (uniform 1:8.86 grade, \(\sim 6.44^\circ\); total site elevation span 0--19.5~m; Fig.~\ref{fig:A17}).
+
+\plotfig{A17}{Geographic alignment and 3D risk zoning of Hong Kong Lan Kwai Fong. (a) Orthophoto showing modeled boundaries and four portals P1--P4 (Hong Kong Lands Department CSDI). (b) Uphill oblique 3D model showing Class~A core slope and Wyndham receiving throat, Class~B Wellington St and north D'Aguilar holding buffers (with protection lines and 96~m\(^2\) temporary corridor), Class~C peripheral/downhill bypasses, core-turn blind zone, and sensors.}
+
+\subsubsection{OD streams, candidate controls, and risk thresholds}
+Five core visiting streams, two peripheral bidirectional through streams, and initial core residents distributed across seven activity surfaces define site demand (Table~\ref{tab:a1_lkf_od}, Fig.~\ref{fig:A18}). Activating the one-way loop extends core trips by 80.2--165.0~m (R1: +80.2~m; E1/W1/S1: +96.1~m; N1: +165.0~m). Six controls (Table~\ref{tab:a1_lkf_ctrl}, Fig.~\ref{fig:A19}) activate at \(t_0=180\)~s for 540~s (180--720~s) within a 1,140~s post-decision window (to 1,320~s) under a 12-position cap, sharing metering quotas across both regulated entries (and the corridor exit under \(u_4\)). Public sensors at east Queen's Road Central, Wyndham merge, and west Wellington Street sample every 5~s (2--3~s delays); supplementary stations cover the north queue tail, lower core, and southbound Wyndham Street (Table~\ref{tab:a1_lkf_thresh}; all latent components except remaining dwell enter the candidate verification set, with each rule using at most two).
+
+\begin{table}[pos=!htbp]\centering
+\caption{Simulated pedestrian OD streams and physical roles at Hong Kong Lan Kwai Fong.}\label{tab:a1_lkf_od}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Demand group & Origin, activity, and destination & Physical role\\\midrule
+Core visitors E1, W1, S1 & Enter uphill from P1 (east Queen's Rd C), P4 (west Wellington St), and P3 (west Stanley St), dwell briefly at the core turn, exit eastward & Converge at the core turn and generate concentrated eastward egress (+96.1~m detour under loop)\\
+North and reverse visitors N1, R1 & N1 from P2 to lower core then east exit; R1 continuously enters upper core from east after \(t_0\) and exits northwest & N1 incurs largest loop detour (+165.0~m); R1 sustains post-decision bidirectional counterflow (+80.2~m)\\
+Two peripheral through streams & Bidirectional Queen's Rd C; bidirectional Stanley St--Wellington St via north D'Aguilar & Latter shares north D'Aguilar entry with metered arrivals, amplifying outer queueing\\
+Initial core residents & Distributed across seven activity zones along upper/lower D'Aguilar, core turn, and side lanes & Unobserved stock and remaining dwell govern downhill counterflow against incoming waves\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\plotfig[.91]{A18}{Planned demand streams and native MassMotion 3D trajectories at Hong Kong Lan Kwai Fong. (a) Peripheral through streams; (b) uphill core visitors (E1, W1, S1, N1) and reverse stream R1; (c) direct vs.\ one-way loop trajectories (+80.2 to +165.0~m); (d) peripheral bypass and Wyndham downhill evacuation paths.}
+
+\begin{table}[pos=!htbp]\centering
+\caption{Candidate rigid control library at Hong Kong Lan Kwai Fong (staffing cap 12 positions; shared quotas across regulated entries).}\label{tab:a1_lkf_ctrl}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}\toprule
+Plan & Directional organization and release parameters & Staff / \(h_u\)\\\midrule
+\(u_0\) Two-way baseline & D'Aguilar, Lan Kwai Fong, and Wyndham streets free two-way & 0 / 0\\
+\(u_1\) Core one-way loop & D'Aguilar and Lan Kwai Fong uphill only, Wyndham downhill only, Wing Wah and Wo On lanes exit only & 6 / 240\\
+\(u_2\) Two-entry standard metering & Core two-way; west Wellington and north D'Aguilar metered 45 of 60~s, shared quota 180~ped/cycle (nominal 4.0~ped/s) & 4 / 160\\
+\(u_3\) One-way loop + standard metering & Combines \(u_1\) loop and \(u_2\) standard metering & 9 / 360\\
+\(u_4\) Loop + metering + north corridor & Adds \(\sim 96\)~m\(^2\) east-side temporary receiving corridor on lower D'Aguilar (exit inside shared quota) to \(u_3\) & 12 / 480\\
+\(u_5\) One-way loop + strict metering & \(u_1\) loop with tighter metering: 30 of 60~s, shared quota 105~ped/cycle (nominal 3.5~ped/s) & 10 / 400\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\plotfig{A19}{Spatial layout of the six candidate controls at Hong Kong Lan Kwai Fong: (a) \(u_0\), (b) \(u_1\), (c) \(u_2\), (d) \(u_3\), (e) \(u_4\), and (f) \(u_5\).}
+
+\begin{table}[pos=!htbp]\centering
+\caption{Latent state bounds and three-class spatial risk thresholds at Hong Kong Lan Kwai Fong.}\label{tab:a1_lkf_thresh}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Configuration category & Specification and threshold values\\\midrule
+5D latent state bounds & Core blind occupancy 8--52~ped; core remaining dwell 10--95~s; core entry multiplier 0.35--2.20; uphill entry share 0.25--0.80; Queen's Rd C lateral multiplier 0.55--1.75\\
+Hard limits \(\mathcal J_H\) (Class A/B) & Core slope and turn (Class~A): 1~m cell density \(\ge 3.0\)~ped/m\(^2\) (flat merge \(\ge 3.5\)) for \(\ge 10\)~s, or \(\ge 3\) moving pedestrians below 0.30~m/s for \(\ge 15\)~s; Wellington, north D'Aguilar, and \(u_4\) corridor buffers (Class~B, protection lines 3.5 and 5.0~m upstream): \(\ge 10\)~ped upstream for \(\ge 30\)~s\\
+Soft limits \(\mathcal J_S\) (Corridors) & Core slope, side lanes, and north Wyndham throat 60~s rolling flow exceeding 40 (two-way) / 50 (one-way) ped/(min\(\cdot\)m) scaled by slope factors 0.85--0.95\\
+Class C & Queen's Rd C and mid/south Wyndham walkways for detour timing and person conservation (60~s/ped terminal penalty)\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Shanghai Bund Waterfront}
+
+\subsubsection{Geography and 3D topology}
+The Shanghai Bund multilevel waterfront links East Nanjing Road (elevation \(-1.04\)~m) across northern and southern East Zhongshan No.~1 Road crossings (each 6.0~m clear width) to the lower promenade around Chen Yi Square (0.13~m) and Bull Square transition (1.15~m), rising via six vertical connectors to the elevated viewing deck (3.11~m, zones F--K). Reconstructed from engineering geometry (EPSG:32651), active walkable areas comprise \texttt{MainPlatform} (23,292.73~m\(^2\)), \texttt{LowerPromenade} (26,968.93~m\(^2\)), \texttt{PromenadeSouth} (5,523.58~m\(^2\)), and \texttt{Landing09} (2,943.10~m\(^2\)). Connectors 4--9 have widths 5.59, 6.44, 6.23, 3.80 (three-section ramp No.~7), 5.64, and 3.78~m (Fig.~\ref{fig:A110}).
+
+\plotfig{A110}{Geographic alignment and 3D multilevel risk zoning of Shanghai Bund Waterfront. (a) North-up Mapbox satellite imagery showing modeled boundaries, Peace Hotel, East Nanjing Road, Chen Yi Square, Bull Square, upper viewing deck, and Huangpu River. (b) Westward oblique view from the Huangpu River showing Class~A elevated viewing deck F--K (blind under ground sensors) and connectors 4--9, Class~B crossing/plaza buffers (25~m protection line), Class~C lower promenade, and ground/upper sensors.}
+
+\subsubsection{OD streams, candidate controls, and risk thresholds}
+Four multilevel demand streams interact across the crossings and vertical connectors (Table~\ref{tab:a1_bund_od}, Fig.~\ref{fig:A111}). Six controls activate at \(t_0=180\)~s for 600~s within a 1,500~s post-decision window under a 4-unit resource cap (120 equivalent person-s hurdle per unit; Table~\ref{tab:a1_bund_ctrl}, Fig.~\ref{fig:A112}). In the reserved ground-level external validation configuration, four fixed sensors (\texttt{NJ\_Crossing\_North}, \texttt{NJ\_Crossing\_South}, \texttt{ChenYi\_Apron}, \texttt{Stair05\_Foot}, all at \(z<1.0\)~m) sample every 10~s (0--2~s delays), leaving the entire upper deck F--K unobserved; Fig.~\ref{fig:51}d separately illustrates the pilot configuration with partial upper visibility. Latent bounds and risk thresholds appear in Table~\ref{tab:a1_bund_thresh}.
+
+\begin{table}[pos=!htbp]\centering
+\caption{Simulated multilevel pedestrian OD streams and physical roles at Shanghai Bund Waterfront.}\label{tab:a1_bund_od}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Demand group & Origin, activity, and destination & Physical role\\\midrule
+Eastbound entry (\texttt{eastbound}) & West East Nanjing Rd across north/south East Zhongshan No.~1 Rd crossings to Chen Yi Square, with \(\sim\)half ascending connectors 4--9 to zones F--K & Main demand on crossings and uphill stairs; directly governed by signal priority and vertical routing\\
+Westbound egress (\texttt{westbound}) & Lower promenade and descending upper-deck pedestrians merging westward across East Zhongshan No.~1 Rd to East Nanjing Rd & Generates intense counterflow on bidirectional crossings and stairs\\
+Promenade lateral (\texttt{promenade lateral}) & Bidirectional north--south walkers along the lower promenade from Chen Yi Square to Bull Square & Alters lateral load at stair landings and plaza aprons\\
+Upper-deck residents (\texttt{upper residents}) & Initial visitors on upper zones F--K descending after remaining viewing dwell (released across 0.70--1.30\(\times\) mean) & Unobserved under ground sensors; concentrated descent waves collide with ascending visitors on vertical connectors\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\plotfig[.90]{A111}{Multilevel OD streams and reorganized circulation in the oblique 3D view of Shanghai Bund. (a) Eastbound crossing arrivals ascending stairs 5--6 and ramp~7; (b) upper-deck descent via stairs 4, 5, 8 and westbound egress; (c) lower-promenade lateral flows and upper-deck blind releases; (d) separated S-in/N-out crossings with alternating uphill (6, 7) and dedicated downhill (4, 5, 8) connectors.}
+
+\begin{table}[pos=!htbp]\centering
+\caption{Candidate rigid control library for the Bund ground-level observation configuration (resource cap 4 units; 120 person-s per unit).}\label{tab:a1_bund_ctrl}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}\toprule
+Plan & Crossing signalization and vertical connector organization & Units / \(h_u\)\\\midrule
+\(u_0\) Symmetric baseline & North/south crossings symmetric 60/120~s release; connectors 4--9 all bidirectional & 0 / 0\\
+East40 & Asymmetric 60~s crossing cycle: 40~s eastbound, 20~s westbound; connectors bidirectional & 2 / 240\\
+West40 & Asymmetric 60~s crossing cycle: 40~s westbound, 20~s eastbound; connectors bidirectional & 2 / 240\\
+\(u_1\) Core connector split & Symmetric 60/120~s crossing; stair~5 downhill only, ramp~7 uphill only, others bidirectional & 1 / 120\\
+\(u_2\) Full alternating split & Symmetric crossing; stairs 4, 5, 8 downhill only; connectors 6 and 7 alternate uphill every 60~s (120~s cycle); connector 9 bidirectional & 2 / 240\\
+\(u_{3b}\) Full split + one-way crossing & Retains \(u_2\) vertical routing plus one-way crossings: south crossing eastbound only, north crossing westbound only (60/120~s) & 3 / 360\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\plotfig{A112}{Spatial layout of the six candidate controls at Shanghai Bund: (a) \(u_0\), (b) East40, (c) West40, (d) \(u_1\), (e) \(u_2\), and (f) \(u_{3b}\).}
+
+\begin{table}[pos=!htbp]\centering
+\caption{Latent state bounds and three-class spatial risk thresholds at Shanghai Bund Waterfront.}\label{tab:a1_bund_thresh}
+\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Configuration category & Specification and threshold values\\\midrule
+5D latent state bounds & Upper blind occupancy (F--K) 40--260~ped; upper remaining dwell 30--180~s; eastbound crossing demand 80--720~ped; westbound crossing demand 80--520~ped; lower promenade lateral multiplier 0.60--1.50\\
+Hard limits \(\mathcal J_H\) (Class A/B) & Upper deck F--K (Class~A, 5~m grid): density \(\ge 2.0\)~ped/m\(^2\) with \(>50\%\) of pedestrians below 0.50~m/s for \(\ge 10\)~s; crossing, Chen Yi Square, and Bull Square buffers (Class~B): queue of \(\ge 4\)~ped extending beyond 25~m for \(\ge 10\)~s\\
+Soft limits \(\mathcal J_S\) (Connectors/crossings) & 60~s rolling flows exceeding 358, 431, 412, 305, 375, and 264~ped/min at connectors 4--9, and 329 and 349~ped/min at north and south crossings\\
+Class C & East Nanjing Rd extension and remaining lower promenade for generalized equivalent person-s cost (60~s/ped terminal penalty) and person conservation\\\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,87 @@
+{
+  "schema": "paper_b_v5_1_evaluation_and_method_freeze_v1",
+  "frozen_date": "2026-12-27",
+  "method_id": "ours_physres_active_v5_1",
+  "upstream_v4_freeze": {
+    "path": "config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json",
+    "sha256": "64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981",
+    "status": "immutable_retained_readonly"
+  },
+  "upstream_v5_freeze": {
+    "path": "config/experiments/protocols/paper_b_v5_freeze.json",
+    "sha256": "57139b545857741cb10186396db874c937f0aec689d12696679b04a82866d261",
+    "status": "immutable_retained_readonly"
+  },
+  "frozen_v5_1_sources": {
+    "src/crowd_control_agent/methods/assessment/paper_b_v2/physres_v5_1.py": "835ad24090c75830c295b6901a0110c0dcd1aa7a65e54a0ae92dce33a01179b2",
+    "src/crowd_control_agent/experiments/stage25_selection.py": "4da751c5becbf93801bff3925faacfaf19796f9f6826a765e1abc9906e4e6bc3",
+    "config/experiments/presets/paper_b_v5_1_champion_eval.json": "5a2df83d354be2c1f2fd3bc65579763a2de7cc7bae8abf4487cd548a8970a71a"
+  },
+  "reporting_methods_sha256": "42ff6cc395b18b462735582d839bdba8094086fa7a27b64bbc9eae0fea2db3f1",
+  "champion_spec": {
+    "variant": "V5.1",
+    "min_box_support": 7,
+    "dead_arm": true,
+    "dead_arm_min_seed0_rejections": 2,
+    "dead_arm_acquisition_factor": 0.25,
+    "checkpoints_b32": [
+      24
+    ],
+    "checkpoints_b_gt_32": [
+      24,
+      36,
+      48,
+      60,
+      76
+    ],
+    "fwer_guard": false,
+    "lock_c1": "none",
+    "closed_loop_rkhs_assimilation": "feasibility_preserving",
+    "fallback_rule_limit": 2,
+    "fallback_rule_order": "reverse_confirmation_distinct_box"
+  },
+  "validation_scope_70h": {
+    "scenes": {
+      "fzm": 24,
+      "itw": 22,
+      "lkf": 24
+    },
+    "total_histories": 70,
+    "budgets": [
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96
+    ],
+    "tracks": [
+      "n15",
+      "n00"
+    ],
+    "taxonomies": [
+      "Tax-S",
+      "Tax-H"
+    ],
+    "deliveries": [
+      "仅直接下发",
+      "含即时条件触发"
+    ],
+    "variants": [
+      "V5.1",
+      "V5.1a"
+    ],
+    "mode": "M-Mitig",
+    "cache_misses": 0,
+    "missing_histories": 0,
+    "sealed_archive_manifest": "out/paper_b_v5_1_sealed_70h/manifest.json",
+    "sealed_archive_manifest_sha256": "1796ea569e28ffbb9ab3f5476a40800baaaf5d13544429226f3848b3cbe8bac0"
+  },
+  "prospective_blind_holdout": {
+    "scene": "bund_v2",
+    "status": "unopened_pending_rebuild",
+    "truth_viewed": false,
+    "calibration_or_validation_touched": false
+  }
+}

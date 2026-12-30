@@ -1,0 +1,16 @@
+\begin{table}[pos=!htbp]\centering
+\caption{Structural ablations under the \(B=32\) one-shot verification architecture across the 70 cases (perturbation 0.15, Tax-S).}\label{tab:base}
+\scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lrrrrrY@{}}\toprule
+Ablation variant & Feas./acted & Deg. & R (\%) & P (\%) & \(F_{1,\mathrm{risk}}(1)\) & Attribution relative to reference\\\midrule
+One-shot reference & 9/9 & 0 & 36.0 & 100.0 & 52.94 & Same-architecture reference\\
+No hierarchical relaxation & 0/0 & 0 & 0.0 & --- & 0.00 & Halts upon joint ball infeasibility; confirms local recovery\\
+No macroscopic queue prior & 8/9 & 0 & 32.0 & 88.9 & 47.06 & Retaining prior adds 1 success and removes 1 infeasible action\\
+Strict \(C_1\) only & 8/8 & 0 & 32.0 & 100.0 & 48.48 & Admitting bounded mitigation \(C_2\) adds 1 success\\
+No signed low-rank term & \textbf{10/10} & 0 & \textbf{40.0} & \textbf{100.0} & \textbf{57.14} & Reverse outcome: 1 additional success, zero degradation\\
+Fixed verification reserve & 9/9 & 0 & 36.0 & 100.0 & 52.94 & Dynamic reserve shows no net difference at \(B=32\)\\
+Fixed candidate action & 9/9 & 0 & 36.0 & 100.0 & 52.94 & Dynamic arm selection shows no independent score gain at \(B=32\)\\
+Two check replications & 7/7 & 0 & 28.0 & 100.0 & 43.75 & Extra verification cost loses 2 successes with 0 degradation\\
+\bottomrule\end{tabularx}
+\tabnote{All rows evaluate the identical 70-case \(B=32\) one-shot verification architecture. Dashes indicate undefined precision.}
+\end{table}

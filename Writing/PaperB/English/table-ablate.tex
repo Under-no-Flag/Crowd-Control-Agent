@@ -1,0 +1,13 @@
+\begin{table}[pos=!htbp]\centering
+\caption{Closed-loop verification, conditional delivery, and acquisition ablations across seven budgets on the 70 cases (risk-adjusted F1, \%).}\label{tab:ablate}
+\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrrrrrr@{}}\toprule
+Configuration & 12 & 16 & 24 & 32 & 48 & 64 & 96 & \(B\ge 48\) Mean \(F\) & \(B\ge 48\) Mean R & \(B=48/64/96\) D\\\midrule
+\textbf{Full PhysRes-Active} & \textbf{37.50} & \textbf{38.71} & \textbf{52.94} & \textbf{52.94} & \textbf{64.86} & \textbf{68.29} & \textbf{63.41} & \textbf{65.52} & \textbf{52.0} & \textbf{0/1/1}\\
+Direct activation only & 26.67 & 33.33 & 27.59 & 27.59 & 27.59 & 27.59 & 27.59 & 27.59 & 16.0 & 0/0/0\\
+One-shot verification & 37.50 & 38.71 & 52.94 & 52.94 & 43.75 & 48.48 & 52.94 & 48.39 & 32.0 & 0/0/0\\
+No dead-arm discounting & 37.50 & 38.71 & 52.94 & 48.48 & 61.11 & 57.89 & 61.54 & 60.18 & 45.3 & 0/1/1\\
+Latest confirmed rule only & 37.50 & 38.71 & 52.94 & 52.94 & 64.86 & 65.00 & 60.00 & 63.29 & 49.3 & 0/1/1\\
+\bottomrule\end{tabular*}
+\tabnote{Scores compute \(100F_{1,\mathrm{risk}}(1)\) \eqref{eq:5.3} under perturbation 0.15 and Tax-S; high-budget means average unrounded scores over \(B\in\{48,64,96\}\). D gives degradation counts at \(B=48,64,96\). Under clean observations (n00), full PhysRes-Active reaches 73.17\% \(F_{1,\mathrm{risk}}(1)\) at \(B=96\) (60.0\% recall, zero degradation across all seven budgets) versus 52.94\% (36.0\% recall, 1 degradation at \(B=24\)) for one-shot verification.}
+\end{table}

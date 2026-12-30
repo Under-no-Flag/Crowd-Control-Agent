@@ -41,13 +41,14 @@ from experiment_style import (  # noqa: E402
     FILL_PALETTE,
     FONT,
     INK,
+    JOURNAL_FILL,
+    JOURNAL_STROKE,
     PALETTE,
     add_corner_tag,
     add_delta_bracket,
     add_panel_label,
     add_plate_header,
     apply_style,
-    contrast_text_color,
     figure_size,
     save_figure_bundle,
     style_closed_box,
@@ -71,14 +72,10 @@ MM_DENS_SWATCHES = [
 
 
 def _draw_gate_bar(ax, p0: tuple[float, float], p1: tuple[float, float]):
-    """Draw a clean architectural gate-barrier indicator in axes-fraction coordinates on a native MassMotion 3D plate."""
+    """Draw a clean single-stroke architectural gate barrier (zero white border)."""
     ax.plot(
         [p0[0], p1[0]], [p0[1], p1[1]],
-        transform=ax.transAxes, color="#ffffff", lw=3.0, solid_capstyle="round", zorder=15,
-    )
-    ax.plot(
-        [p0[0], p1[0]], [p0[1], p1[1]],
-        transform=ax.transAxes, color="#111111", lw=1.8, solid_capstyle="round", zorder=16,
+        transform=ax.transAxes, color="#111111", lw=1.9, solid_capstyle="round", zorder=16,
     )
 
 
@@ -178,97 +175,97 @@ def plot_fig5_2():
                 if "residual_peak" in rs:
                     cause_sets["Residual peak >40%"].add(hid)
 
-    # Full-width Nature 2026 composite layout (183 mm x 154 mm) with legend anchored directly under Panel d
-    fig = plt.figure(figsize=figure_size("full", height_mm=154))
+    # Compact v2 journal layout (183 mm x 134 mm) — tight bar density on left, rich 3D+barcode+wave on right
+    fig = plt.figure(figsize=figure_size("full", height_mm=134))
     gs = fig.add_gridspec(
         nrows=2,
         ncols=2,
-        width_ratios=[0.90, 1.38],
-        height_ratios=[0.84, 1.56],
-        left=0.115,
+        width_ratios=[0.82, 1.46],
+        height_ratios=[0.74, 1.48],
+        left=0.118,
         right=0.988,
-        top=0.952,
-        bottom=0.070,
-        wspace=0.22,
-        hspace=0.44,
+        top=0.946,
+        bottom=0.078,
+        wspace=0.20,
+        hspace=0.46,
     )
 
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[1, 0])
 
     # Top-right: 2 side-by-side MassMotion 3D crowd snapshots (v09 60 s vs 180 s)
-    gs_c = gs[0, 1].subgridspec(1, 2, wspace=0.055)
+    gs_c = gs[0, 1].subgridspec(1, 2, wspace=0.048)
     ax_c1 = fig.add_subplot(gs_c[0])
     ax_c2 = fig.add_subplot(gs_c[1])
 
-    # Bottom-right: v09 barcode + v19 barcode + dedicated C1/C2 legend directly under d + Panel e rolling wave
-    gs_d = gs[1, 1].subgridspec(4, 1, height_ratios=[0.82, 0.86, 0.42, 1.44], hspace=0.72)
+    # Bottom-right: v09 barcode + v19 barcode + dedicated C1/C2 legend + Panel e rolling wave
+    gs_d = gs[1, 1].subgridspec(4, 1, height_ratios=[0.78, 0.82, 0.42, 1.42], hspace=0.68)
     ax_d1 = fig.add_subplot(gs_d[0])
     ax_d2 = fig.add_subplot(gs_d[1])
     ax_dleg = fig.add_subplot(gs_d[2])
     ax_d3 = fig.add_subplot(gs_d[3])
 
-    # ---- Panel a: Stacked regime distribution (Dual-tier fills + WCAG text contrast!) ----
-    add_panel_label(ax_a, "a", x=-0.30, y=1.08)
-    ax_a.set_title("Decision regimes (n = 46)", loc="left", pad=6)
+    # ---- Panel a: Compact stacked regime distribution (100% pure-black text, zero dark borders) ----
+    add_panel_label(ax_a, "a", x=-0.34, y=1.10)
+    ax_a.set_title(r"Decision regimes ($n = 46$)", loc="left", pad=5)
     labels_a = list(regimes.keys())[::-1]
     y_pos = np.arange(len(labels_a))
-    bar_h = 0.56
-    c_univ = FILL_PALETTE["navy"]
-    c_cond = FILL_PALETTE["teal"]
-    c_none = FILL_PALETTE["slate_light"]
-    edge_c = FILL_PALETTE["bar_edge"]
+    bar_h = 0.68
+    c_univ = JOURNAL_FILL["blue"]
+    c_cond = JOURNAL_FILL["sage"]
+    c_none = JOURNAL_FILL["slate_light"]
 
     for i, lbl in enumerate(labels_a):
         d = regimes[lbl]
         n = d["n"]
         p_d, p_b, p_a = 100 * d["D"] / n, 100 * d["B"] / n, 100 * d["A"] / n
         if d["D"] > 0:
-            ax_a.barh(i, p_d, left=0, height=bar_h, color=c_univ, edgecolor=edge_c, lw=0.45)
+            ax_a.barh(i, p_d, left=0, height=bar_h, color=c_univ, edgecolor="white", lw=0.45)
             ax_a.text(
                 p_d / 2, i, f"{d['D']}", ha="center", va="center",
-                color=contrast_text_color(c_univ), fontsize=6.2, weight="normal",
+                color="#000000", fontsize=6.0, weight="normal",
             )
         if d["B"] > 0:
-            ax_a.barh(i, p_b, left=p_d, height=bar_h, color=c_cond, edgecolor=edge_c, lw=0.45)
+            ax_a.barh(i, p_b, left=p_d, height=bar_h, color=c_cond, edgecolor="white", lw=0.45)
             ax_a.text(
                 p_d + p_b / 2, i, f"{d['B']} ({p_b:.0f}%)", ha="center", va="center",
-                color=contrast_text_color(c_cond), fontsize=6.1, weight="normal",
+                color="#000000", fontsize=5.9, weight="normal",
             )
         if d["A"] > 0:
             ax_a.barh(
                 i, p_a, left=p_d + p_b, height=bar_h,
-                color=c_none, edgecolor=edge_c, lw=0.45,
+                color=c_none, edgecolor="white", lw=0.45,
             )
             ax_a.text(
                 p_d + p_b + p_a / 2, i, f"{d['A']} ({p_a:.0f}%)", ha="center", va="center",
-                color=contrast_text_color(c_none), fontsize=6.0, weight="normal",
+                color="#000000", fontsize=5.9, weight="normal",
             )
 
     ax_a.set_yticks(y_pos)
-    ax_a.set_yticklabels(labels_a, fontsize=6.5)
+    ax_a.set_yticklabels(labels_a, fontsize=6.2)
     ax_a.set_xlim(0, 100)
+    ax_a.set_ylim(-0.52, len(labels_a) - 0.48)
     ax_a.set_xlabel("Share of test instances (%)", fontsize=FONT["axis"])
     ax_a.spines["left"].set_visible(False)
-    ax_a.tick_params(axis="y", length=0)
+    ax_a.tick_params(axis="y", length=0, pad=2)
     ax_a.legend(
         handles=[
-            Patch(fc=c_univ, ec=edge_c, lw=0.45, label="Universal"),
-            Patch(fc=c_cond, ec=edge_c, lw=0.45, label="Conditional"),
-            Patch(fc=c_none, ec=edge_c, lw=0.45, label="No feasible"),
+            Patch(fc=c_univ, ec="none", label="Universal"),
+            Patch(fc=c_cond, ec="none", label="Conditional"),
+            Patch(fc=c_none, ec="none", label="No feasible"),
         ],
         loc="upper center",
         ncol=3,
-        fontsize=6.0,
-        columnspacing=0.85,
-        handlelength=1.15,
+        fontsize=5.8,
+        columnspacing=0.80,
+        handlelength=1.05,
         frameon=False,
-        bbox_to_anchor=(0.48, -0.26),
+        bbox_to_anchor=(0.48, -0.34),
     )
 
-    # ---- Panel b: Failure causes in switching instances (n = 25) ----
-    add_panel_label(ax_b, "b", x=-0.30, y=1.04)
-    ax_b.set_title("Failure causes (n = 25)", loc="left", pad=5)
+    # ---- Panel b: Compact failure causes in switching instances (n = 25) ----
+    add_panel_label(ax_b, "b", x=-0.34, y=1.04)
+    ax_b.set_title(r"Failure causes ($n = 25$)", loc="left", pad=5)
     cause_order = [
         ("Hard or local worsening", "primary_risk"),
         ("Hard safety exceedance", "secondary_risk"),
@@ -282,51 +279,52 @@ def plot_fig5_2():
     counts = [len(cause_sets[k]) for k, _ in cause_order]
     for y, c, (_, role) in zip(ys, counts, cause_order):
         if role == "primary_risk":
-            fc = FILL_PALETTE["crimson"]
+            fc = JOURNAL_FILL["rose"]
         elif role == "secondary_risk":
-            fc = FILL_PALETTE["crimson_soft"]
+            fc = JOURNAL_FILL["rose_soft"]
         else:
-            fc = FILL_PALETTE["slate_light"]
-        ax_b.barh(y, c, height=0.60, color=fc, edgecolor=edge_c, lw=0.45)
+            fc = JOURNAL_FILL["slate_light"]
+        ax_b.barh(y, c, height=0.68, color=fc, edgecolor="none")
         ax_b.text(
-            c + 0.5, y, f"{c}/25 ({100 * c / 25:.0f}%)",
-            va="center", ha="left", fontsize=6.1, color="#000000", weight="normal",
+            c + 0.45, y, f"{c} ({100 * c / 25:.0f}%)",
+            va="center", ha="left", fontsize=5.9, color="#000000", weight="normal",
         )
     ax_b.set_yticks(ys)
-    ax_b.set_yticklabels([k for k, _ in cause_order], fontsize=6.4)
-    ax_b.set_xlim(0, 30.5)
+    ax_b.set_yticklabels([k for k, _ in cause_order], fontsize=6.1)
+    ax_b.set_xlim(0, 26.5)
+    ax_b.set_ylim(-0.55, len(cause_order) - 0.45)
+    ax_b.set_xticks([0, 5, 10, 15, 20, 25])
     ax_b.set_xlabel("Instances with ≥1 failing scenario", fontsize=FONT["axis"])
 
     # ---- Panel c: Native MassMotion 11.0 3D + AverageDensityMapQuery Plates (Fuzimiao v09, t = 580 s) ----
-    add_panel_label(ax_c1, "c", x=-0.10, y=1.08)
+    add_panel_label(ax_c1, "c", x=-0.08, y=1.09)
     crop_wende = (0.04, 0.96, 0.00, 0.98)
     _show_plate(ax_c1, NATIVE_DIR / "v09_w0_u0_wende_close_t580_density.png", crop=crop_wende)
     _show_plate(ax_c2, NATIVE_DIR / "v09_w5_u0_wende_close_t580_density.png", crop=crop_wende)
     add_plate_header(ax_c1, r"Short dwell (60 s, $t = 580$ s)", pad=2.8, fontsize=6.7)
     add_plate_header(ax_c2, r"Long dwell (180 s, $t = 580$ s)", pad=2.8, fontsize=6.7)
-    # Native MassMotion AverageDensityMapQuery ramp key directly under Panel c
     ax_c1.legend(
         handles=[
-            Patch(fc=col, ec="#333333", lw=0.35, label=lbl) for col, lbl in MM_DENS_SWATCHES
+            Patch(fc=col, ec="#444444", lw=0.30, label=lbl) for col, lbl in MM_DENS_SWATCHES
         ],
         title="60 s density (ped/m²):",
-        title_fontsize=5.6,
+        title_fontsize=5.5,
         loc="upper center",
         ncol=5,
-        fontsize=5.4,
-        columnspacing=0.65,
-        handlelength=1.0,
-        handletextpad=0.30,
+        fontsize=5.35,
+        columnspacing=0.60,
+        handlelength=0.95,
+        handletextpad=0.28,
         frameon=False,
-        bbox_to_anchor=(1.03, -0.01),
+        bbox_to_anchor=(1.03, -0.02),
     )
 
     # ---- Panel d: Compact feasibility barcodes (v09 & v19) + Rolling bridge wave ----
     code_color = {
-        0: FILL_PALETTE["navy"],
-        1: FILL_PALETTE["teal"],
-        2: FILL_PALETTE["crimson"],
-        3: FILL_PALETTE["slate_light"],
+        0: JOURNAL_FILL["blue"],
+        1: JOURNAL_FILL["sage"],
+        2: JOURNAL_FILL["rose"],
+        3: JOURNAL_FILL["slate_light"],
     }
 
     def draw_compact_barcode(ax, hid: str, subtitle: str, pair_tags: tuple[str, str], show_x: bool):
@@ -398,20 +396,20 @@ def plot_fig5_2():
     # Bottom sub-panel (e): Real 60 s rolling crossing wave on Wende Bridge explaining v09 flip!
     add_panel_label(ax_d3, "e", x=-0.09, y=1.08)
     style_closed_box(ax_d3, lw=0.50)
-    add_corner_tag(ax_d3, r"Wende Bridge (v09, $u_0$)", loc="top_left", fontsize=6.5, pad_xy=(0.025, 0.08))
+    add_corner_tag(ax_d3, r"Wende Bridge (v09, $u_0$)", loc="top_left", fontsize=6.4, pad_xy=(0.025, 0.08))
     t_s, f_s = flows[("w0_u0", "wende")]
     t_l, f_l = flows[("w5_u0", "wende")]
     mask = (t_s >= 360) & (t_s <= 900)
-    ax_d3.axvspan(550, 610, color="#eaf1f8", alpha=0.85, zorder=0)
-    ax_d3.axhline(75, color=INK["muted"], ls="--", lw=0.65, zorder=1)
-    ax_d3.text(892, 77.2, "Limit: 75", ha="right", va="bottom", fontsize=5.8, color="#555555", weight="normal")
-    ax_d3.plot(t_s[mask], f_s[mask], color=PALETTE["navy"], lw=1.25, label="Short dwell (60 s)", zorder=3)
-    ax_d3.plot(t_l[mask], f_l[mask], color=PALETTE["ochre"], lw=1.30, label="Long dwell (180 s)", zorder=4)
+    ax_d3.axvspan(550, 610, color=JOURNAL_FILL["blue_tint"], alpha=0.90, zorder=0)
+    ax_d3.axhline(75, color=INK["zero"], ls="--", lw=0.60, zorder=1)
+    ax_d3.text(892, 77.2, "Limit: 75", ha="right", va="bottom", fontsize=5.8, color="#000000", weight="normal")
+    ax_d3.plot(t_s[mask], f_s[mask], color=JOURNAL_STROKE["blue"], lw=1.25, label="Short dwell (60 s)", zorder=3)
+    ax_d3.plot(t_l[mask], f_l[mask], color=JOURNAL_STROKE["terracotta"], lw=1.30, label="Long dwell (180 s)", zorder=4)
     ax_d3.fill_between(
         t_l[mask], 75, np.maximum(f_l[mask], 75),
-        color=FILL_PALETTE["crimson_soft"], alpha=0.45, zorder=2,
+        color=JOURNAL_FILL["rose_soft"], alpha=0.45, edgecolor="none", zorder=2,
     )
-    ax_d3.text(580, 6.0, "550–610 s", ha="center", va="bottom", fontsize=5.5, color="#555555", weight="normal")
+    ax_d3.text(580, 6.0, "550–610 s", ha="center", va="bottom", fontsize=5.6, color="#000000", weight="normal")
     ax_d3.set_xlim(360, 900)
     ax_d3.set_ylim(0, 98)
     ax_d3.set_yticks([0, 25, 50, 75])
@@ -426,17 +424,17 @@ def plot_fig5_2():
     ax_dleg.axis("off")
     ax_dleg.legend(
         handles=[
-            Patch(fc=code_color[0], label="Strictly feasible (C1)"),
-            Patch(fc=code_color[1], ec=edge_c, lw=0.35, label="Bounded mitigation (C2)"),
-            Patch(fc=code_color[2], label="Hard exceedance / local worsening"),
-            Patch(fc=code_color[3], ec=edge_c, lw=0.35, label="Cost, hurdle, or soft-limit fail"),
-            Patch(fc="none", ec="#000000", lw=1.0, label="Matched dwell-only pair"),
+            Patch(fc=code_color[0], ec="none", label=r"Strictly feasible ($C_1$)"),
+            Patch(fc=code_color[1], ec="none", label=r"Bounded mitigation ($C_2$)"),
+            Patch(fc=code_color[2], ec="none", label="Hard exceedance / worsening"),
+            Patch(fc=code_color[3], ec="none", label="Cost, hurdle, or soft-limit fail"),
+            Patch(fc="none", ec="#000000", lw=0.95, label="Matched dwell-only pair"),
         ],
         loc="center",
         ncol=3,
-        fontsize=5.6,
-        columnspacing=0.90,
-        handlelength=1.10,
+        fontsize=5.55,
+        columnspacing=0.85,
+        handlelength=1.05,
         handletextpad=0.35,
         frameon=False,
         bbox_to_anchor=(0.48, 0.28),
@@ -466,20 +464,20 @@ def plot_fig5_3():
     fzm_arr = np.asarray(tr_fzm, dtype=float)
     itw_arr = np.asarray(tr_itw, dtype=float)
 
-    # Restrained Nature / Nat. Commun. print palette (marks only; NEVER prose text)
-    c_primary = "#0b4f8a"       # u4 one-way (consistent across d1 & d2)
-    c_status = "#5a6065"        # u0 status quo (consistent across d1 & d2)
-    c_same = "#4a749c"          # unchanged bottleneck scatter points
-    c_switched = "#3d9a82"      # switched (net relief) scatter points
-    c_loss = "#c43c39"          # net loss triangle markers ONLY
-    c_surf_a = "#7a9bb8"        # primary plane (-x)
-    c_edge_a = "#3b5d7a"
-    c_surf_b = "#84bfb0"        # secondary plane (y')
-    c_edge_b = "#356e5e"
-    c_win_blue = "#eaf1f8"      # t = 550-610 s snapshot window tint
-    c_win_warm = "#f6e6e5"      # t = 711-771 s spillover window tint
-    c_surge_fill = "#e8b7b5"    # subtle area between u4 and u0 on Wenyuan
-    c_limit = "#7a8084"
+    # Unified v2 editorial journal print palette (marks only; 100% pure-black prose text)
+    c_primary = JOURNAL_STROKE["blue"]
+    c_status = JOURNAL_STROKE["charcoal"]
+    c_same = JOURNAL_STROKE["steel"]
+    c_switched = JOURNAL_STROKE["sage"]
+    c_loss = JOURNAL_STROKE["terracotta"]
+    c_surf_a = JOURNAL_FILL["blue"]
+    c_edge_a = JOURNAL_STROKE["blue"]
+    c_surf_b = JOURNAL_FILL["sage"]
+    c_edge_b = JOURNAL_STROKE["sage"]
+    c_win_blue = JOURNAL_FILL["blue_tint"]
+    c_win_warm = JOURNAL_FILL["rose_tint"]
+    c_surge_fill = JOURNAL_FILL["rose_soft"]
+    c_limit = INK["zero"]
 
     fig = plt.figure(figsize=figure_size("full", height_mm=128))
     gs = fig.add_gridspec(
@@ -567,7 +565,7 @@ def plot_fig5_3():
         ax.axhline(0, color=c_limit, ls="--", lw=0.60, zorder=1)
         ax.scatter(px[m_same], pz[m_same], s=4.0, color=c_same, alpha=0.38, lw=0, rasterized=True, label="Same unit")
         ax.scatter(px[m_sw], pz[m_sw], s=4.5, color=c_switched, alpha=0.48, lw=0, rasterized=True, label=r"Switched ($z \leq 0$)")
-        ax.scatter(px[m_wr], pz[m_wr], s=13.0, marker="^", color=c_loss, edgecolor="white", lw=0.25, zorder=6, label=r"Net loss ($z > 0$)")
+        ax.scatter(px[m_wr], pz[m_wr], s=13.0, marker="^", color=c_loss, edgecolor="none", lw=0.0, zorder=6, label=r"Net loss ($z > 0$)")
         ax.tick_params(labelsize=6.2, colors="#000000")
 
     add_panel_label(ax_b1, "b", x=-0.125, y=1.18)
@@ -616,9 +614,8 @@ def plot_fig5_3():
     _show_plate(ax_c1, NATIVE_DIR / "v09_w5_u4_wende_close_t580_density.png", crop=(0.04, 0.96, 0.06, 0.96))
     style_image_plate(ax_c1, edgecolor="#000000", lw=0.50)
     add_plate_header(ax_c1, r"Wende Bridge ($t = 580$ s)", pad=2.8, fontsize=6.7)
-    # Clean architectural gate bar across south bridge mouth (zero text / zero red pill!)
-    ax_c1.plot([0.58, 0.72], [0.16, 0.22], transform=ax_c1.transAxes, color="#ffffff", lw=3.0, solid_capstyle="round", zorder=15)
-    ax_c1.plot([0.58, 0.72], [0.16, 0.22], transform=ax_c1.transAxes, color="#111111", lw=1.8, solid_capstyle="round", zorder=16)
+    # Clean architectural gate bar across south bridge mouth (zero white border)
+    _draw_gate_bar(ax_c1, (0.58, 0.16), (0.72, 0.22))
 
     _show_plate(ax_c2, NATIVE_DIR / "v09_w5_u4_wenyuan_close_t740_density.png", crop=(0.14, 0.99, 0.14, 0.88))
     style_image_plate(ax_c2, edgecolor="#000000", lw=0.50)
@@ -655,7 +652,7 @@ def plot_fig5_3():
         va="center",
         arrowprops=dict(arrowstyle="-|>", color="#000000", lw=0.55, shrinkA=1, shrinkB=2),
     )
-    ax_d1.text(950, 77.5, "Limit: 75", ha="right", va="bottom", fontsize=5.8, fontweight="normal", color="#555555")
+    ax_d1.text(950, 77.5, "Limit: 75", ha="right", va="bottom", fontsize=5.8, fontweight="normal", color="#000000")
     add_corner_tag(ax_d1, "Wende Bridge", loc="top_left", fontsize=6.5, pad_xy=(0.025, 0.08))
     ax_d1.set_xlim(360, 960)
     ax_d1.set_ylim(0, 98)
@@ -689,7 +686,7 @@ def plot_fig5_3():
         arrowprops=dict(arrowstyle="<->", color="#000000", lw=0.60, shrinkA=0, shrinkB=0),
     )
     ax_d2.text(660.5, 53.0, r"$\Delta t \approx 160$ s", ha="center", va="bottom", fontsize=6.0, fontweight="normal", color="#000000")
-    ax_d2.text(950, 72.0, "Limit: 70", ha="right", va="bottom", fontsize=5.8, fontweight="normal", color="#555555")
+    ax_d2.text(950, 72.0, "Limit: 70", ha="right", va="bottom", fontsize=5.8, fontweight="normal", color="#000000")
     add_corner_tag(ax_d2, "Wenyuan Bridge", loc="top_left", fontsize=6.5, pad_xy=(0.025, 0.08))
     ax_d2.set_xlim(360, 960)
     ax_d2.set_ylim(0, 84)
@@ -753,49 +750,48 @@ def plot_fig5_4():
     t_u2_l, e_u2_l = te_of(5, 2)
     t_u4_l, e_u4_l = te_of(5, 4)
 
-    fig = plt.figure(figsize=figure_size("full", height_mm=142))
+    fig = plt.figure(figsize=figure_size("full", height_mm=124))
     gs = fig.add_gridspec(
         nrows=3,
         ncols=2,
-        width_ratios=[0.96, 1.24],
+        width_ratios=[0.74, 1.38],
         height_ratios=[1.08, 0.90, 0.98],
         left=0.062,
         right=0.986,
-        top=0.932,
-        bottom=0.092,
+        top=0.930,
+        bottom=0.105,
         wspace=0.22,
-        hspace=0.58,
+        hspace=0.56,
     )
 
-    # Left column: Top marginal bar trend + 24x7 weight-stability matrix
-    gs_left = gs[:, 0].subgridspec(2, 1, height_ratios=[0.30, 1.70], hspace=0.08)
+    # Left column: Top marginal bar trend + compact contiguous 24x7 weight-stability matrix
+    gs_left = gs[:, 0].subgridspec(2, 1, height_ratios=[0.28, 1.72], hspace=0.07)
     ax_top = fig.add_subplot(gs_left[0])
     ax_a = fig.add_subplot(gs_left[1])
 
     # Right column:
     # Row 0 (b): Side-by-side 3D MassMotion plates for v23 long dwell (u2 balanced vs u4 overloaded Wende!)
-    gs_b = gs[0, 1].subgridspec(1, 2, wspace=0.055)
+    gs_b = gs[0, 1].subgridspec(1, 2, wspace=0.048)
     ax_b1 = fig.add_subplot(gs_b[0])
     ax_b2 = fig.add_subplot(gs_b[1])
-    # Row 1 (c): Travel time T & Over-capacity exposure E paired bars with WalkON delta brackets
-    gs_c = gs[1, 1].subgridspec(1, 2, wspace=0.30)
+    # Row 1 (c): Travel time T & Over-capacity exposure E paired bars with delta brackets
+    gs_c = gs[1, 1].subgridspec(1, 2, wspace=0.28)
     ax_c1 = fig.add_subplot(gs_c[0])
     ax_c2 = fig.add_subplot(gs_c[1])
     # Row 2 (d): Cost difference J_alpha(u4) - J_alpha(u2) crossover curve
     ax_d = fig.add_subplot(gs[2, 1])
 
-    # ---- Panel a (top marginal + matrix): 24 instances x 7 weights ----
-    add_panel_label(ax_top, "a", x=-0.14, y=1.08)
-    ax_top.set_title("Weight stability (Fuzimiao, n = 24)", loc="left", pad=5)
+    # ---- Panel a (top marginal + compact contiguous 24x7 matrix) ----
+    add_panel_label(ax_top, "a", x=-0.18, y=1.10)
+    ax_top.set_title(r"Weight stability (Fuzimiao, $n = 24$)", loc="left", pad=5)
     n_sw_list = [sum(lookup[(h, a)]["any_switch"] == "True" for h in histories) for a in avail_alphas]
     n_tp_list = [sum(lookup[(h, a)]["top_switch"] == "True" for h in histories) for a in avail_alphas]
     xs_top = np.arange(len(avail_alphas)) + 0.5
-    edge_c = FILL_PALETTE["bar_edge"]
-    ax_top.bar(xs_top - 0.16, n_sw_list, width=0.29, color=FILL_PALETTE["teal"], edgecolor=edge_c, lw=0.4, label="Intervention-need flip")
-    ax_top.bar(xs_top + 0.16, n_tp_list, width=0.29, color=FILL_PALETTE["navy"], edgecolor=edge_c, lw=0.4, label="Best-action flip")
+    ax_top.bar(xs_top - 0.17, n_sw_list, width=0.31, color=JOURNAL_FILL["sage"], edgecolor="none", label="Intervention-need flip")
+    ax_top.bar(xs_top + 0.17, n_tp_list, width=0.31, color=JOURNAL_FILL["blue"], edgecolor="none", label="Best-action flip")
     for x0, ns, nt in zip(xs_top, n_sw_list, n_tp_list):
-        ax_top.text(x0 - 0.16, ns + 0.6, str(ns), ha="center", va="bottom", fontsize=5.5, color="#000000", weight="normal")
-        ax_top.text(x0 + 0.16, nt + 0.6, str(nt), ha="center", va="bottom", fontsize=5.5, color="#000000", weight="normal")
+        ax_top.text(x0 - 0.17, ns + 0.6, str(ns), ha="center", va="bottom", fontsize=5.3, color="#000000", weight="normal")
+        ax_top.text(x0 + 0.17, nt + 0.6, str(nt), ha="center", va="bottom", fontsize=5.3, color="#000000", weight="normal")
     ax_top.set_xlim(0, len(avail_alphas))
     ax_top.set_ylim(0, 19.5)
     ax_top.set_xticks([])
@@ -805,125 +801,125 @@ def plot_fig5_4():
     ax_top.spines["bottom"].set_visible(False)
 
     cell_colors = {
-        3: FILL_PALETTE["navy"],
-        2: FILL_PALETTE["teal"],
-        1: FILL_PALETTE["amber"],
-        0: FILL_PALETTE["slate_pale"],
+        3: JOURNAL_FILL["blue"],
+        2: JOURNAL_FILL["sage"],
+        1: JOURNAL_FILL["sand"],
+        0: JOURNAL_FILL["slate_pale"],
     }
     for i in range(len(h_labels)):
         for j in range(len(avail_alphas)):
             ax_a.add_patch(
                 Rectangle(
-                    (j + 0.06, i + 0.08), 0.88, 0.84,
-                    facecolor=cell_colors[mat_s[i, j]], edgecolor="white", linewidth=0.45,
+                    (j + 0.02, i + 0.03), 0.96, 0.94,
+                    facecolor=cell_colors[mat_s[i, j]], edgecolor="white", linewidth=0.35,
                 )
             )
     # Highlight outline around v23 row
     idx_v23 = h_labels.index("v23")
-    ax_a.add_patch(Rectangle((0.02, idx_v23 + 0.02), len(avail_alphas) - 0.04, 0.96, fc="none", ec="#000000", lw=0.95, zorder=8))
+    ax_a.add_patch(Rectangle((0.01, idx_v23 + 0.01), len(avail_alphas) - 0.02, 0.98, fc="none", ec="#000000", lw=0.90, zorder=8))
 
     ax_a.set_xlim(0, len(avail_alphas))
-    ax_a.set_ylim(len(h_labels), -0.05)
+    ax_a.set_ylim(len(h_labels), 0.0)
     ax_a.set_xticks(np.arange(len(avail_alphas)) + 0.5)
-    ax_a.set_xticklabels(alpha_labels, fontsize=6.3)
+    ax_a.set_xticklabels(alpha_labels, fontsize=5.9)
     ax_a.set_yticks(np.arange(len(h_labels)) + 0.5)
-    ax_a.set_yticklabels(h_labels, fontsize=6.0)
-    ax_a.set_xlabel(r"Travel-time weight $\alpha$ (vs. 1 s exposure)", fontsize=6.7)
-    ax_a.set_ylabel("Fuzimiao test instance", fontsize=6.7)
-    ax_a.tick_params(length=0)
+    ax_a.set_yticklabels(h_labels, fontsize=5.7)
+    ax_a.set_xlabel(r"Travel-time weight $\alpha$", fontsize=6.6)
+    ax_a.set_ylabel("Fuzimiao test instance", fontsize=6.6)
+    ax_a.tick_params(length=0, pad=2)
     for sp in ax_a.spines.values():
         sp.set_visible(False)
 
     ax_a.legend(
         handles=[
-            Patch(fc=cell_colors[3], label="Intervention-need + best-action flip"),
-            Patch(fc=cell_colors[2], ec=edge_c, lw=0.35, label="Intervention-need flip only"),
-            Patch(fc=cell_colors[1], ec=edge_c, lw=0.35, label="Best-action flip (always feasible)"),
-            Patch(fc=cell_colors[0], ec=INK["rule"], lw=0.4, label="Neither"),
+            Patch(fc=cell_colors[3], ec="none", label="Need + best-action flip"),
+            Patch(fc=cell_colors[2], ec="none", label="Need flip only"),
+            Patch(fc=cell_colors[1], ec="none", label="Best-action flip only"),
+            Patch(fc=cell_colors[0], ec=INK["rule"], lw=0.35, label="Neither"),
         ],
         loc="upper center",
         ncol=2,
-        fontsize=5.4,
-        columnspacing=0.65,
-        handlelength=1.0,
-        handletextpad=0.35,
+        fontsize=5.35,
+        columnspacing=0.60,
+        handlelength=0.95,
+        handletextpad=0.32,
         frameon=False,
-        bbox_to_anchor=(0.48, -0.085),
+        bbox_to_anchor=(0.48, -0.095),
     )
 
     # ---- Panel b: Native MassMotion 11.0 3D + Density Plates for v23 Long Dwell (u2 vs u4, t = 590 s) ----
-    add_panel_label(ax_b1, "b", x=-0.10, y=1.08)
+    add_panel_label(ax_b1, "b", x=-0.08, y=1.08)
     crop_v23 = (0.04, 0.96, 0.00, 0.98)
     _show_plate(ax_b1, NATIVE_DIR / "v23_u2_wende_close_t590_density.png", crop=crop_v23)
     _show_plate(ax_b2, NATIVE_DIR / "v23_u4_wende_close_t590_density.png", crop=crop_v23)
     add_plate_header(ax_b1, r"Coordinated $u_2$ ($t = 590$ s)", pad=2.8, fontsize=6.7)
     add_plate_header(ax_b2, r"Southbound $u_4$ ($t = 590$ s)", pad=2.8, fontsize=6.7)
 
-    # Clean architectural gate barriers (zero text / zero red pill!)
     _draw_gate_bar(ax_b1, (0.37, 0.65), (0.48, 0.68))
     _draw_gate_bar(ax_b2, (0.59, 0.18), (0.73, 0.24))
 
     key_handles = [
         Line2D([0], [0], color="#111111", lw=1.8, solid_capstyle="round", label="Closed gate"),
-        *[Patch(fc=col, ec="#333333", lw=0.35, label=lbl) for col, lbl in MM_DENS_SWATCHES],
+        *[Patch(fc=col, ec="#444444", lw=0.30, label=lbl) for col, lbl in MM_DENS_SWATCHES],
     ]
     ax_b1.legend(
         handles=key_handles,
         loc="upper center", ncol=6, fontsize=5.1, bbox_to_anchor=(1.03, -0.04),
-        columnspacing=0.68, handlelength=0.92, handletextpad=0.28, frameon=False,
+        columnspacing=0.65, handlelength=0.90, handletextpad=0.28, frameon=False,
     )
 
-    # ---- Panel c: Paired T & E bars with WalkON-style delta brackets ----
-    add_panel_label(ax_c1, "c", x=-0.34, y=1.10)
+    # ---- Panel c: Paired T & E bars with delta brackets ----
+    add_panel_label(ax_c1, "c", x=-0.30, y=1.12)
     ax_c1.set_title("Travel time $T$ (v23)", loc="left", pad=4, fontsize=6.7)
     ax_c2.set_title("Exposure $E$ (v23)", loc="left", pad=4, fontsize=6.7)
 
     x = np.arange(2)
     w = 0.34
-    c_u2 = FILL_PALETTE["navy_soft"]
-    c_u4 = FILL_PALETTE["crimson_soft"]
-    c_u2_dark = FILL_PALETTE["navy"]
-    c_u4_dark = FILL_PALETTE["crimson"]
+    c_u2 = JOURNAL_FILL["blue_light"]
+    c_u4 = JOURNAL_FILL["rose_soft"]
+    c_u2_dark = JOURNAL_FILL["blue"]
+    c_u4_dark = JOURNAL_FILL["rose"]
+    hatch_ec = "#4e555b"
 
     # c1: Travel time T
-    ax_c1.bar(x[0] - w / 2, t_u2_s, width=w, color=c_u2, edgecolor=edge_c, lw=0.45, hatch="///", label=r"$u_2$ (coordinated)")
-    ax_c1.bar(x[0] + w / 2, t_u4_s, width=w, color=c_u4, edgecolor=edge_c, lw=0.45, hatch="///", label=r"$u_4$ (Wende S only)")
-    ax_c1.bar(x[1] - w / 2, t_u2_l, width=w, color=c_u2_dark, edgecolor=edge_c, lw=0.45)
-    ax_c1.bar(x[1] + w / 2, t_u4_l, width=w, color=c_u4_dark, edgecolor=edge_c, lw=0.45)
+    ax_c1.bar(x[0] - w / 2, t_u2_s, width=w, color=c_u2, edgecolor=hatch_ec, lw=0.35, hatch="///", label=r"$u_2$ (coordinated)")
+    ax_c1.bar(x[0] + w / 2, t_u4_s, width=w, color=c_u4, edgecolor=hatch_ec, lw=0.35, hatch="///", label=r"$u_4$ (Wende S only)")
+    ax_c1.bar(x[1] - w / 2, t_u2_l, width=w, color=c_u2_dark, edgecolor="none")
+    ax_c1.bar(x[1] + w / 2, t_u4_l, width=w, color=c_u4_dark, edgecolor="none")
     for xi, (v2, v4) in enumerate([(t_u2_s, t_u4_s), (t_u2_l, t_u4_l)]):
-        ax_c1.text(xi - w / 2, v2 + 0.5, f"{v2:.1f}", ha="center", va="bottom", fontsize=5.8, color="#000000", weight="normal")
-        ax_c1.text(xi + w / 2, v4 + 0.5, f"{v4:.1f}", ha="center", va="bottom", fontsize=5.8, color="#000000", weight="normal")
-    add_delta_bracket(ax_c1, 1 - w / 2, 1 + w / 2, 480.8, "−8.1 s", tick_h=0.9, color="#000000", fontsize=5.9, weight="normal", va_pad=0.35)
-    ax_c1.set_ylim(458, 485.0)
+        ax_c1.text(xi - w / 2, v2 + 0.5, f"{v2:.1f}", ha="center", va="bottom", fontsize=5.7, color="#000000", weight="normal")
+        ax_c1.text(xi + w / 2, v4 + 0.5, f"{v4:.1f}", ha="center", va="bottom", fontsize=5.7, color="#000000", weight="normal")
+    add_delta_bracket(ax_c1, 1 - w / 2, 1 + w / 2, 480.8, "−8.1 s", tick_h=0.9, color="#000000", fontsize=5.8, weight="normal", va_pad=0.35)
+    ax_c1.set_ylim(458, 485.5)
     ax_c1.set_xticks(x)
-    ax_c1.set_xticklabels(["Short\n(64.4 s)", "Long\n(220.7 s)"], fontsize=6.2)
+    ax_c1.set_xticklabels(["Short\n(64.4 s)", "Long\n(220.7 s)"], fontsize=6.1)
     ax_c1.set_ylabel("Travel time (s/ped)", fontsize=6.5)
 
     # c2: Over-capacity exposure E
-    ax_c2.bar(x[0] - w / 2, e_u2_s, width=w, color=c_u2, edgecolor=edge_c, lw=0.45, hatch="///")
-    ax_c2.bar(x[0] + w / 2, e_u4_s, width=w, color=c_u4, edgecolor=edge_c, lw=0.45, hatch="///")
-    ax_c2.bar(x[1] - w / 2, e_u2_l, width=w, color=c_u2_dark, edgecolor=edge_c, lw=0.45)
-    ax_c2.bar(x[1] + w / 2, e_u4_l, width=w, color=c_u4_dark, edgecolor=edge_c, lw=0.45)
+    ax_c2.bar(x[0] - w / 2, e_u2_s, width=w, color=c_u2, edgecolor=hatch_ec, lw=0.35, hatch="///")
+    ax_c2.bar(x[0] + w / 2, e_u4_s, width=w, color=c_u4, edgecolor=hatch_ec, lw=0.35, hatch="///")
+    ax_c2.bar(x[1] - w / 2, e_u2_l, width=w, color=c_u2_dark, edgecolor="none")
+    ax_c2.bar(x[1] + w / 2, e_u4_l, width=w, color=c_u4_dark, edgecolor="none")
     for xi, (v2, v4) in enumerate([(e_u2_s, e_u4_s), (e_u2_l, e_u4_l)]):
-        ax_c2.text(xi - w / 2, v2 + 0.22, f"{v2:.2f}", ha="center", va="bottom", fontsize=5.8, color="#000000", weight="normal")
-        ax_c2.text(xi + w / 2, v4 + 0.22, f"{v4:.2f}", ha="center", va="bottom", fontsize=5.8, color="#000000", weight="normal")
-    add_delta_bracket(ax_c2, 1 - w / 2, 1 + w / 2, 9.65, "+7.6 s", tick_h=0.40, color="#000000", fontsize=5.9, weight="normal", va_pad=0.18)
+        ax_c2.text(xi - w / 2, v2 + 0.22, f"{v2:.2f}", ha="center", va="bottom", fontsize=5.7, color="#000000", weight="normal")
+        ax_c2.text(xi + w / 2, v4 + 0.22, f"{v4:.2f}", ha="center", va="bottom", fontsize=5.7, color="#000000", weight="normal")
+    add_delta_bracket(ax_c2, 1 - w / 2, 1 + w / 2, 9.65, "+7.6 s", tick_h=0.40, color="#000000", fontsize=5.8, weight="normal", va_pad=0.18)
     ax_c2.set_ylim(0, 11.4)
     ax_c2.set_xticks(x)
-    ax_c2.set_xticklabels(["Short\n(64.4 s)", "Long\n(220.7 s)"], fontsize=6.2)
+    ax_c2.set_xticklabels(["Short\n(64.4 s)", "Long\n(220.7 s)"], fontsize=6.1)
     ax_c2.set_ylabel("Exposure $E$ (s/ped)", fontsize=6.5)
 
     ax_c1.legend(
         handles=[
-            Patch(fc=c_u2_dark, ec=edge_c, lw=0.45, label=r"$u_2$ (Wende N, Wenyuan S)"),
-            Patch(fc=c_u4_dark, ec=edge_c, lw=0.45, label=r"$u_4$ (Wende S only)"),
+            Patch(fc=c_u2_dark, ec="none", label=r"$u_2$ (Wende N, Wenyuan S)"),
+            Patch(fc=c_u4_dark, ec="none", label=r"$u_4$ (Wende S only)"),
         ],
-        loc="upper center", ncol=2, fontsize=5.8, bbox_to_anchor=(1.15, 1.40),
-        columnspacing=1.0, handlelength=1.15, frameon=False,
+        loc="upper center", ncol=2, fontsize=5.8, bbox_to_anchor=(1.14, 1.44),
+        columnspacing=1.0, handlelength=1.10, frameon=False,
     )
 
-    # ---- Panel d: Preference-reversal crossover curve ----
-    add_panel_label(ax_d, "d", x=-0.14, y=1.08)
+    # ---- Panel d: Preference-reversal crossover curve (seamless markers, zero white gaps) ----
+    add_panel_label(ax_d, "d", x=-0.12, y=1.08)
     style_closed_box(ax_d, lw=0.50)
     ax_d.set_title(r"Cost difference $J_\alpha(u_4) - J_\alpha(u_2)$", loc="left", pad=4, fontsize=6.7)
 
@@ -935,22 +931,24 @@ def plot_fig5_4():
     pts_long = alpha_pts * (t_u4_l - t_u2_l) + (e_u4_l - e_u2_l)
     alpha_star = (e_u4_l - e_u2_l) / (t_u2_l - t_u4_l)
 
-    ax_d.axhline(0, color=INK["muted"], lw=0.65, ls="--", zorder=1)
+    ax_d.axhline(0, color=INK["zero"], lw=0.60, ls="--", zorder=1)
 
-    ax_d.plot(alpha_grid, diff_short, color="#2e8b75", lw=1.35, label="Short dwell (64.4 s)", zorder=4)
-    ax_d.scatter(alpha_pts, pts_short, s=14, color="#2e8b75", edgecolor="white", lw=0.45, zorder=5)
-    ax_d.plot(alpha_grid, diff_long, color=c_u4_dark, lw=1.35, ls="--", label="Long dwell (220.7 s)", zorder=4)
-    ax_d.scatter(alpha_pts, pts_long, s=14, marker="s", color=c_u4_dark, edgecolor="white", lw=0.45, zorder=5)
+    c_short = JOURNAL_STROKE["blue"]
+    c_long = JOURNAL_STROKE["terracotta"]
+    ax_d.plot(alpha_grid, diff_short, color=c_short, lw=1.30, label="Short dwell (64.4 s)", zorder=4)
+    ax_d.scatter(alpha_pts, pts_short, s=14, color=c_short, edgecolor="none", lw=0.0, zorder=5)
+    ax_d.plot(alpha_grid, diff_long, color=c_long, lw=1.30, ls="--", label="Long dwell (220.7 s)", zorder=4)
+    ax_d.scatter(alpha_pts, pts_long, s=14, marker="s", color=c_long, edgecolor="none", lw=0.0, zorder=5)
 
-    ax_d.scatter([alpha_star], [0.0], s=26, facecolor="white", edgecolor="#000000", lw=1.0, zorder=6)
+    ax_d.scatter([alpha_star], [0.0], s=24, facecolor="white", edgecolor="#000000", lw=0.85, zorder=6)
     ax_d.annotate(
         rf"$\alpha^* = {alpha_star:.2f}$",
         xy=(alpha_star, 0.0), xytext=(0.76, -4.6),
-        fontsize=6.1, color="#000000", weight="normal",
-        arrowprops=dict(arrowstyle="-|>", color="#000000", lw=0.6, shrinkA=1, shrinkB=3),
+        fontsize=6.0, color="#000000", weight="normal",
+        arrowprops=dict(arrowstyle="-|>", color="#000000", lw=0.55, shrinkA=1, shrinkB=3),
     )
-    ax_d.text(0.055, 7.6, r"$u_2$ lower ($>0$)", fontsize=5.8, color="#555555", weight="normal")
-    ax_d.text(0.055, -8.1, r"$u_4$ lower ($<0$)", fontsize=5.8, color="#555555", weight="normal")
+    ax_d.text(0.055, 7.6, r"$u_2$ lower ($>0$)", fontsize=5.8, color="#000000", weight="normal")
+    ax_d.text(0.055, -8.1, r"$u_4$ lower ($<0$)", fontsize=5.8, color="#000000", weight="normal")
     ax_d.set_xlim(0.03, 1.05)
     ax_d.set_ylim(-9.4, 9.4)
     ax_d.set_xlabel(r"Travel-time weight $\alpha$", fontsize=6.6, labelpad=2)

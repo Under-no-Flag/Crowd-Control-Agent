@@ -1,0 +1,171 @@
+\section{Crowd control decision problem under partial observation}
+
+This section formulates the mathematical decision problem for crowd control in open pedestrian networks under partial observation and limited microscopic simulation budgets. At the decision time, the operator knows the network topology, facility capacities, and prespecified rigid control measures, whereas visual blind zones and unobservable individual states prevent unique identification of the true crowd state, allowing pre-decision partial observations to bound only a set of observation-consistent scenarios. Because rigid controls redistribute blocked pedestrians through queue accumulation and rerouting, the same intervention can yield divergent safety consequences and generalized costs across consistent scenarios, exposing decisions based on a single state estimate to hard safety exceedances or secondary congestion. The operator must therefore evaluate safety improvements relative to the status quo and seek three-state decision rules verifiable through low-dimensional on-site readings. Below, we define the causal information set and flow-conserving rollout, establish single-scenario safety feasibility and generalized cost criteria, formalize cross-scenario feasibility switching and within-tier ranking reversals, and present the coverage ceiling decomposition together with the budget-constrained online simulation decision problem (Fig.~\ref{fig:31}).
+
+\plotfig{31}{Formalization chain of the crowd control decision problem under partial observation. (a) Observation-consistent system modeling and single-scenario evaluation: the causal information set \(\mathcal I_h\) \eqref{eq:3.1} bounds the observation-consistent scenario set \(\mathcal W\), which drives CRN-paired microscopic rollouts under person conservation \eqref{eq:3.2} to produce hard/soft feasibility grades \(g_i(u)\) and generalized costs \(J_{i,u}\) (\eqref{eq:3.3}--\eqref{eq:3.8}, Sections~3.1--3.2). (b) Cross-scenario disagreement induced by observational unidentifiability: feasibility switching and within-tier generalized cost ranking reversals (\eqref{eq:3.9}, Section~3.3). (c) Verifiable decision rules, structural coverage ceiling, and budget-constrained online decision problem: under at most \(B\) microscopic queries, the algorithm outputs a three-state rule \(\pi_{u,\Omega}(z)\) \eqref{eq:3.10}---direct activation, conditional activation, or status quo \(u_0\)---subject to the coverage ceiling chain (\eqref{eq:3.11}--\eqref{eq:3.13}, Section~3.4).}
+
+\subsection{Partial-observation information set, observation-consistent scenarios, and conserving rollout}
+
+An open pedestrian network comprises entrances, holding buffers, pedestrian passages, and junctions. At the decision time \(t_0\), the operator selects an action from a finite control library \(\mathcal U=\{u_0\}\cup\mathcal U_+\), where \(u_0\) denotes the Status Quo and \(\mathcal U_+=\{u_1,\ldots,u_M\}\) contains \(M\) prespecified active interventions. Each active measure specifies its control locations, permitted directions, release intensity, and duration; during activation, blocked pedestrians either queue in place or reroute along permitted corridors. The evaluation domain covers both controlled passages and adjacent facilities receiving queues or diverted streams, and the evaluation horizon extends through post-control recovery.
+
+At decision time \(t_0\), online decisions rely exclusively on partial observations available by \(t_0\) together with known site priors. For an observation history \(h\), each record \(o\in h\) carries a sampling timestamp or counting-interval endpoint \(t_{\rm obs}(o)\) and a data availability time \(t_{\rm av}(o)\), all expressed in seconds on a shared clock with \(t_0\). Letting \(\mathcal P_h\) denote the network topology, spatial capacities, candidate control menu, known operating conditions, and short-term demand forecast ranges available at \(t_0\), the causal decision information set is defined as
+\begin{equation}
+\mathcal I_h=\mathcal P_h\cup
+\{o\in h\mid o\text{ valid},\ t_{\mathrm{obs}}(o)\le t_{\mathrm{av}}(o)\le t_0\}.
+\label{eq:3.1}
+\end{equation}
+The partial observations in \eqref{eq:3.1} consist of instantaneous area occupancies (measuring stock) and directional cross-sectional crossing counts over each interval (measuring flow); crossing counts are divided by the interval duration in seconds and multiplied by 60 to yield pedestrians per minute, while missing observations retain their missing indicators.
+
+Owing to blind zones and unobservable internal pedestrian states, a single information set \(\mathcal I_h\) generally corresponds to a set of observation-consistent crowd states. We represent this finite set as the \textit{observation-consistent scenario set} \(\mathcal W_h=\{1,\ldots,N\}\) (corresponding to a set-membership consistency set in control theory and a not-ruled-out-yet (NROY) set in simulation history matching), where scenario \(i\) is parameterized by a latent state vector \(x_i\in\mathbb R^d\) encoding site-specific unobserved quantities such as blind-zone occupancy, remaining dwell time, directional split shares, and future inflow multipliers. Consistency requires \(x_i\) to agree with \(\mathcal I_h\) under the specified observation error and boundary assumptions. Below, we suppress the subscript \(h\) for a fixed observation history and use equal scenario counts over \(\mathcal W\) to measure set coverage.
+
+Under any consistent scenario, applying a rigid control redistributes blocked pedestrians across space and time via queue accumulation and rerouting subject to person conservation. Let \(t^{(k)}=t_{\rm start}+k\Delta t\) (\(k=0,\ldots,K\)) be the recording grid in seconds, where \(t_{\rm start}\) is the recording start, \(\Delta t>0\) is the sampling step, and \(K\Delta t\) is the total recording duration (allowing \(t_0\ge t_{\rm start}\)). For a holding area \(b\), let \(Q_{b,k}\) denote the queue length at \(t^{(k)}\), and let \(A_{b,k}\), \(D_{b,k}\), and \(R_{b,k}\) denote the numbers of pedestrians joining the queue, released forward, and departing onto alternative routes during \((t^{(k)},t^{(k+1)}]\), with each departure assigned to exactly one category. For \(k=0,\ldots,K-1\), queue conservation requires
+\begin{equation}
+Q_{b,k+1}=Q_{b,k}+A_{b,k}-D_{b,k}-R_{b,k},\qquad
+0\le D_{b,k}+R_{b,k}\le Q_{b,k}+A_{b,k}.
+\label{eq:3.2}
+\end{equation}
+Reducing discharge \(D_{b,k}\) increases upstream storage \(Q_{b,k+1}\) or diverted flow \(R_{b,k}\); diverted pedestrians arriving at a downstream bottleneck after a walking lag can trigger secondary congestion, so reducing flow at a single regulated cross-section does not necessarily align with minimizing network-wide congestion burden.
+
+Because the spatiotemporal coupling of queueing, rerouting, and walking lags cannot be resolved analytically from conservation alone, microscopic pedestrian simulation is required to evaluate concrete network outcomes. To prevent individual-level stochastic noise from masking true differences between controls, we employ common random numbers (CRN) paired microscopic simulation. Let \(Y(i,u,\xi)\) denote the microscopic output under scenario \(i\), action \(u\), and independent simulation replication \(\xi\), recording control execution status, safety monitor outputs, and travel costs. Pairing \(Y(i,u,\xi)\) with the Status Quo rollout \(Y(i,u_0,\xi)\) under identical demand inputs and random stream \(\xi\) allows pedestrians to adapt their routes to the active control while reusing the single baseline simulation across all candidate active actions for the same \((i,\xi)\).
+
+\subsection{Single-scenario safety feasibility and generalized cost evaluation}
+
+Given paired microscopic outputs \(Y(i,u,\xi)\) and \(Y(i,u_0,\xi)\) from Section~3.1, this subsection establishes single-scenario evaluation: we first quantify spatial exceedances and aggregate across replications conservatively, next classify hard and soft constraints to define two-tier safety feasibility, and finally integrate travel delay and congestion exposure into generalized cost admissibility and safety--delay trade-offs.
+
+\subsubsection{Spatial exceedance metrics and conservative aggregation across replications}
+The safety outcome of a single rollout is characterized across a set of monitors \(\mathcal J\), where each monitor \(j\in\mathcal J\) associates a spatial facility with a physical indicator (such as rolling corridor throughput or holding-area spillback count). Write \(b_j\in\{0,1\}\) for the exceedance event indicator, \(\theta_j>0\) for the operational limit, \(v_j\) for the most adverse realized value in matching units, and \(\sigma_j\in\{1,-1\}\) for upper- and lower-limit orientation, respectively. The relative exceedance \(e_j\) and the network-wide Maximum Capacity Exceedance Ratio \(W\) are defined as
+\begin{equation}
+e_j=b_j\left[\sigma_j\frac{v_j-\theta_j}{\theta_j}\right]_+,\qquad
+W=\max_{j\in\mathcal J}e_j,\qquad [v]_+=\max(v,0).
+\label{eq:3.3}
+\end{equation}
+Alongside peak magnitude, we record the longest uninterrupted exceedance duration \(\ell_j\) and cumulative exceedance duration \(d_j\) (in seconds) to distinguish brief spikes from sustained overloads. Let \(\mathcal V_u=\{j\in\mathcal J:b_{uj}=1\}\) denote the exceeded monitor set under action \(u\), with subscript \(0\) denoting the Status Quo \(u_0\).
+
+When multiple independent simulation replications are evaluated for the same scenario--action pair, safety metrics are aggregated conservatively whereas travel costs are averaged: we take the union of exceeded monitor sets across replications, the componentwise maximum of \(e_j,\ell_j,d_j\), and the arithmetic mean of generalized costs. This conservative aggregation maps multi-replication rollouts to a unique single-scenario safety and cost evaluation; boundary conditions for event triggering, execution verification, and missing monitor records are detailed in Appendix~B.6.
+
+\subsubsection{Hard/soft constraint classification and two-tier safety feasibility}
+Because different facility exceedances carry distinct risk severities, \(\mathcal J\) is partitioned into disjoint hard safety constraints \(\mathcal J_H\) and soft operating constraints \(\mathcal J_S\) (\(\mathcal J_H\cup\mathcal J_S=\mathcal J\)). Hard constraints encompass sustained high-density crowding, low-speed congestion gridlock, and entrance queue spillback---red lines whose violation disqualifies an intervention---whereas soft constraints represent corridor throughput and area loads for which bounded residual exceedance is admissible. Any feasible active measure \(u\in\mathcal U_+\) must satisfy
+\begin{equation}
+\mathcal V_u\cap\mathcal J_H=\varnothing,\qquad
+\mathcal V_u\subseteq\mathcal V_0,\qquad
+(e_{uj},\ell_{uj},d_{uj})\preceq(e_{0j},\ell_{0j},d_{0j})
+\quad (j\in\mathcal V_u).
+\label{eq:3.4}
+\end{equation}
+Here \(\preceq\) denotes componentwise inequality. The three conditions enforce zero hard safety exceedances, no newly exceeded monitors elsewhere in the network, and no worsening of magnitude or duration at any already exceeded monitor; an intervention that lowers \(W\) while introducing a new exceedance on an adjacent corridor remains infeasible.
+
+Subject to \eqref{eq:3.4}, safety feasibility is divided into two tiers according to whether soft exceedances are fully eliminated. An intervention with \(\mathcal V_u=\varnothing\) satisfies \textit{strictly feasible} (\(C_1\)) safety. When residual soft exceedances persist (\(\mathcal V_u\ne\varnothing\)), \textit{bounded soft-constraint mitigation} (\(C_2\)) additionally requires
+\begin{equation}
+W_0>0,\qquad
+W_u\le\min\{(1-\rho)W_0,\bar w\},\qquad
+\max_{j\in\mathcal V_u}\ell_{uj}\le\bar\ell ,
+\label{eq:3.5}
+\end{equation}
+where \(\rho\in[0,1]\) is the minimum proportional reduction, \(\bar w\ge 0\) caps the residual Maximum Capacity Exceedance Ratio, and \(\bar\ell>0\) limits the longest uninterrupted duration in seconds.
+
+\subsubsection{Generalized cost and safety--delay trade-offs}
+Stringent flow restrictions can curb local exceedances at the cost of excessive queuing and detour delays; hence both feasibility tiers require a companion generalized cost test. Let \(J_u\ge 0\) be the generalized cost of action \(u\), \(h_u\ge 0\) the minimum required cost saving when the Status Quo has no exceedances (in matching units), and \(\eta_1,\eta_2\ge 0\) the maximum permitted proportional cost increases when eliminating or mitigating exceedances, respectively. Cost admissibility requires
+\begin{equation}
+\begin{aligned}
+C_1,\ \mathcal V_0=\varnothing &: \quad J_0-J_u>h_u,\\
+C_1,\ \mathcal V_0\ne\varnothing &: \quad (J_u-J_0)/J_0\le\eta_1,\\
+C_2 &: \quad (J_u-J_0)/J_0\le\eta_2 .
+\end{aligned}
+\label{eq:3.6}
+\end{equation}
+When the network already operates within all limits, an intervention must deliver strict service savings exceeding \(h_u\); when the Status Quo is overloaded, bounded cost increases are permitted in exchange for complete clearance or bounded mitigation (boundary cases such as \(J_0=0\) are specified in Appendix~B.6).
+
+To represent adjustable trade-offs between pedestrian delay and congestion exposure, we formulate both weighted scalarization and \(\varepsilon\)-constraint objectives. Under weighted scalarization, let \(T_u\) denote mean travel time including queueing and excluding voluntary stays, \(E_u\) mean over-capacity congestion exposure, and \(P_u\) mean terminal penalty for unfinished trips (all in s/ped). For \(n_u>0\) generated pedestrians, let \(\mathcal F_{\rm exp}\) be the set of exposure-monitored facilities, \(n_{ufk}\) the occupancy of facility \(f\in\mathcal F_{\rm exp}\) at step \(k\), \(I_{ufk}\in\{0,1\}\) the scored exceedance indicator, and \(n_u^{\rm end}\) the number of pedestrians remaining at the horizon with unit penalty \(\lambda_{\rm end}\) seconds. Then
+\begin{equation}
+E_u=\frac{\Delta t}{n_u}\sum_{f\in\mathcal F_{\mathrm{exp}}}\sum_{k=1}^K n_{ufk}I_{ufk},
+\qquad
+P_u=\lambda_{\mathrm{end}}\frac{n_u^{\mathrm{end}}}{n_u},
+\qquad
+J_{\alpha,u}=\alpha T_u+E_u+P_u,\quad 0<\alpha\le 1 .
+\label{eq:3.7}
+\end{equation}
+Here \(E_u\) captures cumulative network-wide exposure, complementing the peak local metric \(W_u\); lowering the travel-time weight \(\alpha\) increases the travel delay the operator is willing to trade for each second of exposure reduction.
+
+Alternatively, operators may impose explicit \(\varepsilon\)-constraints on control-induced mean delay \(\Delta T_u=T_u-T_0\) (positive indicating increased delay) or over-capacity exposure reduction \(G_u=E_0-E_u\) (positive indicating reduced exposure):
+\begin{equation}
+\begin{aligned}
+\text{Delay-capped exposure reduction}\quad &\Delta T_u\le L_T,\quad G_u>0,\\
+\text{Exposure-targeted delay minimization}\quad &G_u\ge L_E ,
+\end{aligned}
+\label{eq:3.8}
+\end{equation}
+where \(L_T\ge 0\) and \(L_E>0\) (in s/ped). Substituting either criterion for the overload cost allowances in \eqref{eq:3.6} while retaining \eqref{eq:3.4}--\eqref{eq:3.5} characterizes maximum exposure reduction under a fixed delay cap and minimum added delay for a target exposure reduction. Site-specific deduplication, unit scaling, and threshold values are given in Section~5.1 and Appendix~B.6.
+
+\subsection{Feasibility switching and within-tier ranking reversals under observational unidentifiability}
+
+Evaluating the single-scenario criteria of Section~3.2 across the observation-consistent scenario set \(\mathcal W\) exposes how the same active control can yield conflicting admissibility outcomes under identical pre-decision observations. Under a fixed management objective, write \(g_i(u)\in\{C_1,C_2,\times,?\}\) for the assessment of active action \(u\in\mathcal U_+\) in scenario \(i\in\mathcal W\), where \(\times\) denotes infeasibility and \(?\) denotes an unresolved status due to missing monitoring records or boundary conditions (Appendix~B.6). Define the scenario-level feasible action set \(\mathcal A_i=\{u\in\mathcal U_+\mid g_i(u)\in\{C_1,C_2\}\}\). Because unobserved blind-zone stock, remaining dwell times, and directional flow shares govern whether redistributed flows breach capacity thresholds or trigger secondary congestion, cross-scenario disagreement first manifests as \textit{single-action feasibility switching}: an action \(u\) is feasible in some scenarios yet infeasible in others (\(\exists\, i,i'\in\mathcal W: u\in\mathcal A_i,\ u\notin\mathcal A_{i'}\)). At the scenario-set level, an empty common-feasible intersection (\(\bigcap_{i\in\mathcal W}\mathcal A_i=\varnothing\)) arises through two distinct mechanisms: \textit{intervention-necessity switching}, where some scenarios admit feasible controls while others require retaining the Status Quo (\(\mathcal A_i\ne\varnothing\) and \(\mathcal A_{i'}=\varnothing\) coexist), and \textit{action mutual exclusion}, where every scenario admits a feasible control (\(\forall i\in\mathcal W,\ \mathcal A_i\ne\varnothing\)) yet no single control works universally.
+
+Even when two active controls maintain the same safety feasibility tier across multiple consistent scenarios, their generalized cost ranking can still reverse as unobserved crowd states vary. To separate cost preference changes from safety eligibility changes, we compare two distinct actions \(u,v\in\mathcal U_+\) across scenarios \(i\ne i'\) within the same tier \(\gamma\in\{C_1,C_2\}\). A \textit{within-tier ranking reversal} occurs if
+\begin{equation}
+\begin{gathered}
+g_i(u)=g_i(v)=g_{i'}(u)=g_{i'}(v)=\gamma,\\
+(J_{i,u}-J_{i,v})(J_{i',u}-J_{i',v})<0 .
+\end{gathered}
+\label{eq:3.9}
+\end{equation}
+Whenever \(u\) and \(v\) alternately achieve the lowest generalized cost within tier \(\gamma\), the preferred intervention switches across observationally identical states.
+
+Feasibility switching and within-tier ranking reversals jointly expose the structural limitation of static open-loop policies under partial observation. Activating an action directly from a single point state estimate risks hard safety exceedances or secondary congestion in other consistent scenarios; conversely, abstaining whenever \(\bigcap_{i\in\mathcal W}\mathcal A_i=\varnothing\) forfeits safe mitigation opportunities, while committing to a single static measure cannot track cost-ranking switches. When consistent scenarios disagree, operational decisions must therefore leverage low-dimensional physical readings verifiable on site prior to activation, dividing outcomes into direct activation, conditional activation upon verification, and prudent continuation of Status Quo operations.
+
+\subsection{Verifiable decision rules and budget-constrained online decision problem}
+
+Building on the cross-scenario disagreement formalized in Section~3.3, this subsection casts field-verifiable three-state control as a budget-constrained online simulation decision problem: we first define on-site verification readings and the three-state rule family, next decompose its retrospective theoretical coverage ceiling, and finally state the online decision problem and evaluation objective.
+
+\subsubsection{On-site verification readings and three-state executable rules}
+To separate feasible from infeasible consistent scenarios before deployment, we introduce a low-dimensional on-site verification mapping \(z_i=\zeta(x_i)\in\mathbb R^p\) that extracts physical quantities staff can check immediately prior to activation (such as occupancy in a blind square), excluding unobservable behavioral quantities such as remaining dwell time. During rule synthesis, the algorithm knows \((x_i,z_i)\) across sampled scenarios in \(\mathcal W\) without knowing which state will be realized; at execution, staff observe only the live reading \(z\), so two scenarios sharing the same \(z\) may still produce different outcomes.
+
+We formalize an elementary executable rule as selecting at most one active action over a three-state trigger family. For an index subset \(D\subseteq\{1,\ldots,p\}\) with \(1\le |D|\le 2\) and closed intervals \(l_q\le r_q\) in matching physical units, let the trigger region \(\Omega\) span the full space, an axis-aligned interval or rectangle \(\Omega_{\rm box}\), or the empty set. The covered scenario set \(S(\Omega)\) and three-state decision rule \(\pi_{u,\Omega}(z)\) are defined as
+\begin{equation}
+\begin{aligned}
+\Omega_{\mathrm{box}}&=\{z\in\mathbb R^p\mid l_q\le z_q\le r_q,\ q\in D\},&
+\Omega&\in\{\mathbb R^p,\ \Omega_{\mathrm{box}},\ \varnothing\},\\
+S(\Omega)&=\{i\in\mathcal W\mid z_i\in\Omega\},&
+\pi_{u,\Omega}(z)&=
+\begin{cases}
+u,&z\in\Omega,\\
+u_0,&z\notin\Omega .
+\end{cases}
+\end{aligned}
+\label{eq:3.10}
+\end{equation}
+Equation~\eqref{eq:3.10} unifies all three operational exits: \(\Omega=\mathbb R^p\) activates \(u\) directly without additional checks when all consistent scenarios are safe; \(\Omega=\Omega_{\rm box}\) triggers \(u\) conditionally only if the live reading falls inside a 1D interval or 2D rectangle covering at least \(m=\lceil\tau N\rceil\) scenarios for minimum support ratio \(\tau\in(0,1]\); and \(\Omega=\varnothing\) prudently retains the Status Quo \(u_0\) when no safe candidate exists.
+
+\subsubsection{Theoretical coverage ceiling decomposition}
+Because \(\zeta\) observes only low-dimensional field quantities and \eqref{eq:3.10} restricts each rule to one active action, a 1D/2D axis-aligned region, and minimum support \(m\), even complete retrospective knowledge of all scenario labels need not capture every scenario-level opportunity. Assuming exact verification readings and retrospective scenario labels, let \(O=\sum_{i\in\mathcal W}\mathbf 1\{\mathcal A_i\ne\varnothing\}\) count scenarios admitting at least one feasible action, and let \(A_u=\{i\in\mathcal W\mid u\in\mathcal A_i\}\) be the feasible scenario set of action \(u\). The maximum number of scenarios covered by one error-free rule in \eqref{eq:3.10} is
+\begin{equation}
+K^\star=\max_{u\in\mathcal U_+,\ \Omega}
+\big\{\,|S(\Omega)|\ \big|\ |S(\Omega)|\ge m,\ S(\Omega)\subseteq A_u\,\big\},
+\label{eq:3.11}
+\end{equation}
+with \(K^\star=0\) if no admissible rule exists, satisfying \(K^\star\le\max_{u\in\mathcal U_+}|A_u|\le O\) (upper and lower bounds under unresolved labels are defined in Appendix~B.6).
+
+Two structural bottlenecks govern the first two reductions from omniscient opportunities \(O\) toward \(K^\star\): reading aliasing and single-action commitment. Let \(\mathcal Z=\{z_i:i\in\mathcal W\}\) be the set of distinct reading vectors, \(\mathcal G_z=\{i\in\mathcal W:z_i=z\}\) the equivalence group sharing reading \(z\), and \(\mathcal A_z^\cap=\bigcap_{i\in\mathcal G_z}\mathcal A_i\) the actions feasible across the entire group. Allowing a lookup table to assign distinct actions across reading groups and then restricting all selected groups to share one common action yields
+\begin{equation}
+\begin{aligned}
+K_{\mathrm{read}}
+ &=\sum_{z\in\mathcal Z}|\mathcal G_z|\,\mathbf 1\{\mathcal A^\cap_z\ne\varnothing\},\\
+K_{\mathrm{one}}
+ &=\max_{u\in\mathcal U_+}
+ \sum_{z\in\mathcal Z}|\mathcal G_z|\,\mathbf 1\{u\in\mathcal A^\cap_z\}.
+\end{aligned}
+\label{eq:3.12}
+\end{equation}
+Because any deterministic function of \(z\) acts identically on all members of \(\mathcal G_z\), an equivalence group can be served error-free if and only if \(\mathcal A_z^\cap\ne\varnothing\). The gaps \(O-K_{\rm read}\) and \(K_{\rm read}-K_{\rm one}\) thus isolate losses caused by indistinguishable readings and single-action commitment, respectively.
+
+Imposing next the single interval/rectangle geometry and finally the minimum support threshold completes the finite-set coverage ceiling chain. Writing \(K_{\rm box}\) for \eqref{eq:3.11} evaluated at \(m=1\), we obtain
+\begin{equation}
+0\le K^\star\le K_{\mathrm{box}}\le K_{\mathrm{one}}\le K_{\mathrm{read}}\le O,\qquad
+K^\star=K_{\mathrm{box}}\mathbf 1\{K_{\mathrm{box}}\ge m\}.
+\label{eq:3.13}
+\end{equation}
+The second identity holds because the minimum support constraint \(m\) applies to the complete rule: if the largest pure box reaches \(m\), its coverage is preserved; otherwise the admissible family becomes empty. Computed retrospectively on a fixed finite pool, adjacent differences in \eqref{eq:3.13} separate coverage losses due to reading resolution, single-action scope, box geometry, and minimum support.
+
+\subsubsection{Budget-constrained online simulation decision problem}
+While Section~3.4.2 assumes retrospective knowledge of \(g_i(u)\), in online operations \(g_i(u)\) is unknown a priori and microscopic rollouts are computationally costly. Given the causal information set \(\mathcal I_h\), the observation-consistent scenario set \(\mathcal W\), the candidate control menu \(\mathcal U\), and the verification mapping \(\zeta\), an online decision algorithm may query at most \(B\) distinct microscopic simulation triples \((i,u,\xi)\)---counting each shared baseline rollout \((i,u_0,\xi)\) once---and must output an executable rule \(\pi_{u,\Omega}\) in the form of \eqref{eq:3.10} before live verification readings arrive.
+
+The delivered rule is subsequently evaluated on independent held-out simulation replications excluded from the decision process: while strictly controlling hard-constraint exceedances and baseline degradation relative to Status Quo, the objective is to maximize feasible intervention recall and improve generalized cost savings or over-capacity exposure reduction. Section~4 presents the physics-guided active hierarchical decision method developed to solve this problem.

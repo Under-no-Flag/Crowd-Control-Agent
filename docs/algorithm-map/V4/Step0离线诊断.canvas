@@ -62,6 +62,33 @@
       "width": 520,
       "height": 215,
       "text": "## D6　V5 正式冻结与归档核验\n\nvalidate_v5_freeze_alignment\n\n70 段历史全部闭合，1,960 次决策，6 个归档文件\n\n[[V4/Step0离线诊断#D6　V5 正式冻结与归档核验|冻结协议、清单与核验命令]] · [[README|目录]]"
+    },
+    {
+      "id": "d71",
+      "type": "text",
+      "x": 1630,
+      "y": 380,
+      "width": 555,
+      "height": 202,
+      "text": "## D7.1　记录通过复核的候选\n\ndecide · 40 次搜索，8 次复核，b 和 c 依次通过\n\n[[V4/V51条件下发#D7.1　记录通过复核的候选|V5.1 公式与复算]] · [[README|目录]]"
+    },
+    {
+      "id": "d72",
+      "type": "text",
+      "x": 1630,
+      "y": 690,
+      "width": 555,
+      "height": 202,
+      "text": "## D7.2　按确认时间倒序去重\n\nordered_rules · c 覆盖 0 至 6 人，b 覆盖 5 至 11 人\n\n[[V4/V51条件下发#D7.2　按确认时间倒序去重|V5.1 公式与复算]] · [[README|目录]]"
+    },
+    {
+      "id": "d73",
+      "type": "text",
+      "x": 1630,
+      "y": 1000,
+      "width": 555,
+      "height": 202,
+      "text": "## D7.3　用同一组现场读数依次判定\n\n_action · 6 人选 c，7 人选 b，12 人维持现状\n\n[[V4/V51条件下发#D7.3　用同一组现场读数依次判定|V5.1 公式与复算]] · [[README|目录]]"
     }
   ],
   "edges": [
@@ -136,6 +163,38 @@
       "fromSide": "bottom",
       "toSide": "top",
       "label": "两变体、两轨、七档预算全部闭合"
+    },
+    {
+      "id": "d5-d71",
+      "fromNode": "d5",
+      "toNode": "d71",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "V5.1 和 V5.1a 复核结果"
+    },
+    {
+      "id": "d71-d72",
+      "fromNode": "d71",
+      "toNode": "d72",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "仅保留通过记录"
+    },
+    {
+      "id": "d72-d73",
+      "fromNode": "d72",
+      "toNode": "d73",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "label": "直接措施或至多两条规则"
+    },
+    {
+      "id": "d73-d4",
+      "fromNode": "d73",
+      "toNode": "d4",
+      "fromSide": "left",
+      "toSide": "right",
+      "label": "首次命中的措施或默认措施"
     }
   ]
 }

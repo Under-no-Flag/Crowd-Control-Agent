@@ -1,0 +1,14 @@
+\begin{table}[pos=!htbp]\centering
+\caption{Decomposition of retrospective single-rule theoretical coverage ceilings across five rotation pools.}\label{tab:ceil}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrrrr@{}}\toprule
+Site and pool & Records & Unresolved & \(O\) & \(K_{\rm read}\) & \(K_{\rm one}\) & \(K_{\rm box}\) & \(m\) & \(K^\star\)\\\midrule
+Fuzimiao 32 (\(L_T\le 120\)~s) & 192 & 0 & 187 & 185 & 177 & 168 & 7 & 168\\
+Fuzimiao 96 (\(L_T\le 120\)~s) & 576 & 0 & 571 & 569 & 561 & 538 & 20 & 538\\
+\midrule
+Itaewon 32 (generalized cost) & 192 & 8 & 18 & 18 & 14 & 10 & 7 & 0\\
+Itaewon 96 (generalized cost) & 576 & 27 & 52 & 52 & 47 & 16 & 20 & 0\\
+Itaewon 12 (generalized cost) & 240 & 6 & 15 & 15 & 15 & 15 & 3 & 15\\
+\bottomrule\end{tabular*}
+\tabnote{Coverage counts sum per-rotation values computed on held-out confirmed feasible actions after enforcing \(m\) independently per rotation. Itaewon~12 single- and two-replication verification settings share identical held-out streams and are counted once.}
+\end{table}

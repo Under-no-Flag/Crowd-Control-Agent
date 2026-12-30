@@ -1,0 +1,220 @@
+\section{Physics-guided active hierarchical decision method}
+
+To solve the partial-observation, budget-constrained online crowd control problem defined in Section~3.4.3, this section proposes a physics-guided active hierarchical decision method (\textit{PhysRes-Active}). Rigid crowd control in open pedestrian networks presents three mechanistic barriers that conventional black-box simulation optimization struggles to handle: first, high-density congestion gridlock and queue spillback trigger phase-like response spikes, while bottleneck switching across corridors creates non-smooth kinks and oppositely directed load transfers that distort globally smooth small-sample surrogates; second, feasibility switching across consistent scenarios invalidates point-optimal policies, requiring the algorithm to identify field-verifiable activation conditions directly within limited queries; third, expensive and stochastic three-dimensional microscopic rollouts force tight budgets to balance boundary information gain against overfitting-resistant verification. PhysRes-Active addresses these barriers by anchoring prediction on a macroscopic flow-conserving queue prior, isolating local high-density mismatch via asymmetric residual transformations, a signed load-transfer kernel, and three-level hierarchical reproducing kernel Hilbert space (RKHS) residual uncertainty sets, and coupling exact low-dimensional conditional rule extraction, multi-boundary active acquisition with dead-arm soft discounting, and anytime checkpoint independent verification with feasibility-preserving posterior assimilation (Fig.~\ref{fig:41}).
+
+\plotfig{41}{Workflow of the physics-guided active hierarchical decision method (PhysRes-Active), illustrated on the Nanjing Fuzimiao twin-bridge network. Black solid arrows indicate execution sequence and blue dashed arrows denote feedback loops. At each checkpoint or upon budget exhaustion, the two critical scenarios covered by the leading candidate rule undergo independent verification. Compatible verification observations are assimilated back into the residual model regardless of pass/fail outcome, while failed scenario--action pairs enter a permanent exclusion set for subsequent rule screening; a newly verified rule replaces the incumbent only if it strictly improves upon it. Bridge directions are labeled in Wende--Wenyuan order (N: northbound, S: southbound). Satellite imagery courtesy of Maxar, Mapbox, and OpenStreetMap contributors (ODbL).}
+
+\subsection{Physics-guided residual surrogate for non-smooth crowd responses}
+
+To capture high-density phase transitions, bottleneck switching, and cross-corridor load transfers under tiny microscopic sample sizes, this subsection couples a macroscopic physical prior with a hierarchical microscopic residual surrogate: we first separate hard safety limits and soft mitigation loads through asymmetric residual transformations, next encode directional cross-action sharing via a signed load-transfer kernel, and finally construct hierarchical RKHS residual uncertainty sets providing both fast search-phase envelopes and tight final-ranking upper bounds.
+
+\subsubsection{Asymmetric residual transformations under a macroscopic conserving prior}
+Under stringent microscopic simulation budgets, anchoring estimation on an inexpensive analytical or macroscopic queueing model and learning microscopic residuals is a well-established paradigm for improving sample efficiency in transportation simulation optimization \citep{Osorio}. For the physical prior layer, we adopt a fluid point-queue and finite-capacity spatial-queue dynamic network loading model \citep{Zhang} driven by directional inflows, corridor walking lags, cross-sectional discharge capacities, and finite holding capacities under first-in, first-out conservation \eqref{eq:3.2}. Compared with bidirectional cell or link transmission pedestrian models that require calibrating fine-grained bidirectional fundamental diagrams to track internal link shockwaves \citep{Moustaid,Lilasathapornkit}, the finite-capacity conserving queue model requires minimal calibration and rapidly supplies network-wide flow conservation, queue accumulation, and bottleneck transfer directions, delegating micro-scale local crowding, low-speed locking, and spillback corrections to the microscopic residual layer.
+
+Compressing worst-case network states into a single scalar, however, prevents a surrogate from distinguishing disqualifying hard safety exceedances from bounded soft load mitigation, while extreme queue tails from high-density phase transitions can distort global residual fitting. We therefore map hard and soft maximum signed margins separately through bounded saturation and strictly monotone invertible transformations. Let \(c=(i,u)\) index a scenario--action pair, \(c^0=(i,u_0)\) its baseline pair, and \(n=N(M+1)\) the total number of combinations. Defining dimensionless signed deviations positive above each limit (site-specific encodings appear in Appendix~B.2), let \(m^{\rm mac}_{\nu,c}\) and \(m^{\rm mic}_{\nu,c}\) (\(\nu\in\{H,S\}\)) denote the maximum macroscopic and microscopic signed margins over hard and soft monitors, respectively. Because switching of the limiting facility introduces non-differentiable kinks and severe queues create sharp positive tails, for \(\kappa,b_H>0\) we define
+\begin{equation}
+\psi(v)=
+\begin{cases}
+v,&v\le0,\\
+\kappa\log(1+v/\kappa),&v>0 ,
+\end{cases}
+\qquad
+\psi_H(v)=\min\{\psi(v),b_H\},\qquad \psi_S(v)=\psi(v).
+\label{eq:4.1}
+\end{equation}
+Both mappings satisfy \(\psi(0)=0\) with unit derivative at zero, preserving sensitivity near the safety boundary while compressing extreme positive tails (Fig.~\ref{fig:42}a): because hard safety requires only detecting exceedance, \(\psi_H\) saturates at \(b_H\); because soft mitigation requires comparing residual magnitudes, \(\psi_S\) remains strictly monotone and invertible. The transformed macroscopic prior is \(p_{\nu,c}=\psi_\nu(m^{\rm mac}_{\nu,c})\) and the observed residual is \(y_{\nu,c}=\psi_\nu(m^{\rm mic}_{\nu,c})-p_{\nu,c}\), where positive values indicate microscopic conditions worse than macroscopic predictions. To evaluate control execution and generalized cost admissibility \eqref{eq:3.6} during screening, separate residual models also predict the execution indicator, search cost \(L_c\), and paired cost difference \(\Delta_c=L_c-L_{c^0}\) after action-scale normalization and symmetric logarithmic transformation (Appendix~B.2 and B.4).
+
+\subsubsection{Signed cross-corridor load-transfer kernel}
+In open pedestrian networks with multiple candidate measures, different controls redirect queues and bypass flows in distinct or even opposite directions; sharing residuals solely by scenario proximity therefore risks cross-action extrapolation bias. We construct a three-dimensional signed load-transfer feature from macroscopic margins to explicitly encode relief at the original bottleneck and secondary load shifts across the network. Scaling latent states to their physical ranges \(\tilde x_i\in[0,1]^d\), let \(a_{c,j}\) be the macroscopic margin at monitor \(j\), \(a_c=\max_j a_{c,j}\) the network maximum, \(j_i^\star\in\arg\max_j a_{c^0,j}\) the status-quo limiting monitor, and \(\delta_{c,j}=a_{c,j}-a_{c^0,j}\) the induced shift. With scaling parameter \(s_\phi>0\), define
+\begin{equation}
+\phi_c=\frac{1}{\sqrt3}\tanh\!\left(
+\frac{1}{s_\phi}
+\begin{bmatrix}
+-\delta_{c,j_i^\star}\\
+\max_{j\ne j_i^\star}\delta_{c,j}\\
+a_c-a_{c^0}
+\end{bmatrix}\right).
+\label{eq:4.2}
+\end{equation}
+Applied componentwise, the three entries measure relief at the baseline bottleneck, the largest load increase among all other monitors, and the net change in the network worst-case margin, satisfying \(\|\phi_c\|_2\le 1\). Controls sharing consistent load-transfer mechanics exhibit positive inner products enabling cross-action information transfer, whereas controls redirecting loads in opposing directions yield negative inner products that suppress mismatched extrapolation.
+
+Combining the load-transfer features with normalized state distance \(d_{ii'}=\|\tilde x_i-\tilde x_{i'}\|_2/\sqrt d\) and the Mat\'ern-3/2 correlation \(k_\lambda(r)=(1+\sqrt3 r/\lambda)\exp(-\sqrt3 r/\lambda)\) (\(\lambda>0\)), the hard, soft, and execution components share a positive semidefinite composite kernel \(\mathbf K\in\mathbb R^{n\times n}\) for \(c=(i,u)\) and \(c'=(i',v)\):
+\begin{equation}
+K_{cc'}=
+(\beta_0+\beta_1\phi_c^\top\phi_{c'})k_{\lambda_1}(d_{ii'})
++\beta_2\mathbf 1\{u=v\}k_{\lambda_2}(d_{ii'}),
+\qquad \beta_0,\beta_1,\beta_2\ge0 .
+\label{eq:4.3}
+\end{equation}
+The first term transfers residual information across actions weighted by load-transfer alignment, while the second captures action-specific local corrections; by the Schur product theorem, \(\mathbf K\) is guaranteed positive semidefinite. Search cost \(L_c\) and paired cost difference \(\Delta_c\) employ action-specific kernels (Appendix~B.4).
+
+\subsubsection{Hierarchical relaxation RKHS residual uncertainty sets}
+Drawing on deterministic kernel set estimation under bounded noise \citep{Maddalena,Scharnhorst}, we bound the unknown microscopic residual within the RKHS \(\mathcal H_K\) to directly compute worst-case envelopes over untested combinations. Because sharp local queue surges can invalidate a single global norm bound, we incorporate one-sided hard exceedance constraints together with a three-level hierarchical relaxation mechanism. Suppressing the component index \(\nu\), let \(\mathcal D\) be the observed combination set, \(R\) the RKHS norm radius, and \(\varepsilon_c>0\) a macroscopic-load-adaptive local error scale (Appendix~B.2, \eqref{eq:B.2}). The residual uncertainty set is
+\begin{equation}
+\mathcal F(\mathcal D,R)=
+\left\{f\in\mathcal H_K\ \middle|\
+\|f\|_{\mathcal H_K}\le R,\quad
+y_c-\varepsilon_c\le f(c)\le y_c+\varepsilon_c^+,\quad c\in\mathcal D
+\right\}.
+\label{eq:4.4}
+\end{equation}
+For any observed sample that triggers a hard safety exceedance, we set \(\varepsilon_c^+=+\infty\), retaining only the lower bound on the clipped residual so that extreme queue spikes do not distort neighboring predictions; all other samples and soft load observations use two-sided intervals \(\varepsilon_c^+=\varepsilon_c\) to preserve mitigation magnitudes.
+
+Whenever a localized queue surge renders the joint norm ball infeasible across actions, the surrogate applies three-level hierarchical relaxation independently to \(\nu\in\{H,S\}\) to isolate the mismatch. At Level~0, it tests the joint set \(\mathcal F(\mathcal D,R_0)\) using the calibrated initial radius \(R_0\). If empty, Level~1 decouples observations by action, \(\mathcal D_u=\{(i,v)\in\mathcal D:v=u\}\), and refits each action independently at \(R_0\) on its corresponding kernel submatrix. For any individual action remaining incompatible, Level~2 solves for its minimum feasible norm \(R_{\min,u}\) and locally expands only that action's radius with inflation factor \(\omega\ge 1\):
+\begin{equation}
+R_u=\max\{R_0,\ \omega R_{\min,u}\}.
+\label{eq:4.5}
+\end{equation}
+If \(R_u\) exceeds its upper cap or no feasible function exists, the surrogate does not qualify untested scenarios for that action, while all compatible actions retain their tight radius \(R_0\). Hierarchical relaxation modifies only surrogate compatibility and leaves all physical safety thresholds in Section~3 unchanged.
+
+From \(\mathcal F(\mathcal D,R)\), the surrogate provides two inference operators matched to search speed and ranking accuracy. During high-frequency active search, fast closed-form linear weighting updates predictive centers and half-widths: let \(q_D=|\mathcal D|\), \(\mathbf G=K_{\mathcal D,\mathcal D}\), \(\mathbf k_c=K_{\mathcal D,c}\), \(\boldsymbol\mu,\boldsymbol\delta\in\mathbb R^{q_D}\) the midpoints and half-widths of sample intervals, \(\lambda_0>0\) a nugget regularization parameter, and \(\mathbf I\) the \(q_D\times q_D\) identity matrix. On the transformed scale,
+\begin{equation}
+\begin{aligned}
+\mathbf w_c&=(\mathbf G+\lambda_0\mathbf I)^{-1}\mathbf k_c,\\
+\widehat m_c&=p_c+\boldsymbol\mu^\top\mathbf w_c,\\
+b_c&=R\sqrt{\left[K_{cc}-2\mathbf w_c^\top\mathbf k_c+
+                    \mathbf w_c^\top\mathbf G\mathbf w_c\right]_+}
+       +\boldsymbol\delta^\top|\mathbf w_c|+\varepsilon_c .
+\end{aligned}
+\label{eq:4.6}
+\end{equation}
+The square-root term bounds the RKHS approximation error via the Cauchy--Schwarz inequality, and \(\boldsymbol\delta^\top|\mathbf w_c|\) accumulates worst-case interval perturbations (temporary finite upper endpoints for one-sided hard samples and zero-sample defaults are specified in Appendix~B.4).
+
+At sparse final-ranking checkpoints, to remove conservative inflation introduced by temporary upper endpoints on one-sided hard samples, the surrogate solves a second-order cone program (SOCP) support problem for tight exceedance upper bounds. Factoring the Gram matrix over the observed samples and target combination into finite-dimensional coordinates \(\mathbf v_j\in\mathbb R^{q_D+1}\) (\(\mathbf v_j^\top\mathbf v_k=K_{jk}\)) and writing the \(q_A\) sample inequalities as \(\mathbf A\boldsymbol\theta\le\mathbf b\), weak duality yields, for any nonnegative dual vector \(\boldsymbol\lambda\in\mathbb R_+^{q_A}\),
+\begin{equation}
+\sup_{\|\boldsymbol\theta\|_2\le R,\ \mathbf A\boldsymbol\theta\le\mathbf b}
+\mathbf v_c^\top\boldsymbol\theta
+\ \le\
+\mathbf b^\top\boldsymbol\lambda
++R\|\mathbf v_c-\mathbf A^\top\boldsymbol\lambda\|_2 .
+\label{eq:4.7}
+\end{equation}
+Minimizing the right-hand side via SOCP and adding the macroscopic prior and target error scale yields the tight upper bound \(U_{\nu,c}\). Figure~\ref{fig:42} illustrates the asymmetric residual transformations, nested SOCP versus linear bounds under one-sided hard constraints, and hierarchical mismatch isolation.
+
+\plotfig{42}{Mathematical mechanisms of asymmetric residual transformations, one-sided RKHS uncertainty sets, and hierarchical relaxation. (a) Hard-limit saturating transform \(\psi_H\) and invertible soft-load transform \(\psi_S\) \eqref{eq:4.1}, both retaining unit slope at zero (\(\psi'(0)=1\)) while compressing severe positive tails (\(\kappa>0\)) and capping hard exceedances at \(b_H\) beyond \(v_{\rm sat}\). (b) Residual envelopes along a one-dimensional state slice under two-sided samples and a one-sided hard exceedance constraint (\(\varepsilon_c^+=+\infty\), \eqref{eq:4.4}): the SOCP support upper bound \eqref{eq:4.7} nests strictly inside the fast linear bound \eqref{eq:4.6}, avoiding conservative inflation from temporary upper endpoints. (c) Two-dimensional kernel-section geometry of hierarchical relaxation \eqref{eq:4.5}: when a spike constraint \(f(i,u')\ge y_{\rm low}\) empties the joint ball \(\mathcal F_0\), global expansion (\(R_{\rm g}\)) propagates uncertainty to compatible actions \(f(i',u)\), whereas hierarchical decoupling expands only \(R_{u'}\) while keeping other actions within \(\pm R_0\).}
+
+\subsection{Online extraction of on-site verifiable conditional rules}
+
+Conventional scenario discovery \citep{Bryant} extracts policy failure boxes offline over exhaustive simulation ensembles and cannot operate directly within a tight online simulation budget. Leveraging the fast predictive envelopes of Section~4.1, PhysRes-Active embeds exact rule discovery inside the online loop so that every iteration directly identifies field-verifiable conditional triggers balancing coverage and safety.
+
+After each surrogate update, measured pairs receive their exact microscopic labels from Section~3, while untested pairs are provisionally screened using predictive centers \(\widehat H_c,\widehat S_c\), half-widths \(b_{H,c},b_{S,c}\), reconstructed search costs \(\widehat L_c\ge 0\), expected savings \(\widehat D_c\), and baseline margins \(\widehat B_i=\max(\widehat H_{c^0},\widehat S_{c^0})\). Untested pairs with unavailable models, predicted execution failure, conservation-implied entrance queue violations, or \(\widehat H_c>0\) are excluded; remaining pairs receive provisional labels \(\widehat g_i(u)\in\{C_1,C_2,\times\}\) via the surrogate counterpart of \eqref{eq:3.5}--\eqref{eq:3.6} (Appendix~B.4). Letting \(\mathcal B_u\) denote scenarios already confirmed feasible for action \(u\) by paired microscopic simulations during search, we form nested strict and generalized feasible sets:
+\begin{equation}
+A_u^{(1)}=\{i\in\mathcal W\mid\widehat g_i(u)=C_1\},\qquad
+A_u^{(2)}=\{i\in\mathcal W\mid\widehat g_i(u)\in\{C_1,C_2\}\}.
+\label{eq:4.8}
+\end{equation}
+If \(A_u^{(j)}=\mathcal W\) (\(j\in\{1,2\}\)), action \(u\) becomes a candidate for immediate direct activation (\(\Omega=\mathbb R^p\)); otherwise, we search verification space for a maximum-support 1D closed interval or 2D axis-aligned rectangle \(\Omega\) satisfying \(S(\Omega)\subseteq A_u^{(j)}\) and \(|S(\Omega)|\ge m\). To prevent unsupported surrogate extrapolation, every candidate must satisfy empirical grounding and verification room requirements:
+\begin{equation}
+S(\Omega)\cap \mathcal B_u\ne\varnothing,\qquad |S(\Omega)|\ge 2 .
+\label{eq:4.9}
+\end{equation}
+Equation~\eqref{eq:4.9} ensures that each proposed trigger contains at least one microscopically confirmed feasible scenario and at least two distinct scenarios available for independent verification; a candidate receives tier \(C_1\) if all covered labels are strict and \(C_2\) otherwise.
+
+To find the exact maximum-coverage pure closed interval or rectangle without exhaustive four-endpoint enumeration, we fix the first coordinate interval and maximally expand along the second coordinate. Given two verification coordinates \((z_{i1},z_{i2})\) and allowed set \(A\subseteq\mathcal W\), the 1D scan enumerates closed intervals over sorted observed values while grouping ties and excluding any interval containing \(i\notin A\). In 2D, fixing each observed first-coordinate interval \([l_1,r_1]\) defines the set of forbidden second coordinates within the vertical strip:
+\begin{equation}
+F(l_1,r_1)=\{z_{i2}\mid i\notin A,\ l_1\le z_{i1}\le r_1\}.
+\label{eq:4.10}
+\end{equation}
+Sorting distinct values in \(F(l_1,r_1)\) with \(\pm\infty\) partitions the second axis into disjoint open gaps; shrinking each gap inward to the minimum and maximum allowed observations inside the strip recovers every maximal pure rectangle without admitting forbidden points or tied conflicts. Because any optimal pure rectangle can be tightened to observed endpoints and its second coordinate must lie inside a single gap of \(F(l_1,r_1)\), this scan is provably exact for maximum coverage under current labels (tie-breaking favors 1D rules and wider relative intervals; Appendix~B.4). The same exact operator extracts candidate rules online, computes retrospective coverage ceilings \(K^\star\) in \eqref{eq:3.11}, and maintains each action's active exploration domain \(\mathcal C_u\) for Section~4.3.
+
+\subsection{Active simulation budget allocation across multiple decision boundaries}
+
+Unlike single-threshold active level-set estimation \citep{Gotovos,Bogunovic}, crowd control feasibility couples five distinct boundaries---hard limits, soft clearance, residual caps, cost thresholds, and status-quo triggers---and incurs unequal simulation charges depending on whether the baseline \((i,u_0)\) has already been simulated. Initialization evaluates the Status Quo \(u_0\) at the scenario with the largest macroscopic baseline margin and the scenario farthest from it in normalized state space to anchor residual scales, sharing one random stream across search iterations for CRN pairing. On unexcluded scenarios, the exact scan of Section~4.2 maintains each action's active exploration domain \(\mathcal C_u\) (prefix narrowing for large pools is detailed in Appendix~B.1 and B.4).
+
+To focus tight budgets on boundary pairs most likely to flip feasibility labels, we define dimensionless boundary ambiguity \(a(x,b)\) and positive safety-margin potential \(p(x,b)\) for signed distance \(x\) and half-width \(b\):
+\begin{equation}
+a(x,b)=\left[1-\frac{|x|}{\max(b,\epsilon_a)}\right]_+,\qquad
+p(x,b)=\operatorname{clip}_{[0,1]}
+\left(\frac12+\frac{x}{2\max(b,\epsilon_p)}\right),
+\label{eq:4.11}
+\end{equation}
+with stability floors \(\epsilon_a,\epsilon_p>0\). As illustrated in Fig.~\ref{fig:43}b, \(a(x,b)\) peaks at \(x=0\) and vanishes outside the uncertainty interval, while \(p(x,b)\) increases monotonically with favorable margin. Setting \(s_{\rm cap}=\psi(\bar w)\), baseline half-width \(b_{0,i}=\max(b_{H,c^0},b_{S,c^0})\), paired cost half-width \(b_{\Delta,c}\), and normalized cost margin \(x_{D,c}=(\widehat D_c-d_c^{\rm req})/s_{\Delta,u}\) (where \(s_{\Delta,u}>0\) is the action cost-difference scale in Appendix~B.4, \(d_c^{\rm req}=h_u\) when the baseline is predicted safe, and \(d_c^{\rm req}=-\eta_c^{\rm s}\widehat L_{c^0}\) using \(\eta_2^{\rm s}\) if \(\widehat S_c>0\) and \(\eta_1^{\rm s}\) otherwise), we form boundary sensitivity \(A_c\), feasibility potential \(P_c^{\rm s}\), and focus weight \(\omega_c\):
+\begin{equation}
+\begin{aligned}
+A_c={}&a(\widehat H_c,b_{H,c})+a(\widehat S_c,b_{S,c})
+       +a(\widehat S_c-s_{\rm cap},b_{S,c})\\
+     &+a(x_{D,c},b_{\Delta,c})+a(\widehat B_i,b_{0,i}),\\
+P_c^{\rm s}={}&p(-\widehat H_c,b_{H,c})\,
+       p(s_{\rm cap}-\widehat S_c,b_{S,c})\,p(x_{D,c},b_{\Delta,c}),\\
+\omega_c={}&(\omega_0+(1-\omega_0)P_c^{\rm s})A_c+\omega_1 ,
+\end{aligned}
+\label{eq:4.12}
+\end{equation}
+where \(\omega_0\in(0,1)\) and \(\omega_1>0\) preserve baseline exploration floors. Equation~\eqref{eq:4.12} concentrates queries near critical boundaries with realistic feasibility potential while automatically down-weighting clearly safe or clearly overloaded regions.
+
+Sequentially, PhysRes-Active selects the candidate pair maximizing weighted conditional variance reduction per additional microscopic run. For \(c=(i,u)\in\mathcal C_u\) and \(\nu\in\{H,S,\Delta\}\), let \(V^\nu_{cc'}\) be the regularized conditional covariance under the current hierarchical fit, \(\mathcal Q\) the set of pairs already evaluated on the search stream, \(q_c=1+\mathbf 1\{c^0\notin\mathcal Q\}\) the incremental run cost, and \(\epsilon_V>0\) a variance floor. The acquisition score is
+\begin{equation}
+\begin{aligned}
+V^\nu_{cc'}&=K^\nu_{cc'}-
+(\mathbf k^\nu_c)^\top(\mathbf G^\nu+\lambda_0\mathbf I)^{-1}\mathbf k^\nu_{c'},\\
+\mathcal S(c)&=\frac{1}{q_c}
+\sum_{\nu\in\{H,S,\Delta\}}
+\frac{\displaystyle\sum_{c'\in\mathcal C_u}\omega_{c'}(V^\nu_{cc'})^2}
+{\max\{V^\nu_{cc}+\varepsilon_{\nu,c}^{\,2},\epsilon_V\}} .
+\end{aligned}
+\label{eq:4.13}
+\end{equation}
+Dividing by \(q_c\) rewards reusing cached status-quo simulations (\(q_c=1\)), while summing over \(\mathcal C_u\) attributes variance reduction accurately within each action's active region. In complex networks where certain actions trigger repeated spillback or diversion overloads across most consistent scenarios, pure variance reduction can waste scarce queries on low-potential arms. We therefore introduce data-driven dead-arm soft discounting without hard pruning: letting \(\mathcal R_u^{(0)}\) denote scenarios explicitly rejected by paired microscopic evaluations on the search stream (decoupled from independent checkpoint rejections), any action with at least \(n_{\rm dead}\) rejections and zero observed successes (\(\mathcal B_u=\varnothing\)) has its acquisition score multiplied by \(\gamma_{\rm dead}\in(0,1)\):
+\begin{equation}
+\widetilde{\mathcal S}(c)=\gamma_u\,\mathcal S(c),\qquad
+\gamma_u=
+\begin{cases}
+\gamma_{\rm dead}, & |\mathcal R_u^{(0)}|\ge n_{\rm dead}\ \text{and}\ \mathcal B_u=\varnothing,\\
+1, & \text{otherwise}.
+\end{cases}
+\label{eq:4.14}
+\end{equation}
+Soft discounting curbs wasted exploration on persistently failing measures while keeping them eligible if new cross-action evidence alters their prospects. Each iteration selects the highest-scoring pair \(\widetilde{\mathcal S}(c)\), simulates \(c^0\) first if uncached followed by \(c\), and refreshes the surrogate while always reserving sufficient budget for at least one verification round (two baseline--intervention pairs, i.e., four runs; exact budget guards appear in Appendix~B.4). Whenever cumulative search queries reach a checkpoint milestone, or no affordable untested pairs remain, execution transitions to Section~4.4.
+
+\plotfig{43}{Exact two-dimensional rectangle extraction and boundary-focused acquisition weighting. (a) Fixing the first-coordinate interval \([l_1,r_1]\) in the \((z_1,z_2)\) verification plane partitions the second axis via forbidden values \(F(l_1,r_1)\) \eqref{eq:4.10}; inward contraction recovers the maximum-coverage pure rectangle \(\Omega^\star\) satisfying empirical support \(\mathcal B_u\) and minimum support \(m\), eliminating tied conflicts and identifying the critical verification pair \(\mathcal T\) \eqref{eq:4.15}. (b) Boundary ambiguity \(a(x,b)\), safety margin potential \(p(-x,b)\), and modulated focus weight \(\tilde\omega(x)\) versus signed distance \(x\) (\eqref{eq:4.11}--\eqref{eq:4.12}), peaking at \(x=0\), favoring the safe side (\(-b<x<0\)), and retaining exploration floor \(\omega_1\) beyond the half-width.}
+
+\subsection{Closed-loop decision-making with independent critical-scenario verification}
+
+Sharing a single random stream during search sharpens paired comparisons, yet performing verification only once at budget exhaustion risks discarding an entire search upon a single boundary rejection and wastes informative verification samples. This subsection establishes anytime checkpoint verification with feasibility-preserving posterior assimilation, followed by the complete six-stage workflow and complexity analysis.
+
+\subsubsection{Anytime checkpoint verification and feasibility-preserving posterior assimilation}
+At each scheduled checkpoint milestone (Appendix~B, Table~\ref{tab:params}) or upon search termination, the algorithm considers candidate rules strictly improving upon the best incumbent confirmed rule \((u^\star,\Omega^\star)\) (if any). For a candidate \((u,\Omega)\) at target tier \(\gamma\in\{C_1,C_2\}\), set \(s_\gamma=0\) for \(C_1\) and \(s_\gamma=\psi(\bar w)\) for \(C_2\). Within \(S(\Omega)\), scenarios closest to either safety boundary are ranked by edge distance:
+\begin{equation}
+d_c^{\rm edge}=\min\{|\widehat H_c|,\ |\widehat S_c-s_\gamma|\}.
+\label{eq:4.15}
+\end{equation}
+The two nearest scenarios form the critical verification pair \(\mathcal T\), subject to a targeted substitution for the second slot whenever a covered scenario risks flipping from baseline overload to baseline safety and triggering the stricter saving hurdle \(h_u\) (Appendix~B.4). Tight SOCP upper bounds \eqref{eq:4.7} are computed exclusively for these two critical scenarios to obtain worst-case upper bound \(U(u,\Omega)\) and mean predicted search cost \(\overline L(u,\Omega)\):
+\begin{equation}
+U(u,\Omega)=
+\max_{i\in\mathcal T}
+\max\{U_{H,(i,u)},\, U_{S,(i,u)}-s_\gamma\},
+\qquad
+\overline L(u,\Omega)=
+\frac{1}{|S(\Omega)|}\sum_{i\in S(\Omega)}\widehat L_{(i,u)} .
+\label{eq:4.16}
+\end{equation}
+Candidates are ranked lexicographically by immediate direct activation, strict tier \(C_1\), larger support \(|S(\Omega)|\), smaller worst-case upper bound \(U(u,\Omega)\), and lower mean cost \(\overline L(u,\Omega)\) (tie-breaking and strictly nested sub-rule alternatives appear in Appendix~B.4).
+
+At the checkpoint, the top-ranked untested candidate undergoes independent verification on \(r\) simulation replications independent of the search stream, running paired baseline and intervention rollouts on both scenarios in \(\mathcal T\) (reusing any identical triple already evaluated at an earlier checkpoint without extra charge). Aggregating replications per Section~3.2.1, both critical scenarios must pass full Section~3 criteria: a \(C_1\) candidate requires \(C_1\) on both, whereas a \(C_2\) candidate admits \(C_1\) or \(C_2\). Let \(\mathcal D_{\rm chk}\) denote the newly evaluated verification batch and \(\mathcal C_{\rm feas}(\mathcal M)\) the set of action--component pairs whose residual uncertainty sets are nonempty under surrogate \(\mathcal M\). Because stochastic variation across independent streams can occasionally exceed local scale \(\varepsilon_c\) at congested boundary points, naive batch insertion could collapse an active version space. We therefore apply a feasibility-preserving assimilation operator: the algorithm first attempts full batch insertion and accepts it if all previously feasible components remain nonempty; otherwise it evaluates observations sequentially in deterministic order (unseen scenario--action pairs before repeated evaluations) and admits only compatible samples:
+\begin{equation}
+\mathcal M^{+}=\operatorname{Assimilate}(\mathcal M,\mathcal D_{\rm chk}),
+\qquad
+\mathcal C_{\rm feas}(\mathcal M^{+})\supseteq \mathcal C_{\rm feas}(\mathcal M).
+\label{eq:4.17}
+\end{equation}
+
+Verification outcomes drive closed-loop updates directly. If a candidate passes, it becomes the incumbent certified rule \((u^\star,\Omega^\star)\). In particular, certifying a full-pool strictly feasible direct plan (\(C_1\) with \(\Omega^\star=\mathbb R^p\)) triggers immediate early stopping to conserve remaining budget; otherwise, search resumes whenever budget permits to pursue broader coverage or a stricter tier. For conditional rules, successive checkpoint upgrades may switch across actions or verification axes; to prevent a slightly higher-support later rule from discarding an already certified trigger region, the delivery layer retains up to the two most recently confirmed distinct conditional rules in reverse confirmation order with zero additional tunable parameters (a confirmed direct rule supersedes all conditional rules). At execution, staff check the newest conditional rule first, fall back to the preceding certified rule if the newest does not trigger, and retain the Status Quo \(u_0\) if neither triggers. Conversely, if either critical scenario fails verification, every failed pair \((i,u)\) enters a permanent exclusion set \(\mathcal X_{\rm forb}\) that immediately blocks that combination in subsequent screening and rule extraction, allowing the checkpoint to test the next ranked candidate if budget permits before resuming search on the sharpened posterior. Upon early stopping or budget exhaustion, the certified decision is delivered in the three-state format of Section~3.4.1: direct activation specifies locations, release rates, and duration; conditional activation additionally specifies on-site measurement locations, physical units, and closed intervals (including the ordered fallback rule); and uncertified or out-of-range cases prudently retain \(u_0\).
+
+\subsubsection{Online closed-loop workflow and computational complexity}
+Table~\ref{tab:steps} summarizes the six-stage online closed-loop workflow and microscopic budget accounting of PhysRes-Active. Through checkpoint verification and posterior assimilation, Stages~2--5 form a closed feedback loop strictly bounded by \(B\) microscopic evaluations, ensuring that every delivered active intervention is backed by both search-stream pairing and independent critical-scenario verification.
+
+\begin{table}[pos=!htbp]\centering
+\caption{Six-stage online closed-loop workflow and microscopic budget accounting of PhysRes-Active.}\label{tab:steps}
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}Y>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}\toprule
+Stage & Core computation & Equations / Sections & Simulation budget charge\\\midrule
+1. Prior and anchoring & Run macroscopic queue rollouts across all scenarios and actions, build \(\phi_c,K_{cc'}\), and anchor \(u_0\) at worst-case and farthest scenarios & \eqref{eq:4.1}--\eqref{eq:4.3}, Secs.~4.1, 4.3 & 2 runs\\
+2. Hierarchical surrogate update & Fit \(H,S,L,\Delta\) and execution residuals, apply three-level relaxation, update closed-form envelopes, and enforce exclusion set \(\mathcal X_{\rm forb}\) & \eqref{eq:4.4}--\eqref{eq:4.6}, Secs.~4.1.3, 4.4.1 & 0 runs\\
+3. Conditional rule extraction & Screen combinations into nested sets \(A_u^{(1/2)}\), scan exact 1D/2D pure boxes, and verify empirical support & \eqref{eq:4.8}--\eqref{eq:4.10}, Sec.~4.2 & 0 runs\\
+4. Boundary active acquisition & Maintain verification reserve and simulate the highest-scoring pair under dead-arm discounted \(\widetilde{\mathcal S}(c)\) within \(\mathcal C_u\) & \eqref{eq:4.11}--\eqref{eq:4.14}, Sec.~4.3 & \(q_c\in\{1,2\}\) runs per step\\
+5. Checkpoint verification and assimilation & Solve SOCP bounds on two critical scenarios \(\mathcal T\), rank rules, verify on \(r\) independent replications, assimilate compatible batch, update incumbent or \(\mathcal X_{\rm forb}\), and loop to Stage~2 if budget remains & \eqref{eq:4.7}, \eqref{eq:4.15}--\eqref{eq:4.17}, Sec.~4.4.1 & Up to \(4r\) runs per candidate (shared pairs charged once)\\
+6. Three-state delivery & Upon early stopping or budget exhaustion, output direct activation, conditional rule \(\pi_{u^\star,\Omega^\star}(z)\), or Status Quo \(u_0\) & \eqref{eq:3.10}, Sec.~4.4.1 & Total strictly \(\le B\)\\\bottomrule
+\end{tabularx}
+\end{table}
+
+All surrogate inference and combinatorial steps in PhysRes-Active incur negligible computational cost relative to a single three-dimensional microscopic simulation. For \(q_D\le B\) observed samples, \(N\) consistent scenarios, and \(n=N(M+1)\) combinations, each iteration of closed-form RKHS inversion and within-action conditional variance reduction (\eqref{eq:4.6}, \eqref{eq:4.13}) runs in \(\mathcal O(q_D^3+nq_D^2+nNq_D)\) time, with dead-arm discounting adding only constant-factor overhead. Exact 2D scanning for one action and one reading pair \eqref{eq:4.10} has worst-case complexity \(\mathcal O(|\mathcal Z_1|^2N\log N)\), where \(|\mathcal Z_1|\le N\) counts distinct first coordinates. Each SOCP dual problem \eqref{eq:4.7} involves at most \(q_D+1\) primal coordinates and \(2q_D\) sample inequalities and is invoked only at sparse checkpoints (typically 1--5 times per online budget) on two critical scenarios rather than inside the inner search loop. At typical online scales (\(B\sim 10^1\), \(N\sim 10^1\text{--}10^2\)), total analytical and convex-optimization runtime lies in the millisecond-to-second range, so online response time is governed by the microscopic run budget \(B\), individual simulation latency, and available parallelism. Section~5 evaluates the method empirically across multiple real open urban pedestrian networks.

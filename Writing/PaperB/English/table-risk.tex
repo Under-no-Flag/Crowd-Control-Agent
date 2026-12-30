@@ -1,0 +1,23 @@
+\begin{table}[pos=!htbp]\centering
+\caption{Risk-adjusted F1 score (\%) and baseline degradation count across seven online simulation budgets.}\label{tab:risk}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrrr@{}}\toprule
+Scope and method & 12 & 16 & 24 & 32 & 48 & 64 & 96\\\midrule
+Three sites \(\cdot\) Status Quo & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0\\
+Three sites \(\cdot\) Smoothed-Feedback & 32.56/34 & 32.56/34 & 32.56/34 & 32.56/34 & 32.56/34 & 32.56/34 & 32.56/34\\
+Three sites \(\cdot\) Macro-RMPC & 14.49/19 & 14.49/19 & 14.49/19 & 14.49/19 & 14.49/19 & 14.49/19 & 14.49/19\\
+Three sites \(\cdot\) MAP-CRN (Tiered) & 52.00/4 & 53.06/3 & 53.85/4 & \textbf{53.85/4} & 54.90/4 & 54.90/4 & 54.90/4\\
+Three sites \(\cdot\) CVaR-SAA & 40.82/5 & 40.82/5 & 47.62/2 & 47.83/4 & 49.06/6 & 53.33/3 & 48.00/6\\
+Three sites \(\cdot\) CVaR-SAA (Tiered) & 41.03/1 & 41.03/1 & 47.06/0 & 51.43/0 & 36.36/0 & 37.50/0 & 33.33/0\\
+Three sites \(\cdot\) Pure-cBO/SK & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0\\
+Three sites \(\cdot\) cOCBA-CRN & \textbf{59.57/3} & \textbf{59.57/3} & \textbf{56.52/3} & 35.29/1 & 44.44/1 & 41.18/1 & 33.33/0\\
+Three sites \(\cdot\) PhysRes-Active & 37.50/0 & 38.71/0 & 52.94/0 & 52.94/0 & \textbf{64.86/0} & \textbf{68.29/1} & \textbf{63.41/1}\\
+Three sites \(\cdot\) Omniscient Oracle & 92.00/0 & 92.00/0 & 92.00/0 & 92.00/0 & 92.00/0 & 92.00/0 & 92.00/0\\
+\midrule
+Lan Kwai Fong \(\cdot\) Pretrained-DeepEns & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0\\
+Lan Kwai Fong \(\cdot\) Pretrained-DeepEns (+Verify) & 0.00/0 & 0.00/0 & 0.00/0 & 0.00/0 & 15.38/0 & 40.00/0 & 47.06/0\\
+Lan Kwai Fong \(\cdot\) MAP-CRN (Tiered) & 47.62/1 & 47.62/1 & 54.55/1 & 54.55/1 & 57.14/1 & 57.14/1 & 57.14/1\\
+Lan Kwai Fong \(\cdot\) PhysRes-Active & 14.29/0 & 15.38/0 & 40.00/0 & 50.00/0 & 66.67/0 & 80.00/0 & 70.00/0\\
+\bottomrule\end{tabular*}
+\tabnote{Each cell reports \(100F_{1,\mathrm{risk}}(1)\) \eqref{eq:5.3} / degradation count. The upper block covers all 70 cases (25 opportunities); bold entries highlight the best eligible score among the eight three-site comparators (excluding Status Quo and Omniscient Oracle). The lower block evaluates the 24 Lan Kwai Fong cases (12 opportunities) on an identical basis for pretrained comparators.}
+\end{table}

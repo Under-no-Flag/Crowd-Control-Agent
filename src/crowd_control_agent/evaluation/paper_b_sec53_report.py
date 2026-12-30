@@ -13,7 +13,8 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from hashlib import sha256
 from io import StringIO
-from itertools import product
+from fractions import Fraction
+from itertools import combinations, product
 from math import isclose
 from pathlib import Path
 from statistics import mean, quantiles
@@ -744,6 +745,205 @@ def _switching(archive):
         },
         "by_regime": regimes,
     }
+
+
+# Table 5-7 uses the three-scene V5.1 evaluation, not the historical
+# two-scene projection in build_report. Only comparators come from the older CSV.
+COMPARATORS = ("B1", "B2", "B3-Mitig", "B4", "B4-Mitig", "B6", "B7")
+F1_BASELINES = Path("doc/record/assets/2026-12-27_论文B三场景七档预算硬约束超限消除机会召回率_逐例对照.csv")
+DEGRADATION_PENALTY = 1
+
+
+def intervention_comparison(workspace: Path = ROOT) -> dict:
+    """Recount each method and check its rates against the original §5.3 summaries."""
+    audit = reporting.validate_v5_1_freeze_alignment(workspace)
+    _require(audit["sealed_archive_verified"], "Missing V5.1 archive")
+    contract = reporting.load_contract(workspace)
+    primary = audit["primary_method"]["internal_label"]
+    pooled = (*COMPARATORS, primary)
+    local = ("B5", "B5+Cert", "B3-Mitig", primary)
+    keys = (*pooled, "B5", "B5+Cert", "u0", "Oracle")
+    names = {k: reporting.method_display_name(k, lang="en", contract=contract) for k in keys}
+    labels = {v: k for k, v in names.items() if k != primary}
+    archive = workspace / "out/paper_b_v5_1_sealed_70h"
+    original = workspace / "out/step0-20261224/step0-v4"
+
+    def rows(path):
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            yield from csv.DictReader(stream)
+
+    def main_track(r):
+        return (r["track"], r["taxonomy"], r["mode"], r["delivery"]) == (
+            "n15", "Tax-S", "M-Mitig", "含即时条件触发"
+        )
+
+    summaries = {}
+    for folder in (original, archive):
+        for r in rows(folder / "summary.csv"):
+            if main_track(r) and (folder == original or r["variant"] == primary):
+                key = primary if folder == archive else labels.get(r["method"])
+                if key:
+                    summaries[r["scene"], key, int(r["budget"])] = r
+
+    groups = defaultdict(dict)
+    cohort = {}
+    opportunity_outcomes = {b: Counter() for b in BUDGETS}
+    for r in rows(archive / "histories.csv"):
+        if not main_track(r) or r["variant"] != primary:
+            continue
+        h, b = r["history"], int(r["budget"])
+        _require(r["opportunity"] in ("True", "False"), f"Unknown opportunity: {h}")
+        meta = r["scene"], r["opportunity"] == "True"
+        _require(cohort.setdefault(h, meta) == meta, f"Changed opportunity: {h}")
+        risk = json.loads(r["result"])["baseline_degradation_rate_pct"]
+        _require(risk in (0, 100) and h not in groups[primary, b], f"Invalid decision: {h}")
+        groups[primary, b][h] = r["action"], r["grade"], bool(risk)
+        if meta[1]:
+            if r["action"] == "u0":
+                outcome = "status_quo"
+            elif r["grade"] == "C1":
+                _require(r["triggered"] in ("True", "False"), f"Unknown trigger: {h}")
+                outcome = "conditional_c1" if r["triggered"] == "True" else "direct_c1"
+            elif r["grade"] == "C2":
+                outcome = "feasible_c2"
+            else:
+                outcome = "degraded" if risk else "nondegrading_miss"
+            opportunity_outcomes[b][outcome] += 1
+    for r in rows(workspace / F1_BASELINES):
+        if r["方法"] not in labels:
+            continue
+        h = r["算例"]
+        group = groups[labels[r["方法"]], int(r["预算"])]
+        _require(h in cohort and h not in group and r["相对现状恶化"] in ("0", "1"), h)
+        group[h] = r["实际措施"], r["可行等级"], r["相对现状恶化"] == "1"
+
+    counts = {}
+    for scope, methods, size, opportunities in (
+        ("pooled", (*pooled, "u0", "Oracle"), 70, 25), ("lkf", local, 24, 12)
+    ):
+        ids = {h for h, (city, _) in cohort.items() if scope == "pooled" or city == scope}
+        _require(len(ids) == size and sum(cohort[h][1] for h in ids) == opportunities, scope)
+        for k, b in product(methods, BUDGETS):
+            group = groups[k, b]
+            _require(ids <= group.keys(), f"Incomplete cohort: {scope}/{k}/{b}")
+            records = []
+            for h in sorted(ids):
+                action, grade, bad = group[h]
+                acted = action != "u0"
+                records.append(reporting.DecisionRecord(
+                    instance_id=h, acted=acted, has_opportunity=cohort[h][1],
+                    feasible=acted and grade in ("C1", "C2"), grade=grade,
+                    hard_violated=None, any_violated=None, degraded_vs_baseline=bad,
+                    legacy_harm=None,
+                ))
+            result = reporting.summarize_decisions(records)
+            rates = result["decision_quality"]
+            _check(summaries[scope, k, b], {
+                "scored": size, "missing_histories": 0,
+                **{m: x for m, x in rates.items() if m != "rule_density_pct"},
+            }, f"{scope}/{k}/{b}")
+            counts[scope, k, b] = result["counts"]
+
+    # Fig. 5-5c covers only the opportunities, including those left at status quo.
+    for b, outcomes in opportunity_outcomes.items():
+        totals = counts["pooled", primary, b]
+        _require(
+            sum(outcomes.values()) == totals["n_opportunity"]
+            and outcomes["direct_c1"] + outcomes["conditional_c1"] == totals["n_c1_acted"]
+            and outcomes["feasible_c2"] == totals["n_c2_acted"],
+            f"Inconsistent opportunity outcomes at budget {b}",
+        )
+
+    # Shared unrounded fractions for Table 5-7b and Figures 5-5d and 5-6a.
+    scores = {}
+    for key, values in counts.items():
+        score = reporting.risk_adjusted_intervention_f1(values, DEGRADATION_PENALTY)
+        _require(score is not None, f"Undefined risk-adjusted F1: {key}")
+        scores[key] = score
+    winners = {}
+    for b in BUDGETS:
+        best = max(scores["pooled", k, b] for k in pooled)
+        winners[b] = tuple(k for k in pooled if scores["pooled", k, b] == best)
+    return dict(names=names, counts=counts, scores=scores, winners=winners, primary=primary,
+                opportunity_outcomes=opportunity_outcomes)
+
+
+def penalty_sensitivity(comparison: dict) -> dict:
+    """Fig. 5-5d. Reweight fixed decisions, excluding reference and LKF-only rows."""
+    primary = comparison["primary"]
+    methods = (primary, *COMPARATORS)
+    rows = {(m, b): comparison["counts"]["pooled", m, b] for m, b in product(methods, BUDGETS)}
+
+    def score(method, budget, weight):
+        value = reporting.risk_adjusted_intervention_f1(rows[method, budget], weight)
+        _require(value is not None, f"Undefined risk-adjusted F1: {method}/{budget}")
+        return value
+
+    weights = tuple(Fraction(i, 50) for i in range(101))
+    curves = {(m, b): tuple(score(m, b, w) for w in weights) for m, b in rows}
+
+    # Equal positive scores imply a linear equation in the weight. Check all
+    # pairwise crossings, including ones that might occur between plotted samples.
+    intervals = {}
+    for b in BUDGETS:
+        cuts = {weights[0], weights[-1]}
+        for m, k in combinations(methods, 2):
+            a, h = rows[m, b], rows[k, b]
+            u, v = a["n_feasible_acted"], h["n_feasible_acted"]
+            slope = u * h["n_degraded_vs_baseline"] - v * a["n_degraded_vs_baseline"]
+            if slope:
+                offset = v * (a["n_acted"] + a["n_opportunity"]) - u * (h["n_acted"] + h["n_opportunity"])
+                root = Fraction(offset, slope)
+                if weights[0] < root < weights[-1]:
+                    cuts.add(root)
+        cuts = sorted(cuts)
+        spans = []
+        for lo, hi in zip(cuts, cuts[1:]):
+            winner = max(methods, key=lambda m: score(m, b, (lo + hi) / 2))
+            if spans and spans[-1][2] == winner:
+                spans[-1] = (spans[-1][0], hi, winner)
+            else:
+                spans.append((lo, hi, winner))
+        intervals[b] = spans
+
+    # An average of fractions is not a pooled fraction. Solve the crossover
+    # between PhysRes-Active and the tiered MAP comparator on the seven means.
+    def mean_gap(w):
+        return mean(score(primary, b, w) - score("B3-Mitig", b, w) for b in BUDGETS)
+
+    lo, hi = weights[0], weights[-1]
+    _require(mean_gap(lo) < 0 < mean_gap(hi), "Seven-budget crossover not bracketed")
+    for _ in range(32):
+        mid = (lo + hi) / 2
+        if mean_gap(mid) < 0:
+            lo = mid
+        else:
+            hi = mid
+    crossover = (lo + hi) / 2
+    level = mean(score(primary, b, crossover) for b in BUDGETS)
+    return dict(weights=weights, curves=curves, intervals=intervals, crossover=crossover, level=level)
+
+
+def intervention_table(comparison: dict) -> str:
+    """Section 5.3, Table 5-7b. Bold marks all highest risk-adjusted scores in the pooled panel."""
+    primary = comparison["primary"]
+    table = ["| 评测范围与方法 | " + " | ".join(map(str, BUDGETS)) + " |", "| --- |" + " ---: |" * len(BUDGETS)]
+    for scope, methods in (
+        ("三场景", ("u0", *COMPARATORS, primary, "Oracle")),
+        ("兰桂坊", ("B5", "B5+Cert", "B3-Mitig", primary)),
+    ):
+        for k in methods:
+            cells = []
+            for b in BUDGETS:
+                key = ("pooled" if scope == "三场景" else "lkf", k, b)
+                c = comparison["counts"][key]
+                score = comparison["scores"][key]
+                cell = f"{float(score * 100):.2f} / {c['n_degraded_vs_baseline']}"
+                if scope == "三场景" and k in comparison["winners"][b]:
+                    cell = f"**{cell}**"
+                cells.append(cell)
+            table.append(f"| {scope} · {comparison['names'][k]} | " + " | ".join(cells) + " |")
+    return "\n".join(table)
 
 
 def build_report(workspace: Path = ROOT) -> dict:

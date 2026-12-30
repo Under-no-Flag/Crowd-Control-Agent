@@ -261,7 +261,7 @@ def plot_fig4_1() -> None:
     )
     _draw_academic_node(
         ax, 3.68, 2.74, 2.76, 0.94,
-        "Online verifiable rule extraction",
+        "Online conditional rule extraction",
         "Nested sets $A_u^{(1)} \\subseteq A_u^{(2)}$ ($C_1, C_2$)\nExact 1D/2D sweep-line box $\\Omega$ in $z = \\zeta(x)$\nSupport guard $S(\\Omega) \\cap \\mathcal{B}_u \\neq \\varnothing$",
         edge_c=cp["teal"], header_fc="#edf7f3", header_h=0.22,
     )
@@ -356,7 +356,7 @@ def plot_fig4_1() -> None:
     _draw_academic_node(
         ax, 3.52, 0.20, 2.96, 0.60,
         "Conditional activation rule",
-        "Policy $\\pi_{u^\\star, \\Omega^\\star}(z)$: activate iff $z \\in \\Omega^\\star$\nReading variable & closed box $[l, r]$",
+        "Policy $\\pi_{u^\\star, \\Omega^\\star}(z)$: activate iff $z \\in \\Omega^\\star$\nTrigger variable & closed box $[l, r]$",
         edge_c=cp["teal"], header_fc="#edf7f3", body_fc="#f6fbf9", header_h=0.20, title_fs=6.05, body_fs=5.30, linespacing=1.26,
     )
     _draw_academic_node(
@@ -900,8 +900,8 @@ def plot_fig4_3() -> None:
     ax_a.set_xticklabels([r"$l_1$", r"$r_1$"], fontsize=6.2, color="#000000")
     ax_a.set_yticks([l2, u2])
     ax_a.set_yticklabels([r"$l_2$", r"$r_2$"], fontsize=6.2, color="#000000")
-    ax_a.set_xlabel(r"Verifiable reading $z_1$", fontsize=6.8, fontweight="normal", color="#000000")
-    ax_a.set_ylabel(r"Verifiable reading $z_2$", fontsize=6.8, fontweight="normal", color="#000000")
+    ax_a.set_xlabel(r"Trigger variable $z_1$", fontsize=6.8, fontweight="normal", color="#000000")
+    ax_a.set_ylabel(r"Trigger variable $z_2$", fontsize=6.8, fontweight="normal", color="#000000")
     ax_a.set_title("Exact 2D rule extraction", fontsize=7.0, fontweight="normal", color="#000000", loc="left", pad=8)
     ax_a.legend(
         loc="upper center",
