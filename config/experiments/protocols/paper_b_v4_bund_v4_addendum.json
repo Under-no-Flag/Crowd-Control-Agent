@@ -1,0 +1,127 @@
+{
+  "schema": "paper_b_v4_bund_v4_addendum_v1",
+  "scene": "bund_v4",
+  "scene_id": "bund_v2041_v4_track_a_v1",
+  "source_freeze_v2_sha256": "64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981",
+  "source_freeze_v1_sha256": "21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4",
+  "model_sha256": "90b7e03fe78abd72b5b66456dd6b894922df0d99043e8de975a52b50fec3ba25",
+  "calibrated_radius": 0.3984301633908934,
+  "calibration_audit": {
+    "histories": 10,
+    "total_cells": 1920,
+    "grid_complete_cells": 1920,
+    "missing_cells": 0,
+    "loo_covered_cells": 1714,
+    "loo_coverage_rate": 0.8927083333333333,
+    "per_history_loo_radii": {
+      "bnd4v4-c01": 0.40578828188113625,
+      "bnd4v4-c02": 0.40578828188113625,
+      "bnd4v4-c03": 0.3975028599758919,
+      "bnd4v4-c04": 0.3866068853359575,
+      "bnd4v4-c05": 0.3832756966590241,
+      "bnd4v4-c06": 0.39944563480127226,
+      "bnd4v4-c07": 0.40024099179139244,
+      "bnd4v4-c08": 0.39390394547993657,
+      "bnd4v4-c09": 0.40480450583990407,
+      "bnd4v4-c10": 0.4017986080084649
+    },
+    "quantile": 0.9,
+    "quantile_method": "higher",
+    "cal_evaluation_sha256": "20221da265e6e82f31610d1a8f3c3b05cef9755917a119ef8d74befacd6869bc",
+    "prefix_calibration_sha256": "363afd8651679acac3880c746c150094c06bc4c367b7a9afe1055fb88b932f61",
+    "b1_calibration_sha256": "7960898806cd3959156812616e6096314e149fd4f892d713fa64f533f5f472c9",
+    "b5_checkpoint_sha256": "80ed093a159886a69e84c382edc508b4352ab16b3c6af35d27029d34b6e6fc86"
+  },
+  "monitors_and_actions": {
+    "soft": [
+      "rolling_flow"
+    ],
+    "hard_metrics": [
+      "density_duration_s",
+      "spillback_people"
+    ],
+    "facility_registry": [
+      {
+        "metric": "rolling_flow",
+        "facilities": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "N",
+          "S"
+        ],
+        "direction": "above",
+        "unit": "people/60s (service_reference_60s)",
+        "tax_s": "S",
+        "tax_h": "S"
+      },
+      {
+        "metric": "density_duration_s",
+        "facilities": [
+          "MainPlatform",
+          "Landing09",
+          "PromenadeSouth",
+          "LowerPromenade",
+          "JN_South",
+          "NJ_Ground",
+          "RiverRoad"
+        ],
+        "direction": "above",
+        "unit": "s (4m grid >=2.0 p/m^2)",
+        "threshold": 10,
+        "tax_s": "H",
+        "tax_h": "H"
+      },
+      {
+        "metric": "spillback_people",
+        "facilities": [
+          "40",
+          "41",
+          "50",
+          "51",
+          "60",
+          "61",
+          "70",
+          "71",
+          "80",
+          "81",
+          "90",
+          "91",
+          "N0",
+          "N1",
+          "S0",
+          "S1"
+        ],
+        "direction": "above",
+        "unit": "people (tail 25m, min_duration 10s)",
+        "threshold": 4,
+        "tax_s": "H",
+        "tax_h": "H"
+      }
+    ],
+    "expected_monitor_count": 31,
+    "actions": [
+      "u0",
+      "u1",
+      "u2",
+      "u3",
+      "u4",
+      "u5"
+    ],
+    "hurdles": {
+      "u1": 120.0,
+      "u2": 240.0,
+      "u3": 240.0,
+      "u4": 360.0,
+      "u5": 360.0
+    }
+  },
+  "calibration_policy": "scene_cal_only_Q90_higher",
+  "holdout_blind_attestation": {
+    "bund_validation_or_truth_viewed": false,
+    "gate5_released_for_holdout": false
+  }
+}

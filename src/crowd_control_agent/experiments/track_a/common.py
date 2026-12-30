@@ -249,6 +249,8 @@ def command(args, preset: dict) -> dict:
         from . import lkf as impl
     elif adapter == "bund_v2041_r4":
         from . import bund as impl
+    elif adapter == "bund_v2041_v4":
+        from . import bund_v4 as impl
     else:
         raise ValueError(f"Unsupported Track A adapter: {adapter}")
     return impl.command(args, preset)

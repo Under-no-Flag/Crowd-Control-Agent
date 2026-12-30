@@ -1,0 +1,142 @@
+{
+  "id": "paper_b_bund_v4_dual_track_v1",
+  "schema": 2,
+  "version": "1.0",
+  "status": "prospective_dual_track_registration",
+  "draw_namespace": "paper_b_bund_v4_dual_track_v1",
+  "issue_s": 180,
+  "sample_period_s": 10,
+  "pool_size": 32,
+  "tau_cond": 0.2,
+  "pool_noise_fraction": 0.15,
+  "retain_transient_native": false,
+  "stop_rule": "fixed_input_strata_zero_rejection",
+  "random_streams": {
+    "search": 8,
+    "label_certification": 5,
+    "final_evaluation": 5
+  },
+  "load_strata": [
+    {
+      "name": "low_offpeak",
+      "feature": "core_surge_load_people",
+      "min_inclusive": 100,
+      "max_exclusive": 1200
+    },
+    {
+      "name": "mid_north_evac",
+      "feature": "core_surge_load_people",
+      "min_inclusive": 1200,
+      "max_exclusive": 2240
+    },
+    {
+      "name": "high_climb_surge",
+      "feature": "core_surge_load_people",
+      "min_inclusive": 2240,
+      "max_exclusive": 2860
+    },
+    {
+      "name": "extreme_dual_surge",
+      "feature": "core_surge_load_people",
+      "min_inclusive": 2860,
+      "max_exclusive": 4200
+    }
+  ],
+  "track_a": {
+    "name": "natural_stratified_main",
+    "admission_rule": "zero_rejection_on_quality_pass",
+    "oracle_version": 2,
+    "mece_regimes": [
+      "0",
+      "I",
+      "II",
+      "III",
+      "IV-a",
+      "IV-b"
+    ],
+    "expected_split_counts": {
+      "calibration": 10,
+      "validation": 24
+    },
+    "seed_boundary_policy": "flag_and_retain"
+  },
+  "track_b": {
+    "name": "macro_prescreened_stress",
+    "included_in_main_denominator": false,
+    "formal_benchmark_allowed": false,
+    "targets": [
+      "scarce_counterexample",
+      "regime_iii_reversal",
+      "regime_ii_verifiable",
+      "map_trap_reversal"
+    ]
+  },
+  "feature_bounds": {
+    "blind_b1_stock_people": [
+      20,
+      930
+    ],
+    "blind_b23_stock_people": [
+      40,
+      1240
+    ],
+    "upper_residual_dwell_s": [
+      38.0,
+      195.0
+    ],
+    "west_exit_scale": [
+      0.05,
+      0.85
+    ],
+    "eastbound_people": [
+      20,
+      1220
+    ]
+  },
+  "feature_units": {
+    "blind_b1_stock_people": "people",
+    "blind_b23_stock_people": "people",
+    "upper_residual_dwell_s": "s",
+    "west_exit_scale": "share",
+    "eastbound_people": "people"
+  },
+  "special": {
+    "ood": {
+      "count": 12,
+      "status": "registered_track_b",
+      "change": "temporary_complete_stair_closure",
+      "closed_stairs": [
+        "Stair05",
+        "Stair06",
+        "Stair08"
+      ],
+      "remaining_alternate_links": [
+        "Stair04",
+        "BC_Ramp07_1",
+        "Stair09"
+      ],
+      "apply_at_issue": true,
+      "training_overlap_allowed": false
+    },
+    "fk_upper_grid": {
+      "cell_m": 5.0,
+      "zones": [
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K"
+      ]
+    },
+    "main_comparison": {
+      "online_budget": 32,
+      "observation_noise_fraction": [
+        0,
+        0.15
+      ]
+    }
+  },
+  "controls_s": 600,
+  "follow_up_s": 900
+}

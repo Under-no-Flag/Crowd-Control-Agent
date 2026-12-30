@@ -1,0 +1,11 @@
+{
+  "id": "bund_v2041_v4_geometry",
+  "benchmark": "paper_b_bund_v4_geometry",
+  "stage": "geometry",
+  "revision": "v4",
+  "track": "B",
+  "formal_benchmark_allowed": false,
+  "included_in_main_denominator": false,
+  "seed": 20261224,
+  "engine_sha256": "50708cda0dd6266c9166e1f75a70ca7df94daf5f34f6a9d1f5d4acb329d5f6ef"
+}

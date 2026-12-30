@@ -1,0 +1,72 @@
+{
+  "id": "paper_b_gate5_bund_v4",
+  "benchmark": "paper_b_gate5_bund_v4",
+  "adapter": "bund_v2041_v4",
+  "stage_mode": "track_a_gate5_release",
+  "scene_config": "config/geometry/bund_v2041_surfaces.json",
+  "capacity_config": "config/experiments/waterfront/bund_v2041_v4_capacity.json",
+  "protocol": "config/experiments/waterfront/protocol_track_a_v4.json",
+  "histories_file": "config/experiments/waterfront/histories_track_a_v4.json",
+  "active_splits": [
+    "validation"
+  ],
+  "val_bank_archive": "native_banks/bund_v4_ta_val",
+  "freeze_config": "config/experiments/protocols/paper_b_v4_evaluation_and_method_freeze.json",
+  "expected_freeze_sha256": "64dc1b83e1170de45d5268127c75ce1ddb11ffb70edda71a0dfe0e6a5ae8c981",
+  "noise_tracks": [
+    0.0,
+    0.15
+  ],
+  "budgets": [
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96
+  ],
+  "search_archive": "native_banks/bund_v4_ta_val_search",
+  "b5_checkpoint": "native_banks/bund_v4_ta_cal_models/b5_bund_v4_track_a.pt",
+  "prefix_archive": "native_banks/bund_v4_ta_p1",
+  "pool_size_override": 32,
+  "model": "models/bund/bund_v2041_v4.mm",
+  "model_sha256": "90b7e03fe78abd72b5b66456dd6b894922df0d99043e8de975a52b50fec3ba25",
+  "scene": "bund_v4",
+  "scene_id": "bund_v2041_v4_track_a_v1",
+  "include_ablations": false,
+  "formal_benchmark_allowed": true,
+  "primary_budget": 32,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261215,
+  "include_b5_proxy": true,
+  "proxy_sample_counts": [
+    0,
+    8,
+    16,
+    24
+  ],
+  "cal_archive": "native_banks/bund_v4_ta_cal",
+  "gate_c": "native_banks/bund_v4_ta_gate_cal/gate_c_report.json",
+  "cal_models_archive": "native_banks/bund_v4_ta_cal_models",
+  "truth_archive": "native_banks/bund_v4_ta_val_truth",
+  "v4_seals": "bund_v4_ta_val_v4_search/seals_v4/bund_v4",
+  "v5_seals": "bund_v4_ta_val_v5_search/seals_v5/bund_v4",
+  "freeze_v1_config": "config/experiments/protocols/paper_b_primary_method_freeze.json",
+  "expected_freeze_v1_sha256": "21bb7728e2b52ed0a44e2e5d9e376a2a3247dae15aa9739a7b38a4e3a9d9d1a4",
+  "v5_freeze_config": "config/experiments/protocols/paper_b_v5_freeze.json",
+  "expected_v5_freeze_sha256": "57139b545857741cb10186396db874c937f0aec689d12696679b04a82866d261",
+  "addendum_config": "config/experiments/protocols/paper_b_v4_bund_v4_addendum.json",
+  "expected_addendum_sha256": "08dde457d659a61b6e6510398fcb651a0bcaa7b35f8c4b0207461b8afa094e4b",
+  "ledger": "doc/record/assets/2026-12-29_外滩v4轨道A_B5与V4V5盲测补洞账本.json",
+  "expected_ledger_sha256": "315db3e0ecadad3703e994424fb4f61e46e3602724a1dfe7f51597fe57ba95a4",
+  "contract": "config/experiments/protocols/paper_b_reporting_contract.json",
+  "expected_contract_sha256": "38ba83139a4e7da16b0d24009c89772a1519f5fd449c5079833ef1f418d745a7",
+  "input_sha256": {
+    "scene_config": "f58c8e9777e198188b935678836748792c6e20b9d3da1bb2f8943152c20ca842",
+    "capacity_config": "0b732a1c867030894d297b20b34c2e48330427faf6a44461caff486bb64d2ee3",
+    "protocol": "dfc27bdc8488ad33326731b1a7a671711d4a83cd41c4d9ab6587c5f09055d511",
+    "histories_file": "709270ff56f41c6b418b56d7910e749dc41dccfb5765ed912ebbea7e92deca87"
+  },
+  "expected_model_binding_sha256": "deedf0c4026f2e9f28a10863ac116a9a92f26f7d77909f04d216d07d4318b1d4"
+}
