@@ -418,9 +418,9 @@ def plot_fig4_2() -> None:
     ax_a.scatter([v_sat], [_B_H], s=16, color=cp["navy"], zorder=5)
 
     # 100% pure black regular labels (zero grey text, zero legend box, zero bbox)
-    ax_a.text(0.50, 0.46, r"$y = v$", fontsize=5.8, color="#000000", va="center", ha="left")
-    ax_a.text(2.07, float(psi(2.02)), r"$\psi_S(v)$", fontsize=6.0, color="#000000", va="center", ha="left")
-    ax_a.text(2.07, _B_H, r"$\psi_H(v)$", fontsize=6.0, color="#000000", va="center", ha="left")
+    ax_a.text(0.50, 0.46, r"$y = s$", fontsize=5.8, color="#000000", va="center", ha="left")
+    ax_a.text(2.07, float(psi(2.02)), r"$\psi_S(s)$", fontsize=6.0, color="#000000", va="center", ha="left")
+    ax_a.text(2.07, _B_H, r"$\psi_H(s)$", fontsize=6.0, color="#000000", va="center", ha="left")
 
     ax_a.annotate(
         r"$\psi'(0) = 1$",
@@ -436,11 +436,11 @@ def plot_fig4_2() -> None:
     ax_a.set_xlim(-0.88, 2.58)
     ax_a.set_ylim(-0.56, 0.66)
     ax_a.set_xticks([0.0, v_sat])
-    ax_a.set_xticklabels(["0", r"$v_{\rm sat}$"], fontsize=6.2, color="#000000")
+    ax_a.set_xticklabels(["0", r"$s_{\rm sat}$"], fontsize=6.2, color="#000000")
     ax_a.set_yticks([0.0, _B_H])
     ax_a.set_yticklabels(["0", r"$b_H$"], fontsize=6.2, color="#000000")
-    ax_a.set_xlabel(r"Signed deviation $v$", fontsize=6.8, fontweight="normal", color="#000000")
-    ax_a.set_ylabel(r"Transformed deviation $\psi_\nu(v)$", fontsize=6.8, fontweight="normal", color="#000000")
+    ax_a.set_xlabel(r"Signed deviation $s$", fontsize=6.8, fontweight="normal", color="#000000")
+    ax_a.set_ylabel(r"Transformed deviation $\psi_\nu(s)$", fontsize=6.8, fontweight="normal", color="#000000")
     ax_a.set_title("Asymmetric transform", fontsize=7.0, fontweight="normal", color="#000000", loc="left", pad=8)
     add_panel_label(ax_a, "a", x=-0.16, y=1.08)
 
