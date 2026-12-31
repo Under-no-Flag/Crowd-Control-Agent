@@ -1,0 +1,57 @@
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}p{0.27\linewidth}p{0.53\linewidth}p{0.16\linewidth}@{}}
+\caption{Summary of core mathematical notation across Sections~3 and~4.}\label{tab:nomenclature}\\
+\toprule
+Symbol & Physical or mathematical meaning & First occurrence\\\midrule
+\endfirsthead
+\caption[]{Summary of core mathematical notation across Sections~3 and~4 (continued).}\\
+\toprule
+Symbol & Physical or mathematical meaning & First occurrence\\\midrule
+\endhead
+\midrule\multicolumn{3}{r@{}}{\textit{Continued on next page}}\\\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\textbf{(1) System, observations, and scenario sets}}\\
+\(t_0,\ \mathcal I_h,\ \mathcal P_h\) & Decision time (s), causal information set, and site prior set & Sec.~3.1, \eqref{eq:3.1}\\
+\(u_0,\ \mathcal U_+,\ \mathcal U\) & Status Quo, active control set, and full menu \(\{u_0\}\cup\mathcal U_+\) & Sec.~3.1\\
+\(\mathcal W_h\ (\mathcal W),\ N\) & Observation-consistent scenario set and pool size & Sec.~3.1\\
+\(x_i,\ d\) & Latent state vector of scenario \(i\) and dimension & Sec.~3.1\\
+\(Q_{b,k},\ A_{b,k},\ D_{b,k},\ R_{b,k}\) & Queue, arrivals, releases, and reroutes at buffer \(b\), step \(k\) & \eqref{eq:3.2}\\
+\(Y(i,u,\xi)\) & Microscopic output for scenario \(i\), action \(u\), replication \(\xi\) & Sec.~3.1\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{(2) Single-scenario safety, costs, and conditional rules}}\\
+\(\mathcal J,\ \mathcal J_H,\ \mathcal J_S\) & Full monitor set, hard safety limits, and soft operating limits & Sec.~3.2.1--3.2.2\\
+\(b_{uj},\ \theta_j,\ v_{uj},\ \sigma_j\) & Exceedance indicator, limit, worst realized value, and sign (\(\pm 1\)) & \eqref{eq:3.3}\\
+\(e_{uj},\ W_u,\ \ell_{uj},\ d_{uj},\ \mathcal V_u\) & Relative excess, max excess ratio, longest/total duration (s), exceeded set & \eqref{eq:3.3}\\
+\(C_1,\ C_2,\ \rho,\ \bar w,\ \bar\ell\) & Feasibility tiers, min reduction, residual ratio cap, and duration cap & Sec.~3.2.2, \eqref{eq:3.5}\\
+\(J_u,\ h_u,\ \eta_1,\ \eta_2\) & Generalized cost, saving hurdle, and cost-increase allowances & \eqref{eq:3.6}\\
+\(T_u,\ E_u,\ P_u,\ J_{\alpha,u}\) & Mean travel time, exposure, terminal penalty (s/ped), weighted cost & \eqref{eq:3.7}\\
+\(\Delta T_u,\ G_u,\ L_T,\ L_E\) & Added delay, exposure reduction, and \(\varepsilon\)-constraint bounds (s/ped) & \eqref{eq:3.8}\\
+\(g_i(u),\ \mathcal A_i\) & Feasibility grade and feasible action set in scenario \(i\) & Sec.~3.3\\
+\(z_i,\ \zeta,\ p\) & On-site verification reading vector, mapping, and dimension & Sec.~3.4.1\\
+\(\Omega,\ \Omega_{\mathrm{box}},\ S(\Omega),\ \pi_{u,\Omega}\) & Trigger region, axis-aligned box, covered set, and three-state rule & \eqref{eq:3.10}\\
+\(\tau,\ m,\ O,\ \mathcal G_z,\ \mathcal A_z^\cap\) & Min support ratio/count, opportunities, aliasing group, common set & Sec.~3.4.1--3.4.2\\
+\(K_{\mathrm{read}},\ K_{\mathrm{one}},\ K_{\mathrm{box}},\ K^\star,\ B\) & Four-layer coverage ceilings and online simulation query budget & \eqref{eq:3.11}--\eqref{eq:3.13}, Sec.~3.4.3\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{(3) Physics-guided surrogate and hierarchical RKHS model}}\\
+\(c=(i,u),\ c^0=(i,u_0),\ n\) & Scenario--action pair, baseline pair, and total pairs \(N(M+1)\) & Sec.~4.1.1\\
+\(m^{\rm mac}_{c,j},\ m^{\rm mac}_c,\ m^{\rm mac}_{\nu,c},\ m^{\rm mic}_{\nu,c}\) & Monitor/global macro margins and hard/soft (\(\nu\in\{H,S\}\)) macro/micro max margins & Sec.~4.1.1--4.1.2\\
+\(\psi,\ \psi_H,\ \psi_S,\ \kappa,\ b_H,\ s_{\rm sat}\) & Asymmetric transforms, compression scale, hard cap, and saturation point & \eqref{eq:4.1}\\
+\(p_{\nu,c},\ y_{\nu,c},\ L_c,\ \Delta_c\) & Transformed macro prior, residual, search cost, and paired cost difference & Sec.~4.1.1\\
+\(\phi_c,\ s_\phi,\ d_{ii'}\) & 3D signed load-transfer feature, scale, and normalized state distance & \eqref{eq:4.2}--\eqref{eq:4.3}\\
+\(k_\vartheta,\ \vartheta_1,\ \vartheta_2,\ \beta_0,\beta_1,\beta_2\) & Mat\'ern-3/2 kernel, length scales, and nonnegative kernel weights & \eqref{eq:4.3}\\
+\(\mathbf K,\ K^\nu,\ \mathcal H_K\) & Shared composite kernel, component kernels (\(\nu\in\{H,S,L,\Delta\}\)), and RKHS & Sec.~4.1.2--4.1.3\\
+\(\mathcal F(\mathcal D,R),\ \varepsilon_c,\ \varepsilon_c^+\) & Residual uncertainty set over \(\mathcal D\) at radius \(R\), lower/upper error scales & \eqref{eq:4.4}\\
+\(R_0,\ R_{\min,u},\ R_u,\ \varrho\) & Calibrated radius, min feasible norm, expanded radius, and inflation factor & Sec.~4.1.3, \eqref{eq:4.5}\\
+\(N_D,\ \lambda_0,\ \mathbf w_c,\ \widehat m_c,\ b_c\) & Sample count, nugget, linear weights, fast predictive center, and half-width & \eqref{eq:4.6}\\
+\(N_A,\ \mathbf A,\ \mathbf b,\ \boldsymbol\eta,\ U_{\nu,c}\) & Constraint count, SOCP matrix/RHS, dual vector, and tight upper bound & \eqref{eq:4.7}\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{(4) Online rule extraction, active allocation, and checkpoint verification}}\\
+\(\widehat H_c,\ \widehat S_c,\ b_{H,c},\ b_{S,c},\ \widehat L_c,\ \widehat D_c,\ \widehat B_i\) & Hard/soft centers and half-widths, predicted cost, saving, and baseline margin & Sec.~4.2\\
+\(\mathcal B_u,\ A_u^{(1/2)},\ F(l_1,r_1),\ \mathcal C_u\) & Confirmed feasible set, screened sets, forbidden \(z_2\) set, exploration domain & Sec.~4.2--4.3\\
+\(a(x,b),\ p(x,b),\ \bar a_c,\ P_c^{\rm s},\ \omega_c\) & Boundary ambiguity, margin factor, sensitivity, potential, and focus weight & \eqref{eq:4.11}--\eqref{eq:4.12}\\
+\(V^\nu_{cc'},\ q_c,\ \mathcal S(c),\ \mathcal R_u^{(0)},\ \gamma_u,\ \widetilde{\mathcal S}(c)\) & Conditional covariance, run cost, raw score, rejected set, discount, final score & \eqref{eq:4.13}--\eqref{eq:4.14}\\
+\(d_c^{\rm edge},\ \mathcal T,\ U(u,\Omega),\ \overline L(u,\Omega)\) & Edge distance, two critical scenarios, worst upper bound, mean search cost & \eqref{eq:4.15}--\eqref{eq:4.16}\\
+\(\mathcal D_{\rm chk},\ \mathcal E_{\rm feas}(\mathcal M),\ \mathcal M^+,\ \mathcal X_{\rm forb}\) & Check batch, nonempty feasible component set, assimilated model, exclusion set & \eqref{eq:4.17}, Sec.~4.4.1\\
+\end{longtable}}

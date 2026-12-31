@@ -1,0 +1,16 @@
+\begin{table}[pos=!htbp]\centering
+\caption{Independent surrogate fidelity audit across all 4,608 scenario--action units and 668 safety-critical-zone units on Shanghai Bund Waterfront (\texttt{v4}).}\label{tab:bund_proxy}
+\scriptsize\setlength{\tabcolsep}{1.8pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrrr@{}}\toprule
+ & & \multicolumn{3}{c}{All units (\(n=4{,}608\))} & \multicolumn{3}{c}{Critical zone (\(n=668\))}\\\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Surrogate model & \(k\) & RMSE & False-safe (\%) & \(\rho\) & RMSE & False-safe (\%) & \(\rho\)\\\midrule
+Pretrained-DeepEns & 0 & 3.384 & 6.27 & 0.912 & 0.848 & 37.14 & 0.174\\
+Pretrained-DeepEns & 8 & 3.644 & 11.38 & 0.884 & 0.849 & 37.86 & 0.107\\
+Pretrained-DeepEns & 16 & 3.535 & 10.64 & 0.886 & 0.677 & 35.00 & 0.144\\
+Pretrained-DeepEns & 24 & 3.450 & 8.57 & 0.897 & 0.654 & 32.86 & 0.186\\
+Macro prior & 8--24 & 8.736 & 24.99 & 0.899 & 0.200 & 69.29 & 0.089\\
+Pure-SK & 8/16/24 & 8.00/7.35/6.69 & 11.83/11.57/8.86 & 0.746/0.795/0.832 & 0.175/0.200/0.226 & 37.86/45.00/32.14 & \(-0.008\)/0.126/0.196\\
+PhysRes-SK & 8/16/24 & 7.79/7.17/6.53 & 18.02/15.05/12.16 & 0.884/0.894/0.904 & 0.239/0.246/0.262 & 59.29/53.57/45.00 & 0.071/0.107/0.171\\
+\bottomrule\end{tabular*}
+\tabnote{\(\rho\) denotes Spearman rank correlation. Pretrained-DeepEns weights are trained strictly on the ten separate Bund calibration cases, isolated from the 24 held-out cases (\(24\times 32\times 6=4{,}608\) units; \(n=668\) critical-zone units).}
+\end{table}

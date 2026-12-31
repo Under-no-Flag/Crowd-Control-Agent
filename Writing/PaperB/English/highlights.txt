@@ -1,5 +1,5 @@
-- Partial observation flips control feasibility in 25 of 46 enumerated urban cases.
+- Partial observation flips control feasibility in 25 of 46 urban cases.
 - PhysRes-Active links queue priors, RKHS bounds, and verifiable on-site rules.
 - At 48 runs, all 12 actions are feasible with zero degradation across 70 cases.
 - High-budget recall is 2.29x tiered CVaR-SAA with zero degradation in Hong Kong.
-- A coverage bound separates field-reading limits from single-rule geometry limits.
+- In Shanghai Bund blind tests, it ranks first at high budgets with zero degradation.

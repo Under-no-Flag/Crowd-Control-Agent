@@ -165,10 +165,10 @@ Class C & Queen's Rd C and mid/south Wyndham walkways for detour timing and pers
 \subsubsection{Geography and 3D topology}
 The Shanghai Bund multilevel waterfront links East Nanjing Road (elevation \(-1.04\)~m) across northern and southern East Zhongshan No.~1 Road crossings (each 6.0~m clear width) to the lower promenade around Chen Yi Square (0.13~m) and Bull Square transition (1.15~m), rising via six vertical connectors to the elevated viewing deck (3.11~m, zones F--K). Reconstructed from engineering geometry (EPSG:32651), active walkable areas comprise \texttt{MainPlatform} (23,292.73~m\(^2\)), \texttt{LowerPromenade} (26,968.93~m\(^2\)), \texttt{PromenadeSouth} (5,523.58~m\(^2\)), and \texttt{Landing09} (2,943.10~m\(^2\)). Connectors 4--9 have widths 5.59, 6.44, 6.23, 3.80 (three-section ramp No.~7), 5.64, and 3.78~m (Fig.~\ref{fig:A110}).
 
-\plotfig{A110}{Geographic alignment and 3D multilevel risk zoning of Shanghai Bund Waterfront. (a) North-up Mapbox satellite imagery showing modeled boundaries, Peace Hotel, East Nanjing Road, Chen Yi Square, Bull Square, upper viewing deck, and Huangpu River. (b) Westward oblique view from the Huangpu River showing Class~A elevated viewing deck F--K (blind under ground sensors) and connectors 4--9, Class~B crossing/plaza buffers (25~m protection line), Class~C lower promenade, and ground/upper sensors.}
+\plotfig{A110}{Geographic alignment and 3D multilevel risk zoning of Shanghai Bund Waterfront. (a) North-up Mapbox satellite imagery showing modeled boundaries, Peace Hotel, East Nanjing Road, Chen Yi Square, Bull Square, upper viewing deck, and Huangpu River. (b) Westward oblique view from the Huangpu River showing Class~A elevated viewing deck F--K and connectors 4--9, Class~B crossing/plaza buffers (25~m protection line), Class~C lower promenade, and ground/upper sensors. Note: Figs.~\ref{fig:A110}--\ref{fig:A112} illustrate the initial \texttt{r4} spatial baseline and schematic plans; the prospective blind test uses the \texttt{v4} reconstructed model (dual 8.0~m crossings, 51~m five-span Chen Yi curved steps \texttt{CY1--CY5}, Peace Hotel 6,445.0~m\(^2\) cutout, 7-sensor alternating blind layout) detailed in Tables~\ref{tab:a1_bund_ctrl} and~\ref{tab:a1_bund_thresh}.}
 
 \subsubsection{OD streams, candidate controls, and risk thresholds}
-Four multilevel demand streams interact across the crossings and vertical connectors (Table~\ref{tab:a1_bund_od}, Fig.~\ref{fig:A111}). Six controls activate at \(t_0=180\)~s for 600~s within a 1,500~s post-decision window under a 4-unit resource cap (120 equivalent person-s hurdle per unit; Table~\ref{tab:a1_bund_ctrl}, Fig.~\ref{fig:A112}). In the reserved ground-level external validation configuration, four fixed sensors (\texttt{NJ\_Crossing\_North}, \texttt{NJ\_Crossing\_South}, \texttt{ChenYi\_Apron}, \texttt{Stair05\_Foot}, all at \(z<1.0\)~m) sample every 10~s (0--2~s delays), leaving the entire upper deck F--K unobserved; Fig.~\ref{fig:51}d separately illustrates the pilot configuration with partial upper visibility. Latent bounds and risk thresholds appear in Table~\ref{tab:a1_bund_thresh}.
+Four multilevel demand streams interact across the crossings and vertical connectors (Table~\ref{tab:a1_bund_od}, Fig.~\ref{fig:A111}). Six controls activate at \(t_0=180\)~s for 600~s within a 900~s post-decision evaluation window under a 4-unit resource cap (120 equivalent person-s hurdle per unit; Table~\ref{tab:a1_bund_ctrl}). The \texttt{v4} prospective blind test deploys seven fixed sensors sampling every 10~s (0--2~s delays): four ground sensors (\texttt{NJ\_Crossing\_North}, \texttt{NJ\_Crossing\_South}, \texttt{ChenYi\_Apron}, \texttt{Stair05\_Foot}) and three alternating visible upper-deck segments (\texttt{V1--V3}) separated by three blind segments (\texttt{B1--B3}). Four on-site verification quantities are \texttt{B1} patrol occupancy, \texttt{B2+B3} stock mapped via stair~5 foot, Chen Yi apron westbound share, and north-crossing eastbound arrivals. Latent bounds and risk thresholds appear in Table~\ref{tab:a1_bund_thresh}.
 
 \begin{table}[pos=!htbp]\centering
 \caption{Simulated multilevel pedestrian OD streams and physical roles at Shanghai Bund Waterfront.}\label{tab:a1_bund_od}
@@ -185,27 +185,27 @@ Upper-deck residents (\texttt{upper residents}) & Initial visitors on upper zone
 \plotfig[.90]{A111}{Multilevel OD streams and reorganized circulation in the oblique 3D view of Shanghai Bund. (a) Eastbound crossing arrivals ascending stairs 5--6 and ramp~7; (b) upper-deck descent via stairs 4, 5, 8 and westbound egress; (c) lower-promenade lateral flows and upper-deck blind releases; (d) separated S-in/N-out crossings with alternating uphill (6, 7) and dedicated downhill (4, 5, 8) connectors.}
 
 \begin{table}[pos=!htbp]\centering
-\caption{Candidate rigid control library for the Bund ground-level observation configuration (resource cap 4 units; 120 person-s per unit).}\label{tab:a1_bund_ctrl}
+\caption{Candidate rigid control library for Shanghai Bund Waterfront (\texttt{v4} 60~s-cycle prospective blind test; resource cap 4 units, 120 person-s per unit; \texttt{CY1--CY5} open and connectors 8--9 bidirectional).}\label{tab:a1_bund_ctrl}
 \scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
 \begin{tabularx}{\linewidth}{@{}lYr@{}}\toprule
 Plan & Crossing signalization and vertical connector organization & Units / \(h_u\)\\\midrule
-\(u_0\) Symmetric baseline & North/south crossings symmetric 60/120~s release; connectors 4--9 all bidirectional & 0 / 0\\
-East40 & Asymmetric 60~s crossing cycle: 40~s eastbound, 20~s westbound; connectors bidirectional & 2 / 240\\
-West40 & Asymmetric 60~s crossing cycle: 40~s westbound, 20~s eastbound; connectors bidirectional & 2 / 240\\
-\(u_1\) Core connector split & Symmetric 60/120~s crossing; stair~5 downhill only, ramp~7 uphill only, others bidirectional & 1 / 120\\
-\(u_2\) Full alternating split & Symmetric crossing; stairs 4, 5, 8 downhill only; connectors 6 and 7 alternate uphill every 60~s (120~s cycle); connector 9 bidirectional & 2 / 240\\
-\(u_{3b}\) Full split + one-way crossing & Retains \(u_2\) vertical routing plus one-way crossings: south crossing eastbound only, north crossing westbound only (60/120~s) & 3 / 360\\\bottomrule
+\(u_0\) Symmetric baseline & North/south 8.0~m crossings symmetric 30/30~s release (60~s cycle); connectors 4--9 all bidirectional; 70\% south via \texttt{S}\(\to\)5, 30\% north via \texttt{N}\(\to\)4 & 0 / 0\\
+\(u_1\) Crossing metering & Crossings metered 20/40~s (open/closed, 60~s cycle); connectors 4--9 bidirectional; routing split same as \(u_0\) & 1 / 120\\
+\(u_2\) Balanced connector split & Crossings symmetric 30/30~s; stairs 5--6 downhill only, stair~4 and ramp~7 uphill only; 30\% south redirected to \texttt{N}\(\to\)4 (60\%/40\% split) & 2 / 240\\
+\(u_3\) Three-stair downhill split & Crossings symmetric 30/30~s; stairs 4--6 downhill only, ramp~7 uphill only; north 30\% detours via \texttt{N}\(\to\)\texttt{CY1}\(\to\)\texttt{WG\_a3}\(\to\)3 (+48.5~m), south 70\% via \texttt{S}\(\to\)7 & 2 / 240\\
+\(u_4\) Balanced split + metering & Retains \(u_2\) vertical split and balancing with 20/40~s crossing metering & 3 / 360\\
+\(u_5\) Downhill split + metering & Retains \(u_3\) vertical split and detour with 20/40~s crossing metering & 3 / 360\\\bottomrule
 \end{tabularx}
 \end{table}
 
-\plotfig{A112}{Spatial layout of the six candidate controls at Shanghai Bund: (a) \(u_0\), (b) East40, (c) West40, (d) \(u_1\), (e) \(u_2\), and (f) \(u_{3b}\).}
+\plotfig{A112}{Schematic layout of the six initial \texttt{r4} candidate controls at Shanghai Bund for topology reference (\texttt{v4} prospective blind-test parameters are specified in Table~\ref{tab:a1_bund_ctrl}): (a) \(u_0\), (b) East40, (c) West40, (d) \(u_1\), (e) \(u_2\), and (f) \(u_{3b}\).}
 
 \begin{table}[pos=!htbp]\centering
-\caption{Latent state bounds and three-class spatial risk thresholds at Shanghai Bund Waterfront.}\label{tab:a1_bund_thresh}
+\caption{Latent state bounds and three-class spatial risk thresholds for Shanghai Bund Waterfront (\texttt{v4}).}\label{tab:a1_bund_thresh}
 \scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
 \begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
 Configuration category & Specification and threshold values\\\midrule
-5D latent state bounds & Upper blind occupancy (F--K) 40--260~ped; upper remaining dwell 30--180~s; eastbound crossing demand 80--720~ped; westbound crossing demand 80--520~ped; lower promenade lateral multiplier 0.60--1.50\\
+5D latent state bounds & Northern blind \texttt{B1} stock 20--930~ped; central--south blind \texttt{B2+B3} stock 40--1,240~ped (0.68:0.32 split); upper remaining dwell 38--195~s; westbound egress share scaling 0.05--0.85; eastbound arrival demand 20--1,220~ped\\
 Hard limits \(\mathcal J_H\) (Class A/B) & Upper deck F--K (Class~A, 5~m grid): density \(\ge 2.0\)~ped/m\(^2\) with \(>50\%\) of pedestrians below 0.50~m/s for \(\ge 10\)~s; crossing, Chen Yi Square, and Bull Square buffers (Class~B): queue of \(\ge 4\)~ped extending beyond 25~m for \(\ge 10\)~s\\
 Soft limits \(\mathcal J_S\) (Connectors/crossings) & 60~s rolling flows exceeding 358, 431, 412, 305, 375, and 264~ped/min at connectors 4--9, and 329 and 349~ped/min at north and south crossings\\
 Class C & East Nanjing Rd extension and remaining lower promenade for generalized equivalent person-s cost (60~s/ped terminal penalty) and person conservation\\\bottomrule

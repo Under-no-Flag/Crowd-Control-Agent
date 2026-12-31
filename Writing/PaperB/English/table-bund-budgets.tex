@@ -1,0 +1,16 @@
+\begin{table}[pos=!htbp]\centering
+\caption{Risk-adjusted F1 score (\%) and decision breakdown across all seven budgets on Shanghai Bund Waterfront (\texttt{v4}, perturbation 0.15, with conditional triggers).}\label{tab:bund_budgets}
+\tiny\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrrrrr@{}}\toprule
+Method & \(B=12\) & \(B=16\) & \(B=24\) & \(B=32\) & \(B=48\) & \(B=64\) & \(B=96\) & \(B\ge 48\) & 7-bgt.\ (evals)\\\midrule
+\textbf{PhysRes-Active (V5)} & 0.00 (0/0,0) & 40.00 (1/1,0) & 0.00 (0/0,0) & 28.57 (1/2,1) & 50.00 (2/3,1) & \textbf{66.67 (2/2,0)} & \textbf{66.67 (2/2,0)} & \textbf{61.11} & 35.99 (38.3)\\
+No Dead-Arm & 0.00 (0/0,0) & 40.00 (1/1,0) & 0.00 (0/0,0) & 40.00 (1/1,0) & 50.00 (2/3,1) & 0.00 (0/1,1) & 0.00 (0/1,0) & 16.67 & 18.57 (38.2)\\
+One-Shot & 0.00 (0/0,0) & 40.00 (1/1,0) & 0.00 (0/0,0) & 33.33 (1/2,0) & 66.67 (2/2,0) & 28.57 (1/2,1) & 40.00 (1/1,0) & 45.08 & 29.80 (38.7)\\
+Fixed-R (\(R_0=2.0\)) & 0.00 (0/0,0) & 0.00 (0/0,0) & 0.00 (0/1,0) & 40.00 (1/1,0) & 0.00 (0/0,0) & 0.00 (0/0,0) & 0.00 (0/1,0) & 0.00 & 5.71 (38.6)\\
+MAP-CRN / (Tiered) & 33.33 (2/5,3) & 40.00 (2/4,2) & 40.00 (2/4,2) & 50.00 (2/3,1) & 50.00 (2/3,1) & 50.00 (2/3,1) & 50.00 (2/3,1) & 50.00 & 44.76 (32.6)\\
+CVaR-SAA & 18.18 (1/5,2) & 18.18 (1/5,2) & 85.71 (3/3,0) & 75.00 (3/4,0) & 33.33 (1/2,0) & 66.67 (2/2,0) & 40.00 (1/1,0) & 46.67 & 48.15 (40.3)\\
+CVaR-SAA (Tiered) & 0.00 (0/3,2) & 0.00 (0/3,2) & 40.00 (1/1,0) & 0.00 (0/0,0) & 0.00 (0/0,0) & 0.00 (0/0,0) & 0.00 (0/0,0) & 0.00 & 5.71 (40.3)\\
+DeepEns (+Verify) & 0.00 (0/0,0) & 0.00 (0/0,0) & 0.00 (0/0,0) & 40.00 (1/1,0) & 75.00 (3/4,0) & 0.00 (0/1,0) & 33.33 (1/2,0) & 36.11 & 21.19 (34.1)\\
+\bottomrule\end{tabular*}
+\tabnote{Each cell gives \(100F_{1,\mathrm{risk}}(1)\) followed by (feasible/acted, degraded). Rows ``No Dead-Arm'', ``One-Shot'', and ``Fixed-R'' are variants of PhysRes-Active; ``DeepEns (+Verify)'' denotes Pretrained-DeepEns (+Verify). \(B\ge 48\) is the high-budget mean; 7-bgt.\ (evals) gives the seven-budget mean and mean online evaluations. Unverified Pretrained-DeepEns, Pure-cBO/SK, cOCBA-CRN, and all five Single-Index variants achieve essentially zero feasible recall across all seven budgets (cOCBA-CRN incurs 2--3 degradations at \(B\le 24\) and abstains at \(B\ge 32\)).}
+\end{table}

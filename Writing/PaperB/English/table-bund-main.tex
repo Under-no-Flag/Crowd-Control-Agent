@@ -1,0 +1,26 @@
+\begin{table}[pos=!htbp]\centering
+\caption{Prospective blind evaluation on Shanghai Bund Waterfront (\texttt{v4}) at main budget \(B=32\) (observation perturbation 0.15; Tax-S and Tax-H identical; 24 cases, 4 opportunities).}\label{tab:bund_main}
+\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrrrr@{}}\toprule
+Method & Acted & Recall (\%) & P (\%) & FPR (\%) & Hard excess (\%) & Deg.\ (\%) & \(F_{1,\mathrm{risk}}(1)\) & Mean evals\\\midrule
+Status Quo & 0 & 0/4 (0.00) & --- & 0/20 (0.00) & 19/24 (79.17) & 0/24 (0.00) & 0.00 & 0.0\\
+Smoothed-Feedback & 16 & 1/4 (25.00) & 6.25 & 14/20 (70.00) & 18/24 (75.00) & 15/24 (62.50) & 5.71 & 0.0\\
+Macro-RMPC & 13 & 4/4 (100.00) & 30.77 & 9/20 (45.00) & 15/24 (62.50) & 8/24 (33.33) & 32.00 & 0.0\\
+MAP-CRN / MAP-CRN (Tiered) & 3 & 2/4 (50.00) & 66.67 & 1/20 (5.00) & 17/24 (70.83) & 1/24 (4.17) & 50.00 & 32.0\\
+CVaR-SAA & 4 & 3/4 (75.00) & 75.00 & 1/20 (5.00) & 16/24 (66.67) & 0/24 (0.00) & 75.00 & 30.0\\
+CVaR-SAA (Tiered) & 0 & 0/4 (0.00) & --- & 0/20 (0.00) & 19/24 (79.17) & 0/24 (0.00) & 0.00 & 30.0\\
+Pretrained-DeepEns & 0 & 0/4 (0.00) & --- & 0/20 (0.00) & 19/24 (79.17) & 0/24 (0.00) & 0.00 & 32.0\\
+Pretrained-DeepEns (+Verify) & 1 & 1/4 (25.00) & 100.00 & 0/20 (0.00) & 18/24 (75.00) & 0/24 (0.00) & 40.00 & 27.1\\
+Pure-cBO/SK & 0 & 0/4 (0.00) & --- & 0/20 (0.00) & 19/24 (79.17) & 0/24 (0.00) & 0.00 & 24.0\\
+cOCBA-CRN & 0 & 0/4 (0.00) & --- & 0/20 (0.00) & 19/24 (79.17) & 0/24 (0.00) & 0.00 & 22.0\\
+Single-Index Hier-RKHS \& variants (5) & 0 & 0/4 (0.00) & --- & 0/20 (0.00) & 19/24 (79.17) & 0/24 (0.00) & 0.00 & 12.2--24.2\\
+PhysRes-Active (One-Shot) & 2 & 1/4 (25.00) & 50.00 & 1/20 (5.00) & 18/24 (75.00) & 0/24 (0.00) & 33.33 & 29.4\\
+PhysRes-Active (Fixed-R, \(R_0=2.0\)) & 1 & 1/4 (25.00) & 100.00 & 0/20 (0.00) & 18/24 (75.00) & 0/24 (0.00) & 40.00 & 29.2\\
+PhysRes-Active (No Dead-Arm) & 1 & 1/4 (25.00) & 100.00 & 0/20 (0.00) & 18/24 (75.00) & 0/24 (0.00) & 40.00 & 28.9\\
+\midrule
+\textbf{PhysRes-Active (V5)} & \textbf{2} & \textbf{1/4 (25.00)} & \textbf{50.00} & \textbf{1/20 (5.00)} & \textbf{18/24 (75.00)} & \textbf{1/24 (4.17)} & \textbf{28.57} & \textbf{28.8}\\
+\midrule
+\textit{Omniscient Oracle (reference)} & \textit{4} & \textit{4/4 (100.00)} & \textit{100.00} & \textit{0/20 (0.00)} & \textit{15/24 (62.50)} & \textit{0/24 (0.00)} & \textit{100.00} & \textit{0.0}\\
+\bottomrule\end{tabular*}
+\tabnote{Evaluated under frozen pre-unseal PhysRes-Active (V5) protocol (\(R_0=0.39843\)). Mean Maximum Capacity Exceedance Ratio is 1,196.59\% under Status Quo, 1,169.09\% under PhysRes-Active (V5), and 1,181.67\% under Omniscient Oracle. Under direct-activation-only delivery, all certified methods record 0/24 actions, confirming conditional triggers as the sole source of positive recall on this high-uncertainty multilevel network. Dashes denote undefined precision.}
+\end{table}
